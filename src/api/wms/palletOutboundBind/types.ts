@@ -61,6 +61,7 @@ export interface PalletOutboundBindQuery extends PageQuery {
   shippingNo?: string;
   planNo?: string;
   customerItemCode?: string;
+  productId?: string;
   purchaseOrderNo?: string;
   destWarehouseCode?: string;
   destWarehouseName?: string;

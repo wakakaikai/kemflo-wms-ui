@@ -13,7 +13,7 @@
             <div class="setting-subtitle">输入客户PO后，通过浏览器直接打印标签</div>
           </div>
         </div>
-        <el-tag effect="plain">30 × 10 mm</el-tag>
+        <el-tag effect="plain">35 × 12 mm</el-tag>
       </div>
 
       <el-form class="po-form" label-position="top" @submit.prevent>
@@ -33,7 +33,7 @@
       <div class="preview-header">
         <div>
           <div class="preview-title">标签预览</div>
-          <div class="preview-subtitle">预览已放大 4 倍，打印尺寸为 30 × 10 mm</div>
+          <div class="preview-subtitle">预览已放大 4 倍，打印尺寸为 35 × 12 mm</div>
         </div>
         <el-tag :type="canPrint ? 'success' : 'warning'" effect="light">
           {{ canPrint ? '可以打印' : '请输入客户PO' }}
@@ -56,8 +56,8 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { ElMessage } from 'element-plus';
 import { Tickets } from '@element-plus/icons-vue';
 
-const LABEL_WIDTH_MM = 30;
-const LABEL_HEIGHT_MM = 10;
+const LABEL_WIDTH_MM = 35;
+const LABEL_HEIGHT_MM = 12;
 
 interface Props {
   modelValue?: string;
@@ -89,11 +89,11 @@ const canPrint = computed(() => normalizedCustomerPo.value.length > 0);
 
 const poFontSize = computed(() => {
   const length = Array.from(normalizedCustomerPo.value).reduce((total, character) => total + (/^[\x00-\xff]$/.test(character) ? 1 : 2), 0);
-  if (length <= 12) return 3.2;
-  if (length <= 18) return 2.5;
-  if (length <= 24) return 2;
-  if (length <= 32) return 1.55;
-  return 1.3;
+  if (length <= 12) return 3.8;
+  if (length <= 18) return 3;
+  if (length <= 24) return 2.4;
+  if (length <= 32) return 1.9;
+  return 1.55;
 });
 
 const poValueStyle = computed(() => ({
@@ -317,17 +317,17 @@ defineExpose({
 }
 
 .preview-label-shell {
-  width: 120mm;
-  height: 40mm;
+  width: 140mm;
+  height: 48mm;
 }
 
 .mi-po-label {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 30mm;
-  height: 10mm;
-  padding: 0.7mm 1mm;
+  width: 35mm;
+  height: 12mm;
+  padding: 0.8mm 1.2mm;
   overflow: hidden;
   border: 0.2mm solid #d5d8dc;
   box-sizing: border-box;

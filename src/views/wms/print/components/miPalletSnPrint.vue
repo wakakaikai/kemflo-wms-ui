@@ -72,12 +72,12 @@
                   <b class="label-cn">采购订单号</b>
                   <span class="label-en">P.O.</span>
                 </th>
-                <td class="value-cell">{{ printData.customerPo || '' }}</td>
-                <th>
+                <td class="value-cell po-value-cell">{{ printData.customerPo || '' }}</td>
+                <th class="sku-label">
                   <b class="label-cn">产品SKU</b>
                   <span class="label-en">Product SKU</span>
                 </th>
-                <td class="value-cell">{{ printData.sku || '' }}</td>
+                <td class="value-cell sku-value-cell">{{ printData.sku || '' }}</td>
               </tr>
               <tr>
                 <th>
@@ -147,12 +147,15 @@
 
 <script setup name="MiPalletSnPrint" lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import type { ElInput } from 'element-plus';
 import JsBarcode from 'jsbarcode';
 import { Box, Printer, RefreshLeft, Search } from '@element-plus/icons-vue';
 import { getMiPalletSn } from '@/api/mes/palletSn';
 import type { MiPalletSnPrintQuery, MiPalletSnPrintVO } from '@/api/mes/palletSn/types';
 import miLogo from '@/assets/logo/milogo.jpg';
+
+const route = useRoute();
 
 /** 标签表格样式（预览注入 + 网页打印共用，避免两套 CSS 不一致） */
 const LABEL_STYLE_ID = 'mi-pallet-label-table-css';
@@ -187,6 +190,9 @@ const LABEL_TABLE_CSS = `
   .mi-pallet-label .mi-logo-safe-area img { display: block; flex: 0 0 22.85mm; width: 22.85mm; min-width: 22.85mm; max-width: 22.85mm; height: 22.85mm; min-height: 22.85mm; max-height: 22.85mm; margin: 0; object-fit: contain; }
   .mi-pallet-label .pd-style { font-weight: 700; }
   .mi-pallet-label .value-cell, .mi-pallet-label .product-name { font-size: 10.5pt; font-weight: 700; overflow-wrap: anywhere; }
+  .mi-pallet-label .sku-label b.label-cn { font-size: 9.5pt; }
+  .mi-pallet-label .sku-label span.label-en { font-size: 9pt; }
+  .mi-pallet-label .sku-value-cell { font-size: 9.5pt; }
   .mi-pallet-label .barcode-cell img { display: block; width: 88%; height: 10mm; margin: 0 auto .8mm; object-fit: fill; }
   .mi-pallet-label .barcode-cell strong { display: block; font-size: 10pt; line-height: 1; font-weight: 700; }
   .mi-pallet-label .pallet-barcode-cell { text-align: center; vertical-align: middle; }
@@ -208,18 +214,8 @@ const MI_PALLET_LABEL_PRINT_STYLE = `
   ${LABEL_TABLE_CSS}
 `;
 
-onMounted(() => {
-  let style = document.getElementById(LABEL_STYLE_ID) as HTMLStyleElement | null;
-  if (!style) {
-    style = document.createElement('style');
-    style.id = LABEL_STYLE_ID;
-    document.head.appendChild(style);
-  }
-  style.textContent = LABEL_TABLE_CSS;
-});
-
-/** 五列表格列宽：加宽第 1、4 列以容纳毛重与 Packing Specifications */
-const LABEL_TABLE_COLS = ['20.5%', '13.1%', '18.2%', '23.5%', '24.7%'] as const;
+/** 五列表格列宽：加宽采购订单号右侧栏位约 4mm，产品 SKU 及右侧内容略收窄 */
+const LABEL_TABLE_COLS = ['20.5%', '13.1%', '20.5%', '22.0%', '23.9%'] as const;
 const labelTableCols = LABEL_TABLE_COLS;
 
 const createBarcode = (value?: string, height = 50, barWidth = 1.6) => {
@@ -328,17 +324,65 @@ const openPrintWindow = (labels: string[], targetWindow?: Window | null): boolea
 };
 
 const printLabel = () => {
-  if (!printData.value) return;
+  if (!printData.value) return false;
   const html = labelRef.value?.outerHTML;
   if (!html) {
     setMessage('标签未渲染完成，请稍后重试', false);
-    return;
+    return false;
   }
   if (!openPrintWindow([html])) {
-    return;
+    return false;
   }
   clearScanFieldsAndFocusSn();
+  return true;
 };
+
+/** 按栈板号查询并网页打印（供绑板页等非路由场景调用） */
+const printByPalletNo = async (palletNo: string) => {
+  const no = palletNo?.trim();
+  if (!no) {
+    setMessage('栈板号不能为空', false);
+    return false;
+  }
+  query.value.palletNo = no;
+  query.value.sfc = '';
+  await loadData();
+  if (!printData.value) {
+    return false;
+  }
+  await nextTick();
+  return printLabel();
+};
+
+defineExpose({
+  printByPalletNo,
+  printLabel,
+  loadData
+});
+
+onMounted(async () => {
+  let style = document.getElementById(LABEL_STYLE_ID) as HTMLStyleElement | null;
+  if (!style) {
+    style = document.createElement('style');
+    style.id = LABEL_STYLE_ID;
+    document.head.appendChild(style);
+  }
+  style.textContent = LABEL_TABLE_CSS;
+
+  // 独立打印页：支持 query 带入栈板号后自动查询 / 打印
+  const routePalletNo = String(route.query.palletNo || '').trim();
+  const routeSfc = String(route.query.sfc || '').trim();
+  const autoPrint = String(route.query.autoPrint || '') === '1';
+  if (routePalletNo || routeSfc) {
+    query.value.palletNo = routePalletNo;
+    query.value.sfc = routeSfc;
+    await loadData();
+    if (autoPrint && printData.value) {
+      await nextTick();
+      printLabel();
+    }
+  }
+});
 </script>
 
 <style scoped lang="scss">

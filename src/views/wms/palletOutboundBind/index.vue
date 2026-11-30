@@ -227,11 +227,11 @@
           <el-form-item label="出货号">
             <el-input v-model="historyQueryParams.shippingNo" clearable placeholder="出货号/智米发货单号" style="width: 230px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item label="计划号">
-            <el-input v-model="historyQueryParams.planNo" clearable placeholder="请输入计划号" style="width: 180px" @keyup.enter="handleHistoryQuery" />
-          </el-form-item>
           <el-form-item label="客户物料编码">
             <el-input v-model="historyQueryParams.customerItemCode" clearable placeholder="请输入客户物料编码" style="width: 180px" @keyup.enter="handleHistoryQuery" />
+          </el-form-item>
+          <el-form-item label="商品ID">
+            <el-input v-model="historyQueryParams.productId" clearable placeholder="请输入商品ID" style="width: 180px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
           <el-form-item label="采购订单">
             <el-input v-model="historyQueryParams.purchaseOrderNo" clearable placeholder="请输入采购订单" style="width: 180px" @keyup.enter="handleHistoryQuery" />
@@ -260,8 +260,8 @@
             <div class="history-expand-panel">
               <el-table :data="row.detailList || []" border size="small" empty-text="暂无栈板明细">
                 <el-table-column prop="sequence" label="序号" width="70" align="center" />
-                <el-table-column prop="palletNo" label="栈板号" width="160" />
-                <el-table-column prop="materialCode" label="物料编码" width="160" />
+                <el-table-column prop="palletNo" label="栈板号" min-width="200" align="center" />
+                <el-table-column prop="materialCode" label="物料编码" min-width="160" align="center" />
                 <el-table-column prop="materialDesc" label="物料描述" min-width="180" show-overflow-tooltip />
                 <el-table-column label="操作" width="90" align="center">
                   <template #default="scope">
@@ -401,6 +401,7 @@ const historyQueryParams = reactive<PalletOutboundBindQuery>({
   shippingNo: '',
   planNo: '',
   customerItemCode: '',
+  productId: '',
   purchaseOrderNo: '',
   destWarehouseCode: '',
   destWarehouseName: '',
@@ -606,6 +607,7 @@ const buildHistoryQuery = (): PalletOutboundBindQuery => {
     shippingNo: historyQueryParams.shippingNo || undefined,
     planNo: historyQueryParams.planNo || undefined,
     customerItemCode: historyQueryParams.customerItemCode || undefined,
+    productId: historyQueryParams.productId || undefined,
     purchaseOrderNo: historyQueryParams.purchaseOrderNo || undefined,
     destWarehouseCode: historyQueryParams.destWarehouseCode || undefined,
     destWarehouseName: historyQueryParams.destWarehouseName || undefined,
@@ -640,6 +642,7 @@ const resetHistoryQuery = () => {
   historyQueryParams.shippingNo = '';
   historyQueryParams.planNo = '';
   historyQueryParams.customerItemCode = '';
+  historyQueryParams.productId = '';
   historyQueryParams.purchaseOrderNo = '';
   historyQueryParams.destWarehouseCode = '';
   historyQueryParams.destWarehouseName = '';
