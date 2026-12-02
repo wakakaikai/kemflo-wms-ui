@@ -12,6 +12,8 @@ export interface QmsMaterialExceptionVO extends BaseEntity {
   flowNumber?: string;
   inspectionNumber?: string;
   occurrenceLocation?: string;
+  factoryCode?: string;
+  factoryName?: string;
   oemFactoryCode?: string;
   oemFactoryName?: string;
   purchaseOrder?: string;

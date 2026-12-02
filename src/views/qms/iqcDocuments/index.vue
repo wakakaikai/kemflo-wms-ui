@@ -55,6 +55,7 @@
         <el-table-column label="检验时间" prop="inspectionTime" min-width="170" />
         <el-table-column label="IQC判定" prop="iqcResult" min-width="100" show-overflow-tooltip />
         <el-table-column label="抽样数量" prop="sampleQty" min-width="100" align="right" />
+        <el-table-column label="系统工厂" prop="factoryName" min-width="140" show-overflow-tooltip />
         <el-table-column label="OEM工厂" prop="oemFactoryName" min-width="150" show-overflow-tooltip />
         <el-table-column label="来源唯一键" prop="sourceUniqueKey" min-width="140" show-overflow-tooltip />
         <el-table-column label="推送状态" prop="pushStatus" min-width="100" align="center">
@@ -90,6 +91,7 @@
               <el-descriptions-item label="抽样数量">{{ display(detail.sampleQty) }}</el-descriptions-item>
               <el-descriptions-item label="合格抽样">{{ display(detail.qualifiedSampleQty) }}</el-descriptions-item>
               <el-descriptions-item label="不合格抽样">{{ display(detail.unqualifiedSampleQty) }}</el-descriptions-item>
+              <el-descriptions-item label="系统工厂">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
               <el-descriptions-item label="OEM工厂">{{ joinCodeName(detail.oemFactoryCode, detail.oemFactoryName) }}</el-descriptions-item>
               <el-descriptions-item label="数据来源">{{ display(detail.dataSource) }}</el-descriptions-item>
               <el-descriptions-item label="来源单据号">{{ display(detail.sourceBillNo) }}</el-descriptions-item>

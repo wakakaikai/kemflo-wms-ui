@@ -53,6 +53,7 @@
         </el-table-column>
         <el-table-column label="检验单号" prop="inspectionNumber" min-width="155" show-overflow-tooltip />
         <el-table-column label="发生地点" prop="occurrenceLocation" width="115" show-overflow-tooltip />
+        <el-table-column label="系统工厂" prop="factoryName" min-width="140" show-overflow-tooltip />
         <el-table-column label="OEM工厂代码" prop="oemFactoryCode" width="125" show-overflow-tooltip />
         <el-table-column label="OEM工厂名称" prop="oemFactoryName" min-width="170" show-overflow-tooltip />
         <el-table-column label="采购单号" prop="purchaseOrder" min-width="145" show-overflow-tooltip />
@@ -101,6 +102,7 @@
               <el-descriptions-item label="流程单号">{{ display(detail.flowNumber) }}</el-descriptions-item>
               <el-descriptions-item label="检验单号">{{ display(detail.inspectionNumber) }}</el-descriptions-item>
               <el-descriptions-item label="发生地点">{{ display(detail.occurrenceLocation) }}</el-descriptions-item>
+              <el-descriptions-item label="系统工厂">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
               <el-descriptions-item label="OEM工厂">{{ joinCodeName(detail.oemFactoryCode, detail.oemFactoryName) }}</el-descriptions-item>
               <el-descriptions-item label="采购单号">{{ display(detail.purchaseOrder) }}</el-descriptions-item>
               <el-descriptions-item label="批号">{{ display(detail.batchNumber) }}</el-descriptions-item>

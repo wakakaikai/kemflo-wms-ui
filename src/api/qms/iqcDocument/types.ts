@@ -33,6 +33,8 @@ export interface QmsIqcDocumentVO extends BaseEntity {
   dataSource?: string;
   sourceBillNo?: string;
   sourceUniqueKey?: string;
+  factoryCode?: string;
+  factoryName?: string;
   materialNumber?: string;
   materialName?: string;
   supplierName?: string;

@@ -41,7 +41,7 @@
       <span class="notice-icon"><i-ep-info-filled /></span>
       <div>
         <strong>请按文件用途选择通道</strong>
-        <p>Excel 仅推送业务数据；图片、PDF 与 8D 报告需先上传附件，再将附件 ID 填入物料异常模板。</p>
+        <p>支持来料质量与制程质量共 11 类 Excel；含明细业务按扁平多行填写，无需 JSON；图片、PDF 与 8D 报告需先上传附件再回填 ID。</p>
       </div>
     </div>
 
@@ -53,7 +53,7 @@
             <div>
               <span class="section-kicker">DATA IMPORT</span>
               <h2>业务数据批量导入</h2>
-              <p>选择归档业务，下载对应模板，填写完成后上传并执行导入。</p>
+              <p>来料与制程质量按业务类型下载模板并导入；含明细模板统一用「明细类型」多行填写（与已完成检验归档相同，无需 JSON）。</p>
             </div>
             <span class="heading-badge">XLS / XLSX</span>
           </div>
@@ -64,14 +64,14 @@
             <div class="step-index">01</div>
             <div class="step-main">
               <div class="step-title"><strong>选择数据类型</strong><span>不同业务类型使用独立模板，请勿混用</span></div>
-              <el-radio-group v-model="bizType" class="biz-selector">
-                <el-radio-button value="receiveCompleted"
-                  ><span class="radio-label"><i-ep-circle-check />已完成检验归档</span></el-radio-button
-                >
-                <el-radio-button value="materialException"
-                  ><span class="radio-label"><i-ep-warning />物料异常归档</span></el-radio-button
-                >
-              </el-radio-group>
+              <el-select v-model="bizType" class="biz-selector" filterable style="width: min(100%, 420px)">
+                <el-option-group label="来料质量">
+                  <el-option v-for="item in iqcBizOptions" :key="item.value" :label="item.label" :value="item.value" />
+                </el-option-group>
+                <el-option-group label="制程质量">
+                  <el-option v-for="item in pqBizOptions" :key="item.value" :label="item.label" :value="item.value" />
+                </el-option-group>
+              </el-select>
             </div>
             <el-button v-hasPermi="['qms352:excel:import']" class="template-button" type="primary" plain icon="Download" @click="downloadTemplate">下载对应模板</el-button>
           </div>
@@ -184,12 +184,15 @@
 import { UploadFile, UploadRawFile } from 'element-plus';
 import QmsFileTypeIcon from '@/components/QmsFileTypeIcon/index.vue';
 import { globalHeaders } from '@/utils/request';
+import { buildQms352ImportUrl, QMS352_EXCEL_BIZ_OPTIONS, QMS352_EXCEL_TEMPLATE_URL, QMS352_TEMPLATE_NAME } from '@/api/qms/qms352';
 import { Qms352AttachmentRecord, Qms352ExcelBizType } from '@/api/qms/qms352/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const activeTab = ref('data');
 const bizType = ref<Qms352ExcelBizType>('receiveCompleted');
+const iqcBizOptions = QMS352_EXCEL_BIZ_OPTIONS.filter((item) => item.group === 'iqc');
+const pqBizOptions = QMS352_EXCEL_BIZ_OPTIONS.filter((item) => item.group === 'pq');
 const dataUploading = ref(false);
 const dataUploadRef = ref<ElUploadInstance>();
 const dataResultMessage = ref('');
@@ -199,7 +202,7 @@ const attachmentResultType = ref<'success' | 'error'>('success');
 const fileModule = ref('external');
 const attachments = ref<Qms352AttachmentRecord[]>([]);
 
-const dataUploadUrl = computed(() => `${import.meta.env.VITE_APP_BASE_API}/qms352/excel/importData?bizType=${bizType.value}`);
+const dataUploadUrl = computed(() => buildQms352ImportUrl(bizType.value));
 const attachmentUploadUrl = `${import.meta.env.VITE_APP_BASE_API}/qms352/file/external/upload`;
 const attachmentHeaders = computed(() => ({
   ...globalHeaders(),
@@ -207,17 +210,7 @@ const attachmentHeaders = computed(() => ({
 }));
 
 const downloadTemplate = () => {
-  const nameMap: Record<Qms352ExcelBizType, string> = {
-    receiveAndStart: 'qms352_来料发起检验模板',
-    receiveCompleted: 'qms352_已完成检验归档模板',
-    materialException: 'qms352_物料异常归档模板'
-  };
-  const urlMap: Record<Qms352ExcelBizType, string> = {
-    receiveAndStart: 'qms352/supplier-quality/iqc/documents/receiveAndStart/importTemplate',
-    receiveCompleted: 'qms352/supplier-quality/iqc/documents/receiveCompleted/importTemplate',
-    materialException: 'qms352/supplier-quality/iqc/materialException/receiveCompleted/importTemplate'
-  };
-  proxy?.download(urlMap[bizType.value], {}, `${nameMap[bizType.value]}_${Date.now()}.xlsx`);
+  proxy?.download(QMS352_EXCEL_TEMPLATE_URL, { bizType: bizType.value }, `${QMS352_TEMPLATE_NAME[bizType.value]}_${Date.now()}.xlsx`);
 };
 
 const isExcel = (name: string) => /\.xlsx?$/i.test(name);
