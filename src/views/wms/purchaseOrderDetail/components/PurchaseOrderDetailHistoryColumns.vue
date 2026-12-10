@@ -41,6 +41,7 @@
     </template>
   </el-table-column>
   <el-table-column v-if="columns[10]?.visible" label="订单单位" align="center" prop="orderUnit" />
+  <slot name="after-order-unit" />
   <el-table-column v-if="columns[11]?.visible" label="需质检" align="center" prop="receiptInspectionFlag">
     <template #default="scope">
       <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_boolean_type" :value="scope.row.receiptInspectionFlag" />

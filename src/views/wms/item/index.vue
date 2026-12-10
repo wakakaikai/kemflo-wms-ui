@@ -35,6 +35,12 @@
               <el-form-item label="客户参考检查" prop="customerRefCheck">
                 <DictRadio v-model="queryParams.customerRefCheck" :radio-data="wms_boolean_type" :show-all="'all'" size="small" @change="handleQuery"></DictRadio>
               </el-form-item>
+              <el-form-item label="自制件默认库位" prop="defaultMakeWarehouseCode">
+                <el-input v-model="queryParams.defaultMakeWarehouseCode" placeholder="请输入自制件默认库位编码" clearable @keyup.enter="handleQuery" />
+              </el-form-item>
+              <el-form-item label="采购件默认库位" prop="defaultPurchaseWarehouseCode">
+                <el-input v-model="queryParams.defaultPurchaseWarehouseCode" placeholder="请输入采购件默认库位编码" clearable @keyup.enter="handleQuery" />
+              </el-form-item>
             </div>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -132,6 +138,8 @@
         </el-table-column>
         <el-table-column v-if="columns[15].visible" label="反冲标识" align="center" prop="backFlush" />
         <el-table-column v-if="columns[16].visible" label="备注" align="center" prop="remark" />
+        <el-table-column v-if="columns[17].visible" label="自制件默认库位编码" align="center" prop="defaultMakeWarehouseCode" show-overflow-tooltip />
+        <el-table-column v-if="columns[18].visible" label="采购件默认库位编码" align="center" prop="defaultPurchaseWarehouseCode" show-overflow-tooltip />
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
@@ -160,6 +168,12 @@
         </el-form-item>
         <el-form-item label="物料组" prop="itemGroup">
           <el-input v-model="form.itemGroup" placeholder="请输入物料组" />
+        </el-form-item>
+        <el-form-item label="自制件默认库位编码" prop="defaultMakeWarehouseCode">
+          <el-input v-model="form.defaultMakeWarehouseCode" placeholder="请输入自制件默认库位编码" maxlength="32" show-word-limit />
+        </el-form-item>
+        <el-form-item label="采购件默认库位编码" prop="defaultPurchaseWarehouseCode">
+          <el-input v-model="form.defaultPurchaseWarehouseCode" placeholder="请输入采购件默认库位编码" maxlength="32" show-word-limit />
         </el-form-item>
         <el-form-item label="计量单位" prop="unit">
           <el-input v-model="form.unit" placeholder="请输入计量单位" />
@@ -251,7 +265,9 @@ const columns = ref<FieldOption[]>([
   { key: 14, label: '出货数量校验', visible: true },
   { key: 15, label: '客户参考检查', visible: true },
   { key: 16, label: '反冲标识', visible: true },
-  { key: 17, label: '备注', visible: true }
+  { key: 17, label: '备注', visible: true },
+  { key: 18, label: '自制件默认库位编码', visible: true },
+  { key: 19, label: '采购件默认库位编码', visible: true }
 ]);
 
 watch(
@@ -276,6 +292,8 @@ const initFormData: ItemForm = {
   palletSnCheck: undefined,
   outboundQuantityCheck: undefined,
   customerRefCheck: undefined,
+  defaultMakeWarehouseCode: undefined,
+  defaultPurchaseWarehouseCode: undefined,
   remark: undefined
 };
 const data = reactive<PageData<ItemForm, ItemQuery>>({
@@ -294,6 +312,8 @@ const data = reactive<PageData<ItemForm, ItemQuery>>({
     palletSnCheck: null,
     outboundQuantityCheck: null,
     customerRefCheck: null,
+    defaultMakeWarehouseCode: undefined,
+    defaultPurchaseWarehouseCode: undefined,
     params: {}
   },
   rules: {

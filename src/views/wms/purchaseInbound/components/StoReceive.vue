@@ -17,7 +17,7 @@
         <div v-show="historyExpanded" class="history-card-body">
           <el-form v-show="showStoSearch" ref="stoQueryFormRef" :model="stoQueryParams" :rules="stoRules" :inline="true" label-width="auto">
             <el-form-item label="交货单号" prop="deliveryOrderNo">
-              <HistoryInput v-model="stoQueryParams.deliveryOrderNo" :config="deliveryOrderNoConfig" placeholder="请输入交货单号" @keydown.tab.prevent="handleStoQuery" @keydown.enter.prevent="handleStoQuery"> </HistoryInput>
+              <HistoryInput v-model="stoQueryParams.deliveryOrderNo" :config="deliveryOrderNoConfig" placeholder="请输入交货单号" @keydown.tab.prevent="handleStoQuery" @keydown.enter.prevent="handleStoQuery"></HistoryInput>
             </el-form-item>
             <el-form-item label="交货单项次" prop="deliveryItemNo">
               <HistoryInput v-model="stoQueryParams.deliveryItemNo" :config="deliveryItemNoConfig" placeholder="请输入交货单项次" @keydown.tab.prevent="handleStoQuery" @keydown.enter.prevent="handleStoQuery" />
@@ -41,7 +41,7 @@
           <div class="search-result">
             <el-table ref="stoTableRef" :data="stoOrderDetailList" height="300" border v-loading="stoLoading" @selection-change="handleStoSelectionChange">
               <el-table-column type="selection" width="55" align="center" :selectable="isStoDetailSelectable" />
-              <el-table-column v-if="stoColumns[0].visible" label="交货单号" align="left" prop="deliveryOrderNo" min-width="100" />
+              <el-table-column v-if="stoColumns[0].visible" label="交货单号" align="left" prop="deliveryOrderNo" min-width="110" />
               <el-table-column v-if="stoColumns[1].visible" label="交货项次" align="left" prop="deliveryItemNo" />
               <el-table-column v-if="stoColumns[2].visible" label="采购单号" align="left" prop="purchaseOrderNo" min-width="100" />
               <el-table-column v-if="stoColumns[3].visible" label="采购项次" align="left" prop="purchaseItemNo" />
@@ -59,6 +59,7 @@
               <el-table-column v-if="stoColumns[9].visible" label="已收数量" align="left" prop="receivedQuantity" />
               <el-table-column v-if="stoColumns[10].visible" label="未清数量" align="left" prop="openQuantity" />
               <el-table-column v-if="stoColumns[11].visible" label="订单单位" align="center" prop="orderUnit" />
+              <el-table-column v-if="stoColumns[19]?.visible" label="默认库位" align="center" prop="defaultPurchaseWarehouseCode" min-width="150" show-overflow-tooltip />
               <el-table-column v-if="stoColumns[12].visible" label="需质检" align="center" prop="receiptInspectionFlag">
                 <template #default="scope">
                   <dict-tag :options="wms_boolean_type" :value="scope.row.receiptInspectionFlag" />
@@ -66,7 +67,7 @@
               </el-table-column>
               <el-table-column v-if="stoColumns[13].visible" label="库存单位" align="center" prop="inventoryUnit" />
               <el-table-column v-if="stoColumns[14].visible" label="换算比例" align="center" prop="conversionRatio" />
-              <el-table-column v-if="stoColumns[15].visible" label="供应商代码" align="center" prop="supplierCode" />
+              <el-table-column v-if="stoColumns[15].visible" label="供应商" align="center" prop="supplierCode" />
               <el-table-column v-if="stoColumns[16].visible" label="供应商名称" align="center" prop="supplierName" show-overflow-tooltip min-width="120" />
             </el-table>
             <pagination v-show="stoTotal > 0" :total="stoTotal" v-model:page="stoQueryParams.pageNum" v-model:limit="stoQueryParams.pageSize" @pagination="getStoList" />
@@ -77,7 +78,9 @@
 
     <div style="margin: 20px 0; text-align: center; width: 100%">
       <el-button type="primary" @click="addSelectedToStoInboundList" circle class="rotate-button">
-        <el-icon><Switch /></el-icon>
+        <el-icon>
+          <Switch />
+        </el-icon>
       </el-button>
     </div>
 
@@ -182,11 +185,11 @@
               </el-table-column>
               <el-table-column v-if="stoInboundMode === 'multiple'" label="目标库位" width="220">
                 <template #default="scope">
-                  <TableHistoryInput v-if="isPoDetailParentRow(scope.row)" v-model="scope.row.locationCode" :config="locationCodeConfig" placeholder="请输入目标库位编码" @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
+                  <el-input v-if="isPoDetailParentRow(scope.row)" v-model.trim="scope.row.locationCode" placeholder="请输入目标库位编码" clearable @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
                     <template #append>
                       <el-button icon="Search" @click="showStorageLocationDialog(stoInboundList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                     </template>
-                  </TableHistoryInput>
+                  </el-input>
                 </template>
               </el-table-column>
               <el-table-column label="收货/扣料数量" align="right" width="210">
@@ -232,7 +235,8 @@
 
   <StorageLocationDialog ref="storageLocationDialogRef" @storage-location-select-call-back="storageLocationSelectCallBack" />
   <SupplierDialog ref="supplierDialogRef" @supplier-select-call-back="supplierSelectCallBack" />
-  <InventorySelectionDialog v-model="bomInventoryDialog.visible" :material-code="bomInventoryDialog.materialCode" :material-desc="bomInventoryDialog.materialDesc" :issue-qty="bomInventoryDialog.issueQty" :unit="bomInventoryDialog.unit" :general-only="false" special-inventory-flag="O" :business-code="bomInventoryDialog.supplierCode" :initial-picks="bomInventoryDialog.initialPicks" :reserved-picks="bomInventoryDialog.reservedPicks" :show-warehouse-location="false" auto-recommend-fifo @confirm="applyBomInventorySelection" />
+  <InventorySelectionDialog v-model="bomInventoryDialog.visible" :material-code="bomInventoryDialog.materialCode" :material-desc="bomInventoryDialog.materialDesc" :issue-qty="bomInventoryDialog.issueQty" :unit="bomInventoryDialog.unit" :general-only="false" special-inventory-flag="O" :business-code="bomInventoryDialog.supplierCode" :initial-picks="bomInventoryDialog.initialPicks" :reserved-picks="bomInventoryDialog.reservedPicks" :show-warehouse-location="false" auto-recommend-fifo
+                            @confirm="applyBomInventorySelection" />
 
   <el-dialog v-model="stoStagingDialogVisible" title="持有数据（交货单号 + 过账日期）" width="80%" append-to-body destroy-on-close>
     <el-table :data="stoStagingSummaries" border max-height="360" empty-text="暂无暂存数据">
@@ -258,7 +262,6 @@ import { listDeliveryOrderDetail } from '@/api/wms/deliveryOrderDetail';
 import { DeliveryOrderDetailVO } from '@/api/wms/deliveryOrderDetail/types';
 import type { PurchaseOrderBomVO } from '@/api/wms/purchaseOrderDetail/types';
 import HistoryInput from '@/components/HistoryInput/index.vue';
-import TableHistoryInput from '@/components/TableHistoryInput/index.vue';
 import StorageLocationDialog from '@/views/wms/packing/components/storageLocationDialog.vue';
 import SupplierDialog from '@/views/wms/supplier/components/SupplierDialog.vue';
 import InventorySelectionDialog from '@/views/wms/inventoryDetail/components/InventorySelectionDialog.vue';
@@ -425,7 +428,8 @@ const stoColumns = ref([
   { key: 15, label: `供应商代码`, visible: true, children: [] },
   { key: 16, label: `供应商名称`, visible: true, children: [] },
   { key: 17, label: `采购类别`, visible: true, children: [] },
-  { key: 18, label: `批次号`, visible: false, children: [] }
+  { key: 18, label: `批次号`, visible: false, children: [] },
+  { key: 19, label: `默认库位`, visible: true, children: [] }
 ]);
 
 const disabledFutureDate = (time: Date) => {
@@ -842,6 +846,13 @@ const formatStoDeliveryItem = (item: Pick<DeliveryOrderDetailVO, 'deliveryOrderN
   return `${String(item.deliveryOrderNo ?? '').trim()} / ${String(item.deliveryItemNo ?? '').trim()}`;
 };
 
+const resolveDefaultPurchaseWarehouseCode = (item: DeliveryOrderDetailVO) => {
+  const directCode = String(item.defaultPurchaseWarehouseCode || '').trim();
+  if (directCode) return directCode;
+  const schedule = (item.purchaseOrderScheduleVoList || []).find((row) => String(row.defaultPurchaseWarehouseCode || '').trim());
+  return String(schedule?.defaultPurchaseWarehouseCode || '').trim();
+};
+
 const stoInboundDeliveryItemKeys = computed(() => new Set(stoInboundList.value.map(getStoDeliveryItemKey)));
 
 const isStoDetailSelectable = (item: DeliveryOrderDetailVO) => {
@@ -870,15 +881,16 @@ const addSelectedToStoInboundList = async () => {
   const newItems = stoSelectedItems.value.map((item) => {
     const sourceSchedules = isOutsourcingCategory(item.poCategory)
       ? (item.purchaseOrderScheduleVoList || []).map((schedule) => ({
-          ...schedule,
-          purchaseOrderBomScheduleVoList: (schedule.purchaseOrderBomScheduleVoList || []).map((bom, index) => ({
-            ...bom,
-            moveType: '543',
-            originBomKey: getBomOriginKey(bom, index),
-            conversionRatio: getBomConversionRatio(bom)
-          }))
+        ...schedule,
+        purchaseOrderBomScheduleVoList: (schedule.purchaseOrderBomScheduleVoList || []).map((bom, index) => ({
+          ...bom,
+          moveType: '543',
+          originBomKey: getBomOriginKey(bom, index),
+          conversionRatio: getBomConversionRatio(bom)
         }))
+      }))
       : [];
+    const defaultPurchaseWarehouseCode = resolveDefaultPurchaseWarehouseCode(item);
     return {
       ...item,
       inboundRowKey: createInboundRowKey(),
@@ -887,13 +899,18 @@ const addSelectedToStoInboundList = async () => {
       itemNumber: item.purchaseItemNo,
       stoScheduleSourceList: sourceSchedules,
       purchaseOrderBomScheduleVoList: [],
+      defaultPurchaseWarehouseCode,
       receivePoQuantity: item.openQuantity,
       receiveQuantity: item.openQuantity,
       receiveUnit: item.orderUnit,
+      locationCode: defaultPurchaseWarehouseCode,
       conversionRatio: item.conversionRatio || 1,
       inventoryQuantity: (Number(item.openQuantity || 0) * (item.conversionRatio || 1)).toFixed(3)
     };
   });
+  if (newItems.some((item) => String(item.defaultPurchaseWarehouseCode || '').trim())) {
+    stoInboundMode.value = 'multiple';
+  }
   stoInboundList.value.push(...newItems);
   const shortages = await refreshStoBomBatches();
   proxy?.$modal.msgSuccess(`成功添加${newItems.length}条记录到STO入库列表`);
@@ -1164,19 +1181,23 @@ onMounted(() => {
   height: 100%;
   min-height: 300px;
 }
+
 .history-card.is-history-collapsed :deep(.el-card__body),
 .transfer-main-card.is-transfer-collapsed :deep(.el-card__body) {
   display: none;
 }
+
 .history-card.is-history-collapsed {
   min-height: 0;
 }
+
 .history-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
+
 .history-header-left {
   display: inline-flex;
   align-items: center;
@@ -1184,26 +1205,32 @@ onMounted(() => {
   cursor: pointer;
   user-select: none;
 }
+
 .history-collapse-icon {
   font-size: 16px;
   color: var(--el-text-color-secondary);
   transition: transform 0.2s;
 }
+
 .history-collapse-icon.is-expanded {
   transform: rotate(90deg);
 }
+
 .history-header-title {
   font-size: 16px;
   font-weight: 600;
 }
+
 .search-result {
   flex: 1;
   overflow: auto;
   min-height: 200px;
 }
+
 .transfer-card-body {
   padding: 0;
 }
+
 .transfer-header {
   display: flex;
   justify-content: space-between;
@@ -1211,38 +1238,46 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: 10px;
 }
+
 .header-title {
   font-size: 16px;
   font-weight: 600;
 }
+
 .header-actions {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
+
 .rotate-button {
   transform: rotate(90deg);
   margin: 0 auto;
 }
+
 .inventory-source-cell {
   display: flex;
   align-items: center;
   gap: 6px;
 }
+
 .qty-convert-cell {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   max-width: 100%;
 }
+
 .qty-convert-cell :deep(.el-input-number) {
   width: 132px;
   flex: 0 0 132px;
 }
+
 .qty-convert-cell :deep(.el-input__inner) {
   font-variant-numeric: tabular-nums;
 }
+
 .qty-convert-unit {
   width: 32px;
   flex: 0 0 32px;
@@ -1250,6 +1285,7 @@ onMounted(() => {
   white-space: nowrap;
   text-align: left;
 }
+
 .qty-display-cell {
   display: inline-grid;
   grid-template-columns: minmax(0, 74px) 32px;
@@ -1258,21 +1294,25 @@ onMounted(() => {
   width: 112px;
   max-width: 100%;
 }
+
 .qty-display-value {
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
 .qty-display-unit {
   text-align: left;
   white-space: nowrap;
   color: var(--el-text-color-regular);
 }
+
 .batch-code-text {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .batch-alert-text {
   white-space: pre-line;
   text-align: left;

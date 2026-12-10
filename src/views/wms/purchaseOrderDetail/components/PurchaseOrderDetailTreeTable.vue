@@ -6,6 +6,9 @@
         <template #after-category>
           <slot name="after-category" />
         </template>
+        <template #after-order-unit>
+          <slot name="after-order-unit" />
+        </template>
       </PurchaseOrderDetailHistoryColumns>
     </template>
     <slot v-else name="columns" />

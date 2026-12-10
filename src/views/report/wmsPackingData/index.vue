@@ -20,29 +20,20 @@
               <el-input v-model="queryParams.sn" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="操作时间" prop="dateTimeRange">
-              <el-date-picker
-                v-model="queryParams.dateTimeRange"
-                type="datetimerange"
-                :shortcuts="shortcuts"
-                value-format="YYYY-MM-DD HH:mm:ss"
-                range-separator="-"
-                start-placeholder="请选择开始日期"
-                end-placeholder="请选择结束日期"
-                :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
-              />
+              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" start-placeholder="请选择开始日期" end-placeholder="请选择结束日期" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
-            <el-form-item label="归属部门" prop="createDept">
-              <el-tree-select
-                v-model="queryParams.createDept"
-                :data="enabledDeptOptions"
-                :props="{ value: 'id', label: 'label', children: 'children' } as any"
-                value-key="id"
-                placeholder="请选择归属部门"
-                check-strictly
-                @change="handleDeptChange"
-                clearable
-              />
-            </el-form-item>
+            <!--            <el-form-item label="归属部门" prop="createDept">-->
+            <!--              <el-tree-select-->
+            <!--                v-model="queryParams.createDept"-->
+            <!--                :data="enabledDeptOptions"-->
+            <!--                :props="{ value: 'id', label: 'label', children: 'children' } as any"-->
+            <!--                value-key="id"-->
+            <!--                placeholder="请选择归属部门"-->
+            <!--                check-strictly-->
+            <!--                @change="handleDeptChange"-->
+            <!--                clearable-->
+            <!--              />-->
+            <!--            </el-form-item>-->
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
               <el-button type="warning" icon="Search" @click="handleAllTabQuery">查询所有状态</el-button>
@@ -106,7 +97,7 @@
       <template #header>
         <el-row :gutter="24" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport"> 导出 </el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport"> 导出</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -450,7 +441,7 @@ const filterDisabledDept = (deptList: DeptTreeVO[]) => {
   });
 };
 onMounted(() => {
-  getDeptTree(); // 初始化部门数据
+  // getDeptTree(); // 初始化部门数据
   getList();
 });
 </script>

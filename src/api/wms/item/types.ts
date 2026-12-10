@@ -49,6 +49,12 @@ export interface ItemVO {
    */
   outboundInspectionCheck: boolean;
 
+  /** 自制件默认库位编码 */
+  defaultMakeWarehouseCode?: string;
+
+  /** 采购件默认库位编码 */
+  defaultPurchaseWarehouseCode?: string;
+
   /**
    * 栈板SN检查
    */
@@ -121,6 +127,12 @@ export interface ItemForm extends BaseEntity {
    */
   outboundInspectionCheck?: boolean;
 
+  /** 自制件默认库位编码 */
+  defaultMakeWarehouseCode?: string;
+
+  /** 采购件默认库位编码 */
+  defaultPurchaseWarehouseCode?: string;
+
   /**
    * 栈板SN检查
    */
@@ -187,6 +199,12 @@ export interface ItemQuery extends PageQuery {
    * 启用质检结果：0: 正常 1: 停用
    */
   outboundInspectionCheck?: boolean;
+
+  /** 自制件默认库位编码 */
+  defaultMakeWarehouseCode?: string;
+
+  /** 采购件默认库位编码 */
+  defaultPurchaseWarehouseCode?: string;
 
   /**
    * 栈板SN检查

@@ -72,6 +72,9 @@
                   </template>
                 </el-table-column>
               </template>
+              <template #after-order-unit>
+                <el-table-column label="默认库位" align="center" prop="defaultPurchaseWarehouseCode" min-width="150" show-overflow-tooltip />
+              </template>
             </PurchaseOrderDetailTreeTable>
             <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
           </div>
@@ -197,11 +200,11 @@
               </el-table-column>
               <el-table-column label="目标库位" width="220" v-if="inboundMode === 'multiple'">
                 <template #default="scope">
-                  <TableHistoryInput v-if="isPoDetailParentRow(scope.row)" v-model="scope.row.locationCode" :config="locationCodeConfig" placeholder="请输入目标库位编码" @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
+                  <el-input v-if="isPoDetailParentRow(scope.row)" v-model.trim="scope.row.locationCode" placeholder="请输入目标库位编码" clearable @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
                     <template #append>
                       <el-button icon="Search" @click="showStorageLocationDialog(inboundList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                     </template>
-                  </TableHistoryInput>
+                  </el-input>
                 </template>
               </el-table-column>
               <el-table-column label="收货/扣料数量" align="right" width="210">
@@ -814,6 +817,9 @@ const formatPurchaseSchedule = (item: Pick<PurchaseOrderDetailVO, 'poNumber' | '
   return `${String(item.poNumber ?? '').trim()} / ${String(item.itemNumber ?? '').trim()} / ${String(item.scheduleNumber ?? '').trim()}`;
 };
 
+const resolveDefaultPurchaseWarehouseCode = (item: PurchaseOrderDetailVO) =>
+  String(item.defaultPurchaseWarehouseCode || '').trim();
+
 const inboundPurchaseScheduleKeys = computed(() => new Set(inboundList.value.map(getPurchaseScheduleKey)));
 
 const isPurchaseDetailSelectable = (item: PoDetailTreeRow) => {
@@ -859,18 +865,24 @@ const addSelectedToInboundList = async () => {
           );
         })
       : [];
+    const defaultPurchaseWarehouseCode = resolveDefaultPurchaseWarehouseCode(item);
     return {
       ...item,
       inboundRowKey: createInboundRowKey(),
       // 外层收货行默认 101；托外加工才保留下方 543 BOM。
       moveType: '101',
       purchaseOrderBomScheduleVoList: bomList,
+      defaultPurchaseWarehouseCode,
       receivePoQuantity: item.openQuantity,
       storageLocation: '',
+      locationCode: defaultPurchaseWarehouseCode,
       conversionRatio: item.conversionRatio || 1,
       inventoryQuantity: (item.openQuantity * (item.conversionRatio || 1)).toFixed(3)
     };
   });
+  if (newItems.some((item) => String(item.defaultPurchaseWarehouseCode || '').trim())) {
+    inboundMode.value = 'multiple';
+  }
   inboundList.value.push(...newItems);
   const shortages = await allocatePendingBomBatches();
   proxy?.$modal.msgSuccess(`成功添加${newItems.length}条记录到入库列表`);

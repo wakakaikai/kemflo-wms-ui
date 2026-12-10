@@ -67,6 +67,9 @@ export interface PurchaseOrderDetailVO {
    */
   materialDesc: string;
 
+  /** 采购件默认库位编码 */
+  defaultPurchaseWarehouseCode?: string;
+
   /**
    * 入库检
    */

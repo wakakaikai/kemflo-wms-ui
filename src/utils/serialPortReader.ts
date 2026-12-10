@@ -1,17 +1,15 @@
 /** Common scale formats: +10.31kg, 10.31kg, +123.456g */
-const WEIGHT_PACKET_HEAD_RE = /^[+\-]?\d+\.\d+[a-zA-Z]*/;
-const WEIGHT_PACKET_ANYWHERE_RE = /[+\-]?\d+\.\d+[a-zA-Z]*/g;
-
-const MAX_BUFFER_SIZE = 128;
+import { SerialPort } from 'serialport';
 
 /**
  * Parse serial text stream into complete packets.
- * Supports line delimiters (\\r\\n, \\n, \\r, }) and delimiter-free scales like +10.31kg.
+ * Packets are delimited by the serial device terminator (normally CRLF / 0D 0A).
  * @see https://developer.chrome.com/docs/capabilities/serial#transform
  */
 export class SerialPacketTransformer {
   private buffer = '';
   private onWaiting?: (buffer: string) => void;
+  private timeoutHandle?: ReturnType<typeof setTimeout>;
 
   constructor(onWaiting?: (buffer: string) => void) {
     this.onWaiting = onWaiting;
@@ -21,18 +19,40 @@ export class SerialPacketTransformer {
     this.buffer += chunk;
     this.drain(controller);
     if (this.buffer.length > 0) {
+      this.scheduleTimeout(controller);
       this.onWaiting?.(this.buffer);
+    } else {
+      this.clearTimeout();
     }
   }
 
   flush(controller: TransformStreamDefaultController<string>) {
+    this.clearTimeout();
     this.drain(controller);
     const tail = this.buffer.trim();
     if (tail) {
-      const match = tail.match(WEIGHT_PACKET_HEAD_RE);
-      controller.enqueue(match ? match[0] : tail);
+      controller.enqueue(tail);
     }
     this.buffer = '';
+  }
+
+  private scheduleTimeout(controller: TransformStreamDefaultController<string>) {
+    this.clearTimeout();
+    this.timeoutHandle = setTimeout(() => {
+      this.timeoutHandle = undefined;
+      const tail = this.buffer.trim();
+      this.buffer = '';
+      if (tail) {
+        controller.enqueue(tail);
+      }
+    }, 1000);
+  }
+
+  private clearTimeout() {
+    if (this.timeoutHandle !== undefined) {
+      globalThis.clearTimeout(this.timeoutHandle);
+      this.timeoutHandle = undefined;
+    }
   }
 
   private drain(controller: TransformStreamDefaultController<string>) {
@@ -44,16 +64,6 @@ export class SerialPacketTransformer {
         progress = true;
         continue;
       }
-
-      if (this.tryDrainByWeightPattern(controller)) {
-        progress = true;
-        continue;
-      }
-
-      if (this.buffer.length > MAX_BUFFER_SIZE) {
-        this.recoverOversizedBuffer(controller);
-        progress = true;
-      }
     }
   }
 
@@ -63,12 +73,14 @@ export class SerialPacketTransformer {
     const r = this.buffer.indexOf('\r');
     const brace = this.buffer.indexOf('}');
 
-    const candidates = [
-      rn >= 0 ? rn + 2 : -1,
-      n >= 0 ? n + 1 : -1,
-      r >= 0 ? r + 1 : -1,
-      brace >= 0 ? brace + 1 : -1
-    ].filter((idx) => idx >= 0);
+    // 0D 0A is the scale's CRLF packet terminator. When 0D is the last byte
+    // currently buffered, wait for the following 0A instead of cutting the
+    // packet early at a partial terminator.
+    if (r >= 0 && r === this.buffer.length - 1 && rn < 0 && n < 0) {
+      return false;
+    }
+
+    const candidates = [rn >= 0 ? rn + 2 : -1, n >= 0 ? n + 1 : -1, r >= 0 ? r + 1 : -1, brace >= 0 ? brace + 1 : -1].filter((idx) => idx >= 0);
 
     if (candidates.length === 0) {
       return false;
@@ -83,37 +95,13 @@ export class SerialPacketTransformer {
     }
     return true;
   }
-
-  /** Delimiter-free scale stream, e.g. repeated +10.31kg chunks */
-  private tryDrainByWeightPattern(controller: TransformStreamDefaultController<string>) {
-    const match = this.buffer.match(WEIGHT_PACKET_HEAD_RE);
-    if (!match) {
-      return false;
-    }
-    controller.enqueue(match[0]);
-    this.buffer = this.buffer.slice(match[0].length);
-    return true;
-  }
-
-  private recoverOversizedBuffer(controller: TransformStreamDefaultController<string>) {
-    const matches = this.buffer.match(WEIGHT_PACKET_ANYWHERE_RE);
-    if (matches?.length) {
-      const last = matches[matches.length - 1];
-      controller.enqueue(last);
-    }
-    this.buffer = '';
-  }
 }
 
 /** @deprecated use SerialPacketTransformer */
 export const LineBreakTransformer = SerialPacketTransformer;
 
 /** Set DTR/RTS after open; some USB serial scales need this to transmit. */
-export async function applySerialPortSignals(
-  serialPort: SerialPort,
-  signals: { dataTerminalReady?: boolean; requestToSend?: boolean } = {},
-  logger?: { info: (msg: string, data?: unknown) => void; warn: (msg: string, data?: unknown) => void }
-) {
+export async function applySerialPortSignals(serialPort: SerialPort, signals: { dataTerminalReady?: boolean; requestToSend?: boolean } = {}, logger?: { info: (msg: string, data?: unknown) => void; warn: (msg: string, data?: unknown) => void }) {
   if (typeof serialPort.setSignals !== 'function') {
     logger?.warn('setSignals not supported on this port');
     return;
