@@ -4,12 +4,12 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="交货单号" prop="deliveryOrderNo">
-              <el-input v-model="queryParams.deliveryOrderNo" placeholder="请输入交货单号" clearable @keydown.tab.prevent="handleQuery" @keydown.enter.prevent="handleQuery" />
+            <el-form-item :label="$t('fields.deliveryNumber')" prop="deliveryOrderNo">
+              <el-input v-model="queryParams.deliveryOrderNo" :placeholder="$t('common.enter', { field: $t('fields.deliveryNumber') })" clearable @keydown.tab.prevent="handleQuery" @keydown.enter.prevent="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -20,16 +20,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:deliveryOrder:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:deliveryOrder:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:deliveryOrder:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:deliveryOrder:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:deliveryOrder:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:deliveryOrder:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:deliveryOrder:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:deliveryOrder:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -38,35 +38,35 @@
       <el-table v-loading="loading" :data="deliveryOrderList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column label="交货单号" align="center" prop="deliveryOrderNo" width="150">
+        <el-table-column :label="$t('fields.deliveryNumber')" align="center" prop="deliveryOrderNo" width="150">
           <template #default="scope">
             <router-link :to="'/basic/warehouse/deliveryOrderDetail?deliveryOrderNo=' + scope.row.deliveryOrderNo" class="link-type">
               <span>{{ scope.row.deliveryOrderNo }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column label="客户编号" align="center" prop="customerNo" />
-        <el-table-column label="售达方" align="center" prop="recipient" />
-        <el-table-column label="销售组织" align="center" prop="salesOrg" />
-        <el-table-column label="收货点" align="center" prop="shippingPoint" />
-        <el-table-column label="装运条件" align="center" prop="shippingCondition" />
-        <el-table-column label="凭证类型" align="center" prop="docType" />
-        <el-table-column label="交货日期" align="center" prop="deliveryDate" width="180">
+        <el-table-column :label="$t('fields.customerNumber')" align="center" prop="customerNo" />
+        <el-table-column :label="$t('fields.soldToParty')" align="center" prop="recipient" />
+        <el-table-column :label="$t('fields.salesOrganization')" align="center" prop="salesOrg" />
+        <el-table-column :label="$t('fields.receivingPoint')" align="center" prop="shippingPoint" />
+        <el-table-column :label="$t('fields.shippingConditions')" align="center" prop="shippingCondition" />
+        <el-table-column :label="$t('fields.documentType')" align="center" prop="docType" />
+        <el-table-column :label="$t('fields.deliveryDate')" align="center" prop="deliveryDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.deliveryDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="拣配日期" align="center" prop="pickingDate" width="180" />
-        <el-table-column label="装货日期" align="center" prop="loadingDate" width="180" />
-        <el-table-column label="运输计划日期" align="center" prop="transportPlanDate" width="180" />
-        <el-table-column label="发货日期" align="center" prop="goodsIssueDate" width="180" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.pickingDate')" align="center" prop="pickingDate" width="180" />
+        <el-table-column :label="$t('fields.loadingDate')" align="center" prop="loadingDate" width="180" />
+        <el-table-column :label="$t('fields.transportPlanningDate')" align="center" prop="transportPlanDate" width="180" />
+        <el-table-column :label="$t('fields.shippingDate')" align="center" prop="goodsIssueDate" width="180" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:deliveryOrder:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:deliveryOrder:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -76,49 +76,49 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改STO交货单对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="deliveryOrderFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="交货单号" prop="deliveryOrderNo">
-          <el-input v-model="form.deliveryOrderNo" placeholder="请输入交货单号" />
+        <el-form-item :label="$t('fields.deliveryNumber')" prop="deliveryOrderNo">
+          <el-input v-model="form.deliveryOrderNo" :placeholder="$t('common.enter', { field: $t('fields.deliveryNumber') })" />
         </el-form-item>
-        <el-form-item label="客户编号" prop="customerNo">
-          <el-input v-model="form.customerNo" placeholder="请输入客户编号" />
+        <el-form-item :label="$t('fields.customerNumber')" prop="customerNo">
+          <el-input v-model="form.customerNo" :placeholder="$t('common.enter', { field: $t('fields.customerNumber') })" />
         </el-form-item>
-        <el-form-item label="售达方" prop="recipient">
-          <el-input v-model="form.recipient" placeholder="请输入售达方" />
+        <el-form-item :label="$t('fields.soldToParty')" prop="recipient">
+          <el-input v-model="form.recipient" :placeholder="$t('common.enter', { field: $t('fields.soldToParty') })" />
         </el-form-item>
-        <el-form-item label="销售组织" prop="salesOrg">
-          <el-input v-model="form.salesOrg" placeholder="请输入销售组织" />
+        <el-form-item :label="$t('fields.salesOrganization')" prop="salesOrg">
+          <el-input v-model="form.salesOrg" :placeholder="$t('common.enter', { field: $t('fields.salesOrganization') })" />
         </el-form-item>
-        <el-form-item label="收货点" prop="shippingPoint">
-          <el-input v-model="form.shippingPoint" placeholder="请输入收货点" />
+        <el-form-item :label="$t('fields.receivingPoint')" prop="shippingPoint">
+          <el-input v-model="form.shippingPoint" :placeholder="$t('common.enter', { field: $t('fields.receivingPoint') })" />
         </el-form-item>
-        <el-form-item label="装运条件" prop="shippingCondition">
-          <el-input v-model="form.shippingCondition" placeholder="请输入装运条件" />
+        <el-form-item :label="$t('fields.shippingConditions')" prop="shippingCondition">
+          <el-input v-model="form.shippingCondition" :placeholder="$t('common.enter', { field: $t('fields.shippingConditions') })" />
         </el-form-item>
-        <el-form-item label="拣配日期" prop="pickingDate">
-          <el-date-picker clearable v-model="form.pickingDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择拣配日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.pickingDate')" prop="pickingDate">
+          <el-date-picker clearable v-model="form.pickingDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.pickingDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="装货日期" prop="loadingDate">
-          <el-date-picker clearable v-model="form.loadingDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择装货日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.loadingDate')" prop="loadingDate">
+          <el-date-picker clearable v-model="form.loadingDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.loadingDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="交货日期" prop="deliveryDate">
-          <el-date-picker clearable v-model="form.deliveryDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择交货日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.deliveryDate')" prop="deliveryDate">
+          <el-date-picker clearable v-model="form.deliveryDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.deliveryDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="运输计划日期" prop="transportPlanDate">
-          <el-date-picker clearable v-model="form.transportPlanDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择运输计划日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.transportPlanningDate')" prop="transportPlanDate">
+          <el-date-picker clearable v-model="form.transportPlanDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.transportPlanningDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="发货日期" prop="goodsIssueDate">
-          <el-date-picker clearable v-model="form.goodsIssueDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择发货日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.shippingDate')" prop="goodsIssueDate">
+          <el-date-picker clearable v-model="form.goodsIssueDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.shippingDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -126,6 +126,7 @@
 </template>
 
 <script setup name="DeliveryOrder" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listDeliveryOrder, getDeliveryOrder, delDeliveryOrder, addDeliveryOrder, updateDeliveryOrder } from '@/api/wms/deliveryOrder';
 import { DeliveryOrderVO, DeliveryOrderQuery, DeliveryOrderForm } from '@/api/wms/deliveryOrder/types';
 
@@ -184,20 +185,20 @@ const data = reactive<PageData<DeliveryOrderForm, DeliveryOrderQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    deliveryOrderNo: [{ required: true, message: '交货单号不能为空', trigger: 'blur' }],
-    customerNo: [{ required: true, message: '客户编号不能为空', trigger: 'blur' }],
-    recipient: [{ required: true, message: '售达方不能为空', trigger: 'blur' }],
-    salesOrg: [{ required: true, message: '销售组织不能为空', trigger: 'blur' }],
-    shippingPoint: [{ required: true, message: '收货点不能为空', trigger: 'blur' }],
-    shippingCondition: [{ required: true, message: '装运条件不能为空', trigger: 'blur' }],
-    docType: [{ required: true, message: '凭证类型不能为空', trigger: 'change' }],
-    pickingDate: [{ required: true, message: '拣配日期不能为空', trigger: 'blur' }],
-    loadingDate: [{ required: true, message: '装货日期不能为空', trigger: 'blur' }],
-    deliveryDate: [{ required: true, message: '交货日期不能为空', trigger: 'blur' }],
-    transportPlanDate: [{ required: true, message: '运输计划日期不能为空', trigger: 'blur' }],
-    goodsIssueDate: [{ required: true, message: '发货日期不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    deliveryOrderNo: [{ required: true, message: requiredFieldMessage('deliveryNumber'), trigger: 'blur' }],
+    customerNo: [{ required: true, message: requiredFieldMessage('customerNumber'), trigger: 'blur' }],
+    recipient: [{ required: true, message: requiredFieldMessage('soldToParty'), trigger: 'blur' }],
+    salesOrg: [{ required: true, message: requiredFieldMessage('salesOrganization'), trigger: 'blur' }],
+    shippingPoint: [{ required: true, message: requiredFieldMessage('receivingPoint'), trigger: 'blur' }],
+    shippingCondition: [{ required: true, message: requiredFieldMessage('shippingConditions'), trigger: 'blur' }],
+    docType: [{ required: true, message: requiredFieldMessage('documentType'), trigger: 'change' }],
+    pickingDate: [{ required: true, message: requiredFieldMessage('pickingDate'), trigger: 'blur' }],
+    loadingDate: [{ required: true, message: requiredFieldMessage('loadingDate'), trigger: 'blur' }],
+    deliveryDate: [{ required: true, message: requiredFieldMessage('deliveryDate'), trigger: 'blur' }],
+    transportPlanDate: [{ required: true, message: requiredFieldMessage('transportPlanningDate'), trigger: 'blur' }],
+    goodsIssueDate: [{ required: true, message: requiredFieldMessage('shippingDate'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }]
   }
 });
 
@@ -270,7 +271,7 @@ const submitForm = () => {
       } else {
         await addDeliveryOrder(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -280,9 +281,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: DeliveryOrderVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除STO交货单编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('stoDelivery', _ids)).finally(() => (loading.value = false));
   await delDeliveryOrder(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

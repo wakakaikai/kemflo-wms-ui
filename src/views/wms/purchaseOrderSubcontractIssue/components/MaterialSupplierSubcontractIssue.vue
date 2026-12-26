@@ -8,7 +8,7 @@
               <div class="header-title">物料 + 供应商发料</div>
               <div class="header-subtitle">先确定目标供应商，再从一般库存选择物料进行 541 转包发料</div>
             </div>
-            <el-button type="danger" plain @click="clearIssueList" :disabled="!hasPageData">清空</el-button>
+            <el-button type="danger" plain @click="clearIssueList" :disabled="!hasPageData">{{ $t('fields.clear') }}</el-button>
           </div>
         </template>
 
@@ -39,18 +39,18 @@
           <el-form :model="fixedIssueForm" label-width="auto">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="物料单" prop="mtsnr">
-                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" placeholder="请输入物料单" />
+                <el-form-item :label="$t('pages.materialDocument')" prop="mtsnr">
+                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.enter', { field: $t('pages.materialDocument') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="抬头文本" prop="bktxt">
-                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" placeholder="请输入抬头文本" />
+                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="过账日期" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" placeholder="请选择过账日期" />
+                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -75,7 +75,7 @@
               </div>
             </div>
             <div class="toolbar-actions">
-              <span class="row-count">共 {{ issueList.length }} 行</span>
+              <span class="row-count">{{ $t('pages.total') }} {{ issueList.length }} {{ $t('pages.rows') }}</span>
               <el-button type="primary" icon="Plus" :disabled="!hasSelectedSupplier" @click="addManualIssueRow">添加物料</el-button>
             </div>
           </div>
@@ -83,14 +83,14 @@
           <el-empty v-if="issueList.length === 0" :image-size="72" description="请先选择供应商，再添加发料物料" />
           <el-table v-else :data="issueList" border stripe style="width: 100%" max-height="420">
             <el-table-column type="index" width="50" align="center" />
-            <el-table-column label="物料编码" min-width="135">
+            <el-table-column :label="$t('fields.materialCode')" min-width="135">
               <template #default="scope">
                 <el-link type="primary" :underline="false" @click="openItemDialog(scope.row)">
                   {{ scope.row.materialCode || '选择物料' }}
                 </el-link>
               </template>
             </el-table-column>
-            <el-table-column label="物料描述" prop="materialDesc" show-overflow-tooltip min-width="160" />
+            <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" show-overflow-tooltip min-width="160" />
             <el-table-column label="库存来源" min-width="250">
               <template #default="scope">
                 <div class="inventory-source-cell">
@@ -103,7 +103,7 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column label="发料数量" align="center" min-width="200">
+            <el-table-column :label="$t('fields.issueQuantity')" align="center" min-width="200">
               <template #default="scope">
                 <div class="issue-qty-cell">
                   <el-input-number v-model="scope.row.issueQuantity" :min="0" :max="resolveIssueQuantityMax(scope.row)" :precision="3" size="small" controls-position="right" @change="handleIssueQuantityChange(scope.row)" />
@@ -111,7 +111,7 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column label="操作" width="80" align="center">
+            <el-table-column :label="$t('common.operations')" width="80" align="center">
               <template #default="scope">
                 <el-button type="danger" link icon="Delete" @click="removeFromIssueList(scope.$index)"></el-button>
               </template>
@@ -122,7 +122,7 @@
         <div class="submit-area">
           <div class="submit-summary">
             <span>供应商：{{ selectedSupplier.supplierCode || '未选择' }}</span>
-            <span>明细：{{ issueList.length }} 行</span>
+            <span>明细：{{ issueList.length }} {{ $t('pages.rows') }}</span>
           </div>
           <el-button :loading="buttonLoading" type="primary" size="large" @click="submitForm" :disabled="!hasSelectedSupplier || issueList.length === 0" v-hasPermi="['wms:purchaseOrder:subcontractIssue']"> 541 发料 </el-button>
         </div>
@@ -136,6 +136,7 @@
 </template>
 
 <script setup name="MaterialSupplierSubcontractIssue" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { subcontractIssue } from '@/api/wms/purchaseOrderSubcontractIssue';
 import HistoryInput from '@/components/HistoryInput/index.vue';
 import ItemDialog from '@/views/wms/item/components/itemDialog.vue';
@@ -219,7 +220,7 @@ const createEmptyIssueRow = () => ({
 
 const addManualIssueRow = () => {
   if (!hasSelectedSupplier.value) {
-    proxy?.$modal.msgWarning('请先选择发料供应商');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectTheMaterialSupplierFirst'));
     return;
   }
   issueList.value.push(createEmptyIssueRow());
@@ -227,7 +228,7 @@ const addManualIssueRow = () => {
 
 const openItemDialog = (row: any) => {
   if (!hasSelectedSupplier.value) {
-    proxy?.$modal.msgWarning('请先选择发料供应商');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectTheMaterialSupplierFirst'));
     return;
   }
   currentItemRow.value = row;
@@ -281,7 +282,7 @@ const supplierSelectCallBack = (record: any) => {
   const nextSupplierCode = String(record.supplierCode || '').trim();
   const nextSupplierName = String(record.supplierName || '').trim();
   if (!nextSupplierCode) {
-    proxy?.$modal.msgWarning('供应商代码不能为空');
+    proxy?.$modal.msgWarning(translateMessage('feedback.supplierCodeRequired'));
     return;
   }
 
@@ -311,11 +312,11 @@ const resolveIssueQuantityMax = (row: any) => {
 
 const openInventoryDialog = (index: number, row: any) => {
   if (!hasSelectedSupplier.value) {
-    proxy?.$modal.msgWarning('请先选择发料供应商');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectTheMaterialSupplierFirst'));
     return;
   }
   if (!String(row.materialCode || '').trim()) {
-    proxy?.$modal.msgWarning('请先选择物料');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectMaterialFirst'));
     return;
   }
   inventoryDialogIndex.value = index;

@@ -3,43 +3,43 @@
     <header class="library-header">
       <div class="header-copy">
         <span class="section-kicker">WMS PRINT STUDIO</span>
-        <h1>打印模板库</h1>
-        <p>统一设计标签、单据与连续纸版式，业务字段和样例数据由后台模板编码驱动。</p>
+        <h1>{{ $t('printTemplate.library') }}</h1>
+        <p>{{ $t('printTemplate.description') }}</p>
       </div>
       <div class="header-metrics">
         <div>
           <strong>{{ total }}</strong>
-          <span>模板总数</span>
+          <span>{{ $t('printTemplate.count') }}</span>
         </div>
         <i />
         <div>
           <strong>mm</strong>
-          <span>毫米级画布</span>
+          <span>{{ $t('printTemplate.canvas') }}</span>
         </div>
         <el-button type="primary" size="large" @click="openCreate">
           <el-icon><Plus /></el-icon>
-          新建模板
+          {{ $t('printTemplate.newTemplate') }}
         </el-button>
       </div>
     </header>
 
     <section class="filter-bar">
-      <el-input v-model="keyword" clearable placeholder="搜索模板名称或编码" class="search-input" @keyup.enter="handleSearch" @clear="handleSearch">
+      <el-input v-model="keyword" clearable :placeholder="$t('printTemplate.searchPlaceholder')" class="search-input" @keyup.enter="handleSearch" @clear="handleSearch">
         <template #prefix
           ><el-icon><Search /></el-icon
         ></template>
       </el-input>
-      <el-button type="primary" @click="handleSearch">查询</el-button>
+      <el-button type="primary" @click="handleSearch">{{ $t('fields.search') }}</el-button>
       <el-button @click="resetSearch"
-        ><el-icon><Refresh /></el-icon>重置</el-button
+        ><el-icon><Refresh /></el-icon>{{ $t('printTemplate.reset') }}</el-button
       >
       <span class="filter-spacer" />
       <el-radio-group v-model="viewMode" class="view-switch">
         <el-radio-button value="card"
-          ><el-icon><Grid /></el-icon><span>卡片</span></el-radio-button
+          ><el-icon><Grid /></el-icon><span>{{ $t('printTemplate.viewGrid') }}</span></el-radio-button
         >
         <el-radio-button value="table"
-          ><el-icon><List /></el-icon><span>列表</span></el-radio-button
+          ><el-icon><List /></el-icon><span>{{ $t('printTemplate.viewList') }}</span></el-radio-button
         >
       </el-radio-group>
     </section>
@@ -52,7 +52,7 @@
               <PrintTemplateThumb :row="row" />
               <span class="design-entry">
                 <el-icon><EditPen /></el-icon>
-                打开设计器
+                {{ $t('printTemplate.openDesigner') }}
               </span>
             </button>
             <div class="card-content">
@@ -68,123 +68,123 @@
                   <template #dropdown>
                     <el-dropdown-menu>
                       <el-dropdown-item command="copy"
-                        ><el-icon><CopyDocument /></el-icon>复制模板</el-dropdown-item
+                        ><el-icon><CopyDocument /></el-icon>{{ $t('printTemplate.copy') }}</el-dropdown-item
                       >
                       <el-dropdown-item command="delete" divided
-                        ><el-icon><Delete /></el-icon>删除模板</el-dropdown-item
+                        ><el-icon><Delete /></el-icon>{{ $t('printTemplate.delete') }}</el-dropdown-item
                       >
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>
               </div>
-              <p class="card-remark">{{ row.remark || '未填写模板说明' }}</p>
+              <p class="card-remark">{{ row.remark || $t('printTemplate.noRemark') }}</p>
               <div class="card-meta">
                 <span
-                  ><el-icon><Clock /></el-icon>{{ row.updateTime || '尚未保存' }}</span
+                  ><el-icon><Clock /></el-icon>{{ row.updateTime || $t('printTemplate.notSaved') }}</span
                 >
                 <span class="format-badge">JSON</span>
               </div>
             </div>
             <footer class="card-actions">
               <el-button text @click="preview(row)"
-                ><el-icon><View /></el-icon>预览</el-button
+                ><el-icon><View /></el-icon>{{ $t('printTemplate.preview') }}</el-button
               >
               <el-button text type="primary" @click="design(row)"
-                ><el-icon><EditPen /></el-icon>设计</el-button
+                ><el-icon><EditPen /></el-icon>{{ $t('printTemplate.design') }}</el-button
               >
             </footer>
           </article>
         </div>
-        <el-empty v-else-if="!loading" description="还没有打印模板">
-          <el-button type="primary" @click="openCreate">创建第一个模板</el-button>
+        <el-empty v-else-if="!loading" :description="$t('printTemplate.emptyList')">
+          <el-button type="primary" @click="openCreate">{{ $t('printTemplate.createFirst') }}</el-button>
         </el-empty>
       </template>
 
       <el-table v-else :data="rows" border stripe>
-        <el-table-column label="预览" width="116" align="center">
+        <el-table-column :label="$t('printTemplate.preview')" width="116" align="center">
           <template #default="{ row }"><PrintTemplateThumb class="table-thumb" :row="row" /></template>
         </el-table-column>
-        <el-table-column prop="templateName" label="模板名称" min-width="180" show-overflow-tooltip />
-        <el-table-column prop="templateCode" label="模板编码" min-width="170" show-overflow-tooltip>
+        <el-table-column prop="templateName" :label="$t('printTemplate.templateName')" min-width="180" show-overflow-tooltip />
+        <el-table-column prop="templateCode" :label="$t('fields.templateCode')" min-width="170" show-overflow-tooltip>
           <template #default="{ row }"
             ><code>{{ row.templateCode }}</code></template
           >
         </el-table-column>
-        <el-table-column prop="remark" label="说明" min-width="200" show-overflow-tooltip />
-        <el-table-column prop="updateTime" label="更新时间" width="180" align="center" />
-        <el-table-column label="操作" width="260" fixed="right" align="center">
+        <el-table-column prop="remark" :label="$t('printTemplate.remark')" min-width="200" show-overflow-tooltip />
+        <el-table-column prop="updateTime" :label="$t('common.updatedAt')" width="180" align="center" />
+        <el-table-column :label="$t('common.operations')" width="260" fixed="right" align="center">
           <template #default="{ row }">
-            <el-button link @click="preview(row)">预览</el-button>
-            <el-button link type="primary" @click="design(row)">设计</el-button>
-            <el-button link @click="openCopy(row)">复制</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button link @click="preview(row)">{{ $t('printTemplate.preview') }}</el-button>
+            <el-button link type="primary" @click="design(row)">{{ $t('printTemplate.design') }}</el-button>
+            <el-button link @click="openCopy(row)">{{ $t('fields.copy') }}</el-button>
+            <el-button link type="danger" @click="remove(row)">{{ $t('common.delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
     </main>
 
     <footer class="pagination-bar">
-      <span>共 {{ total }} 条</span>
+      <span>{{ $t('printTemplate.totalItems', { total }) }}</span>
       <el-pagination v-model:current-page="query.pageNum" v-model:page-size="query.pageSize" :page-sizes="[8, 16, 32, 64]" layout="sizes, prev, pager, next, jumper" :total="total" @size-change="loadList" @current-change="loadList" />
     </footer>
 
-    <el-dialog v-model="createVisible" title="新建打印模板" width="520px" append-to-body @closed="createFormRef?.resetFields()">
+    <el-dialog v-model="createVisible" :title="$t('printTemplate.createDialogTitle')" width="520px" append-to-body @closed="createFormRef?.resetFields()">
       <el-form ref="createFormRef" :model="createForm" :rules="formRules" label-position="top">
         <div class="dialog-grid">
-          <el-form-item label="模板编码" prop="templateCode">
-            <el-input v-model="createForm.templateCode" placeholder="例如：work_order_label" />
+          <el-form-item :label="$t('fields.templateCode')" prop="templateCode">
+            <el-input v-model="createForm.templateCode" :placeholder="$t('printTemplate.createCodePh')" />
           </el-form-item>
-          <el-form-item label="模板名称" prop="templateName">
-            <el-input v-model="createForm.templateName" placeholder="例如：工单流转标签" />
+          <el-form-item :label="$t('printTemplate.templateName')" prop="templateName">
+            <el-input v-model="createForm.templateName" :placeholder="$t('printTemplate.createNamePh')" />
           </el-form-item>
         </div>
-        <el-form-item label="纸张">
+        <el-form-item :label="$t('printTemplate.paper')">
           <el-radio-group v-model="createForm.paperSize" class="paper-selector">
-            <el-radio-button value="A4">A4 单据</el-radio-button>
-            <el-radio-button value="LABEL_80X60">80×60 标签</el-radio-button>
-            <el-radio-button value="LABEL_60X40">60×40 标签</el-radio-button>
-            <el-radio-button value="THERMAL_80">80mm 连续纸</el-radio-button>
+            <el-radio-button value="A4">{{ $t('printTemplate.a4') }}</el-radio-button>
+            <el-radio-button value="LABEL_80X60">{{ $t('printTemplate.largeLabel') }}</el-radio-button>
+            <el-radio-button value="LABEL_60X40">{{ $t('printTemplate.smallLabel') }}</el-radio-button>
+            <el-radio-button value="THERMAL_80">{{ $t('printTemplate.roll') }}</el-radio-button>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="模板说明">
-          <el-input v-model="createForm.remark" type="textarea" :rows="3" placeholder="说明模板用途，方便后续检索" />
+        <el-form-item :label="$t('printTemplate.templateRemark')">
+          <el-input v-model="createForm.remark" type="textarea" :rows="3" :placeholder="$t('printTemplate.remarkPh')" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="createVisible = false">取消</el-button>
-        <el-button type="primary" :loading="submitting" @click="submitCreate">创建并进入设计器</el-button>
+        <el-button @click="createVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="submitting" @click="submitCreate">{{ $t('printTemplate.createAndDesign') }}</el-button>
       </template>
     </el-dialog>
 
-    <el-dialog v-model="copyVisible" title="复制打印模板" width="480px" append-to-body @closed="copyFormRef?.resetFields()">
+    <el-dialog v-model="copyVisible" :title="$t('printTemplate.copyDialogTitle')" width="480px" append-to-body @closed="copyFormRef?.resetFields()">
       <el-form ref="copyFormRef" :model="copyForm" :rules="copyRules" label-position="top">
-        <el-form-item label="新模板编码" prop="templateCode"><el-input v-model="copyForm.templateCode" /></el-form-item>
-        <el-form-item label="新模板名称" prop="templateName"><el-input v-model="copyForm.templateName" /></el-form-item>
+        <el-form-item :label="$t('printTemplate.copyCodePh')" prop="templateCode"><el-input v-model="copyForm.templateCode" /></el-form-item>
+        <el-form-item :label="$t('printTemplate.copyNamePh')" prop="templateName"><el-input v-model="copyForm.templateName" /></el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="copyVisible = false">取消</el-button>
-        <el-button type="primary" :loading="submitting" @click="submitCopy">创建副本</el-button>
+        <el-button @click="copyVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="submitting" @click="submitCopy">{{ $t('printTemplate.copyConfirm') }}</el-button>
       </template>
     </el-dialog>
 
-    <el-dialog v-model="previewVisible" :title="previewRow?.templateName || '打印预览'" width="min(1160px, 96vw)" top="3vh" append-to-body destroy-on-close>
+    <el-dialog v-model="previewVisible" :title="previewRow?.templateName || $t('printTemplate.printPreview')" width="min(1160px, 96vw)" top="3vh" append-to-body destroy-on-close>
       <div class="preview-info">
         <span>{{ previewRow?.templateCode }}</span>
-        <span>{{ previewPages }} 页</span>
-        <span>{{ previewData.length ? '后台样例数据' : '空数据预览' }}</span>
+        <span>{{ $t('printTemplate.pageCount', { count: previewPages }) }}</span>
+        <span>{{ previewData.length ? $t('printTemplate.sample') : $t('printTemplate.blank') }}</span>
       </div>
       <div v-loading="previewLoading" class="preview-panel">
         <PrintTemplatePreview v-if="previewTemplate" ref="previewRef" :template="previewTemplate" :print-data="previewData" @rendered="previewPages = $event" />
-        <el-empty v-else-if="!previewLoading" description="该模板暂无可预览内容" />
+        <el-empty v-else-if="!previewLoading" :description="$t('printTemplate.noPreview')" />
       </div>
       <template #footer>
-        <el-button @click="previewVisible = false">关闭</el-button>
+        <el-button @click="previewVisible = false">{{ $t('common.close') }}</el-button>
         <el-button :disabled="!previewTemplate" @click="previewRef?.print()"
-          ><el-icon><Printer /></el-icon>打印</el-button
+          ><el-icon><Printer /></el-icon>{{ $t('printTemplate.print') }}</el-button
         >
         <el-button type="primary" :disabled="!previewRow" @click="previewRow && design(previewRow)">
           <el-icon><EditPen /></el-icon>
-          进入设计器
+          {{ $t('printTemplate.enterDesigner') }}
         </el-button>
       </template>
     </el-dialog>
@@ -192,6 +192,8 @@
 </template>
 
 <script setup lang="ts" name="PrintTemplateIndex">
+import { useI18n } from 'vue-i18n';
+import { requiredFieldMessage, translateMessage, validationMessage } from '@/utils/i18n';
 import { onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus';
@@ -204,6 +206,8 @@ import { HttpStatus } from '@/enums/RespEnum';
 import { parseSampleRows, parseTemplateContent } from './model';
 import PrintTemplateThumb from './components/PrintTemplateThumb.vue';
 import PrintTemplatePreview from './components/PrintTemplatePreview.vue';
+
+const { t } = useI18n();
 
 const router = useRouter();
 const rows = ref<PrintTemplateVo[]>([]);
@@ -228,10 +232,10 @@ const copyForm = reactive({ templateCode: '', templateName: '' });
 const copySource = ref<PrintTemplateVo | null>(null);
 const formRules: FormRules = {
   templateCode: [
-    { required: true, message: '请输入模板编码', trigger: 'blur' },
-    { pattern: /^[A-Za-z0-9_-]+$/, message: '仅支持字母、数字、下划线和短横线', trigger: 'blur' }
+    { required: true, message: requiredFieldMessage('templateCode', 'enter'), trigger: 'blur' },
+    { pattern: /^[A-Za-z0-9_-]+$/, message: validationMessage('validation.useOnlyLettersDigitsUnderscores'), trigger: 'blur' }
   ],
-  templateName: [{ required: true, message: '请输入模板名称', trigger: 'blur' }]
+  templateName: [{ required: true, message: validationMessage('validation.enterTemplateName'), trigger: 'blur' }]
 };
 const copyRules: FormRules = formRules;
 
@@ -251,13 +255,13 @@ async function loadList() {
       pageNum: query.pageNum,
       pageSize: query.pageSize
     });
-    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || '查询失败');
+    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || t('printTemplate.queryFailed'));
     rows.value = result.rows ?? [];
     total.value = result.total ?? 0;
   } catch (error) {
     rows.value = [];
     total.value = 0;
-    ElMessage.error(error instanceof Error ? error.message : '打印模板加载失败');
+    ElMessage.error(error instanceof Error ? error.message : t('printTemplate.loadFailed'));
   } finally {
     loading.value = false;
   }
@@ -316,14 +320,14 @@ async function submitCreate() {
       sampleData: '[]'
     };
     const result = await savePrintTemplate(vo);
-    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || '创建失败');
+    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || t('printTemplate.createFailed'));
     createVisible.value = false;
     await router.push({
       path: '/wms/print-template/designer',
       query: { code: vo.templateCode, name: vo.templateName, create: '1' }
     });
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : '模板创建失败');
+    ElMessage.error(error instanceof Error ? error.message : t('printTemplate.templateCreationFailed'));
   } finally {
     submitting.value = false;
   }
@@ -332,7 +336,7 @@ async function submitCreate() {
 function openCopy(row: PrintTemplateVo) {
   copySource.value = row;
   copyForm.templateCode = `${row.templateCode || 'template'}_copy`;
-  copyForm.templateName = `${row.templateName || row.templateCode || '模板'} - 副本`;
+  copyForm.templateName = `${row.templateName || row.templateCode || t('printTemplate.template')} - ${t('printTemplate.copyNameSuffix')}`;
   copyVisible.value = true;
 }
 
@@ -341,7 +345,7 @@ async function submitCopy() {
   submitting.value = true;
   try {
     const detail = await getPrintTemplate(copySource.value.templateCode);
-    if (detail.code !== HttpStatus.SUCCESS || detail.data == null) throw new Error(detail.msg || '源模板读取失败');
+    if (detail.code !== HttpStatus.SUCCESS || detail.data == null) throw new Error(detail.msg || t('printTemplate.sourceFailed'));
     const source = (printTemplateAdapter.mapDetailPayload(detail.data) ?? detail.data) as PrintTemplateVo;
     const vo: PrintTemplateVo = {
       ...source,
@@ -350,12 +354,12 @@ async function submitCopy() {
       templateName: copyForm.templateName.trim()
     };
     const result = await savePrintTemplate(vo);
-    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || '复制失败');
+    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || t('printTemplate.copyFailed'));
     copyVisible.value = false;
-    ElMessage.success('模板副本已创建');
+    ElMessage.success(translateMessage('feedback.templateCopyCreated'));
     await loadList();
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : '模板复制失败');
+    ElMessage.error(error instanceof Error ? error.message : t('printTemplate.templateCopyFailed'));
   } finally {
     submitting.value = false;
   }
@@ -371,12 +375,12 @@ async function preview(row: PrintTemplateVo) {
   previewPages.value = 0;
   try {
     const [detailResult, sampleResult] = await Promise.all([getPrintTemplate(row.templateCode), getPrintSampleData(row.templateCode).catch(() => null)]);
-    if (detailResult.code !== HttpStatus.SUCCESS || detailResult.data == null) throw new Error('模板详情加载失败');
+    if (detailResult.code !== HttpStatus.SUCCESS || detailResult.data == null) throw new Error(t('printTemplate.detailFailed'));
     const detail = (printTemplateAdapter.mapDetailPayload(detailResult.data) ?? detailResult.data) as PrintTemplateVo;
     previewTemplate.value = parseTemplateContent(detail.templateContent);
     if (sampleResult?.code === HttpStatus.SUCCESS) previewData.value = parseSampleRows(sampleResult.data);
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : '预览加载失败');
+    ElMessage.error(error instanceof Error ? error.message : t('printTemplate.previewFailed'));
   } finally {
     previewLoading.value = false;
   }
@@ -384,19 +388,19 @@ async function preview(row: PrintTemplateVo) {
 
 async function remove(row: PrintTemplateVo) {
   try {
-    await ElMessageBox.confirm(`删除模板“${row.templateName || row.templateCode}”？删除后无法恢复。`, '删除模板', {
+    await ElMessageBox.confirm(t('printTemplate.confirmDelete', { name: row.templateName || row.templateCode }), t('printTemplate.delete'), {
       type: 'warning',
-      confirmButtonText: '删除',
-      cancelButtonText: '取消'
+      confirmButtonText: translateMessage('common.delete'),
+      cancelButtonText: translateMessage('common.cancel')
     });
     const result = await delPrintTemplate(row.id ?? row.templateCode ?? '');
-    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || '删除失败');
-    ElMessage.success('模板已删除');
+    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || t('printTemplate.deleteFailed'));
+    ElMessage.success(translateMessage('feedback.templateDeleted'));
     if (rows.value.length === 1 && query.pageNum > 1) query.pageNum -= 1;
     await loadList();
   } catch (error) {
     if (error === 'cancel' || error === 'close') return;
-    ElMessage.error(error instanceof Error ? error.message : '删除失败');
+    ElMessage.error(error instanceof Error ? error.message : t('printTemplate.deleteFailed'));
   }
 }
 

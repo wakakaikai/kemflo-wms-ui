@@ -4,48 +4,48 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="客户代码" prop="kunnr">
-              <el-input v-model="queryParams.kunnr" placeholder="请输入客户代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerCode')" prop="kunnr">
+              <el-input v-model="queryParams.kunnr" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="名称" prop="name">
-              <el-input v-model="queryParams.name" placeholder="请输入名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.name')" prop="name">
+              <el-input v-model="queryParams.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="公司" prop="bukrs">
-              <el-input v-model="queryParams.bukrs" placeholder="请输入公司" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.company')" prop="bukrs">
+              <el-input v-model="queryParams.bukrs" :placeholder="$t('common.enter', { field: $t('fields.company') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="地址" prop="address">
-              <el-input v-model="queryParams.address" placeholder="请输入地址" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.address')" prop="address">
+              <el-input v-model="queryParams.address" :placeholder="$t('common.enter', { field: $t('fields.address') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="科目" prop="akont">
-              <el-input v-model="queryParams.akont" placeholder="请输入科目" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.account')" prop="akont">
+              <el-input v-model="queryParams.akont" :placeholder="$t('common.enter', { field: $t('fields.account') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="付款条件" prop="zterm">
-              <el-input v-model="queryParams.zterm" placeholder="请输入付款条件" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.paymentTerms')" prop="zterm">
+              <el-input v-model="queryParams.zterm" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="销售地区" prop="bzirk">
-              <el-input v-model="queryParams.bzirk" placeholder="请输入销售地区" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.salesRegion')" prop="bzirk">
+              <el-input v-model="queryParams.bzirk" :placeholder="$t('common.enter', { field: $t('fields.salesRegion') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="客户组" prop="kdgrp">
-              <el-input v-model="queryParams.kdgrp" placeholder="请输入客户组" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerGroup')" prop="kdgrp">
+              <el-input v-model="queryParams.kdgrp" :placeholder="$t('common.enter', { field: $t('fields.customerGroup') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="币别" prop="waers">
-              <el-input v-model="queryParams.waers" placeholder="请输入币别" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.currency')" prop="waers">
+              <el-input v-model="queryParams.waers" :placeholder="$t('common.enter', { field: $t('fields.currency') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="贸易条件1" prop="inco1">
-              <el-input v-model="queryParams.inco1" placeholder="请输入贸易条件1" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.tradeTerms1')" prop="inco1">
+              <el-input v-model="queryParams.inco1" :placeholder="$t('common.enter', { field: $t('fields.tradeTerms1') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="付款条件2" prop="inco2">
-              <el-input v-model="queryParams.inco2" placeholder="请输入付款条件2" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.paymentTerms2')" prop="inco2">
+              <el-input v-model="queryParams.inco2" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms2') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="账户分配组" prop="ktgrd">
-              <el-input v-model="queryParams.ktgrd" placeholder="请输入账户分配组" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.accountAssignmentGroup')" prop="ktgrd">
+              <el-input v-model="queryParams.ktgrd" :placeholder="$t('common.enter', { field: $t('fields.accountAssignmentGroup') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="税分类" prop="taxkd">
-              <el-input v-model="queryParams.taxkd" placeholder="请输入税分类" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.taxClassification')" prop="taxkd">
+              <el-input v-model="queryParams.taxkd" :placeholder="$t('common.enter', { field: $t('fields.taxClassification') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -56,16 +56,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @query-table="getList"></right-toolbar>
         </el-row>
@@ -73,30 +73,30 @@
 
       <el-table :key="tableKey" v-loading="loading" :data="customerProfileList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" label="公司" align="left" prop="bukrs" />
-        <el-table-column v-if="columns[1].visible" label="客户代码" width="100" align="center" prop="kunnr" />
-        <el-table-column v-if="columns[2].visible" label="名称" width="240" align="left" prop="name" fixed />
-        <el-table-column v-if="columns[3].visible" label="地址" width="260" align="left" prop="address" />
-        <el-table-column v-if="columns[4].visible" label="国家" align="left" prop="country" />
-        <el-table-column v-if="columns[5].visible" label="城市" align="left" prop="city" />
-        <el-table-column v-if="columns[6].visible" label="语言" align="left" prop="language" />
-        <el-table-column v-if="columns[7].visible" label="电话号码" width="150" align="left" prop="telNumber" />
-        <el-table-column v-if="columns[8].visible" label="邮箱地址" width="200" align="left" prop="smtpAddr" />
-        <el-table-column v-if="columns[9].visible" label="科目" width="120" align="left" prop="akont" />
-        <el-table-column v-if="columns[10].visible" label="付款条件" align="left" prop="zterm" />
-        <el-table-column v-if="columns[11].visible" label="销售地区" align="left" prop="bzirk" />
-        <el-table-column v-if="columns[12].visible" label="客户组" align="left" prop="kdgrp" />
-        <el-table-column v-if="columns[13].visible" label="币别" align="left" prop="waers" />
-        <el-table-column v-if="columns[14].visible" label="贸易条件1" width="100" align="left" prop="inco1" />
-        <el-table-column v-if="columns[15].visible" label="付款条件2" width="100" align="left" prop="inco2" />
-        <el-table-column v-if="columns[16].visible" label="账户分配组" width="100" align="left" prop="ktgrd" />
-        <el-table-column v-if="columns[17].visible" label="税分类" align="left" prop="taxkd" />
-        <el-table-column label="操作" align="left" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.company')" align="left" prop="bukrs" />
+        <el-table-column v-if="columns[1].visible" :label="$t('fields.customerCode')" width="100" align="center" prop="kunnr" />
+        <el-table-column v-if="columns[2].visible" :label="$t('fields.name')" width="240" align="left" prop="name" fixed />
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.address')" width="260" align="left" prop="address" />
+        <el-table-column v-if="columns[4].visible" :label="$t('fields.country')" align="left" prop="country" />
+        <el-table-column v-if="columns[5].visible" :label="$t('fields.city')" align="left" prop="city" />
+        <el-table-column v-if="columns[6].visible" :label="$t('fields.language')" align="left" prop="language" />
+        <el-table-column v-if="columns[7].visible" :label="$t('fields.phoneNumber')" width="150" align="left" prop="telNumber" />
+        <el-table-column v-if="columns[8].visible" :label="$t('fields.emailAddress')" width="200" align="left" prop="smtpAddr" />
+        <el-table-column v-if="columns[9].visible" :label="$t('fields.account')" width="120" align="left" prop="akont" />
+        <el-table-column v-if="columns[10].visible" :label="$t('fields.paymentTerms')" align="left" prop="zterm" />
+        <el-table-column v-if="columns[11].visible" :label="$t('fields.salesRegion')" align="left" prop="bzirk" />
+        <el-table-column v-if="columns[12].visible" :label="$t('fields.customerGroup')" align="left" prop="kdgrp" />
+        <el-table-column v-if="columns[13].visible" :label="$t('fields.currency')" align="left" prop="waers" />
+        <el-table-column v-if="columns[14].visible" :label="$t('fields.tradeTerms1')" width="100" align="left" prop="inco1" />
+        <el-table-column v-if="columns[15].visible" :label="$t('fields.paymentTerms2')" width="100" align="left" prop="inco2" />
+        <el-table-column v-if="columns[16].visible" :label="$t('fields.accountAssignmentGroup')" width="100" align="left" prop="ktgrd" />
+        <el-table-column v-if="columns[17].visible" :label="$t('fields.taxClassification')" align="left" prop="taxkd" />
+        <el-table-column :label="$t('common.operations')" align="left" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['wms:customerProfile:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['wms:customerProfile:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -106,67 +106,67 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改客户档案对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="600px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="600px" append-to-body>
       <el-form ref="customerProfileFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="公司" prop="bukrs">
-          <el-input v-model="form.bukrs" placeholder="请输入公司" />
+        <el-form-item :label="$t('fields.company')" prop="bukrs">
+          <el-input v-model="form.bukrs" :placeholder="$t('common.enter', { field: $t('fields.company') })" />
         </el-form-item>
-        <el-form-item label="客户代码" prop="kunnr">
-          <el-input v-model="form.kunnr" placeholder="请输入客户代码" />
+        <el-form-item :label="$t('fields.customerCode')" prop="kunnr">
+          <el-input v-model="form.kunnr" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" />
         </el-form-item>
-        <el-form-item label="名称" prop="name">
-          <el-input v-model="form.name" placeholder="请输入名称" />
+        <el-form-item :label="$t('fields.name')" prop="name">
+          <el-input v-model="form.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" />
         </el-form-item>
-        <el-form-item label="地址" prop="address">
-          <el-input v-model="form.address" placeholder="请输入地址" />
+        <el-form-item :label="$t('fields.address')" prop="address">
+          <el-input v-model="form.address" :placeholder="$t('common.enter', { field: $t('fields.address') })" />
         </el-form-item>
-        <el-form-item label="国家" prop="country">
-          <el-input v-model="form.country" placeholder="请输入国家" />
+        <el-form-item :label="$t('fields.country')" prop="country">
+          <el-input v-model="form.country" :placeholder="$t('common.enter', { field: $t('fields.country') })" />
         </el-form-item>
-        <el-form-item label="城市" prop="city">
-          <el-input v-model="form.city" placeholder="请输入城市" />
+        <el-form-item :label="$t('fields.city')" prop="city">
+          <el-input v-model="form.city" :placeholder="$t('common.enter', { field: $t('fields.city') })" />
         </el-form-item>
-        <el-form-item label="语言" prop="language">
-          <el-input v-model="form.language" placeholder="请输入语言" />
+        <el-form-item :label="$t('fields.language')" prop="language">
+          <el-input v-model="form.language" :placeholder="$t('common.enter', { field: $t('fields.language') })" />
         </el-form-item>
-        <el-form-item label="电话号码" prop="telNumber">
-          <el-input v-model="form.telNumber" placeholder="请输入电话号码" />
+        <el-form-item :label="$t('fields.phoneNumber')" prop="telNumber">
+          <el-input v-model="form.telNumber" :placeholder="$t('common.enter', { field: $t('fields.phoneNumber') })" />
         </el-form-item>
-        <el-form-item label="邮箱地址" prop="smtpAddr">
-          <el-input v-model="form.smtpAddr" placeholder="请输入邮箱地址" />
+        <el-form-item :label="$t('fields.emailAddress')" prop="smtpAddr">
+          <el-input v-model="form.smtpAddr" :placeholder="$t('common.enter', { field: $t('fields.emailAddress') })" />
         </el-form-item>
-        <el-form-item label="科目" prop="akont">
-          <el-input v-model="form.akont" placeholder="请输入科目" />
+        <el-form-item :label="$t('fields.account')" prop="akont">
+          <el-input v-model="form.akont" :placeholder="$t('common.enter', { field: $t('fields.account') })" />
         </el-form-item>
-        <el-form-item label="付款条件" prop="zterm">
-          <el-input v-model="form.zterm" placeholder="请输入付款条件" />
+        <el-form-item :label="$t('fields.paymentTerms')" prop="zterm">
+          <el-input v-model="form.zterm" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms') })" />
         </el-form-item>
-        <el-form-item label="销售地区" prop="bzirk">
-          <el-input v-model="form.bzirk" placeholder="请输入销售地区" />
+        <el-form-item :label="$t('fields.salesRegion')" prop="bzirk">
+          <el-input v-model="form.bzirk" :placeholder="$t('common.enter', { field: $t('fields.salesRegion') })" />
         </el-form-item>
-        <el-form-item label="客户组" prop="kdgrp">
-          <el-input v-model="form.kdgrp" placeholder="请输入客户组" />
+        <el-form-item :label="$t('fields.customerGroup')" prop="kdgrp">
+          <el-input v-model="form.kdgrp" :placeholder="$t('common.enter', { field: $t('fields.customerGroup') })" />
         </el-form-item>
-        <el-form-item label="币别" prop="waers">
-          <el-input v-model="form.waers" placeholder="请输入币别" />
+        <el-form-item :label="$t('fields.currency')" prop="waers">
+          <el-input v-model="form.waers" :placeholder="$t('common.enter', { field: $t('fields.currency') })" />
         </el-form-item>
-        <el-form-item label="贸易条件1" prop="inco1">
-          <el-input v-model="form.inco1" placeholder="请输入贸易条件1" />
+        <el-form-item :label="$t('fields.tradeTerms1')" prop="inco1">
+          <el-input v-model="form.inco1" :placeholder="$t('common.enter', { field: $t('fields.tradeTerms1') })" />
         </el-form-item>
-        <el-form-item label="付款条件2" prop="inco2">
-          <el-input v-model="form.inco2" placeholder="请输入付款条件2" />
+        <el-form-item :label="$t('fields.paymentTerms2')" prop="inco2">
+          <el-input v-model="form.inco2" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms2') })" />
         </el-form-item>
-        <el-form-item label="账户分配组" prop="ktgrd">
-          <el-input v-model="form.ktgrd" placeholder="请输入账户分配组" />
+        <el-form-item :label="$t('fields.accountAssignmentGroup')" prop="ktgrd">
+          <el-input v-model="form.ktgrd" :placeholder="$t('common.enter', { field: $t('fields.accountAssignmentGroup') })" />
         </el-form-item>
-        <el-form-item label="税分类" prop="taxkd">
-          <el-input v-model="form.taxkd" placeholder="请输入税分类" />
+        <el-form-item :label="$t('fields.taxClassification')" prop="taxkd">
+          <el-input v-model="form.taxkd" :placeholder="$t('common.enter', { field: $t('fields.taxClassification') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -174,6 +174,7 @@
 </template>
 
 <script setup name="CustomerProfile" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCustomerProfile, getCustomerProfile, delCustomerProfile, addCustomerProfile, updateCustomerProfile } from '@/api/wms/customerProfile';
 import { CustomerProfileVO, CustomerProfileQuery, CustomerProfileForm } from '@/api/wms/customerProfile/types';
 import { ref } from 'vue';
@@ -277,26 +278,26 @@ const data = reactive<PageData<CustomerProfileForm, CustomerProfileQuery>>({
     params: {}
   },
   rules: {
-    bukrs: [{ required: true, message: '公司不能为空', trigger: 'blur' }],
-    kunnr: [{ required: true, message: '客户代码不能为空', trigger: 'blur' }],
-    name: [{ required: true, message: '名称不能为空', trigger: 'blur' }]
-    // address: [{ required: true, message: '地址不能为空', trigger: 'blur' }],
-    // country: [{ required: true, message: '国家不能为空', trigger: 'blur' }],
-    // city: [{ required: true, message: '城市不能为空', trigger: 'blur' }],
-    // language: [{ required: true, message: '语言不能为空', trigger: 'blur' }],
-    // telNumber: [{ required: true, message: '电话号码不能为空', trigger: 'blur' }],
-    // smtpAddr: [{ required: true, message: '邮箱地址不能为空', trigger: 'blur' }],
-    // akont: [{ required: true, message: '科目不能为空', trigger: 'blur' }],
-    // zterm: [{ required: true, message: '付款条件不能为空', trigger: 'blur' }],
-    // loevm: [{ required: true, message: '删除标识不能为空', trigger: 'blur' }],
-    // bzirk: [{ required: true, message: '销售地区不能为空', trigger: 'blur' }],
-    // kdgrp: [{ required: true, message: '客户组不能为空', trigger: 'blur' }],
-    // waers: [{ required: true, message: '币别不能为空', trigger: 'blur' }],
-    // inco1: [{ required: true, message: '贸易条件1不能为空', trigger: 'blur' }],
-    // inco2: [{ required: true, message: '付款条件2不能为空', trigger: 'blur' }],
-    // ktgrd: [{ required: true, message: '账户分配组不能为空', trigger: 'blur' }],
-    // taxkd: [{ required: true, message: '税分类不能为空', trigger: 'blur' }],
-    // flag: [{ required: true, message: '标记不能为空', trigger: 'blur' }]
+    bukrs: [{ required: true, message: requiredFieldMessage('company'), trigger: 'blur' }],
+    kunnr: [{ required: true, message: requiredFieldMessage('customerCode'), trigger: 'blur' }],
+    name: [{ required: true, message: requiredFieldMessage('name'), trigger: 'blur' }]
+    // address: [{ required: true, message: requiredFieldMessage('address'), trigger: 'blur' }],
+    // country: [{ required: true, message: requiredFieldMessage('country'), trigger: 'blur' }],
+    // city: [{ required: true, message: requiredFieldMessage('city'), trigger: 'blur' }],
+    // language: [{ required: true, message: requiredFieldMessage('language'), trigger: 'blur' }],
+    // telNumber: [{ required: true, message: requiredFieldMessage('phoneNumber'), trigger: 'blur' }],
+    // smtpAddr: [{ required: true, message: requiredFieldMessage('emailAddress'), trigger: 'blur' }],
+    // akont: [{ required: true, message: requiredFieldMessage('account'), trigger: 'blur' }],
+    // zterm: [{ required: true, message: requiredFieldMessage('paymentTerms'), trigger: 'blur' }],
+    // loevm: [{ required: true, message: requiredFieldMessage('deletionFlag'), trigger: 'blur' }],
+    // bzirk: [{ required: true, message: requiredFieldMessage('salesRegion'), trigger: 'blur' }],
+    // kdgrp: [{ required: true, message: requiredFieldMessage('customerGroup'), trigger: 'blur' }],
+    // waers: [{ required: true, message: requiredFieldMessage('currency'), trigger: 'blur' }],
+    // inco1: [{ required: true, message: requiredFieldMessage('tradeTerms1'), trigger: 'blur' }],
+    // inco2: [{ required: true, message: requiredFieldMessage('paymentTerms2'), trigger: 'blur' }],
+    // ktgrd: [{ required: true, message: requiredFieldMessage('accountAssignmentGroup'), trigger: 'blur' }],
+    // taxkd: [{ required: true, message: requiredFieldMessage('taxClassification'), trigger: 'blur' }],
+    // flag: [{ required: true, message: requiredFieldMessage('flag'), trigger: 'blur' }]
   }
 });
 
@@ -369,7 +370,7 @@ const submitForm = () => {
       } else {
         await addCustomerProfile(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -379,9 +380,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: CustomerProfileVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除客户档案编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('customerRecord', _ids)).finally(() => (loading.value = false));
   await delCustomerProfile(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

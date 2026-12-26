@@ -4,7 +4,7 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:packingDetailSn:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:packingDetailSn:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -12,10 +12,10 @@
 
       <el-table v-loading="loading" :data="packingDetailSnList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="工单号" align="center" prop="workOrderNo" />
-        <el-table-column label="条码" align="center" prop="sn" />
-        <el-table-column label="数量" align="center" prop="qty" />
-        <el-table-column label="生产日期" align="center" prop="productDate" width="180" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('fields.barcode')" align="center" prop="sn" />
+        <el-table-column :label="$t('fields.quantity')" align="center" prop="qty" />
+        <el-table-column :label="$t('fields.productionDate')" align="center" prop="productDate" width="180" />
       </el-table>
 
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />

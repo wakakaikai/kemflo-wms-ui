@@ -5,17 +5,17 @@
       <el-card>
         <template #header>
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
-            <el-form-item label="产品料号" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请输入产品料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.productItemNumber')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.productItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </template>
@@ -28,10 +28,10 @@
               </el-radio>
             </template>
           </el-table-column>
-          <el-table-column label="工单号" align="center" width="130" prop="workOrderNo" />
-          <el-table-column label="产品料号" align="center" width="150" prop="item" />
-          <el-table-column label="产品描述" align="left" prop="itemDesc" />
-          <el-table-column label="计划数量" align="center" width="130" prop="plannedQty" />
+          <el-table-column :label="$t('fields.workOrderNumber')" align="center" width="130" prop="workOrderNo" />
+          <el-table-column :label="$t('fields.productItemNumber')" align="center" width="150" prop="item" />
+          <el-table-column :label="$t('fields.productDescription')" align="left" prop="itemDesc" />
+          <el-table-column :label="$t('fields.plannedQuantity')" align="center" width="130" prop="plannedQty" />
 <!--          <el-table-column label="已交货数量" align="center" width="130" prop="deliveredQty" />-->
           <!--          <el-table-column label="已打包数量" align="center" width="130" prop="waitStockQty" />-->
         </el-table>
@@ -39,8 +39,8 @@
         <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getWorkOrderList" />
       </el-card>
       <template #footer>
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" :disabled="!selectedWorkOrder" @click="confirmWorkOrder">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" :disabled="!selectedWorkOrder" @click="confirmWorkOrder">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
 
@@ -49,7 +49,7 @@
       <el-form ref="recordFormRef" :model="form" :rules="rules" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item label="产品料号">
+            <el-form-item :label="$t('fields.productItemNumber')">
               <el-text> {{ form.item }}</el-text>
             </el-form-item>
           </el-col>
@@ -60,7 +60,7 @@
           </el-col>
 
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item label="需求数量">
+            <el-form-item :label="$t('fields.requiredQuantity')">
               <el-text> {{ form.plannedQty }}</el-text>
             </el-form-item>
           </el-col>
@@ -75,8 +75,8 @@
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item label="打包数量" prop="packingQty" style="width: 100%">
-              <el-input-number ref="packingQtyRef" v-model="form.packingQty" :min="1" :precision="0" placeholder="请输入数量" />
+            <el-form-item :label="$t('fields.packingQuantity')" prop="packingQty" style="width: 100%">
+              <el-input-number ref="packingQtyRef" v-model="form.packingQty" :min="1" :precision="0" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
               <div class="el-form-item__tip">最大可入库数量: {{ getMaxInboundQty }}</div>
             </el-form-item>
           </el-col>
@@ -84,14 +84,15 @@
       </el-form>
 
       <template #footer>
-        <el-button @click="inboundDialogVisible = false">取 消</el-button>
-        <el-button type="primary" @click="submitForm">提 交</el-button>
+        <el-button @click="inboundDialogVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.submit') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="WorkOrderDialog" lang="ts">
+import { validationMessage } from '@/utils/i18n';
 import { onMounted, reactive, ref } from 'vue';
 import { listWorkOrder } from '@/api/wms/workOrder';
 import { WorkOrderForm, WorkOrderQuery } from '@/api/wms/workOrder/types';
@@ -138,7 +139,7 @@ const data = reactive<PageData<WorkOrderForm, WorkOrderQuery>>({
   },
   rules: {
     packingQty: [
-      { required: true, message: '请输入工单打包数量', trigger: 'blur' },
+      { required: true, message: validationMessage('validation.enterWorkOrderPackingQuantity'), trigger: 'blur' },
       {
         validator: (rule, value, callback) => {
           const totalPackedInList = records.value.filter((r) => r.workOrderNo === form.value.workOrderNo).reduce((sum, record) => sum + Number(record.packingQty), 0);

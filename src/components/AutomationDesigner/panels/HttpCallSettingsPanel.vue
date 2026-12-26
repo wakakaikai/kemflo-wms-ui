@@ -1,7 +1,7 @@
 <template>
   <div class="http-settings node-settings-panel">
     <section class="settings-section">
-      <div class="section-title">描述</div>
+      <div class="section-title">{{ $t('fields.description') }}</div>
       <el-input
         v-model="form.description"
         type="textarea"
@@ -12,7 +12,7 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">输入变量</div>
+      <div class="section-title">{{ $t('pageLabels.inputVariables') }}</div>
       <InputMappingEditor v-model="inputMapping" :node="node" @change="emitChange" />
     </section>
 
@@ -109,17 +109,17 @@
         <div class="section-title">超时时间</div>
         <div class="inline-input">
           <el-input-number v-model="timeoutSeconds" :min="1" :max="600" controls-position="right" @change="onTimeoutSecondsChange" />
-          <span class="unit">秒</span>
+          <span class="unit">{{ $t('pages.sec') }}</span>
         </div>
       </div>
       <div class="inline-field">
-        <div class="section-title">重试次数</div>
+        <div class="section-title">{{ $t('pageLabels.retryCount') }}</div>
         <el-input-number
           v-model="retry.maxRetryCount"
           :min="0"
           :max="10"
           controls-position="right"
-          placeholder="请输入重试次数"
+          :placeholder="$t('common.enter', { field: $t('pageLabels.retryCount') })"
           class="full-width"
           @change="emitChange"
         />
@@ -127,7 +127,7 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">输出变量</div>
+      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
       <HttpOutputVariableList
         :variables="outputVariables"
         @add="openOutputDialog"

@@ -70,7 +70,7 @@
             <el-form-item v-if="widget.type === 'ocr'" label="按钮文字">
               <el-input v-model="ocrButtonText" />
             </el-form-item>
-            <el-form-item v-if="showRequired" label="必填">
+            <el-form-item v-if="showRequired" :label="$t('pageLabels.required')">
               <el-switch v-model="widget.required" />
             </el-form-item>
             <el-form-item label="操作属性">
@@ -105,10 +105,10 @@
             <el-form-item v-if="widget.type === 'button'" label="按钮类型">
               <el-select v-model="buttonType">
                 <el-option label="主要" value="primary" />
-                <el-option label="成功" value="success" />
+                <el-option :label="$t('pages.success')" value="success" />
                 <el-option label="警告" value="warning" />
                 <el-option label="危险" value="danger" />
-                <el-option label="默认" value="default" />
+                <el-option :label="$t('pageLabels.default')" value="default" />
               </el-select>
             </el-form-item>
             <el-form-item v-if="widget.type === 'divider'" label="分割线文字">
@@ -117,8 +117,8 @@
             <el-form-item v-if="hasOptions" label="选项">
               <div class="option-list">
                 <div v-for="(opt, idx) in widget.options || []" :key="idx" class="option-row">
-                  <el-input v-model="opt.label" placeholder="标签" />
-                  <el-input v-model="opt.value" placeholder="值" />
+                  <el-input v-model="opt.label" :placeholder="$t('fields.label')" />
+                  <el-input v-model="opt.value" :placeholder="$t('fields.value')" />
                   <el-button link type="danger" icon="Delete" @click="removeOption(idx)" />
                 </div>
                 <el-button type="primary" link icon="Plus" @click="addOption">添加选项</el-button>
@@ -166,7 +166,7 @@
             <el-radio-group v-model="deviceType">
               <el-radio-button value="adaptive">自适应</el-radio-button>
               <el-radio-button value="desktop">PC</el-radio-button>
-              <el-radio-button value="mobile">手机</el-radio-button>
+              <el-radio-button value="mobile">{{ $t('pages.mobile') }}</el-radio-button>
             </el-radio-group>
           </el-form-item>
         </el-form>
@@ -177,8 +177,8 @@
       <Editor v-if="usesRichDefault || widget?.type === 'staticText'" v-model="defaultEditorDraft" :height="280" :min-height="220" />
       <el-input v-else v-model="defaultEditorDraft" type="textarea" :rows="12" placeholder="请输入默认值" />
       <template #footer>
-        <el-button @click="defaultEditorVisible = false">取消</el-button>
-        <el-button type="primary" @click="applyDefaultEditor">确定</el-button>
+        <el-button @click="defaultEditorVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="applyDefaultEditor">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

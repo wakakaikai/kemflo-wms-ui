@@ -1,5 +1,8 @@
 import zhCN from 'element-plus/es/locale/lang/zh-cn';
 import enUS from 'element-plus/es/locale/lang/en';
+import thTH from 'element-plus/es/locale/lang/th';
+import { getLanguage, setLanguage } from '@/lang';
+import { LanguageEnum } from '@/enums/LanguageEnum';
 import { defineStore } from 'pinia';
 import { useStorage } from '@vueuse/core';
 import { ref, reactive, computed } from 'vue';
@@ -15,10 +18,11 @@ export const useAppStore = defineStore('app', () => {
   const size = useStorage<'large' | 'default' | 'small'>('size', 'default');
 
   // 语言
-  const language = useStorage('language', 'zh_CN');
-  const languageObj: any = {
-    en_US: enUS,
-    zh_CN: zhCN
+  const language = computed(getLanguage);
+  const languageObj = {
+    [LanguageEnum.en_US]: enUS,
+    [LanguageEnum.zh_CN]: zhCN,
+    [LanguageEnum.th_TH]: thTH
   };
   const locale = computed(() => {
     return languageObj[language.value];
@@ -53,9 +57,7 @@ export const useAppStore = defineStore('app', () => {
     sidebar.hide = status;
   };
 
-  const changeLanguage = (val: string): void => {
-    language.value = val;
-  };
+  const changeLanguage = setLanguage;
 
   return {
     device,

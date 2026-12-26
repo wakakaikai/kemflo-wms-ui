@@ -11,29 +11,29 @@
               <el-input v-model="queryParams.factoryCode" clearable placeholder="请输入工厂代码" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="匹配类型" prop="matchType">
-              <el-select v-model="queryParams.matchType" clearable placeholder="全部" style="width: 150px">
-                <el-option label="物料编号" value="MATERIAL_NUMBER" />
+              <el-select v-model="queryParams.matchType" clearable :placeholder="$t('fields.all')" style="width: 150px">
+                <el-option :label="$t('pageLabels.materialNumber')" value="MATERIAL_NUMBER" />
                 <el-option label="物料类别" value="MATERIAL_TYPE" />
               </el-select>
             </el-form-item>
-            <el-form-item label="物料编号" prop="materialNumber">
-              <el-input v-model="queryParams.materialNumber" clearable placeholder="请输入物料编号" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('pageLabels.materialNumber')" prop="materialNumber">
+              <el-input v-model="queryParams.materialNumber" clearable :placeholder="$t('common.enter', { field: $t('pageLabels.materialNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="是否免检" prop="exemptFlag">
-              <el-select v-model="queryParams.exemptFlag" clearable placeholder="全部" style="width: 110px">
-                <el-option label="是" value="1" />
-                <el-option label="否" value="0" />
+              <el-select v-model="queryParams.exemptFlag" clearable :placeholder="$t('fields.all')" style="width: 110px">
+                <el-option :label="$t('pages.yes')" value="1" />
+                <el-option :label="$t('pages.no')" value="0" />
               </el-select>
             </el-form-item>
             <el-form-item label="使用规则" prop="useRule">
-              <el-select v-model="queryParams.useRule" clearable placeholder="全部" style="width: 110px">
-                <el-option label="是" value="1" />
-                <el-option label="否" value="0" />
+              <el-select v-model="queryParams.useRule" clearable :placeholder="$t('fields.all')" style="width: 110px">
+                <el-option :label="$t('pages.yes')" value="1" />
+                <el-option :label="$t('pages.no')" value="0" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">查询</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -59,7 +59,7 @@
         <el-table-column label="匹配类型" prop="matchType" width="120">
           <template #default="{ row }">{{ matchTypeName(row.matchType) }}</template>
         </el-table-column>
-        <el-table-column label="物料编号" prop="materialNumber" min-width="135" show-overflow-tooltip />
+        <el-table-column :label="$t('pageLabels.materialNumber')" prop="materialNumber" min-width="135" show-overflow-tooltip />
         <el-table-column label="细分物料编号" prop="subdivisionMaterialNumbers" min-width="145" show-overflow-tooltip />
         <el-table-column label="物料类别" prop="materialType" min-width="130" show-overflow-tooltip />
         <el-table-column label="是否免检" width="100" align="center">
@@ -70,12 +70,12 @@
         </el-table-column>
         <el-table-column label="通知人员" prop="notifyUserNames" min-width="130" show-overflow-tooltip />
         <el-table-column label="表单编号" prop="formNumber" min-width="130" show-overflow-tooltip />
-        <el-table-column label="创建时间" prop="creationTime" width="170" sortable />
-        <el-table-column label="创建人" prop="creatorName" width="110" show-overflow-tooltip />
-        <el-table-column label="版本号" prop="versionNumber" width="90" align="center" />
-        <el-table-column label="操作" fixed="right" width="90" align="center">
+        <el-table-column :label="$t('common.createdAt')" prop="creationTime" width="170" sortable />
+        <el-table-column :label="$t('fields.createdByAlt')" prop="creatorName" width="110" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.versionNumber')" prop="versionNumber" width="90" align="center" />
+        <el-table-column :label="$t('common.operations')" fixed="right" width="90" align="center">
           <template #default="{ row }">
-            <el-button v-hasPermi="['qms:inspectionTemplate:query']" link type="primary" @click="handleDetail(row)">详情</el-button>
+            <el-button v-hasPermi="['qms:inspectionTemplate:query']" link type="primary" @click="handleDetail(row)">{{ $t('fields.details') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -87,20 +87,20 @@
       <div v-loading="detailLoading" class="detail-content">
         <template v-if="detail.template">
           <section class="detail-section">
-            <div class="section-title">基本信息</div>
+            <div class="section-title">{{ $t('pages.basicInformation') }}</div>
             <el-descriptions :column="3" border>
               <el-descriptions-item label="模板名称">{{ display(detail.template.templateName) }}</el-descriptions-item>
               <el-descriptions-item label="工厂代码">{{ display(detail.template.factoryCode) }}</el-descriptions-item>
               <el-descriptions-item label="匹配类型">{{ matchTypeName(detail.template.matchType) }}</el-descriptions-item>
-              <el-descriptions-item label="物料编号">{{ display(detail.template.materialNumber) }}</el-descriptions-item>
-              <el-descriptions-item label="物料名称">{{ display(detail.template.materialName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('pageLabels.materialNumber')">{{ display(detail.template.materialNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('fields.materialName')">{{ display(detail.template.materialName) }}</el-descriptions-item>
               <el-descriptions-item label="物料类别">{{ display(detail.template.materialType) }}</el-descriptions-item>
               <el-descriptions-item label="是否免检">{{ yesNoName(detail.template.exemptFlag) }}</el-descriptions-item>
               <el-descriptions-item label="使用规则">{{ yesNoName(detail.template.useRule) }}</el-descriptions-item>
               <el-descriptions-item label="表单编号">{{ display(detail.template.formNumber) }}</el-descriptions-item>
               <el-descriptions-item label="通知人员">{{ display(detail.template.notifyUserNames || detail.template.notifyUserIds) }}</el-descriptions-item>
-              <el-descriptions-item label="创建时间">{{ display(detail.template.creationTime) }}</el-descriptions-item>
-              <el-descriptions-item label="更新时间">{{ display(detail.template.updateTime) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.createdAt')">{{ display(detail.template.creationTime) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.updatedAt')">{{ display(detail.template.updateTime) }}</el-descriptions-item>
             </el-descriptions>
 
             <p class="attachment-hint">以下为 QMS 侧文件 ID，未存 WMS 附件库，不可在本系统预览。</p>
@@ -116,7 +116,7 @@
           <section v-if="detail.ruleList?.length" class="detail-section">
             <div class="section-title">转换规则</div>
             <el-table :data="detail.ruleList" border>
-              <el-table-column label="序号" prop="serialNumber" width="70" align="center" />
+              <el-table-column :label="$t('fields.sequenceNumber')" prop="serialNumber" width="70" align="center" />
               <el-table-column label="规则名称" prop="conversionRuleName" min-width="140" />
               <el-table-column label="检验程度" min-width="160">
                 <template #default="{ row }">{{ degreeName(row.inspectionDegreeSource) }} → {{ degreeName(row.inspectionDegreeTarget) }}</template>
@@ -133,7 +133,7 @@
           <section class="detail-section">
             <div class="section-title">检验项目</div>
             <el-table :data="detail.itemList || []" border>
-              <el-table-column label="序号" prop="serialNumber" width="70" align="center" />
+              <el-table-column :label="$t('fields.sequenceNumber')" prop="serialNumber" width="70" align="center" />
               <el-table-column label="检验类型" prop="inspectionType" min-width="100" show-overflow-tooltip />
               <el-table-column label="检验项目" prop="inspectionItem" min-width="150" show-overflow-tooltip />
               <el-table-column label="检验要求" prop="inspectionRequirement" min-width="220" show-overflow-tooltip />
@@ -146,7 +146,7 @@
               </el-table-column>
               <el-table-column label="AQL等级" prop="aqlLevel" width="100" />
               <el-table-column label="检查水平" prop="inspectionLevel" width="100" />
-              <el-table-column label="抽样数量" prop="sampleQty" width="100" align="right" />
+              <el-table-column :label="$t('fields.sampleQuantity')" prop="sampleQty" width="100" align="right" />
               <el-table-column label="合格标准" prop="ac" width="100" align="right" />
             </el-table>
           </section>
@@ -154,16 +154,16 @@
           <section class="detail-section">
             <div class="section-title">变更记录</div>
             <el-table :data="detail.changeRecordList || []" border>
-              <el-table-column label="版本号" prop="versionNumber" width="90" align="center" />
+              <el-table-column :label="$t('fields.versionNumber')" prop="versionNumber" width="90" align="center" />
               <el-table-column label="变更说明" prop="changeDescription" min-width="220" show-overflow-tooltip />
               <el-table-column label="变更日期" prop="changeDate" width="120" />
               <el-table-column label="发布时间" prop="releaseTime" width="170" />
               <el-table-column label="变更人" prop="changeUserName" width="120" />
-              <el-table-column label="备注" prop="remark" min-width="160" show-overflow-tooltip />
-              <el-table-column label="当前版本" width="100" align="center">
+              <el-table-column :label="$t('common.remark')" prop="remark" min-width="160" show-overflow-tooltip />
+              <el-table-column :label="$t('fields.currentVersion')" width="100" align="center">
                 <template #default="{ row }">
-                  <el-tag v-if="row.currentLatestVersion === '1'" type="success">是</el-tag>
-                  <span v-else>否</span>
+                  <el-tag v-if="row.currentLatestVersion === '1'" type="success">{{ $t('pages.yes') }}</el-tag>
+                  <span v-else>{{ $t('pages.no') }}</span>
                 </template>
               </el-table-column>
             </el-table>

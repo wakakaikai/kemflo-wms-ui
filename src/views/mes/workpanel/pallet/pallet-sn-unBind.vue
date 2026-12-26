@@ -8,7 +8,7 @@
               ><el-icon><Unlock /></el-icon
             ></span>
             <div>
-              <h3 class="heading-title">栈板SN解绑</h3>
+              <h3 class="heading-title">{{ $t('pages.unbindPalletSn') }}</h3>
               <p class="heading-desc">可按栈板号或SN查询，支持单条解绑与整板解绑</p>
             </div>
           </div>
@@ -26,7 +26,7 @@
         <el-col :xs="24" :sm="12" :md="8">
           <div class="scan-field">
             <el-form label-width="70px" class="work-form" @submit.prevent>
-              <el-form-item label="栈板号">
+              <el-form-item :label="$t('fields.palletNumberAlt')">
                 <el-input ref="palletNoInputRef" v-model="palletNo" placeholder="请输入或扫描栈板号" clearable @keydown.enter.prevent="() => queryPalletSn()" />
               </el-form-item>
             </el-form>
@@ -43,9 +43,9 @@
         </el-col>
         <el-col :xs="24" :sm="24" :md="8">
           <div class="action-bar query-actions">
-            <el-button type="primary" @click="() => queryPalletSn()">查询</el-button>
+            <el-button type="primary" @click="() => queryPalletSn()">{{ $t('fields.search') }}</el-button>
             <el-button type="danger" @click="openUnbindDialog">解绑栈板</el-button>
-            <el-button @click="handleReset">重置</el-button>
+            <el-button @click="handleReset">{{ $t('common.reset') }}</el-button>
           </div>
         </el-col>
         <el-col :span="24">
@@ -54,9 +54,9 @@
               <el-table-column prop="palletNo" label="栈板码" min-width="160" align="center" show-overflow-tooltip />
               <el-table-column prop="sfc" label="SN" min-width="200" align="center" show-overflow-tooltip />
               <el-table-column prop="modifyTime" label="绑定时间" min-width="180" align="center" />
-              <el-table-column label="操作" width="100" align="center" fixed="right">
+              <el-table-column :label="$t('common.operations')" width="100" align="center" fixed="right">
                 <template #default="{ row }">
-                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row)">解绑</el-button>
+                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row)">{{ $t('pageLabels.unbind') }}</el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -71,8 +71,8 @@
         确定解绑栈板 <strong>{{ confirmPalletNo }}</strong> 绑定的全部SN条码吗？
       </div>
       <template #footer>
-        <el-button @click="open = false">取消</el-button>
-        <el-button type="primary" @click="handleUnbindPalletSn">确定</el-button>
+        <el-button @click="open = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="handleUnbindPalletSn">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

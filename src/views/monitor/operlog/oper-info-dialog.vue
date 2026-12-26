@@ -3,8 +3,8 @@
     <el-descriptions v-if="info" :column="1" border>
       <el-descriptions-item label="操作状态">
         <template #default>
-          <el-tag v-if="info.status === 0" type="success">正常</el-tag>
-          <el-tag v-else-if="info.status === 1" type="danger">失败</el-tag>
+          <el-tag v-if="info.status === 0" type="success">{{ $t('pages.normal') }}</el-tag>
+          <el-tag v-else-if="info.status === 1" type="danger">{{ $t('pages.failed') }}</el-tag>
         </template>
       </el-descriptions-item>
       <el-descriptions-item label="登录信息">
@@ -40,7 +40,7 @@
           <span> {{ info.costTime }}ms </span>
         </template>
       </el-descriptions-item>
-      <el-descriptions-item label="操作时间">
+      <el-descriptions-item :label="$t('pages.actionTime')">
         <template #default> {{ proxy.parseTime(info.operTime) }}</template>
       </el-descriptions-item>
       <el-descriptions-item v-if="info.status === 1" label="异常信息">

@@ -4,31 +4,31 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="入库单号" prop="receiptOrderNo">
-              <el-input v-model="queryParams.receiptOrderNo" placeholder="请输入入库单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.receiptNumber')" prop="receiptOrderNo">
+              <el-input v-model="queryParams.receiptOrderNo" :placeholder="$t('common.enter', { field: $t('fields.receiptNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="入库类型" prop="receiptOrderType">
               <el-select v-model="queryParams.receiptOrderType" placeholder="请选择入库类型" clearable>
                 <el-option v-for="dict in wms_receipt_order_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="订单号" prop="orderNo">
-              <el-input v-model="queryParams.orderNo" placeholder="请输入订单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.orderNumber')" prop="orderNo">
+              <el-input v-model="queryParams.orderNo" :placeholder="$t('common.enter', { field: $t('fields.orderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="供应商" prop="supplierId">
-              <el-input v-model="queryParams.supplierId" placeholder="请输入供应商" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.supplier')" prop="supplierId">
+              <el-input v-model="queryParams.supplierId" :placeholder="$t('common.enter', { field: $t('fields.supplier') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="入库状态" prop="receiptOrderStatus">
-              <el-select v-model="queryParams.receiptOrderStatus" placeholder="请选择入库状态" clearable>
+            <el-form-item :label="$t('fields.receiptStatus')" prop="receiptOrderStatus">
+              <el-select v-model="queryParams.receiptOrderStatus" :placeholder="$t('common.choose', { field: $t('fields.receiptStatus') })" clearable>
                 <el-option v-for="dict in wms_receipt_order_status" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="批次号" prop="batchNo">
-              <el-input v-model="queryParams.batchNo" placeholder="请输入批次号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.batchNumber')" prop="batchNo">
+              <el-input v-model="queryParams.batchNo" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -39,16 +39,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:receiptOrder:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:receiptOrder:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:receiptOrder:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:receiptOrder:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:receiptOrder:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:receiptOrder:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:receiptOrder:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:receiptOrder:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -56,27 +56,27 @@
 
       <el-table v-loading="loading" :data="receiptOrderList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="入库单号" align="center" prop="receiptOrderNo" />
+        <el-table-column :label="$t('fields.receiptNumber')" align="center" prop="receiptOrderNo" />
         <el-table-column label="入库类型" align="center" prop="receiptOrderType">
           <template #default="scope">
             <dict-tag :options="wms_receipt_order_type" :value="scope.row.receiptOrderType" />
           </template>
         </el-table-column>
-        <el-table-column label="订单号" align="center" prop="orderNo" />
-        <el-table-column label="供应商" align="center" prop="supplierId" />
-        <el-table-column label="入库状态" align="center" prop="receiptOrderStatus">
+        <el-table-column :label="$t('fields.orderNumber')" align="center" prop="orderNo" />
+        <el-table-column :label="$t('fields.supplier')" align="center" prop="supplierId" />
+        <el-table-column :label="$t('fields.receiptStatus')" align="center" prop="receiptOrderStatus">
           <template #default="scope">
             <dict-tag :options="wms_receipt_order_status" :value="scope.row.receiptOrderStatus" />
           </template>
         </el-table-column>
-        <el-table-column label="批次号" align="center" prop="batchNo" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.batchNumber')" align="center" prop="batchNo" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:receiptOrder:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:receiptOrder:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -86,38 +86,38 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改入库单对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="receiptOrderFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="入库单号" prop="receiptOrderNo">
-          <el-input v-model="form.receiptOrderNo" placeholder="请输入入库单号" />
+        <el-form-item :label="$t('fields.receiptNumber')" prop="receiptOrderNo">
+          <el-input v-model="form.receiptOrderNo" :placeholder="$t('common.enter', { field: $t('fields.receiptNumber') })" />
         </el-form-item>
         <el-form-item label="入库类型" prop="receiptOrderType">
           <el-radio-group v-model="form.receiptOrderType">
             <el-radio v-for="dict in wms_receipt_order_type" :key="dict.value" :value="parseInt(dict.value)">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="订单号" prop="orderNo">
-          <el-input v-model="form.orderNo" placeholder="请输入订单号" />
+        <el-form-item :label="$t('fields.orderNumber')" prop="orderNo">
+          <el-input v-model="form.orderNo" :placeholder="$t('common.enter', { field: $t('fields.orderNumber') })" />
         </el-form-item>
-        <el-form-item label="供应商" prop="supplierId">
-          <el-input v-model="form.supplierId" placeholder="请输入供应商" />
+        <el-form-item :label="$t('fields.supplier')" prop="supplierId">
+          <el-input v-model="form.supplierId" :placeholder="$t('common.enter', { field: $t('fields.supplier') })" />
         </el-form-item>
-        <el-form-item label="入库状态 1：未发货 2：在途" prop="receiptOrderStatus">
+        <el-form-item :label="$t('fields.inboundStatus1Pending2')" prop="receiptOrderStatus">
           <el-radio-group v-model="form.receiptOrderStatus">
             <el-radio v-for="dict in wms_receipt_order_status" :key="dict.value" :value="parseInt(dict.value)">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="批次号" prop="batchNo">
-          <el-input v-model="form.batchNo" placeholder="请输入批次号" />
+        <el-form-item :label="$t('fields.batchNumber')" prop="batchNo">
+          <el-input v-model="form.batchNo" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -125,6 +125,7 @@
 </template>
 
 <script setup name="ReceiptOrder" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listReceiptOrder, getReceiptOrder, delReceiptOrder, addReceiptOrder, updateReceiptOrder } from '@/api/wms/receiptOrder';
 import { ReceiptOrderVO, ReceiptOrderQuery, ReceiptOrderForm } from '@/api/wms/receiptOrder/types';
 
@@ -172,14 +173,14 @@ const data = reactive<PageData<ReceiptOrderForm, ReceiptOrderQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    receiptOrderNo: [{ required: true, message: '入库单号不能为空', trigger: 'blur' }],
-    receiptOrderType: [{ required: true, message: '入库类型：1: 采购入库 2：生产入库 3：其他入库不能为空', trigger: 'change' }],
-    orderNo: [{ required: true, message: '订单号不能为空', trigger: 'blur' }],
-    supplierId: [{ required: true, message: '供应商不能为空', trigger: 'blur' }],
-    receiptOrderStatus: [{ required: true, message: '入库状态 1：未发货 2：在途不能为空', trigger: 'change' }],
-    batchNo: [{ required: true, message: '批次号不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    receiptOrderNo: [{ required: true, message: requiredFieldMessage('receiptNumber'), trigger: 'blur' }],
+    receiptOrderType: [{ required: true, message: requiredFieldMessage('receiptType1Purchase2'), trigger: 'change' }],
+    orderNo: [{ required: true, message: requiredFieldMessage('orderNumber'), trigger: 'blur' }],
+    supplierId: [{ required: true, message: requiredFieldMessage('supplier'), trigger: 'blur' }],
+    receiptOrderStatus: [{ required: true, message: requiredFieldMessage('inboundStatus1Pending2'), trigger: 'change' }],
+    batchNo: [{ required: true, message: requiredFieldMessage('batchNumber'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }]
   }
 });
 
@@ -252,7 +253,7 @@ const submitForm = () => {
       } else {
         await addReceiptOrder(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -262,9 +263,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ReceiptOrderVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除入库单编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('receipt', _ids)).finally(() => (loading.value = false));
   await delReceiptOrder(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

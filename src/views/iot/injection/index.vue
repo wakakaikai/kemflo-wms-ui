@@ -2,7 +2,7 @@
   <div class="injection-page">
     <header class="page-header">
       <div class="header-left">
-        <button class="icon-button" type="button" title="返回设备" @click="goBack">
+        <button class="icon-button" type="button" :title="$t('pageLabels.backToDevices')" @click="goBack">
           <el-icon><ArrowLeft /></el-icon>
         </button>
         <div class="title-group">
@@ -14,8 +14,8 @@
 
       <div class="header-actions">
         <label class="device-picker">
-          <span>设备</span>
-          <el-select v-model="selectedDeviceId" filterable placeholder="请选择设备" @change="onDeviceChange">
+          <span>{{ $t('fields.device') }}</span>
+          <el-select v-model="selectedDeviceId" filterable :placeholder="$t('common.choose', { field: $t('fields.device') })" @change="onDeviceChange">
             <el-option v-for="item in deviceOptions" :key="toIdStr(item.id)" :label="item.deviceCode || item.deviceName" :value="toIdStr(item.id)">
               <div class="option-row">
                 <b>{{ item.deviceCode }}</b>
@@ -26,9 +26,9 @@
         </label>
         <button class="text-button primary" type="button" :disabled="loadingDevices || refreshing" @click="refreshData">
           <el-icon><Refresh /></el-icon>
-          <span>刷新</span>
+          <span>{{ $t('common.refresh') }}</span>
         </button>
-        <button class="icon-button" type="button" title="全屏" @click="toggleFullscreen">
+        <button class="icon-button" type="button" :title="$t('navbar.full')" @click="toggleFullscreen">
           <el-icon><FullScreen /></el-icon>
         </button>
       </div>

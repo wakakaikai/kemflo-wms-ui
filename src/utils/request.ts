@@ -4,23 +4,22 @@ import { getToken } from '@/utils/auth';
 import { blobValidate, tansParams } from '@/utils/ruoyi';
 import cache from '@/plugins/cache';
 import { HttpStatus } from '@/enums/RespEnum';
-import { errorCode } from '@/utils/errorCode';
-import { LoadingInstance } from 'element-plus/es/components/loading/src/loading';
+import { getApiErrorMessage } from '@/utils/errorCode';
 import FileSaver from 'file-saver';
-import { getLanguage } from '@/lang';
+import i18n, { getLanguageTag } from '@/lang';
 import { decryptBase64, decryptWithAes, encryptBase64, encryptWithAes, generateAesKey } from '@/utils/crypto';
 import { decrypt, encrypt } from '@/utils/jsencrypt';
 import router from '@/router';
 import { formatApiErrorMessage } from '@/utils/formatApiErrorMessage';
 
 const encryptHeader = 'encrypt-key';
-let downloadLoadingInstance: LoadingInstance;
 // 是否显示重新登录
 export const isRelogin = { show: false };
 export const globalHeaders = () => {
   return {
     Authorization: 'Bearer ' + getToken(),
-    clientid: import.meta.env.VITE_APP_CLIENT_ID
+    clientid: import.meta.env.VITE_APP_CLIENT_ID,
+    'Accept-Language': getLanguageTag()
   };
 };
 
@@ -39,8 +38,7 @@ const service = axios.create({
 // 请求拦截器
 service.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    // 对应国际化资源文件后缀
-    config.headers['Content-Language'] = getLanguage();
+    config.headers['Accept-Language'] = getLanguageTag();
 
     const isToken = config.headers?.isToken === false;
     // 是否需要防止数据重复提交
@@ -74,7 +72,7 @@ service.interceptors.request.use(
         const s_time = sessionObj.time; // 请求时间
         const interval = 500; // 间隔时间(ms)，小于此时间视为重复提交
         if (s_data === requestObj.data && requestObj.time - s_time < interval && s_url === requestObj.url) {
-          const message = '数据正在处理，请勿重复提交';
+          const message = i18n.global.t('request.repeat');
           console.warn(`[${s_url}]: ` + message);
           return Promise.reject(new Error(message));
         } else {
@@ -124,8 +122,7 @@ service.interceptors.response.use(
     // 未设置状态码则默认成功状态
     const code = res.data.code || HttpStatus.SUCCESS;
     // 获取错误信息
-    const rawMsg = errorCode[code] || res.data.msg || errorCode['default'];
-    const msg = formatApiErrorMessage(rawMsg) || errorCode['default'];
+    const msg = formatApiErrorMessage(getApiErrorMessage(code, res.data.msg)) || getApiErrorMessage(code);
     const showError = (res.config.headers as Record<string, unknown>)?.isShowError !== false;
     // 二进制数据则直接返回
     if (res.request.responseType === 'blob' || res.request.responseType === 'arraybuffer') {
@@ -135,9 +132,9 @@ service.interceptors.response.use(
       // prettier-ignore
       if (!isRelogin.show) {
         isRelogin.show = true;
-        ElMessageBox.confirm('登录状态已过期，您可以继续留在该页面，或者重新登录', '系统提示', {
-          confirmButtonText: '重新登录',
-          cancelButtonText: '取消',
+        ElMessageBox.confirm(i18n.global.t('request.sessionExpired'), i18n.global.t('common.prompt'), {
+          confirmButtonText: i18n.global.t('request.signInAgain'),
+          cancelButtonText: i18n.global.t('common.cancel'),
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
@@ -153,7 +150,7 @@ service.interceptors.response.use(
           isRelogin.show = false;
         });
       }
-      return Promise.reject('无效的会话，或者会话已过期，请重新登录。');
+      return Promise.reject(i18n.global.t('request.invalidSession'));
     } else if (code === HttpStatus.SERVER_ERROR) {
       if (showError) {
         ElMessage({ message: msg, type: 'error' });
@@ -177,13 +174,13 @@ service.interceptors.response.use(
   },
   (error: any) => {
     const showError = (error?.config?.headers as Record<string, unknown> | undefined)?.isShowError !== false;
-    let { message } = error;
+    let message = error?.message || getApiErrorMessage();
     if (message == 'Network Error') {
-      message = '后端接口连接异常';
+      message = i18n.global.t('request.network');
     } else if (message.includes('timeout')) {
-      message = '系统接口请求超时';
+      message = i18n.global.t('request.timeout');
     } else if (message.includes('Request failed with status code')) {
-      message = '系统接口' + message.substr(message.length - 3) + '异常';
+      message = i18n.global.t('request.httpError', { status: error.response?.status ?? message.slice(-3) });
     }
     if (showError) {
       ElMessage({ message: formatApiErrorMessage(message) || message, type: 'error', duration: 5 * 1000 });
@@ -194,7 +191,7 @@ service.interceptors.response.use(
 
 // 通用下载方法
 export function download(url: string, params: any, fileName: string) {
-  downloadLoadingInstance = ElLoading.service({ text: '正在下载数据，请稍候', background: 'rgba(0, 0, 0, 0.7)' });
+  const downloadLoadingInstance = ElLoading.service({ text: i18n.global.t('request.downloading'), background: 'rgba(0, 0, 0, 0.7)' });
   // prettier-ignore
   return service.post(url, params, {
     transformRequest: [
@@ -214,13 +211,13 @@ export function download(url: string, params: any, fileName: string) {
       const blob = new Blob([resp]);
       const resText = await blob.text();
       const rspObj = JSON.parse(resText);
-      const errMsg = errorCode[rspObj.code] || rspObj.msg || errorCode['default'];
+      const errMsg = getApiErrorMessage(rspObj.code, rspObj.msg);
       ElMessage.error(errMsg);
     }
-    downloadLoadingInstance.close();
   }).catch((r: any) => {
     console.error(r);
-    ElMessage.error('下载文件出现错误，请联系管理员！');
+    ElMessage.error(i18n.global.t('request.downloadFailed'));
+  }).finally(() => {
     downloadLoadingInstance.close();
   });
 }

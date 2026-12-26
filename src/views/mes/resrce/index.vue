@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="资源" prop="resrce">
-              <el-input v-model="queryParams.resrce" placeholder="请输入资源" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.resource')" prop="resrce">
+              <el-input v-model="queryParams.resrce" :placeholder="$t('common.enter', { field: $t('fields.resource') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="资源描述" prop="description">
-              <el-input v-model="queryParams.description" placeholder="请输入资源描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.resourceDescription')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.resourceDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="设置状态" prop="setupState">
-              <el-input v-model="queryParams.setupState" placeholder="请输入设置状态" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.configurationStatus')" prop="setupState">
+              <el-input v-model="queryParams.setupState" :placeholder="$t('common.enter', { field: $t('fields.configurationStatus') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['mes:resrce:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['mes:resrce:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['mes:resrce:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['mes:resrce:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -43,21 +43,21 @@
 
       <el-table v-loading="loading" :data="resrceList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="资源" align="left" prop="resrce" width="200" />
-        <el-table-column label="资源描述" align="left" prop="description" width="300" />
-        <el-table-column label="状态" align="center" prop="status" />
-        <el-table-column label="设置状态" align="center" prop="setupState" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="创建者" align="center" prop="creator" />
-        <el-table-column label="创建时间" align="center" prop="createTime" width="180" />
-        <el-table-column label="更新者" align="center" prop="updater" />
-        <el-table-column label="更新时间" align="center" prop="modifyTime" width="180" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.resource')" align="left" prop="resrce" width="200" />
+        <el-table-column :label="$t('fields.resourceDescription')" align="left" prop="description" width="300" />
+        <el-table-column :label="$t('common.status')" align="center" prop="status" />
+        <el-table-column :label="$t('fields.configurationStatus')" align="center" prop="setupState" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180" />
+        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="180" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['mes:resrce:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['mes:resrce:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -67,37 +67,37 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改资源对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="resrceFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="数据行索引" prop="handle">
-          <el-input v-model="form.handle" placeholder="请输入数据行索引" />
+        <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
+          <el-input v-model="form.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" />
         </el-form-item>
-        <el-form-item label="资源" prop="resrce">
-          <el-input v-model="form.resrce" placeholder="请输入资源" />
+        <el-form-item :label="$t('fields.resource')" prop="resrce">
+          <el-input v-model="form.resrce" :placeholder="$t('common.enter', { field: $t('fields.resource') })" />
         </el-form-item>
-        <el-form-item label="资源描述" prop="description">
-          <el-input v-model="form.description" placeholder="请输入资源描述" />
+        <el-form-item :label="$t('fields.resourceDescription')" prop="description">
+          <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.resourceDescription') })" />
         </el-form-item>
         <el-form-item label="流程资源" prop="processResource">
           <el-input v-model="form.processResource" placeholder="请输入流程资源" />
         </el-form-item>
-        <el-form-item label="有效期自" prop="validFrom">
-          <el-date-picker v-model="form.validFrom" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择有效期自"> </el-date-picker>
+        <el-form-item :label="$t('fields.validFrom')" prop="validFrom">
+          <el-date-picker v-model="form.validFrom" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.validFrom') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="有效期至" prop="validTo">
-          <el-date-picker v-model="form.validTo" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择有效期至"> </el-date-picker>
+        <el-form-item :label="$t('fields.validUntil')" prop="validTo">
+          <el-date-picker v-model="form.validTo" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.validUntil') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="设置状态" prop="setupState">
-          <el-input v-model="form.setupState" placeholder="请输入设置状态" />
+        <el-form-item :label="$t('fields.configurationStatus')" prop="setupState">
+          <el-input v-model="form.setupState" :placeholder="$t('common.enter', { field: $t('fields.configurationStatus') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -105,6 +105,7 @@
 </template>
 
 <script setup name="Resrce" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listResrce, getResrce, delResrce, addResrce, updateResrce } from '@/api/mes/resrce';
 import { ResrceVO, ResrceQuery, ResrceForm } from '@/api/mes/resrce/types';
 
@@ -179,9 +180,9 @@ const data = reactive<PageData<ResrceForm, ResrceQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '记录唯一ID不能为空', trigger: 'blur' }],
-    resrce: [{ required: true, message: '资源不能为空', trigger: 'blur' }],
-    description: [{ required: true, message: '资源描述不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }],
+    resrce: [{ required: true, message: requiredFieldMessage('resource'), trigger: 'blur' }],
+    description: [{ required: true, message: requiredFieldMessage('resourceDescription'), trigger: 'blur' }]
   }
 });
 
@@ -254,7 +255,7 @@ const submitForm = () => {
       } else {
         await addResrce(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -264,9 +265,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ResrceVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除资源编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('resource', _ids)).finally(() => (loading.value = false));
   await delResrce(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

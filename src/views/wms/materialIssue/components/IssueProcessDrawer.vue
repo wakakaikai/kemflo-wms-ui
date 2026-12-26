@@ -8,11 +8,11 @@
             <el-tag :type="statusTag(detail.issue.issueStatus)" effect="dark" size="small">
               {{ statusLabel(detail.issue.issueStatus) }}
             </el-tag>
-            <el-tag v-if="detail.issue.issueType === 'EMERGENCY'" type="danger" size="small">紧急</el-tag>
+            <el-tag v-if="detail.issue.issueType === 'EMERGENCY'" type="danger" size="small">{{ $t('pages.urgent') }}</el-tag>
           </div>
           <div class="summary-meta">
             <span>工单：{{ detail.issue.workOrderNo }}</span>
-            <span v-if="detail.progress">进度：{{ detail.progress.issuedLines }} / {{ detail.progress.totalLines }} 行</span>
+            <span v-if="detail.progress">进度：{{ detail.progress.issuedLines }} / {{ detail.progress.totalLines }} {{ $t('pages.rows') }}</span>
           </div>
           <el-progress
             v-if="detail.progress && detail.progress.totalLines > 0"
@@ -26,7 +26,7 @@
         <el-steps :active="currentStep" finish-status="success" align-center class="issue-steps">
           <el-step title="登记领料人" />
           <el-step title="确认发料" />
-          <el-step title="完成" />
+          <el-step :title="$t('fields.finish')" />
         </el-steps>
 
         <div v-show="currentStep === 0" class="step-panel">
@@ -39,7 +39,7 @@
             class="mb-3"
           />
           <el-form :model="receiverForm" label-width="88px" class="receiver-form">
-            <el-form-item label="领料人" required>
+            <el-form-item :label="$t('pageLabels.materialRecipient')" required>
               <el-input v-model="receiverForm.receiverName" placeholder="领料人姓名" />
             </el-form-item>
             <el-form-item label="领料部门">
@@ -63,9 +63,9 @@
             @selection-change="onSelectionChange"
           >
             <el-table-column type="selection" width="42" :selectable="rowSelectable" />
-            <el-table-column prop="materialCode" label="物料" min-width="120" show-overflow-tooltip />
-            <el-table-column prop="batchCode" label="批次" width="110" />
-            <el-table-column prop="locationCode" label="库位" width="90" />
+            <el-table-column prop="materialCode" :label="$t('fields.material')" min-width="120" show-overflow-tooltip />
+            <el-table-column prop="batchCode" :label="$t('entity.batch')" width="110" />
+            <el-table-column prop="locationCode" :label="$t('fields.location')" width="90" />
             <el-table-column label="需求" width="90" align="right">
               <template #default="{ row }">{{ formatQty(row.requiredQuantity) }}</template>
             </el-table-column>
@@ -84,7 +84,7 @@
                 <span v-else class="issued-qty">{{ formatQty(row.issuedQuantity) }}</span>
               </template>
             </el-table-column>
-            <el-table-column label="状态" width="72" align="center">
+            <el-table-column :label="$t('common.status')" width="72" align="center">
               <template #default="{ row }">
                 <el-tag :type="row.issueStatus === 'ISSUED' ? 'success' : 'info'" size="small">
                   {{ row.issueStatus === 'ISSUED' ? '已发' : '待发' }}
@@ -98,7 +98,7 @@
           <el-result
             v-if="detail.issue.issueStatus === 'COMPLETED'"
             icon="success"
-            title="发料已完成"
+            :title="$t('feedback.materialIssueComplete')"
             :sub-title="`发料单 ${detail.issue.issueNo} 已结案`"
           />
           <el-result
@@ -120,9 +120,9 @@
 
     <template #footer>
       <div class="drawer-footer">
-        <el-button @click="handleClose">关闭</el-button>
+        <el-button @click="handleClose">{{ $t('common.close') }}</el-button>
         <template v-if="detail && !isTerminal">
-          <el-button v-if="currentStep > 0" @click="currentStep--">上一步</el-button>
+          <el-button v-if="currentStep > 0" @click="currentStep--">{{ $t('pageLabels.previousStep') }}</el-button>
           <el-button v-if="currentStep === 0" type="primary" :loading="saving" @click="saveAndNext">保存并继续</el-button>
           <el-button
             v-else-if="currentStep === 1"
@@ -133,7 +133,7 @@
           >
             确认选中 ({{ selectedRows.length }})
           </el-button>
-          <el-button v-if="currentStep === 1 && allIssued" type="primary" @click="currentStep = 2">下一步</el-button>
+          <el-button v-if="currentStep === 1 && allIssued" type="primary" @click="currentStep = 2">{{ $t('fields.next') }}</el-button>
           <el-button v-if="currentStep === 2 && canComplete" type="warning" :loading="completing" @click="doComplete">
             完成发料
           </el-button>
@@ -146,6 +146,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, reactive, computed, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { useUserStore } from '@/store/modules/user';
@@ -278,7 +279,7 @@ const loadDetail = async () => {
 
 const saveAndNext = async () => {
   if (!props.issueId || !receiverForm.receiverName?.trim()) {
-    ElMessage.warning('请填写领料人姓名');
+    ElMessage.warning(translateMessage('feedback.enterRecipientName'));
     return;
   }
   saving.value = true;
@@ -291,7 +292,7 @@ const saveAndNext = async () => {
     if (detail.value?.issue.issueStatus === 'PENDING') {
       await startMaterialIssue(props.issueId);
     }
-    ElMessage.success('已保存');
+    ElMessage.success(translateMessage('feedback.saved'));
     await loadDetail();
     currentStep.value = 1;
   } finally {
@@ -320,7 +321,7 @@ const confirmSelected = async () => {
   confirming.value = true;
   try {
     await confirmMaterialIssueDetails(props.issueId, buildPayload(selectedRows.value));
-    ElMessage.success('确认成功');
+    ElMessage.success(translateMessage('feedback.confirmed'));
     await loadDetail();
     emit('success');
     if (pendingCount.value === 0) currentStep.value = 2;
@@ -336,7 +337,7 @@ const confirmAllPending = async () => {
   confirming.value = true;
   try {
     await confirmMaterialIssueDetails(props.issueId, buildPayload(pending));
-    ElMessage.success('已全部确认');
+    ElMessage.success(translateMessage('feedback.allConfirmed'));
     await loadDetail();
     emit('success');
     currentStep.value = 2;
@@ -355,7 +356,7 @@ const doComplete = async () => {
   completing.value = true;
   try {
     await completeMaterialIssue(props.issueId, allowShortIssue.value);
-    ElMessage.success('发料已完成');
+    ElMessage.success(translateMessage('feedback.materialIssueComplete'));
     await loadDetail();
     emit('success');
   } finally {
@@ -367,11 +368,11 @@ const handleCancel = async () => {
   if (!props.issueId) return;
   try {
     const { value } = await ElMessageBox.prompt('请输入取消原因', '取消发料单', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消'
+      confirmButtonText: translateMessage('common.confirm'),
+      cancelButtonText: translateMessage('common.cancel')
     });
     await cancelMaterialIssue(props.issueId, { reason: value });
-    ElMessage.success('已取消');
+    ElMessage.success(translateMessage('feedback.cancelled'));
     await loadDetail();
     emit('success');
   } catch {

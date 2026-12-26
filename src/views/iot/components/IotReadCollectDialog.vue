@@ -15,11 +15,11 @@
           <span class="summary-value">{{ stats.total }}</span>
         </div>
         <div class="summary-item success">
-          <span class="summary-label">成功</span>
+          <span class="summary-label">{{ $t('pages.success') }}</span>
           <span class="summary-value">{{ stats.success }}</span>
         </div>
         <div class="summary-item fail">
-          <span class="summary-label">失败</span>
+          <span class="summary-label">{{ $t('pages.failed') }}</span>
           <span class="summary-value">{{ stats.fail }}</span>
         </div>
       </div>
@@ -47,8 +47,8 @@
           class="read-result-table"
           table-layout="auto"
         >
-          <el-table-column label="点位编码" prop="pointCode" min-width="110" show-overflow-tooltip />
-          <el-table-column label="名称" prop="pointName" min-width="90" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.pointCode')" prop="pointCode" min-width="110" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.name')" prop="pointName" min-width="90" show-overflow-tooltip />
           <el-table-column label="实际地址" prop="normalizedAddress" min-width="160" show-overflow-tooltip />
           <el-table-column label="原始寄存器" prop="rawRegisters" min-width="180" show-overflow-tooltip />
           <el-table-column label="字节序" prop="byteOrderUsed" width="88" align="center" />
@@ -60,7 +60,7 @@
               <span v-else class="collect-value fail">—</span>
             </template>
           </el-table-column>
-          <el-table-column label="结果" width="90" align="center">
+          <el-table-column :label="$t('pages.result')" width="90" align="center">
             <template #default="scope">
               <span class="result-badge" :class="scope.row.success ? 'is-success' : 'is-fail'">
                 {{ scope.row.success ? '成功' : '失败' }}
@@ -75,12 +75,13 @@
     <template #footer>
       <el-button icon="Camera" :loading="capturing" :disabled="!rows.length" @click="onCapture">截图保存</el-button>
       <el-button type="primary" icon="DataLine" :loading="refreshing" @click="emit('refresh')">重新采集</el-button>
-      <el-button @click="emit('update:visible', false)">关闭</el-button>
+      <el-button @click="emit('update:visible', false)">{{ $t('common.close') }}</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref } from 'vue';
 import type { PointReadItem } from '@/api/iot/device';
 import TcpCollectResultPanel from '@/views/iot/components/TcpCollectResultPanel.vue';
@@ -385,10 +386,10 @@ const onCapture = async () => {
       root: captureRef.value,
       fileName: buildReadResultFileName(props.title || '采集结果')
     });
-    ElMessage.success('截图已保存');
+    ElMessage.success(translateMessage('feedback.screenshotSaved'));
   } catch (error) {
     console.error(error);
-    ElMessage.error('截图失败');
+    ElMessage.error(translateMessage('feedback.screenshotFailed'));
   } finally {
     capturing.value = false;
   }

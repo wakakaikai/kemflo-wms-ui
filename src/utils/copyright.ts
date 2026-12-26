@@ -1,3 +1,4 @@
+import { translateTenantName } from '@/utils/i18n';
 import type { TenantVO } from '@/api/types';
 
 /** 未选择租户或列表无匹配时的默认公司名 */
@@ -15,5 +16,5 @@ export function resolveTenantCompanyName(tenantId: string | undefined | null, te
 
 export function buildCopyrightText(companyName?: string | null): string {
   const name = String(companyName ?? '').trim() || DEFAULT_COPYRIGHT_COMPANY_NAME;
-  return `Copyright © ${COPYRIGHT_YEAR_RANGE} ${name}`;
+  return `Copyright © ${COPYRIGHT_YEAR_RANGE} ${translateTenantName(name)}`;
 }

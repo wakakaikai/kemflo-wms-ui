@@ -4,24 +4,24 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="检验批次" prop="checkNo">
-              <el-input v-model="queryParams.checkNo" placeholder="请输入检验批次" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.inspectionLot')" prop="checkNo">
+              <el-input v-model="queryParams.checkNo" :placeholder="$t('common.enter', { field: $t('fields.inspectionLot') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="条码" prop="sfc">
-              <el-input v-model="queryParams.sfc" placeholder="请输入条码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.barcode')" prop="sfc">
+              <el-input v-model="queryParams.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工单号" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请输入物料" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料描述" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" placeholder="请输入物料描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -32,19 +32,19 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:import']" type="info" plain icon="Upload" @click="handleImport">导入</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:import']" type="info" plain icon="Upload" @click="handleImport">{{ $t('common.import') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -52,18 +52,18 @@
 
       <el-table v-loading="loading" :data="recCheckDetailList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="检验批次" align="center" prop="checkNo" />
-        <el-table-column label="条码" align="center" prop="sfc" />
-        <el-table-column label="工单号" align="center" prop="shopOrder" />
-        <el-table-column label="数量" align="center" prop="qty" />
-        <el-table-column label="物料" align="center" prop="item" />
-        <el-table-column label="物料描述" align="center" prop="itemDesc" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.inspectionLot')" align="center" prop="checkNo" />
+        <el-table-column :label="$t('fields.barcode')" align="center" prop="sfc" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('fields.quantity')" align="center" prop="qty" />
+        <el-table-column :label="$t('fields.material')" align="center" prop="item" />
+        <el-table-column :label="$t('fields.materialDescription')" align="center" prop="itemDesc" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['wms:recCheckDetail:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['wms:recCheckDetail:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -73,19 +73,19 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改收货检验单详细对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="recCheckDetailFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="检验批次" prop="checkNo">
-          <el-input v-model="form.checkNo" placeholder="请输入检验批次" clearable />
+        <el-form-item :label="$t('fields.inspectionLot')" prop="checkNo">
+          <el-input v-model="form.checkNo" :placeholder="$t('common.enter', { field: $t('fields.inspectionLot') })" clearable />
         </el-form-item>
-        <el-form-item label="条码" prop="sfc">
-          <el-input ref="sfcRef" v-model="form.sfc" placeholder="请输入条码" @keydown.enter.prevent="keyDownTab" />
+        <el-form-item :label="$t('fields.barcode')" prop="sfc">
+          <el-input ref="sfcRef" v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" @keydown.enter.prevent="keyDownTab" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -108,19 +108,19 @@
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+        <div class="el-upload__text">{{ $t('pages.dropAFileHereOr') }}<em>{{ $t('pages.clickToUpload') }}</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
             <div class="el-upload__tip"><el-checkbox v-model="upload.updateSupport" />是否更新已经存在的条码数据</div>
-            <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">下载模板</el-link>
+            <span>{{ $t('pageLabels.onlyXlsAndXlsxFilesAreSupported') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-link>
           </div>
         </template>
       </el-upload>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="upload.open = false">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitFileForm">确 定</el-button>
+          <el-button @click="upload.open = false">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitFileForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -128,6 +128,7 @@
 </template>
 
 <script setup name="RecCheckDetail" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listRecCheckDetail, getRecCheckDetail, delRecCheckDetail, addRecCheckDetail, updateRecCheckDetail } from '@/api/wms/recCheckDetail';
 import { RecCheckDetailVO, RecCheckDetailQuery, RecCheckDetailForm } from '@/api/wms/recCheckDetail/types';
 import { listRecCheck } from '@/api/wms/recCheck';
@@ -189,9 +190,9 @@ const data = reactive<PageData<RecCheckDetailForm, RecCheckDetailQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    checkNo: [{ required: true, message: '检验批次不能为空', trigger: 'blur' }],
-    sfc: [{ required: true, message: '条码不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    checkNo: [{ required: true, message: requiredFieldMessage('inspectionLot'), trigger: 'blur' }],
+    sfc: [{ required: true, message: requiredFieldMessage('barcode'), trigger: 'blur' }]
   }
 });
 
@@ -267,7 +268,7 @@ const keyEnter = async () => {
           sfcRef.value.select();
         });
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
     }
   });
 };
@@ -284,7 +285,7 @@ const keyDownTab = async () => {
           sfcRef.value.select();
         });
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
     }
   });
 };
@@ -299,7 +300,7 @@ const submitForm = () => {
       } else {
         await addRecCheckDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -309,9 +310,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: RecCheckDetailVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除收货检验单详细编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('receiptInspectionLine', _ids)).finally(() => (loading.value = false));
   await delRecCheckDetail(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 /** 导入按钮操作 */

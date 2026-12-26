@@ -3,16 +3,16 @@
     <template v-for="(item, index) in topMenus">
       <el-menu-item v-if="index < visibleNumber" :key="index" :style="{ '--theme': theme }" :index="item.path"
         ><svg-icon v-if="item.meta && item.meta.icon && item.meta.icon !== '#'" :icon-class="item.meta ? item.meta.icon : ''" />
-        {{ item.meta?.title }}</el-menu-item
+        {{ translateRouteTitle(item.meta?.title) }}</el-menu-item
       >
     </template>
 
     <!-- 顶部菜单超出数量折叠 -->
     <el-sub-menu v-if="topMenus.length > visibleNumber" :style="{ '--theme': theme }" index="more">
-      <template #title>更多菜单</template>
+      <template #title>{{ $t('pages.moreMenus') }}</template>
       <template v-for="(item, index) in topMenus">
         <el-menu-item v-if="index >= visibleNumber" :key="index" :index="item.path"
-          ><svg-icon :icon-class="item.meta ? item.meta.icon : ''" /> {{ item.meta?.title }}</el-menu-item
+          ><svg-icon :icon-class="item.meta ? item.meta.icon : ''" /> {{ translateRouteTitle(item.meta?.title) }}</el-menu-item
         >
       </template>
     </el-sub-menu>
@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateRouteTitle } from '@/utils/i18n';
 import { constantRoutes } from '@/router';
 import { isHttp } from '@/utils/validate';
 import { useAppStore } from '@/store/modules/app';

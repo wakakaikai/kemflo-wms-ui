@@ -10,7 +10,7 @@
         v-if="!item.builtin"
         type="button"
         class="output-remove"
-        title="删除"
+        :title="$t('common.delete')"
         @click="remove(index)"
       >
         <el-icon :size="14"><Delete /></el-icon>

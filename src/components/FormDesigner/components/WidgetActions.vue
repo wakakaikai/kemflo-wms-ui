@@ -1,9 +1,9 @@
 <template>
   <div class="widget-actions">
-    <el-tooltip content="复制" placement="top">
+    <el-tooltip :content="$t('fields.copy')" placement="top">
       <el-button circle type="primary" plain icon="CopyDocument" @click.stop="emit('copy')" />
     </el-tooltip>
-    <el-tooltip content="删除" placement="top">
+    <el-tooltip :content="$t('common.delete')" placement="top">
       <el-button circle type="danger" plain icon="Delete" @click.stop="emit('remove')" />
     </el-tooltip>
   </div>

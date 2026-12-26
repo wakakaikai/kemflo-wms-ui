@@ -1,5 +1,5 @@
 <template>
-  <el-form-item label="排序" class="inv-sort-form-item">
+  <el-form-item :label="$t('pages.sortOrder')" class="inv-sort-form-item">
     <div class="inv-sort-bar">
       <div v-for="(field, index) in fields" :key="field.key" class="inv-sort-item">
         <el-checkbox v-model="field.enabled" @change="emitChange">{{ field.label }}</el-checkbox>

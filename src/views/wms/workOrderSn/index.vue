@@ -4,26 +4,26 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="公司名称" prop="companyName">
-              <el-select v-model="queryParams.companyName" placeholder="请选择公司名称" clearable>
+            <el-form-item :label="$t('fields.companyName')" prop="companyName">
+              <el-select v-model="queryParams.companyName" :placeholder="$t('common.choose', { field: $t('fields.companyName') })" clearable>
                 <el-option v-for="dict in wms_company_name" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="条码" prop="sn">
-              <el-input v-model="queryParams.sn" placeholder="请输入条码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.barcode')" prop="sn">
+              <el-input v-model="queryParams.sn" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="生产线别" prop="productLine">
-              <el-input v-model="queryParams.productLine" placeholder="请输入生产线别" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('pages.productionLine')" prop="productLine">
+              <el-input v-model="queryParams.productLine" :placeholder="$t('common.enter', { field: $t('pages.productionLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="生产日期" prop="productDate">
-              <el-date-picker clearable v-model="queryParams.productDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择生产日期" />
+            <el-form-item :label="$t('fields.productionDate')" prop="productDate">
+              <el-date-picker clearable v-model="queryParams.productDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.productionDate') })" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -37,13 +37,13 @@
             <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:workOrderSn:add']">新增</el-button>
           </el-col>-->
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderSn:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderSn:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderSn:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderSn:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderSn:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderSn:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['wms:workOrderSn:print']" color="#626aef" plain icon="Printer" @click="handlePrintDialog" :disabled="multiple">补打印</el-button>
@@ -54,33 +54,33 @@
 
       <el-table v-loading="loading" :data="workOrderSnList" height="calc(100vh - 280px)" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="公司名称" align="center" prop="companyName" />
-        <el-table-column label="工单号" align="center" prop="workOrderNo" />
-        <el-table-column label="条码" align="center" prop="sn" />
-        <el-table-column label="版本" align="center" prop="version">
+        <el-table-column :label="$t('fields.companyName')" align="center" prop="companyName" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('fields.barcode')" align="center" prop="sn" />
+        <el-table-column :label="$t('fields.version')" align="center" prop="version">
           <template #default="scope">
             <el-tag v-if="scope.row.version" type="success">V{{ scope.row.version }}</el-tag>
             <el-tag v-else></el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="数量" align="center" prop="qty" />
+        <el-table-column :label="$t('fields.quantity')" align="center" prop="qty" />
         <el-table-column label="工单料号" align="center" prop="item" />
-        <el-table-column label="物料描述" align="center" prop="itemDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.materialDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
         <el-table-column label="标签料号" align="center" prop="materialCode" />
-        <el-table-column label="描述" align="center" prop="materialName" show-overflow-tooltip />
-        <el-table-column label="生产线别" align="center" prop="productLine" />
-        <el-table-column label="生产日期" align="center" prop="productDate" width="180">
+        <el-table-column :label="$t('fields.description')" align="center" prop="materialName" show-overflow-tooltip />
+        <el-table-column :label="$t('pages.productionLine')" align="center" prop="productLine" />
+        <el-table-column :label="$t('fields.productionDate')" align="center" prop="productDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.productDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:workOrderSn:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:workOrderSn:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -91,25 +91,25 @@
     </el-card>
 
     <!-- 添加或修改工单条码对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="workOrderSnFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="公司名称" prop="companyName">
+        <el-form-item :label="$t('fields.companyName')" prop="companyName">
           <span>{{ form.companyName }}</span>
         </el-form-item>
-        <el-form-item label="工单号" prop="workOrderNo">
+        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
           <span>{{ form.workOrderNo }}</span>
         </el-form-item>
-        <el-form-item label="条码" prop="sn">
+        <el-form-item :label="$t('fields.barcode')" prop="sn">
           <span>{{ form.sn }}</span>
         </el-form-item>
-        <el-form-item label="数量" prop="qty">
-          <el-input-number v-model="form.qty" :precision="3" :max="form.plannedQty" placeholder="请输入数量" />
+        <el-form-item :label="$t('fields.quantity')" prop="qty">
+          <el-input-number v-model="form.qty" :precision="3" :max="form.plannedQty" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -120,6 +120,7 @@
 </template>
 
 <script setup name="WorkOrderSn" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderSn, getWorkOrderSn, delWorkOrderSn, addWorkOrderSn, updateWorkOrderSn } from '@/api/wms/workOrderSn';
 import { WorkOrderSnVO, WorkOrderSnQuery, WorkOrderSnForm } from '@/api/wms/workOrderSn/types';
 import WorkOrderSnReprintDialog from './components/workOrderSnReprintDialog.vue';
@@ -178,8 +179,8 @@ const data = reactive<PageData<WorkOrderSnForm, WorkOrderSnQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    qty: [{ required: true, message: '数量不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    qty: [{ required: true, message: requiredFieldMessage('quantity'), trigger: 'blur' }]
   }
 });
 
@@ -263,7 +264,7 @@ const submitForm = () => {
       } else {
         await addWorkOrderSn(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -273,9 +274,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: WorkOrderSnVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除工单条码编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('workOrderBarcode', _ids)).finally(() => (loading.value = false));
   await delWorkOrderSn(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 
@@ -293,7 +294,7 @@ const handleExport = () => {
 // 显示打印对话框
 const handlePrintDialog = () => {
   if (selectedRecords.value.length === 0) {
-    proxy?.$modal.msgWarning('请至少选择一条记录进行打印');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAtLeastOneRecordToPrint'));
     return;
   }
   printDialogVisible.value = true;

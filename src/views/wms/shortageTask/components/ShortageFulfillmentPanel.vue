@@ -50,10 +50,10 @@
       <el-table-column type="expand">
         <template #default="{ row }">
           <el-table :data="row.lines" border stripe size="small" class="expand-line-table">
-            <el-table-column prop="workOrderNo" label="工单号" width="120" />
-            <el-table-column prop="materialCode" label="物料编码" min-width="120" />
-            <el-table-column prop="materialName" label="物料描述" min-width="150" show-overflow-tooltip />
-            <el-table-column label="库存类型" width="100" align="center">
+            <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" width="120" />
+            <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="120" />
+            <el-table-column prop="materialName" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
+            <el-table-column :label="$t('fields.stockType')" width="100" align="center">
               <template #default="{ row: line }">
                 <el-tag size="small" :type="line.shortageInventoryType === 'SALES_ORDER' ? 'warning' : 'info'">
                   {{ line.shortageInventoryType === 'SALES_ORDER' ? '销售订单' : '非限制' }}
@@ -63,7 +63,7 @@
             <el-table-column label="池可用(前)" align="right" width="108">
               <template #default="{ row: line }">{{ formatQty(line.poolAvailableBefore) }}</template>
             </el-table-column>
-            <el-table-column label="缺料" align="right" width="96">
+            <el-table-column :label="$t('pages.shortage')" align="right" width="96">
               <template #default="{ row: line }"><span class="shortage-qty">{{ formatQty(line.shortageQty) }}</span></template>
             </el-table-column>
             <el-table-column label="可分配" align="right" width="96">
@@ -72,24 +72,24 @@
             <el-table-column label="仍缺" align="right" width="96">
               <template #default="{ row: line }"><span class="remaining-qty">{{ formatQty(line.remainingQty) }}</span></template>
             </el-table-column>
-            <el-table-column prop="unit" label="单位" width="64" align="center" />
+            <el-table-column prop="unit" :label="$t('fields.unit')" width="64" align="center" />
           </el-table>
         </template>
       </el-table-column>
-      <el-table-column label="序号" width="64" align="center">
+      <el-table-column :label="$t('fields.sequenceNumber')" width="64" align="center">
         <template #default="{ row }">{{ row.sortOrder }}</template>
       </el-table-column>
-      <el-table-column label="需求单号" min-width="140">
+      <el-table-column :label="$t('fields.demandNumber')" min-width="140">
         <template #default="{ row }">
           <el-link v-if="row.demandNo" type="primary" @click="$emit('demand-detail', row)">{{ row.demandNo }}</el-link>
           <span v-else>-</span>
         </template>
       </el-table-column>
       <el-table-column label="需求时间" prop="demandCreateTime" min-width="160" show-overflow-tooltip />
-      <el-table-column label="领料人" min-width="120" show-overflow-tooltip>
+      <el-table-column :label="$t('pageLabels.materialRecipient')" min-width="120" show-overflow-tooltip>
         <template #default="{ row }">{{ formatMaterialUser(row) }}</template>
       </el-table-column>
-      <el-table-column label="缺料行" width="80" align="center">
+      <el-table-column :label="$t('pageLabels.shortageLines')" width="80" align="center">
         <template #default="{ row }">{{ row.lineCount }}</template>
       </el-table-column>
       <el-table-column label="缺料量" align="right" width="96">
@@ -118,17 +118,17 @@
     <el-collapse v-if="result?.pools.length" v-model="poolCollapseOpen" class="pool-collapse">
       <el-collapse-item title="共享库存池明细" name="pool">
         <el-table :data="result.pools" border stripe size="small" max-height="320">
-          <el-table-column prop="materialCode" label="物料编码" min-width="120" />
-          <el-table-column prop="materialName" label="物料描述" min-width="150" show-overflow-tooltip />
-          <el-table-column label="库存类型" width="100" align="center">
+          <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="120" />
+          <el-table-column prop="materialName" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.stockType')" width="100" align="center">
             <template #default="{ row }">
               <el-tag size="small" :type="row.shortageInventoryType === 'SALES_ORDER' ? 'warning' : 'info'">
                 {{ row.shortageInventoryType === 'SALES_ORDER' ? '销售订单' : '非限制' }}
               </el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="销售单号" prop="salesOrderNo" min-width="120" show-overflow-tooltip />
-          <el-table-column label="项次" prop="salesOrderItem" width="88" show-overflow-tooltip />
+          <el-table-column :label="$t('pageLabels.salesOrderNo')" prop="salesOrderNo" min-width="120" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.lineItem')" prop="salesOrderItem" width="88" show-overflow-tooltip />
           <el-table-column label="池总量" align="right" width="96">
             <template #default="{ row }">{{ formatQty(row.initialQty) }}</template>
           </el-table-column>
@@ -138,7 +138,7 @@
           <el-table-column label="剩余" align="right" width="96">
             <template #default="{ row }">{{ formatQty(row.remainingQty) }}</template>
           </el-table-column>
-          <el-table-column prop="unit" label="单位" width="64" align="center" />
+          <el-table-column prop="unit" :label="$t('fields.unit')" width="64" align="center" />
         </el-table>
       </el-collapse-item>
     </el-collapse>

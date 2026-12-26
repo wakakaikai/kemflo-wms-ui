@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="附加项目主表行号" prop="attachmentBo">
-              <el-input v-model="queryParams.attachmentBo" placeholder="请输入附加项目主表行号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.attachmentHeaderLine')" prop="attachmentBo">
+              <el-input v-model="queryParams.attachmentBo" :placeholder="$t('common.enter', { field: $t('fields.attachmentHeaderLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="附加明细行号" prop="attachedGbo">
-              <el-input v-model="queryParams.attachedGbo" placeholder="请输入附加明细行号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.attachmentDetailLine')" prop="attachedGbo">
+              <el-input v-model="queryParams.attachedGbo" :placeholder="$t('common.enter', { field: $t('fields.attachmentDetailLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="此次附加的对象个数" prop="countTotal">
-              <el-input v-model="queryParams.countTotal" placeholder="请输入此次附加的对象个数" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.attachedObjectCount')" prop="countTotal">
+              <el-input v-model="queryParams.countTotal" :placeholder="$t('common.enter', { field: $t('fields.attachedObjectCount') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:attached:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:attached:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:attached:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:attached:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:attached:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:attached:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:attached:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:attached:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -43,26 +43,26 @@
 
       <el-table v-loading="loading" :data="attachedList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="记录唯一ID" align="center" prop="id" v-if="true" />
-        <el-table-column label="附加项目主表行号" align="center" prop="attachmentBo" />
-        <el-table-column label="附加明细行号" align="center" prop="attachedGbo" />
-        <el-table-column label="此次附加的对象个数" align="center" prop="countTotal" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="记录创建者ID" align="center" prop="createUserId" />
-        <el-table-column label="记录创建者" align="center" prop="creator" />
-        <el-table-column label="记录最后更新者ID" align="center" prop="modifyUserId" />
-        <el-table-column label="记录最后更新者" align="center" prop="updater" />
-        <el-table-column label="记录最后更新时间" align="center" prop="modifyTime" width="180">
+        <el-table-column :label="$t('fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.attachmentHeaderLine')" align="center" prop="attachmentBo" />
+        <el-table-column :label="$t('fields.attachmentDetailLine')" align="center" prop="attachedGbo" />
+        <el-table-column :label="$t('fields.attachedObjectCount')" align="center" prop="countTotal" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('fields.creatorId')" align="center" prop="createUserId" />
+        <el-table-column :label="$t('fields.recordCreator')" align="center" prop="creator" />
+        <el-table-column :label="$t('fields.lastEditorId')" align="center" prop="modifyUserId" />
+        <el-table-column :label="$t('fields.lastEditor')" align="center" prop="updater" />
+        <el-table-column :label="$t('fields.lastUpdateTime')" align="center" prop="modifyTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.modifyTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:attached:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:attached:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -72,25 +72,25 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改附加项明细对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="attachedFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="附加项目主表行号" prop="attachmentBo">
-          <el-input v-model="form.attachmentBo" placeholder="请输入附加项目主表行号" />
+        <el-form-item :label="$t('fields.attachmentHeaderLine')" prop="attachmentBo">
+          <el-input v-model="form.attachmentBo" :placeholder="$t('common.enter', { field: $t('fields.attachmentHeaderLine') })" />
         </el-form-item>
-        <el-form-item label="附加明细行号" prop="attachedGbo">
-          <el-input v-model="form.attachedGbo" placeholder="请输入附加明细行号" />
+        <el-form-item :label="$t('fields.attachmentDetailLine')" prop="attachedGbo">
+          <el-input v-model="form.attachedGbo" :placeholder="$t('common.enter', { field: $t('fields.attachmentDetailLine') })" />
         </el-form-item>
-        <el-form-item label="此次附加的对象个数" prop="countTotal">
-          <el-input v-model="form.countTotal" placeholder="请输入此次附加的对象个数" />
+        <el-form-item :label="$t('fields.attachedObjectCount')" prop="countTotal">
+          <el-input v-model="form.countTotal" :placeholder="$t('common.enter', { field: $t('fields.attachedObjectCount') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -98,6 +98,7 @@
 </template>
 
 <script setup name="Attached" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listAttached, getAttached, delAttached, addAttached, updateAttached } from '@/api/mes/attached';
 import { AttachedVO, AttachedQuery, AttachedForm } from '@/api/mes/attached/types';
 
@@ -162,23 +163,23 @@ const data = reactive<PageData<AttachedForm, AttachedQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '记录唯一ID不能为空', trigger: 'blur' }],
-    attachmentBo: [{ required: true, message: '附加项目主表行号不能为空', trigger: 'blur' }],
-    attachedGbo: [{ required: true, message: '附加明细行号不能为空', trigger: 'blur' }],
-    countTotal: [{ required: true, message: '此次附加的对象个数不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }],
-    createUserId: [{ required: true, message: '记录创建者ID不能为空', trigger: 'blur' }],
-    creator: [{ required: true, message: '记录创建者不能为空', trigger: 'blur' }],
-    modifyUserId: [{ required: true, message: '记录最后更新者ID不能为空', trigger: 'blur' }],
-    updater: [{ required: true, message: '记录最后更新者不能为空', trigger: 'blur' }],
-    modifyTime: [{ required: true, message: '记录最后更新时间不能为空', trigger: 'blur' }],
-    deleteFlag: [{ required: true, message: '删除标记不能为空', trigger: 'blur' }],
-    auditDataVersion: [{ required: true, message: '锁版本不能为空', trigger: 'blur' }],
-    secBuId: [{ required: true, message: '数据归属组织id不能为空', trigger: 'blur' }],
-    secUserId: [{ required: true, message: '数据归属雇员id不能为空', trigger: 'blur' }],
-    secOuId: [{ required: true, message: '数据归属公司id不能为空', trigger: 'blur' }],
-    belongOrgId: [{ required: true, message: '所属组织ID不能为空', trigger: 'blur' }],
-    tenantOrgId: [{ required: true, message: '租户组织ID不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }],
+    attachmentBo: [{ required: true, message: requiredFieldMessage('attachmentHeaderLine'), trigger: 'blur' }],
+    attachedGbo: [{ required: true, message: requiredFieldMessage('attachmentDetailLine'), trigger: 'blur' }],
+    countTotal: [{ required: true, message: requiredFieldMessage('attachedObjectCount'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }],
+    createUserId: [{ required: true, message: requiredFieldMessage('creatorId'), trigger: 'blur' }],
+    creator: [{ required: true, message: requiredFieldMessage('recordCreator'), trigger: 'blur' }],
+    modifyUserId: [{ required: true, message: requiredFieldMessage('lastEditorId'), trigger: 'blur' }],
+    updater: [{ required: true, message: requiredFieldMessage('lastEditor'), trigger: 'blur' }],
+    modifyTime: [{ required: true, message: requiredFieldMessage('lastUpdateTime'), trigger: 'blur' }],
+    deleteFlag: [{ required: true, message: requiredFieldMessage('deletionFlagField'), trigger: 'blur' }],
+    auditDataVersion: [{ required: true, message: requiredFieldMessage('lockVersion'), trigger: 'blur' }],
+    secBuId: [{ required: true, message: requiredFieldMessage('ownerOrganizationId'), trigger: 'blur' }],
+    secUserId: [{ required: true, message: requiredFieldMessage('ownerEmployeeId'), trigger: 'blur' }],
+    secOuId: [{ required: true, message: requiredFieldMessage('ownerCompanyId'), trigger: 'blur' }],
+    belongOrgId: [{ required: true, message: requiredFieldMessage('organizationId'), trigger: 'blur' }],
+    tenantOrgId: [{ required: true, message: requiredFieldMessage('tenantOrganizationId'), trigger: 'blur' }]
   }
 });
 
@@ -251,7 +252,7 @@ const submitForm = () => {
       } else {
         await addAttached(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -261,9 +262,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: AttachedVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除附加项明细编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('attachmentLine', _ids)).finally(() => (loading.value = false));
   await delAttached(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

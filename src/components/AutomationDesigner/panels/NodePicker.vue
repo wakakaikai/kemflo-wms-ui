@@ -5,7 +5,7 @@
         <div class="action-picker" role="dialog" aria-modal="true">
           <div class="action-picker-header">
             <span class="action-picker-title">选择一个动作</span>
-            <button class="action-picker-close" aria-label="关闭" @click="close">×</button>
+            <button class="action-picker-close" :aria-label="$t('common.close')" @click="close">×</button>
           </div>
 
           <div class="action-picker-search">

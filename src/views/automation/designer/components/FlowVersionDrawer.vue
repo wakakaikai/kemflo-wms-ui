@@ -2,7 +2,7 @@
   <el-drawer :model-value="visible" title="版本记录" size="430px" append-to-body @close="$emit('close')">
     <div class="version-toolbar">
       <div>
-        <strong>流程版本</strong>
+        <strong>{{ $t('pages.workflowVersions') }}</strong>
         <p>预览历史设计，或恢复为当前草稿。</p>
       </div>
       <el-button text :loading="loading" @click="$emit('refresh')">
@@ -24,7 +24,7 @@
           <small v-if="item.checksum">校验和 {{ item.checksum.slice(0, 10) }}</small>
         </div>
         <div class="version-actions">
-          <el-button link type="primary" @click="$emit('preview', item)">预览</el-button>
+          <el-button link type="primary" @click="$emit('preview', item)">{{ $t('pageLabels.preview') }}</el-button>
           <el-button link type="warning" @click="$emit('restore', item)">恢复</el-button>
         </div>
       </article>

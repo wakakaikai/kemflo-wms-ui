@@ -28,7 +28,7 @@
         <el-col :lg="2" :md="2">
           <el-upload action="#" :http-request="requestUpload" :show-file-list="false" :before-upload="beforeUpload">
             <el-button>
-              选择
+              {{ $t('fields.select') }}
               <el-icon class="el-icon--right">
                 <Upload />
               </el-icon>
@@ -48,7 +48,7 @@
           <el-button icon="RefreshRight" @click="rotateRight()"></el-button>
         </el-col>
         <el-col :lg="{ span: 2, offset: 6 }" :md="2">
-          <el-button type="primary" @click="uploadImg()">提 交</el-button>
+          <el-button type="primary" @click="uploadImg()">{{ $t('common.submit') }}</el-button>
         </el-col>
       </el-row>
     </el-dialog>
@@ -56,6 +56,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import 'vue-cropper/dist/index.css';
 import { VueCropper } from 'vue-cropper';
 import { uploadAvatar } from '@/api/system/user';
@@ -121,7 +122,7 @@ const changeScale = (num: number) => {
 /** 上传预处理 */
 const beforeUpload = (file: UploadRawFile): any => {
   if (file.type.indexOf('image/') == -1) {
-    proxy?.$modal.msgError('文件格式错误，请上传图片类型,如：JPG，PNG后缀的文件。');
+    proxy?.$modal.msgError(translateMessage('feedback.uploadAnImageSuchAsJpgOrPng'));
   } else {
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -140,7 +141,7 @@ const uploadImg = async () => {
     open.value = false;
     options.img = res.data.imgUrl;
     userStore.setAvatar(options.img);
-    proxy?.$modal.msgSuccess('修改成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.updated'));
     visible.value = false;
   });
 };

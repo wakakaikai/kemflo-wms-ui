@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="入库标识卡号" prop="workOrderSn">
               <el-input v-model="queryParams.workOrderSn" placeholder="请输入入库标识卡号" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,7 +23,7 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -32,13 +32,13 @@
       <el-table v-loading="loading" :data="reportList" :height="tableHeight" border fixed-header>
         <el-table-column type="expand">
           <template #default="scope">
-            <el-table :data="scope.row.mesShopOrderReportVoList" style="width: calc(100% - 50px); margin: 10px 0 10px 50px" empty-text="暂无数据">
+            <el-table :data="scope.row.mesShopOrderReportVoList" style="width: calc(100% - 50px); margin: 10px 0 10px 50px" :empty-text="$t('pages.noData')">
 <!--              <el-table-column label="工单号" align="center" prop="shopOrder" />-->
-              <el-table-column label="工作中心" align="center" prop="workCenter" />
-              <el-table-column label="开工时间" align="center" prop="startDateTime" min-width="120" />
-              <el-table-column label="完工时间" align="center" prop="endDateTime" min-width="120" />
-              <el-table-column label="标准产能" align="center" prop="standardCapacity" />
-              <el-table-column label="标准人数" align="center" prop="standardPersonNumber" />
+              <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+              <el-table-column :label="$t('fields.productionStartTime')" align="center" prop="startDateTime" min-width="120" />
+              <el-table-column :label="$t('fields.completionTime')" align="center" prop="endDateTime" min-width="120" />
+              <el-table-column :label="$t('fields.standardCapacity')" align="center" prop="standardCapacity" />
+              <el-table-column :label="$t('pages.standardHeadcount')" align="center" prop="standardPersonNumber" />
               <el-table-column label="平均人数" align="center" prop="personNumber" />
               <el-table-column label="报工数量" align="center" prop="mesReportQty">
                 <template #default="scope">
@@ -50,14 +50,14 @@
                   {{ scope.row.qtyScrapped ? parseFloat(scope.row.qtyScrapped) : '-' }}
                 </template>
               </el-table-column>
-              <el-table-column label="起迄时长" align="center" prop="totalDuration" />
-              <el-table-column label="休息时长" align="center" prop="restDuration" />
-              <el-table-column label="操作时长" align="center" prop="operationDuration" />
+              <el-table-column :label="$t('fields.elapsedTime')" align="center" prop="totalDuration" />
+              <el-table-column :label="$t('fields.breakDuration')" align="center" prop="restDuration" />
+              <el-table-column :label="$t('fields.operationDuration')" align="center" prop="operationDuration" />
 <!--              <el-table-column label="停止时间" align="center" prop="stopDuration" />-->
               <el-table-column label="异常时间" align="center" prop="abnormalDuration" />
-              <el-table-column label="有效时长" align="center" prop="effectiveDuration" />
-              <el-table-column label="实际人时" align="center" prop="personTime" />
-              <el-table-column label="速度稼动率" align="center" prop="speedRate" width="120">
+              <el-table-column :label="$t('fields.validityPeriod')" align="center" prop="effectiveDuration" />
+              <el-table-column :label="$t('fields.actualPersonHours')" align="center" prop="personTime" />
+              <el-table-column :label="$t('pages.performance')" align="center" prop="speedRate" width="120">
                 <template #default="scope">
                   <el-progress type="circle" :percentage="Number(scope.row.speedRate) || 0" :width="70" :color="getProgressColor(Number(scope.row.speedRate))" class="custom-speed-progress-circle">
                     <template #default="{ percentage }">
@@ -76,7 +76,7 @@
                 </template>
               </el-table-column>
 
-              <el-table-column label="良品率" align="center" prop="goodRate" width="120">
+              <el-table-column :label="$t('pages.qualityRate')" align="center" prop="goodRate" width="120">
                 <template #default="scope">
                   <el-progress type="circle" :percentage="Number(scope.row.goodRate) || 0" :width="70" :color="getProgressColor(Number(scope.row.goodRate))" class="custom-good-progress-circle">
                     <template #default="{ percentage }">
@@ -94,7 +94,7 @@
                   </el-progress>
                 </template>
               </el-table-column>
-              <el-table-column label="操作" align="center" width="120" fixed="right">
+              <el-table-column :label="$t('common.operations')" align="center" width="120" fixed="right">
                 <template #default="{ row }">
                   <el-button link type="primary" icon="View" @click="handleViewDetail(row)"> 查看明细 </el-button>
                 </template>
@@ -102,7 +102,7 @@
             </el-table>
           </template>
         </el-table-column>
-        <el-table-column label="状态" align="left" min-width="200">
+        <el-table-column :label="$t('common.status')" align="left" min-width="200">
           <template #default="scope">
             <div class="status-with-detail">
               <div class="status-indicator-inline">
@@ -120,13 +120,13 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="工单号" align="center" prop="workOrderNo" />
-        <el-table-column label="工序" align="center" prop="process" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('fields.operation')" align="center" prop="process" />
         <el-table-column label="工序名称" align="center" prop="processShortDesc" show-overflow-tooltip />
-        <el-table-column label="产品料号" align="center" prop="item" />
-        <el-table-column label="产品描述" align="left" prop="itemDesc" show-overflow-tooltip />
-        <el-table-column label="工作中心" align="center" prop="workCenter" />
-        <el-table-column label="计划数量" align="center" prop="plannedQty" />
+        <el-table-column :label="$t('fields.productItemNumber')" align="center" prop="item" />
+        <el-table-column :label="$t('fields.productDescription')" align="left" prop="itemDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="plannedQty" />
         <el-table-column label="报工数量" align="center" prop="mesReportQty">
           <template #default="scope">
             <span>
@@ -134,9 +134,9 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="计划开始时间" align="center" prop="plannedStartDate" />
+        <el-table-column :label="$t('fields.plannedStartTime')" align="center" prop="plannedStartDate" />
         <el-table-column label="计划结束时间" align="center" prop="plannedEndDate" />
-        <el-table-column label="实际开始时间" align="center" prop="actualStartDate" />
+        <el-table-column :label="$t('pages.actualStartTime')" align="center" prop="actualStartDate" />
         <el-table-column label="实际结束时间" align="center" prop="actualEndDate" />
         <!--        <el-table-column label="速度稼动率" align="center" prop="speedRate" width="120">
           <template #default="scope">
@@ -182,7 +182,7 @@
           </template>
         </el-table-column>-->
 
-        <el-table-column label="速度稼动率" align="center" prop="speedRate" width="120">
+        <el-table-column :label="$t('pages.performance')" align="center" prop="speedRate" width="120">
           <template #default="scope">
             <el-progress type="circle" :percentage="Number(scope.row.speedRate) || 0" :width="70" :color="getProgressColor(Number(scope.row.speedRate))" class="custom-speed-progress-circle">
               <template #default="{ percentage }">
@@ -201,7 +201,7 @@
           </template>
         </el-table-column>
 
-        <el-table-column label="良品率" align="center" prop="goodRate" width="120">
+        <el-table-column :label="$t('pages.qualityRate')" align="center" prop="goodRate" width="120">
           <template #default="scope">
             <el-progress type="circle" :percentage="Number(scope.row.goodRate) || 0" :width="70" :color="getProgressColor(Number(scope.row.goodRate))" class="custom-good-progress-circle">
               <template #default="{ percentage }">

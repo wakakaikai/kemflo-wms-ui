@@ -9,45 +9,45 @@
             </el-icon>
           </div>
           <div>
-            <div class="setting-title">小米出货目的仓标签</div>
-            <div class="setting-subtitle">选择目的仓后生成二维码，通过浏览器直接打印</div>
+            <div class="setting-title">{{ $t('warehousePicker.label') }}</div>
+            <div class="setting-subtitle">{{ $t('warehousePicker.hint') }}</div>
           </div>
         </div>
         <div class="setting-badges">
           <el-tag effect="plain">97 × 84 mm</el-tag>
-          <el-tag type="success" effect="plain">铜版纸</el-tag>
+          <el-tag type="success" effect="plain">{{ $t('warehousePicker.paper') }}</el-tag>
         </div>
       </div>
 
       <div class="warehouse-toolbar">
         <div class="warehouse-selector">
           <div class="warehouse-input-group">
-            <el-input :model-value="selectedWarehouseName" class="warehouse-input" size="large" placeholder="请从WMS字典选择目的仓" readonly @click="openWarehouseDialog">
+            <el-input :model-value="translateDictLabel(selectedWarehouseName)" class="warehouse-input" size="large" :placeholder="$t('feedback.selectDestinationWarehouse')" readonly @click="openWarehouseDialog">
               <template #prefix>
                 <el-icon>
                   <OfficeBuilding />
                 </el-icon>
               </template>
             </el-input>
-            <el-button type="primary" size="large" icon="Search" class="warehouse-picker-button" @click="openWarehouseDialog">选择目的仓</el-button>
+            <el-button type="primary" size="large" icon="Search" class="warehouse-picker-button" @click="openWarehouseDialog">{{ $t('warehousePicker.select') }}</el-button>
           </div>
-          <div v-if="selectedWarehouseCode" class="field-hint">仓库编码：{{ selectedWarehouseCode }}</div>
+          <div v-if="selectedWarehouseCode" class="field-hint">{{ $t('fields.warehouseCode') }} · {{ selectedWarehouseCode }}</div>
         </div>
-        <el-button class="print-button" type="primary" size="large" icon="Printer" :disabled="!canPrint" @click="print()">网页打印</el-button>
+        <el-button class="print-button" type="primary" size="large" icon="Printer" :disabled="!canPrint" @click="print()">{{ $t('warehousePicker.print') }}</el-button>
       </div>
     </section>
 
     <section class="preview-card">
       <div class="preview-header">
         <div>
-          <div class="preview-title">标签预览（97mm*84mm）</div>
-          <div class="preview-subtitle">打印时仅输出下方白色标签区域</div>
+          <div class="preview-title">{{ $t('pageLabels.labelPreview') }} (97 × 84 mm)</div>
+          <div class="preview-subtitle">{{ $t('warehousePicker.previewHint') }}</div>
         </div>
         <div class="preview-status">
           <el-tag :type="selectedWarehouseName ? 'success' : 'warning'" effect="light">
-            {{ selectedWarehouseName ? '目的仓已选择' : '待选择目的仓' }}
+            {{ selectedWarehouseName ? $t('warehousePicker.selected') : $t('feedback.selectDestinationWarehouse') }}
           </el-tag>
-          <el-tag type="info" effect="plain">二维码：{{ selectedWarehouseCode || '待生成' }}</el-tag>
+          <el-tag type="info" effect="plain">QR · {{ selectedWarehouseCode || '—' }}</el-tag>
         </div>
       </div>
 
@@ -57,36 +57,39 @@
             <img :src="miLogo" alt="MI" />
           </div>
 
-          <canvas ref="qrCodeCanvasRef" class="label-qr-code" aria-label="目的仓编码二维码"></canvas>
+          <canvas ref="qrCodeCanvasRef" class="label-qr-code" :aria-label="$t('warehousePicker.qr')"></canvas>
 
           <div class="warehouse-content">
-            <div class="warehouse-label-title">目的仓：</div>
-            <div class="warehouse-name">{{ selectedWarehouseName || '' }}</div>
+            <div class="warehouse-label-title">{{ $t('pageLabels.destinationWarehouseLabel') }}</div>
+            <div class="warehouse-name">{{ translateDictLabel(selectedWarehouseName) }}</div>
           </div>
         </div>
       </div>
     </section>
 
-    <el-dialog v-model="warehouseDialogVisible" title="选择出货目的仓" width="60%" append-to-body destroy-on-close>
-      <el-input v-model="warehouseKeyword" placeholder="按仓库名称或编码搜索" clearable class="warehouse-search" />
-      <el-table v-loading="warehouseLoading" :data="filteredWarehouseOptions" border stripe highlight-current-row max-height="420" empty-text="目的仓字典暂无数据" :row-class-name="warehouseRowClassName" @row-click="selectWarehouseRow">
+    <el-dialog v-model="warehouseDialogVisible" :title="$t('warehousePicker.select')" width="60%" append-to-body destroy-on-close>
+      <el-input v-model="warehouseKeyword" :placeholder="$t('warehousePicker.search')" clearable class="warehouse-search" />
+      <el-table v-loading="warehouseLoading" :data="filteredWarehouseOptions" border stripe highlight-current-row max-height="420" :empty-text="$t('warehousePicker.empty')" :row-class-name="warehouseRowClassName" @row-click="selectWarehouseRow">
         <el-table-column width="56" align="center">
           <template #default="scope">
             <el-radio v-model="pendingWarehouseCode" :value="String(scope.row.dictValue || '')" @click.stop />
           </template>
         </el-table-column>
-        <el-table-column prop="dictLabel" label="目的仓名称" min-width="220" show-overflow-tooltip />
-        <el-table-column prop="dictValue" label="仓库编码" min-width="150" show-overflow-tooltip />
+        <el-table-column prop="dictLabel" :label="$t('warehousePicker.name')" min-width="220" show-overflow-tooltip>
+          <template #default="{ row }">{{ translateDictLabel(row.dictLabel) }}</template>
+        </el-table-column>
+        <el-table-column prop="dictValue" :label="$t('fields.warehouseCode')" min-width="150" show-overflow-tooltip />
       </el-table>
       <template #footer>
-        <el-button @click="warehouseDialogVisible = false">取消</el-button>
-        <el-button type="primary" :disabled="!pendingWarehouseCode" @click="confirmWarehouseSelection">确定</el-button>
+        <el-button @click="warehouseDialogVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :disabled="!pendingWarehouseCode" @click="confirmWarehouseSelection">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="MiSnShippingDestinationWarehousePrint" lang="ts">
+import { translateMessage, translateDictLabel } from '@/utils/i18n';
 import { computed, nextTick, ref, watch } from 'vue';
 import QRCode from 'qrcode';
 import { ElMessage } from 'element-plus';
@@ -143,7 +146,7 @@ const filteredWarehouseOptions = computed(() => {
   if (!keyword) {
     return warehouseOptions.value;
   }
-  return warehouseOptions.value.filter((item) => `${item.dictLabel || ''} ${item.dictValue || ''} ${item.remark || ''}`.toLowerCase().includes(keyword));
+  return warehouseOptions.value.filter((item) => `${item.dictLabel || ''} ${translateDictLabel(item.dictLabel)} ${item.dictValue || ''} ${item.remark || ''}`.toLowerCase().includes(keyword));
 });
 
 const labelStyle = computed(() => ({
@@ -164,7 +167,7 @@ const renderQrCode = async () => {
       color: { dark: '#000000', light: '#ffffff' }
     });
   } catch {
-    ElMessage.error('二维码内容过长，无法生成目的仓标签');
+    ElMessage.error(translateMessage('feedback.qrContentTooLongForDestinationLabel'));
   }
 };
 
@@ -207,7 +210,7 @@ const warehouseRowClassName = ({ row }: { row: DictDataVO }) => (String(row.dict
 const confirmWarehouseSelection = () => {
   const warehouse = warehouseOptions.value.find((item) => String(item.dictValue || '').trim() === pendingWarehouseCode.value);
   if (!warehouse) {
-    ElMessage.warning('请选择目的仓');
+    ElMessage.warning(translateMessage('feedback.selectDestinationWarehouse'));
     return;
   }
   selectedWarehouseCode.value = String(warehouse.dictValue || '').trim();
@@ -258,23 +261,23 @@ const collectPrintStyleResources = () =>
 
 const print = (options: PrintOptions = {}) => {
   if (!selectedWarehouseName.value.trim()) {
-    ElMessage.warning('请先选择目的仓');
+    ElMessage.warning(translateMessage('feedback.selectDestinationFirst'));
     return;
   }
   if (!selectedWarehouseCode.value.trim()) {
-    ElMessage.warning('目的仓编码不能为空');
+    ElMessage.warning(translateMessage('feedback.destinationWarehouseCodeRequired'));
     return;
   }
   const labelHtml = serializeLabelContent();
   if (!labelHtml) {
-    ElMessage.error('标签内容尚未生成');
+    ElMessage.error(translateMessage('feedback.labelContentHasNotBeenGenerated'));
     return;
   }
 
   const taskName = options.taskName || `出货目的仓标签-${selectedWarehouseName.value}`;
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    ElMessage.error('打印窗口被拦截，请允许弹窗后重试');
+    ElMessage.error(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
   const pageCount = Math.max(1, Math.trunc(props.copies));

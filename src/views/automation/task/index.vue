@@ -12,18 +12,18 @@
                 <el-option label="定时触发" value="SCHEDULED" />
               </el-select>
             </el-form-item>
-            <el-form-item label="状态" prop="status">
+            <el-form-item :label="$t('common.status')" prop="status">
               <el-select v-model="queryParams.status" placeholder="任务状态" clearable style="width: 140px">
-                <el-option label="待执行" value="PENDING" />
-                <el-option label="运行中" value="RUNNING" />
-                <el-option label="成功" value="SUCCESS" />
-                <el-option label="失败" value="FAILED" />
-                <el-option label="已取消" value="CANCELLED" />
+                <el-option :label="$t('pages.pendingExecution')" value="PENDING" />
+                <el-option :label="$t('pageLabels.running')" value="RUNNING" />
+                <el-option :label="$t('pages.success')" value="SUCCESS" />
+                <el-option :label="$t('pages.failed')" value="FAILED" />
+                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -42,32 +42,32 @@
 
       <el-table v-loading="loading" :data="taskList" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column label="实例ID" prop="instanceId" min-width="100" />
+        <el-table-column :label="$t('fields.instanceId')" prop="instanceId" min-width="100" />
         <el-table-column label="任务类型" align="center" width="120" prop="taskType" />
-        <el-table-column label="状态" align="center" width="100">
+        <el-table-column :label="$t('common.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="taskStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="优先级" align="center" width="70" prop="priority" />
-        <el-table-column label="重试次数" align="center" width="100">
+        <el-table-column :label="$t('fields.priority')" align="center" width="70" prop="priority" />
+        <el-table-column :label="$t('pageLabels.retryCount')" align="center" width="100">
           <template #default="scope">
             <span>{{ scope.row.retryCount || 0 }} / {{ scope.row.maxRetryCount || 3 }}</span>
           </template>
         </el-table-column>
         <el-table-column label="最后错误" prop="lastError" min-width="200" show-overflow-tooltip />
-        <el-table-column label="创建时间" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" label="操作" width="120">
+        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="120">
           <template #default="scope">
             <el-button
               v-if="scope.row.status === 'FAILED'"
               link type="primary" icon="Refresh"
               @click="handleRetry(scope.row)"
-            >重试</el-button>
+            >{{ $t('pageLabels.retry') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -84,6 +84,7 @@
 </template>
 
 <script setup name="AutomationTask" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, reactive, ref, toRefs, computed, onMounted } from 'vue';
 import { FormInstance } from 'element-plus';
 import { listTask, retryTask } from '@/api/automation/task';
@@ -144,23 +145,23 @@ const handleSelectionChange = (selection: AutoTaskVo[]) => {
 
 /** 重试 */
 const handleRetry = async (row: AutoTaskVo) => {
-  await proxy?.$modal.confirm('确认重试该任务?');
+  await proxy?.$modal.confirm(translateMessage('feedback.retryThisTask'));
   await retryTask(row.id);
-  proxy?.$modal.msgSuccess('已触发重试');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.retryTriggered'));
   await getList();
 };
 
 /** 批量重试 */
 const handleBatchRetry = async () => {
   if (selectedIds.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择要重试的任务');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectTasksToRetry'));
     return;
   }
   await proxy?.$modal.confirm('确认重试选中的 ' + selectedIds.value.length + ' 个任务?');
   for (const id of selectedIds.value) {
     await retryTask(id);
   }
-  proxy?.$modal.msgSuccess('批量重试成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.batchRetrySuccessful'));
   await getList();
 };
 

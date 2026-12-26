@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="入库标识卡号" prop="workOrderSn">
               <el-input v-model="queryParams.workOrderSn" placeholder="请输入入库标识卡号" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,7 +23,7 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -31,7 +31,7 @@
 
       <el-table v-loading="loading" :data="workOrderProcessList" @selection-change="handleSelectionChange" :height="tableHeight" border stripe fixed-header>
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="状态" align="left" min-width="200" fixed="left">
+        <el-table-column :label="$t('common.status')" align="left" min-width="200" fixed="left">
           <template #default="scope">
             <div class="status-with-detail">
               <div class="status-indicator-inline">
@@ -49,20 +49,20 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="工单号" align="center" prop="workOrderNo" fixed="left" />
-        <el-table-column label="工序" align="center" prop="process" fixed="left" />
-        <el-table-column label="工序描述" align="center" prop="processShortDesc" show-overflow-tooltip />
-        <el-table-column label="工作中心" align="center" prop="workCenter" />
-        <el-table-column label="产品料号" align="center" prop="item" show-overflow-tooltip />
-        <el-table-column label="产品描述" align="center" prop="itemDesc" show-overflow-tooltip />
-        <el-table-column label="客户订单" align="center" prop="salesOrderNo" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" fixed="left" />
+        <el-table-column :label="$t('fields.operation')" align="center" prop="process" fixed="left" />
+        <el-table-column :label="$t('fields.operationDescription')" align="center" prop="processShortDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('fields.productItemNumber')" align="center" prop="item" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.productDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('pageLabels.customerOrder')" align="center" prop="salesOrderNo" />
         <el-table-column label="订单项次" align="center" prop="salesOrderItem" />
         <el-table-column label="客户交期" align="center" prop="soDeliveryDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.soDeliveryDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="工单数量" align="center" prop="plannedQty">
+        <el-table-column :label="$t('pageLabels.orderQuantity')" align="center" prop="plannedQty">
           <template #default="scope">
             <span>
               {{ scope.row.plannedQty ? parseFloat(scope.row.plannedQty) : '-' }}
@@ -90,20 +90,20 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="标准人数" align="center" prop="standardPersonNumber">
+        <el-table-column :label="$t('pages.standardHeadcount')" align="center" prop="standardPersonNumber">
           <template #default="scope">
             <span>
               {{ scope.row.standardPersonNumber ? parseFloat(scope.row.standardPersonNumber) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="标准产能" align="center" prop="standardPersonCapacity" />
-        <el-table-column label="预计开工" align="center" prop="plannedStartDate" />
-        <el-table-column label="预计完工" align="center" prop="plannedEndDate" />
+        <el-table-column :label="$t('fields.standardCapacity')" align="center" prop="standardPersonCapacity" />
+        <el-table-column :label="$t('pages.plannedStart')" align="center" prop="plannedStartDate" />
+        <el-table-column :label="$t('pageLabels.plannedFinish')" align="center" prop="plannedEndDate" />
         <el-table-column label="预计生产时长" align="center" prop="plannedDurationDesc" />
         <el-table-column label="预计DTD生产时长" align="center" prop="plannedD2DDurationDesc" />
-        <el-table-column label="实际开工" align="center" prop="actualStartDate" min-width="100" />
-        <el-table-column label="实际完工" align="center" prop="actualEndDate" min-width="100" >
+        <el-table-column :label="$t('pages.actualStart')" align="center" prop="actualStartDate" min-width="100" />
+        <el-table-column :label="$t('pages.actualFinish')" align="center" prop="actualEndDate" min-width="100" >
           <template #default="scope">
             <span>
               {{ scope.row.mesReportQty >= scope.row.plannedQty ? scope.row.actualEndDate : '' }}

@@ -5,7 +5,7 @@
         <!-- 部门树 -->
         <el-col :lg="4" :xs="24" style="">
           <el-card shadow="hover">
-            <el-input v-model="deptName" placeholder="请输入部门名称" prefix-icon="Search" clearable />
+            <el-input v-model="deptName" :placeholder="$t('common.enter', { field: $t('fields.departmentName') })" prefix-icon="Search" clearable />
             <el-tree
               ref="deptTreeRef"
               class="mt-2"
@@ -25,15 +25,15 @@
             <div v-show="showSearch" class="mb-[10px]">
               <el-card shadow="hover">
                 <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-                  <el-form-item label="账号" prop="userName">
-                    <el-input v-model="queryParams.userName" placeholder="请输入账号" clearable @keyup.enter="handleQuery" />
+                  <el-form-item :label="$t('fields.accountAlt')" prop="userName">
+                    <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
                   </el-form-item>
-                  <el-form-item label="手机号码" prop="phonenumber">
-                    <el-input v-model="queryParams.phonenumber" placeholder="请输入手机号码" clearable @keyup.enter="handleQuery" />
+                  <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
+                    <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.enter', { field: $t('fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
                   </el-form-item>
                   <el-form-item>
-                    <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                    <el-button icon="Refresh" @click="() => resetQuery()">重置</el-button>
+                    <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                    <el-button icon="Refresh" @click="() => resetQuery()">{{ $t('common.reset') }}</el-button>
                   </el-form-item>
                 </el-form>
               </el-card>
@@ -60,18 +60,18 @@
               @checkbox-change="handleCheckboxChange"
             >
               <vxe-column type="checkbox" width="50" align="center" />
-              <vxe-column key="userId" title="用户编号" align="center" field="userId" />
-              <vxe-column key="userName" title="账号" align="center" field="userName" />
-              <vxe-column key="nickName" title="姓名" align="center" field="nickName" />
-              <vxe-column key="deptName" title="部门" align="center" field="deptName" />
-              <vxe-column key="phonenumber" title="手机号码" align="center" field="phonenumber" width="120" />
-              <vxe-column key="status" title="状态" align="center">
+              <vxe-column key="userId" :title="$t('pageLabels.userId')" align="center" field="userId" />
+              <vxe-column key="userName" :title="$t('login.username')" align="center" field="userName" />
+              <vxe-column key="nickName" :title="$t('fields.fullName')" align="center" field="nickName" />
+              <vxe-column key="deptName" :title="$t('fields.department')" align="center" field="deptName" />
+              <vxe-column key="phonenumber" :title="$t('fields.mobilePhone')" align="center" field="phonenumber" width="120" />
+              <vxe-column key="status" :title="$t('common.status')" align="center">
                 <template #default="scope">
                   <dict-tag :options="sys_normal_disable" :value="scope.row.status"></dict-tag>
                 </template>
               </vxe-column>
 
-              <vxe-column title="创建时间" align="center" width="160">
+              <vxe-column :title="$t('common.createdAt')" align="center" width="160">
                 <template #default="scope">
                   <span>{{ scope.row.createTime }}</span>
                 </template>
@@ -90,8 +90,8 @@
       </el-row>
 
       <template #footer>
-        <el-button @click="close">取消</el-button>
-        <el-button type="primary" @click="confirm">确定</el-button>
+        <el-button @click="close">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="confirm">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

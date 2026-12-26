@@ -7,28 +7,28 @@
             <el-form-item label="实例编号" prop="instanceNo">
               <el-input v-model="queryParams.instanceNo" placeholder="请输入实例编号" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="触发类型" prop="triggerType">
-              <el-select v-model="queryParams.triggerType" placeholder="触发类型" clearable>
+            <el-form-item :label="$t('fields.triggerType')" prop="triggerType">
+              <el-select v-model="queryParams.triggerType" :placeholder="$t('fields.triggerType')" clearable>
                 <el-option label="手工触发" value="MANUAL_TRIGGER" />
                 <el-option label="定时触发" value="CRON_TRIGGER" />
                 <el-option label="Webhook触发" value="WEBHOOK_TRIGGER" />
                 <el-option label="数据触发" value="DATA_TRIGGER" />
               </el-select>
             </el-form-item>
-            <el-form-item label="状态" prop="status">
+            <el-form-item :label="$t('common.status')" prop="status">
               <el-select v-model="queryParams.status" placeholder="实例状态" clearable>
                 <el-option label="已创建" value="CREATED" />
-                <el-option label="运行中" value="RUNNING" />
+                <el-option :label="$t('pageLabels.running')" value="RUNNING" />
                 <el-option label="等待中" value="WAITING" />
-                <el-option label="成功" value="SUCCESS" />
-                <el-option label="失败" value="FAILED" />
-                <el-option label="已取消" value="CANCELLED" />
-                <el-option label="已终止" value="TERMINATED" />
+                <el-option :label="$t('pages.success')" value="SUCCESS" />
+                <el-option :label="$t('pages.failed')" value="FAILED" />
+                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
+                <el-option :label="$t('feedback.terminated')" value="TERMINATED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -48,38 +48,38 @@
       <el-table v-loading="loading" :data="instanceList" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
         <el-table-column label="实例编号" prop="instanceNo" min-width="160" />
-        <el-table-column label="流程定义" prop="definitionName" min-width="160" />
-        <el-table-column label="触发类型" align="center" width="120">
+        <el-table-column :label="$t('pages.workflowDefinitions')" prop="definitionName" min-width="160" />
+        <el-table-column :label="$t('fields.triggerType')" align="center" width="120">
           <template #default="scope">
             <dict-tag :options="triggerTypeOptions" :value="scope.row.triggerType" />
           </template>
         </el-table-column>
-        <el-table-column label="状态" align="center" width="100">
+        <el-table-column :label="$t('common.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="instanceStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="开始时间" align="center" width="170" prop="startTime">
+        <el-table-column :label="$t('fields.startTime')" align="center" width="170" prop="startTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.startTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="结束时间" align="center" width="170" prop="endTime">
+        <el-table-column :label="$t('fields.endTime')" align="center" width="170" prop="endTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.endTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="耗时(ms)" align="center" width="100" prop="durationMs" />
+        <el-table-column :label="$t('pageLabels.elapsedMs')" align="center" width="100" prop="durationMs" />
         <el-table-column label="错误信息" prop="errorMessage" min-width="180" show-overflow-tooltip />
-        <el-table-column label="创建时间" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" label="操作" width="180">
+        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="180">
           <template #default="scope">
-            <el-button link type="primary" icon="View" @click="handleDetail(scope.row)">详情</el-button>
-            <el-button link type="primary" icon="Tickets" @click="handleNodeLogs(scope.row)">节点日志</el-button>
+            <el-button link type="primary" icon="View" @click="handleDetail(scope.row)">{{ $t('fields.details') }}</el-button>
+            <el-button link type="primary" icon="Tickets" @click="handleNodeLogs(scope.row)">{{ $t('pages.nodeLog') }}</el-button>
             <el-button
               v-if="scope.row.status === 'RUNNING' || scope.row.status === 'WAITING'"
               link type="danger" icon="CircleClose"
@@ -102,14 +102,14 @@
     <el-dialog v-model="detailDialog.visible" title="实例详情" destroy-on-close append-to-body width="780px">
       <el-descriptions :column="2" border v-if="currentInstance">
         <el-descriptions-item label="实例编号">{{ currentInstance.instanceNo }}</el-descriptions-item>
-        <el-descriptions-item label="流程定义">{{ currentInstance.definitionName }}</el-descriptions-item>
-        <el-descriptions-item label="触发类型">{{ currentInstance.triggerType }}</el-descriptions-item>
-        <el-descriptions-item label="状态">
+        <el-descriptions-item :label="$t('pages.workflowDefinitions')">{{ currentInstance.definitionName }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.triggerType')">{{ currentInstance.triggerType }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.status')">
           <dict-tag :options="instanceStatusOptions" :value="currentInstance.status" />
         </el-descriptions-item>
-        <el-descriptions-item label="开始时间">{{ proxy?.parseTime(currentInstance.startTime) }}</el-descriptions-item>
-        <el-descriptions-item label="结束时间">{{ proxy?.parseTime(currentInstance.endTime) }}</el-descriptions-item>
-        <el-descriptions-item label="耗时(ms)">{{ currentInstance.durationMs }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.startTime')">{{ proxy?.parseTime(currentInstance.startTime) }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.endTime')">{{ proxy?.parseTime(currentInstance.endTime) }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('pageLabels.elapsedMs')">{{ currentInstance.durationMs }}</el-descriptions-item>
         <el-descriptions-item label="当前节点">{{ currentInstance.currentNodeId || '-' }}</el-descriptions-item>
         <el-descriptions-item label="错误信息" :span="2">{{ currentInstance.errorMessage || '-' }}</el-descriptions-item>
       </el-descriptions>
@@ -117,20 +117,20 @@
         <div class="mb-2 font-medium">节点执行状态</div>
         <el-table :data="traceNodes" border size="small">
           <el-table-column label="节点ID" prop="nodeId" min-width="140" show-overflow-tooltip />
-          <el-table-column label="名称" prop="nodeName" min-width="100" />
-          <el-table-column label="类型" prop="nodeType" width="110" />
-          <el-table-column label="状态" prop="status" width="100" align="center">
+          <el-table-column :label="$t('fields.name')" prop="nodeName" min-width="100" />
+          <el-table-column :label="$t('fields.type')" prop="nodeType" width="110" />
+          <el-table-column :label="$t('common.status')" prop="status" width="100" align="center">
             <template #default="scope">
               <el-tag size="small" :type="nodeStatusTag(scope.row.status)">{{ scope.row.status }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="耗时(ms)" prop="durationMs" width="90" align="center" />
+          <el-table-column :label="$t('pageLabels.elapsedMs')" prop="durationMs" width="90" align="center" />
           <el-table-column label="错误" prop="errorMessage" min-width="140" show-overflow-tooltip />
         </el-table>
       </div>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="detailDialog.visible = false">关 闭</el-button>
+          <el-button @click="detailDialog.visible = false">{{ $t('common.close') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -138,6 +138,7 @@
 </template>
 
 <script setup name="AutomationInstance" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, reactive, ref, toRefs, computed, onMounted } from 'vue';
 import { FormInstance } from 'element-plus';
 import { listInstance, getInstance, terminateInstance, getInstanceNodes } from '@/api/automation/instance';
@@ -235,21 +236,21 @@ const handleNodeLogs = (row: AutoInstanceVo) => {
 const handleTerminate = async (row: AutoInstanceVo) => {
   await proxy?.$modal.confirm('确认终止实例"' + row.instanceNo + '"?');
   await terminateInstance(row.id);
-  proxy?.$modal.msgSuccess('已终止');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.terminated'));
   await getList();
 };
 
 /** 批量终止 */
 const handleBatchTerminate = async () => {
   if (selectedIds.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择要终止的实例');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectInstancesToTerminate'));
     return;
   }
   await proxy?.$modal.confirm('确认终止选中的 ' + selectedIds.value.length + ' 个实例?');
   for (const id of selectedIds.value) {
     await terminateInstance(id);
   }
-  proxy?.$modal.msgSuccess('批量终止成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.batchTerminationSuccessful'));
   await getList();
 };
 

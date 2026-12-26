@@ -3,8 +3,8 @@
     <el-form ref="queryFormRef" :model="form" :rules="rules" label-width="auto" :inline="true">
       <el-row :gutter="24">
         <el-col :lg="8" :md="8" :sm="12">
-          <el-form-item label="产品条码" prop="sfc" style="display: flex; width: 100%">
-            <el-input ref="sfcInputRef" v-model="form.sfc" placeholder="请输入产品条码" clearable @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab" style="flex: 1" />
+          <el-form-item :label="$t('fields.productBarcode')" prop="sfc" style="display: flex; width: 100%">
+            <el-input ref="sfcInputRef" v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" clearable @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab" style="flex: 1" />
           </el-form-item>
         </el-col>
         <el-col :lg="4" :md="4" :sm="4">
@@ -41,12 +41,12 @@
 
     <el-table v-loading="loading" :data="form.bomComponentVoList" row-key="id" border highlight-current-row :row-class-name="({ row }) => (row.validateMsg ? 'error-row' : '')">
       <template #empty>
-        <el-empty description="暂无数据" />
+        <el-empty :description="$t('pages.noData')" />
       </template>
-      <el-table-column prop="sequence" label="顺序" width="60" align="center" />
+      <el-table-column prop="sequence" :label="$t('pages.sequence')" width="60" align="center" />
       <el-table-column prop="bomItem" label="组件" width="140" align="center" />
-      <el-table-column prop="bomItemDesc" label="描述" min-width="200" align="center" />
-      <el-table-column prop="assembleOperation" label="工序" width="100" align="center" />
+      <el-table-column prop="bomItemDesc" :label="$t('fields.description')" min-width="200" align="center" />
+      <el-table-column prop="assembleOperation" :label="$t('fields.operation')" width="100" align="center" />
       <!--      <el-table-column prop="itemNeedValid" label="料号校验" width="110" align="center">
               <template #default="{ row }">
                 {{ row.itemNeedValid }}
@@ -66,13 +66,13 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="组件类型" align="center" prop="componentSnType">
+      <el-table-column :label="$t('fields.componentType')" align="center" prop="componentSnType">
         <template #default="scope">
           <dict-tag :options="mes_bom_component_type" :value="scope.row.componentSnType" />
         </template>
       </el-table-column>
       <!-- 操作列 -->
-      <el-table-column v-if="showOperationColumn" label="操作" width="120" align="center">
+      <el-table-column v-if="showOperationColumn" :label="$t('common.operations')" width="120" align="center">
         <template #default="{ row }">
           <el-button v-if="row.componentSnType !== 2 && row.bomItemSfc" type="danger" size="small" @click="onReplace(row)"> 替换</el-button>
         </template>
@@ -87,8 +87,8 @@
         </div>
       </el-skeleton>
       <template #footer>
-        <el-button @click="handleModalCancel">取消</el-button>
-        <el-button type="primary" @click="handlModalOK">确定</el-button>
+        <el-button @click="handleModalCancel">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="handlModalOK">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
 
@@ -97,6 +97,7 @@
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage } from '@/utils/i18n';
 import { computed, nextTick, onMounted, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import * as services from '@/api/mes/workpanel';
@@ -146,7 +147,7 @@ const data = reactive<PageData<AssembleForm, AssembleQuery>>({
     itemNeedCheck: false
   },
   rules: {
-    sfc: [{ required: true, message: '产品条码不能为空' }]
+    sfc: [{ required: true, message: requiredFieldMessage('productBarcode') }]
   }
 });
 

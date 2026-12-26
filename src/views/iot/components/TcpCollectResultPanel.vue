@@ -3,15 +3,15 @@
     <div v-if="payload" class="tcp-result-main">
       <div class="tcp-result-left">
         <div class="barcode-row">
-          <span class="barcode-label">条码</span>
+          <span class="barcode-label">{{ $t('fields.barcode') }}</span>
           <el-input :model-value="payload.barcode || '—'" readonly class="barcode-input" />
         </div>
 
         <div class="detail-with-status">
           <el-table :data="payload.details" border stripe size="small" class="detail-table" max-height="280" empty-text="无测试明细">
-            <el-table-column label="参数" prop="testItem" min-width="90" show-overflow-tooltip />
-            <el-table-column label="值" prop="testValue" min-width="120" show-overflow-tooltip />
-            <el-table-column label="结果" prop="testStatus" width="90" align="center">
+            <el-table-column :label="$t('entity.parameter')" prop="testItem" min-width="90" show-overflow-tooltip />
+            <el-table-column :label="$t('fields.value')" prop="testValue" min-width="120" show-overflow-tooltip />
+            <el-table-column :label="$t('pages.result')" prop="testStatus" width="90" align="center">
               <template #default="scope">
                 <span class="detail-status" :class="isPassStatus(scope.row.testStatus) ? 'is-pass' : 'is-ng'">
                   {{ scope.row.testStatus || '—' }}
@@ -26,10 +26,10 @@
         </div>
 
         <div class="meta-row">
-          <span v-if="payload.datetimeCreated">时间 {{ payload.datetimeCreated }}</span>
-          <span v-if="payload.workcenterCode">工位 {{ payload.workcenterCode }}</span>
+          <span v-if="payload.datetimeCreated">{{ $t('fields.time') }} {{ payload.datetimeCreated }}</span>
+          <span v-if="payload.workcenterCode">{{ $t('fields.workstationField') }} {{ payload.workcenterCode }}</span>
           <span v-if="payload.groupCode">组别 {{ payload.groupCode }}</span>
-          <span v-if="pointName">点位 {{ pointName }}</span>
+          <span v-if="pointName">{{ $t('pages.dataPoints') }} {{ pointName }}</span>
         </div>
 
         <div class="raw-console">

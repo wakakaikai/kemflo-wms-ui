@@ -2,46 +2,46 @@
   <div v-loading="loading" class="router-edit p-2">
     <section class="router-section mb-2">
       <div class="router-section__header">
-        <span class="router-section__title">基础信息</span>
+        <span class="router-section__title">{{ $t('pageLabels.generalInformation') }}</span>
         <el-space class="router-actions">
-          <el-button plain icon="ArrowLeft" @click="goBack">返回</el-button>
-          <el-button type="primary" icon="Check" :loading="buttonLoading" @click="handleSave">保存</el-button>
+          <el-button plain icon="ArrowLeft" @click="goBack">{{ $t('common.back') }}</el-button>
+          <el-button type="primary" icon="Check" :loading="buttonLoading" @click="handleSave">{{ $t('common.save') }}</el-button>
         </el-space>
       </div>
       <el-form ref="routerFormRef" :model="form" :rules="rules" label-width="110px" class="router-base-form">
         <el-row :gutter="24">
           <el-col :span="6">
-            <el-form-item label="工艺路线" prop="router">
-              <el-input v-model="form.router" placeholder="请输入工艺路线" :disabled="isEdit" />
+            <el-form-item :label="$t('fields.routing')" prop="router">
+              <el-input v-model="form.router" :placeholder="$t('common.enter', { field: $t('fields.routing') })" :disabled="isEdit" />
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="版本" prop="revision">
-              <el-input v-model="form.revision" placeholder="请输入版本" :disabled="isEdit" />
+            <el-form-item :label="$t('fields.version')" prop="revision">
+              <el-input v-model="form.revision" :placeholder="$t('common.enter', { field: $t('fields.version') })" :disabled="isEdit" />
             </el-form-item>
           </el-col>
           <el-col :span="12" />
           <el-col :span="6">
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="form.description" placeholder="请输入描述" />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" />
             </el-form-item>
           </el-col>
           <el-col :span="5">
-            <el-form-item label="当前版本" prop="currentRevision">
+            <el-form-item :label="$t('fields.currentVersion')" prop="currentRevision">
               <el-switch v-model="form.currentRevision" active-value="true" inactive-value="false" />
             </el-form-item>
           </el-col>
           <el-col :span="7">
-            <el-form-item label="工艺路线类型" prop="routerType">
-              <el-select v-model="form.routerType" placeholder="请选择工艺路线类型" clearable>
-                <el-option v-for="item in routerTypeOptions" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+            <el-form-item :label="$t('fields.routingType')" prop="routerType">
+              <el-select v-model="form.routerType" :placeholder="$t('common.choose', { field: $t('fields.routingType') })" clearable>
+                <el-option v-for="item in routerTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item label="状态" prop="status">
-              <el-select v-model="form.status" placeholder="请选择状态" clearable>
-                <el-option v-for="item in statusOptions" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+            <el-form-item :label="$t('common.status')" prop="status">
+              <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable>
+                <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -51,7 +51,7 @@
 
     <section class="router-section designer-section mb-2">
       <div class="router-section__header">
-        <span class="router-section__title">工艺路线</span>
+        <span class="router-section__title">{{ $t('fields.routing') }}</span>
       </div>
       <div v-loading="pageReady && !designerReady" class="designer-wrap">
         <RoutingDesigner v-if="pageReady" ref="routingRef" :definition="routingData" :processes="operations" />
@@ -67,10 +67,10 @@
               >{{ scope.row.attributeDesc || scope.row.description }}
             </template>
           </el-table-column>
-          <el-table-column label="类型" prop="fieldTypeDesc" width="180" />
-          <el-table-column label="值" prop="value" min-width="220">
+          <el-table-column :label="$t('fields.type')" prop="fieldTypeDesc" width="180" />
+          <el-table-column :label="$t('fields.value')" prop="value" min-width="220">
             <template #default="scope">
-              <el-input v-model="scope.row.value" placeholder="请输入值" />
+              <el-input v-model="scope.row.value" :placeholder="$t('common.enter', { field: $t('fields.value') })" />
             </template>
           </el-table-column>
         </el-table>
@@ -80,7 +80,9 @@
 </template>
 
 <script setup name="RouterEdit" lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { getDicts } from '@/api/system/dict/data';
+import { toDictOption } from '@/utils/dictOption';
 import { listExtFieldDef } from '@/api/mes/extFieldDef';
 import { listAllOperation } from '@/api/mes/operation';
 import { addRouter, getRouter, updateRouter } from '@/api/mes/router';
@@ -102,9 +104,9 @@ const operations = ref<any[]>([]);
 const routingData = ref<any>({});
 const extFields = ref<ExtFieldRow[]>([]);
 const extFieldsExpanded = ref(['extFields']);
-const routerTypeOptions = ref<any[]>([]);
-const statusOptions = ref<any[]>([]);
-const stepTypeOptions = ref<any[]>([]);
+const routerTypeOptions = ref<DictDataOption[]>([]);
+const statusOptions = ref<DictDataOption[]>([]);
+const stepTypeOptions = ref<DictDataOption[]>([]);
 const routerFormRef = ref<ElFormInstance>();
 
 provide('stepTypeOptions', stepTypeOptions);
@@ -134,11 +136,11 @@ const form = reactive<RouterForm>({
 });
 
 const rules = {
-  router: [{ required: true, message: '工艺路线不能为空', trigger: 'blur' }],
-  revision: [{ required: true, message: '版本不能为空', trigger: 'blur' }],
-  description: [{ required: true, message: '描述不能为空', trigger: 'blur' }],
-  routerType: [{ required: true, message: '类型不能为空', trigger: 'change' }],
-  status: [{ required: true, message: '状态不能为空', trigger: 'change' }]
+  router: [{ required: true, message: requiredFieldMessage('routing'), trigger: 'blur' }],
+  revision: [{ required: true, message: requiredFieldMessage('version'), trigger: 'blur' }],
+  description: [{ required: true, message: requiredFieldMessage('description'), trigger: 'blur' }],
+  routerType: [{ required: true, message: requiredFieldMessage('type'), trigger: 'change' }],
+  status: [{ required: true, message: requiredFieldMessage('status'), trigger: 'change' }]
 };
 
 const goBack = () => {
@@ -232,7 +234,7 @@ const handleSave = () => {
       } else {
         await addRouter(payload);
       }
-      proxy?.$modal.msgSuccess('保存成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.saved'));
       vueRouter.push('/mes/router');
     } finally {
       buttonLoading.value = false;
@@ -259,9 +261,9 @@ onMounted(async () => {
     });
   try {
     const [routerTypeRes, statusRes, stepTypeRes, detailResult] = await Promise.all([getDicts('mes_router_type'), getDicts('mes_router_status'), getDicts('ROUTER_OPERATION_TYPE'), id.value ? getRouter(id.value) : fetchExtFieldDefs()]);
-    routerTypeOptions.value = routerTypeRes.data || [];
-    statusOptions.value = statusRes.data || [];
-    stepTypeOptions.value = stepTypeRes.data || [];
+    routerTypeOptions.value = (routerTypeRes.data || []).map(toDictOption);
+    statusOptions.value = (statusRes.data || []).map(toDictOption);
+    stepTypeOptions.value = (stepTypeRes.data || []).map(toDictOption);
     if (id.value) {
       Object.assign(form, detailResult.data);
       routingData.value = detailResult.data || {};

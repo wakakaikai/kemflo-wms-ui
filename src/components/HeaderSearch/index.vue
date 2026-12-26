@@ -8,7 +8,7 @@
       filterable
       default-first-option
       remote
-      placeholder="Search"
+      :placeholder="$t('common.search')"
       class="header-search-select"
       @change="change"
     >
@@ -18,6 +18,7 @@
 </template>
 
 <script setup lang="ts" name="HeaderSearch">
+import { translateRouteTitle } from '@/utils/i18n';
 import Fuse from 'fuse.js';
 import { getNormalPath } from '@/utils/ruoyi';
 import { isHttp } from '@/utils/validate';
@@ -102,7 +103,7 @@ const generateRoutes = (routes: RouteRecordRaw[], basePath = '', prefixTitle: st
         query: ''
       };
       if (r.meta && r.meta.title) {
-        data.title = [...data.title, r.meta.title];
+        data.title = [...data.title, translateRouteTitle(String(r.meta.title))];
         if (r.redirect !== 'noRedirect') {
           // only push the routes with title
           // special case: need to exclude parent router without redirect
@@ -133,13 +134,10 @@ const querySearch = (query: string) => {
   }
 };
 
-onMounted(() => {
+watchEffect(() => {
   searchPool.value = generateRoutes(routes.value);
+  options.value = [];
 });
-
-// watchEffect(() => {
-//     searchPool.value = generateRoutes(routes.value)
-// })
 
 watch(show, (value) => {
   if (value) {

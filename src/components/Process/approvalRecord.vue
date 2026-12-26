@@ -8,9 +8,9 @@
         <el-tab-pane v-loading="loading" label="审批信息" name="info">
           <div>
             <el-table :data="historyList" style="width: 100%" border fit>
-              <el-table-column type="index" label="序号" align="center" width="60"></el-table-column>
-              <el-table-column prop="nodeName" label="任务名称" sortable align="center"></el-table-column>
-              <el-table-column prop="approveName" :show-overflow-tooltip="true" label="办理人" sortable align="center">
+              <el-table-column type="index" :label="$t('fields.sequenceNumber')" align="center" width="60"></el-table-column>
+              <el-table-column prop="nodeName" :label="$t('fields.taskName')" sortable align="center"></el-table-column>
+              <el-table-column prop="approveName" :show-overflow-tooltip="true" :label="$t('pages.assignee')" sortable align="center">
                 <template #default="scope">
                   <template v-if="scope.row.approveName">
                     <el-tag v-for="(item, index) in scope.row.approveName.split(',')" :key="index" type="success">{{ item }}</el-tag>
@@ -18,14 +18,14 @@
                   <template v-else> <el-tag type="success">无</el-tag></template>
                 </template>
               </el-table-column>
-              <el-table-column prop="flowStatus" label="状态" width="80" sortable align="center">
+              <el-table-column prop="flowStatus" :label="$t('common.status')" width="80" sortable align="center">
                 <template #default="scope">
                   <dict-tag :options="wf_task_status" :value="scope.row.flowStatus"></dict-tag>
                 </template>
               </el-table-column>
               <el-table-column prop="message" label="审批意见" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
-              <el-table-column prop="createTime" label="开始时间" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
-              <el-table-column prop="updateTime" label="结束时间" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
+              <el-table-column prop="createTime" :label="$t('fields.startTime')" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
+              <el-table-column prop="updateTime" :label="$t('fields.endTime')" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
               <el-table-column
                 prop="runDuration"
                 label="运行时长"
@@ -34,17 +34,17 @@
                 sortable
                 align="center"
               ></el-table-column>
-              <el-table-column prop="attachmentList" width="120" label="附件" align="center">
+              <el-table-column prop="attachmentList" width="120" :label="$t('pageLabels.attachments')" align="center">
                 <template #default="scope">
                   <el-popover v-if="scope.row.attachmentList && scope.row.attachmentList.length > 0" placement="right" :width="310" trigger="click">
                     <template #reference>
-                      <el-button type="primary" style="margin-right: 16px">附件</el-button>
+                      <el-button type="primary" style="margin-right: 16px">{{ $t('pageLabels.attachments') }}</el-button>
                     </template>
                     <el-table border :data="scope.row.attachmentList">
                       <el-table-column prop="originalName" width="202" :show-overflow-tooltip="true" label="附件名称"></el-table-column>
-                      <el-table-column prop="name" width="80" align="center" :show-overflow-tooltip="true" label="操作">
+                      <el-table-column prop="name" width="80" align="center" :show-overflow-tooltip="true" :label="$t('common.operations')">
                         <template #default="tool">
-                          <el-button text @click="handleDownload(tool.row.ossId)">下载</el-button>
+                          <el-button text @click="handleDownload(tool.row.ossId)">{{ $t('fields.download') }}</el-button>
                         </template>
                       </el-table-column>
                     </el-table>

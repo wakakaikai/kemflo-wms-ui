@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
+import { translateMessage } from '@/utils/i18n';
 import { ElRadioButton, ElRadioGroup } from 'element-plus';
 
 interface DictItem {
@@ -39,7 +40,7 @@ watch(
 // 计算属性：根据showAll属性调整选项列表
 const dictList = computed(() => {
   if (props.showAll === 'all') {
-    return [{ label: '全部', value: null }, ...props.radioData];
+    return [{ label: translateMessage('fields.all'), value: null }, ...props.radioData];
   }
   return props.radioData;
 });

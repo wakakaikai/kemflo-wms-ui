@@ -102,6 +102,7 @@ const resolvePath = (routePath: string, routeQuery?: string): any => {
 };
 
 const hasTitle = (title: string | undefined): string => {
+  title = translateRouteTitle(title);
   if (!title || title.length <= 5) {
     return '';
   }

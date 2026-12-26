@@ -29,7 +29,7 @@
       <div class="content-head">
         <div>
           <span class="breadcrumb">{{ device?.deviceCode || '设备' }} / {{ activeModeLabel }}</span>
-          <h2>{{ activeCategory }}参数</h2>
+          <h2>{{ activeCategory }}{{ $t('entity.parameter') }}</h2>
         </div>
         <div class="summary">
           <div>

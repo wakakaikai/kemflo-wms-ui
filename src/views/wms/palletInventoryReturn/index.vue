@@ -7,7 +7,7 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">打包明细</span>
+            <span class="history-header-title">{{ $t('entity.packingLine') }}</span>
           </div>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList" />
         </div>
@@ -17,34 +17,34 @@
         <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" label-width="auto" class="packing-return-search-form">
           <el-row :gutter="16">
             <el-col :xs="24" :sm="12" :md="8" :lg="6">
-              <el-form-item label="栈板编号" prop="palletCode">
-                <HistoryInput v-model="queryParams.palletCode" :config="palletCodeConfig" placeholder="请输入栈板编号" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
+                <HistoryInput v-model="queryParams.palletCode" :config="palletCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6">
-              <el-form-item label="打包编号" prop="packingCode">
-                <HistoryInput v-model="queryParams.packingCode" :config="packingCodeConfig" placeholder="请输入打包编号" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.packingNumber')" prop="packingCode">
+                <HistoryInput v-model="queryParams.packingCode" :config="packingCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.packingNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6">
-              <el-form-item label="工单号" prop="workOrderNo">
-                <HistoryInput v-model="queryParams.workOrderNo" :config="workOrderNoConfig" placeholder="请输入工单号" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+                <HistoryInput v-model="queryParams.workOrderNo" :config="workOrderNoConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6">
-              <el-form-item label="标签码" prop="sn">
-                <HistoryInput v-model="queryParams.sn" :config="snConfig" placeholder="请输入标签码" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.labelCode')" prop="sn">
+                <HistoryInput v-model="queryParams.sn" :config="snConfig" :placeholder="$t('common.enter', { field: $t('fields.labelCode') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6">
-              <el-form-item label="料号" prop="item">
-                <HistoryInput v-model="queryParams.item" :config="itemConfig" placeholder="请输入料号" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.itemNumber')" prop="item">
+                <HistoryInput v-model="queryParams.item" :config="itemConfig" :placeholder="$t('common.enter', { field: $t('fields.itemNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6">
               <el-form-item class="search-actions">
-                <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -60,15 +60,15 @@
             @selection-change="handleSelectionChange"
           >
             <el-table-column type="selection" width="55" align="center" :selectable="isRowSelectable" />
-            <el-table-column v-if="columns[0].visible" label="打包编号" align="center" prop="packingCode" min-width="140" />
-            <el-table-column v-if="columns[1].visible" label="栈板编号" align="center" prop="palletCode" min-width="120" />
-            <el-table-column v-if="columns[2].visible" label="工单号" align="center" prop="workOrderNo" min-width="120" />
-            <el-table-column v-if="columns[3].visible" label="标签码" align="center" prop="sn" min-width="130" />
-            <el-table-column v-if="columns[4].visible" label="料号" align="center" prop="item" min-width="140" />
-            <el-table-column v-if="columns[5].visible" label="数量" align="center" prop="packingQty" width="100" />
-            <el-table-column v-if="columns[6].visible" label="物料凭证号" align="center" prop="materialOrderNo" min-width="120" />
-            <el-table-column v-if="columns[7].visible" label="凭证项次" align="center" prop="materialItem" width="90" />
-            <el-table-column v-if="columns[8].visible" label="凭证年度" align="center" prop="materialDocYear" width="90" />
+            <el-table-column v-if="columns[0].visible" :label="$t('fields.packingNumber')" align="center" prop="packingCode" min-width="140" />
+            <el-table-column v-if="columns[1].visible" :label="$t('fields.palletNumber')" align="center" prop="palletCode" min-width="120" />
+            <el-table-column v-if="columns[2].visible" :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" />
+            <el-table-column v-if="columns[3].visible" :label="$t('fields.labelCode')" align="center" prop="sn" min-width="130" />
+            <el-table-column v-if="columns[4].visible" :label="$t('fields.itemNumber')" align="center" prop="item" min-width="140" />
+            <el-table-column v-if="columns[5].visible" :label="$t('fields.quantity')" align="center" prop="packingQty" width="100" />
+            <el-table-column v-if="columns[6].visible" :label="$t('fields.materialDocumentNumber')" align="center" prop="materialOrderNo" min-width="120" />
+            <el-table-column v-if="columns[7].visible" :label="$t('fields.documentItem')" align="center" prop="materialItem" width="90" />
+            <el-table-column v-if="columns[8].visible" :label="$t('fields.documentYear')" align="center" prop="materialDocYear" width="90" />
           </el-table>
           <pagination
             v-show="total > 0"
@@ -97,7 +97,7 @@
             <span class="header-title">退货列表</span>
           </div>
           <div class="header-actions" @click.stop>
-            <el-button type="danger" :disabled="returnList.length === 0" @click="clearReturnList">清空列表</el-button>
+            <el-button type="danger" :disabled="returnList.length === 0" @click="clearReturnList">{{ $t('pages.clearList') }}</el-button>
           </div>
         </div>
       </template>
@@ -109,15 +109,15 @@
 
         <el-table :data="returnList" border max-height="400" style="width: 100%">
           <el-table-column type="index" width="50" align="center" />
-          <el-table-column label="打包编号" align="center" prop="packingCode" min-width="140" />
-          <el-table-column label="栈板编号" align="center" prop="palletCode" min-width="120" />
-          <el-table-column label="工单号" align="center" prop="workOrderNo" min-width="120" />
-          <el-table-column label="标签码" align="center" prop="sn" min-width="130" />
-          <el-table-column label="料号" align="center" prop="item" min-width="140" />
-          <el-table-column label="数量" align="center" prop="packingQty" width="100" />
-          <el-table-column label="物料凭证号" align="center" prop="materialOrderNo" min-width="120" />
-          <el-table-column label="凭证项次" align="center" prop="materialItem" width="90" />
-          <el-table-column label="操作" width="80" align="center" fixed="right">
+          <el-table-column :label="$t('fields.packingNumber')" align="center" prop="packingCode" min-width="140" />
+          <el-table-column :label="$t('fields.palletNumber')" align="center" prop="palletCode" min-width="120" />
+          <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" />
+          <el-table-column :label="$t('fields.labelCode')" align="center" prop="sn" min-width="130" />
+          <el-table-column :label="$t('fields.itemNumber')" align="center" prop="item" min-width="140" />
+          <el-table-column :label="$t('fields.quantity')" align="center" prop="packingQty" width="100" />
+          <el-table-column :label="$t('fields.materialDocumentNumber')" align="center" prop="materialOrderNo" min-width="120" />
+          <el-table-column :label="$t('fields.documentItem')" align="center" prop="materialItem" width="90" />
+          <el-table-column :label="$t('common.operations')" width="80" align="center" fixed="right">
             <template #default="scope">
               <el-button type="danger" link icon="Delete" @click="removeFromReturnList(scope.$index)" />
             </template>
@@ -141,6 +141,7 @@
 </template>
 
 <script setup name="ProductionReturn" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { reactive, ref } from 'vue';
 import { ArrowRight, Switch } from '@element-plus/icons-vue';
 import { listPackingDetail, returnPackingDetail } from '@/api/wms/packingDetail';
@@ -281,7 +282,7 @@ const handleSelectionChange = (selection: PackingDetailVO[]) => {
 
 const addSelectedToReturnList = () => {
   if (selectedItems.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择要退货的打包明细');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectPackingLinesToReturn'));
     return;
   }
 
@@ -299,7 +300,7 @@ const addSelectedToReturnList = () => {
     packingTableRef.value?.clearSelection();
     selectedItems.value = [];
   } else {
-    proxy?.$modal.msgWarning('选中记录已在退货列表中');
+    proxy?.$modal.msgWarning(translateMessage('feedback.recordAlreadyInReturnList'));
   }
 };
 
@@ -315,7 +316,7 @@ const clearReturnList = () => {
 
 const submitReturn = async () => {
   if (returnList.value.length === 0) {
-    proxy?.$modal.msgWarning('请先将打包明细加入退货列表');
+    proxy?.$modal.msgWarning(translateMessage('feedback.addPackingLinesToReturnListFirst'));
     return;
   }
 

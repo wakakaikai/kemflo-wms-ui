@@ -4,7 +4,7 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :rules="rules" :inline="true" label-width="auto">
-            <el-form-item label="资源" prop="resource">
+            <el-form-item :label="$t('fields.resource')" prop="resource">
               <el-input v-model="queryParams.resource" placeholder="请输入或选择资源" clearable @keyup.enter="handleQuery">
                 <template #append>
                   <el-button icon="Search" @click="openResourceDialog" />
@@ -12,12 +12,12 @@
               </el-input>
             </el-form-item>
             <el-form-item label="巡检时间" prop="dateTimeRange">
-              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" start-placeholder="请选择开始日期" end-placeholder="请选择结束日期" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
+              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })" :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -28,12 +28,12 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
       </template>
-      <el-empty v-if="mesProductDataList.length == 0" v-loading="loading" description="暂无数据" />
+      <el-empty v-if="mesProductDataList.length == 0" v-loading="loading" :description="$t('pages.noData')" />
       <el-tabs v-else v-model="activeName" :tab-position="'top'" @tab-click="handleTabClick">
         <el-tab-pane v-for="(tableItem, tableIndex) in mesProductDataList" :key="tableIndex" :label="tableItem.tabName" :name="tableItem.tabName">
           <template #label>
@@ -58,21 +58,21 @@
           <el-input v-model="form.sfcStr" text placeholder="支持Excel批量粘贴" clearable />
         </el-form-item>
         <el-form-item>
-          <el-button icon="Plus" plain type="primary" @click="addSfc">新增</el-button>
-          <el-button icon="Refresh" @click="resetSfc">重置</el-button>
+          <el-button icon="Plus" plain type="primary" @click="addSfc">{{ $t('common.add') }}</el-button>
+          <el-button icon="Refresh" @click="resetSfc">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm()">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm()">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
       <el-table :data="sfcTableData">
-        <el-table-column label="条码" width="260" align="left" prop="sfc" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.barcode')" width="260" align="left" prop="sfc" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row, scope.$index)"></el-button>
             </el-tooltip>
           </template>
@@ -86,6 +86,7 @@
 </template>
 
 <script setup name="mesProductData" lang="ts">
+import { requiredFieldMessage } from '@/utils/i18n';
 import type { TabsPaneContext } from 'element-plus';
 import { listMesInspectionData } from '@/api/report/mesProductData';
 import { MesProductDataForm, MesProductDataQuery } from '@/api/report/mesProductData/types';
@@ -218,7 +219,7 @@ const data = reactive<PageData<MesProductDataForm, MesProductDataQuery>>({
     params: {}
   },
   rules: {
-    resource: [{ required: true, message: '资源不能为空' }]
+    resource: [{ required: true, message: requiredFieldMessage('resource') }]
   }
 });
 

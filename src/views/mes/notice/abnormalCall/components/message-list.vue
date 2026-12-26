@@ -4,23 +4,23 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="工作中心" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" placeholder="请输入工作中心" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工作岗位" prop="workStation">
-              <el-input v-model="queryParams.workStation" placeholder="请输入工作岗位" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workstation')" prop="workStation">
+              <el-input v-model="queryParams.workStation" :placeholder="$t('common.enter', { field: $t('fields.workstation') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="消息标题" prop="title">
-              <el-input v-model="queryParams.title" placeholder="请输入消息标题" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.messageTitle')" prop="title">
+              <el-input v-model="queryParams.title" :placeholder="$t('common.enter', { field: $t('fields.messageTitle') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="阅读状态" prop="readStatus">
               <el-select v-model="queryParams.readStatus" placeholder="请选择阅读状态" clearable filterable>
-                <el-option label="未读" value="0" />
-                <el-option label="已读" value="1" />
+                <el-option :label="$t('pages.unread')" value="0" />
+                <el-option :label="$t('pages.read')" value="1" />
               </el-select>
             </el-form-item>
-            <el-form-item label="确认状态" prop="status">
-              <el-select v-model="queryParams.status" placeholder="请选择确认状态" clearable filterable>
+            <el-form-item :label="$t('pageLabels.confirmationStatus')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('pageLabels.confirmationStatus') })" clearable filterable>
                 <el-option label="已发送" value="1" />
                 <el-option label="已确认" value="2" />
               </el-select>
@@ -32,14 +32,14 @@
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 range-separator="-"
-                start-placeholder="请选择开始日期"
-                end-placeholder="请选择结束日期"
+                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
+                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -95,19 +95,19 @@
       <el-table v-loading="loading" :data="pageMessageList" fit :row-class-name="tableRowClassName" @row-dblclick="handleRowClick" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" />
         <el-table-column prop="title" align="center" label="标题" width="100" />
-        <el-table-column prop="time" align="center" label="时间" width="160">
+        <el-table-column prop="time" align="center" :label="$t('fields.time')" width="160">
           <template #default="{ row }">
             {{ parseTime(row.time, '{y}-{m}-{d} {h}:{i}:{s}') }}
           </template>
         </el-table-column>
-        <el-table-column prop="workCenter" align="center" label="工作中心" width="100" />
-        <el-table-column prop="workStation" align="left" label="工作岗位" width="200">
+        <el-table-column prop="workCenter" align="center" :label="$t('fields.workCenter')" width="100" />
+        <el-table-column prop="workStation" align="left" :label="$t('fields.workstation')" width="200">
           <template #default="{ row }">
             <span v-if="row.workStation || row.workStationDesc"> {{ row.workStation }}（{{ row.workStationDesc }}） </span>
           </template>
         </el-table-column>
         <el-table-column prop="message" align="left" label="内容" />
-        <el-table-column prop="priority" label="优先级" width="80">
+        <el-table-column prop="priority" :label="$t('fields.priority')" width="80">
           <template #default="{ row }">
             <el-tag :type="getPriorityTagType(row.priority as MessagePriority)">
               {{ getPriorityName(row.priority) }}
@@ -121,12 +121,12 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="确认状态" align="center" prop="messageStatus">
+        <el-table-column :label="$t('pageLabels.confirmationStatus')" align="center" prop="messageStatus">
           <template #default="{ row }">
             <dict-tag :options="mes_message_status" :value="row.messageStatus" />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="120">
+        <el-table-column :label="$t('common.operations')" width="120">
           <template #default="{ row }">
             <el-tooltip class="item" effect="dark" content="单条播放" placement="top">
               <el-button
@@ -168,6 +168,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import Speech from 'speak-tts';
@@ -447,7 +448,7 @@ const initSpeech = async () => {
     });
   } catch (error) {
     console.error('语音初始化失败:', error);
-    ElMessage.error('语音播报功能初始化失败');
+    ElMessage.error(translateMessage('feedback.speechInitializationFailed'));
   }
 };
 
@@ -630,7 +631,7 @@ const playNextManualMessage = async () => {
   } else {
     // 手动播放完成
     await stopPlayback();
-    ElMessage.success('手动播报完成');
+    ElMessage.success(translateMessage('feedback.manualAnnouncementComplete'));
 
     // 如果开启了新消息自动播报，则开始监听新消息
     if (newMessageAutoPlayVoice.value) {
@@ -671,7 +672,7 @@ const pausePlayback = async () => {
     stopProgressTimer();
   } catch (error) {
     console.error('暂停失败:', error);
-    ElMessage.error('暂停播报失败');
+    ElMessage.error(translateMessage('feedback.cannotPauseAnnouncement'));
   }
 };
 
@@ -685,7 +686,7 @@ const resumePlayback = async () => {
     startProgressTimer();
   } catch (error) {
     console.error('恢复失败:', error);
-    ElMessage.error('恢复播报失败');
+    ElMessage.error(translateMessage('feedback.cannotResumeAnnouncement'));
   }
 };
 
@@ -704,7 +705,7 @@ const stopPlayback = async () => {
     }
   } catch (error) {
     console.error('停止失败:', error);
-    ElMessage.error('停止播报失败');
+    ElMessage.error(translateMessage('feedback.cannotStopAnnouncement'));
   }
 };
 // 开始进度计时器
@@ -754,16 +755,16 @@ const markAsRead = async (id: string) => {
     }
   } catch (error) {
     console.error('标记已读失败:', error);
-    ElMessage.error('标记已读失败');
+    ElMessage.error(translateMessage('feedback.cannotMarkAsRead'));
   }
 };
 
 // 删除单条消息
 const deleteMessage = async (id: string) => {
   try {
-    await ElMessageBox.confirm('确定要删除这条消息吗?', '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
+    await ElMessageBox.confirm(translateMessage('feedback.deleteThisMessage'), translateMessage('common.prompt'), {
+      confirmButtonText: translateMessage('common.confirm'),
+      cancelButtonText: translateMessage('common.cancel'),
       type: 'warning'
     });
 
@@ -777,7 +778,7 @@ const deleteMessage = async (id: string) => {
     // 如果删除的是选中消息，从选中列表中移除
     selectedMessages.value = selectedMessages.value.filter((msg) => msg.id !== id);
 
-    ElMessage.success('删除成功');
+    ElMessage.success(translateMessage('common.deleted'));
   } catch (error) {
     console.error('删除失败:', error);
   }
@@ -788,9 +789,9 @@ const batchDeleteMessages = async () => {
   if (selectedMessages.value.length === 0) return;
 
   try {
-    await ElMessageBox.confirm(`确定要删除选中的 ${selectedMessages.value.length} 条消息吗?`, '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
+    await ElMessageBox.confirm(`确定要删除选中的 ${selectedMessages.value.length} 条消息吗?`, translateMessage('common.prompt'), {
+      confirmButtonText: translateMessage('common.confirm'),
+      cancelButtonText: translateMessage('common.cancel'),
       type: 'warning'
     });
 
@@ -803,7 +804,7 @@ const batchDeleteMessages = async () => {
     await noticeStore.removeNotices(ids);
     messages.value = messages.value.filter((msg) => !ids.includes(msg.id));
     selectedMessages.value = [];
-    ElMessage.success('删除成功');
+    ElMessage.success(translateMessage('common.deleted'));
   } catch (error) {
     console.error('批量删除失败:', error);
   }
@@ -839,7 +840,7 @@ const togglePlayback = async () => {
       playManualQueue.value = [...filteredMessages.value].sort((a, b) => b.priority - a.priority);
       await playMessage(playManualQueue.value[0]);
     } else {
-      ElMessage.info('没有可播报的消息');
+      ElMessage.info(translateMessage('feedback.noMessagesToAnnounce'));
     }
   }
 };
@@ -933,7 +934,7 @@ const startLoopPlayback = async () => {
     });
 
   if (loopPlayback.queue.length === 0) {
-    // ElMessage.warning('没有可播放的消息');
+    // ElMessage.warning(translateMessage('feedback.noMessagesToPlay'));
     loopPlayback.enabled = true;
     await stopLoopPlayback(); // 确保完全停止
     return;
@@ -971,7 +972,7 @@ const playNextLoopMessage = async () => {
     // 检查是否达到最大循环次数
     if (loopPlayback.maxLoops > 0 && loopPlayback.loopCount >= loopPlayback.maxLoops) {
       await stopLoopPlayback();
-      ElMessage.success('循环播报完成');
+      ElMessage.success(translateMessage('feedback.announcementLoopComplete'));
       loopPlayback.enabled = false;
       return;
     }

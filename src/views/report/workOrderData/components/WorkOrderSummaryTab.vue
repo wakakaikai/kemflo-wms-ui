@@ -4,20 +4,20 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="入库标识卡号" prop="workOrderSn">
               <el-input v-model="queryParams.workOrderSn" placeholder="请输入入库标识卡号" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="产品料号" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请输入产品料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.productItemNumber')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.productItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="销售订单号" prop="salesOrderNo">
-              <el-input v-model="queryParams.salesOrderNo" placeholder="请输入销售订单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
+              <el-input v-model="queryParams.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工作中心" prop="workCenter">
-              <el-input ref="workOrderInputRef" v-model="queryParams.workCenter" placeholder="请输入工作中心">
+            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
+              <el-input ref="workOrderInputRef" v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })">
                 <template #append>
                   <el-button icon="Search" @click="openWorkCenterDialog" />
                 </template>
@@ -29,15 +29,15 @@
                 type="datetimerange"
                 :shortcuts="shortcuts"
                 range-separator="-"
-                start-placeholder="开始日期"
-                end-placeholder="结束日期"
+                :start-placeholder="$t('pages.startDate')"
+                :end-placeholder="$t('pages.endDate')"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -47,8 +47,8 @@
     <el-table v-loading="loading" :data="paginatedList" :height="tableHeight" border stripe fixed-header>
       <el-table-column type="expand">
         <template #default="scope">
-          <el-table :data="scope.row.workOrderProcessVoList" style="width: calc(100% - 130px); margin: 10px 0 10px 130px" empty-text="暂无数据" border>
-            <el-table-column label="状态" align="left" min-width="200">
+          <el-table :data="scope.row.workOrderProcessVoList" style="width: calc(100% - 130px); margin: 10px 0 10px 130px" :empty-text="$t('pages.noData')" border>
+            <el-table-column :label="$t('common.status')" align="left" min-width="200">
               <template #default="scope">
                 <div class="status-with-detail">
                   <div class="status-indicator-inline">
@@ -66,29 +66,29 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column label="工单号" align="center" prop="workOrderNo" />
-            <el-table-column label="工序" align="center" prop="process" />
-            <el-table-column label="工序描述" align="center" prop="processShortDesc" />
-            <el-table-column label="工作中心" align="center" prop="workCenter" />
+            <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
+            <el-table-column :label="$t('fields.operation')" align="center" prop="process" />
+            <el-table-column :label="$t('fields.operationDescription')" align="center" prop="processShortDesc" />
+            <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
             <el-table-column label="报工数量" align="center" prop="mesReportQty">
               <template #default="scope">
                 {{ scope.row.mesReportQty ? parseFloat(scope.row.mesReportQty) : '--' }}
               </template>
             </el-table-column>
-            <el-table-column label="标准人数" align="center" prop="standardPersonNumber">
+            <el-table-column :label="$t('pages.standardHeadcount')" align="center" prop="standardPersonNumber">
               <template #default="scope">
                 <span>
                   {{ scope.row.standardPersonNumber ? parseFloat(scope.row.standardPersonNumber) : '-' }}
                 </span>
               </template>
             </el-table-column>
-            <el-table-column label="标准产能" align="center" prop="standardPersonCapacity" />
-            <el-table-column label="预计开工" align="center" prop="plannedStartDate" />
-            <el-table-column label="预计完工" align="center" prop="plannedEndDate" />
+            <el-table-column :label="$t('fields.standardCapacity')" align="center" prop="standardPersonCapacity" />
+            <el-table-column :label="$t('pages.plannedStart')" align="center" prop="plannedStartDate" />
+            <el-table-column :label="$t('pageLabels.plannedFinish')" align="center" prop="plannedEndDate" />
             <el-table-column label="预计生产时长" align="left" prop="plannedDurationDesc" />
             <el-table-column label="预计DTD生产时长" align="left" prop="plannedD2DDurationDesc" />
-            <el-table-column label="实际开工" align="center" prop="actualStartDate" />
-            <el-table-column label="实际完工" align="center" prop="actualEndDate" />
+            <el-table-column :label="$t('pages.actualStart')" align="center" prop="actualStartDate" />
+            <el-table-column :label="$t('pages.actualFinish')" align="center" prop="actualEndDate" />
             <el-table-column label="实际生产时长" align="center" prop="actualDurationDesc" />
             <el-table-column label="实际DTD生产时长" align="left" prop="actualD2DDurationDesc">
               <template #default="scope">
@@ -135,7 +135,7 @@
           </el-table>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="finalStatus">
+      <el-table-column :label="$t('common.status')" align="center" prop="finalStatus">
         <template #default="scope">
           <div class="status-indicator">
             <span v-if="scope.row.finalStatus === 0" class="indicator-dot success"></span>
@@ -145,23 +145,23 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="工单号" align="left" prop="workOrderNo" min-width="130" />
-      <el-table-column label="产品料号" align="left" prop="item" min-width="150" />
-      <el-table-column label="产品描述" align="left" prop="itemDesc" show-overflow-tooltip min-width="300" />
-      <el-table-column label="计划开工日期" align="center" prop="plannedStartDate" width="180" />
-      <el-table-column label="计划完工日期" align="center" prop="plannedEndDate" width="180" />
+      <el-table-column :label="$t('fields.workOrderNumber')" align="left" prop="workOrderNo" min-width="130" />
+      <el-table-column :label="$t('fields.productItemNumber')" align="left" prop="item" min-width="150" />
+      <el-table-column :label="$t('fields.productDescription')" align="left" prop="itemDesc" show-overflow-tooltip min-width="300" />
+      <el-table-column :label="$t('fields.plannedProductionStartDate')" align="center" prop="plannedStartDate" width="180" />
+      <el-table-column :label="$t('fields.plannedCompletionDate')" align="center" prop="plannedEndDate" width="180" />
       <el-table-column label="实际开工日期" align="center" prop="actualStartTime" width="180" />
       <el-table-column label="实际完工日期" align="center" prop="actualEndTime" width="180" />
-      <el-table-column label="计划数量" align="center" prop="plannedQty" />
+      <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="plannedQty" />
       <el-table-column label="SAP入库数量" align="center" prop="deliveredQty" />
       <el-table-column label="WMS入库数量" align="center" prop="wmsDeliveredQty">
         <template #default="scope">
           {{ scope.row.wmsDeliveredQty ? parseFloat(scope.row.wmsDeliveredQty) : '--' }}
         </template>
       </el-table-column>
-      <el-table-column label="单位" align="center" prop="unit" />
-      <el-table-column label="销售订单号" align="center" prop="salesOrderNo" min-width="120" />
-      <el-table-column label="销售订单项次" align="center" prop="salesOrderItem" min-width="120" />
+      <el-table-column :label="$t('fields.unit')" align="center" prop="unit" />
+      <el-table-column :label="$t('fields.salesOrderNumber')" align="center" prop="salesOrderNo" min-width="120" />
+      <el-table-column :label="$t('fields.salesOrderItem')" align="center" prop="salesOrderItem" min-width="120" />
       <el-table-column label="客户交期" align="center" prop="soDeliveryDate" width="180">
         <template #default="scope">
           <span>{{ parseTime(scope.row.soDeliveryDate, '{y}-{m}-{d}') }}</span>
@@ -192,6 +192,7 @@
 </template>
 
 <script setup name="WorkOrderSummaryTab" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { WorkOrderVO, WorkOrderQuery, WorkOrderForm } from '@/api/wms/workOrder/types';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { wms_production_mode, wms_work_order_check_enable } = toRefs<any>(proxy?.useDict('wms_production_mode', 'wms_work_order_check_enable'));
@@ -429,11 +430,11 @@ const handleQuery = () => {
   // 如果选择工作中心需要限定计划开始时间范围90天内
   if (queryParams.value.workCenter || queryParams.value.plannedStartDateRange) {
     if (queryParams.value.workCenter && !queryParams.value.plannedStartDateRange) {
-      proxy.$modal.msgWarning('请选择计划开始时间范围！');
+      proxy.$modal.msgWarning(translateMessage('feedback.selectPlannedStartPeriod'));
       return;
     }
     if (!queryParams.value.workCenter && queryParams.value.plannedStartDateRange) {
-      proxy.$modal.msgWarning('请选择工作中心！');
+      proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenterPrompt'));
       return;
     }
     const [startDate, endDate] = queryParams.value.plannedStartDateRange;
@@ -448,7 +449,7 @@ const handleQuery = () => {
 
       // 如果超过31天，提示错误
       if (daysDiff > 90) {
-        proxy?.$modal.msgWarning('选择工作中心时，计划开始日期范围不能超过90天！');
+        proxy?.$modal.msgWarning(translateMessage('feedback.workCenterQueriesRequirePlannedStartDatesWithin'));
         return;
       }
     }

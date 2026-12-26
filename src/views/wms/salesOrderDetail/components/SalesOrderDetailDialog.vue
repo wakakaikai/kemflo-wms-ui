@@ -5,24 +5,24 @@
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="销售订单号" prop="salesOrderNo">
-                <el-input v-model="queryParams.salesOrderNo" placeholder="请输入销售订单号" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
+                <el-input v-model="queryParams.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item label="订单项次" prop="salesItemNo">
-                <el-input v-model="queryParams.salesItemNo" placeholder="请输入销售订单项次" clearable @keyup.enter="handleQuery" />
+                <el-input v-model="queryParams.salesItemNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderItem') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="物料号" prop="materialCode">
-                <el-input v-model="queryParams.materialCode" placeholder="请输入物料号" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.materialNumber')" prop="materialCode">
+                <el-input v-model="queryParams.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialNumber') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -37,26 +37,27 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="销售订单号" align="center" prop="salesOrderNo" min-width="120" show-overflow-tooltip />
-        <el-table-column label="销售订单项次" align="center" prop="salesItemNo" min-width="110" />
-        <el-table-column label="物料号" align="center" prop="materialCode" min-width="120" show-overflow-tooltip />
-        <el-table-column label="物料描述" align="center" prop="materialDesc" min-width="160" show-overflow-tooltip />
-        <el-table-column label="订单数量" align="center" prop="orderQuantity" min-width="100" />
-        <el-table-column label="订单单位" align="center" prop="orderUnit" min-width="90" />
+        <el-table-column :label="$t('fields.salesOrderNumber')" align="center" prop="salesOrderNo" min-width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.salesOrderItem')" align="center" prop="salesItemNo" min-width="110" />
+        <el-table-column :label="$t('fields.materialNumber')" align="center" prop="materialCode" min-width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.materialDescription')" align="center" prop="materialDesc" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.orderQuantity')" align="center" prop="orderQuantity" min-width="100" />
+        <el-table-column :label="$t('fields.orderUnit')" align="center" prop="orderUnit" min-width="90" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="SalesOrderDetailDialog" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import useDialog from '@/hooks/useDialog';
 import { listSalesOrderDetail } from '@/api/wms/salesOrderDetail';
 import { SalesOrderDetailQuery, SalesOrderDetailVO } from '@/api/wms/salesOrderDetail/types';
@@ -122,7 +123,7 @@ const handleSelectionChange = (row: SalesOrderDetailVO | null) => {
 
 const submitForm = () => {
   if (!selectedRow.value) {
-    ElMessage.warning('请选择销售订单明细');
+    ElMessage.warning(translateMessage('feedback.selectSalesOrderLines'));
     return;
   }
   emit('salesOrderDetailSelectCallBack', selectedRow.value);

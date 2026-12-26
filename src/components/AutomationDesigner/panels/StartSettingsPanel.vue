@@ -8,9 +8,9 @@
       </p>
       <div class="field-table-head">
         <span>字段名称</span>
-        <span>显示名称</span>
-        <span>字段类型</span>
-        <span>必填</span>
+        <span>{{ $t('fields.displayName') }}</span>
+        <span>{{ $t('fields.fieldType') }}</span>
+        <span>{{ $t('pageLabels.required') }}</span>
         <span />
       </div>
       <div v-for="(field, index) in fields" :key="index" class="field-table-row">

@@ -4,27 +4,27 @@
       <!-- 搜索区域 -->
       <el-card shadow="hover">
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item label="工单号" prop="workOrderNoStr">
-            <el-input v-model="queryParams.workOrderNoStr" placeholder="请输入工单号" clearable @keyup.enter="handleQuery">
+          <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNoStr">
+            <el-input v-model="queryParams.workOrderNoStr" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery">
               <template #append>
-                <el-button icon="CopyDocument" @click="openBatchInputDialog" title="批量录入工单号" />
+                <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('pageLabels.enterMultipleWorkOrders')" />
               </template>
             </el-input>
           </el-form-item>
-          <el-form-item label="产品料号" prop="item">
-            <el-input v-model="queryParams.item" placeholder="请输入产品料号" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.productItemNumber')" prop="item">
+            <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.productItemNumber') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="工单类型" prop="workOrderType">
-            <el-select v-model="queryParams.workOrderType" placeholder="请选择工单类型" clearable filterable :disabled="!!props.workOrderType" style="width: 180px" @change="handleQuery">
+          <el-form-item :label="$t('fields.workOrderType')" prop="workOrderType">
+            <el-select v-model="queryParams.workOrderType" :placeholder="$t('common.choose', { field: $t('fields.workOrderType') })" clearable filterable :disabled="!!props.workOrderType" style="width: 180px" @change="handleQuery">
               <el-option v-for="item in wms_work_order_type" :key="item.value" :label="item.value + '-' + item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item label="计划开始日期" prop="plannedStartDateRange">
-            <el-date-picker v-model="queryParams.plannedStartDateRange" type="daterange" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" value-format="YYYY-MM-DD" />
+            <el-date-picker v-model="queryParams.plannedStartDateRange" type="daterange" :range-separator="$t('pages.to')" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" value-format="YYYY-MM-DD" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" :disabled="loading" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" :disabled="loading" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </el-card>
@@ -40,7 +40,7 @@
             </template>
           </el-table-column>
           <el-table-column v-else type="selection" width="55" />
-          <el-table-column prop="workOrderNo" label="工单号">
+          <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')">
             <template #default="{ row }">
               <el-tooltip v-if="row.isUrgent" content="紧急工单" placement="top">
                 <el-tag type="danger" size="small">急</el-tag>
@@ -48,17 +48,17 @@
               <span>{{ row.workOrderNo }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="item" label="产品料号" />
-          <el-table-column prop="itemDesc" label="产品描述" min-width="150" show-overflow-tooltip />
-          <el-table-column prop="plannedQty" label="计划数量" />
+          <el-table-column prop="item" :label="$t('fields.productItemNumber')" />
+          <el-table-column prop="itemDesc" :label="$t('fields.productDescription')" min-width="150" show-overflow-tooltip />
+          <el-table-column prop="plannedQty" :label="$t('fields.plannedQuantity')" />
           <el-table-column prop="plannedStartDate" label="计划开始" />
           <el-table-column prop="plannedEndDate" label="计划完成" />
-          <el-table-column prop="status" label="状态" align="center">
+          <el-table-column prop="status" :label="$t('common.status')" align="center">
             <template #default="{ row }">
               <dict-tag :options="wms_work_order_status" :value="row.status" />
             </template>
           </el-table-column>
-          <el-table-column v-if="showBomAction" label="操作" fixed="right" align="center">
+          <el-table-column v-if="showBomAction" :label="$t('common.operations')" fixed="right" align="center">
             <template #default="{ row }">
               <el-button type="primary" link @click.stop="viewBom(row)">
                 {{ bomMode === 'prep' ? '填写备料' : '查看领料' }}
@@ -87,14 +87,14 @@
 
     <template #footer>
       <span class="dialog-footer">
-        <el-button @click="handleClose">取消</el-button>
+        <el-button @click="handleClose">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" @click="handleConfirm" :disabled="pickedOrders.length === 0"> 确认选择 ({{ pickedOrders.length }}个工单) </el-button>
       </span>
     </template>
   </el-dialog>
 
   <!-- 批量输入对话框 -->
-  <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" title="批量录入工单号" placeholder="请输入工单号，支持多行粘贴" @confirm="handleBatchInputConfirm" />
+  <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pageLabels.enterMultipleWorkOrders')" placeholder="请输入工单号，支持多行粘贴" @confirm="handleBatchInputConfirm" />
 
   <!-- BOM详情对话框 -->
   <work-order-bom-dialog v-if="showBomAction" v-model="showBomDialog" :work-order="currentWorkOrder" :material-issues="currentWorkOrder ? orderMaterialIssues[currentWorkOrder.workOrderNo] : undefined" :mode="bomMode" @save="onBomMaterialIssuesSave" />

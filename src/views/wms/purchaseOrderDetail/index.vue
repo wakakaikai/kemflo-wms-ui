@@ -4,39 +4,39 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="采购订单号" prop="poNumber">
-              <el-input v-model="queryParams.poNumber" placeholder="请输入采购订单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.purchaseOrderNumberAlt')" prop="poNumber">
+              <el-input v-model="queryParams.poNumber" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumberAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="行项目号" prop="itemNumber">
               <el-input v-model="queryParams.itemNumber" placeholder="请输入行项目号" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料号" prop="materialCode">
-              <el-input v-model="queryParams.materialCode" placeholder="请输入物料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialNumber')" prop="materialCode">
+              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料描述" prop="materialDesc">
-              <el-input v-model="queryParams.materialDesc" placeholder="请输入物料描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialDescription')" prop="materialDesc">
+              <el-input v-model="queryParams.materialDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="供应商代码" prop="supplierCode">
-              <el-input v-model="queryParams.supplierCode" placeholder="请输入供应商代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
+              <el-input v-model="queryParams.supplierCode" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="供应商名称" prop="supplierName">
-              <el-input v-model="queryParams.supplierName" placeholder="请输入供应商名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.supplierName')" prop="supplierName">
+              <el-input v-model="queryParams.supplierName" :placeholder="$t('common.enter', { field: $t('fields.supplierName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="交货日期" prop="deliveryDate">
+            <el-form-item :label="$t('fields.deliveryDate')" prop="deliveryDate">
               <el-date-picker
                 v-model="queryParams.dateTimeRange"
                 type="daterange"
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD"
                 range-separator="-"
-                start-placeholder="请选择开始日期"
-                end-placeholder="请选择结束日期"
+                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
+                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -47,16 +47,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:purchaseOrderDetail:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:purchaseOrderDetail:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:purchaseOrderDetail:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:purchaseOrderDetail:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:purchaseOrderDetail:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:purchaseOrderDetail:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:purchaseOrderDetail:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:purchaseOrderDetail:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -64,9 +64,9 @@
 
       <el-table v-loading="loading" :data="purchaseOrderDetailList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="采购单" align="center" prop="poNumber" min-width="120" />
-        <el-table-column label="供应商代码" align="center" prop="supplierCode" min-width="120" />
-        <el-table-column label="供应商名称" align="center" prop="supplierName" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('pages.purchaseOrder')" align="center" prop="poNumber" min-width="120" />
+        <el-table-column :label="$t('fields.supplierCode')" align="center" prop="supplierCode" min-width="120" />
+        <el-table-column :label="$t('fields.supplierName')" align="center" prop="supplierName" min-width="160" show-overflow-tooltip />
         <el-table-column label="交货状态" align="center" width="100">
           <template #default="scope">
             <el-tooltip :content="getEarlyDeliveryTooltip(scope.row)" placement="top">
@@ -76,32 +76,32 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column label="项次" align="center" prop="itemNumber" />
+        <el-table-column :label="$t('fields.lineItem')" align="center" prop="itemNumber" />
         <el-table-column label="排程" align="center" prop="scheduleNumber" />
-        <el-table-column label="物料号" align="center" prop="materialCode" min-width="140" />
-        <el-table-column label="物料描述" align="left" prop="materialDesc" show-overflow-tooltip min-width="300" />
+        <el-table-column :label="$t('fields.materialNumber')" align="center" prop="materialCode" min-width="140" />
+        <el-table-column :label="$t('fields.materialDescription')" align="left" prop="materialDesc" show-overflow-tooltip min-width="300" />
         <el-table-column label="短文本" align="center" prop="shortText" />
-        <el-table-column label="交货日期" align="center" prop="deliveryDate" width="180">
+        <el-table-column :label="$t('fields.deliveryDate')" align="center" prop="deliveryDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.deliveryDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="订单数量" align="center" prop="orderQuantity" min-width="100" />
-        <el-table-column label="已收数量" align="center" prop="receivedQuantity" min-width="100" />
-        <el-table-column label="未清数量" align="center" prop="openQuantity" min-width="100" />
-        <el-table-column label="订单单位" align="center" prop="orderUnit" />
-        <el-table-column label="库存单位" align="center" prop="inventoryUnit" />
-        <el-table-column label="换算比例" align="center" prop="conversionRatio" />
-        <el-table-column label="删除标识" align="center" prop="itemDeleteFlag" />
+        <el-table-column :label="$t('fields.orderQuantity')" align="center" prop="orderQuantity" min-width="100" />
+        <el-table-column :label="$t('pageLabels.receivedQuantity')" align="center" prop="receivedQuantity" min-width="100" />
+        <el-table-column :label="$t('pages.openQuantity')" align="center" prop="openQuantity" min-width="100" />
+        <el-table-column :label="$t('fields.orderUnit')" align="center" prop="orderUnit" />
+        <el-table-column :label="$t('fields.stockUnit')" align="center" prop="inventoryUnit" />
+        <el-table-column :label="$t('fields.conversionRatio')" align="center" prop="conversionRatio" />
+        <el-table-column :label="$t('fields.deletionFlag')" align="center" prop="itemDeleteFlag" />
         <el-table-column label="退货标识" align="center" prop="returnFlag" />
         <el-table-column label="已完成标识" align="center" prop="completedFlag" min-width="100" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:purchaseOrderDetail:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:purchaseOrderDetail:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -111,31 +111,31 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改采购订单明细对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="purchaseOrderDetailFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="采购订单号" prop="poNumber">
-          <el-input v-model="form.poNumber" placeholder="请输入采购订单号" />
+        <el-form-item :label="$t('fields.purchaseOrderNumberAlt')" prop="poNumber">
+          <el-input v-model="form.poNumber" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumberAlt') })" />
         </el-form-item>
         <el-form-item label="行项目号" prop="itemNumber">
           <el-input v-model="form.itemNumber" placeholder="请输入行项目号" />
         </el-form-item>
-        <el-form-item label="物料号" prop="materialCode">
-          <el-input v-model="form.materialCode" placeholder="请输入物料号" />
+        <el-form-item :label="$t('fields.materialNumber')" prop="materialCode">
+          <el-input v-model="form.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialNumber') })" />
         </el-form-item>
-        <el-form-item label="物料描述" prop="materialDesc">
-          <el-input v-model="form.materialDesc" placeholder="请输入物料描述" />
+        <el-form-item :label="$t('fields.materialDescription')" prop="materialDesc">
+          <el-input v-model="form.materialDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" />
         </el-form-item>
         <el-form-item label="短文本" prop="shortText">
           <el-input v-model="form.shortText" placeholder="请输入短文本" />
         </el-form-item>
-        <el-form-item label="交货日期" prop="deliveryDate">
-          <el-date-picker clearable v-model="form.deliveryDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择交货日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.deliveryDate')" prop="deliveryDate">
+          <el-date-picker clearable v-model="form.deliveryDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.deliveryDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="订单数量" prop="orderQuantity">
-          <el-input v-model="form.orderQuantity" placeholder="请输入订单数量" />
+        <el-form-item :label="$t('fields.orderQuantity')" prop="orderQuantity">
+          <el-input v-model="form.orderQuantity" :placeholder="$t('common.enter', { field: $t('fields.orderQuantity') })" />
         </el-form-item>
-        <el-form-item label="订单单位" prop="orderUnit">
-          <el-input v-model="form.orderUnit" placeholder="请输入订单单位" />
+        <el-form-item :label="$t('fields.orderUnit')" prop="orderUnit">
+          <el-input v-model="form.orderUnit" :placeholder="$t('common.enter', { field: $t('fields.orderUnit') })" />
         </el-form-item>
         <el-form-item label="退货标识" prop="returnFlag">
           <el-input v-model="form.returnFlag" placeholder="请输入退货标识" />
@@ -143,14 +143,14 @@
         <el-form-item label="已收货数量" prop="receivedQuantity">
           <el-input v-model="form.receivedQuantity" placeholder="请输入已收货数量" />
         </el-form-item>
-        <el-form-item label="未清数量" prop="openQuantity">
-          <el-input v-model="form.openQuantity" placeholder="请输入未清数量" />
+        <el-form-item :label="$t('pages.openQuantity')" prop="openQuantity">
+          <el-input v-model="form.openQuantity" :placeholder="$t('common.enter', { field: $t('pages.openQuantity') })" />
         </el-form-item>
-        <el-form-item label="库存单位" prop="inventoryUnit">
-          <el-input v-model="form.inventoryUnit" placeholder="请输入库存单位" />
+        <el-form-item :label="$t('fields.stockUnit')" prop="inventoryUnit">
+          <el-input v-model="form.inventoryUnit" :placeholder="$t('common.enter', { field: $t('fields.stockUnit') })" />
         </el-form-item>
-        <el-form-item label="换算比例" prop="conversionRatio">
-          <el-input v-model="form.conversionRatio" placeholder="请输入换算比例" />
+        <el-form-item :label="$t('fields.conversionRatio')" prop="conversionRatio">
+          <el-input v-model="form.conversionRatio" :placeholder="$t('common.enter', { field: $t('fields.conversionRatio') })" />
         </el-form-item>
         <el-form-item label="删除标识：L-删除" prop="itemDeleteFlag">
           <el-input v-model="form.itemDeleteFlag" placeholder="请输入删除标识：L-删除" />
@@ -158,14 +158,14 @@
         <el-form-item label="已完成标识：X-已完成" prop="completedFlag">
           <el-input v-model="form.completedFlag" placeholder="请输入已完成标识：X-已完成" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -173,6 +173,7 @@
 </template>
 
 <script setup name="PurchaseOrderDetail" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPurchaseOrderDetail, getPurchaseOrderDetail, delPurchaseOrderDetail, addPurchaseOrderDetail, updatePurchaseOrderDetail } from '@/api/wms/purchaseOrderDetail';
 import { PurchaseOrderDetailVO, PurchaseOrderDetailQuery, PurchaseOrderDetailForm } from '@/api/wms/purchaseOrderDetail/types';
 const route = useRoute();
@@ -239,10 +240,10 @@ const data = reactive<PageData<PurchaseOrderDetailForm, PurchaseOrderDetailQuery
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    poNumber: [{ required: true, message: '采购订单号不能为空', trigger: 'blur' }],
-    materialCode: [{ required: true, message: '物料号不能为空', trigger: 'blur' }],
-    deliveryDate: [{ required: true, message: '交货日期不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    poNumber: [{ required: true, message: requiredFieldMessage('purchaseOrderNumberAlt'), trigger: 'blur' }],
+    materialCode: [{ required: true, message: requiredFieldMessage('materialNumber'), trigger: 'blur' }],
+    deliveryDate: [{ required: true, message: requiredFieldMessage('deliveryDate'), trigger: 'blur' }]
   }
 });
 
@@ -441,7 +442,7 @@ const submitForm = () => {
       } else {
         await addPurchaseOrderDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -451,9 +452,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: PurchaseOrderDetailVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除采购订单明细编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('purchaseOrderLine', _ids)).finally(() => (loading.value = false));
   await delPurchaseOrderDetail(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

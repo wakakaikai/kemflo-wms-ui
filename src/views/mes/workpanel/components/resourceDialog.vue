@@ -2,15 +2,15 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="70%" append-to-body>
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item label="资源" prop="resrce">
-          <el-input v-model="queryParams.resrce" placeholder="请输入资源" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.resource')" prop="resrce">
+          <el-input v-model="queryParams.resrce" :placeholder="$t('common.enter', { field: $t('fields.resource') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item label="资源描述" prop="description">
-          <el-input v-model="queryParams.description" placeholder="请输入资源描述" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.resourceDescription')" prop="description">
+          <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.resourceDescription') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
 
@@ -23,16 +23,16 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="资源" align="left" prop="resrce" width="200" />
-        <el-table-column label="资源描述" align="left" prop="description" width="300" />
-        <el-table-column label="状态" align="center" prop="status" />
-        <el-table-column label="设置状态" align="center" prop="setupState" />
+        <el-table-column :label="$t('fields.resource')" align="left" prop="resrce" width="200" />
+        <el-table-column :label="$t('fields.resourceDescription')" align="left" prop="description" width="300" />
+        <el-table-column :label="$t('common.status')" align="center" prop="status" />
+        <el-table-column :label="$t('fields.configurationStatus')" align="center" prop="setupState" />
       </el-table>
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
 
       <template #footer>
-        <el-button @click="visible = false">取 消</el-button>
-        <el-button type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

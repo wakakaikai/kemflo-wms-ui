@@ -240,7 +240,7 @@
                   </el-form-item>
                   <el-form-item v-if="selected.type === 'braid-txt' || selected.type === 'bar-code' || (selected.type === 'braid-html' && !isLineItem(selected))" :label="t('printDesigner.canvas.value')">
                     <el-input v-model="selected.value" type="textarea" :rows="3" />
-                    <div v-if="selected.type === 'bar-code'" class="pd-form-hint">{{ t('printDesigner.canvas.barcodeValueHint') }}</div>
+                    <div v-if="selected.type === 'bar-code'" class="pd-form-hint">{{ t('printDesigner.canvas.barcodeValueHint', { fieldName: '{fieldName}' }) }}</div>
                   </el-form-item>
                   <el-form-item v-if="selected.type === 'braid-image'" :label="t('printDesigner.canvas.imageUrl')">
                     <el-input v-model="selected.value" type="textarea" :rows="2" />

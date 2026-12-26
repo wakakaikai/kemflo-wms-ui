@@ -3,28 +3,28 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="search-bar">
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="search-form">
-          <el-form-item label="流程名称" prop="automationName">
+          <el-form-item :label="$t('fields.workflowName')" prop="automationName">
             <el-input
               v-model="queryParams.automationName"
-              placeholder="请输入流程名称"
+              :placeholder="$t('common.enter', { field: $t('fields.workflowName') })"
               clearable
               style="width: 220px"
               @keyup.enter="handleQuery"
             />
           </el-form-item>
-          <el-form-item label="触发类型" prop="triggerType">
-            <el-select v-model="queryParams.triggerType" placeholder="全部" clearable style="width: 140px">
+          <el-form-item :label="$t('fields.triggerType')" prop="triggerType">
+            <el-select v-model="queryParams.triggerType" :placeholder="$t('fields.all')" clearable style="width: 140px">
               <el-option v-for="item in triggerTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
-          <el-form-item label="状态" prop="status">
-            <el-select v-model="queryParams.status" placeholder="全部" clearable style="width: 120px">
+          <el-form-item :label="$t('common.status')" prop="status">
+            <el-select v-model="queryParams.status" :placeholder="$t('fields.all')" clearable style="width: 120px">
               <el-option v-for="item in definitionStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">查询</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -74,14 +74,14 @@
               </button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item v-hasPermi="['automation:definition:edit']" command="edit" icon="Edit">编辑</el-dropdown-item>
+                  <el-dropdown-item v-hasPermi="['automation:definition:edit']" command="edit" icon="Edit">{{ $t('fields.edit') }}</el-dropdown-item>
                   <el-dropdown-item v-hasPermi="['automation:definition:design']" command="design" icon="Brush">设计</el-dropdown-item>
-                  <el-dropdown-item v-hasPermi="['automation:definition:version']" command="version" icon="Timer">版本</el-dropdown-item>
-                  <el-dropdown-item v-if="row.status === 'DRAFT'" command="publish" icon="Upload" divided>发布</el-dropdown-item>
+                  <el-dropdown-item v-hasPermi="['automation:definition:version']" command="version" icon="Timer">{{ $t('fields.version') }}</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status === 'DRAFT'" command="publish" icon="Upload" divided>{{ $t('common.publish') }}</el-dropdown-item>
                   <el-dropdown-item v-if="row.status === 'PUBLISHED'" command="disable" icon="VideoPause">停用</el-dropdown-item>
-                  <el-dropdown-item v-if="row.status === 'DISABLED'" command="enable" icon="VideoPlay">启用</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status === 'DISABLED'" command="enable" icon="VideoPlay">{{ $t('pageLabels.enable') }}</el-dropdown-item>
                   <el-dropdown-item v-if="row.status !== 'ARCHIVED'" command="archive" icon="FolderDelete" divided>归档</el-dropdown-item>
-                  <el-dropdown-item command="delete" icon="Delete" divided>删除</el-dropdown-item>
+                  <el-dropdown-item command="delete" icon="Delete" divided>{{ $t('common.delete') }}</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -120,27 +120,27 @@
       />
     </div>
 
-    <el-dialog v-model="dialog.visible" :title="dialog.title" destroy-on-close append-to-body width="600px">
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" destroy-on-close append-to-body width="600px">
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
-        <el-form-item label="自动化编码" prop="automationCode">
-          <el-input v-model="form.automationCode" placeholder="请输入自动化编码" :disabled="!!form.id" />
+        <el-form-item :label="$t('fields.automationCode')" prop="automationCode">
+          <el-input v-model="form.automationCode" :placeholder="$t('common.enter', { field: $t('fields.automationCode') })" :disabled="!!form.id" />
         </el-form-item>
-        <el-form-item label="自动化名称" prop="automationName">
-          <el-input v-model="form.automationName" placeholder="请输入自动化名称" />
+        <el-form-item :label="$t('fields.automationName')" prop="automationName">
+          <el-input v-model="form.automationName" :placeholder="$t('common.enter', { field: $t('fields.automationName') })" />
         </el-form-item>
-        <el-form-item label="触发类型" prop="triggerType">
-          <el-select v-model="form.triggerType" placeholder="请选择触发类型" style="width: 100%">
+        <el-form-item :label="$t('fields.triggerType')" prop="triggerType">
+          <el-select v-model="form.triggerType" :placeholder="$t('common.choose', { field: $t('fields.triggerType') })" style="width: 100%">
             <el-option v-for="item in triggerTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入描述" />
+        <el-form-item :label="$t('fields.description')" prop="description">
+          <el-input v-model="form.description" type="textarea" :rows="3" :placeholder="$t('common.enter', { field: $t('fields.description') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -148,6 +148,7 @@
 </template>
 
 <script setup name="AutomationDefinition" lang="ts">
+import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, reactive, ref, toRefs, computed, onMounted } from 'vue';
 import { FormInstance } from 'element-plus';
 import { MoreFilled } from '@element-plus/icons-vue';
@@ -194,9 +195,9 @@ const data = reactive<PageData<AutoDefinitionForm, AutoDefinitionQuery>>({
     status: undefined,
   },
   rules: {
-    automationCode: [{ required: true, message: '自动化编码不能为空', trigger: 'blur' }],
-    automationName: [{ required: true, message: '自动化名称不能为空', trigger: 'blur' }],
-    triggerType: [{ required: true, message: '触发类型不能为空', trigger: 'change' }],
+    automationCode: [{ required: true, message: requiredFieldMessage('automationCode'), trigger: 'blur' }],
+    automationName: [{ required: true, message: requiredFieldMessage('automationName'), trigger: 'blur' }],
+    triggerType: [{ required: true, message: requiredFieldMessage('triggerType'), trigger: 'change' }],
   },
 });
 
@@ -264,12 +265,12 @@ const submitForm = () => {
     if (valid) {
       if (form.value.id) {
         await updateDefinition(form.value);
-        proxy?.$modal.msgSuccess('操作成功');
+        proxy?.$modal.msgSuccess(translateMessage('common.success'));
         dialog.visible = false;
         await getList();
       } else {
         const res = await addDefinition(form.value);
-        proxy?.$modal.msgSuccess('流程已创建，请继续编排');
+        proxy?.$modal.msgSuccess(translateMessage('feedback.workflowCreatedContinueEditing'));
         dialog.visible = false;
         const id = res.data?.id;
         if (id) {
@@ -285,7 +286,7 @@ const submitForm = () => {
 const handleDelete = async (row: AutoDefinitionVo) => {
   await proxy?.$modal.confirm('是否确认删除自动化流程"' + row.automationName + '"的数据项?');
   await delDefinition(row.id);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 
@@ -303,20 +304,20 @@ const handleMoreAction = async (cmd: string, row: AutoDefinitionVo) => {
     case 'publish':
       await proxy?.$modal.confirm('确认发布流程"' + row.automationName + '"?');
       await publishDefinition(row.id);
-      proxy?.$modal.msgSuccess('发布成功');
+      proxy?.$modal.msgSuccess(translateMessage('feedback.published'));
       break;
     case 'disable':
       await disableDefinition(row.id);
-      proxy?.$modal.msgSuccess('已停用');
+      proxy?.$modal.msgSuccess(translateMessage('feedback.disabled'));
       break;
     case 'enable':
       await enableDefinition(row.id);
-      proxy?.$modal.msgSuccess('已启用');
+      proxy?.$modal.msgSuccess(translateMessage('feedback.enabled'));
       break;
     case 'archive':
       await proxy?.$modal.confirm('确认归档流程"' + row.automationName + '"?');
       await archiveDefinition(row.id);
-      proxy?.$modal.msgSuccess('已归档');
+      proxy?.$modal.msgSuccess(translateMessage('feedback.archived'));
       break;
     case 'delete':
       await handleDelete(row);

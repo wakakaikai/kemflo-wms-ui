@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import '@vueup/vue-quill/dist/vue-quill.snow.css';
 
 import { QuillEditor, Quill } from '@vueup/vue-quill';
@@ -130,7 +131,7 @@ const handleUploadSuccess = (res: any) => {
     quill.setSelection(length + 1);
     proxy?.$modal.closeLoading();
   } else {
-    proxy?.$modal.msgError('图片插入失败');
+    proxy?.$modal.msgError(translateMessage('feedback.cannotInsertImage'));
     proxy?.$modal.closeLoading();
   }
 };
@@ -158,7 +159,7 @@ const handleBeforeUpload = (file: any) => {
 
 // 图片失败拦截
 const handleUploadError = (err: any) => {
-  proxy?.$modal.msgError('上传文件失败');
+  proxy?.$modal.msgError(translateMessage('feedback.uploadFailed'));
 };
 </script>
 

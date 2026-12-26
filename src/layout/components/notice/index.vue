@@ -1,10 +1,10 @@
 <template>
   <div v-loading="state.loading" class="layout-navbars-breadcrumb-user-news">
     <div class="head-box">
-      <div class="head-box-title">通知公告</div>
+      <div class="head-box-title">{{ $t('pages.announcements') }}</div>
       <div v-if="newsList.length > 0" class="head-box-actions">
-        <div class="head-box-btn" @click="readAll">全部已读</div>
-        <div class="head-box-btn danger" @click="clearAll">清空消息</div>
+        <div class="head-box-btn" @click="readAll">{{ $t('pages.markAllAsRead') }}</div>
+        <div class="head-box-btn danger" @click="clearAll">{{ $t('pages.clearMessages') }}</div>
       </div>
     </div>
     <div v-loading="state.loading" class="content-box">
@@ -16,17 +16,18 @@
             <div class="content-box-time">{{ v.time }}</div>
           </div>
           <!-- 已读/未读 -->
-          <span v-if="v.read" class="el-tag el-tag--success el-tag--mini read">已读</span>
-          <span v-else class="el-tag el-tag--danger el-tag--mini read">未读</span>
+          <span v-if="v.read" class="el-tag el-tag--success el-tag--mini read">{{ $t('pages.read') }}</span>
+          <span v-else class="el-tag el-tag--danger el-tag--mini read">{{ $t('pages.unread') }}</span>
         </div>
       </template>
-      <el-empty v-else :description="'消息为空'"></el-empty>
+      <el-empty v-else :description="$t('adminText.noMessages')"></el-empty>
     </div>
-    <div v-if="newsList.length > 0" class="foot-box" @click="onGoToGiteeClick">前往呼叫看板</div>
+    <div v-if="newsList.length > 0" class="foot-box" @click="onGoToGiteeClick">{{ $t('pages.openCallDashboard') }}</div>
   </div>
 </template>
 
 <script setup lang="ts" name="layoutBreadcrumbUserNews">
+import { translateMessage } from '@/utils/i18n';
 import { useNoticeStore } from '@/store/modules/notice';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const route = useRoute();
@@ -75,9 +76,9 @@ const readAll = async () => {
 // 清空全部消息
 const clearAll = async () => {
   try {
-    await ElMessageBox.confirm('清空后消息将无法恢复，确定要清空全部消息吗？', '提示', {
-      confirmButtonText: '确定清空',
-      cancelButtonText: '取消',
+    await ElMessageBox.confirm(translateMessage('feedback.permanentlyClearAllMessagesThisCannotBeUndone'), translateMessage('common.prompt'), {
+      confirmButtonText: translateMessage('common.clearAll'),
+      cancelButtonText: translateMessage('common.cancel'),
       type: 'warning'
     });
   } catch {
@@ -88,7 +89,7 @@ const clearAll = async () => {
     state.loading = true;
     await noticeStore.removeAllNotices();
     newsList.value = [...noticeStore.state.notices];
-    ElMessage.success('消息已清空');
+    ElMessage.success(translateMessage('feedback.messagesCleared'));
   } finally {
     state.loading = false;
   }

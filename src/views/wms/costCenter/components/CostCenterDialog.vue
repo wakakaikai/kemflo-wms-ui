@@ -3,15 +3,15 @@
     <el-card>
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item label="成本中心" prop="costCenter">
-            <HistoryInput v-model="queryParams.costCenter" :config="costCenterCodeConfig" placeholder="请输入成本中心" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.costCenter')" prop="costCenter">
+            <HistoryInput v-model="queryParams.costCenter" :config="costCenterCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.costCenter') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="成本中心名称" prop="costCenterName">
-            <el-input v-model="queryParams.costCenterName" placeholder="请输入成本中心名称" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('pages.costCenterName')" prop="costCenterName">
+            <el-input v-model="queryParams.costCenterName" :placeholder="$t('common.enter', { field: $t('pages.costCenterName') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -23,17 +23,17 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="成本中心" align="left" prop="costCenter" />
-        <el-table-column label="成本中心名称" align="left" prop="costCenterName" show-overflow-tooltip />
-        <el-table-column label="备注" align="left" prop="remark" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.costCenter')" align="left" prop="costCenter" />
+        <el-table-column :label="$t('pages.costCenterName')" align="left" prop="costCenterName" show-overflow-tooltip />
+        <el-table-column :label="$t('common.remark')" align="left" prop="remark" show-overflow-tooltip />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>

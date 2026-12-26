@@ -21,8 +21,8 @@
       />
     </div>
     <template #footer>
-      <el-button @click="visible = false">关闭</el-button>
-      <el-button type="primary" :loading="downloading" @click="handleDownload">下载</el-button>
+      <el-button @click="visible = false">{{ $t('common.close') }}</el-button>
+      <el-button type="primary" :loading="downloading" @click="handleDownload">{{ $t('fields.download') }}</el-button>
     </template>
   </el-dialog>
 
@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import VuePdfApp from 'vue3-pdf-app';
 import 'vue3-pdf-app/dist/icons/main.css';
 import Viewer from 'viewerjs';
@@ -211,7 +212,7 @@ const downloadDirect = (file: OssPreviewFile) => {
 /** 预览 WMS sys_oss 文件（需 system:oss:download 权限）。 */
 const open = async (file: OssPreviewFile, imageGroup?: OssPreviewFile[]) => {
   if (file?.ossId === null || file?.ossId === undefined || file?.ossId === '') {
-    proxy?.$modal.msgWarning('文件不可用');
+    proxy?.$modal.msgWarning(translateMessage('feedback.fileUnavailable'));
     return;
   }
   resetState();

@@ -4,20 +4,20 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="工号" prop="userName">
-              <el-input v-model="queryParams.userName" placeholder="请输入工号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.employeeNumber')" prop="userName">
+              <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="姓名" prop="nickName">
-              <el-input v-model="queryParams.nickName" placeholder="请输入姓名" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.fullName')" prop="nickName">
+              <el-input v-model="queryParams.nickName" :placeholder="$t('common.enter', { field: $t('fields.fullName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="收藏类型" prop="collectionType">
-              <el-select v-model="queryParams.collectionType" placeholder="请选择收藏类型" clearable>
+            <el-form-item :label="$t('fields.favoriteType')" prop="collectionType">
+              <el-select v-model="queryParams.collectionType" :placeholder="$t('common.choose', { field: $t('fields.favoriteType') })" clearable>
                 <el-option v-for="dict in wms_user_collect_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -28,16 +28,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:userCollections:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:userCollections:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:userCollections:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:userCollections:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:userCollections:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:userCollections:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:userCollections:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:userCollections:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -45,21 +45,21 @@
 
       <el-table v-loading="loading" :data="userCollectionsList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="工号" align="center" prop="userName" />
-        <el-table-column label="姓名" align="center" prop="nickName" />
-        <el-table-column label="收藏类型" align="center" prop="collectionType">
+        <el-table-column :label="$t('fields.employeeNumber')" align="center" prop="userName" />
+        <el-table-column :label="$t('fields.fullName')" align="center" prop="nickName" />
+        <el-table-column :label="$t('fields.favoriteType')" align="center" prop="collectionType">
           <template #default="scope">
             <dict-tag :options="wms_user_collect_type" :value="scope.row.collectionType" />
           </template>
         </el-table-column>
-        <el-table-column label="显示排序" align="center" prop="sequence" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.displayOrderField')" align="center" prop="sequence" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:userCollections:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:userCollections:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -69,27 +69,27 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改用户收藏对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="userCollectionsFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="工号" prop="userName">
-          <el-input v-model="form.userName" placeholder="请输入工号" />
+        <el-form-item :label="$t('fields.employeeNumber')" prop="userName">
+          <el-input v-model="form.userName" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" />
         </el-form-item>
-        <el-form-item label="收藏类型" prop="collectionType">
-          <el-select v-model="form.collectionType" placeholder="请选择收藏类型">
+        <el-form-item :label="$t('fields.favoriteType')" prop="collectionType">
+          <el-select v-model="form.collectionType" :placeholder="$t('common.choose', { field: $t('fields.favoriteType') })">
             <el-option v-for="dict in wms_user_collect_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="显示排序" prop="sequence">
+        <el-form-item :label="$t('fields.displayOrderField')" prop="sequence">
           <el-input-number v-model="form.sequence" controls-position="right" :min="0" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -97,6 +97,7 @@
 </template>
 
 <script setup name="UserCollections" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listUserCollections, getUserCollections, delUserCollections, addUserCollections, updateUserCollections } from '@/api/wms/userCollections';
 import { UserCollectionsVO, UserCollectionsQuery, UserCollectionsForm } from '@/api/wms/userCollections/types';
 
@@ -142,10 +143,10 @@ const data = reactive<PageData<UserCollectionsForm, UserCollectionsQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    userName: [{ required: true, message: '工号不能为空', trigger: 'blur' }],
-    collectionType: [{ required: true, message: '收藏类型不能为空', trigger: 'change' }],
-    sequence: [{ required: true, message: '显示排序不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    userName: [{ required: true, message: requiredFieldMessage('employeeNumber'), trigger: 'blur' }],
+    collectionType: [{ required: true, message: requiredFieldMessage('favoriteType'), trigger: 'change' }],
+    sequence: [{ required: true, message: requiredFieldMessage('displayOrderField'), trigger: 'blur' }]
   }
 });
 
@@ -218,7 +219,7 @@ const submitForm = () => {
       } else {
         await addUserCollections(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -228,9 +229,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: UserCollectionsVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除用户收藏编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('favorite', _ids)).finally(() => (loading.value = false));
   await delUserCollections(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

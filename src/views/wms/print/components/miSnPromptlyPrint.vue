@@ -9,7 +9,7 @@
           <el-form-item label="选择打印机">
             <el-select v-model="selectedPrinter" placeholder="请选择打印机" style="width: 100%" filterable @change="onPrinterChange">
               <template #prefix>
-                <el-button text @click="refreshPrinterList" title="刷新所有设置">
+                <el-button text @click="refreshPrinterList" :title="$t('pageLabels.refreshAllSettings')">
                   <el-icon>
                     <Refresh />
                   </el-icon>
@@ -18,7 +18,7 @@
               <el-option v-for="printer in printerList" :key="printer.name" :label="printer.name" :value="printer.name">
                 <div class="printer-option">
                   <span>{{ printer.name }}</span>
-                  <span v-if="printer.isDefault" class="printer-default">默认</span>
+                  <span v-if="printer.isDefault" class="printer-default">{{ $t('pageLabels.default') }}</span>
                 </div>
               </el-option>
             </el-select>
@@ -26,9 +26,9 @@
 
           <!-- 纸张选择 -->
           <el-form-item label="选择纸张">
-            <el-select v-model="selectedPaper" placeholder="请先选择打印机" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
+            <el-select v-model="selectedPaper" :placeholder="$t('feedback.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
               <template #prefix>
-                <el-button text @click="refreshPapers" icon="Refresh" title="刷新所有设置"></el-button>
+                <el-button text @click="refreshPapers" icon="Refresh" :title="$t('pageLabels.refreshAllSettings')"></el-button>
               </template>
               <el-option v-for="paper in paperList" :key="paper.value" :label="paper.label" :value="paper.value">
                 <div class="paper-option">
@@ -39,8 +39,8 @@
           </el-form-item>
 
           <!-- 工单号码 -->
-          <el-form-item label="工单号码" prop="shopOrder">
-            <el-input v-model="workOrderInfo.shopOrder" placeholder="请输入工单号码" readonly>
+          <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
+            <el-input v-model="workOrderInfo.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })" readonly>
               <template #append>
                 <el-button icon="Search" @click="showShopOrderDialog" />
               </template>
@@ -174,6 +174,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { nextTick, onMounted, ref } from 'vue';
 import html2canvas from 'html2canvas';
 import { listShopOrder } from '@/api/mes/shopOrder';
@@ -257,7 +258,7 @@ const zoom = ref(2);
 
 // 验证规则
 const rules = {
-  workOrderNo: [{ required: true, message: '工单号码不能为空', trigger: 'blur' }]
+  workOrderNo: [{ required: true, message: requiredFieldMessage('workOrderNumberField'), trigger: 'blur' }]
 };
 
 // 显示工单选择对话框
@@ -309,7 +310,7 @@ const getShopOrderList = async () => {
 const getPrintersFromLodop = (): Array<{ name: string; isDefault: boolean }> => {
   const LODOP = getLodop();
   if (!LODOP) {
-    proxy.$modal.msgError('未检测到Lodop打印服务，请安装Lodop插件');
+    proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
     return [];
   }
 
@@ -351,7 +352,7 @@ const getPaperList = (printerName: string) => {
   try {
     const LODOP = getLodop();
     if (!LODOP) {
-      proxy.$modal.msgError('未检测到Lodop打印服务，请安装Lodop插件');
+      proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
       return [];
     }
 
@@ -406,7 +407,7 @@ const getPaperList = (printerName: string) => {
 // 刷新纸张列表
 const refreshPapers = async () => {
   if (!selectedPrinter.value) {
-    proxy.$modal.msgWarning('请先选择打印机');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAPrinterFirst'));
     return;
   }
 
@@ -740,7 +741,7 @@ const exportLabel = async () => {
     link.href = canvas.toDataURL('image/png');
     link.click();
 
-    proxy.$modal.msgSuccess('标签已导出');
+    proxy.$modal.msgSuccess(translateMessage('feedback.labelExported'));
   } catch (error) {
     proxy.$modal.msgError('导出失败:' + +(error as Error).message);
   }

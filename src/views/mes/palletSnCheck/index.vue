@@ -4,8 +4,8 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="栈板号" prop="palletNo">
-              <el-input v-model="queryParams.palletNo" placeholder="请输入栈板号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.palletNumberAlt')" prop="palletNo">
+              <el-input v-model="queryParams.palletNo" :placeholder="$t('common.enter', { field: $t('fields.palletNumberAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="核验时间" prop="checkTime">
               <el-date-picker clearable v-model="queryParams.checkTime" type="date" value-format="YYYY-MM-DD" placeholder="请选择核验时间" />
@@ -13,12 +13,12 @@
             <el-form-item label="核验数量" prop="checkQuantity">
               <el-input v-model="queryParams.checkQuantity" placeholder="请输入核验数量" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="创建者" prop="creator">
-              <el-input v-model="queryParams.creator" placeholder="请输入创建者" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.createdBy')" prop="creator">
+              <el-input v-model="queryParams.creator" :placeholder="$t('common.enter', { field: $t('fields.createdBy') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,16 +29,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:palletSnCheck:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:palletSnCheck:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:palletSnCheck:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:palletSnCheck:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:palletSnCheck:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:palletSnCheck:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:palletSnCheck:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:palletSnCheck:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -46,32 +46,32 @@
 
       <el-table v-loading="loading" :data="palletSnCheckList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />
-        <el-table-column label="栈板号" align="center" prop="palletNo" />
+        <el-table-column :label="$t('fields.uniqueId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.palletNumberAlt')" align="center" prop="palletNo" />
         <el-table-column label="核验时间" align="center" prop="checkTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.checkTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
         <el-table-column label="核验数量" align="center" prop="checkQuantity" />
-        <el-table-column label="创建者" align="center" prop="creator" />
-        <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="更新者" align="center" prop="updater" />
-        <el-table-column label="更新时间" align="center" prop="modifyTime" width="180">
+        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.modifyTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:palletSnCheck:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:palletSnCheck:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -81,10 +81,10 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改栈板SN核对结果对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="palletSnCheckFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="栈板号" prop="palletNo">
-          <el-input v-model="form.palletNo" placeholder="请输入栈板号" />
+        <el-form-item :label="$t('fields.palletNumberAlt')" prop="palletNo">
+          <el-input v-model="form.palletNo" :placeholder="$t('common.enter', { field: $t('fields.palletNumberAlt') })" />
         </el-form-item>
         <el-form-item label="核验时间" prop="checkTime">
           <el-date-picker clearable v-model="form.checkTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择核验时间"> </el-date-picker>
@@ -92,14 +92,14 @@
         <el-form-item label="核验数量" prop="checkQuantity">
           <el-input v-model="form.checkQuantity" placeholder="请输入核验数量" />
         </el-form-item>
-        <el-form-item label="创建者" prop="creator">
-          <el-input v-model="form.creator" placeholder="请输入创建者" />
+        <el-form-item :label="$t('fields.createdBy')" prop="creator">
+          <el-input v-model="form.creator" :placeholder="$t('common.enter', { field: $t('fields.createdBy') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -107,6 +107,7 @@
 </template>
 
 <script setup name="PalletSnCheck" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPalletSnCheck, getPalletSnCheck, delPalletSnCheck, addPalletSnCheck, updatePalletSnCheck } from '@/api/mes/palletSnCheck';
 import { PalletSnCheckVO, PalletSnCheckQuery, PalletSnCheckForm } from '@/api/mes/palletSnCheck/types';
 
@@ -148,7 +149,7 @@ const data = reactive<PageData<PalletSnCheckForm, PalletSnCheckQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }]
   }
 });
 
@@ -221,7 +222,7 @@ const submitForm = () => {
       } else {
         await addPalletSnCheck(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -231,9 +232,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: PalletSnCheckVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除栈板SN核对结果编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('palletSerialVerification', _ids)).finally(() => (loading.value = false));
   await delPalletSnCheck(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

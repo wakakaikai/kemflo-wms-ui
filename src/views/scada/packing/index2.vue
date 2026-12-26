@@ -5,7 +5,7 @@
         <img v-if="tenantId === '000001'" src="@/assets/logo/yakima-logo.png" alt="Logo" class="logo" @click="toggleFullscreen" />
         <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click="toggleFullscreen" />
       </div>
-      <button class="header-title" type="button" @click="showSettings = true">打包看板</button>
+      <button class="header-title" type="button" @click="showSettings = true">{{ $t('pages.packingDashboard') }}</button>
       <div class="header-right">
         <el-icon class="time-icon"><Clock /></el-icon>
         <div class="time-block">
@@ -25,11 +25,11 @@
             <div class="kpi-title">{{ card.title }}</div>
             <div class="kpi-value">{{ card.value }}</div>
             <div class="kpi-details">
-              <span>今日：{{ card.today }}</span>
-              <span>昨日：{{ card.yesterday }}</span>
-              <span>周平均：{{ card.weekAvg }}</span>
-              <span>周累计：{{ card.weekTotal }}</span>
-              <span>月累计：{{ card.monthTotal }}</span>
+              <span>{{ $t('pages.today') }}{{ card.today }}</span>
+              <span>{{ $t('pages.yesterday') }}{{ card.yesterday }}</span>
+              <span>{{ $t('pages.weeklyAverage') }}{{ card.weekAvg }}</span>
+              <span>{{ $t('pages.weeklyTotal') }}{{ card.weekTotal }}</span>
+              <span>{{ $t('pages.monthlyTotal') }}{{ card.monthTotal }}</span>
             </div>
           </div>
           <div class="kpi-bars" aria-hidden="true">
@@ -73,23 +73,24 @@
 
     <el-dialog v-model="showSettings" title="显示设置" width="520px" append-to-body class="packing-config-dialog">
       <el-form :model="userSettingsForm" label-width="110px">
-        <el-form-item label="数据刷新" prop="freshScadaData">
+        <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
           <el-input-number v-model="userSettingsForm.freshScadaData" :min="5" :step="1">
             <template #suffix>
-              <span>秒</span>
+              <span>{{ $t('pages.sec') }}</span>
             </template>
           </el-input-number>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showSettings = false">取消</el-button>
-        <el-button type="primary" @click="saveSettings">保存</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="PackingScada" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import * as echarts from 'echarts';
 import moment from 'moment';
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
@@ -253,7 +254,7 @@ const updateDateTime = () => {
 
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning('浏览器不支持全屏');
+    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

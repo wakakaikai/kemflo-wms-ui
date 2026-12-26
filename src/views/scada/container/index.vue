@@ -9,7 +9,7 @@
         </div>
 
         <button class="header-title" type="button" @click="showSettings = true">
-          <strong>容器看板</strong>
+          <strong>{{ $t('pages.containerDashboard') }}</strong>
           <span>CONTAINER MANAGEMENT DASHBOARD</span>
         </button>
 
@@ -62,11 +62,11 @@
         <DashboardPanel title="容器流转明细" class="partner-panel">
           <div class="partner-table-wrap">
             <div class="partner-head partner-row">
-              <span>序号</span>
+              <span>{{ $t('fields.sequenceNumber') }}</span>
               <span>业务伙伴编码</span>
-              <span>业务伙伴名称</span>
+              <span>{{ $t('fields.businessPartnerName') }}</span>
               <span v-for="column in containerColumns" :key="column.key">{{ column.name }}</span>
-              <span>状态</span>
+              <span>{{ $t('common.status') }}</span>
             </div>
             <div ref="partnerBodyRef" class="partner-body" :class="{ 'is-seamless': shouldUsePartnerScroll }">
               <Vue3SeamlessScroll
@@ -118,19 +118,19 @@
     <el-dialog v-model="showSettings" title="看板设置" width="620px" append-to-body :append-to="settingsDialogAppendTo">
       <el-form ref="queryFormRef" :model="queryParams" label-width="110px">
         <el-form-item label="显示数量"><el-slider v-model="settingsForm.displayLimit" :min="5" :max="30" show-input /></el-form-item>
-        <el-form-item label="滚动速度"><el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input /></el-form-item>
-        <el-form-item label="刷新间隔"><el-input-number v-model="settingsForm.refreshInterval" :min="10" :max="300" :step="5" /> 秒</el-form-item>
-        <el-form-item label="自动滚动"><el-switch v-model="settingsForm.enableScroll" /></el-form-item>
+        <el-form-item :label="$t('pageLabels.scrollSpeed')"><el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input /></el-form-item>
+        <el-form-item label="刷新间隔"><el-input-number v-model="settingsForm.refreshInterval" :min="10" :max="300" :step="5" /> {{ $t('pages.sec') }}</el-form-item>
+        <el-form-item :label="$t('pageLabels.autoScroll')"><el-switch v-model="settingsForm.enableScroll" /></el-form-item>
         <el-form-item label="报废客户">
           <el-select v-model="settingsForm.scrapBusinessCodes" multiple filterable allow-create default-first-option clearable collapse-tags collapse-tags-tooltip placeholder="输入业务伙伴编码后回车，可配置多个" style="width: 100%">
             <el-option v-for="code in settingsForm.scrapBusinessCodes" :key="code" :label="code" :value="code" />
           </el-select>
         </el-form-item>
-        <el-form-item label="移动时间" prop="dateTimeRange">
-          <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" :teleported="!isFullscreen" style="width: 100%" />
+        <el-form-item :label="$t('fields.movementTime')" prop="dateTimeRange">
+          <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :teleported="!isFullscreen" style="width: 100%" />
         </el-form-item>
       </el-form>
-      <template #footer><el-button @click="showSettings = false">取消</el-button><el-button @click="resetQuery">重置</el-button><el-button type="primary" @click="saveSettings">保存</el-button></template>
+      <template #footer><el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button><el-button @click="resetQuery">{{ $t('common.reset') }}</el-button><el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button></template>
     </el-dialog>
   </main>
 </template>

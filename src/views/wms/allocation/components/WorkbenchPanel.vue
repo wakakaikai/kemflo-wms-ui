@@ -1,10 +1,10 @@
 <template>
   <div class="workbench-panel">
     <el-steps :active="stepsActive" finish-status="success" align-center class="workbench-steps">
-      <el-step title="确认操作人员" :description="demandUserStepDesc" />
-      <el-step title="选择工单与备料" :description="prepStepDesc" />
-      <el-step title="仓别分类" description="按已分配库位仓别编码分流" />
-      <el-step title="执行任务" description="按任务卡执行扣料或跟进备料/缺料" />
+      <el-step :title="$t('pageLabels.confirmOperator')" :description="demandUserStepDesc" />
+      <el-step :title="$t('pageLabels.selectOrderAndMaterials')" :description="prepStepDesc" />
+      <el-step :title="$t('pageLabels.warehouseClassification')" :description="$t('pageLabels.groupByWarehouseCodeOfTheAssignedLocation')" />
+      <el-step :title="$t('pageLabels.processTasks')" :description="$t('pageLabels.useTaskCardsToIssueMaterialsOrTrackPreparationAndShortages')" />
     </el-steps>
     <div v-if="activeStep === 0" class="step-body demand-user-step">
       <el-card shadow="never" class="demand-user-card">
@@ -18,21 +18,21 @@
           </div>
         </div>
         <el-form label-width="96px" class="demand-user-form">
-          <el-form-item label="操作人员">
+          <el-form-item :label="$t('pageLabels.operator')">
             <el-radio-group v-model="demandUserMode">
               <el-radio-button value="self">本人（{{ currentUserDisplay || '-' }}）</el-radio-button>
-              <el-radio-button value="other">其他人员</el-radio-button>
+              <el-radio-button value="other">{{ $t('pageLabels.otherStaff') }}</el-radio-button>
             </el-radio-group>
           </el-form-item>
-          <el-form-item v-if="demandUserMode === 'other'" label="其他人员">
-            <el-select v-model="otherUserCode" placeholder="请选择其他操作人员" filterable clearable style="width: 320px">
+          <el-form-item v-if="demandUserMode === 'other'" :label="$t('pageLabels.otherStaff')">
+            <el-select v-model="otherUserCode" :placeholder="$t('pageLabels.selectAnotherOperator')" filterable clearable style="width: 320px">
               <el-option v-for="dict in otherUserOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
         </el-form>
         <div class="demand-user-actions">
           <el-button type="primary" class="primary-step-button" @click="confirmDemandUser">
-            确认操作人员
+            {{ $t('pageLabels.confirmOperator') }}
             <el-icon><ArrowRight /></el-icon>
           </el-button>
         </div>
@@ -43,13 +43,13 @@
         <div class="prep-action-summary">
           <el-button link class="back-button" @click="goToDemandUserStep">
             <el-icon><ArrowLeft /></el-icon>
-            上一步
+            {{ $t('pageLabels.previousStep') }}
           </el-button>
           <span class="prep-action-divider"></span>
           <div>
             <div class="prep-action-title">选择工单并填写备料清单</div>
             <div class="prep-action-desc">
-              <template v-if="selectedOrders.length">已选 {{ selectedOrders.length }} 个工单，合并备料 {{ totalPrepLineCount }} 条</template>
+              <template v-if="selectedOrders.length">{{ $t('pages.selected') }} {{ selectedOrders.length }} 个工单，合并备料 {{ totalPrepLineCount }} {{ $t('pages.records') }}</template>
               <template v-else>先选择工单，再统一填写备料清单并确认分类</template>
             </div>
           </div>
@@ -62,18 +62,18 @@
           <el-button v-if="selectedOrders.length" type="primary" plain @click="openMergedPrepBom">填写合并备料清单</el-button>
           <el-button v-if="selectedOrders.length" type="primary" class="primary-workflow-button" :disabled="!canClassify" :loading="classifying" @click="confirmClassify">
             <el-icon><Sort /></el-icon>
-            确认备料并分类
+            {{ $t('pageLabels.confirmPreparationAndClassify') }}
           </el-button>
         </div>
       </div>
       <el-table v-if="selectedOrders.length" :data="selectedOrders" border stripe size="small" height="100%" class="prep-order-table">
-        <el-table-column label="序号" width="56" align="center">
+        <el-table-column :label="$t('fields.sequenceNumber')" width="56" align="center">
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
-        <el-table-column prop="workOrderNo" label="工单号" min-width="120" />
-        <el-table-column prop="item" label="产品料号" min-width="160" show-overflow-tooltip />
-        <el-table-column prop="itemDesc" label="产品描述" min-width="160" show-overflow-tooltip />
-        <el-table-column label="计划数量" width="120">
+        <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="120" />
+        <el-table-column prop="item" :label="$t('fields.productItemNumber')" min-width="160" show-overflow-tooltip />
+        <el-table-column prop="itemDesc" :label="$t('fields.productDescription')" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.plannedQuantity')" width="120">
           <template #default="{ row }">{{ row.plannedQty }} {{ row.unit }}</template>
         </el-table-column>
         <el-table-column label="备料清单" width="110" align="center">
@@ -83,15 +83,15 @@
           </template>
         </el-table-column>
         <el-table-column prop="plannedStartDate" label="计划开始" width="110" />
-        <el-table-column label="排序" width="100" align="center" fixed="right">
+        <el-table-column :label="$t('pages.sortOrder')" width="100" align="center" fixed="right">
           <template #default="{ $index }">
             <el-button type="primary" link size="small" :disabled="$index === 0" @click="moveOrderUp($index)">上移</el-button>
             <el-button type="primary" link size="small" :disabled="$index === selectedOrders.length - 1" @click="moveOrderDown($index)">下移</el-button>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="80" fixed="right">
+        <el-table-column :label="$t('common.operations')" width="80" fixed="right">
           <template #default="{ row }">
-            <el-button type="danger" link size="small" @click="removeOrder(row.workOrderNo)">移除</el-button>
+            <el-button type="danger" link size="small" @click="removeOrder(row.workOrderNo)">{{ $t('pages.remove') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -106,19 +106,19 @@
         <div class="prep-action-summary">
           <el-button link class="back-button" @click="backToPrepStep">
             <el-icon><ArrowLeft /></el-icon>
-            上一步
+            {{ $t('pageLabels.previousStep') }}
           </el-button>
           <span class="prep-action-divider"></span>
           <div>
-            <div class="prep-action-title">确认仓别分类结果</div>
-            <div class="prep-action-desc">自动仓 {{ autoMaterialRows.length }} 条 · 线边仓 {{ lineMaterialRows.length }} 条 · 平面仓 {{ flatMaterialRows.length }} 条 · 缺料 {{ shortageMaterialRows.length }} 条</div>
+            <div class="prep-action-title">{{ $t('pageLabels.confirmWarehouseClassification') }}</div>
+            <div class="prep-action-desc">自动仓 {{ autoMaterialRows.length }} 条 · 线边仓 {{ lineMaterialRows.length }} 条 · 平面仓 {{ flatMaterialRows.length }} 条 · 缺料 {{ shortageMaterialRows.length }} {{ $t('pages.records') }}</div>
           </div>
         </div>
         <div class="prep-action-buttons">
-          <el-tag type="info" effect="plain">共 {{ planRowCount }} 条</el-tag>
+          <el-tag type="info" effect="plain">{{ $t('pages.total') }} {{ planRowCount }} {{ $t('pages.records') }}</el-tag>
           <el-button v-if="planRowCount" type="primary" class="primary-workflow-button" :loading="generatingPrep" @click="generateDemandPlan">
             <el-icon><MagicStick /></el-icon>
-            生成备料需求
+            {{ $t('pages.generateMaterialRequests') }}
           </el-button>
         </div>
       </div>
@@ -136,40 +136,40 @@
       <div v-if="currentDemand" class="execution-module">
         <div class="workflow-action-bar execution-overview">
           <span class="execution-section-label"
-            ><el-icon><Tickets /></el-icon>需求概览</span
+            ><el-icon><Tickets /></el-icon>{{ $t('pageLabels.requestSummary') }}</span
           >
           <div class="plan-meta">
             <span class="plan-meta-item"
-              ><span>需求单号</span><strong>{{ currentDemand.demandNo }}</strong></span
+              ><span>{{ $t('fields.demandNumber') }}</span><strong>{{ currentDemand.demandNo }}</strong></span
             >
             <span class="plan-meta-item"
-              ><span>工单数</span><strong>{{ currentDemand.workOrderCount }} 个</strong></span
+              ><span>{{ $t('pageLabels.orderCount') }}</span><strong>{{ currentDemand.workOrderCount }} {{ $t('pages.items') }}</strong></span
             >
             <span class="plan-meta-item"
-              ><span>缺料行</span><strong>{{ executionShortageCount }} 条</strong></span
+              ><span>{{ $t('pageLabels.shortageLines') }}</span><strong>{{ executionShortageCount }} {{ $t('pages.records') }}</strong></span
             >
             <span class="plan-meta-item"
-              ><span>齐套率</span><strong>{{ formatKitRate(currentDemand.kitRate) }}%</strong></span
+              ><span>{{ $t('pages.kitCompletionRate') }}</span><strong>{{ formatKitRate(currentDemand.kitRate) }}%</strong></span
             >
           </div>
           <div class="execution-header-actions">
-            <el-tag v-if="taskExecutionFinished" type="success">本轮任务已提交</el-tag>
-            <el-button v-if="currentDemand.issueId && !taskExecutionFinished" type="primary" size="small" @click="goToMaterialIssue">去领料</el-button>
+            <el-tag v-if="taskExecutionFinished" type="success">{{ $t('pageLabels.tasksSubmitted') }}</el-tag>
+            <el-button v-if="currentDemand.issueId && !taskExecutionFinished" type="primary" size="small" @click="goToMaterialIssue">{{ $t('pageLabels.issueMaterials') }}</el-button>
             <el-button type="primary" size="default" class="next-round-button" @click="resetForNextPrepRound">
               <el-icon><RefreshRight /></el-icon>
-              开始下一轮备料
+              {{ $t('pageLabels.startNextPreparation') }}
             </el-button>
           </div>
         </div>
         <div v-if="hasWarehouse261Tasks && !taskExecutionFinished" class="execution-operation-row">
-          <span class="warehouse261-label">261 扣料操作</span>
-          <el-button v-if="prep261AutoRows.length" type="success" size="small" :loading="submittingAuto" @click="submitAutoIssue">自动仓 · 261 扣账（{{ prep261AutoRows.length }}条）</el-button>
-          <el-button v-if="prep261LineRows.length" type="warning" size="small" :loading="submittingLine" @click="submitLineIssue">线边仓 · 待物料员 261 扣料（{{ prep261LineRows.length }}条）</el-button>
-          <el-button v-if="canSubmitCombined261" type="primary" size="small" :loading="submittingCombined" @click="submitCombinedIssue">自动仓+线边仓 · 261 合并扣料（{{ combined261RowCount }}条）</el-button>
+          <span class="warehouse261-label">{{ $t('pageLabels.post261Issue') }}</span>
+          <el-button v-if="prep261AutoRows.length" type="success" size="small" :loading="submittingAuto" @click="submitAutoIssue">自动仓 · 261 扣账（{{ prep261AutoRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
+          <el-button v-if="prep261LineRows.length" type="warning" size="small" :loading="submittingLine" @click="submitLineIssue">线边仓 · 待物料员 261 扣料（{{ prep261LineRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
+          <el-button v-if="canSubmitCombined261" type="primary" size="small" :loading="submittingCombined" @click="submitCombinedIssue">自动仓+线边仓 · 261 合并扣料（{{ combined261RowCount }}{{ $t('pages.recordsLabel') }}</el-button>
         </div>
         <prep-demand-execution-table :rows="prepDisplayRows" />
       </div>
-      <el-empty v-else description="请在上一步生成备料需求" />
+      <el-empty v-else :description="$t('pageLabels.createAMaterialRequestInThePreviousStep')" />
     </div>
     <work-order-selection-dialog :key="orderSelectionRoundKey" v-model="showOrderDialog" :selected-orders="selectedOrders" :show-bom-action="false" @confirm="handleOrderSelection" />
     <work-order-prep-demand-dialog v-model="showPrepBomDialog" :work-orders="prepBomOrders" :material-issues-by-work-order="prepMaterialIssuesMap" :demand-user-no="materialDemandUserCode" :initial-material-code="prepBomFilterMaterialCode" @save="onBomSave" />
@@ -178,6 +178,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, computed, getCurrentInstance, toRefs, watch, onMounted } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { Plus, MagicStick, Sort, Bell, RefreshRight, ArrowLeft, ArrowRight, UserFilled, Tickets } from '@element-plus/icons-vue';
@@ -405,7 +406,7 @@ const handleOrderSelection = (orders: WorkOrderVO[]) => {
 
 const confirmClassify = async () => {
   if (!materialDemandUserCode.value) {
-    ElMessage.warning('请先确认操作人员');
+    ElMessage.warning(translateMessage('feedback.confirmOperatorFirst'));
     activeStep.value = 0;
     return;
   }
@@ -424,7 +425,7 @@ const confirmClassify = async () => {
     activeStep.value = 2;
     ElMessage.success(`已按库位拆分：自动仓 ${autoMaterialRows.value.length} 条，线边仓 ${lineMaterialRows.value.length} 条，平面仓 ${flatMaterialRows.value.length} 条，缺料 ${shortageMaterialRows.value.length} 条`);
   } catch {
-    ElMessage.error('物料仓别分类失败');
+    ElMessage.error(translateMessage('feedback.materialWarehouseClassificationFailed'));
   } finally {
     classifying.value = false;
   }
@@ -452,11 +453,11 @@ const removeOrder = (workOrderNo: string) => {
 };
 const openMergedPrepBom = () => {
   if (!selectedOrders.value.length) {
-    ElMessage.warning('请先选择工单');
+    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
     return;
   }
   if (!materialDemandUserCode.value) {
-    ElMessage.warning('请先确认操作人员');
+    ElMessage.warning(translateMessage('feedback.confirmOperatorFirst'));
     activeStep.value = 0;
     return;
   }
@@ -470,7 +471,7 @@ const openPrepBomByNo = (workOrderNo: string, materialCode?: string) => {
   const order = selectedOrders.value.find((o) => o.workOrderNo === workOrderNo);
   if (!order) return;
   if (!materialDemandUserCode.value) {
-    ElMessage.warning('请先确认操作人员');
+    ElMessage.warning(translateMessage('feedback.confirmOperatorFirst'));
     activeStep.value = 0;
     return;
   }
@@ -705,10 +706,10 @@ const generatePrepPlan = async (prepItems: PrepDemandLineItem[], emptyHint: stri
     return;
   }
   if (!result?.demand?.id) {
-    ElMessage.warning('未生成需求');
+    ElMessage.warning(translateMessage('feedback.noDemandGenerated'));
     return;
   }
-  ElMessage.success('备料需求已生成');
+  ElMessage.success(translateMessage('feedback.preparationDemandGenerated'));
   taskExecutionFinished.value = false;
   resultMessage.value = '';
   resultStatus.value = false;
@@ -721,7 +722,7 @@ const executeGenerateDemandPlan = async () => {
   try {
     await generatePrepPlan(buildPrepDemandItems(selectedOrders.value), '没有备料需求');
   } catch {
-    ElMessage.error('生成备料需求失败');
+    ElMessage.error(translateMessage('feedback.preparationDemandGenerationFailed'));
   } finally {
     generatingPrep.value = false;
   }
@@ -729,7 +730,7 @@ const executeGenerateDemandPlan = async () => {
 
 const generateDemandPlan = async () => {
   if (!planRowCount.value) {
-    ElMessage.warning('没有备料需求');
+    ElMessage.warning(translateMessage('feedback.noPreparationDemand'));
     return;
   }
   showTargetLocationDialog.value = true;
@@ -745,7 +746,7 @@ const goToMaterialIssue = () => {
   if (currentDemand.value?.issueId) {
     currentIssueId.value = currentDemand.value.issueId;
     issueDrawerVisible.value = true;
-  } else ElMessage.info('暂未关联发料单');
+  } else ElMessage.info(translateMessage('feedback.noIssueDocumentLinked'));
 };
 </script>
 <style scoped>

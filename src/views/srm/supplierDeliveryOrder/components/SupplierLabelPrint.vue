@@ -8,7 +8,7 @@
           <p><b>物料料号：</b>{{ line.materialCode }}</p>
           <p><b>物料批次号：</b>{{ line.batchCode }}</p>
           <p><b>生产日期：</b>{{ line.productionDate || '-' }}</p>
-          <p><b>数量：</b>{{ line.quantity }} {{ line.unit || '' }}</p>
+          <p><b>{{ $t('pageLabels.quantity') }}</b>{{ line.quantity }} {{ line.unit || '' }}</p>
           <p><b>采购订单编号：</b>{{ line.poNumber }}</p>
         </div>
         <img class="qr" :src="line.qrCode" alt="包装标签二维码" />

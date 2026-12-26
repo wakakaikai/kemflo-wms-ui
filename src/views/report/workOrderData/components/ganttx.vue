@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import gantt from 'dhtmlx-gantt';
 import 'dhtmlx-gantt/codebase/dhtmlxgantt.css';
 import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
@@ -522,7 +523,7 @@ const expandAllTasks = () => {
 
 const collapseAllTasks = () => {
   if (!isInitialized || !gantt) {
-    ElMessage.warning('甘特图未初始化');
+    ElMessage.warning(translateMessage('feedback.ganttChartNotInitialized'));
     return;
   }
 
@@ -553,7 +554,7 @@ const handleTreeExpandChange = (value: boolean) => {
 // 切换全屏模式
 const toggleFullscreen = () => {
   if (!isInitialized) {
-    ElMessage.warning('甘特图未初始化');
+    ElMessage.warning(translateMessage('feedback.ganttChartNotInitialized'));
     return;
   }
 

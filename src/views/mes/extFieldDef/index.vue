@@ -4,21 +4,21 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="数据行索引" prop="handle">
-              <el-input v-model="queryParams.handle" placeholder="请输入数据行索引" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
+              <el-input v-model="queryParams.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="扩展字段关联的表" prop="tableName">
-              <el-input v-model="queryParams.tableName" placeholder="请输入扩展字段关联的表" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.extensionFieldTable')" prop="tableName">
+              <el-input v-model="queryParams.tableName" :placeholder="$t('common.enter', { field: $t('fields.extensionFieldTable') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="定义扩展字段的编码" prop="fieldName">
-              <el-input v-model="queryParams.fieldName" placeholder="请输入定义扩展字段的编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.extensionFieldCode')" prop="fieldName">
+              <el-input v-model="queryParams.fieldName" :placeholder="$t('common.enter', { field: $t('fields.extensionFieldCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="定义扩展字段的描述" prop="description">
-              <el-input v-model="queryParams.description" placeholder="请输入定义扩展字段的描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.extensionFieldDescription')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.extensionFieldDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,16 +29,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:extFieldDef:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:extFieldDef:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:extFieldDef:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:extFieldDef:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:extFieldDef:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:extFieldDef:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:extFieldDef:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:extFieldDef:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -46,20 +46,20 @@
 
       <el-table v-loading="loading" :data="extFieldDefList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="记录唯一ID" align="center" prop="id" v-if="true" />
-        <el-table-column label="数据行索引" align="center" prop="handle" />
-        <el-table-column label="扩展字段关联的表" align="center" prop="tableName" />
-        <el-table-column label="定义扩展字段的编码" align="center" prop="fieldName" />
-        <el-table-column label="定义扩展字段的描述" align="center" prop="description" />
-        <el-table-column label="顺序号" align="center" prop="sequence" />
-        <el-table-column label="是否必须" align="center" prop="required" />
-        <el-table-column label="定义扩展字段的类型" align="center" prop="fieldType" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.dataRowIndex')" align="center" prop="handle" />
+        <el-table-column :label="$t('fields.extensionFieldTable')" align="center" prop="tableName" />
+        <el-table-column :label="$t('fields.extensionFieldCode')" align="center" prop="fieldName" />
+        <el-table-column :label="$t('fields.extensionFieldDescription')" align="center" prop="description" />
+        <el-table-column :label="$t('fields.sequenceNumberAlt')" align="center" prop="sequence" />
+        <el-table-column :label="$t('fields.requiredFlag')" align="center" prop="required" />
+        <el-table-column :label="$t('fields.extensionFieldType')" align="center" prop="fieldType" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:extFieldDef:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:extFieldDef:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -69,34 +69,34 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改主数据扩展字段定义对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="extFieldDefFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="数据行索引" prop="handle">
-          <el-input v-model="form.handle" placeholder="请输入数据行索引" />
+        <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
+          <el-input v-model="form.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" />
         </el-form-item>
-        <el-form-item label="扩展字段关联的表" prop="tableName">
-          <el-input v-model="form.tableName" placeholder="请输入扩展字段关联的表" />
+        <el-form-item :label="$t('fields.extensionFieldTable')" prop="tableName">
+          <el-input v-model="form.tableName" :placeholder="$t('common.enter', { field: $t('fields.extensionFieldTable') })" />
         </el-form-item>
-        <el-form-item label="定义扩展字段的编码" prop="fieldName">
-          <el-input v-model="form.fieldName" placeholder="请输入定义扩展字段的编码" />
+        <el-form-item :label="$t('fields.extensionFieldCode')" prop="fieldName">
+          <el-input v-model="form.fieldName" :placeholder="$t('common.enter', { field: $t('fields.extensionFieldCode') })" />
         </el-form-item>
-        <el-form-item label="定义扩展字段的描述" prop="description">
-          <el-input v-model="form.description" placeholder="请输入定义扩展字段的描述" />
+        <el-form-item :label="$t('fields.extensionFieldDescription')" prop="description">
+          <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.extensionFieldDescription') })" />
         </el-form-item>
-        <el-form-item label="顺序号" prop="sequence">
-          <el-input v-model="form.sequence" placeholder="请输入顺序号" />
+        <el-form-item :label="$t('fields.sequenceNumberAlt')" prop="sequence">
+          <el-input v-model="form.sequence" :placeholder="$t('common.enter', { field: $t('fields.sequenceNumberAlt') })" />
         </el-form-item>
-        <el-form-item label="是否必须" prop="required">
-          <el-input v-model="form.required" placeholder="请输入是否必须" />
+        <el-form-item :label="$t('fields.requiredFlag')" prop="required">
+          <el-input v-model="form.required" :placeholder="$t('common.enter', { field: $t('fields.requiredFlag') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -104,6 +104,7 @@
 </template>
 
 <script setup name="ExtFieldDef" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listExtFieldDef, getExtFieldDef, delExtFieldDef, addExtFieldDef, updateExtFieldDef } from '@/api/mes/extFieldDef';
 import { ExtFieldDefVO, ExtFieldDefQuery, ExtFieldDefForm } from '@/api/mes/extFieldDef/types';
 
@@ -178,28 +179,28 @@ const data = reactive<PageData<ExtFieldDefForm, ExtFieldDefQuery>>({
   },
   rules: {
     id: [
-      { required: true, message: "记录唯一ID不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: "blur" }
     ],
     handle: [
-      { required: true, message: "数据行索引不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('dataRowIndex'), trigger: "blur" }
     ],
     tableName: [
-      { required: true, message: "扩展字段关联的表不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('extensionFieldTable'), trigger: "blur" }
     ],
     fieldName: [
-      { required: true, message: "定义扩展字段的编码不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('extensionFieldCode'), trigger: "blur" }
     ],
     description: [
-      { required: true, message: "定义扩展字段的描述不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('extensionFieldDescription'), trigger: "blur" }
     ],
     sequence: [
-      { required: true, message: "顺序号不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('sequenceNumberAlt'), trigger: "blur" }
     ],
     required: [
-      { required: true, message: "是否必须不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('requiredFlag'), trigger: "blur" }
     ],
     fieldType: [
-      { required: true, message: "定义扩展字段的类型不能为空", trigger: "change" }
+      { required: true, message: requiredFieldMessage('extensionFieldType'), trigger: "change" }
     ],
   }
 });
@@ -273,7 +274,7 @@ const submitForm = () => {
       } else {
         await addExtFieldDef(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess("操作成功");
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -283,9 +284,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ExtFieldDefVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除主数据扩展字段定义编号为"' + _ids + '"的数据项？').finally(() => loading.value = false);
+  await proxy?.$modal.confirm(confirmDeleteMessage('masterDataExtensionDefinition', _ids)).finally(() => loading.value = false);
   await delExtFieldDef(_ids);
-  proxy?.$modal.msgSuccess("删除成功");
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 }
 

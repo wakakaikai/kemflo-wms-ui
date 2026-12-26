@@ -7,7 +7,7 @@
           <el-icon><VideoPlay /></el-icon>
         </div>
         <div>
-          <h2 class="work-start-title">开工登记</h2>
+          <h2 class="work-start-title">{{ $t('pages.startProduction') }}</h2>
           <p>确认班别与开工人员，创建本次生产开工记录</p>
         </div>
       </div>
@@ -57,7 +57,7 @@
 
       <div class="work-start-footer">
         <span class="footer-tip">待上线员工将在确认开工后统一上线</span>
-        <el-button class="work-start-action-button" size="large" @click="goBack">取消</el-button>
+        <el-button class="work-start-action-button" size="large" @click="goBack">{{ $t('common.cancel') }}</el-button>
         <el-button class="work-start-action-button" type="primary" size="large" :loading="submitLoading" @click="handleWorkStart">确认开工</el-button>
       </div>
     </el-card>
@@ -71,12 +71,12 @@
             {{ formatOnlineBindingDesc(row) }}
           </template>
         </el-table-column>
-        <el-table-column label="工作中心" prop="workCenter" width="120" />
-        <el-table-column label="工单号" prop="shopOrder" width="140" />
-        <el-table-column label="上线时间" prop="onLineTime" min-width="170" />
+        <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="120" />
+        <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" width="140" />
+        <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" min-width="170" />
       </el-table>
       <template #footer>
-        <el-button @click="employeeConflictDialog.visible = false">取消</el-button>
+        <el-button @click="employeeConflictDialog.visible = false">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" @click="confirmEmployeeConflict">加入待上线列表</el-button>
       </template>
     </el-dialog>
@@ -84,6 +84,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { VideoPlay } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
 import { useRoute, useRouter } from 'vue-router';
@@ -224,11 +225,11 @@ const ensurePlannedItem = async () => {
 
 const requirePanelSelection = () => {
   if (!podConfig.value.resource) {
-    ElMessage.warning('请先选择资源');
+    ElMessage.warning(translateMessage('feedback.selectAResourceFirst'));
     return false;
   }
   if (!podConfig.value.shopOrder) {
-    ElMessage.warning('请先选择工单号');
+    ElMessage.warning(translateMessage('feedback.selectAWorkOrderNumberFirst'));
     return false;
   }
   return true;
@@ -347,7 +348,7 @@ const validateStartTimeLimit = () => {
 const validateStartShiftTime = () => {
   const shift = selectedProductionShift.value;
   if (!shift) {
-    ElMessage.warning('请先选择班别');
+    ElMessage.warning(translateMessage('feedback.selectAShiftFirst'));
     return false;
   }
   const startDateTime = quickForm.startDateTime || now();
@@ -430,7 +431,7 @@ const handleConflictSelectionChange = (rows: WorkCenterEmployeeBindingVO[]) => {
 const confirmEmployeeConflict = () => {
   if (!employeeConflictDialog.employee) return;
   if (!selectedConflictBindingIds.value.length) {
-    ElMessage.warning('请选择需要下线的记录');
+    ElMessage.warning(translateMessage('feedback.selectRecordsToClockOut'));
     return;
   }
   addPendingEmployee(employeeConflictDialog.employee, [...selectedConflictBindingIds.value]);
@@ -492,12 +493,12 @@ const addFavorite = async (employee: EmployeeFavorite) => {
 const addFavoriteFromWorkStartInput = async () => {
   const employeeId = workStartCardInput.value.trim();
   if (!employeeId) {
-    ElMessage.warning('请先输入员工工号');
+    ElMessage.warning(translateMessage('feedback.enterEmployeeNumberFirst'));
     return;
   }
   try {
     await addFavorite({ employeeId, employeeName: '' });
-    ElMessage.success('收藏成功');
+    ElMessage.success(translateMessage('feedback.addedToFavorites'));
   } catch {
     /* request 拦截器已提示 */
   }
@@ -515,7 +516,7 @@ const goBack = () => {
 const handleWorkStart = async () => {
   if (!requirePanelSelection()) return;
   if (!quickForm.productionShift) {
-    ElMessage.warning('请先选择班别');
+    ElMessage.warning(translateMessage('feedback.selectAShiftFirst'));
     return;
   }
   if (!validateStartTimeLimit()) {
@@ -538,7 +539,7 @@ const handleWorkStart = async () => {
       businessType: 1,
       employeeList: pendingEmployeeList.value.map((item) => ({ ...item }))
     });
-    ElMessage.success('开工登记成功');
+    ElMessage.success(translateMessage('feedback.productionStartRegistered'));
     goBack();
   } finally {
     submitLoading.value = false;

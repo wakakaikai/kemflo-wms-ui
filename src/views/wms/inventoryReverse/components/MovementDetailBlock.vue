@@ -1,45 +1,45 @@
 <template>
   <div class="movement-detail-block">
     <div class="detail-row">
-      <span class="detail-label">物料</span>
+      <span class="detail-label">{{ $t('fields.material') }}</span>
       <span class="detail-value">{{ movement.itemName || movement.itemCode || '' }}</span>
     </div>
     <div v-if="movement.itemCode" class="detail-sub">{{ movement.itemCode }}</div>
 
     <div class="detail-row">
-      <span class="detail-label">仓库</span>
+      <span class="detail-label">{{ $t('fields.warehouse') }}</span>
       <span class="detail-value">{{ movement.warehouseCode || '' }}</span>
     </div>
 
     <div class="detail-row">
-      <span class="detail-label">库位</span>
+      <span class="detail-label">{{ $t('fields.location') }}</span>
       <span class="detail-value">{{ movement.locationCode }}</span>
     </div>
 
     <div class="detail-row">
-      <span class="detail-label">批次</span>
+      <span class="detail-label">{{ $t('entity.batch') }}</span>
       <span class="detail-value">{{ movement.batchCode || '' }}</span>
     </div>
 
     <div class="detail-row">
-      <span class="detail-label">数量</span>
+      <span class="detail-label">{{ $t('fields.quantity') }}</span>
       <span class="detail-value">{{ formatQtyWithUnit(resolveQuantity(movement), resolveUnit(movement)) }}</span>
     </div>
 
     <div class="detail-row">
-      <span class="detail-label">移动类型</span>
+      <span class="detail-label">{{ $t('fields.movementType') }}</span>
       <span class="detail-value">{{ movement.moveType || '' }}</span>
     </div>
 
     <div class="detail-row">
-      <span class="detail-label">特殊库存</span>
+      <span class="detail-label">{{ $t('fields.specialStock') }}</span>
       <span class="detail-value">
         <dict-tag :options="wms_inventory_special_flag" :value="movement.specialInventoryFlag" />
       </span>
     </div>
 
     <div v-if="movement.businessCode" class="detail-row">
-      <span class="detail-label">业务伙伴</span>
+      <span class="detail-label">{{ $t('fields.businessPartner') }}</span>
       <span class="detail-value">{{ movement.businessCode }}</span>
     </div>
     <div v-if="movement.businessName" class="detail-sub">{{ movement.businessName }}</div>

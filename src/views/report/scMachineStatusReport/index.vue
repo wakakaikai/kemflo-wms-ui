@@ -2,7 +2,7 @@
   <div ref="pageRef" v-loading="loading" :class="['machine-status-page', { 'image-capture-mode': imageCaptureMode }]">
     <div class="page-heading">
       <div class="heading-tabs">
-        <span class="active-tab"><i class="tab-icon">≡</i> 状态</span>
+        <span class="active-tab"><i class="tab-icon">≡</i> {{ $t('common.status') }}</span>
         <span>{{ machineScopeTitle }}</span>
       </div>
     </div>
@@ -20,9 +20,9 @@
         </template>
         <el-option v-for="machine in filteredMachineOptions" :key="machine" :label="machine" :value="machine" />
       </el-select>
-      <el-date-picker v-model="dateRange" type="daterange" value-format="YYYY-MM-DD" unlink-panels :clearable="false" :disabled-date="disableDateRangeDate" start-placeholder="开始日期" end-placeholder="结束日期" class="date-range-picker" @calendar-change="handleDateCalendarChange" @visible-change="handleDatePickerVisibleChange" @change="handleDateRangeChange" />
+      <el-date-picker v-model="dateRange" type="daterange" value-format="YYYY-MM-DD" unlink-panels :clearable="false" :disabled-date="disableDateRangeDate" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" class="date-range-picker" @calendar-change="handleDateCalendarChange" @visible-change="handleDatePickerVisibleChange" @change="handleDateRangeChange" />
       <div class="filter-spacer"></div>
-      <el-button type="success" icon="Download" @click="handleDownload">导出</el-button>
+      <el-button type="success" icon="Download" @click="handleDownload">{{ $t('common.export') }}</el-button>
       <el-button type="primary" icon="Camera" @click="handlePrint">截图</el-button>
     </section>
 
@@ -87,8 +87,8 @@
               <span v-for="hour in hours" :key="hour" :class="{ nextDay: hour >= 20 || hour < 8 }">{{ hour }}:00</span>
             </div>
             <div>OEE %</div>
-            <div>数量</div>
-            <div>不良品</div>
+            <div>{{ $t('fields.quantity') }}</div>
+            <div>{{ $t('pages.defects') }}</div>
           </div>
 
           <div v-for="timeline in timelineRows" :key="timeline.rowKey" class="machine-row table-grid">
@@ -128,6 +128,7 @@
 </template>
 
 <script setup name="ScMachineStatusReport" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import * as echarts from 'echarts';
 import html2canvas from 'html2canvas';
@@ -684,10 +685,10 @@ async function handlePrint() {
     const [startDate, endDate] = dateRange.value;
     const rangeName = startDate === endDate ? startDate : `${startDate}_${endDate}`;
     FileSaver.saveAs(blob, `机器状态看板_${rangeName}_${timelineDate.value}.png`);
-    proxy?.$modal.msgSuccess('页面图片已生成');
+    proxy?.$modal.msgSuccess(translateMessage('feedback.pageImageGenerated'));
   } catch (error) {
     console.error('生成页面图片失败:', error);
-    proxy?.$modal.msgError('页面图片生成失败');
+    proxy?.$modal.msgError(translateMessage('feedback.cannotGeneratePageImage'));
   } finally {
     root.style.width = originalWidth;
     imageCaptureMode.value = false;

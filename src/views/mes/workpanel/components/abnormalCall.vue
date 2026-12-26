@@ -6,7 +6,7 @@
         <el-icon class="mr-1">
           <Box />
         </el-icon>
-        物料
+        {{ $t('fields.material') }}
         <div class="indicator-bar"></div>
       </el-button>
 
@@ -15,7 +15,7 @@
         <el-icon class="mr-1">
           <Setting />
         </el-icon>
-        设备
+        {{ $t('fields.device') }}
         <div class="indicator-bar"></div>
       </el-button>
 
@@ -33,7 +33,7 @@
         <el-icon class="mr-1">
           <MoreFilled />
         </el-icon>
-        其他
+        {{ $t('pageLabels.other') }}
         <div class="indicator-bar"></div>
       </el-button>
 

@@ -7,20 +7,20 @@
             <h1>{{ formMeta.formName || '表单填报' }}</h1>
             <el-tag v-if="formMeta.formCode" size="small" type="info">{{ formMeta.formCode }}</el-tag>
           </div>
-          <el-button icon="Back" @click="goBack">返回</el-button>
+          <el-button icon="Back" @click="goBack">{{ $t('common.back') }}</el-button>
         </div>
       </template>
 
       <el-result v-if="submitted" icon="success" title="提交成功" sub-title="表单数据已保存">
         <template #extra>
           <el-button type="primary" @click="fillAgain">继续填报</el-button>
-          <el-button @click="goBack">返回</el-button>
+          <el-button @click="goBack">{{ $t('common.back') }}</el-button>
         </template>
       </el-result>
 
       <el-result v-else-if="notFound" icon="warning" title="表单不存在" :sub-title="`未找到编码为 ${formCode} 的表单`">
         <template #extra>
-          <el-button @click="goBack">返回</el-button>
+          <el-button @click="goBack">{{ $t('common.back') }}</el-button>
         </template>
       </el-result>
 
@@ -29,8 +29,8 @@
         <el-empty v-else description="该表单还没有设计字段" />
 
         <div class="fill-actions">
-          <el-button @click="resetForm">重置</el-button>
-          <el-button type="primary" :loading="submitting" :disabled="!schema.widgets.length" @click="submitForm">提交</el-button>
+          <el-button @click="resetForm">{{ $t('common.reset') }}</el-button>
+          <el-button type="primary" :loading="submitting" :disabled="!schema.widgets.length" @click="submitForm">{{ $t('common.submit') }}</el-button>
         </div>
       </template>
     </el-card>
@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
@@ -83,7 +84,7 @@ async function loadForm() {
 
 async function submitForm() {
   if (!formMeta.value.worksheetId) {
-    ElMessage.error('表单未关联工作表，无法提交');
+    ElMessage.error(translateMessage('feedback.linkAWorksheetBeforeSubmitting'));
     return;
   }
 

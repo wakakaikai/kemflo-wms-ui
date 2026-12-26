@@ -7,6 +7,7 @@
  * @LastEditTime: 2025-06-06 09:46:10
 -->
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, reactive, onMounted, nextTick } from 'vue';
 import { ElMessage } from 'element-plus';
 import { FullScreen, Search } from '@element-plus/icons-vue';
@@ -107,7 +108,7 @@ const getDataTypeDesc = (record: DcDetail) => {
 const getDataSource = async () => {
   if (!formData.sfc) {
     dataSource.value = [];
-    ElMessage.warning('产品条码不能为空');
+    ElMessage.warning(translateMessage('feedback.productBarcodeRequired'));
     return;
   }
 
@@ -139,7 +140,7 @@ const getDataSource = async () => {
       });
       console.log('array', array);
     } else {
-      ElMessage.warning('数据收集参数列表为空');
+      ElMessage.warning(translateMessage('feedback.noDataCollectionParameters'));
     }
     dataSource.value = array;
 
@@ -342,37 +343,37 @@ defineExpose({
       </div>
     </template>
     <el-input ref="inputRef" v-model.trim="formData.sfc" @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab">
-      <template #prepend> 产品条码 </template>
+      <template #prepend> {{ $t('fields.productBarcode') }} </template>
       <template #suffix>
         <el-icon><Search /></el-icon>
       </template>
     </el-input>
 
     <el-table :data="dataSource" border style="margin-top: 10px; width: 100%" :scroll="{ x: 'max-content' }">
-      <el-table-column label="序号" align="center" width="60">
+      <el-table-column :label="$t('fields.sequenceNumber')" align="center" width="60">
         <template #default="{ $index }">
           {{ $index + 1 }}
         </template>
       </el-table-column>
 
-      <el-table-column prop="dcGroupAndRevision" label="数据收集组" align="center" />
+      <el-table-column prop="dcGroupAndRevision" :label="$t('fields.dataCollectionGroup')" align="center" />
       <el-table-column prop="contentRule" label="规则" align="center" width="100" />
-      <el-table-column prop="dcParameter" label="参数编号" align="center">
+      <el-table-column prop="dcParameter" :label="$t('fields.parameterNumber')" align="center">
         <template #default="{ row }">
           <span v-if="row?.required" class="span-title">*</span>
           {{ row.dcParameter || ' ' }}
         </template>
       </el-table-column>
 
-      <el-table-column prop="description" label="参数描述" align="center" show-overflow-tooltip />
+      <el-table-column prop="description" :label="$t('fields.parameterDescription')" align="center" show-overflow-tooltip />
 
-      <el-table-column label="类型" align="center">
+      <el-table-column :label="$t('fields.type')" align="center">
         <template #default="{ row }">
           {{ getDataTypeDesc(row) }}
         </template>
       </el-table-column>
 
-      <el-table-column label="值" align="center" width="200">
+      <el-table-column :label="$t('fields.value')" align="center" width="200">
         <template #default="{ row, $index }">
           <div class="editable-cell">
             <div class="editable-cell-input-wrapper">
@@ -389,7 +390,7 @@ defineExpose({
         </template>
       </el-table-column>
 
-      <el-table-column label="备注" align="center" width="150">
+      <el-table-column :label="$t('common.remark')" align="center" width="150">
         <template #default="{ row }">
           <el-input v-model="row.remark" :tabindex="-1" />
         </template>

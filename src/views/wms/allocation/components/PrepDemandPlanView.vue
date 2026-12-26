@@ -10,9 +10,9 @@
         <div class="header-actions">
           <el-button v-if="showContinueOverPick && isOverPickDemand" type="primary" plain size="small" @click="emit('continue')">继续超领</el-button>
           <el-button size="small" @click="$emit('refresh')"
-            ><el-icon><Refresh /></el-icon>刷新</el-button
+            ><el-icon><Refresh /></el-icon>{{ $t('common.refresh') }}</el-button
           >
-          <el-button v-if="demand?.issueId" type="success" size="small" @click="$emit('go-issue')">去领料</el-button>
+          <el-button v-if="demand?.issueId" type="success" size="small" @click="$emit('go-issue')">{{ $t('pageLabels.issueMaterials') }}</el-button>
         </div>
       </div>
     </template>
@@ -21,26 +21,26 @@
       <template #header>
         <div class="section-header">
           <span>工单列表</span>
-          <el-tag type="info" size="small">{{ workOrderRows.length }} 个</el-tag>
+          <el-tag type="info" size="small">{{ workOrderRows.length }} {{ $t('pages.items') }}</el-tag>
         </div>
       </template>
       <el-table :data="workOrderRows" border stripe size="small" max-height="260">
-        <el-table-column prop="workOrderNo" label="工单号" min-width="120" />
+        <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="120" />
         <el-table-column label="产品" min-width="160">
           <template #default="{ row }">
             <div class="material-code">{{ row.item || '-' }}</div>
             <div v-if="row.itemDesc" class="material-name">{{ row.itemDesc }}</div>
           </template>
         </el-table-column>
-        <el-table-column label="计划数量" width="100" align="right">
+        <el-table-column :label="$t('fields.plannedQuantity')" width="100" align="right">
           <template #default="{ row }">{{ formatQtyWithUnit(row.plannedQty, row.unit) }}</template>
         </el-table-column>
-        <el-table-column label="齐套率" width="80" align="right">
+        <el-table-column :label="$t('pages.kitCompletionRate')" width="80" align="right">
           <template #default="{ row }">{{ formatKitRate(resolvePrepDemandWoKitRate(row, demand)) }}%</template>
         </el-table-column>
-        <el-table-column prop="totalRequired" label="待发" width="80" align="right" />
-        <el-table-column prop="totalIssuedQty" label="已发" width="80" align="right" />
-        <el-table-column prop="totalShortage" label="缺料" width="80" align="right" />
+        <el-table-column prop="totalRequired" :label="$t('pages.pendingIssue')" width="80" align="right" />
+        <el-table-column prop="totalIssuedQty" :label="$t('pages.issued')" width="80" align="right" />
+        <el-table-column prop="totalShortage" :label="$t('pages.shortage')" width="80" align="right" />
       </el-table>
     </el-card>
 
@@ -53,10 +53,10 @@
     </div>
 
     <div v-if="hasWarehouse261Tasks" class="warehouse261-toolbar">
-      <span class="warehouse261-label">261 扣料操作</span>
-      <el-button v-if="autoIssuableRows.length" type="success" :loading="submittingAuto" @click="submitAutoIssue"> 自动仓 · 261 扣账（{{ autoIssuableRows.length }}条） </el-button>
-      <el-button v-if="lineIssuableRows.length" type="warning" :loading="submittingLine" @click="submitLineIssue"> 线边仓 · 待物料员 261 扣料（{{ lineIssuableRows.length }}条） </el-button>
-      <el-button v-if="canSubmitCombined261" type="primary" :loading="submittingCombined" @click="submitCombinedIssue"> 自动仓+线边仓 · 261 合并扣料（{{ combined261RowCount }}条） </el-button>
+      <span class="warehouse261-label">{{ $t('pageLabels.post261Issue') }}</span>
+      <el-button v-if="autoIssuableRows.length" type="success" :loading="submittingAuto" @click="submitAutoIssue"> 自动仓 · 261 扣账（{{ autoIssuableRows.length }}{{ $t('pages.recordsLabel') }} </el-button>
+      <el-button v-if="lineIssuableRows.length" type="warning" :loading="submittingLine" @click="submitLineIssue"> 线边仓 · 待物料员 261 扣料（{{ lineIssuableRows.length }}{{ $t('pages.recordsLabel') }} </el-button>
+      <el-button v-if="canSubmitCombined261" type="primary" :loading="submittingCombined" @click="submitCombinedIssue"> 自动仓+线边仓 · 261 合并扣料（{{ combined261RowCount }}{{ $t('pages.recordsLabel') }} </el-button>
     </div>
 
     <div v-if="resultMessage" class="result-alert">
@@ -73,32 +73,32 @@
           <el-card shadow="never" class="section-card">
             <template #header>
               <div class="section-header">
-                <span>自动仓 · 261 扣账</span>
+                <span>{{ $t('pageLabels.automatedWarehouse261Issue') }}</span>
                 <div class="section-tags">
-                  <el-tag v-if="autoIssuableRows.length" type="warning" size="small">待执行</el-tag>
-                  <el-tag v-else type="success" size="small">已完成</el-tag>
-                  <el-tag type="info" size="small">{{ autoDisplayRows.length }} 条</el-tag>
+                  <el-tag v-if="autoIssuableRows.length" type="warning" size="small">{{ $t('pages.pendingExecution') }}</el-tag>
+                  <el-tag v-else type="success" size="small">{{ $t('feedback.completed') }}</el-tag>
+                  <el-tag type="info" size="small">{{ autoDisplayRows.length }} {{ $t('pages.records') }}</el-tag>
                 </div>
               </div>
             </template>
             <p v-if="autoIssuableRows.length" class="section-hint">待执行 261 扣料，可使用上方「自动仓 · 261 扣账」按钮扣料。</p>
             <p v-else class="section-hint">261 扣料已完成。</p>
             <el-table :data="autoDisplayRows" border stripe size="small" max-height="320">
-              <el-table-column prop="workOrderNo" label="工单号" width="120" />
-              <el-table-column label="物料" min-width="150">
+              <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" width="120" />
+              <el-table-column :label="$t('fields.material')" min-width="150">
                 <template #default="{ row }">
                   <div class="material-code">{{ row.materialCode }}</div>
                   <div class="material-name">{{ row.materialName }}</div>
                 </template>
               </el-table-column>
-              <el-table-column label="本次备料数量" min-width="110" align="right">
+              <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="110" align="right">
                 <template #default="{ row }">{{ formatQtyWithUnit(row.prepQty, row.inventoryUnit) }}</template>
               </el-table-column>
               <prep-demand-inventory-columns :rows="autoDisplayRows" />
               <prep-demand-over-pick-columns :rows="autoDisplayRows" :force-show="isOverPickDemand" />
-              <el-table-column prop="warehouseCode" label="仓别" width="90" />
-              <el-table-column prop="locationCode" label="库位" min-width="100" />
-              <el-table-column label="状态" width="88" align="center">
+              <el-table-column prop="warehouseCode" :label="$t('pageLabels.warehouseType')" width="90" />
+              <el-table-column prop="locationCode" :label="$t('fields.location')" min-width="100" />
+              <el-table-column :label="$t('common.status')" width="88" align="center">
                 <template #default="{ row }">
                   <el-tag :type="lineStatusTag(row.lineStatus)" size="small">{{ lineStatusLabel(row.lineStatus) }}</el-tag>
                 </template>
@@ -112,32 +112,32 @@
           <el-card shadow="never" class="section-card">
             <template #header>
               <div class="section-header">
-                <span>线边仓 · 待物料员 261 扣料</span>
+                <span>{{ $t('pageLabels.lineSideWarehouseAwaiting261Issue') }}</span>
                 <div class="section-tags">
-                  <el-tag v-if="lineIssuableRows.length" type="warning" size="small">待执行</el-tag>
-                  <el-tag v-else type="success" size="small">已完成</el-tag>
-                  <el-tag type="warning" size="small">{{ lineDisplayRows.length }} 条</el-tag>
+                  <el-tag v-if="lineIssuableRows.length" type="warning" size="small">{{ $t('pages.pendingExecution') }}</el-tag>
+                  <el-tag v-else type="success" size="small">{{ $t('feedback.completed') }}</el-tag>
+                  <el-tag type="warning" size="small">{{ lineDisplayRows.length }} {{ $t('pages.records') }}</el-tag>
                 </div>
               </div>
             </template>
             <p v-if="lineIssuableRows.length" class="section-hint">待物料员执行 261 扣料，可使用上方「线边仓 · 261 扣料」或合并扣料按钮。</p>
             <p v-else class="section-hint">261 扣料已完成。</p>
             <el-table :data="lineDisplayRows" border stripe size="small" max-height="320">
-              <el-table-column prop="workOrderNo" label="工单号" width="120" />
-              <el-table-column label="物料" min-width="150">
+              <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" width="120" />
+              <el-table-column :label="$t('fields.material')" min-width="150">
                 <template #default="{ row }">
                   <div class="material-code">{{ row.materialCode }}</div>
                   <div class="material-name">{{ row.materialName }}</div>
                 </template>
               </el-table-column>
-              <el-table-column label="本次备料数量" min-width="110" align="right">
+              <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="110" align="right">
                 <template #default="{ row }">{{ formatQtyWithUnit(row.prepQty, row.inventoryUnit) }}</template>
               </el-table-column>
               <prep-demand-inventory-columns :rows="lineDisplayRows" />
               <prep-demand-over-pick-columns :rows="lineDisplayRows" :force-show="isOverPickDemand" />
-              <el-table-column prop="warehouseCode" label="仓别" width="90" />
-              <el-table-column prop="locationCode" label="库位" min-width="100" />
-              <el-table-column label="状态" width="88" align="center">
+              <el-table-column prop="warehouseCode" :label="$t('pageLabels.warehouseType')" width="90" />
+              <el-table-column prop="locationCode" :label="$t('fields.location')" min-width="100" />
+              <el-table-column :label="$t('common.status')" width="88" align="center">
                 <template #default="{ row }">
                   <el-tag :type="lineStatusTag(row.lineStatus)" size="small">{{ lineStatusLabel(row.lineStatus) }}</el-tag>
                 </template>
@@ -152,18 +152,18 @@
             <template #header>
               <div class="section-header">
                 <span>平面仓 · 仓库备货</span>
-                <el-tag type="primary" size="small">{{ flatRows.length }} 条</el-tag>
+                <el-tag type="primary" size="small">{{ flatRows.length }} {{ $t('pages.records') }}</el-tag>
               </div>
             </template>
             <p class="section-hint">按仓别分组，由仓库按 FIFO 推荐库位备货。</p>
             <div v-for="group in flatWarehouseGroups" :key="group.warehouseCode" class="warehouse-group">
               <div class="warehouse-group-title">
                 <span>仓别：{{ group.warehouseCode }}</span>
-                <el-tag type="info" size="small">{{ group.count }} 条</el-tag>
+                <el-tag type="info" size="small">{{ group.count }} {{ $t('pages.records') }}</el-tag>
               </div>
               <el-table :data="group.items" border stripe size="small" max-height="260">
-                <el-table-column prop="workOrderNo" label="工单号" width="120" />
-                <el-table-column label="物料" min-width="260">
+                <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" width="120" />
+                <el-table-column :label="$t('fields.material')" min-width="260">
                   <template #default="{ row }">
                     <div class="material-code">{{ row.materialCode }}</div>
                     <div class="material-name">{{ row.materialName }}</div>
@@ -174,9 +174,9 @@
                 </el-table-column>
                 <prep-demand-inventory-columns :rows="group.items" />
                 <prep-demand-over-pick-columns :rows="group.items" :force-show="isOverPickDemand" />
-                <el-table-column prop="locationCode" label="库位" min-width="100" />
-                <el-table-column prop="batchCode" label="批次" min-width="110" />
-                <el-table-column label="状态" width="88" align="center">
+                <el-table-column prop="locationCode" :label="$t('fields.location')" min-width="100" />
+                <el-table-column prop="batchCode" :label="$t('entity.batch')" min-width="110" />
+                <el-table-column :label="$t('common.status')" width="88" align="center">
                   <template #default="{ row }">
                     <el-tag :type="lineStatusTag(row.lineStatus)" size="small">{{ lineStatusLabel(row.lineStatus) }}</el-tag>
                   </template>
@@ -191,14 +191,14 @@
           <el-card shadow="never" class="section-card shortage-card">
             <template #header>
               <div class="section-header">
-                <span>缺料</span>
-                <el-tag type="danger" size="small">{{ shortageRows.length }} 条</el-tag>
+                <span>{{ $t('pages.shortage') }}</span>
+                <el-tag type="danger" size="small">{{ shortageRows.length }} {{ $t('pages.records') }}</el-tag>
               </div>
             </template>
             <p class="section-hint">缺料行已纳入备料计划，到料后可通知领料。</p>
             <el-table :data="shortageRows" border stripe size="small" max-height="280">
-              <el-table-column prop="workOrderNo" label="工单号" width="120" />
-              <el-table-column label="物料" min-width="150">
+              <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" width="120" />
+              <el-table-column :label="$t('fields.material')" min-width="150">
                 <template #default="{ row }">
                   <div class="material-code">{{ row.materialCode }}</div>
                   <div class="material-name">{{ row.materialName }}</div>
@@ -207,10 +207,10 @@
               <el-table-column label="BOM需求数量" min-width="120" align="right">
                 <template #default="{ row }">{{ formatQtyWithUnit(row.bomComponentQty, row.inventoryUnit) }}</template>
               </el-table-column>
-              <el-table-column label="本次备料数量" min-width="120" align="right">
+              <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="120" align="right">
                 <template #default="{ row }">{{ formatQtyWithUnit(row.prepQty, row.inventoryUnit) }}</template>
               </el-table-column>
-              <el-table-column label="缺料数量" min-width="110" align="right">
+              <el-table-column :label="$t('pageLabels.shortageQuantity')" min-width="110" align="right">
                 <template #default="{ row }">
                   <span class="text-danger">{{ formatQtyWithUnit(row.shortageQty, row.inventoryUnit) }}</span>
                 </template>
@@ -226,25 +226,25 @@
       <el-collapse v-if="displayRows.length" v-model="allDetailOpen" class="all-detail-collapse">
         <el-collapse-item :title="allDetailTitle" name="all">
           <el-table :data="allDetailRows" border stripe size="small" max-height="360">
-            <el-table-column prop="workOrderNo" label="工单号" width="120" />
-            <el-table-column label="物料" min-width="220">
+            <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" width="120" />
+            <el-table-column :label="$t('fields.material')" min-width="220">
               <template #default="{ row }">
                 <div class="material-code">{{ row.materialCode }}</div>
                 <div class="material-name">{{ row.materialName }}</div>
               </template>
             </el-table-column>
-            <el-table-column label="本次备料数量" min-width="110" align="right">
+            <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="110" align="right">
               <template #default="{ row }">{{ formatQtyWithUnit(row.issueQty, row.inventoryUnit) }}</template>
             </el-table-column>
-            <el-table-column label="实发数量" min-width="110" align="right">
+            <el-table-column :label="$t('pages.actualIssuedQuantity')" min-width="110" align="right">
               <template #default="{ row }">{{ formatQtyWithUnit(row.issuedQty, row.inventoryUnit) }}</template>
             </el-table-column>
             <prep-demand-inventory-columns :rows="allDetailRows" />
             <prep-demand-over-pick-columns :rows="allDetailRows" :force-show="isOverPickDemand" />
-            <el-table-column prop="warehouseCode" label="仓别" width="90" />
-            <el-table-column prop="locationCode" label="库位" width="100" />
-            <el-table-column prop="batchCode" label="批次" width="110" />
-            <el-table-column label="状态" width="88" align="center">
+            <el-table-column prop="warehouseCode" :label="$t('pageLabels.warehouseType')" width="90" />
+            <el-table-column prop="locationCode" :label="$t('fields.location')" width="100" />
+            <el-table-column prop="batchCode" :label="$t('entity.batch')" width="110" />
+            <el-table-column :label="$t('common.status')" width="88" align="center">
               <template #default="{ row }">
                 <el-tag :type="lineStatusTag(row.lineStatus)" size="small">{{ lineStatusLabel(row.lineStatus) }}</el-tag>
               </template>

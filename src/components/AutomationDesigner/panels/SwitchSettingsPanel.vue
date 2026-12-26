@@ -9,7 +9,7 @@
           type="danger"
           @click="removeBranch(index)"
         >
-          删除
+          {{ $t('common.delete') }}
         </el-button>
       </div>
 
@@ -52,7 +52,7 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">输出变量</div>
+      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
       <div class="output-vars">
         <div><strong>index</strong> — 匹配成功的分支编号（从 0 开始）</div>
         <div><strong>matchedBranch</strong> — 匹配分支标识</div>

@@ -4,7 +4,7 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -12,16 +12,16 @@
 
       <el-table v-loading="loading" :data="shopOrderReportEmployeeList" :height="tableHeight" >
         <!--        <el-table-column label="报工ID" align="center" prop="reportId" />-->
-        <el-table-column label="工作中心" align="center" prop="workCenter" />
-        <el-table-column label="工单号" align="center" prop="shopOrder" />
-        <el-table-column label="员工工号" align="center" prop="employeeId" />
-        <el-table-column label="员工姓名" align="center" prop="employeeName" />
-        <el-table-column label="上线时间" align="center" prop="onLineTime" width="180" />
-        <el-table-column label="下线时间" align="center" prop="offLineTime" width="180" />
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('fields.employeeNumberAlt')" align="center" prop="employeeId" />
+        <el-table-column :label="$t('fields.employeeName')" align="center" prop="employeeName" />
+        <el-table-column :label="$t('fields.clockInTime')" align="center" prop="onLineTime" width="180" />
+        <el-table-column :label="$t('fields.clockOutTime')" align="center" prop="offLineTime" width="180" />
         <!--        <el-table-column label="员工上线ID" align="center" prop="employeeBindingId" />-->
-        <el-table-column label="出勤时长" align="center" prop="duration" />
-        <el-table-column label="有效时长" align="center" prop="effectiveDuration" />
-        <el-table-column label="操作时长" align="center" prop="operationDuration" />
+        <el-table-column :label="$t('fields.attendanceDuration')" align="center" prop="duration" />
+        <el-table-column :label="$t('fields.validityPeriod')" align="center" prop="effectiveDuration" />
+        <el-table-column :label="$t('fields.operationDuration')" align="center" prop="operationDuration" />
       </el-table>
 
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />

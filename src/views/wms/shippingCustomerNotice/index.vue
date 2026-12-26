@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="客户代码" prop="customerCode">
-              <el-input v-model="queryParams.customerCode" placeholder="请输入客户代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
+              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="客户名称" prop="customerName">
-              <el-input v-model="queryParams.customerName" placeholder="请输入客户名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerName')" prop="customerName">
+              <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="发货日期" prop="deliveryTime">
-              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择发货日期" :shortcuts="shortcuts" />
+            <el-form-item :label="$t('fields.shippingDate')" prop="deliveryTime">
+              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.shippingDate') })" :shortcuts="shortcuts" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingCustomerNotice:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['wms:shippingCustomerNotice:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingCustomerNotice:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['wms:shippingCustomerNotice:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingCustomerNotice:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:shippingCustomerNotice:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingCustomerNotice:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:shippingCustomerNotice:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -43,20 +43,20 @@
 
       <el-table v-loading="loading" :data="shippingCustomerNoticeList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="客户代码" align="center" prop="customerCode" />
-        <el-table-column label="客户名称" align="left" prop="customerName">
+        <el-table-column :label="$t('fields.customerCode')" align="center" prop="customerCode" />
+        <el-table-column :label="$t('fields.customerName')" align="left" prop="customerName">
           <template #default="scope">
             <router-link :to="'/wms/shipping-notice/index/1/' + scope.row.id" class="link-type">
               <span>{{ scope.row.customerName }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column label="发货日期" align="center" prop="deliveryTime" width="180">
+        <el-table-column :label="$t('fields.shippingDate')" align="center" prop="deliveryTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.deliveryTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="计划总数量" align="center" prop="totalQty" />
+        <el-table-column :label="$t('fields.totalPlannedQuantity')" align="center" prop="totalQty" />
         <el-table-column label="扫码总数量" align="center" prop="scanQty">
           <template #default="scope">
             <router-link :to="'/wms/shipping-notice-detail/index/1/' + scope.row.id" class="link-type">
@@ -64,13 +64,13 @@
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['wms:shippingCustomerNotice:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
             <el-divider direction="vertical" />
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['wms:shippingCustomerNotice:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
             <el-divider direction="vertical" />
@@ -84,33 +84,33 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改客户出货通知对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="shippingCustomerNoticeFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="客户代码" prop="customerCode">
-          <el-input v-model="form.customerCode" placeholder="请输入客户代码" />
+        <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
+          <el-input v-model="form.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" />
         </el-form-item>
-        <el-form-item label="客户名称" prop="customerName">
-          <el-input v-model="form.customerName" placeholder="请输入客户名称" />
+        <el-form-item :label="$t('fields.customerName')" prop="customerName">
+          <el-input v-model="form.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" />
         </el-form-item>
-        <el-form-item label="发货日期" prop="deliveryTime">
+        <el-form-item :label="$t('fields.shippingDate')" prop="deliveryTime">
           <el-date-picker
             v-model="form.deliveryTime"
             clearable
             type="date"
             value-format="YYYY-MM-DD HH:mm:ss"
-            placeholder="请选择发货日期"
+            :placeholder="$t('common.choose', { field: $t('fields.shippingDate') })"
             :shortcuts="shortcuts"
             style="width: 100% !important"
           ></el-date-picker>
         </el-form-item>
-        <el-form-item label="计划总数量" prop="totalQty">
+        <el-form-item :label="$t('fields.totalPlannedQuantity')" prop="totalQty">
           <el-input-number v-model="form.totalQty" :min="0" controls-position="right" placeholder="请输入总数量" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -118,6 +118,7 @@
 </template>
 
 <script setup name="ShippingCustomerNotice" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listShippingCustomerNotice,
   getShippingCustomerNotice,
@@ -203,10 +204,10 @@ const data = reactive<PageData<ShippingCustomerNoticeForm, ShippingCustomerNotic
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '主键不能为空', trigger: 'blur' }],
-    customerCode: [{ required: true, message: '客户代码不能为空', trigger: 'blur' }],
-    customerName: [{ required: true, message: '客户名称不能为空', trigger: 'blur' }],
-    deliveryTime: [{ required: true, message: '发货日期不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('primaryKey'), trigger: 'blur' }],
+    customerCode: [{ required: true, message: requiredFieldMessage('customerCode'), trigger: 'blur' }],
+    customerName: [{ required: true, message: requiredFieldMessage('customerName'), trigger: 'blur' }],
+    deliveryTime: [{ required: true, message: requiredFieldMessage('shippingDate'), trigger: 'blur' }]
   }
 });
 
@@ -279,7 +280,7 @@ const submitForm = () => {
       } else {
         await addShippingCustomerNotice(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -289,9 +290,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ShippingCustomerNoticeVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除客户出货通知编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('customerShippingNotice', _ids)).finally(() => (loading.value = false));
   await delShippingCustomerNotice(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 /** 跳转MES生产数据导出页面 */

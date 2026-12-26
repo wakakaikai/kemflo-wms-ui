@@ -1,8 +1,8 @@
 <template>
   <div v-loading="loading" class="route-change-page">
     <div class="action-bar">
-      <el-button icon="ArrowLeft" :disabled="saving" @click="goBack">返回</el-button>
-      <el-button type="primary" icon="Check" :loading="saving" :disabled="!ready || loading || stepsLoading || !selectedRouter" @click="save">保存</el-button>
+      <el-button icon="ArrowLeft" :disabled="saving" @click="goBack">{{ $t('common.back') }}</el-button>
+      <el-button type="primary" icon="Check" :loading="saving" :disabled="!ready || loading || stepsLoading || !selectedRouter" @click="save">{{ $t('common.save') }}</el-button>
       <span v-if="context" class="order-label">工单：{{ context.shopOrder }}</span>
     </div>
     <el-alert v-if="loadFailed" title="工单工序信息加载失败，请重新加载后操作" type="error" show-icon :closable="false">
@@ -17,7 +17,7 @@
             <el-form-item label="当前工艺路线版本"><el-input :model-value="context?.plannedRouterRevision" disabled /></el-form-item>
           </el-col>
           <el-col :xs="24" :lg="12">
-            <el-form-item label="新工艺路线" required>
+            <el-form-item :label="$t('fields.newRouting')" required>
               <el-input :model-value="selectedRouter?.router" readonly placeholder="请选择新的计划工艺路线">
                 <template #append><el-button icon="Search" :disabled="!ready || saving || stepsLoading" @click="openPicker" /></template>
               </el-input>
@@ -27,14 +27,14 @@
         </el-row>
       </el-form>
       <el-table v-loading="stepsLoading" :data="rows" :row-key="rowKey" border max-height="560">
-        <el-table-column label="步骤ID" prop="stepId" width="100" align="center" />
-        <el-table-column label="工序" prop="operation" min-width="140" />
-        <el-table-column label="工序描述" prop="operationDescription" min-width="160" show-overflow-tooltip />
-        <el-table-column label="工艺路线版本" min-width="180" align="center"
+        <el-table-column :label="$t('fields.stepId')" prop="stepId" width="100" align="center" />
+        <el-table-column :label="$t('fields.operation')" prop="operation" min-width="140" />
+        <el-table-column :label="$t('fields.operationDescription')" prop="operationDescription" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.routingVersion')" min-width="180" align="center"
           ><template #default="{ row }">{{ row.router }}/{{ row.routerRevision }}</template></el-table-column
         >
         <el-table-column label="排队中数量" prop="qtyInQueue" width="120" align="center" />
-        <el-table-column label="在制数量" prop="qtyInWork" width="110" align="center" />
+        <el-table-column :label="$t('fields.workInProgressQuantity')" prop="qtyInWork" width="110" align="center" />
         <el-table-column label="已完成数量" prop="qtyCompleted" width="120" align="center" />
         <el-table-column label="新排队工序" min-width="260">
           <template #default="{ row }">
@@ -50,17 +50,18 @@
     <el-dialog v-model="pickerVisible" title="选择新工艺路线" width="850px" append-to-body :close-on-click-modal="false">
       <el-input v-model="search" clearable prefix-icon="Search" placeholder="搜索工艺路线、版本或描述" class="mb-3" @input="pickerPage = 1" />
       <el-table :data="pickerRows" border highlight-current-row height="360" @current-change="pickerSelection = $event" @row-dblclick="chooseRouter">
-        <el-table-column label="工艺路线" prop="router" min-width="160" />
-        <el-table-column label="版本" prop="revision" width="100" />
-        <el-table-column label="描述" prop="description" min-width="240" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.routing')" prop="router" min-width="160" />
+        <el-table-column :label="$t('fields.version')" prop="revision" width="100" />
+        <el-table-column :label="$t('fields.description')" prop="description" min-width="240" show-overflow-tooltip />
       </el-table>
       <pagination :total="filteredRouters.length" v-model:page="pickerPage" v-model:limit="pickerSize" />
-      <template #footer><el-button @click="pickerVisible = false">取消</el-button><el-button type="primary" :disabled="!pickerSelection" @click="chooseRouter(pickerSelection)">确定</el-button></template>
+      <template #footer><el-button @click="pickerVisible = false">{{ $t('common.cancel') }}</el-button><el-button type="primary" :disabled="!pickerSelection" @click="chooseRouter(pickerSelection)">{{ $t('common.confirm') }}</el-button></template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="ShopOrderChangeRouter" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { changeShopOrderRouter, getShopOrderRouterChange, listShopOrderRouterOptions, listShopOrderRouterSteps } from '@/api/mes/shopOrder';
 import type { ImmediateOperationVO, ShopOrderRouterChangeVO } from '@/api/mes/shopOrder/types';
 import type { RouterVO } from '@/api/mes/router/types';
@@ -153,7 +154,7 @@ const save = async () => {
       newPlannedRouterBo: selectedRouter.value.handle,
       operationMappingList: rows.value.map((row) => ({ routerBo: row.routerBo, stepId: row.stepId, operationBo: row.operationBo, newStepId: row.newStepId }))
     });
-    proxy?.$modal.msgSuccess('工艺路线修改成功');
+    proxy?.$modal.msgSuccess(translateMessage('feedback.routingUpdated'));
     if (proxy?.$tab) proxy.$tab.closeOpenPage({ path: '/mes/shopOrder' });
     else await router.push('/mes/shopOrder');
   } catch {

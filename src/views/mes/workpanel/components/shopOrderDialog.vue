@@ -2,15 +2,15 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="1200px" append-to-body @opened="handleOpenDialog">
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item label="工单" prop="shopOrder">
-          <el-input v-model="queryParams.shopOrder" placeholder="请输入工单" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.workOrder')" prop="shopOrder">
+          <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrder') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item label="计划物料" prop="plannedItem">
-          <el-input v-model="queryParams.plannedItem" placeholder="请输入计划物料" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.plannedMaterial')" prop="plannedItem">
+          <el-input v-model="queryParams.plannedItem" :placeholder="$t('common.enter', { field: $t('fields.plannedMaterial') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
 
@@ -23,22 +23,22 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="工单" align="center" prop="shopOrder" />
-        <el-table-column label="计划物料" align="center" prop="plannedItem" />
-        <el-table-column label="产品描述" align="center" prop="itemDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.workOrder')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('fields.plannedMaterial')" align="center" prop="plannedItem" />
+        <el-table-column :label="$t('fields.productDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
         <!--        <el-table-column label="工单类型" align="center" prop="shopOrderTypeDesc" />-->
-        <el-table-column label="计划工作中心" align="center" prop="plannedWorkCenter" width="120" />
-        <el-table-column label="计划开始时间" align="center" prop="plannedStartDate" />
-        <el-table-column label="计划完成时间" align="center" prop="plannedCompDate" />
-        <el-table-column label="计划数量" align="center" prop="qtyToBuild" />
+        <el-table-column :label="$t('fields.plannedWorkCenter')" align="center" prop="plannedWorkCenter" width="120" />
+        <el-table-column :label="$t('fields.plannedStartTime')" align="center" prop="plannedStartDate" />
+        <el-table-column :label="$t('fields.plannedCompletionTime')" align="center" prop="plannedCompDate" />
+        <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="qtyToBuild" />
         <el-table-column label="已下达数量" align="center" prop="qtyReleased" />
-        <el-table-column label="完成数量" align="center" prop="qtyDone" />
+        <el-table-column :label="$t('fields.completedQuantity')" align="center" prop="qtyDone" />
       </el-table>
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
 
       <template #footer>
-        <el-button @click="visible = false">取 消</el-button>
-        <el-button type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

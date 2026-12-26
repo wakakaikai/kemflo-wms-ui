@@ -1,8 +1,8 @@
 <template>
   <div v-loading="loading" class="nc-code-editor">
     <div class="action-bar">
-      <el-button icon="ArrowLeft" @click="goBack">返回</el-button>
-      <el-button type="primary" icon="Check" :loading="saving" :disabled="loading || groupsLoading" @click="handleSave">保存</el-button>
+      <el-button icon="ArrowLeft" @click="goBack">{{ $t('common.back') }}</el-button>
+      <el-button type="primary" icon="Check" :loading="saving" :disabled="loading || groupsLoading" @click="handleSave">{{ $t('common.save') }}</el-button>
     </div>
 
     <el-card shadow="never" class="info-card">
@@ -10,13 +10,13 @@
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
         <el-row :gutter="80">
           <el-col :span="12">
-            <el-form-item label="不合格代码" prop="ncCode">
-              <el-input v-model="form.ncCode" :disabled="isEdit" placeholder="请输入不合格代码" maxlength="100" />
+            <el-form-item :label="$t('pages.nonconformanceCodes')" prop="ncCode">
+              <el-input v-model="form.ncCode" :disabled="isEdit" :placeholder="$t('common.enter', { field: $t('pages.nonconformanceCodes') })" maxlength="100" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="form.description" placeholder="请输入描述" maxlength="200" clearable />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" maxlength="200" clearable />
             </el-form-item>
           </el-col>
         </el-row>
@@ -28,13 +28,13 @@
         <el-form :model="form" label-width="190px" class="main-form">
           <el-row :gutter="42">
             <el-col :xs="24" :lg="12">
-              <el-form-item label="状态">
-                <el-select v-model="form.status" placeholder="请选择状态" class="w-full">
+              <el-form-item :label="$t('common.status')">
+                <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" class="w-full">
                   <el-option v-for="dict in mes_status" :key="dict.value" :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item>
-              <el-form-item label="分类">
-                <el-select v-model="form.ncCategory" placeholder="请选择分类" class="w-full">
+              <el-form-item :label="$t('pages.category')">
+                <el-select v-model="form.ncCategory" :placeholder="$t('common.choose', { field: $t('pages.category') })" class="w-full">
                   <el-option v-for="dict in mes_nc_category" :key="dict.value" :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item>
@@ -43,8 +43,8 @@
                   <el-option v-for="dict in mes_nc_type" :key="dict.value" :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item>
-              <el-form-item label="数据类型">
-                <el-input v-model="form.ncDataTypeBo" placeholder="请输入数据类型" />
+              <el-form-item :label="$t('pageLabels.dataType')">
+                <el-input v-model="form.ncDataTypeBo" :placeholder="$t('common.enter', { field: $t('pageLabels.dataType') })" />
               </el-form-item>
               <el-form-item label="最大不合格限制">
                 <el-input-number v-model="form.maxNcLimit" :min="0" :controls="false" class="w-full" />
@@ -52,7 +52,7 @@
               <el-form-item label="严重程度">
                 <el-input-number v-model="form.ncSeverityThreshold" :min="0" :controls="false" class="w-full" />
               </el-form-item>
-              <el-form-item label="优先级">
+              <el-form-item :label="$t('fields.priority')">
                 <el-input-number v-model="form.priority" :min="0" :controls="false" class="w-full" />
               </el-form-item>
             </el-col>
@@ -69,15 +69,15 @@
               <el-form-item label="需要次级代码才能关闭">
                 <el-switch v-model="form.secondaryReqdForClose" active-value="true" inactive-value="false" />
               </el-form-item>
-              <el-form-item label="备注">
-                <el-input v-model="form.remark" type="textarea" :rows="4" placeholder="请输入备注" />
+              <el-form-item :label="$t('common.remark')">
+                <el-input v-model="form.remark" type="textarea" :rows="4" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
               </el-form-item>
             </el-col>
           </el-row>
         </el-form>
       </el-tab-pane>
 
-      <el-tab-pane label="不合格组" name="groups">
+      <el-tab-pane :label="$t('fields.nonconformanceGroup')" name="groups">
         <div v-loading="groupsLoading" class="relation-panel">
           <el-alert v-if="groupsLoadError" type="error" show-icon :closable="false">
             <template #title>不合格组加载失败，不会修改已有组关联</template>
@@ -93,14 +93,14 @@
 
       <el-tab-pane label="次要项" name="secondary">
         <div class="tab-toolbar">
-          <el-button icon="Plus" disabled>新增</el-button>
-          <el-button icon="Delete" disabled>删除</el-button>
+          <el-button icon="Plus" disabled>{{ $t('common.add') }}</el-button>
+          <el-button icon="Delete" disabled>{{ $t('common.delete') }}</el-button>
         </div>
         <el-table :data="[]" border height="260">
           <el-table-column type="selection" width="60" align="center" />
-          <el-table-column label="序号" width="220" align="center" />
-          <el-table-column label="不合格代码" align="center" />
-          <el-table-column label="描述" align="center" />
+          <el-table-column :label="$t('fields.sequenceNumber')" width="220" align="center" />
+          <el-table-column :label="$t('pages.nonconformanceCodes')" align="center" />
+          <el-table-column :label="$t('fields.description')" align="center" />
         </el-table>
       </el-tab-pane>
 
@@ -112,9 +112,9 @@
               >{{ scope.row.attributeDesc || scope.row.attribute }}</template
             >
           </el-table-column>
-          <el-table-column label="字段类型" prop="fieldTypeDesc" min-width="220" />
-          <el-table-column label="值" min-width="500">
-            <template #default="scope"><el-input v-model="scope.row.value" placeholder="请输入值" /></template>
+          <el-table-column :label="$t('fields.fieldType')" prop="fieldTypeDesc" min-width="220" />
+          <el-table-column :label="$t('fields.value')" min-width="500">
+            <template #default="scope"><el-input v-model="scope.row.value" :placeholder="$t('common.enter', { field: $t('fields.value') })" /></template>
           </el-table-column>
         </el-table>
       </el-tab-pane>
@@ -123,6 +123,7 @@
 </template>
 
 <script setup name="NcCodeEdit" lang="ts">
+import { requiredFieldMessage, translateMessage, validationMessage } from '@/utils/i18n';
 import { addExtFields, delExtFields, listExtFields, updateExtFields } from '@/api/mes/extFields';
 import { listExtFieldDef } from '@/api/mes/extFieldDef';
 import { addNcCode, getNcCode, listNcCode, updateNcCode } from '@/api/mes/ncCode';
@@ -180,8 +181,8 @@ const form = reactive<NcCodeForm>({
 });
 
 const rules: ElFormRules = {
-  ncCode: [{ required: true, message: '请输入不合格代码', trigger: 'blur' }],
-  description: [{ required: true, message: '请输入描述', trigger: 'blur' }]
+  ncCode: [{ required: true, message: validationMessage('validation.enterNonconformanceCode'), trigger: 'blur' }],
+  description: [{ required: true, message: requiredFieldMessage('description', 'enter'), trigger: 'blur' }]
 };
 
 const loadExtFields = async (handle?: string) => {
@@ -272,7 +273,7 @@ const validateMainInfo = () => {
     return true;
   }
   activeTab.value = 'main';
-  proxy?.$modal.msgWarning('请完整填写状态、分类、类别和严重程度');
+  proxy?.$modal.msgWarning(translateMessage('feedback.enterStatusClassificationCategoryAndSeverity'));
   return false;
 };
 
@@ -328,7 +329,7 @@ const handleSave = async () => {
     }
     await saveGroups();
     await saveExtFields();
-    proxy?.$modal.msgSuccess('保存成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.saved'));
     goBack();
   } finally {
     saving.value = false;

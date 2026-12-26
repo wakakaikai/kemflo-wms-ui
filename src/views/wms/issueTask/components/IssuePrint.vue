@@ -12,9 +12,9 @@
                 <span class="slip-header-value slip-header-target">{{ normalSourceWarehouseLabel }}</span>
               </div>
               <div class="slip-header-line slip-header-inline">
-                <span class="slip-label">需求人</span>
+                <span class="slip-label">{{ $t('pageLabels.requester') }}</span>
                 <span class="slip-header-value">{{ normalMaterialUserLabel }}</span>
-                <span class="slip-label">目标库位</span>
+                <span class="slip-label">{{ $t('fields.destinationLocation') }}</span>
                 <span class="slip-header-value slip-header-target">{{ normalTargetLocationLabel }}</span>
               </div>
             </div>
@@ -22,7 +22,7 @@
           <section v-for="(row, index) in normalPrintRows" :key="row.id || index" class="issue-slip-preview" :class="{ 'has-divider': index > 0 }">
             <div class="slip-body">
               <div class="slip-row">
-                <span class="slip-label">工单号</span>
+                <span class="slip-label">{{ $t('fields.workOrderNumber') }}</span>
                 <span class="slip-value">{{ row.workOrderNo || '-' }}</span>
               </div>
               <div class="slip-row slip-row-split">
@@ -32,12 +32,12 @@
               </div>
               <div class="slip-material-desc">{{ row.materialName || '-' }}</div>
               <div v-if="isNormalSpecialInventory(row)" class="slip-special-row">
-                <span><span class="slip-label">特殊库存</span>{{ row.specialInventoryFlag || '-' }}</span>
+                <span><span class="slip-label">{{ $t('fields.specialStock') }}</span>{{ row.specialInventoryFlag || '-' }}</span>
                 <span><span class="slip-label"></span>{{ row.businessCode || '-' }}</span>
               </div>
               <div class="slip-row slip-row-dates">
                 <span class="slip-date-item"><span class="slip-label">出库日期</span>{{ parseTime(row.issueTime, '{y}-{m}-{d}') }}</span>
-                <span class="slip-date-item"><span class="slip-label">生产日期</span>{{ parseTime(row.receiveTime, '{y}-{m}-{d}') }}</span>
+                <span class="slip-date-item"><span class="slip-label">{{ $t('fields.productionDate') }}</span>{{ parseTime(row.receiveTime, '{y}-{m}-{d}') }}</span>
               </div>
             </div>
           </section>
@@ -64,12 +64,12 @@
             <thead>
               <tr>
                 <th>项目</th>
-                <th>工单号</th>
-                <th>料号</th>
+                <th>{{ $t('fields.workOrderNumber') }}</th>
+                <th>{{ $t('fields.itemNumber') }}</th>
                 <th>品名规格</th>
-                <th>单位</th>
-                <th>数量</th>
-                <th>备注</th>
+                <th>{{ $t('fields.unit') }}</th>
+                <th>{{ $t('fields.quantity') }}</th>
+                <th>{{ $t('common.remark') }}</th>
               </tr>
             </thead>
             <tbody>

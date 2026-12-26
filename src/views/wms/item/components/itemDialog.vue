@@ -3,18 +3,18 @@
     <el-card>
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-          <el-form-item label="物料" prop="item">
-            <el-input v-model="queryParams.item" placeholder="请输入物料" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.material')" prop="item">
+            <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="描述" prop="itemDesc">
-            <el-input v-model="queryParams.itemDesc" placeholder="请输入描述" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.description')" prop="itemDesc">
+            <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="旧料号" prop="oldItem">
-            <el-input v-model="queryParams.oldItem" placeholder="请输入旧料号" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
+            <el-input v-model="queryParams.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -27,25 +27,26 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="物料" align="center" prop="item" />
-        <el-table-column label="描述" align="center" prop="itemDesc" />
-        <el-table-column label="旧料号" align="center" prop="oldItem" />
-        <el-table-column label="物料组" align="center" prop="itemGroup" />
-        <el-table-column label="单位" align="center" prop="unit" />
+        <el-table-column :label="$t('fields.material')" align="center" prop="item" />
+        <el-table-column :label="$t('fields.description')" align="center" prop="itemDesc" />
+        <el-table-column :label="$t('fields.previousItemNumber')" align="center" prop="oldItem" />
+        <el-table-column :label="$t('fields.materialGroup')" align="center" prop="itemGroup" />
+        <el-table-column :label="$t('fields.unit')" align="center" prop="unit" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="Item" lang="ts">
+import { requiredFieldMessage } from '@/utils/i18n';
 import { listItem } from '@/api/wms/item';
 import { ItemVO, ItemQuery, ItemForm } from '@/api/wms/item/types';
 import useDialog from '@/hooks/useDialog';
@@ -95,11 +96,11 @@ const data = reactive<PageData<ItemForm, ItemQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    item: [{ required: true, message: '物料不能为空', trigger: 'blur' }],
-    itemDesc: [{ required: true, message: '描述不能为空', trigger: 'blur' }],
-    itemGroup: [{ required: true, message: '物料组不能为空', trigger: 'blur' }],
-    outboundInspectionCheck: [{ required: true, message: '启用质检结果不能为空', trigger: 'change' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    item: [{ required: true, message: requiredFieldMessage('material'), trigger: 'blur' }],
+    itemDesc: [{ required: true, message: requiredFieldMessage('description'), trigger: 'blur' }],
+    itemGroup: [{ required: true, message: requiredFieldMessage('materialGroup'), trigger: 'blur' }],
+    outboundInspectionCheck: [{ required: true, message: requiredFieldMessage('inspectionResultEnabled'), trigger: 'change' }]
   }
 });
 

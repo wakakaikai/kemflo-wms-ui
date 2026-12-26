@@ -15,24 +15,24 @@
 
       <div v-show="historyExpanded" class="history-card-body">
         <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item label="移动类型">
-            <HistoryInput v-model="searchMoveType" :config="moveTypeConfig" placeholder="请输入移动类型" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.movementType')">
+            <HistoryInput v-model="searchMoveType" :config="moveTypeConfig" :placeholder="$t('common.enter', { field: $t('fields.movementType') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="物料凭证号" prop="sapMaterialOrderNo">
-            <HistoryInput v-model="searchSapMaterialOrderNo" :config="sapMaterialOrderNoConfig" placeholder="请输入物料凭证号" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.materialDocumentNumber')" prop="sapMaterialOrderNo">
+            <HistoryInput v-model="searchSapMaterialOrderNo" :config="sapMaterialOrderNoConfig" :placeholder="$t('common.enter', { field: $t('fields.materialDocumentNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item label="物料凭证项次" prop="sapMaterialItem">
             <HistoryInput v-model="queryParams.sapMaterialItem" :config="sapMaterialItemConfig" placeholder="请输入物料凭证项次" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="工单号" prop="sourceDocCode">
-            <HistoryInput v-model="searchSourceDocCode" :config="sourceDocCodeConfig" placeholder="请输入工单号" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.workOrderNumber')" prop="sourceDocCode">
+            <HistoryInput v-model="searchSourceDocCode" :config="sourceDocCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="物料编码" prop="itemCode">
-            <HistoryInput v-model="searchItemCode" :config="itemCodeConfig" placeholder="请输入物料编码" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
+            <HistoryInput v-model="searchItemCode" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
 
@@ -54,14 +54,14 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[0].visible" label="移动类型" prop="moveType" width="90" />
-            <el-table-column v-if="columns[1].visible" label="物料凭证号" prop="sapMaterialOrderNo" min-width="120" />
-            <el-table-column v-if="columns[2].visible" label="凭证项次" prop="sapMaterialItem" width="90" />
-            <el-table-column v-if="columns[3].visible" label="工单号" prop="sourceDocCode" min-width="120" />
-            <el-table-column v-if="columns[4].visible" label="物料编码" prop="itemCode" min-width="120" />
-            <el-table-column v-if="columns[5].visible" label="物料名称" prop="itemName" min-width="140" show-overflow-tooltip />
-            <el-table-column v-if="columns[6].visible" label="批次号" prop="batchCode" min-width="100" />
-            <el-table-column v-if="columns[7].visible" label="数量" align="center" width="120">
+            <el-table-column v-if="columns[0].visible" :label="$t('fields.movementType')" prop="moveType" width="90" />
+            <el-table-column v-if="columns[1].visible" :label="$t('fields.materialDocumentNumber')" prop="sapMaterialOrderNo" min-width="120" />
+            <el-table-column v-if="columns[2].visible" :label="$t('fields.documentItem')" prop="sapMaterialItem" width="90" />
+            <el-table-column v-if="columns[3].visible" :label="$t('fields.workOrderNumber')" prop="sourceDocCode" min-width="120" />
+            <el-table-column v-if="columns[4].visible" :label="$t('fields.materialCode')" prop="itemCode" min-width="120" />
+            <el-table-column v-if="columns[5].visible" :label="$t('fields.materialName')" prop="itemName" min-width="140" show-overflow-tooltip />
+            <el-table-column v-if="columns[6].visible" :label="$t('fields.batchNumber')" prop="batchCode" min-width="100" />
+            <el-table-column v-if="columns[7].visible" :label="$t('fields.quantity')" align="center" width="120">
               <template #default="scope">
                 {{ formatQtyWithUnit(scope.row.quantity, scope.row.unit) }}
               </template>
@@ -69,8 +69,8 @@
             <el-table-column v-if="columns[8].visible" label="进出" align="center" width="110">
               <template #default="scope">
                 <el-tag v-if="scope.row.hasPair" size="small" type="warning">出+入</el-tag>
-                <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">出库</el-tag>
-                <el-tag v-else size="small" type="success">入库</el-tag>
+                <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">{{ $t('pages.outbound') }}</el-tag>
+                <el-tag v-else size="small" type="success">{{ $t('pages.inbound') }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column v-if="columns[9].visible" label="冲销标识" align="center" width="100">
@@ -102,7 +102,7 @@
             <span class="header-title">工单冲销列表</span>
           </div>
           <div class="header-actions" @click.stop>
-            <el-button type="danger" @click="clearReverseList" :disabled="reverseList.length === 0">清空列表</el-button>
+            <el-button type="danger" @click="clearReverseList" :disabled="reverseList.length === 0">{{ $t('pages.clearList') }}</el-button>
             <right-toolbar :search="false" :columns="reverseColumns" />
           </div>
         </div>
@@ -113,13 +113,13 @@
           <el-form ref="cancelFormRef" :model="cancelForm" :rules="cancelRules" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="抬头文本" prop="bktxt">
-                  <HistoryInput v-model="cancelForm.bktxt" :config="bktxtConfig" placeholder="请输入抬头文本" />
+                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="cancelForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="过账日期" prop="postingDate">
-                  <el-date-picker v-model="cancelForm.postingDate" clearable type="date" value-format="YYYY-MM-DD" :disabled-date="disabledFutureDate" placeholder="请选择过账日期" style="width: 100%" />
+                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
+                  <el-date-picker v-model="cancelForm.postingDate" clearable type="date" value-format="YYYY-MM-DD" :disabled-date="disabledFutureDate" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" style="width: 100%" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -136,13 +136,13 @@
 
         <el-table :data="reverseList" border style="width: 100%" max-height="520" row-key="groupKey">
           <el-table-column type="index" width="50" align="center" />
-          <el-table-column v-if="reverseColumns[0].visible" label="物料凭证号" prop="sapMaterialOrderNo" min-width="120" />
-          <el-table-column v-if="reverseColumns[1].visible" label="凭证项次" prop="sapMaterialItem" width="90" />
-          <el-table-column v-if="reverseColumns[2].visible" label="工单号" prop="sourceDocCode" min-width="120" />
-          <el-table-column v-if="reverseColumns[3].visible" label="物料编码" prop="itemCode" min-width="120" />
-          <el-table-column v-if="reverseColumns[4].visible" label="物料名称" prop="itemName" min-width="140" show-overflow-tooltip />
-          <el-table-column v-if="reverseColumns[5].visible" label="批次号" prop="batchCode" min-width="100" />
-          <el-table-column v-if="reverseColumns[6].visible" label="数量" align="center" width="120">
+          <el-table-column v-if="reverseColumns[0].visible" :label="$t('fields.materialDocumentNumber')" prop="sapMaterialOrderNo" min-width="120" />
+          <el-table-column v-if="reverseColumns[1].visible" :label="$t('fields.documentItem')" prop="sapMaterialItem" width="90" />
+          <el-table-column v-if="reverseColumns[2].visible" :label="$t('fields.workOrderNumber')" prop="sourceDocCode" min-width="120" />
+          <el-table-column v-if="reverseColumns[3].visible" :label="$t('fields.materialCode')" prop="itemCode" min-width="120" />
+          <el-table-column v-if="reverseColumns[4].visible" :label="$t('fields.materialName')" prop="itemName" min-width="140" show-overflow-tooltip />
+          <el-table-column v-if="reverseColumns[5].visible" :label="$t('fields.batchNumber')" prop="batchCode" min-width="100" />
+          <el-table-column v-if="reverseColumns[6].visible" :label="$t('fields.quantity')" align="center" width="120">
             <template #default="scope">
               {{ formatQtyWithUnit(scope.row.quantity, scope.row.unit) }}
             </template>
@@ -150,11 +150,11 @@
           <el-table-column v-if="reverseColumns[7].visible" label="进出" align="center" width="110">
             <template #default="scope">
               <el-tag v-if="scope.row.hasPair" size="small" type="warning">出+入</el-tag>
-              <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">出库</el-tag>
-              <el-tag v-else size="small" type="success">入库</el-tag>
+              <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">{{ $t('pages.outbound') }}</el-tag>
+              <el-tag v-else size="small" type="success">{{ $t('pages.inbound') }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="80" align="center" fixed="right">
+          <el-table-column :label="$t('common.operations')" width="80" align="center" fixed="right">
             <template #default="scope">
               <el-button type="danger" link icon="Delete" @click.stop="removeFromReverseList(scope.$index)"></el-button>
             </template>

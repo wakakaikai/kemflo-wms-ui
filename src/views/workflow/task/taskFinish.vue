@@ -9,18 +9,18 @@
                 <el-button type="primary" @click="openUserSelect">选择申请人</el-button>
               </el-badge>
             </el-form-item>
-            <el-form-item label="任务名称" prop="nodeName">
-              <el-input v-model="queryParams.nodeName" placeholder="请输入任务名称" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.taskName')" prop="nodeName">
+              <el-input v-model="queryParams.nodeName" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="流程定义名称" label-width="100" prop="flowName">
-              <el-input v-model="queryParams.flowName" placeholder="请输入流程定义名称" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workflowDefinitionName')" label-width="100" prop="flowName">
+              <el-input v-model="queryParams.flowName" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionName') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="流程定义编码" label-width="100" prop="flowCode">
-              <el-input v-model="queryParams.flowCode" placeholder="请输入流程定义编码" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workflowDefinitionCode')" label-width="100" prop="flowCode">
+              <el-input v-model="queryParams.flowCode" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionCode') })" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -35,25 +35,25 @@
 
       <el-table v-loading="loading" border :data="taskList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column align="center" type="index" label="序号" width="60"></el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" label="业务编码"></el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" label="业务标题"></el-table-column>
-        <el-table-column align="center" prop="flowName" width="120" label="流程定义名称"></el-table-column>
-        <el-table-column align="center" prop="flowCode" width="120" label="流程定义编码"></el-table-column>
-        <el-table-column align="center" prop="categoryName" label="流程分类"></el-table-column>
-        <el-table-column align="center" prop="version" label="版本号" width="90">
+        <el-table-column align="center" type="index" :label="$t('fields.sequenceNumber')" width="60"></el-table-column>
+        <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" :label="$t('pages.businessCode')"></el-table-column>
+        <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" :label="$t('pageLabels.businessTitle')"></el-table-column>
+        <el-table-column align="center" prop="flowName" width="120" :label="$t('fields.workflowDefinitionName')"></el-table-column>
+        <el-table-column align="center" prop="flowCode" width="120" :label="$t('fields.workflowDefinitionCode')"></el-table-column>
+        <el-table-column align="center" prop="categoryName" :label="$t('pages.workflowCategories')"></el-table-column>
+        <el-table-column align="center" prop="version" :label="$t('fields.versionNumber')" width="90">
           <template #default="scope"> v{{ scope.row.version }}.0</template>
         </el-table-column>
-        <el-table-column align="center" prop="nodeName" :show-overflow-tooltip="true" label="任务名称"></el-table-column>
+        <el-table-column align="center" prop="nodeName" :show-overflow-tooltip="true" :label="$t('fields.taskName')"></el-table-column>
         <el-table-column align="center" prop="createByName" :show-overflow-tooltip="true" label="申请人"></el-table-column>
-        <el-table-column align="center" prop="approverName" label="办理人">
+        <el-table-column align="center" prop="approverName" :label="$t('pages.assignee')">
           <template #default="scope">
             <el-tag type="success">
               {{ scope.row.approveName || '无' }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column align="center" label="流程状态" prop="flowStatus" min-width="80">
+        <el-table-column align="center" :label="$t('pages.workflowStatus')" prop="flowStatus" min-width="80">
           <template #default="scope">
             <dict-tag :options="wf_business_status" :value="scope.row.flowStatus"></dict-tag>
           </template>
@@ -63,10 +63,10 @@
             <dict-tag :options="wf_task_status" :value="scope.row.flowTaskStatus"></dict-tag>
           </template>
         </el-table-column>
-        <el-table-column align="center" prop="createTime" label="创建时间" :show-overflow-tooltip="true" width="150"></el-table-column>
-        <el-table-column label="操作" align="center" width="200">
+        <el-table-column align="center" prop="createTime" :label="$t('common.createdAt')" :show-overflow-tooltip="true" width="150"></el-table-column>
+        <el-table-column :label="$t('common.operations')" align="center" width="200">
           <template #default="scope">
-            <el-button type="primary" size="small" icon="View" @click="handleView(scope.row)">查看</el-button>
+            <el-button type="primary" size="small" icon="View" @click="handleView(scope.row)">{{ $t('fields.view') }}</el-button>
           </template>
         </el-table-column>
       </el-table>

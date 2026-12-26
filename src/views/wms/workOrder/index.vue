@@ -4,24 +4,24 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="产品料号" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请输入产品料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.productItemNumber')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.productItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="产品描述" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" placeholder="请输入产品描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.productDescription')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.productDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="计划开工日期" prop="plannedStartDate">
-              <el-date-picker v-model="queryParams.plannedStartDate" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择计划开工日期" />
+            <el-form-item :label="$t('fields.plannedProductionStartDate')" prop="plannedStartDate">
+              <el-date-picker v-model="queryParams.plannedStartDate" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedProductionStartDate') })" />
             </el-form-item>
-            <el-form-item label="计划完工日期" prop="plannedEndDate">
-              <el-date-picker v-model="queryParams.plannedEndDate" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择计划完工日期" />
+            <el-form-item :label="$t('fields.plannedCompletionDate')" prop="plannedEndDate">
+              <el-date-picker v-model="queryParams.plannedEndDate" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedCompletionDate') })" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -32,16 +32,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:workOrder:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['wms:workOrder:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:workOrder:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['wms:workOrder:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:workOrder:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:workOrder:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:workOrder:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:workOrder:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['wms:workOrder:print']" color="#626aef" plain icon="Printer" @click="handlePrintWorkOrderCard" :disabled="single">打印工单卡</el-button>
@@ -52,27 +52,27 @@
 
       <el-table v-loading="loading" :data="workOrderList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" label="工单号" align="left" prop="workOrderNo" fixed="left" min-width="130">
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.workOrderNumber')" align="left" prop="workOrderNo" fixed="left" min-width="130">
           <template #default="scope">
             <router-link :to="'/warehouse/workOrder/detail/' + scope.row.workOrderNo" class="link-type">
               <span>{{ scope.row.workOrderNo }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[1].visible" label="状态" align="center" prop="status">
+        <el-table-column v-if="columns[1].visible" :label="$t('common.status')" align="center" prop="status">
           <template #default="scope">
             <dict-tag :options="wms_work_order_status" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[2].visible" label="产品料号" align="left" prop="item" min-width="150" />
-        <el-table-column v-if="columns[3].visible" label="产品描述" align="left" prop="itemDesc" show-overflow-tooltip min-width="300" />
-        <el-table-column v-if="columns[4].visible" label="计划开工日期" align="center" prop="plannedStartDate" width="180" />
-        <el-table-column v-if="columns[5].visible" label="计划完工日期" align="center" prop="plannedEndDate" width="180" />
-        <el-table-column v-if="columns[6].visible" label="计划数量" align="center" prop="plannedQty" />
+        <el-table-column v-if="columns[2].visible" :label="$t('fields.productItemNumber')" align="left" prop="item" min-width="150" />
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.productDescription')" align="left" prop="itemDesc" show-overflow-tooltip min-width="300" />
+        <el-table-column v-if="columns[4].visible" :label="$t('fields.plannedProductionStartDate')" align="center" prop="plannedStartDate" width="180" />
+        <el-table-column v-if="columns[5].visible" :label="$t('fields.plannedCompletionDate')" align="center" prop="plannedEndDate" width="180" />
+        <el-table-column v-if="columns[6].visible" :label="$t('fields.plannedQuantity')" align="center" prop="plannedQty" />
         <el-table-column v-if="columns[7].visible" label="已交货数量" align="center" prop="deliveredQty" min-width="100" />
-        <el-table-column v-if="columns[8].visible" label="单位" align="center" prop="unit" />
-        <el-table-column v-if="columns[9].visible" label="销售订单号" align="center" prop="salesOrderNo" min-width="120" />
-        <el-table-column v-if="columns[10].visible" label="销售订单项次" align="center" prop="salesOrderItem" min-width="120" />
+        <el-table-column v-if="columns[8].visible" :label="$t('fields.unit')" align="center" prop="unit" />
+        <el-table-column v-if="columns[9].visible" :label="$t('fields.salesOrderNumber')" align="center" prop="salesOrderNo" min-width="120" />
+        <el-table-column v-if="columns[10].visible" :label="$t('fields.salesOrderItem')" align="center" prop="salesOrderItem" min-width="120" />
         <el-table-column v-if="columns[11].visible" label="销售订数量" align="center" prop="salesOrderQty" min-width="120" />
         <el-table-column v-if="columns[12].visible" label="销售订单单位" align="center" prop="salesOrderUnit" min-width="120" />
         <el-table-column v-if="columns[13].visible" label="溯源工单号" align="center" prop="traceOrderNo" min-width="120" />
@@ -96,17 +96,17 @@
             <el-checkbox v-model="scope.row.mantissaOrderFlag" disabled />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[18].visible" label="创建时间" align="center" prop="createTime" />
-        <el-table-column v-if="columns[19].visible" label="创建者" align="center" prop="createByName" />
-        <el-table-column v-if="columns[20].visible" label="更新时间" align="center" prop="updateTime" />
-        <el-table-column v-if="columns[21].visible" label="更新者" align="center" prop="updateByName" />
-        <el-table-column v-if="columns[22].visible" label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column v-if="columns[18].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[19].visible" :label="$t('fields.createdBy')" align="center" prop="createByName" />
+        <el-table-column v-if="columns[20].visible" :label="$t('common.updatedAt')" align="center" prop="updateTime" />
+        <el-table-column v-if="columns[21].visible" :label="$t('fields.updatedBy')" align="center" prop="updateByName" />
+        <el-table-column v-if="columns[22].visible" :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['wms:workOrder:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['wms:workOrder:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -116,28 +116,28 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改工单信息对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="workOrderFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="工单号" prop="workOrderNo">
-          <el-input v-model="form.workOrderNo" placeholder="请输入工单号" />
+        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+          <el-input v-model="form.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item label="产品料号" prop="item">
-          <el-input v-model="form.item" placeholder="请输入产品料号" />
+        <el-form-item :label="$t('fields.productItemNumber')" prop="item">
+          <el-input v-model="form.item" :placeholder="$t('common.enter', { field: $t('fields.productItemNumber') })" />
         </el-form-item>
-        <el-form-item label="产品描述" prop="itemDesc">
-          <el-input v-model="form.itemDesc" placeholder="请输入产品描述" />
+        <el-form-item :label="$t('fields.productDescription')" prop="itemDesc">
+          <el-input v-model="form.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.productDescription') })" />
         </el-form-item>
-        <el-form-item label="入库检" prop="receiptInspectionFlag">
+        <el-form-item :label="$t('pageLabels.receivingInspection')" prop="receiptInspectionFlag">
           <el-switch v-model="form.receiptInspectionFlag" inline-prompt active-text="是" inactive-text="否" />
         </el-form-item>
-        <el-form-item label="计划开工日期" prop="plannedStartDate">
-          <el-date-picker v-model="form.plannedStartDate" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择计划开工日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.plannedProductionStartDate')" prop="plannedStartDate">
+          <el-date-picker v-model="form.plannedStartDate" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedProductionStartDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="计划完工日期" prop="plannedEndDate">
-          <el-date-picker v-model="form.plannedEndDate" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择计划完工日期"> </el-date-picker>
+        <el-form-item :label="$t('fields.plannedCompletionDate')" prop="plannedEndDate">
+          <el-date-picker v-model="form.plannedEndDate" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedCompletionDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="计划数量" prop="plannedQty">
-          <el-input v-model="form.plannedQty" placeholder="请输入计划数量" />
+        <el-form-item :label="$t('fields.plannedQuantity')" prop="plannedQty">
+          <el-input v-model="form.plannedQty" :placeholder="$t('common.enter', { field: $t('fields.plannedQuantity') })" />
         </el-form-item>
         <el-form-item label="已交货数量" prop="deliveredQty">
           <el-input v-model="form.deliveredQty" placeholder="请输入已交货数量" />
@@ -153,14 +153,14 @@
         <el-form-item label="尾数工单标识" prop="mantissaOrderFlag">
           <el-switch v-model="form.mantissaOrderFlag" inline-prompt active-text="是" inactive-text="否" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -177,7 +177,7 @@
           </el-form-item>
           <!-- 模式D时显示工序选择列表 -->
           <el-form-item label="选择工序" v-if="currentPrintMode === 'mode4'">
-            <el-input v-model="selectedProcessInfo" readonly placeholder="请选择工序">
+            <el-input v-model="selectedProcessInfo" readonly :placeholder="$t('common.choose', { field: $t('fields.operation') })">
               <template #append>
                 <el-button icon="Search" @click="openWorkOrderProcessDialog" />
               </template>
@@ -205,11 +205,11 @@
             <div class="kanban-body">
               <div class="info-row-multiple-column">
                 <div class="info-column">
-                  <label>工单号码</label>
+                  <label>{{ $t('fields.workOrderNumberField') }}</label>
                   <span>{{ workOrderInfo.workOrderNo }}</span>
                 </div>
                 <div class="info-column" style="position: relative">
-                  <label>客户订单</label>
+                  <label>{{ $t('pageLabels.customerOrder') }}</label>
                   <span>{{ workOrderInfo.salesOrderNo }}</span>
                   <!-- 印章效果的集字和尾字 -->
                   <div class="seal-stamp-container">
@@ -221,18 +221,18 @@
 
               <div class="info-row-multiple-column">
                 <div class="info-column">
-                  <label>工单数量</label>
+                  <label>{{ $t('pageLabels.orderQuantity') }}</label>
                   <span>{{ Number(workOrderInfo.plannedQty) }}&nbsp;{{ workOrderInfo.unit }}</span>
                 </div>
                 <div class="info-column" style="position: relative">
-                  <label>交货日期</label>
+                  <label>{{ $t('fields.deliveryDate') }}</label>
                   <span>{{ parseTime(workOrderInfo.soDeliveryDate, '{y}-{m}-{d}') }}</span>
                 </div>
               </div>
 
               <div class="info-row-multiple-column">
                 <div class="info-column">
-                  <label>产品品号</label>
+                  <label>{{ $t('pages.productNumber') }}</label>
                   <span>{{ workOrderInfo.item }}</span>
                 </div>
                 <div class="info-column">
@@ -242,7 +242,7 @@
               </div>
 
               <div class="info-row">
-                <label class="label">产品描述</label>
+                <label class="label">{{ $t('fields.productDescription') }}</label>
                 <span class="value">{{ workOrderInfo.itemDesc }}</span>
               </div>
 
@@ -254,18 +254,18 @@
                   <span>{{ formatPreviousOrderNo(workOrderInfo.previousOrderNo) }} {{ workOrderInfo.previousWorkCenter }}</span>
                 </div>
                 <div class="info-column">
-                  <label style="font-size: 12px">完工时间</label>
+                  <label style="font-size: 12px">{{ $t('fields.completionTime') }}</label>
                   <span>{{ workOrderInfo.previousEndDate }}</span>
                 </div>
               </div>
 
               <div class="info-row-multiple-column mode4-small-font">
                 <div class="info-column">
-                  <label style="font-size: 12px">下制程</label>
+                  <label style="font-size: 12px">{{ $t('pageLabels.nextProcessLabel') }}</label>
                   <span>{{ formatPreviousOrderNo(workOrderInfo.nextOrderNo) }} {{ workOrderInfo.nextWorkCenter }}</span>
                 </div>
                 <div class="info-column">
-                  <label style="font-size: 12px">预计开工</label>
+                  <label style="font-size: 12px">{{ $t('pages.plannedStart') }}</label>
                   <span>{{ parseTime(workOrderInfo.nextPlannedStartDate) }}</span>
                 </div>
               </div>
@@ -277,11 +277,11 @@
               <table>
                 <thead>
                   <tr>
-                    <th>工序</th>
+                    <th>{{ $t('fields.operation') }}</th>
                     <th colspan="4">标准时产能</th>
-                    <th>预计开工</th>
-                    <th>预计完工</th>
-                    <th>操作员</th>
+                    <th>{{ $t('pages.plannedStart') }}</th>
+                    <th>{{ $t('pageLabels.plannedFinish') }}</th>
+                    <th>{{ $t('pageLabels.operatorLabel') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -297,9 +297,9 @@
                   </tr>
                   <tr>
                     <td>{{ workOrderProcessInfo.workCenter }}</td>
-                    <td colspan="4">数量</td>
-                    <td>实际开工</td>
-                    <td>实际完工</td>
+                    <td colspan="4">{{ $t('fields.quantity') }}</td>
+                    <td>{{ $t('pages.actualStart') }}</td>
+                    <td>{{ $t('pages.actualFinish') }}</td>
                   </tr>
                   <tr>
                     <td class="desc-hidden">{{ workOrderProcessInfo.processShortDesc }}</td>
@@ -333,7 +333,7 @@
             <div class="kanban-body">
               <div class="info-row-multiple-column">
                 <div class="info-column">
-                  <label>工单号码</label>
+                  <label>{{ $t('fields.workOrderNumberField') }}</label>
                   <span>{{ workOrderInfo.workOrderNo }}</span>
                 </div>
                 <div class="info-column">
@@ -350,11 +350,11 @@
                   <template v-for="(process, index) in oneCycleWorkOrderProcessList" :key="index">
                     <thead>
                       <tr>
-                        <th>工序</th>
+                        <th>{{ $t('fields.operation') }}</th>
                         <th colspan="4">标准时产能</th>
-                        <th>预计开工</th>
-                        <th>预计完工</th>
-                        <th>操作员</th>
+                        <th>{{ $t('pages.plannedStart') }}</th>
+                        <th>{{ $t('pageLabels.plannedFinish') }}</th>
+                        <th>{{ $t('pageLabels.operatorLabel') }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -370,9 +370,9 @@
                       </tr>
                       <tr>
                         <td>{{ process.workCenter }}</td>
-                        <td colspan="4">数量</td>
-                        <td>实际开工</td>
-                        <td>实际完工</td>
+                        <td colspan="4">{{ $t('fields.quantity') }}</td>
+                        <td>{{ $t('pages.actualStart') }}</td>
+                        <td>{{ $t('pages.actualFinish') }}</td>
                       </tr>
                       <tr>
                         <td class="desc-hidden">{{ process.processShortDesc }}</td>
@@ -392,7 +392,7 @@
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancelPrint">取 消</el-button>
+          <el-button @click="cancelPrint">{{ $t('common.cancel') }}</el-button>
           <el-button :loading="printLoading" type="primary" @click="handleBatchPrint">确定打印</el-button>
         </div>
       </template>
@@ -404,6 +404,7 @@
 </template>
 
 <script setup name="WorkOrder" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import WorkOrderProcessDialog from '@/views/wms/workOrderProcess/components/workOrderProcessDialog.vue';
 import { listWorkOrder, getWorkOrder, delWorkOrder, addWorkOrder, updateWorkOrder } from '@/api/wms/workOrder';
 import { WorkOrderVO, WorkOrderQuery, WorkOrderForm } from '@/api/wms/workOrder/types';
@@ -481,13 +482,13 @@ const data = reactive<PageData<WorkOrderForm, WorkOrderQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    workOrderNo: [{ required: true, message: '工单号不能为空', trigger: 'blur' }],
-    item: [{ required: true, message: '产品料号不能为空', trigger: 'blur' }],
-    itemDesc: [{ required: true, message: '产品描述不能为空', trigger: 'blur' }],
-    plannedStartDate: [{ required: true, message: '计划开工日期不能为空', trigger: 'blur' }],
-    plannedEndDate: [{ required: true, message: '计划完工日期不能为空', trigger: 'blur' }],
-    plannedQty: [{ required: true, message: '计划数量不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    workOrderNo: [{ required: true, message: requiredFieldMessage('workOrderNumber'), trigger: 'blur' }],
+    item: [{ required: true, message: requiredFieldMessage('productItemNumber'), trigger: 'blur' }],
+    itemDesc: [{ required: true, message: requiredFieldMessage('productDescription'), trigger: 'blur' }],
+    plannedStartDate: [{ required: true, message: requiredFieldMessage('plannedProductionStartDate'), trigger: 'blur' }],
+    plannedEndDate: [{ required: true, message: requiredFieldMessage('plannedCompletionDate'), trigger: 'blur' }],
+    plannedQty: [{ required: true, message: requiredFieldMessage('plannedQuantity'), trigger: 'blur' }]
   }
 });
 
@@ -596,7 +597,7 @@ const submitForm = () => {
       } else {
         await addWorkOrder(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -606,9 +607,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: WorkOrderVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除工单信息编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('workOrderInformation', _ids)).finally(() => (loading.value = false));
   await delWorkOrder(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 
@@ -819,7 +820,7 @@ const updatePreviewTemplate = () => {
 // 打印方法
 const handlePrintWorkOrderCard = async () => {
   if (selectedRecords.value.length === 0) {
-    proxy?.$modal.msgWarning('请至少选择一条记录进行打印');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAtLeastOneRecordToPrint'));
     return;
   }
 
@@ -829,8 +830,8 @@ const handlePrintWorkOrderCard = async () => {
     const orderNos = crtdOrders.map((order) => order.workOrderNo).join('、');
     try {
       await ElMessageBox.confirm(`选中的 <span style="color: #f56c6c; font-weight: bold;">工单 ${orderNos}未核发</span>，是否确认继续打印工单卡？`, '警告', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
+        confirmButtonText: translateMessage('common.confirm'),
+        cancelButtonText: translateMessage('common.cancel'),
         type: 'warning',
         dangerouslyUseHTMLString: true
       });
@@ -901,13 +902,13 @@ const saveBatchPrintLog = async (processList = []) => {
 // 批量打印处理
 const handleBatchPrint = async () => {
   if (selectedRecords.value.length === 0) {
-    proxy?.$modal.msgWarning('没有可打印的记录');
+    proxy?.$modal.msgWarning(translateMessage('feedback.noRecordsToPrint'));
     return;
   }
 
   // 检查模式D是否选择了工序
   if (currentPrintMode.value === 'mode4' && !selectedProcessInfo.value) {
-    proxy?.$modal.msgWarning('请选择要打印的工序');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectOperationToPrint'));
     return;
   }
 
@@ -1197,7 +1198,7 @@ const handleBatchPrint = async () => {
     }
   } catch (error) {
     console.error('打印失败:', error);
-    proxy?.$modal.msgError('打印失败，请重试');
+    proxy?.$modal.msgError(translateMessage('feedback.printingFailedRetry'));
   } finally {
     printLoading.value = false;
     printDialog.visible = false;
@@ -1213,7 +1214,7 @@ const openWorkOrderProcessDialog = () => {
   selectedProcessList.value = [];
   selectedProcessInfo.value = '';
   if (!selectedRecords.value[0]?.workOrderNo) {
-    proxy?.$modal.msgWarning('请先选择一条工单记录');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAWorkOrderRecord'));
     return;
   }
   workOrderProcessDialogRef.value?.openDialog();

@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="销售订单号" prop="salesOrderNo">
-              <el-input v-model="queryParams.salesOrderNo" placeholder="请输入销售订单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
+              <el-input v-model="queryParams.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="订单项次" prop="salesItemNo">
-              <el-input v-model="queryParams.salesItemNo" placeholder="请输入销售订单项次" clearable @keyup.enter="handleQuery" />
+              <el-input v-model="queryParams.salesItemNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderItem') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:salesOrderDetail:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:salesOrderDetail:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:salesOrderDetail:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:salesOrderDetail:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:salesOrderDetail:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:salesOrderDetail:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:salesOrderDetail:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:salesOrderDetail:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -41,18 +41,18 @@
       <el-table v-loading="loading" :data="salesOrderDetailList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column label="销售订单号" align="center" prop="salesOrderNo" />
-        <el-table-column label="销售订单项次" align="center" prop="salesItemNo" />
-        <el-table-column label="物料号" align="center" prop="materialCode" />
-        <el-table-column label="物料描述" align="center" prop="materialDesc" show-overflow-tooltip />
-        <el-table-column label="订单数量" align="center" prop="orderQuantity" />
-        <el-table-column label="订单单位" align="center" prop="orderUnit" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.salesOrderNumber')" align="center" prop="salesOrderNo" />
+        <el-table-column :label="$t('fields.salesOrderItem')" align="center" prop="salesItemNo" />
+        <el-table-column :label="$t('fields.materialNumber')" align="center" prop="materialCode" />
+        <el-table-column :label="$t('fields.materialDescription')" align="center" prop="materialDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.orderQuantity')" align="center" prop="orderQuantity" />
+        <el-table-column :label="$t('fields.orderUnit')" align="center" prop="orderUnit" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:salesOrderDetail:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:salesOrderDetail:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -62,31 +62,31 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改销售订单明细对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="salesOrderDetailFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="销售订单号" prop="salesOrderNo">
-          <el-input v-model="form.salesOrderNo" placeholder="请输入销售订单号" />
+        <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
+          <el-input v-model="form.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" />
         </el-form-item>
         <el-form-item label="订单项次" prop="salesItemNo">
-          <el-input v-model="form.salesItemNo" placeholder="请输入销售订单项次" />
+          <el-input v-model="form.salesItemNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderItem') })" />
         </el-form-item>
-        <el-form-item label="物料号" prop="materialCode">
-          <el-input v-model="form.materialCode" placeholder="请输入物料号" />
+        <el-form-item :label="$t('fields.materialNumber')" prop="materialCode">
+          <el-input v-model="form.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialNumber') })" />
         </el-form-item>
-        <el-form-item label="物料描述" prop="materialDesc">
-          <el-input v-model="form.materialDesc" placeholder="请输入物料描述" />
+        <el-form-item :label="$t('fields.materialDescription')" prop="materialDesc">
+          <el-input v-model="form.materialDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" />
         </el-form-item>
-        <el-form-item label="订单数量" prop="orderQuantity">
-          <el-input v-model="form.orderQuantity" placeholder="请输入订单数量" />
+        <el-form-item :label="$t('fields.orderQuantity')" prop="orderQuantity">
+          <el-input v-model="form.orderQuantity" :placeholder="$t('common.enter', { field: $t('fields.orderQuantity') })" />
         </el-form-item>
-        <el-form-item label="订单单位" prop="orderUnit">
-          <el-input v-model="form.orderUnit" placeholder="请输入订单单位" />
+        <el-form-item :label="$t('fields.orderUnit')" prop="orderUnit">
+          <el-input v-model="form.orderUnit" :placeholder="$t('common.enter', { field: $t('fields.orderUnit') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -94,6 +94,7 @@
 </template>
 
 <script setup name="SalesOrderDetail" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSalesOrderDetail, getSalesOrderDetail, delSalesOrderDetail, addSalesOrderDetail, updateSalesOrderDetail } from '@/api/wms/salesOrderDetail';
 import { SalesOrderDetailVO, SalesOrderDetailQuery, SalesOrderDetailForm } from '@/api/wms/salesOrderDetail/types';
 
@@ -136,10 +137,10 @@ const data = reactive<PageData<SalesOrderDetailForm, SalesOrderDetailQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    salesOrderNo: [{ required: true, message: '销售订单号不能为空', trigger: 'blur' }],
-    salesItemNo: [{ required: true, message: '销售订单项次不能为空', trigger: 'blur' }],
-    materialCode: [{ required: true, message: '物料号不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    salesOrderNo: [{ required: true, message: requiredFieldMessage('salesOrderNumber'), trigger: 'blur' }],
+    salesItemNo: [{ required: true, message: requiredFieldMessage('salesOrderItem'), trigger: 'blur' }],
+    materialCode: [{ required: true, message: requiredFieldMessage('materialNumber'), trigger: 'blur' }]
   }
 });
 
@@ -212,7 +213,7 @@ const submitForm = () => {
       } else {
         await addSalesOrderDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -222,9 +223,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: SalesOrderDetailVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除销售订单明细编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('salesOrderLine', _ids)).finally(() => (loading.value = false));
   await delSalesOrderDetail(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

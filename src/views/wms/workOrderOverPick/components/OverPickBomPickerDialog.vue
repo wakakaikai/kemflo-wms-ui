@@ -2,21 +2,21 @@
   <el-dialog v-model="visible" :title="`从 BOM 选择物料 - ${workOrder?.workOrderNo || ''}`" width="1080px" destroy-on-close append-to-body>
     <el-alert type="info" :closable="false" show-icon class="picker-tip"> 勾选物料、填写超领数量并选择超领原因后，即可点击「加入超领清单」。 </el-alert>
     <div class="picker-toolbar">
-      <el-input v-model="materialCodeKeyword" placeholder="物料编码" clearable size="small" class="material-filter" />
-      <span class="selection-hint">已选 {{ selectedCurrentRows.length }} / 可加入 {{ readyCount }} / 显示 {{ displayRows.length }} 条</span>
+      <el-input v-model="materialCodeKeyword" :placeholder="$t('fields.materialCode')" clearable size="small" class="material-filter" />
+      <span class="selection-hint">{{ $t('pages.selected') }} {{ selectedCurrentRows.length }} / 可加入 {{ readyCount }} / 显示 {{ displayRows.length }} {{ $t('pages.records') }}</span>
     </div>
     <el-table ref="tableRef" v-loading="loading" :data="displayRows" border stripe size="small" max-height="420" :row-key="resolveRowKey" @selection-change="onSelectionChange">
       <el-table-column type="selection" width="48" :selectable="isRowSelectable" reserve-selection />
-      <el-table-column type="index" label="序号" width="56" />
-      <el-table-column prop="componentMaterial" label="物料编码" width="130" />
-      <el-table-column prop="componentDesc" label="物料描述" min-width="150" show-overflow-tooltip />
+      <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="56" />
+      <el-table-column prop="componentMaterial" :label="$t('fields.materialCode')" width="130" />
+      <el-table-column prop="componentDesc" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
       <el-table-column label="BOM需求" width="100" align="right">
         <template #default="{ row }">{{ formatQty(row.componentQty) }}</template>
       </el-table-column>
-      <el-table-column label="已发料" width="90" align="right">
+      <el-table-column :label="$t('pageLabels.materialsIssued')" width="90" align="right">
         <template #default="{ row }">{{ formatQty(row.issuedQty) }}</template>
       </el-table-column>
-      <el-table-column label="待发" width="90" align="right">
+      <el-table-column :label="$t('pages.pendingIssue')" width="90" align="right">
         <template #default="{ row }">{{ formatQty(row.pendingQty) }}</template>
       </el-table-column>
       <el-table-column label="超领数量" min-width="150">
@@ -24,23 +24,24 @@
           <issue-qty-dual-input :row="row" :max-issue-qty="999999999" @change="(val: number) => onIssueQtyChange(row, val)" @unit-change="(altUnit: string) => onIssueUnitChange(row, altUnit)" />
         </template>
       </el-table-column>
-      <el-table-column label="超领原因" min-width="180">
+      <el-table-column :label="$t('pageLabels.reasonForExcessIssue')" min-width="180">
         <template #default="{ row }">
-          <el-select :model-value="row.moveReasonCode" placeholder="请选择" filterable clearable size="small" class="reason-select" @update:model-value="(val: string | number) => onOverPickReasonChange(row, val)">
+          <el-select :model-value="row.moveReasonCode" :placeholder="$t('common.select')" filterable clearable size="small" class="reason-select" @update:model-value="(val: string | number) => onOverPickReasonChange(row, val)">
             <el-option v-for="dict in overPickReasonOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column prop="unit" label="单位" width="72" align="center" />
+      <el-table-column prop="unit" :label="$t('fields.unit')" width="72" align="center" />
     </el-table>
     <template #footer>
-      <el-button @click="visible = false">取消</el-button>
+      <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
       <el-button type="primary" :disabled="!canConfirm" @click="handleConfirm">加入超领清单</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, nextTick, ref, toRefs, watch } from 'vue';
 import { ElMessage, type TableInstance } from 'element-plus';
 import IssueQtyDualInput from '@/views/wms/allocation/components/IssueQtyDualInput.vue';
@@ -233,7 +234,7 @@ const loadBom = async () => {
 const handleConfirm = () => {
   const lines = selectedCurrentRows.value;
   if (!lines.length) {
-    ElMessage.warning('请勾选物料并填写超领数量、选择超领原因');
+    ElMessage.warning(translateMessage('feedback.selectMaterialExcessQuantityAndReason'));
     return;
   }
   const validationError = validateOverPickLines(lines);

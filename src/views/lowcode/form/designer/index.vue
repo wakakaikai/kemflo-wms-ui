@@ -12,9 +12,9 @@
         <el-button link type="primary" icon="Clock">历史</el-button>
         <el-button link type="primary" icon="MagicStick">AI字段建议</el-button>
         <el-button link type="primary" icon="Operation" @click="quickLayoutVisible = true">快速布局</el-button>
-        <el-button link type="primary" icon="View" @click="previewVisible = true">预览</el-button>
-        <el-button link type="primary" icon="DocumentChecked" :loading="saving" @click="handleSave">保存</el-button>
-        <el-button link type="danger" icon="Close" @click="goBack">关闭</el-button>
+        <el-button link type="primary" icon="View" @click="previewVisible = true">{{ $t('pageLabels.preview') }}</el-button>
+        <el-button link type="primary" icon="DocumentChecked" :loading="saving" @click="handleSave">{{ $t('common.save') }}</el-button>
+        <el-button link type="danger" icon="Close" @click="goBack">{{ $t('common.close') }}</el-button>
       </div>
     </header>
 
@@ -36,6 +36,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
@@ -64,7 +65,7 @@ const previewDeviceClass = computed(() => {
 
 async function loadForm() {
   if (!formId.value) {
-    ElMessage.error('缺少表单 ID');
+    ElMessage.error(translateMessage('feedback.missingFormId'));
     return;
   }
   try {
@@ -73,7 +74,7 @@ async function loadForm() {
     schemaJson.value = res.data.formConfigJson || '';
     designerRef.value?.resetSchema(schemaJson.value);
   } catch {
-    ElMessage.error('加载表单失败，请检查权限或后端服务');
+    ElMessage.error(translateMessage('feedback.cannotLoadFormCheckPermissionsOrServer'));
   }
 }
 
@@ -82,7 +83,7 @@ async function handleSave() {
   saving.value = true;
   try {
     await saveFormDesign({ id: formId.value, formConfigJson: schemaJson.value || JSON.stringify(parseSchema()) });
-    ElMessage.success('保存成功');
+    ElMessage.success(translateMessage('common.saved'));
   } finally {
     saving.value = false;
   }
@@ -90,7 +91,7 @@ async function handleSave() {
 
 function handleQuickLayout(spans: number[]) {
   designerRef.value?.applyQuickLayout(spans);
-  ElMessage.success('已应用快速布局');
+  ElMessage.success(translateMessage('feedback.quickLayoutApplied'));
 }
 
 function goBack() {

@@ -12,8 +12,8 @@
       <el-form ref="queryFormRef" :model="queryParams" :rules="rules" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="10" :md="10" :sm="24" :offset="5">
-            <el-form-item label="工单号码" prop="workOrderNo">
-              <el-input ref="workOrderInputRef" v-model="queryParams.shopOrder" placeholder="请输入工单号码">
+            <el-form-item :label="$t('fields.workOrderNumberField')" prop="workOrderNo">
+              <el-input ref="workOrderInputRef" v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })">
                 <template #append>
                   <el-button icon="Search" @click="openShopOrderDialog" />
                 </template>
@@ -21,10 +21,10 @@
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24" :offset="5">
-            <el-form-item label="待下达数量" prop="releaseQty">
+            <el-form-item :label="$t('fields.pendingReleaseQuantity')" prop="releaseQty">
               <el-input-number
                 v-model="queryParams.releaseQty"
-                placeholder="请输入待下达数量"
+                :placeholder="$t('common.enter', { field: $t('fields.pendingReleaseQuantity') })"
                 clearable
                 controls-position="right"
                 style="width: 100%"
@@ -34,17 +34,17 @@
           </el-col>
 
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item label="状态" prop="statusDesc">
+            <el-form-item :label="$t('common.status')" prop="statusDesc">
               <span>{{ queryParams.statusDesc }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item label="计划工艺路线" prop="plannedRouter">
+            <el-form-item :label="$t('fields.plannedRouting')" prop="plannedRouter">
               <div class="big-content">{{ queryParams.plannedRouter }}/{{ queryParams.plannedRouterVersion }}</div>
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item label="计划数量" prop="qtyToBuild">
+            <el-form-item :label="$t('fields.plannedQuantity')" prop="qtyToBuild">
               <span>{{ queryParams.qtyToBuild ? parseFloat(queryParams.qtyToBuild) : '' }}</span>
             </el-form-item>
           </el-col>
@@ -56,12 +56,12 @@
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item label="计划物料" prop="plannedItem">
+            <el-form-item :label="$t('fields.plannedMaterial')" prop="plannedItem">
               <span>{{ queryParams.plannedItem }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="14" :md="14" :sm="24">
-            <el-form-item label="物料描述" prop="itemDesc">
+            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
               <span>{{ queryParams.itemDesc }}</span>
             </el-form-item>
           </el-col>
@@ -78,8 +78,8 @@
         </el-row>
       </el-form>
       <template #footer>
-        <el-button @click="closeDialog">取 消</el-button>
-        <el-button type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="closeDialog">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
 
@@ -89,6 +89,7 @@
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage } from '@/utils/i18n';
 import { listShopOrder } from '@/api/mes/shopOrder';
 import { ShopOrderVO, ShopOrderQuery, ShopOrderForm, SfcPreviewVO } from '@/api/mes/shopOrder/types';
 import useDialog from '@/hooks/useDialog';
@@ -171,7 +172,7 @@ const data = reactive<PageData<ShopOrderForm, ShopOrderQuery>>({
     params: {}
   },
   rules: {
-    releaseQty: [{ required: true, message: '待下达数量不能为空', trigger: 'blur' }]
+    releaseQty: [{ required: true, message: requiredFieldMessage('pendingReleaseQuantity'), trigger: 'blur' }]
   }
 });
 

@@ -11,14 +11,14 @@
             <el-button :type="isConnected ? 'success' : 'info'" size="small" @click="handleConnect" :loading="connecting">
               {{ isConnected ? '关闭串口' : '打开串口' }}
             </el-button>
-            <el-button type="info" size="small" @click="clearHistoryData"> 清空历史 </el-button>
+            <el-button type="info" size="small" @click="clearHistoryData"> {{ $t('pages.clearHistory') }} </el-button>
           </div>
         </div>
       </template>
 
       <el-table :data="paginatedHistoryData" style="width: 100%" size="small">
-        <el-table-column prop="timestamp" label="时间" />
-        <el-table-column label="类型">
+        <el-table-column prop="timestamp" :label="$t('fields.time')" />
+        <el-table-column :label="$t('fields.type')">
           <template #default="scope">
             <el-tag :type="scope.row.type === 'send' ? 'primary' : 'success'">
               {{ scope.row.type === 'send' ? '发送' : '接收' }}
@@ -50,6 +50,7 @@
 </template>
 
 <script lang="ts" setup>
+import { translateMessage } from '@/utils/i18n';
 import { ElMessage } from 'element-plus';
 import { ShopOrderForm, ShopOrderQuery, ShopOrderVO } from '@/api/mes/shopOrder/types';
 import type { OperationObj, ResourceObj } from '@/components/common-type';
@@ -180,7 +181,7 @@ onMounted(() => {
 
   // 检查浏览器是否支持Web Serial API
   if (!('serial' in navigator)) {
-    ElMessage.error('当前浏览器不支持Web Serial API，请使用Chrome 89+或Edge 89+浏览器');
+    ElMessage.error(translateMessage('feedback.webSerialApiUnavailableUseChrome89Or'));
   }
 
   // 监听连接状态变化
@@ -208,7 +209,7 @@ onBeforeUnmount(async () => {
 
 // 处理串口连接事件
 const handleSerialConnect = (event: Event) => {
-  ElMessage.success('检测到串口设备连接');
+  ElMessage.success(translateMessage('feedback.serialDeviceDetected'));
   refreshSerialPortVoList();
 };
 
@@ -216,7 +217,7 @@ const handleSerialConnect = (event: Event) => {
 const handleSerialDisconnect = (event: Event) => {
   if (isConnected.value) {
     disconnect();
-    ElMessage.warning('串口设备已断开');
+    ElMessage.warning(translateMessage('feedback.serialDeviceDisconnected'));
   }
 };
 
@@ -225,10 +226,10 @@ const refreshSerialPortVoList = async () => {
   try {
     // Web Serial API不提供列出所有可用端口的功能
     // 用户需要通过requestPort手动选择
-    ElMessage.info('请点击"打开串口"按钮选择串口设备');
+    ElMessage.info(translateMessage('feedback.clickOpenSerialPortToSelectADevice'));
     serialPortVoList.value = []; // 清空列表
   } catch (error) {
-    ElMessage.error('获取串口列表失败');
+    ElMessage.error(translateMessage('feedback.cannotListSerialPorts'));
   }
 };
 
@@ -287,10 +288,10 @@ const connect = async () => {
 
     // 启动数据读取
     readSerialData();
-    ElMessage.success('串口连接成功');
+    ElMessage.success(translateMessage('feedback.serialPortConnected'));
   } catch (error: any) {
     if (error.name === 'NotFoundError') {
-      ElMessage.warning('未选择串口设备');
+      ElMessage.warning(translateMessage('feedback.noSerialDeviceSelected'));
     } else {
       ElMessage.error('串口连接失败: ' + (error.message || error));
     }
@@ -461,7 +462,7 @@ const disconnect = async () => {
     serialPort.value = null;
     dataBuffer = []; // 清空数据缓冲区
 
-    ElMessage.info('串口已断开');
+    ElMessage.info(translateMessage('feedback.serialPortDisconnected'));
   } catch (error: any) {
     ElMessage.error('断开串口失败: ' + (error.message || error));
   }
@@ -476,7 +477,7 @@ const clearReceivedData = () => {
 // 保存接收数据到文件
 const saveReceivedData = () => {
   if (!receivedText.value) {
-    ElMessage.warning('没有可保存的数据');
+    ElMessage.warning(translateMessage('feedback.nothingToSave'));
     return;
   }
 
@@ -490,7 +491,7 @@ const saveReceivedData = () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  ElMessage.success('数据保存成功');
+  ElMessage.success(translateMessage('feedback.dataSaved'));
 };
 
 // 计算分页后的数据

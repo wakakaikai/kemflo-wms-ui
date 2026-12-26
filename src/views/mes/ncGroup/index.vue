@@ -4,12 +4,12 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="不合格组" prop="ncGroup"><el-input v-model="queryParams.ncGroup" placeholder="请输入不合格组" clearable @keyup.enter="handleQuery" /></el-form-item>
-            <el-form-item label="描述" prop="description"><el-input v-model="queryParams.description" placeholder="请输入描述" clearable @keyup.enter="handleQuery" /></el-form-item>
+            <el-form-item :label="$t('fields.nonconformanceGroup')" prop="ncGroup"><el-input v-model="queryParams.ncGroup" :placeholder="$t('common.enter', { field: $t('fields.nonconformanceGroup') })" clearable @keyup.enter="handleQuery" /></el-form-item>
+            <el-form-item :label="$t('fields.description')" prop="description"><el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" /></el-form-item>
             <el-form-item label="对所有工序有效" prop="validAtAllOperations">
-              <el-select v-model="queryParams.validAtAllOperations" placeholder="请选择" clearable style="width: 150px"> <el-option label="是" value="true" /><el-option label="否" value="false" /> </el-select>
+              <el-select v-model="queryParams.validAtAllOperations" :placeholder="$t('common.select')" clearable style="width: 150px"> <el-option :label="$t('pages.yes')" value="true" /><el-option :label="$t('pages.no')" value="false" /> </el-select>
             </el-form-item>
-            <el-form-item><el-button type="primary" icon="Search" @click="handleQuery">查询</el-button><el-button icon="Refresh" @click="resetQuery">重置</el-button></el-form-item>
+            <el-form-item><el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button><el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button></el-form-item>
           </el-form>
         </el-card>
       </div>
@@ -17,32 +17,32 @@
     <el-card shadow="never">
       <template #header>
         <el-row :gutter="10">
-          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button></el-col>
-          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:edit']" type="success" plain icon="Edit" :disabled="ids.length !== 1" @click="handleUpdate()">编辑</el-button></el-col>
-          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:remove']" type="danger" plain icon="Delete" :disabled="!ids.length || deleting" :loading="deleting" @click="handleDelete()">删除</el-button></el-col>
-          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button></el-col>
+          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button></el-col>
+          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:edit']" type="success" plain icon="Edit" :disabled="ids.length !== 1" @click="handleUpdate()">{{ $t('fields.edit') }}</el-button></el-col>
+          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:remove']" type="danger" plain icon="Delete" :disabled="!ids.length || deleting" :loading="deleting" @click="handleDelete()">{{ $t('common.delete') }}</el-button></el-col>
+          <el-col :span="1.5"><el-button v-hasPermi="['mes:group:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button></el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
       </template>
       <el-table v-loading="loading" :data="groups" border highlight-current-row @selection-change="handleSelectionChange" @row-dblclick="handleUpdate">
         <el-table-column type="selection" width="54" align="center" />
-        <el-table-column label="序号" width="70" align="center"
+        <el-table-column :label="$t('fields.sequenceNumber')" width="70" align="center"
           ><template #default="scope">{{ (queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1 }}</template></el-table-column
         >
-        <el-table-column label="不合格组" prop="ncGroup" min-width="160" show-overflow-tooltip />
-        <el-table-column label="描述" prop="description" min-width="200" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.nonconformanceGroup')" prop="ncGroup" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.description')" prop="description" min-width="200" show-overflow-tooltip />
         <el-table-column label="对所有工序有效" width="150" align="center"
           ><template #default="{ row }"
             ><el-tag :type="row.validAtAllOperations === 'true' ? 'success' : 'info'">{{ row.validAtAllOperations === 'true' ? '是' : '否' }}</el-tag></template
           ></el-table-column
         >
-        <el-table-column label="筛选优先级" prop="priority" width="120" align="center" />
-        <el-table-column label="备注" prop="remark" min-width="180" show-overflow-tooltip />
-        <el-table-column label="创建人" prop="creator" width="110" align="center" />
-        <el-table-column label="创建时间" prop="createTime" width="165" align="center" />
-        <el-table-column label="修改人" prop="updater" width="110" align="center" />
-        <el-table-column label="修改时间" prop="modifyTime" width="165" align="center" />
-        <el-table-column label="操作" fixed="right" width="110" align="center">
+        <el-table-column :label="$t('fields.filterPriority')" prop="priority" width="120" align="center" />
+        <el-table-column :label="$t('common.remark')" prop="remark" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.createdByAlt')" prop="creator" width="110" align="center" />
+        <el-table-column :label="$t('common.createdAt')" prop="createTime" width="165" align="center" />
+        <el-table-column :label="$t('pages.updatedBy')" prop="updater" width="110" align="center" />
+        <el-table-column :label="$t('pages.updatedAt')" prop="modifyTime" width="165" align="center" />
+        <el-table-column :label="$t('common.operations')" fixed="right" width="110" align="center">
           <template #default="{ row }"><el-button v-hasPermi="['mes:group:edit']" link type="primary" icon="Edit" @click="handleUpdate(row)" /><el-button v-hasPermi="['mes:group:remove']" link type="danger" icon="Delete" :disabled="deleting" @click="handleDelete(row)" /></template>
         </el-table-column>
       </el-table>
@@ -52,6 +52,7 @@
 </template>
 
 <script setup name="NcGroup" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { delNcGroup, listNcGroup } from '@/api/mes/ncGroup';
 import type { NcGroupQuery, NcGroupVO } from '@/api/mes/ncGroup/types';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -99,9 +100,9 @@ const handleDelete = async (row?: NcGroupVO) => {
   if (!selected.length) return;
   deleting.value = true;
   try {
-    await proxy?.$modal.confirm('确认删除选中的不合格组及其成员关联？不合格代码本身不会删除。');
+    await proxy?.$modal.confirm(translateMessage('feedback.deleteSelectedGroupsAndMembershipsTheCodesWill'));
     await delNcGroup(selected);
-    proxy?.$modal.msgSuccess('删除成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
     if (selected.length === groups.value.length && queryParams.pageNum > 1) queryParams.pageNum--;
     await getList();
   } catch {

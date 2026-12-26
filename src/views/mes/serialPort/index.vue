@@ -17,7 +17,7 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-form-item label="串口端口">
-              <el-select v-model="form.portName" placeholder="请选择串口" :disabled="isConnected" @click="refreshSerialPortVoList">
+              <el-select v-model="form.portName" :placeholder="$t('feedback.selectSerialPort')" :disabled="isConnected" @click="refreshSerialPortVoList">
                 <el-option v-for="port in serialPortVoList" :key="port.portName" :label="port.portName + ' ' + port.portDesc" :value="port.portName" />
               </el-select>
             </el-form-item>
@@ -45,7 +45,7 @@
               </div>
             </template>
 
-            <el-input v-model="sendText" type="textarea" :rows="5" placeholder="请输入要发送的数据" resize="none" />
+            <el-input v-model="sendText" type="textarea" :rows="5" :placeholder="$t('feedback.enterDataToSend')" resize="none" />
 
             <div class="send-options">
               <el-checkbox v-model="sendOptions.autoClear">发送后自动清空</el-checkbox>
@@ -61,8 +61,8 @@
               <div class="card-header">
                 <span>接收数据</span>
                 <div>
-                  <el-button type="info" size="small" @click="clearReceivedData"> 清空 </el-button>
-                  <el-button type="success" size="small" @click="saveReceivedData"> 保存 </el-button>
+                  <el-button type="info" size="small" @click="clearReceivedData"> {{ $t('fields.clear') }} </el-button>
+                  <el-button type="success" size="small" @click="saveReceivedData"> {{ $t('common.save') }}</el-button>
                 </div>
               </div>
             </template>
@@ -71,7 +71,7 @@
 
             <div class="receive-info">
               <span>已接收: {{ receivedBytes }} 字节</span>
-              <el-checkbox v-model="receiveOptions.autoScroll">自动滚动</el-checkbox>
+              <el-checkbox v-model="receiveOptions.autoScroll">{{ $t('pageLabels.autoScroll') }}</el-checkbox>
             </div>
           </el-card>
         </el-col>
@@ -81,6 +81,7 @@
 </template>
 
 <script lang="ts" setup>
+import { translateMessage } from '@/utils/i18n';
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { serialPortApi } from '@/api/mes/serialPort';
@@ -183,7 +184,7 @@ const refreshSerialPortVoList = async () => {
     const response = await serialPortApi.getAvailablePorts();
     serialPortVoList.value = response.data;
   } catch (error) {
-    ElMessage.error('获取串口列表失败');
+    ElMessage.error(translateMessage('feedback.cannotListSerialPorts'));
   }
 };
 
@@ -200,7 +201,7 @@ const messages = ref<any[]>([]);
 // 连接串口
 const connect = async () => {
   if (!form.value.portName) {
-    ElMessage.warning('请选择串口');
+    ElMessage.warning(translateMessage('feedback.selectSerialPort'));
     return;
   }
 
@@ -213,9 +214,9 @@ const connect = async () => {
     messages.value = noticeStore.state.notices;
     console.log(noticeStore.state.notices);
 
-    ElMessage.success('串口连接成功');
+    ElMessage.success(translateMessage('feedback.serialPortConnected'));
   } catch (error) {
-    ElMessage.error('串口连接失败');
+    ElMessage.error(translateMessage('feedback.serialConnectionFailed'));
   } finally {
     connecting.value = false;
   }
@@ -226,16 +227,16 @@ const disconnect = async () => {
   try {
     await serialPortApi.closePort();
     isConnected.value = false;
-    ElMessage.info('串口已断开');
+    ElMessage.info(translateMessage('feedback.serialPortDisconnected'));
   } catch (error) {
-    ElMessage.error('断开串口失败');
+    ElMessage.error(translateMessage('feedback.cannotDisconnectSerialPort'));
   }
 };
 
 // 发送数据
 const sendData = async () => {
   if (!sendText.value.trim()) {
-    ElMessage.warning('请输入要发送的数据');
+    ElMessage.warning(translateMessage('feedback.enterDataToSend'));
     return;
   }
 
@@ -252,13 +253,13 @@ const sendData = async () => {
       await serialPortApi.sendText({ sendContent: dataToSend });
     }
 
-    ElMessage.success('数据发送成功');
+    ElMessage.success(translateMessage('feedback.dataSent'));
 
     if (sendOptions.value.autoClear) {
       sendText.value = '';
     }
   } catch (error) {
-    ElMessage.error('数据发送失败');
+    ElMessage.error(translateMessage('feedback.dataTransmissionFailed'));
   }
 };
 
@@ -273,7 +274,7 @@ const clearReceivedData = () => {
 // 保存接收数据到文件
 const saveReceivedData = () => {
   if (!receivedText.value) {
-    ElMessage.warning('没有可保存的数据');
+    ElMessage.warning(translateMessage('feedback.nothingToSave'));
     return;
   }
 
@@ -287,7 +288,7 @@ const saveReceivedData = () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  ElMessage.success('数据保存成功');
+  ElMessage.success(translateMessage('feedback.dataSaved'));
 };
 </script>
 

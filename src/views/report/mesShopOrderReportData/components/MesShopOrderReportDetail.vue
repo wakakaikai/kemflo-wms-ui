@@ -2,7 +2,7 @@
   <div class="mes-shop-order-report-detail">
     <el-page-header icon="ArrowLeft" @back="emit('back')">
       <template #content>
-        <span class="detail-title">工单号 {{ shopOrder || '—' }}</span>
+        <span class="detail-title">{{ $t('fields.workOrderNumber') }} {{ shopOrder || '—' }}</span>
         <span class="detail-meta">报工ID：{{ reportId }}</span>
         <span v-if="workCenter" class="detail-meta">工作中心：{{ workCenter }}</span>
       </template>
@@ -14,18 +14,18 @@
           <span>员工上线明细</span>
           <el-badge v-if="employeeList.length" :value="employeeList.length" :max="999" class="tab-badge" />
         </template>
-        <el-table v-loading="loading" :data="employeeList" border fit height="calc(100vh - 280px)" empty-text="暂无数据">
-          <el-table-column label="员工工号" align="center" prop="employeeId" min-width="120" />
-          <el-table-column label="员工姓名" align="center" prop="employeeName" min-width="120" />
-          <el-table-column label="上线时间" align="center" prop="onLineTime" min-width="170">
+        <el-table v-loading="loading" :data="employeeList" border fit height="calc(100vh - 280px)" :empty-text="$t('pages.noData')">
+          <el-table-column :label="$t('fields.employeeNumberAlt')" align="center" prop="employeeId" min-width="120" />
+          <el-table-column :label="$t('fields.employeeName')" align="center" prop="employeeName" min-width="120" />
+          <el-table-column :label="$t('fields.clockInTime')" align="center" prop="onLineTime" min-width="170">
             <template #default="scope">{{ parseTime(scope.row.onLineTime) }}</template>
           </el-table-column>
-          <el-table-column label="下线时间" align="center" prop="offLineTime" min-width="170">
+          <el-table-column :label="$t('fields.clockOutTime')" align="center" prop="offLineTime" min-width="170">
             <template #default="scope">{{ parseTime(scope.row.offLineTime) }}</template>
           </el-table-column>
-          <el-table-column label="出勤时长" align="right" prop="duration" min-width="120" />
-          <el-table-column label="有效时长" align="right" prop="effectiveDuration" min-width="120" />
-          <el-table-column label="操作时长" align="right" prop="operationDuration" min-width="120" />
+          <el-table-column :label="$t('fields.attendanceDuration')" align="right" prop="duration" min-width="120" />
+          <el-table-column :label="$t('fields.validityPeriod')" align="right" prop="effectiveDuration" min-width="120" />
+          <el-table-column :label="$t('fields.operationDuration')" align="right" prop="operationDuration" min-width="120" />
         </el-table>
       </el-tab-pane>
 
@@ -34,20 +34,20 @@
           <span>报工异常明细</span>
           <el-badge v-if="abnormalList.length" :value="abnormalList.length" :max="999" class="tab-badge" />
         </template>
-        <el-table v-loading="loading" :data="abnormalList" border fit height="calc(100vh - 280px)" empty-text="暂无数据">
+        <el-table v-loading="loading" :data="abnormalList" border fit height="calc(100vh - 280px)" :empty-text="$t('pages.noData')">
           <el-table-column label="停机开始" align="center" prop="shutdownStartTime" min-width="170">
             <template #default="scope">{{ parseTime(scope.row.shutdownStartTime) }}</template>
           </el-table-column>
           <el-table-column label="停机结束" align="center" prop="shutdownEndTime" min-width="170">
             <template #default="scope">{{ parseTime(scope.row.shutdownEndTime) }}</template>
           </el-table-column>
-          <el-table-column label="停机原因" align="center" prop="shutdownReason" min-width="120">
+          <el-table-column :label="$t('pages.downtimeReason')" align="center" prop="shutdownReason" min-width="120">
             <template #default="scope">
               <dict-tag :options="mes_shutdown_reason" :value="scope.row.shutdownReason" />
             </template>
           </el-table-column>
-          <el-table-column label="停机时长" align="right" prop="shutdownDuration" min-width="120" />
-          <el-table-column label="有效停机时长" align="right" prop="effectiveShutdownDuration" min-width="120" />
+          <el-table-column :label="$t('pageLabels.downtime')" align="right" prop="shutdownDuration" min-width="120" />
+          <el-table-column :label="$t('pageLabels.netDowntime')" align="right" prop="effectiveShutdownDuration" min-width="120" />
         </el-table>
       </el-tab-pane>
     </el-tabs>

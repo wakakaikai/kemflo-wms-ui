@@ -4,17 +4,17 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="工作中心" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" placeholder="请输入工作中心" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工位" prop="workStation">
-              <el-input v-model="queryParams.workStation" placeholder="请输入工位" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workstationField')" prop="workStation">
+              <el-input v-model="queryParams.workStation" :placeholder="$t('common.enter', { field: $t('fields.workstationField') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="消息标题" prop="title">
-              <el-input v-model="queryParams.title" placeholder="请输入消息标题" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.messageTitle')" prop="title">
+              <el-input v-model="queryParams.title" :placeholder="$t('common.enter', { field: $t('fields.messageTitle') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="确认状态" prop="status">
-              <el-select v-model="queryParams.status" placeholder="请选择确认状态" clearable filterable>
+            <el-form-item :label="$t('pageLabels.confirmationStatus')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('pageLabels.confirmationStatus') })" clearable filterable>
                 <el-option label="已发送" value="1" />
                 <el-option label="已确认" value="2" />
               </el-select>
@@ -26,14 +26,14 @@
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 range-separator="-"
-                start-placeholder="请选择开始日期"
-                end-placeholder="请选择结束日期"
+                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
+                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -44,16 +44,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:message:add']">新增 </el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:message:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:message:edit']">修改 </el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:message:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:message:remove']">删除 </el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:message:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:message:export']"> 导出 </el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:message:export']"> {{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -61,22 +61,22 @@
 
       <el-table v-loading="loading" :data="messageList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="工作中心" align="center" prop="workCenter" />
-        <el-table-column prop="workStation" align="left" label="工作岗位">
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column prop="workStation" align="left" :label="$t('fields.workstation')">
           <template #default="{ row }">
             <span v-if="row.workStation || row.workStationDesc"> {{ row.workStation }}（{{ row.workStationDesc }}） </span>
           </template>
         </el-table-column>
-        <el-table-column label="消息标题" align="center" prop="title" />
-        <el-table-column label="消息内容" align="center" prop="content" />
-        <el-table-column prop="priority" label="优先级" sortable :sort-method="prioritySort">
+        <el-table-column :label="$t('fields.messageTitle')" align="center" prop="title" />
+        <el-table-column :label="$t('fields.messageContent')" align="center" prop="content" />
+        <el-table-column prop="priority" :label="$t('fields.priority')" sortable :sort-method="prioritySort">
           <template #default="{ row }">
             <el-tag :type="getPriorityTagType(row.priority as MessagePriority)">
               {{ getPriorityName(row.priority) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="确认状态" align="center" prop="messageStatus" sortable :sort-method="statusSort">
+        <el-table-column :label="$t('pageLabels.confirmationStatus')" align="center" prop="messageStatus" sortable :sort-method="statusSort">
           <template #default="{ row }">
             <dict-tag :options="mes_message_status" :value="row.status" />
           </template>
@@ -86,13 +86,13 @@
         <el-table-column label="响应确认人" align="center" prop="confirmUserName" />
         <el-table-column label="响应时间" align="center" prop="confirmTime" sortable />
         <el-table-column label="响应时长（分）" align="center" prop="confirmDurationTime" sortable :sort-method="durationSort" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:message:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:message:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -102,31 +102,31 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改消息主表对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="70%" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="70%" append-to-body>
       <el-form ref="messageFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="工作中心" prop="workCenter">
-          <el-input v-model="form.workCenter" placeholder="请输入工作中心" />
+        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
         </el-form-item>
-        <el-form-item label="工位" prop="workStation">
-          <el-input v-model="form.workStation" placeholder="请输入工位" />
+        <el-form-item :label="$t('fields.workstationField')" prop="workStation">
+          <el-input v-model="form.workStation" :placeholder="$t('common.enter', { field: $t('fields.workstationField') })" />
         </el-form-item>
-        <el-form-item label="消息标题" prop="title">
-          <el-input v-model="form.title" placeholder="请输入消息标题" />
+        <el-form-item :label="$t('fields.messageTitle')" prop="title">
+          <el-input v-model="form.title" :placeholder="$t('common.enter', { field: $t('fields.messageTitle') })" />
         </el-form-item>
-        <el-form-item label="消息内容">
+        <el-form-item :label="$t('fields.messageContent')">
           <editor v-model="form.content" :min-height="192" />
         </el-form-item>
-        <el-form-item label="优先级" prop="priority">
-          <el-input v-model="form.priority" placeholder="请输入优先级0-9，数字越大优先级越高" />
+        <el-form-item :label="$t('fields.priority')" prop="priority">
+          <el-input v-model="form.priority" :placeholder="$t('common.enter', { field: $t('fields.priority09HigherIs') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -134,6 +134,7 @@
 </template>
 
 <script setup name="Message" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listMessage, getMessage, delMessage, addMessage, updateMessage } from '@/api/mes/message';
 import { MessageVO, MessageQuery, MessageForm } from '@/api/mes/message/types';
 import { parseTime } from '@/utils/ruoyi';
@@ -191,20 +192,20 @@ const data = reactive<PageData<MessageForm, MessageQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '消息唯一ID不能为空', trigger: 'blur' }],
-    workCenter: [{ required: true, message: '工作中心不能为空', trigger: 'blur' }],
-    workStation: [{ required: true, message: '工位不能为空', trigger: 'blur' }],
-    title: [{ required: true, message: '消息标题不能为空', trigger: 'blur' }],
-    content: [{ required: true, message: '消息内容不能为空', trigger: 'blur' }],
+    id: [{ required: true, message: requiredFieldMessage('uniqueMessageId'), trigger: 'blur' }],
+    workCenter: [{ required: true, message: requiredFieldMessage('workCenter'), trigger: 'blur' }],
+    workStation: [{ required: true, message: requiredFieldMessage('workstationField'), trigger: 'blur' }],
+    title: [{ required: true, message: requiredFieldMessage('messageTitle'), trigger: 'blur' }],
+    content: [{ required: true, message: requiredFieldMessage('messageContent'), trigger: 'blur' }],
     messageType: [
       {
         required: true,
-        message: '消息类型：1-异常呼叫通知,2-警报,3-私信,4-任务,5-系统不能为空',
+        message: requiredFieldMessage('messageType1Call2'),
         trigger: 'change'
       }
     ],
-    priority: [{ required: true, message: '优先级0-9，数字越大优先级越高不能为空', trigger: 'blur' }],
-    status: [{ required: true, message: '消息状态：0-草稿,1-活跃,2-已失效不能为空', trigger: 'change' }]
+    priority: [{ required: true, message: requiredFieldMessage('priority09HigherIs'), trigger: 'blur' }],
+    status: [{ required: true, message: requiredFieldMessage('messageStatus0Draft1'), trigger: 'change' }]
   }
 });
 
@@ -409,7 +410,7 @@ const submitForm = () => {
       } else {
         await addMessage(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -419,9 +420,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: MessageVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除消息主表编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('message', _ids)).finally(() => (loading.value = false));
   await delMessage(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

@@ -62,7 +62,7 @@
       <el-col :span="12">
         <el-form-item>
           <template #label>
-            上级菜单
+            {{ $t('pages.parentMenu') }}
             <el-tooltip content="分配到指定菜单下，例如 系统管理" placement="top">
               <el-icon><question-filled /></el-icon>
             </el-tooltip>
@@ -70,10 +70,10 @@
           <el-tree-select
             v-model="infoForm.parentMenuId"
             :data="menuOptions"
-            :props="{ value: 'menuId', label: 'menuName', children: 'children' } as any"
+            :props="{ value: 'menuId', label: menuTreeLabel, children: 'children' } as any"
             value-key="menuId"
             node-key="menuId"
-            placeholder="选择上级菜单"
+            :placeholder="$t('pages.selectParentMenu')"
             check-strictly
             filterable
             clearable
@@ -95,7 +95,7 @@
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.treeCode" placeholder="请选择">
+            <el-select v-model="infoForm.treeCode" :placeholder="$t('common.select')">
               <el-option
                 v-for="(column, index) in info.columns"
                 :key="index"
@@ -113,7 +113,7 @@
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.treeParentCode" placeholder="请选择">
+            <el-select v-model="infoForm.treeParentCode" :placeholder="$t('common.select')">
               <el-option
                 v-for="(column, index) in infoForm.columns"
                 :key="index"
@@ -131,7 +131,7 @@
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.treeName" placeholder="请选择">
+            <el-select v-model="infoForm.treeName" :placeholder="$t('common.select')">
               <el-option
                 v-for="(column, index) in info.columns"
                 :key="index"
@@ -155,7 +155,7 @@
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.subTableName" placeholder="请选择" @change="subSelectChange">
+            <el-select v-model="infoForm.subTableName" :placeholder="$t('common.select')" @change="subSelectChange">
               <el-option v-for="(t, index) in table" :key="index" :label="t.tableName + '：' + t.tableComment" :value="t.tableName"></el-option>
             </el-select>
           </el-form-item>
@@ -168,7 +168,7 @@
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.subTableFkName" placeholder="请选择">
+            <el-select v-model="infoForm.subTableFkName" :placeholder="$t('common.select')">
               <el-option
                 v-for="(column, index) in subColumns"
                 :key="index"
@@ -184,6 +184,7 @@
 </template>
 
 <script setup lang="ts">
+import { validationMessage, menuTreeLabel } from '@/utils/i18n';
 import { listMenu } from '@/api/system/menu';
 import { propTypes } from '@/utils/propTypes';
 
@@ -208,11 +209,11 @@ const table = computed(() => props.tables);
 
 // 表单校验
 const rules = ref({
-  tplCategory: [{ required: true, message: '请选择生成模板', trigger: 'blur' }],
-  packageName: [{ required: true, message: '请输入生成包路径', trigger: 'blur' }],
-  moduleName: [{ required: true, message: '请输入生成模块名', trigger: 'blur' }],
-  businessName: [{ required: true, message: '请输入生成业务名', trigger: 'blur' }],
-  functionName: [{ required: true, message: '请输入生成功能名', trigger: 'blur' }]
+  tplCategory: [{ required: true, message: validationMessage('validation.selectGenerationTemplate'), trigger: 'blur' }],
+  packageName: [{ required: true, message: validationMessage('validation.enterGeneratedPackagePath'), trigger: 'blur' }],
+  moduleName: [{ required: true, message: validationMessage('validation.enterGeneratedModuleName'), trigger: 'blur' }],
+  businessName: [{ required: true, message: validationMessage('validation.enterGeneratedBusinessName'), trigger: 'blur' }],
+  functionName: [{ required: true, message: validationMessage('validation.enterGeneratedFunctionName'), trigger: 'blur' }]
 });
 const subSelectChange = () => {
   infoForm.value.subTableFkName = '';

@@ -14,7 +14,7 @@
                 <el-option v-for="printer in printerList" :key="printer.name" :label="printer.name" :value="printer.name">
                   <div class="printer-option">
                     <span>{{ printer.name }}</span>
-                    <span v-if="printer.isDefault" class="printer-default">默认</span>
+                    <span v-if="printer.isDefault" class="printer-default">{{ $t('pageLabels.default') }}</span>
                   </div>
                 </el-option>
               </el-select>
@@ -22,7 +22,7 @@
 
             <!-- 纸张选择 -->
             <el-form-item label="选择纸张">
-              <el-select v-model="selectedPaper" placeholder="请先选择打印机" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
+              <el-select v-model="selectedPaper" :placeholder="$t('feedback.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
                 <template #prefix>
                   <el-button icon="Refresh" text @click="refreshPapers" title="刷新纸张"></el-button>
                 </template>
@@ -35,15 +35,15 @@
             </el-form-item>
 
             <!-- 工单号码 -->
-            <el-form-item label="工单号码" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" placeholder="请输入工单号码" @keyup.enter="handleSearch" readonly>
+            <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })" @keyup.enter="handleSearch" readonly>
                 <template #append>
                   <el-button icon="Search" @click="showShopOrderDialog" />
                 </template>
               </el-input>
             </el-form-item>
-            <el-form-item label="条码">
-              <el-input v-model="querySfc" placeholder="请输入条码" clearable @keyup.enter="handleSearch" />
+            <el-form-item :label="$t('fields.barcode')">
+              <el-input v-model="querySfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleSearch" />
             </el-form-item>
             <!--              <HistoryInput v-model="queryParams.shopOrder" :config="shopOrderConfig" placeholder="请输入工单号码" @keyup.enter="getShopOrderList">
                 <template #append>
@@ -55,14 +55,14 @@
 
         <div class="action-buttons">
           <el-button v-hasPermi="['mes:shopOrderSfc:list']" type="primary" icon="Search" @click="handleSearch">
-            搜索
+            {{ $t('common.search') }}
             <el-tooltip content="搜索工单条码" placement="top">
               <el-icon class="ml-1">
                 <QuestionFilled />
               </el-icon>
             </el-tooltip>
           </el-button>
-          <el-button :loading="printLoading" v-hasPermi="['mes:print:miSn']" color="#626aef" icon="Printer" @click="handlePrint"> 打印</el-button>
+          <el-button :loading="printLoading" v-hasPermi="['mes:print:miSn']" color="#626aef" icon="Printer" @click="handlePrint"> {{ $t('fields.print') }}</el-button>
         </div>
         <!--        <div class="action-buttons">
           <el-button :loading="printLoading" v-hasPermi="['mes:print:miSn']" color="#626aef" icon="Printer" @click="handleExportImage"> 导出 </el-button>
@@ -89,11 +89,11 @@
                 <el-descriptions-item label="打印份数">{{ copies }} 份</el-descriptions-item>
                 <el-descriptions-item label="当前缩放">300%</el-descriptions-item>
                 <el-descriptions-item label="打印机" :span="2" class="printer-item">{{ selectedPrinter || '未选择' }}</el-descriptions-item>
-                <el-descriptions-item label="工单号码" class="text-overflow-item">{{ form.shopOrder }}</el-descriptions-item>
-                <el-descriptions-item label="料号" class="text-overflow-item">{{ form.plannedItem }}</el-descriptions-item>
-                <el-descriptions-item label="计划数量">{{ form.qtyToBuild }}</el-descriptions-item>
-                <el-descriptions-item label="下达数量">{{ form.qtyReleased }}</el-descriptions-item>
-                <el-descriptions-item label="产品描述" :span="2" class="product-desc-item">
+                <el-descriptions-item :label="$t('fields.workOrderNumberField')" class="text-overflow-item">{{ form.shopOrder }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.itemNumber')" class="text-overflow-item">{{ form.plannedItem }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.plannedQuantity')">{{ form.qtyToBuild }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.releaseQuantity')">{{ form.qtyReleased }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.productDescription')" :span="2" class="product-desc-item">
                   {{ form.itemDesc }}
                 </el-descriptions-item>
               </el-descriptions>
@@ -105,19 +105,19 @@
             <div class="content">
               <div class="btn">
                 <el-button type="success" size="small" @click="selectAll" class="ml10">全选</el-button>
-                <el-button type="warning" size="small" @click="cancelAll">清空</el-button>
+                <el-button type="warning" size="small" @click="cancelAll">{{ $t('fields.clear') }}</el-button>
                 <el-checkbox v-model="enableNormalPrint" class="ml10" @change="handleSearch">可打印</el-checkbox>
                 <div class="btn-span">
-                  <span class="ml10">已选{{ ids.length }}条</span>
-                  <span class="ml10">总记录{{ total }}条</span>
+                  <span class="ml10">{{ $t('pages.selected') }}{{ ids.length }}{{ $t('pages.records') }}</span>
+                  <span class="ml10">总记录{{ total }}{{ $t('pages.records') }}</span>
                 </div>
               </div>
             </div>
             <div class="shop-order-list">
               <el-table ref="multipleTableRef" v-loading="loading" :data="shopOrderSfcList" @selection-change="handleSelectionChange" row-key="id" height="260" border stripe fixed-header fit>
                 <el-table-column type="selection" width="55" align="center" :reserve-selection="true" />
-                <el-table-column label="工单" align="center" prop="shopOrder" />
-                <el-table-column label="条码" align="center" prop="sfc" />
+                <el-table-column :label="$t('fields.workOrder')" align="center" prop="shopOrder" />
+                <el-table-column :label="$t('fields.barcode')" align="center" prop="sfc" />
                 <el-table-column label="标签可打印次数" align="center" prop="normalPrintQuantity" />
               </el-table>
 
@@ -134,6 +134,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getLodop } from '@/utils/LodopFuncs';
 import { nextTick, onMounted, ref, watch } from 'vue';
 import { listShopOrderSfc } from '@/api/mes/shopOrderSfc';
@@ -303,7 +304,7 @@ const cancelAll = () => {
 const getPrintersFromLodop = (): Array<{ name: string; isDefault: boolean }> => {
   const LODOP = getLodop();
   if (!LODOP) {
-    proxy.$modal.msgError('未检测到Lodop打印服务，请安装Lodop插件');
+    proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
     return [];
   }
 
@@ -386,7 +387,7 @@ const getPaperList = (printerName: string) => {
 // 刷新纸张列表
 const refreshPapers = async () => {
   if (!selectedPrinter.value) {
-    proxy.$modal.msgError('请先选择打印机');
+    proxy.$modal.msgError(translateMessage('feedback.selectAPrinterFirst'));
     return;
   }
 
@@ -545,18 +546,18 @@ watch([() => queryParams.value.sfc, () => workOrderInfo.value.sku, displayProduc
 const handlePrint = async () => {
   const LODOP = getLodop();
   if (!LODOP) {
-    proxy.$modal.msgError('未检测到Lodop打印服务，请安装Lodop插件');
+    proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
     return;
   }
 
   if (!workOrderInfo.value.sku) {
-    proxy.$modal.msgWarning('请先确认工单所属物料的SKU资料是否维护');
+    proxy.$modal.msgWarning(translateMessage('feedback.checkTheWorkOrderMaterialSkuFirst'));
     return;
   }
 
   const labels = selectedShopOrderSfcList.value.slice();
   if (labels.length === 0) {
-    proxy.$modal.msgWarning('请先选择工单条码');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectWorkOrderBarcodeFirst'));
     return;
   }
 
@@ -608,7 +609,7 @@ const handlePrint = async () => {
     LODOP.PRINT();
 
     printLoading.value = false;
-    proxy.$modal.msgSuccess('打印任务已发送');
+    proxy.$modal.msgSuccess(translateMessage('feedback.printJobSent'));
   } catch (error) {
     console.error('打印失败:', error);
     proxy.$modal.msgError('打印失败: ' + (error as Error).message);

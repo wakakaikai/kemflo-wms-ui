@@ -26,7 +26,7 @@ declare module 'vue' {
      * i18n $t方法支持ts类型提示
      * @param key i18n key
      */
-    $t(key: ObjKeysToUnion<LanguageType>): string;
+    $t(key: ObjKeysToUnion<LanguageType>, values?: Record<string, unknown>): string;
 
     useDict: typeof useDict;
     addDateRange: typeof addDateRange;

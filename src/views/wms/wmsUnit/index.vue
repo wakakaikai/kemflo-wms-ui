@@ -4,8 +4,8 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="内部单位" prop="innerName">
-              <el-input v-model="queryParams.innerName" placeholder="请输入内部单位" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.internalUnit')" prop="innerName">
+              <el-input v-model="queryParams.innerName" :placeholder="$t('common.enter', { field: $t('fields.internalUnit') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="商业单位" prop="commercialName">
               <el-input v-model="queryParams.commercialName" placeholder="请输入商业单位" clearable @keyup.enter="handleQuery" />
@@ -20,8 +20,8 @@
               <el-input v-model="queryParams.unitLongName" placeholder="请输入计量单位长名称" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -32,16 +32,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:wmsUnit:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:wmsUnit:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:wmsUnit:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:wmsUnit:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:wmsUnit:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:wmsUnit:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:wmsUnit:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:wmsUnit:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -50,18 +50,18 @@
       <el-table v-loading="loading" :data="wmsUnitList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column label="内部单位" align="center" prop="innerName" />
+        <el-table-column :label="$t('fields.internalUnit')" align="center" prop="innerName" />
         <el-table-column label="商业单位" align="center" prop="commercialName" />
         <el-table-column label="技术单位" align="center" prop="technicalName" />
         <el-table-column label="计量单位短名称" align="center" prop="unitShortName" />
         <el-table-column label="计量单位长名称" align="center" prop="unitLongName" />
         <!--        <el-table-column label="备注" align="center" prop="remark" />-->
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:wmsUnit:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:wmsUnit:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -71,10 +71,10 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改计量单位对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="wmsUnitFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="内部单位" prop="innerName">
-          <el-input v-model="form.innerName" placeholder="请输入内部单位" />
+        <el-form-item :label="$t('fields.internalUnit')" prop="innerName">
+          <el-input v-model="form.innerName" :placeholder="$t('common.enter', { field: $t('fields.internalUnit') })" />
         </el-form-item>
         <el-form-item label="商业单位" prop="commercialName">
           <el-input v-model="form.commercialName" placeholder="请输入商业单位" />
@@ -88,14 +88,14 @@
         <el-form-item label="计量单位长名称" prop="unitLongName">
           <el-input v-model="form.unitLongName" placeholder="请输入计量单位长名称" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -103,6 +103,7 @@
 </template>
 
 <script setup name="WmsUnit" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWmsUnit, getWmsUnit, delWmsUnit, addWmsUnit, updateWmsUnit } from '@/api/wms/wmsUnit';
 import { WmsUnitVO, WmsUnitQuery, WmsUnitForm } from '@/api/wms/wmsUnit/types';
 
@@ -147,8 +148,8 @@ const data = reactive<PageData<WmsUnitForm, WmsUnitQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    innerName: [{ required: true, message: '内部单位不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    innerName: [{ required: true, message: requiredFieldMessage('internalUnit'), trigger: 'blur' }]
   }
 });
 
@@ -221,7 +222,7 @@ const submitForm = () => {
       } else {
         await addWmsUnit(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -231,9 +232,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: WmsUnitVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除计量单位编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('unitOfMeasure', _ids)).finally(() => (loading.value = false));
   await delWmsUnit(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

@@ -1,5 +1,5 @@
 <template>
-  <el-table-column label="库存类型" width="100" align="center">
+  <el-table-column :label="$t('fields.stockType')" width="100" align="center">
     <template #default="{ row }">
       <dict-tag :options="wms_inventory_special_flag" :value="resolvePrepRowInventoryFlag(row)" />
     </template>

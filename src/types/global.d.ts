@@ -60,6 +60,7 @@ declare global {
   declare interface DictDataOption {
     label: string;
     value: string;
+    parentDictValue?: string;
     elTagType?: ElTagType;
     elTagClass?: string;
   }

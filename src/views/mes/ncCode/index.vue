@@ -4,19 +4,19 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="不合格代码" prop="ncCode">
-              <el-input v-model="queryParams.ncCode" placeholder="请输入不合格代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('pages.nonconformanceCodes')" prop="ncCode">
+              <el-input v-model="queryParams.ncCode" :placeholder="$t('common.enter', { field: $t('pages.nonconformanceCodes') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="queryParams.description" placeholder="请输入描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="状态" prop="status">
-              <el-select v-model="queryParams.status" placeholder="请选择状态" clearable>
+            <el-form-item :label="$t('common.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable>
                 <el-option v-for="dict in mes_status" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="分类" prop="ncCategory">
-              <el-select v-model="queryParams.ncCategory" placeholder="请选择分类" clearable>
+            <el-form-item :label="$t('pages.category')" prop="ncCategory">
+              <el-select v-model="queryParams.ncCategory" :placeholder="$t('common.choose', { field: $t('pages.category') })" clearable>
                 <el-option v-for="dict in mes_nc_category" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
@@ -26,8 +26,8 @@
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">查询</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -37,29 +37,29 @@
     <el-card shadow="never">
       <template #header>
         <el-row :gutter="10" class="mb8">
-          <el-col :span="1.5"><el-button v-hasPermi="['mes:ncCode:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button></el-col>
+          <el-col :span="1.5"><el-button v-hasPermi="['mes:ncCode:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button></el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:ncCode:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">编辑</el-button>
+            <el-button v-hasPermi="['mes:ncCode:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('fields.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:ncCode:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['mes:ncCode:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
-          <el-col :span="1.5"><el-button v-hasPermi="['mes:ncCode:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button></el-col>
+          <el-col :span="1.5"><el-button v-hasPermi="['mes:ncCode:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button></el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="ncCodeList" border highlight-current-row @selection-change="handleSelectionChange" @row-dblclick="handleUpdate">
         <el-table-column type="selection" width="54" align="center" />
-        <el-table-column label="序号" type="index" width="70" align="center">
+        <el-table-column :label="$t('fields.sequenceNumber')" type="index" width="70" align="center">
           <template #default="scope">{{ (queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1 }}</template>
         </el-table-column>
-        <el-table-column label="不合格代码" prop="ncCode" min-width="130" align="center" show-overflow-tooltip />
-        <el-table-column label="描述" prop="description" min-width="180" align="center" show-overflow-tooltip />
-        <el-table-column label="状态" prop="status" width="100" align="center">
+        <el-table-column :label="$t('pages.nonconformanceCodes')" prop="ncCode" min-width="130" align="center" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.description')" prop="description" min-width="180" align="center" show-overflow-tooltip />
+        <el-table-column :label="$t('common.status')" prop="status" width="100" align="center">
           <template #default="scope"><dict-tag :options="mes_status" :value="scope.row.status" /></template>
         </el-table-column>
-        <el-table-column label="分类" prop="ncCategory" width="110" align="center">
+        <el-table-column :label="$t('pages.category')" prop="ncCategory" width="110" align="center">
           <template #default="scope"><dict-tag :options="mes_nc_category" :value="scope.row.ncCategory" /></template>
         </el-table-column>
         <el-table-column label="类别" prop="ncType" width="110" align="center">
@@ -68,10 +68,10 @@
         <el-table-column label="严重程度" prop="ncSeverityThreshold" width="110" align="center">
           <template #default="scope"><dict-tag :options="mes_nc_severity_threshold" :value="scope.row.ncSeverityThreshold" /></template>
         </el-table-column>
-        <el-table-column label="创建人" prop="creator" width="110" align="center" show-overflow-tooltip />
-        <el-table-column label="创建时间" prop="createTime" width="165" align="center" />
-        <el-table-column label="修改人" prop="updater" width="120" align="center" show-overflow-tooltip />
-        <el-table-column label="修改时间" prop="modifyTime" width="165" align="center" />
+        <el-table-column :label="$t('fields.createdByAlt')" prop="creator" width="110" align="center" show-overflow-tooltip />
+        <el-table-column :label="$t('common.createdAt')" prop="createTime" width="165" align="center" />
+        <el-table-column :label="$t('pages.updatedBy')" prop="updater" width="120" align="center" show-overflow-tooltip />
+        <el-table-column :label="$t('pages.updatedAt')" prop="modifyTime" width="165" align="center" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
@@ -80,6 +80,7 @@
 </template>
 
 <script setup name="NcCode" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { delNcCode, listNcCode } from '@/api/mes/ncCode';
 import type { NcCodeQuery, NcCodeVO } from '@/api/mes/ncCode/types';
 
@@ -143,9 +144,9 @@ const handleUpdate = (row?: NcCodeVO) => {
 
 const handleDelete = async (row?: NcCodeVO) => {
   const deleteIds = row?.id ?? ids.value;
-  await proxy?.$modal.confirm('是否确认删除选中的不合格代码？');
+  await proxy?.$modal.confirm(translateMessage('feedback.deleteSelectedNonconformanceCodes'));
   await delNcCode(deleteIds);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

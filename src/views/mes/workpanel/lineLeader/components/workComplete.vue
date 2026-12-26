@@ -9,7 +9,7 @@
           </el-icon>
         </div>
         <div>
-          <h2 class="work-complete-title">完工汇报</h2>
+          <h2 class="work-complete-title">{{ $t('pages.reportCompletion') }}</h2>
           <p>核对生产数量、工时与人员信息后完成本次报工</p>
         </div>
       </div>
@@ -23,25 +23,25 @@
       <div v-loading="completePrepareLoading" class="complete-panel-shell is-page-layout">
         <div class="android-panel-dialog complete-panel-dialog">
           <aside class="android-panel-left">
-            <div class="info-section-title"><span>基础信息</span></div>
+            <div class="info-section-title"><span>{{ $t('pageLabels.generalInformation') }}</span></div>
             <div class="info-row info-row-split">
               <div class="info-split-item">
                 <span class="info-label">工单单号</span><strong class="info-value info-value-strong">{{ completePrepare.shopOrder || '-' }}</strong>
               </div>
               <div class="info-split-item">
-                <span class="info-label">产品品号</span><span class="info-value">{{ completePrepare.item || '-' }}</span>
+                <span class="info-label">{{ $t('pages.productNumber') }}</span><span class="info-value">{{ completePrepare.item || '-' }}</span>
               </div>
             </div>
             <div class="info-row">
-              <span class="info-label">工序描述</span><span class="info-value">{{ completePrepare.operationDesc || '-' }}</span>
+              <span class="info-label">{{ $t('fields.operationDescription') }}</span><span class="info-value">{{ completePrepare.operationDesc || '-' }}</span>
             </div>
             <div class="info-row">
-              <span class="info-label">产品描述</span><span class="info-value info-value-multiline">{{ completePrepare.productDesc || '-' }}</span>
+              <span class="info-label">{{ $t('fields.productDescription') }}</span><span class="info-value info-value-multiline">{{ completePrepare.productDesc || '-' }}</span>
             </div>
             <div class="info-section-title"><span>生产数据</span></div>
             <div class="info-row info-row-split numeric-row">
               <div class="info-split-item">
-                <span class="info-label">计划数量</span><span class="info-value">{{ formatIntegerValue(completePrepare.qtyToBuild) }}</span>
+                <span class="info-label">{{ $t('fields.plannedQuantity') }}</span><span class="info-value">{{ formatIntegerValue(completePrepare.qtyToBuild) }}</span>
               </div>
               <div class="info-split-item">
                 <span class="info-label">已报工数量</span><span class="info-value">{{ formatIntegerValue(completePrepare.qtyReported) }}</span>
@@ -53,8 +53,8 @@
               </div>
               <div class="info-split-item">
                 <span class="info-label">良品数量</span>
-                <el-input-number v-if="!completePrepare.qtyReportReadOnly" :model-value="completePrepare.qtyReport" :min="0" :precision="0" :step="1" controls-position="right" class="qty-input" :class="{ 'qty-input-danger': !completePrepare.qtyReport }" @update:model-value="handleCompleteFieldChange('qtyReport', Number($event || 0))" />
-                <span v-else class="info-value" :class="{ 'qty-readonly-danger': !completePrepare.qtyReport }">{{ formatIntegerValue(completePrepare.qtyReport) }}</span>
+                <el-input-number v-if="!completePrepare.qtyReportReadOnly" :model-value="completePrepare.qtyReport" :min="0" :precision="0" :step="1" controls-position="right" class="qty-input" @update:model-value="handleCompleteFieldChange('qtyReport', Number($event || 0))" />
+                <span v-else class="info-value">{{ formatIntegerValue(completePrepare.qtyReport) }}</span>
               </div>
             </div>
             <div class="info-row info-row-split numeric-row">
@@ -71,28 +71,28 @@
             </div>
             <div class="info-row info-row-split time-row">
               <div class="info-split-item">
-                <span class="info-label">开工时间</span><span class="info-value">{{ completePrepare.startDateTime || '-' }}</span>
+                <span class="info-label">{{ $t('fields.productionStartTime') }}</span><span class="info-value">{{ completePrepare.startDateTime || '-' }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">完工时间</span>
+                <span class="info-label">{{ $t('fields.completionTime') }}</span>
                 <el-date-picker :model-value="completePrepare.endDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" class="start-time-picker" :disabled-date="disabledEndDate" :disabled-hours="disabledEndHours" :disabled-minutes="disabledEndMinutes" :disabled-seconds="disabledEndSeconds" @update:model-value="handleCompleteFieldChange('endDateTime', $event)" style="margin-left: -30px" />
               </div>
             </div>
             <div class="info-section-title"><span>工时统计</span></div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">起迄时长</span><span class="info-value">{{ formatCount(completePrepare.totalDuration) }}</span>
+                <span class="info-label">{{ $t('fields.elapsedTime') }}</span><span class="info-value">{{ formatCount(completePrepare.totalDuration) }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">休息时长</span><span class="info-value readonly-value">{{ formatCount(completePrepare.restDuration) }}</span>
+                <span class="info-label">{{ $t('fields.breakDuration') }}</span><span class="info-value readonly-value">{{ formatCount(completePrepare.restDuration) }}</span>
               </div>
             </div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">操作时间</span><span class="info-value">{{ formatCount(completePrepare.operationDuration) }}</span>
+                <span class="info-label">{{ $t('pages.actionTime') }}</span><span class="info-value">{{ formatCount(completePrepare.operationDuration) }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">例外时间</span><span class="info-value metric-danger">{{ formatCount(completePrepare.abnormalDuration) }}</span>
+                <span class="info-label">{{ $t('fields.exceptionTime') }}</span><span class="info-value metric-danger">{{ formatCount(completePrepare.abnormalDuration) }}</span>
               </div>
             </div>
             <div class="info-row compact-row">
@@ -101,7 +101,7 @@
             <div class="info-section-title"><span>产能与人时</span></div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">标准产能</span><strong class="info-value capacity-value">{{ formatCount(completePrepare.standardCapacity) }}</strong>
+                <span class="info-label">{{ $t('fields.standardCapacity') }}</span><strong class="info-value capacity-value">{{ formatCount(completePrepare.standardCapacity) }}</strong>
               </div>
               <div class="info-split-item">
                 <span class="info-label">实际产能</span><span class="info-value">{{ formatCount(actualCapacity) }}</span>
@@ -150,7 +150,7 @@
                 <el-table-column label="项目" prop="item" min-width="120" />
                 <el-table-column label="起始时间" prop="startTime" min-width="150" />
                 <el-table-column label="截止时间" prop="endTime" min-width="150" />
-                <el-table-column label="数量" prop="qty" width="90" align="right" :formatter="formatInteger" />
+                <el-table-column :label="$t('fields.quantity')" prop="qty" width="90" align="right" :formatter="formatInteger" />
               </el-table>
               <div class="barcode-legend">
                 <span class="legend-item legend-required">红色：必选项（报工起迄时间之间发生）</span>
@@ -166,18 +166,18 @@
                     {{ row.typeDesc || row.type || '-' }}
                   </template>
                 </el-table-column>
-                <el-table-column label="开始时间" prop="startTime" min-width="150" />
-                <el-table-column label="结束时间" prop="endTime" min-width="150" />
+                <el-table-column :label="$t('fields.startTime')" prop="startTime" min-width="150" />
+                <el-table-column :label="$t('fields.endTime')" prop="endTime" min-width="150" />
                 <el-table-column label="时长(分钟)" prop="duration" width="110" />
               </el-table>
             </div>
 
             <div v-else class="complete-tab-panel">
               <el-table :data="completePrepare.reportEmployeeList || []" :height="completeTableHeight" empty-text="暂无员工打卡信息">
-                <el-table-column label="工号" prop="employeeId" width="110" fixed="left" />
-                <el-table-column label="姓名" prop="employeeName" width="100" fixed="left" />
-                <el-table-column label="上线时间" prop="onLineTime" min-width="180" class-name="datetime-column" />
-                <el-table-column label="下线时间" prop="offLineTime" min-width="180" class-name="datetime-column" />
+                <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="110" fixed="left" />
+                <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" fixed="left" />
+                <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" min-width="180" class-name="datetime-column" />
+                <el-table-column :label="$t('fields.clockOutTime')" prop="offLineTime" min-width="180" class-name="datetime-column" />
                 <el-table-column label="出勤时长(分钟)" prop="duration" width="130" />
                 <el-table-column label="操作时长(分钟)" prop="operationDuration" width="130" />
                 <el-table-column label="有效时长(分钟)" prop="effectiveDuration" width="130" />
@@ -190,7 +190,7 @@
           <div class="complete-kpi-area">
             <div class="complete-kpi-bar">
               <div class="kpi-item" :class="rateLevelClass(completePrepare.goodRate)">
-                <span>良品率</span>
+                <span>{{ $t('pages.qualityRate') }}</span>
                 <strong>{{ formatPercent(completePrepare.goodRate) }}</strong>
               </div>
               <div class="kpi-item" :class="rateLevelClass(completePrepare.timeRate)">
@@ -198,7 +198,7 @@
                 <strong>{{ formatPercent(completePrepare.timeRate) }}</strong>
               </div>
               <div class="kpi-item" :class="rateLevelClass(completePrepare.speedRate)">
-                <span>速度稼动率</span>
+                <span>{{ $t('pages.performance') }}</span>
                 <strong>{{ formatPercent(completePrepare.speedRate) }}</strong>
               </div>
               <div class="kpi-item" :class="rateLevelClass(completePrepare.oeeRate)">
@@ -213,7 +213,7 @@
         </div>-->
           </div>
           <div class="work-complete-footer">
-            <el-button class="complete-action-button" size="large" @click="goBack">取消</el-button>
+            <el-button class="complete-action-button" size="large" @click="goBack">{{ $t('common.cancel') }}</el-button>
             <el-button class="complete-action-button" type="primary" size="large" :loading="submitLoading" @click="handleWorkComplete">确认完工</el-button>
           </div>
         </div>
@@ -223,6 +223,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { CircleCheckFilled } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
 import { useRoute, useRouter } from 'vue-router';
@@ -342,7 +343,7 @@ const handleCompleteFieldChange = (field: 'qtyReport' | 'qtyScrapped' | 'endDate
   if (field === 'endDateTime') {
     const endDateTime = String(value || '');
     if (!isEndTimeWithin24Hours(endDateTime)) {
-      ElMessage.warning('完工时间必须在开工时间起24小时以内');
+      ElMessage.warning(translateMessage('feedback.finishWithin24HoursOfStartingWork'));
       return;
     }
     completeForm.endDateTime = endDateTime;
@@ -475,20 +476,16 @@ const goBack = () => {
 
 const handleWorkComplete = async () => {
   if (!reportId.value) {
-    ElMessage.warning('缺少开工记录');
-    return;
-  }
-  if (Number(completePrepare.value.qtyReport ?? completeForm.qtyReport) <= 0) {
-    ElMessage.warning('完工数必须大于0');
+    ElMessage.warning(translateMessage('feedback.startRecordMissing'));
     return;
   }
   const endDateTime = completePrepare.value.endDateTime || completeForm.endDateTime;
   if (!endDateTime) {
-    ElMessage.warning('请先选择完工时间');
+    ElMessage.warning(translateMessage('feedback.selectCompletionTimeFirst'));
     return;
   }
   if (!isEndTimeWithin24Hours(endDateTime)) {
-    ElMessage.warning('完工时间必须在开工时间起24小时以内');
+    ElMessage.warning(translateMessage('feedback.finishWithin24HoursOfStartingWork'));
     return;
   }
 
@@ -505,7 +502,7 @@ const handleWorkComplete = async () => {
       abnormalDuration: 0,
       sfcSelections: buildSfcSelections()
     });
-    ElMessage.success('完工汇报成功');
+    ElMessage.success(translateMessage('feedback.completionReported'));
     goBack();
   } finally {
     submitLoading.value = false;
@@ -514,7 +511,7 @@ const handleWorkComplete = async () => {
 
 onMounted(async () => {
   if (!reportId.value) {
-    ElMessage.warning('缺少开工记录，无法完工汇报');
+    ElMessage.warning(translateMessage('feedback.cannotReportCompletionWithoutAStartRecord'));
     return;
   }
   completeForm.endDateTime = now();
@@ -785,14 +782,6 @@ onMounted(async () => {
   display: block;
   font-size: 13px;
   line-height: 20px;
-}
-
-.qty-input-danger :deep(.el-input__inner) {
-  color: #ef4444;
-}
-
-.qty-readonly-danger {
-  color: #ef4444;
 }
 
 .info-section-title {

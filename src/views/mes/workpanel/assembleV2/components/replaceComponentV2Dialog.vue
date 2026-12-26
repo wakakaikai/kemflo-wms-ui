@@ -56,13 +56,14 @@
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="cancel">取 消</el-button>
-      <el-button type="primary" @click="submitForm">确 定</el-button>
+      <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+      <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import useDialog from '@/hooks/useDialog';
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { AssembleForm, AssembleQuery } from '@/api/mes/workpanel/assemble/types';
@@ -127,7 +128,7 @@ const data = reactive<PageData<ReplaceComponentForm, AssembleQuery>>({
     itemNeedCheck: false
   },
   rules: {
-    newBomItemSfc: [{ required: true, message: '关键件条码不能为空', trigger: 'change' }]
+    newBomItemSfc: [{ required: true, message: requiredFieldMessage('keyComponentBarcode'), trigger: 'change' }]
   }
 });
 
@@ -231,7 +232,7 @@ const submitForm = () => {
       const res: any = await services.replaceSfcBomComponent(params).finally(() => (loading.value = false));
       if (res.success) {
         successVoice();
-        proxy?.$modal.msgSuccess('替换关键件成功');
+        proxy?.$modal.msgSuccess(translateMessage('feedback.keyComponentReplaced'));
         proxy.$emit('replaceComponentCallBack', null);
 
         form.value.newBomItemSfc = '';

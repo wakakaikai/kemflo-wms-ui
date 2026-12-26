@@ -18,7 +18,7 @@
 
       <el-form class="po-form" label-position="top" @submit.prevent>
         <el-form-item label="客户PO">
-          <el-input ref="poInputRef" v-model="customerPo" size="large" maxlength="100" show-word-limit clearable autofocus placeholder="请输入客户PO" @keyup.enter="print()" />
+          <el-input ref="poInputRef" v-model="customerPo" size="large" maxlength="100" show-word-limit clearable autofocus :placeholder="$t('feedback.enterCustomerPo')" @keyup.enter="print()" />
         </el-form-item>
         <el-form-item label="打印份数">
           <el-input-number v-model="printCopies" :min="1" :max="999" :precision="0" controls-position="right" size="large" />
@@ -32,7 +32,7 @@
     <section class="preview-card">
       <div class="preview-header">
         <div>
-          <div class="preview-title">标签预览</div>
+          <div class="preview-title">{{ $t('pageLabels.labelPreview') }}</div>
           <div class="preview-subtitle">预览已放大 4 倍，打印尺寸为 35 × 12 mm</div>
         </div>
         <el-tag :type="canPrint ? 'success' : 'warning'" effect="light">
@@ -52,6 +52,7 @@
 </template>
 
 <script setup name="MiSnPoPrint" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { ElMessage } from 'element-plus';
 import { Tickets } from '@element-plus/icons-vue';
@@ -132,18 +133,18 @@ const collectPrintStyleResources = () =>
 
 const print = (options: PrintOptions = {}) => {
   if (!normalizedCustomerPo.value) {
-    ElMessage.warning('请输入客户PO');
+    ElMessage.warning(translateMessage('feedback.enterCustomerPo'));
     poInputRef.value?.focus();
     return;
   }
   if (!labelRef.value) {
-    ElMessage.error('标签内容尚未生成');
+    ElMessage.error(translateMessage('feedback.labelContentHasNotBeenGenerated'));
     return;
   }
 
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    ElMessage.error('打印窗口被拦截，请允许弹窗后重试');
+    ElMessage.error(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
 

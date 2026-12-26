@@ -8,19 +8,20 @@
           <el-checkbox value="3" name="type">短信</el-checkbox>
         </el-checkbox-group>
       </el-form-item>
-      <el-form-item label="消息内容" prop="message">
+      <el-form-item :label="$t('fields.messageContent')" prop="message">
         <el-input v-model="form.message" type="textarea" resize="none" />
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer" style="float: right; padding-bottom: 20px">
-        <el-button :disabled="buttonDisabled" type="primary" @click="submit(ruleFormRef)">确认</el-button>
-        <el-button :disabled="buttonDisabled" @click="cancel">取消</el-button>
+        <el-button :disabled="buttonDisabled" type="primary" @click="submit(ruleFormRef)">{{ $t('fields.confirm') }}</el-button>
+        <el-button :disabled="buttonDisabled" @click="cancel">{{ $t('common.cancel') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 <script setup lang="ts">
+import { requiredFieldMessage, validationMessage } from '@/utils/i18n';
 import { ref } from 'vue';
 import { ComponentInternalInstance } from 'vue';
 import { ElForm, FormInstance } from 'element-plus';
@@ -45,14 +46,14 @@ const rules = reactive<Record<string, any>>({
   messageType: [
     {
       required: true,
-      message: '请选择消息提醒',
+      message: validationMessage('validation.selectMessageNotification'),
       trigger: 'change'
     }
   ],
   message: [
     {
       required: true,
-      message: '请输入消息内容',
+      message: requiredFieldMessage('messageContent', 'enter'),
       trigger: 'blur'
     }
   ]

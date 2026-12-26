@@ -4,41 +4,41 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="100px">
-            <el-form-item label="编码" prop="code">
-              <el-input v-model="queryParams.code" placeholder="请输入编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.code')" prop="code">
+              <el-input v-model="queryParams.code" :placeholder="$t('common.enter', { field: $t('fields.code') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="名称" prop="name">
-              <el-input v-model="queryParams.name" placeholder="请输入名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.name')" prop="name">
+              <el-input v-model="queryParams.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="仓库类型" prop="warehouseType">
-              <el-select v-model="queryParams.warehouseType" placeholder="请选择仓库类型" clearable>
+            <el-form-item :label="$t('fields.warehouseType')" prop="warehouseType">
+              <el-select v-model="queryParams.warehouseType" :placeholder="$t('common.choose', { field: $t('fields.warehouseType') })" clearable>
                 <el-option v-for="dict in wms_warehouse_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="状态" prop="status">
-              <el-select v-model="queryParams.status" placeholder="请选择状态" clearable>
+            <el-form-item :label="$t('common.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable>
                 <el-option v-for="dict in wms_warehouse_status" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item label="允许产品混放" prop="productMixing">
-              <el-select v-model="queryParams.productMixing" placeholder="请选择是否允许批次混放" clearable>
+              <el-select v-model="queryParams.productMixing" :placeholder="$t('common.choose', { field: $t('fields.mixedBatchPermission') })" clearable>
                 <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item label="允许批次混放" prop="batchMixing">
-              <el-select v-model="queryParams.batchMixing" placeholder="请选择是否允许批次混放" clearable>
+              <el-select v-model="queryParams.batchMixing" :placeholder="$t('common.choose', { field: $t('fields.mixedBatchPermission') })" clearable>
                 <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="是否启用" prop="enableFlag">
-              <el-select v-model="queryParams.enableFlag" placeholder="请选择是否允许批次混放" clearable>
+            <el-form-item :label="$t('fields.enabled')" prop="enableFlag">
+              <el-select v-model="queryParams.enableFlag" :placeholder="$t('common.choose', { field: $t('fields.mixedBatchPermission') })" clearable>
                 <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -49,16 +49,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:warehouseLocation:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['wms:warehouseLocation:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:warehouseLocation:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['wms:warehouseLocation:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:warehouseLocation:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:warehouseLocation:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:warehouseLocation:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:warehouseLocation:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -66,22 +66,22 @@
 
       <el-table v-loading="loading" :data="warehouseLocationList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column type="index" prop="" width="55" label="序号" align="center">
+        <el-table-column type="index" prop="" width="55" :label="$t('fields.sequenceNumber')" align="center">
           <template #default="scope">
             <span>{{ scope.$index + 1 + (queryParams.pageNum - 1) * queryParams.pageSize }}</span>
           </template>
         </el-table-column>
 
-        <el-table-column label="编码" align="left" prop="code" />
-        <el-table-column label="名称" align="left" prop="name" width="200" />
-        <el-table-column label="库位条码" align="left" prop="barcode" width="140" />
-        <el-table-column label="显示顺序" align="center" prop="orderNum" />
-        <el-table-column label="层级" align="center" prop="level">
+        <el-table-column :label="$t('fields.code')" align="left" prop="code" />
+        <el-table-column :label="$t('fields.name')" align="left" prop="name" width="200" />
+        <el-table-column :label="$t('fields.storageBarcode')" align="left" prop="barcode" width="140" />
+        <el-table-column :label="$t('fields.displayOrder')" align="center" prop="orderNum" />
+        <el-table-column :label="$t('fields.level')" align="center" prop="level">
           <template #default="scope">
             <dict-tag :options="wms_warehouse_level" :value="scope.row.level" />
           </template>
         </el-table-column>
-        <el-table-column label="仓库类型" align="center" prop="warehouseType">
+        <el-table-column :label="$t('fields.warehouseType')" align="center" prop="warehouseType">
           <template #default="scope">
             <dict-tag :options="wms_warehouse_type" :value="scope.row.warehouseType" />
           </template>
@@ -97,29 +97,29 @@
             <dict-tag :options="sys_yes_no" :value="scope.row.batchMixing" />
           </template>
         </el-table-column>
-        <el-table-column label="启用" align="center" prop="enableFlag">
+        <el-table-column :label="$t('pageLabels.enable')" align="center" prop="enableFlag">
           <template #default="scope">
             <dict-tag :options="sys_yes_no" :value="scope.row.enableFlag" />
           </template>
         </el-table-column>
-        <el-table-column label="状态" align="center" prop="status">
+        <el-table-column :label="$t('common.status')" align="center" prop="status">
           <template #default="scope">
             <dict-tag :options="wms_warehouse_status" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="X坐标" align="center" prop="xAxis" />
-        <el-table-column label="Y坐标" align="center" prop="yAxis" />
-        <el-table-column label="Z坐标" align="center" prop="zAxis" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="260" fixed="right">
+        <el-table-column :label="$t('fields.xCoordinate')" align="center" prop="xAxis" />
+        <el-table-column :label="$t('fields.yCoordinate')" align="center" prop="yAxis" />
+        <el-table-column :label="$t('fields.zCoordinate')" align="center" prop="zAxis" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" width="260" fixed="right">
           <template #default="scope">
-            <el-button v-if="queryParams.level == 1" v-hasPermi="['wms:warehouseLocation:list']" link type="primary" icon="Shop" @click="handleStorageArea(scope.row)">库区管理</el-button>
-            <el-button v-if="queryParams.level == 2" v-hasPermi="['wms:warehouseLocation:list']" link type="primary" icon="Shop" @click="handleShelf(scope.row)">货架管理</el-button>
-            <el-button v-if="queryParams.level == 3" v-hasPermi="['wms:warehouseLocation:list']" link type="primary" icon="Shop" @click="handleWarehouseLocation(scope.row)">库位管理</el-button>
+            <el-button v-if="queryParams.level == 1" v-hasPermi="['wms:warehouseLocation:list']" link type="primary" icon="Shop" @click="handleStorageArea(scope.row)">{{ $t('pages.warehouseZones') }}</el-button>
+            <el-button v-if="queryParams.level == 2" v-hasPermi="['wms:warehouseLocation:list']" link type="primary" icon="Shop" @click="handleShelf(scope.row)">{{ $t('pages.rackManagement') }}</el-button>
+            <el-button v-if="queryParams.level == 3" v-hasPermi="['wms:warehouseLocation:list']" link type="primary" icon="Shop" @click="handleWarehouseLocation(scope.row)">{{ $t('pages.storageLocations') }}</el-button>
             <el-divider direction="vertical" />
-            <el-button v-hasPermi="['wms:warehouseLocation:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
+            <el-button v-hasPermi="['wms:warehouseLocation:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)">{{ $t('common.edit') }}</el-button>
             <el-divider direction="vertical" />
-            <el-button v-hasPermi="['wms:warehouseLocation:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button v-hasPermi="['wms:warehouseLocation:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -127,24 +127,24 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改仓位信息对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="50%" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="50%" append-to-body>
       <el-form ref="warehouseLocationFormRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item label="编码" prop="code">
-          <el-input v-model="form.code" placeholder="请输入编码" />
+        <el-form-item :label="$t('fields.code')" prop="code">
+          <el-input v-model="form.code" :placeholder="$t('common.enter', { field: $t('fields.code') })" />
         </el-form-item>
-        <el-form-item label="名称" prop="name">
-          <el-input v-model="form.name" placeholder="请输入名称" />
+        <el-form-item :label="$t('fields.name')" prop="name">
+          <el-input v-model="form.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" />
         </el-form-item>
-        <el-form-item label="显示顺序" prop="orderNum">
+        <el-form-item :label="$t('fields.displayOrder')" prop="orderNum">
           <el-input-number v-model="form.orderNum" controls-position="right" :min="1" />
         </el-form-item>
-        <el-form-item label="仓库类型" prop="warehouseType">
-          <el-select v-model="form.warehouseType" placeholder="请选择仓库类型">
+        <el-form-item :label="$t('fields.warehouseType')" prop="warehouseType">
+          <el-select v-model="form.warehouseType" :placeholder="$t('common.choose', { field: $t('fields.warehouseType') })">
             <el-option v-for="dict in wms_warehouse_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="库位条码" prop="barcode">
-          <el-input v-model="form.barcode" placeholder="请输入库位条码" />
+        <el-form-item :label="$t('fields.storageBarcode')" prop="barcode">
+          <el-input v-model="form.barcode" :placeholder="$t('common.enter', { field: $t('fields.storageBarcode') })" />
         </el-form-item>
         <el-form-item label="允许产品混放" prop="productMixing">
           <el-radio-group v-model="form.productMixing">
@@ -156,33 +156,33 @@
             <el-radio v-for="dict in sys_yes_no" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="启用" prop="enableFlag">
+        <el-form-item :label="$t('pageLabels.enable')" prop="enableFlag">
           <el-radio-group v-model="form.enableFlag">
             <el-radio v-for="dict in sys_yes_no" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="状态" prop="status">
-          <el-select v-model="form.status" placeholder="请选择状态">
+        <el-form-item :label="$t('common.status')" prop="status">
+          <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })">
             <el-option v-for="dict in wms_warehouse_status" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="X坐标" prop="xAxis">
-          <el-input v-model="form.xAxis" placeholder="请输入X坐标" />
+        <el-form-item :label="$t('fields.xCoordinate')" prop="xAxis">
+          <el-input v-model="form.xAxis" :placeholder="$t('common.enter', { field: $t('fields.xCoordinate') })" />
         </el-form-item>
-        <el-form-item label="Y坐标" prop="yAxis">
-          <el-input v-model="form.yAxis" placeholder="请输入Y坐标" />
+        <el-form-item :label="$t('fields.yCoordinate')" prop="yAxis">
+          <el-input v-model="form.yAxis" :placeholder="$t('common.enter', { field: $t('fields.yCoordinate') })" />
         </el-form-item>
-        <el-form-item label="Z坐标" prop="zAxis">
-          <el-input v-model="form.zAxis" placeholder="请输入Z坐标" />
+        <el-form-item :label="$t('fields.zCoordinate')" prop="zAxis">
+          <el-input v-model="form.zAxis" :placeholder="$t('common.enter', { field: $t('fields.zCoordinate') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -190,6 +190,7 @@
 </template>
 
 <script setup name="WarehouseLocation" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { pageWarehouseLocation, getWarehouseLocation, delWarehouseLocation, addWarehouseLocation, updateWarehouseLocation } from '@/api/wms/warehouseLocation';
 import { WarehouseLocationVO, WarehouseLocationQuery, WarehouseLocationForm } from '@/api/wms/warehouseLocation/types';
 
@@ -255,23 +256,23 @@ const data = reactive<PageData<WarehouseLocationForm, WarehouseLocationQuery>>({
     params: {}
   },
   rules: {
-    // id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    code: [{ required: true, message: '编码不能为空', trigger: 'blur' }],
-    name: [{ required: true, message: '名称不能为空', trigger: 'blur' }],
-    // parentId: [{ required: true, message: '父ID不能为空', trigger: 'blur' }],
-    // ancestors: [{ required: true, message: '祖级列表不能为空', trigger: 'blur' }],
-    orderNum: [{ required: true, message: '显示顺序不能为空', trigger: 'blur' }],
-    // level: [{ required: true, message: '层级不能为空', trigger: 'change' }],
-    warehouseType: [{ required: true, message: '仓库类型不能为空', trigger: 'change' }],
-    // barcode: [{ required: true, message: '库位条码不能为空', trigger: 'blur' }],
-    productMixing: [{ required: true, message: '是否允许产品混放不能为空', trigger: 'change' }],
-    batchMixing: [{ required: true, message: '是否允许批次混放不能为空', trigger: 'change' }],
-    enableFlag: [{ required: true, message: '是否启用不能为空', trigger: 'change' }],
-    status: [{ required: true, message: '状态不能为空', trigger: 'change' }]
-    // xAxis: [{ required: true, message: 'X坐标不能为空', trigger: 'blur' }],
-    // yAxis: [{ required: true, message: 'Y坐标不能为空', trigger: 'blur' }],
-    // zAxis: [{ required: true, message: 'Z坐标不能为空', trigger: 'blur' }],
-    // remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
+    // id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    code: [{ required: true, message: requiredFieldMessage('code'), trigger: 'blur' }],
+    name: [{ required: true, message: requiredFieldMessage('name'), trigger: 'blur' }],
+    // parentId: [{ required: true, message: requiredFieldMessage('parentId'), trigger: 'blur' }],
+    // ancestors: [{ required: true, message: requiredFieldMessage('ancestorList'), trigger: 'blur' }],
+    orderNum: [{ required: true, message: requiredFieldMessage('displayOrder'), trigger: 'blur' }],
+    // level: [{ required: true, message: requiredFieldMessage('level'), trigger: 'change' }],
+    warehouseType: [{ required: true, message: requiredFieldMessage('warehouseType'), trigger: 'change' }],
+    // barcode: [{ required: true, message: requiredFieldMessage('storageBarcode'), trigger: 'blur' }],
+    productMixing: [{ required: true, message: requiredFieldMessage('mixedProductPermission'), trigger: 'change' }],
+    batchMixing: [{ required: true, message: requiredFieldMessage('mixedBatchPermission'), trigger: 'change' }],
+    enableFlag: [{ required: true, message: requiredFieldMessage('enabled'), trigger: 'change' }],
+    status: [{ required: true, message: requiredFieldMessage('status'), trigger: 'change' }]
+    // xAxis: [{ required: true, message: requiredFieldMessage('xCoordinate'), trigger: 'blur' }],
+    // yAxis: [{ required: true, message: requiredFieldMessage('yCoordinate'), trigger: 'blur' }],
+    // zAxis: [{ required: true, message: requiredFieldMessage('zCoordinate'), trigger: 'blur' }],
+    // remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }]
   }
 });
 
@@ -388,7 +389,7 @@ const submitForm = () => {
       } else {
         await addWarehouseLocation(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -398,9 +399,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: WarehouseLocationVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除仓位信息编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('binInformation', _ids)).finally(() => (loading.value = false));
   await delWarehouseLocation(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

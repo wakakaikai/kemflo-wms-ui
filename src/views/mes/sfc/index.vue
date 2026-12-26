@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="产品条码" prop="sfc">
-              <el-input v-model="queryParams.sfc" placeholder="请输入产品条码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.productBarcode')" prop="sfc">
+              <el-input v-model="queryParams.sfc" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="状态" prop="status">
-              <el-input v-model="queryParams.status" placeholder="请输入状态" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.status')" prop="status">
+              <el-input v-model="queryParams.status" :placeholder="$t('common.enter', { field: $t('fields.status') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sfc:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sfc:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sfc:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sfc:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sfc:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sfc:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sfc:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sfc:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,18 +40,18 @@
 
       <el-table v-loading="loading" :data="sfcList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="产品条码" align="center" prop="sfc" />
-        <el-table-column label="状态" align="center" prop="status" />
-        <el-table-column label="条码数量" align="center" prop="qty" />
-        <el-table-column label="完成数量" align="center" prop="qtyDone" />
-        <el-table-column label="报废数量" align="center" prop="qtyScrapped" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.productBarcode')" align="center" prop="sfc" />
+        <el-table-column :label="$t('common.status')" align="center" prop="status" />
+        <el-table-column :label="$t('pageLabels.barcodeCount')" align="center" prop="qty" />
+        <el-table-column :label="$t('fields.completedQuantity')" align="center" prop="qtyDone" />
+        <el-table-column :label="$t('pageLabels.scrapQuantity')" align="center" prop="qtyScrapped" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:sfc:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:sfc:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -61,31 +61,31 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
 
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="sfcFormRef" :model="form" :rules="rules" label-width="90px">
-        <el-form-item label="产品条码" prop="sfc">
-          <el-input v-model="form.sfc" placeholder="请输入产品条码" />
+        <el-form-item :label="$t('fields.productBarcode')" prop="sfc">
+          <el-input v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" />
         </el-form-item>
-        <el-form-item label="状态" prop="status">
-          <el-input v-model="form.status" placeholder="请输入状态" />
+        <el-form-item :label="$t('common.status')" prop="status">
+          <el-input v-model="form.status" :placeholder="$t('common.enter', { field: $t('fields.status') })" />
         </el-form-item>
-        <el-form-item label="条码数量" prop="qty">
+        <el-form-item :label="$t('pageLabels.barcodeCount')" prop="qty">
           <el-input-number v-model="form.qty" :min="0" controls-position="right" />
         </el-form-item>
-        <el-form-item label="完成数量" prop="qtyDone">
+        <el-form-item :label="$t('fields.completedQuantity')" prop="qtyDone">
           <el-input-number v-model="form.qtyDone" :min="0" controls-position="right" />
         </el-form-item>
-        <el-form-item label="报废数量" prop="qtyScrapped">
+        <el-form-item :label="$t('pageLabels.scrapQuantity')" prop="qtyScrapped">
           <el-input-number v-model="form.qtyScrapped" :min="0" controls-position="right" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -93,6 +93,7 @@
 </template>
 
 <script setup name="Sfc" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSfc, getSfc, delSfc, addSfc, updateSfc } from '@/api/mes/sfc';
 import { SfcVO, SfcQuery, SfcForm } from '@/api/mes/sfc/types';
 
@@ -135,7 +136,7 @@ const data = reactive<PageData<SfcForm, SfcQuery>>({
     params: {}
   },
   rules: {
-    sfc: [{ required: true, message: '产品条码不能为空', trigger: 'blur' }]
+    sfc: [{ required: true, message: requiredFieldMessage('productBarcode'), trigger: 'blur' }]
   }
 });
 
@@ -199,7 +200,7 @@ const submitForm = () => {
       } else {
         await addSfc(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -208,9 +209,9 @@ const submitForm = () => {
 
 const handleDelete = async (row?: SfcVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除产品条码编号为"' + _ids + '"的数据项？');
+  await proxy?.$modal.confirm(confirmDeleteMessage('productBarcode', _ids));
   await delSfc(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

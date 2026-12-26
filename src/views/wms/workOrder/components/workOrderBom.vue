@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="组件料号" prop="componentMaterial">
-              <el-input v-model="queryParams.componentMaterial" placeholder="请输入组件料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.componentItemNumber')" prop="componentMaterial">
+              <el-input v-model="queryParams.componentMaterial" :placeholder="$t('common.enter', { field: $t('fields.componentItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:workOrderBom:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:workOrderBom:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderBom:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderBom:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderBom:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderBom:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderBom:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderBom:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
@@ -40,28 +40,28 @@
 
       <el-table v-loading="loading" :data="workOrderBomList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" label="工单号" align="center" prop="workOrderNo" min-width="130" />
-        <el-table-column v-if="columns[1].visible" label="预留单号" align="center" prop="reserveNo" min-width="130" />
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="130" />
+        <el-table-column v-if="columns[1].visible" :label="$t('pageLabels.reservationNo')" align="center" prop="reserveNo" min-width="130" />
         <el-table-column v-if="columns[2].visible" label="预留单项次" align="center" prop="reserveItemNo" min-width="100" />
-        <el-table-column v-if="columns[3].visible" label="组件料号" align="center" prop="componentMaterial" min-width="150" />
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.componentItemNumber')" align="center" prop="componentMaterial" min-width="150" />
         <el-table-column v-if="columns[4].visible" label="组件描述" align="left" prop="componentDesc" show-overflow-tooltip min-width="300" />
-        <el-table-column v-if="columns[5].visible" label="需求数量" align="center" prop="componentQty" min-width="120" />
-        <el-table-column v-if="columns[6].visible" label="基本单位" align="center" prop="inventoryUnit" />
-        <el-table-column v-if="columns[7].visible" label="数量" align="center" prop="issueUomQty" min-width="120" />
-        <el-table-column v-if="columns[8].visible" label="单位" align="center" prop="unit" />
+        <el-table-column v-if="columns[5].visible" :label="$t('fields.requiredQuantity')" align="center" prop="componentQty" min-width="120" />
+        <el-table-column v-if="columns[6].visible" :label="$t('fields.baseUnit')" align="center" prop="inventoryUnit" />
+        <el-table-column v-if="columns[7].visible" :label="$t('fields.quantity')" align="center" prop="issueUomQty" min-width="120" />
+        <el-table-column v-if="columns[8].visible" :label="$t('fields.unit')" align="center" prop="unit" />
         <el-table-column v-if="columns[9].visible" label="已发料数量" align="center" prop="issuedQty" min-width="120" />
-        <el-table-column v-if="columns[10].visible" label="换算比例" align="center" prop="conversionRatio" />
-        <el-table-column v-if="columns[11].visible" label="创建时间" align="center" prop="createTime" />
-        <el-table-column v-if="columns[12].visible" label="创建者" align="center" prop="createByName" />
-        <el-table-column v-if="columns[13].visible" label="更新时间" align="center" prop="updateTime" />
-        <el-table-column v-if="columns[14].visible" label="更新者" align="center" prop="updateByName" />
-        <el-table-column v-if="columns[15].visible" label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column v-if="columns[10].visible" :label="$t('fields.conversionRatio')" align="center" prop="conversionRatio" />
+        <el-table-column v-if="columns[11].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[12].visible" :label="$t('fields.createdBy')" align="center" prop="createByName" />
+        <el-table-column v-if="columns[13].visible" :label="$t('common.updatedAt')" align="center" prop="updateTime" />
+        <el-table-column v-if="columns[14].visible" :label="$t('fields.updatedBy')" align="center" prop="updateByName" />
+        <el-table-column v-if="columns[15].visible" :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:workOrderBom:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:workOrderBom:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -71,37 +71,37 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改工单BOM对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="workOrderBomFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="工单号" prop="workOrderNo">
-          <el-input v-model="form.workOrderNo" placeholder="请输入工单号" :readonly="!!workOrderNo" />
+        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+          <el-input v-model="form.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" :readonly="!!workOrderNo" />
         </el-form-item>
-        <el-form-item label="组件料号" prop="componentMaterial">
-          <el-input v-model="form.componentMaterial" placeholder="请输入组件料号" />
+        <el-form-item :label="$t('fields.componentItemNumber')" prop="componentMaterial">
+          <el-input v-model="form.componentMaterial" :placeholder="$t('common.enter', { field: $t('fields.componentItemNumber') })" />
         </el-form-item>
-        <el-form-item label="组件数量" prop="componentQty">
-          <el-input v-model="form.componentQty" placeholder="请输入组件数量" />
+        <el-form-item :label="$t('fields.componentQuantity')" prop="componentQty">
+          <el-input v-model="form.componentQty" :placeholder="$t('common.enter', { field: $t('fields.componentQuantity') })" />
         </el-form-item>
-        <el-form-item label="发料数量" prop="issuedQty">
-          <el-input v-model="form.issuedQty" placeholder="请输入发料数量" />
+        <el-form-item :label="$t('fields.issueQuantity')" prop="issuedQty">
+          <el-input v-model="form.issuedQty" :placeholder="$t('common.enter', { field: $t('fields.issueQuantity') })" />
         </el-form-item>
-        <el-form-item label="单位" prop="unit">
-          <el-input v-model="form.unit" placeholder="请输入单位" />
+        <el-form-item :label="$t('fields.unit')" prop="unit">
+          <el-input v-model="form.unit" :placeholder="$t('common.enter', { field: $t('fields.unit') })" />
         </el-form-item>
-        <el-form-item label="换算比例" prop="conversionRatio">
-          <el-input v-model="form.conversionRatio" placeholder="请输入换算比例" />
+        <el-form-item :label="$t('fields.conversionRatio')" prop="conversionRatio">
+          <el-input v-model="form.conversionRatio" :placeholder="$t('common.enter', { field: $t('fields.conversionRatio') })" />
         </el-form-item>
-        <el-form-item label="基本单位" prop="inventoryUnit">
-          <el-input v-model="form.inventoryUnit" placeholder="请输入基本单位" />
+        <el-form-item :label="$t('fields.baseUnit')" prop="inventoryUnit">
+          <el-input v-model="form.inventoryUnit" :placeholder="$t('common.enter', { field: $t('fields.baseUnit') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -109,6 +109,7 @@
 </template>
 
 <script setup name="WorkOrderBom" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderBom, getWorkOrderBom, delWorkOrderBom, addWorkOrderBom, updateWorkOrderBom } from '@/api/wms/workOrderBom';
 import { WorkOrderBomVO, WorkOrderBomQuery, WorkOrderBomForm } from '@/api/wms/workOrderBom/types';
 
@@ -161,8 +162,8 @@ const data = reactive<PageData<WorkOrderBomForm, WorkOrderBomQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    workOrderNo: [{ required: true, message: '工单号不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    workOrderNo: [{ required: true, message: requiredFieldMessage('workOrderNumber'), trigger: 'blur' }]
   }
 });
 
@@ -260,7 +261,7 @@ const submitForm = () => {
       } else {
         await addWorkOrderBom(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -270,9 +271,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: WorkOrderBomVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除工单BOM编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('workOrderBom', _ids)).finally(() => (loading.value = false));
   await delWorkOrderBom(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

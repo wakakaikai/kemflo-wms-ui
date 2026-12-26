@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="客户代码" prop="customerCode">
-              <el-input v-model="queryParams.customerCode" placeholder="请输入客户代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
+              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="客户名称" prop="customerName">
-              <el-input v-model="queryParams.customerName" placeholder="请输入客户名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerName')" prop="customerName">
+              <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:customer:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:customer:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:customer:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:customer:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:customer:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:customer:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:customer:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:customer:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,28 +40,28 @@
 
       <el-table v-loading="loading" :data="customerList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="客户代码" align="center" prop="customerCode" />
-        <el-table-column label="客户名称" align="center" prop="customerName" />
-        <el-table-column label="国家代码" align="center" prop="countryCode" />
-        <el-table-column label="国家名称" align="center" prop="countryName" />
-        <el-table-column label="语言" align="center" prop="language" />
-        <el-table-column label="地址" align="center" prop="address" />
-        <el-table-column label="城市" align="center" prop="city" />
-        <el-table-column label="地区" align="center" prop="region" />
-        <el-table-column label="邮政编码" align="center" prop="postalCode" />
-        <el-table-column label="联系人" align="center" prop="contactPerson" />
-        <el-table-column label="电话" align="center" prop="phone" />
-        <el-table-column label="传真" align="center" prop="fax" />
-        <el-table-column label="分机号" align="center" prop="extension" />
-        <el-table-column label="电子邮件" align="center" prop="email" />
+        <el-table-column :label="$t('fields.customerCode')" align="center" prop="customerCode" />
+        <el-table-column :label="$t('fields.customerName')" align="center" prop="customerName" />
+        <el-table-column :label="$t('pageLabels.countryCode')" align="center" prop="countryCode" />
+        <el-table-column :label="$t('pageLabels.countryName')" align="center" prop="countryName" />
+        <el-table-column :label="$t('fields.language')" align="center" prop="language" />
+        <el-table-column :label="$t('fields.address')" align="center" prop="address" />
+        <el-table-column :label="$t('fields.city')" align="center" prop="city" />
+        <el-table-column :label="$t('pageLabels.region')" align="center" prop="region" />
+        <el-table-column :label="$t('pageLabels.postalCode')" align="center" prop="postalCode" />
+        <el-table-column :label="$t('fields.contact')" align="center" prop="contactPerson" />
+        <el-table-column :label="$t('pageLabels.phone')" align="center" prop="phone" />
+        <el-table-column :label="$t('pageLabels.fax')" align="center" prop="fax" />
+        <el-table-column :label="$t('pageLabels.extension')" align="center" prop="extension" />
+        <el-table-column :label="$t('pageLabels.email')" align="center" prop="email" />
         <el-table-column label="状态：1-有效 0-无效" align="center" prop="status" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:customer:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:customer:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -71,58 +71,58 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改客户档案对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="customerFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="客户代码" prop="customerCode">
-          <el-input v-model="form.customerCode" placeholder="请输入客户代码" />
+        <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
+          <el-input v-model="form.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" />
         </el-form-item>
-        <el-form-item label="客户名称" prop="customerName">
-          <el-input v-model="form.customerName" placeholder="请输入客户名称" />
+        <el-form-item :label="$t('fields.customerName')" prop="customerName">
+          <el-input v-model="form.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" />
         </el-form-item>
-        <el-form-item label="国家代码" prop="countryCode">
-          <el-input v-model="form.countryCode" placeholder="请输入国家代码" />
+        <el-form-item :label="$t('pageLabels.countryCode')" prop="countryCode">
+          <el-input v-model="form.countryCode" :placeholder="$t('common.enter', { field: $t('pageLabels.countryCode') })" />
         </el-form-item>
-        <el-form-item label="国家名称" prop="countryName">
-          <el-input v-model="form.countryName" placeholder="请输入国家名称" />
+        <el-form-item :label="$t('pageLabels.countryName')" prop="countryName">
+          <el-input v-model="form.countryName" :placeholder="$t('common.enter', { field: $t('pageLabels.countryName') })" />
         </el-form-item>
-        <el-form-item label="语言" prop="language">
-          <el-input v-model="form.language" placeholder="请输入语言" />
+        <el-form-item :label="$t('fields.language')" prop="language">
+          <el-input v-model="form.language" :placeholder="$t('common.enter', { field: $t('fields.language') })" />
         </el-form-item>
-        <el-form-item label="地址" prop="address">
-          <el-input v-model="form.address" placeholder="请输入地址" />
+        <el-form-item :label="$t('fields.address')" prop="address">
+          <el-input v-model="form.address" :placeholder="$t('common.enter', { field: $t('fields.address') })" />
         </el-form-item>
-        <el-form-item label="城市" prop="city">
-          <el-input v-model="form.city" placeholder="请输入城市" />
+        <el-form-item :label="$t('fields.city')" prop="city">
+          <el-input v-model="form.city" :placeholder="$t('common.enter', { field: $t('fields.city') })" />
         </el-form-item>
-        <el-form-item label="地区" prop="region">
-          <el-input v-model="form.region" placeholder="请输入地区" />
+        <el-form-item :label="$t('pageLabels.region')" prop="region">
+          <el-input v-model="form.region" :placeholder="$t('common.enter', { field: $t('pageLabels.region') })" />
         </el-form-item>
-        <el-form-item label="邮政编码" prop="postalCode">
-          <el-input v-model="form.postalCode" placeholder="请输入邮政编码" />
+        <el-form-item :label="$t('pageLabels.postalCode')" prop="postalCode">
+          <el-input v-model="form.postalCode" :placeholder="$t('common.enter', { field: $t('pageLabels.postalCode') })" />
         </el-form-item>
-        <el-form-item label="联系人" prop="contactPerson">
-          <el-input v-model="form.contactPerson" placeholder="请输入联系人" />
+        <el-form-item :label="$t('fields.contact')" prop="contactPerson">
+          <el-input v-model="form.contactPerson" :placeholder="$t('common.enter', { field: $t('fields.contact') })" />
         </el-form-item>
-        <el-form-item label="电话" prop="phone">
-          <el-input v-model="form.phone" placeholder="请输入电话" />
+        <el-form-item :label="$t('pageLabels.phone')" prop="phone">
+          <el-input v-model="form.phone" :placeholder="$t('common.enter', { field: $t('pageLabels.phone') })" />
         </el-form-item>
-        <el-form-item label="传真" prop="fax">
-          <el-input v-model="form.fax" placeholder="请输入传真" />
+        <el-form-item :label="$t('pageLabels.fax')" prop="fax">
+          <el-input v-model="form.fax" :placeholder="$t('common.enter', { field: $t('pageLabels.fax') })" />
         </el-form-item>
-        <el-form-item label="分机号" prop="extension">
-          <el-input v-model="form.extension" placeholder="请输入分机号" />
+        <el-form-item :label="$t('pageLabels.extension')" prop="extension">
+          <el-input v-model="form.extension" :placeholder="$t('common.enter', { field: $t('pageLabels.extension') })" />
         </el-form-item>
-        <el-form-item label="电子邮件" prop="email">
-          <el-input v-model="form.email" placeholder="请输入电子邮件" />
+        <el-form-item :label="$t('pageLabels.email')" prop="email">
+          <el-input v-model="form.email" :placeholder="$t('common.enter', { field: $t('pageLabels.email') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-            <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+            <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -130,6 +130,7 @@
 </template>
 
 <script setup name="Customer" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCustomer, getCustomer, delCustomer, addCustomer, updateCustomer } from '@/api/wms/customer';
 import { CustomerVO, CustomerQuery, CustomerForm } from '@/api/wms/customer/types';
 
@@ -196,13 +197,13 @@ const data = reactive<PageData<CustomerForm, CustomerQuery>>({
   },
   rules: {
     id: [
-      { required: true, message: "唯一ID不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('uniqueId'), trigger: "blur" }
     ],
     customerCode: [
-      { required: true, message: "客户代码不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('customerCode'), trigger: "blur" }
     ],
     status: [
-      { required: true, message: "状态：1-有效 0-无效不能为空", trigger: "change" }
+      { required: true, message: validationMessage('validation.statusRequired1Active0'), trigger: "change" }
     ],
   }
 });
@@ -276,7 +277,7 @@ const submitForm = () => {
       } else {
         await addCustomer(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess("操作成功");
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -286,9 +287,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: CustomerVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除客户档案编号为"' + _ids + '"的数据项？').finally(() => loading.value = false);
+  await proxy?.$modal.confirm(confirmDeleteMessage('customerRecord', _ids)).finally(() => loading.value = false);
   await delCustomer(_ids);
-  proxy?.$modal.msgSuccess("删除成功");
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 }
 

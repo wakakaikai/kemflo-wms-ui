@@ -6,20 +6,20 @@
         <span class="info-value">{{ shopOrder || '-' }}</span>
       </div>
       <div class="info-row">
-        <span class="info-label">工序描述</span>
+        <span class="info-label">{{ $t('fields.operationDescription') }}</span>
         <span class="info-value">{{ operationDesc || '-' }}</span>
       </div>
       <div class="info-row">
-        <span class="info-label">产品品号</span>
+        <span class="info-label">{{ $t('pages.productNumber') }}</span>
         <span class="info-value">{{ plannedItem || '-' }}</span>
       </div>
       <div class="info-row">
-        <span class="info-label">产品描述</span>
+        <span class="info-label">{{ $t('fields.productDescription') }}</span>
         <span class="info-value info-value-multiline">{{ productDesc || '-' }}</span>
       </div>
       <div class="info-row info-row-split">
         <div class="info-split-item">
-          <span class="info-label">计划数量</span>
+          <span class="info-label">{{ $t('fields.plannedQuantity') }}</span>
           <span class="info-value">{{ formatIntegerQty(qtyToBuild) }}</span>
         </div>
         <div class="info-split-item">
@@ -29,7 +29,7 @@
       </div>
       <div class="info-row info-row-split">
         <div class="info-split-item">
-          <span class="info-label">标准人数</span>
+          <span class="info-label">{{ $t('pages.standardHeadcount') }}</span>
           <span class="info-value">{{ formatCount(standardPersonNumber) }}</span>
         </div>
         <div class="info-split-item">
@@ -47,7 +47,7 @@
         </div>
       </div>
       <div class="info-row">
-        <span class="info-label">开工时间</span>
+        <span class="info-label">{{ $t('fields.productionStartTime') }}</span>
         <div class="info-value info-value-inline">
           <el-date-picker v-if="editableStartTime" :model-value="startDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" :disabled-date="disabledStartDate" class="start-time-picker" @update:model-value="emit('update:startDateTime', $event)" />
           <span v-else>{{ startDateTime || '-' }}</span>
@@ -64,9 +64,14 @@
 
       <div v-if="innerTab !== 'history'" class="employee-work-area">
         <div class="employee-main">
+          <div v-if="editableActionTime" class="employee-time-row">
+            <span class="employee-time-label">{{ actionTimeLabel }}</span>
+            <el-date-picker :model-value="actionDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" class="action-time-picker" @update:model-value="emit('update:actionDateTime', $event)" />
+            <el-button link type="primary" @click="emit('reset-action-time')">现在</el-button>
+          </div>
           <div class="employee-input-row">
-            <el-input :model-value="employeeCardInput" placeholder="刷卡或输入员工工号后回车" clearable @update:model-value="emit('update:employeeCardInput', $event)" @keyup.enter="emit('swipe-employee')">
-              <template #prepend>员工工号</template>
+            <el-input ref="cardInputRef" :model-value="employeeCardInput" placeholder="刷卡或输入员工工号后回车" clearable @update:model-value="emit('update:employeeCardInput', $event)" @keyup.enter="emit('swipe-employee')">
+              <template #prepend>{{ $t('fields.employeeNumberAlt') }}</template>
             </el-input>
             <div v-if="showModeToggle" class="mode-toggle">
               <button type="button" class="mode-btn" :class="{ 'is-active': employeeMode === 'online' }" title="上线模式" @click="emit('update:employeeMode', 'online')">
@@ -117,18 +122,18 @@
                 <el-radio :model-value="selectedEmployeeId" :label="row.employeeId" @change="emit('favorite-select', row)">&nbsp;</el-radio>
               </template>
             </el-table-column>
-            <el-table-column label="员工工号" prop="employeeId" min-width="100" />
-            <el-table-column label="姓名" prop="employeeName" min-width="80" />
+            <el-table-column :label="$t('fields.employeeNumberAlt')" prop="employeeId" min-width="100" />
+            <el-table-column :label="$t('fields.fullName')" prop="employeeName" min-width="80" />
           </el-table>
         </div>
       </div>
 
       <div v-else class="employee-history-panel">
         <el-table :data="reportEmployeeList" height="360">
-          <el-table-column label="工号" prop="employeeId" width="110" />
-          <el-table-column label="姓名" prop="employeeName" width="100" />
-          <el-table-column label="上线时间" prop="onLineTime" min-width="150" />
-          <el-table-column label="下线时间" prop="offLineTime" min-width="150" />
+          <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="110" />
+          <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" />
+          <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" min-width="150" />
+          <el-table-column :label="$t('fields.clockOutTime')" prop="offLineTime" min-width="150" />
           <el-table-column label="操作时长(分钟)" prop="operationDuration" width="130" />
           <el-table-column label="有效时长(分钟)" prop="effectiveDuration" width="130" />
         </el-table>
@@ -178,6 +183,9 @@ const props = withDefaults(
     employeeMode?: 'online' | 'offline';
     showModeToggle?: boolean;
     showHistoryTab?: boolean;
+    editableActionTime?: boolean;
+    actionDateTime?: string;
+    actionTimeLabel?: string;
     activeTab?: 'shopOrder' | 'workCenter' | 'history';
     shiftLoading?: boolean;
     layout?: 'dialog' | 'page';
@@ -206,6 +214,9 @@ const props = withDefaults(
     employeeMode: 'online',
     showModeToggle: true,
     showHistoryTab: true,
+    editableActionTime: false,
+    actionDateTime: '',
+    actionTimeLabel: '上线时间',
     activeTab: 'shopOrder',
     shiftLoading: false,
     layout: 'dialog'
@@ -221,7 +232,9 @@ const emit = defineEmits<{
   'update:startDateTime': [value: string];
   'update:employeeCardInput': [value: string];
   'update:employeeMode': [value: 'online' | 'offline'];
+  'update:actionDateTime': [value: string];
   'update:activeTab': [value: 'shopOrder' | 'workCenter' | 'history'];
+  'reset-action-time': [];
   'swipe-employee': [];
   'favorite-select': [row?: EmployeeFavorite];
   'favorite-add': [rows: EmployeeFavorite[]];
@@ -231,6 +244,13 @@ const emit = defineEmits<{
 }>();
 
 const selectedFavoriteRows = ref<EmployeeFavorite[]>([]);
+const cardInputRef = ref();
+
+const focusCardInput = () => {
+  cardInputRef.value?.focus?.();
+};
+
+defineExpose({ focusCardInput });
 
 const handleFavoriteCurrentChange = (row?: EmployeeFavorite) => {
   if (!props.favoriteMultiple) {
@@ -278,18 +298,14 @@ const formatIntegerQty = (value?: number | string) => {
 
 const formatOnlineTime = (value?: string) => {
   if (!value) return '-';
-  const normalized = value.replace(/-/g, '/');
-  const date = new Date(normalized);
-  if (Number.isNaN(date.getTime())) return value;
-  const pad = (num: number) => `${num}`.padStart(2, '0');
-  return `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return value.length >= 19 ? value.slice(0, 19) : value;
 };
 </script>
 
 <style scoped>
 .android-panel-dialog {
   display: grid;
-  grid-template-columns: minmax(300px, 42%) minmax(0, 58%);
+  grid-template-columns: minmax(280px, 32%) minmax(0, 68%);
   gap: 0;
   min-height: 420px;
   border: 1px solid #dbeafe;
@@ -371,7 +387,7 @@ const formatOnlineTime = (value?: string) => {
 
 .employee-work-area {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  grid-template-columns: minmax(320px, 1fr) minmax(220px, 250px);
   gap: 12px;
   min-height: 320px;
   align-items: stretch;
@@ -391,15 +407,38 @@ const formatOnlineTime = (value?: string) => {
   background: #fff;
 }
 
+.employee-time-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.employee-time-label {
+  flex-shrink: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.action-time-picker {
+  width: 220px;
+}
+
 .employee-input-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: center;
 }
 
+.employee-input-row :deep(.el-input) {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
 .mode-toggle {
   display: flex;
+  flex-shrink: 0;
   gap: 8px;
 }
 
@@ -440,7 +479,7 @@ const formatOnlineTime = (value?: string) => {
 
 .online-employee-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 10px;
   margin-top: 12px;
   min-height: 220px;
@@ -495,8 +534,7 @@ const formatOnlineTime = (value?: string) => {
 .online-employee-meta span,
 .online-employee-meta small {
   display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
   white-space: nowrap;
 }
 

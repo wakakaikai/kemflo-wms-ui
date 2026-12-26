@@ -1,29 +1,29 @@
 <template>
   <el-dialog title="容器出库" v-model="visible" width="500px" append-to-body>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="auto">
-      <el-form-item label="物料编码">
+      <el-form-item :label="$t('fields.materialCode')">
         <el-input v-model="form.itemCode" readonly />
       </el-form-item>
-      <el-form-item label="物料名称">
+      <el-form-item :label="$t('fields.materialName')">
         <el-input v-model="form.itemName" readonly />
       </el-form-item>
-      <el-form-item label="库位编码">
+      <el-form-item :label="$t('fields.locationCode')">
         <el-input v-model="form.locationCode" readonly />
       </el-form-item>
-      <el-form-item label="库存数量">
+      <el-form-item :label="$t('pageLabels.stockQuantity')">
         <el-input v-model="currentStock" readonly />
       </el-form-item>
-      <el-form-item label="出库数量" prop="quantity">
-        <el-input-number v-model="form.quantity" placeholder="请输入出库数量" :precision="3" :max="maxQuantity" style="width: 100%" />
+      <el-form-item :label="$t('fields.outboundQuantity')" prop="quantity">
+        <el-input-number v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.outboundQuantity') })" :precision="3" :max="maxQuantity" style="width: 100%" />
       </el-form-item>
-      <el-form-item label="业务伙伴">
+      <el-form-item :label="$t('fields.businessPartner')">
         <el-radio-group v-model="businessPartnerType" @change="handleBusinessPartnerTypeChange">
           <el-radio value="customer">客户</el-radio>
           <el-radio value="supplier">托外供应商</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item v-if="businessPartnerType === 'customer'" label="客户" prop="businessCode">
-        <HistoryInput v-model="form.businessCode" :config="customerCodeConfig" placeholder="请输入客户代码">
+        <HistoryInput v-model="form.businessCode" :config="customerCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })">
           <template #append>
             <el-button icon="Search" @click="showCustomerDialog()" />
           </template>
@@ -36,14 +36,14 @@
           </template>
         </HistoryInput>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="$t('common.remark')" prop="remark">
+        <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
     <CustomerDialog ref="customerDialogRef" @customer-select-call-back="customerSelectCallBack" />
@@ -52,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { containerOutbound, getInventoryDetail } from '@/api/wms/inventoryDetail';
 import { InventoryDetailForm, InventoryDetailVO } from '@/api/wms/inventoryDetail/types';
 import HistoryInput from '@/components/HistoryInput/index.vue';
@@ -92,11 +93,11 @@ const form = reactive<InventoryDetailForm>({
 });
 
 const rules = computed(() => ({
-  quantity: [{ required: true, message: '出库数量不能为空', trigger: 'blur' }],
+  quantity: [{ required: true, message: requiredFieldMessage('outboundQuantity'), trigger: 'blur' }],
   businessCode: [
     {
       required: true,
-      message: businessPartnerType.value === 'customer' ? '客户编码不能为空' : '托外供应商编码不能为空',
+      message: () => translateMessage(businessPartnerType.value === 'customer' ? 'common.customerRequired' : 'common.vendorRequired'),
       trigger: 'blur'
     }
   ]
@@ -193,7 +194,7 @@ const submitForm = () => {
         } as InventoryDetailForm).finally(() => {
           buttonLoading.value = false;
         });
-        proxy?.$modal.msgSuccess('容器出库成功');
+        proxy?.$modal.msgSuccess(translateMessage('feedback.containerDispatched'));
         visible.value = false;
         emit('success');
       } catch {

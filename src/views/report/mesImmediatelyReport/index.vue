@@ -2,48 +2,48 @@
   <div class="p-2">
     <el-card v-show="showSearch" shadow="hover" class="mb-[10px]">
       <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-        <el-form-item label="工单号" prop="shopOrder">
-          <el-input v-model="queryParams.shopOrder" placeholder="请输入工单号" clearable @keyup.enter="handleQuery">
+        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery">
             <template #append>
               <el-button icon="Search" @click="openShopOrderDialog" />
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item label="计划物料" prop="plannedItem">
+        <el-form-item :label="$t('fields.plannedMaterial')" prop="plannedItem">
           <el-input v-model="queryParams.plannedItem" placeholder="请选择或输入计划物料" clearable @keyup.enter="handleQuery">
             <template #append>
               <el-button icon="Search" @click="openItemDialog" />
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item label="工作中心" prop="plannedWorkCenter">
-          <el-input v-model="queryParams.plannedWorkCenter" placeholder="请输入工作中心" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.workCenter')" prop="plannedWorkCenter">
+          <el-input v-model="queryParams.plannedWorkCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item label="状态" prop="statusList" style="width: 308px">
-          <el-select v-model="queryParams.statusList" placeholder="请选择状态" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="3">
+        <el-form-item :label="$t('common.status')" prop="statusList" style="width: 308px">
+          <el-select v-model="queryParams.statusList" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="3">
             <el-option v-for="dict in mes_shop_order_status" :key="dict.value" :label="dict.label" :value="dict.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="工单类型" prop="shopOrderTypeList" style="width: 308px">
-          <el-select v-model="queryParams.shopOrderTypeList" placeholder="请选择工单类型" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="3">
+        <el-form-item :label="$t('fields.workOrderType')" prop="shopOrderTypeList" style="width: 308px">
+          <el-select v-model="queryParams.shopOrderTypeList" :placeholder="$t('common.choose', { field: $t('fields.workOrderType') })" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="3">
             <el-option v-for="dict in mes_shop_order_type" :key="dict.value" :label="dict.label" :value="dict.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="计划开始时间">
-          <el-date-picker v-model="plannedStartRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间" clearable />
+        <el-form-item :label="$t('fields.plannedStartTime')">
+          <el-date-picker v-model="plannedStartRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" clearable />
         </el-form-item>
-        <el-form-item label="计划完成时间">
-          <el-date-picker v-model="plannedCompRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间" clearable />
+        <el-form-item :label="$t('fields.plannedCompletionTime')">
+          <el-date-picker v-model="plannedCompRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" clearable />
         </el-form-item>
-        <el-form-item label="实际开始时间">
-          <el-date-picker v-model="actualStartRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间" clearable />
+        <el-form-item :label="$t('pages.actualStartTime')">
+          <el-date-picker v-model="actualStartRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" clearable />
         </el-form-item>
-        <el-form-item label="实际完成时间">
-          <el-date-picker v-model="actualCompRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间" clearable />
+        <el-form-item :label="$t('pageLabels.actualFinishTime')">
+          <el-date-picker v-model="actualCompRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" clearable />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" :loading="shopOrderLoading" @click="handleQuery">搜索</el-button>
-          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+          <el-button type="primary" icon="Search" :loading="shopOrderLoading" @click="handleQuery">{{ $t('common.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -51,66 +51,66 @@
     <el-card shadow="never">
       <template #header>
         <div class="flex items-center justify-between">
-          <span>生产实时报表</span>
+          <span>{{ $t('pages.liveProductionReport') }}</span>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getShopOrderList" />
         </div>
       </template>
 
       <el-tabs v-model="activeTab">
-        <el-tab-pane label="工单信息" name="shopOrder">
+        <el-tab-pane :label="$t('entity.workOrderInformation')" name="shopOrder">
           <el-table v-loading="shopOrderLoading" :data="shopOrderList" border @row-dblclick="openOperation">
-            <el-table-column label="工单" prop="shopOrder" fixed="left" min-width="150">
+            <el-table-column :label="$t('fields.workOrder')" prop="shopOrder" fixed="left" min-width="150">
               <template #default="scope">
                 <el-button link type="primary" @click="openOperation(scope.row)">{{ scope.row.shopOrder }}</el-button>
               </template>
             </el-table-column>
-            <el-table-column label="类型" prop="shopOrderType" min-width="120">
+            <el-table-column :label="$t('fields.type')" prop="shopOrderType" min-width="120">
               <template #default="scope">
                 <dict-tag :options="mes_shop_order_type" :value="scope.row.shopOrderType" />
               </template>
             </el-table-column>
-            <el-table-column label="状态" prop="status" min-width="110">
+            <el-table-column :label="$t('common.status')" prop="status" min-width="110">
               <template #default="scope">
                 <dict-tag :options="mes_shop_order_status" :value="scope.row.status" />
               </template>
             </el-table-column>
-            <el-table-column label="计划物料" min-width="160">
+            <el-table-column :label="$t('fields.plannedMaterial')" min-width="160">
               <template #default="scope">{{ formatItem(scope.row.plannedItem, scope.row.plannedItemRevision) }}</template>
             </el-table-column>
             <el-table-column label="计划物料描述" prop="plannedItemDesc" min-width="180" />
             <el-table-column label="计划物料清单" prop="plannedBom" min-width="140" />
-            <el-table-column label="计划工艺路线" prop="plannedRouter" min-width="140" />
-            <el-table-column label="计划工作中心" prop="plannedWorkCenter" min-width="140" />
-            <el-table-column label="计划开始时间" prop="plannedStartDate" min-width="170">
+            <el-table-column :label="$t('fields.plannedRouting')" prop="plannedRouter" min-width="140" />
+            <el-table-column :label="$t('fields.plannedWorkCenter')" prop="plannedWorkCenter" min-width="140" />
+            <el-table-column :label="$t('fields.plannedStartTime')" prop="plannedStartDate" min-width="170">
               <template #default="scope">{{ parseTime(scope.row.plannedStartDate) }}</template>
             </el-table-column>
-            <el-table-column label="计划完成时间" prop="plannedCompDate" min-width="170">
+            <el-table-column :label="$t('fields.plannedCompletionTime')" prop="plannedCompDate" min-width="170">
               <template #default="scope">{{ parseTime(scope.row.plannedCompDate) }}</template>
             </el-table-column>
-            <el-table-column label="实际开始时间" prop="actualStartDate" min-width="170">
+            <el-table-column :label="$t('pages.actualStartTime')" prop="actualStartDate" min-width="170">
               <template #default="scope">{{ parseTime(scope.row.actualStartDate) }}</template>
             </el-table-column>
-            <el-table-column label="实际完成时间" prop="actualCompDate" min-width="170">
+            <el-table-column :label="$t('pageLabels.actualFinishTime')" prop="actualCompDate" min-width="170">
               <template #default="scope">{{ parseTime(scope.row.actualCompDate) }}</template>
             </el-table-column>
-            <el-table-column label="计划数量" prop="qtyToBuild" align="right" min-width="110">
+            <el-table-column :label="$t('fields.plannedQuantity')" prop="qtyToBuild" align="right" min-width="110">
               <template #default="scope">{{ formatQty(scope.row.qtyToBuild) }}</template>
             </el-table-column>
             <el-table-column label="已下达数量" prop="qtyReleased" align="right" min-width="110">
               <template #default="scope">{{ formatQty(scope.row.qtyReleased) }}</template>
             </el-table-column>
-            <el-table-column label="报废数量" prop="qtyScrapped" align="right" min-width="110">
+            <el-table-column :label="$t('pageLabels.scrapQuantity')" prop="qtyScrapped" align="right" min-width="110">
               <template #default="scope">{{ formatQty(scope.row.qtyScrapped) }}</template>
             </el-table-column>
             <el-table-column label="完工数量" prop="qtyDone" align="right" min-width="110">
               <template #default="scope">{{ formatQty(scope.row.qtyDone) }}</template>
             </el-table-column>
-            <el-table-column label="创建人" prop="creator" min-width="100" />
-            <el-table-column label="创建时间" prop="createTime" min-width="170">
+            <el-table-column :label="$t('fields.createdByAlt')" prop="creator" min-width="100" />
+            <el-table-column :label="$t('common.createdAt')" prop="createTime" min-width="170">
               <template #default="scope">{{ parseTime(scope.row.createTime) }}</template>
             </el-table-column>
-            <el-table-column label="修改人" prop="updater" min-width="100" />
-            <el-table-column label="修改时间" prop="modifyTime" min-width="170">
+            <el-table-column :label="$t('pages.updatedBy')" prop="updater" min-width="100" />
+            <el-table-column :label="$t('pages.updatedAt')" prop="modifyTime" min-width="170">
               <template #default="scope">{{ parseTime(scope.row.modifyTime) }}</template>
             </el-table-column>
           </el-table>
@@ -120,20 +120,20 @@
         <el-tab-pane label="工序信息" name="operation" :disabled="!selectedShopOrder">
           <el-alert v-if="selectedShopOrder" :title="`当前工单：${selectedShopOrder.shopOrder}`" type="info" show-icon :closable="false" class="mb-[10px]" />
           <el-table v-loading="operationLoading" :data="operationList" border @row-dblclick="openSfc">
-            <el-table-column label="步骤ID" prop="stepId" min-width="90" />
-            <el-table-column label="工序" prop="operation" fixed="left" min-width="130">
+            <el-table-column :label="$t('fields.stepId')" prop="stepId" min-width="90" />
+            <el-table-column :label="$t('fields.operation')" prop="operation" fixed="left" min-width="130">
               <template #default="scope">
                 <el-button link type="primary" @click="openSfc(scope.row)">{{ scope.row.operation }}</el-button>
               </template>
             </el-table-column>
-            <el-table-column label="工序描述" prop="operationDescription" min-width="180" />
-            <el-table-column label="工艺路线版本" min-width="180">
+            <el-table-column :label="$t('fields.operationDescription')" prop="operationDescription" min-width="180" />
+            <el-table-column :label="$t('fields.routingVersion')" min-width="180">
               <template #default="scope">{{ formatItem(scope.row.router, scope.row.routerRevision) }}</template>
             </el-table-column>
             <el-table-column label="排队中数量" prop="qtyInQueue" align="right" min-width="120">
               <template #default="scope">{{ formatQty(scope.row.qtyInQueue) }}</template>
             </el-table-column>
-            <el-table-column label="在制数量" prop="qtyInWork" align="right" min-width="110">
+            <el-table-column :label="$t('fields.workInProgressQuantity')" prop="qtyInWork" align="right" min-width="110">
               <template #default="scope">{{ formatQty(scope.row.qtyInWork) }}</template>
             </el-table-column>
             <el-table-column label="已完成数量" prop="qtyCompleted" align="right" min-width="120">
@@ -143,17 +143,17 @@
           <pagination v-show="operationTotal > 0" :total="operationTotal" v-model:page="operationQuery.pageNum" v-model:limit="operationQuery.pageSize" @pagination="getOperationList" />
         </el-tab-pane>
 
-        <el-tab-pane label="产品条码" name="sfc" :disabled="!selectedOperation">
+        <el-tab-pane :label="$t('fields.productBarcode')" name="sfc" :disabled="!selectedOperation">
           <el-alert v-if="selectedOperation" :title="`当前工序：${selectedOperation.operation}`" type="info" show-icon :closable="false" class="mb-[10px]" />
           <el-table v-loading="sfcLoading" :data="sfcList" border>
-            <el-table-column label="产品条码" prop="sfc" fixed="left" min-width="170" />
-            <el-table-column label="状态" prop="status" min-width="90" />
-            <el-table-column label="物料" min-width="170">
+            <el-table-column :label="$t('fields.productBarcode')" prop="sfc" fixed="left" min-width="170" />
+            <el-table-column :label="$t('common.status')" prop="status" min-width="90" />
+            <el-table-column :label="$t('fields.material')" min-width="170">
               <template #default="scope">{{ formatItem(scope.row.item, scope.row.itemRevision) }}</template>
             </el-table-column>
-            <el-table-column label="物料描述" prop="itemDescription" min-width="200" />
-            <el-table-column label="工单" prop="shopOrder" min-width="140" />
-            <el-table-column label="数量" prop="qty" align="right" min-width="90">
+            <el-table-column :label="$t('fields.materialDescription')" prop="itemDescription" min-width="200" />
+            <el-table-column :label="$t('fields.workOrder')" prop="shopOrder" min-width="140" />
+            <el-table-column :label="$t('fields.quantity')" prop="qty" align="right" min-width="90">
               <template #default="scope">{{ formatQty(scope.row.qty) }}</template>
             </el-table-column>
           </el-table>

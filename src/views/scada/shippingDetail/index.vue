@@ -9,7 +9,7 @@
           </div>
 
           <button class="header-title" type="button" @click="showSettings = true">
-            <strong>出货扫码看板</strong>
+            <strong>{{ $t('pages.shipmentScanningDashboard') }}</strong>
             <span>OUTBOUND SCAN DASHBOARD</span>
           </button>
 
@@ -51,7 +51,7 @@
             <header class="panel-title">
               <h2>扫码数量趋势</h2>
               <div class="legend-inline">
-                <span class="normal">正常</span>
+                <span class="normal">{{ $t('pages.normal') }}</span>
                 <span class="abnormal">异常</span>
               </div>
             </header>
@@ -100,16 +100,16 @@
           </header>
           <div class="detail-table-wrap">
             <div class="detail-head detail-row">
-              <span>序号</span>
-              <span>扫码时间</span>
-              <span>客户代码</span>
-              <span>客户名称</span>
-              <span>客户单号</span>
-              <span>条码</span>
-              <span>状态</span>
-              <span>工单号</span>
-              <span>物料</span>
-              <span>物料描述</span>
+              <span>{{ $t('fields.sequenceNumber') }}</span>
+              <span>{{ $t('pageLabels.scanTime') }}</span>
+              <span>{{ $t('fields.customerCode') }}</span>
+              <span>{{ $t('fields.customerName') }}</span>
+              <span>{{ $t('pages.customerOrderNo') }}</span>
+              <span>{{ $t('fields.barcode') }}</span>
+              <span>{{ $t('common.status') }}</span>
+              <span>{{ $t('fields.workOrderNumber') }}</span>
+              <span>{{ $t('fields.material') }}</span>
+              <span>{{ $t('fields.materialDescription') }}</span>
             </div>
             <div class="detail-body">
               <Vue3SeamlessScroll v-if="showScroll && settingsForm.enableScroll && detailRows.length > settingsForm.displayLimit" :key="detailScrollKey" :list="detailScrollRows" :visible-count="settingsForm.displayLimit" :hover="true" :step="stepVal" :wheel="true">
@@ -158,12 +158,12 @@
         <el-form-item label="显示数量">
           <el-slider v-model="settingsForm.displayLimit" :min="5" :max="10000" show-input />
         </el-form-item>
-        <el-form-item label="滚动速度">
+        <el-form-item :label="$t('pageLabels.scrollSpeed')">
           <el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input />
         </el-form-item>
         <el-form-item label="刷新间隔">
           <el-input-number v-model="settingsForm.refreshInterval" :min="30" :max="300" :step="5" />
-          <span class="setting-suffix">秒</span>
+          <span class="setting-suffix">{{ $t('pages.sec') }}</span>
         </el-form-item>
         <el-form-item label="自动更新日期">
           <el-switch v-model="settingsForm.autoUpdateDate" @change="handleAutoUpdateDateChange" />
@@ -171,13 +171,13 @@
         <el-form-item label="查看日期">
           <el-date-picker v-model="settingsForm.selectedDate" type="date" value-format="YYYY-MM-DD" :disabled="settingsForm.autoUpdateDate" :disabled-date="disableFutureDate" :teleported="!isFullscreen" :clearable="!settingsForm.autoUpdateDate" />
         </el-form-item>
-        <el-form-item label="自动滚动">
+        <el-form-item :label="$t('pageLabels.autoScroll')">
           <el-switch v-model="settingsForm.enableScroll" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showSettings = false">取消</el-button>
-        <el-button type="primary" @click="saveSettings">保存</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
   </main>

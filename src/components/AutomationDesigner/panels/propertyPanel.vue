@@ -11,13 +11,13 @@
       </div>
       <el-form :model="formData" label-position="top" size="default" class="property-form">
         <el-form-item label="节点名称">
-          <el-input v-model="formData.name" placeholder="请输入名称" @change="handleChange" />
+          <el-input v-model="formData.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" @change="handleChange" />
         </el-form-item>
         <el-form-item v-if="drawerMode" label="节点别名">
-          <el-input v-model="formData.alias" placeholder="可选" @change="handleChange" />
+          <el-input v-model="formData.alias" :placeholder="$t('pageLabels.optional')" @change="handleChange" />
         </el-form-item>
         <el-form-item v-if="drawerMode" label="节点说明">
-          <el-input v-model="formData.description" type="textarea" :rows="2" placeholder="可选" @change="handleChange" />
+          <el-input v-model="formData.description" type="textarea" :rows="2" :placeholder="$t('pageLabels.optional')" @change="handleChange" />
         </el-form-item>
         <h4 class="section-title">节点配置</h4>
         <template v-if="configFields.length > 0 && nodeType !== 'HTTP_CALL'">
@@ -44,7 +44,7 @@
             <el-select
               v-else-if="field.type === 'select'"
               v-model="formData[field.key]"
-              placeholder="请选择"
+              :placeholder="$t('common.select')"
               :multiple="false"
               style="width: 100%"
               @change="handleChange"
@@ -106,7 +106,7 @@
           <el-select v-model="formData.failStrategy" style="width: 100%" @change="handleChange">
             <el-option label="停止" value="STOP" />
             <el-option label="跳过继续" value="CONTINUE" />
-            <el-option label="重试" value="RETRY" />
+            <el-option :label="$t('pageLabels.retry')" value="RETRY" />
           </el-select>
         </el-form-item>
 

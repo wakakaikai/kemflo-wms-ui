@@ -5,7 +5,7 @@
       <el-row :gutter="20">
         <el-col :span="24">
           <el-form :model="formData" label-width="auto">
-            <el-form-item label="栈板号" required>
+            <el-form-item :label="$t('fields.palletNumberAlt')" required>
               <el-input
                 ref="palletInputRef"
                 v-model="formData.palletCode"
@@ -54,12 +54,12 @@
           </template>
 
           <el-table :data="snList" border height="300">
-            <el-table-column label="序号" width="55" type="index" align="center" />
-            <el-table-column prop="sfc" label="SN码" align="center" />
+            <el-table-column :label="$t('fields.sequenceNumber')" width="55" type="index" align="center" />
+            <el-table-column prop="sfc" :label="$t('fields.serialNumber')" align="center" />
             <el-table-column prop="productDate" label="生产时间" align="center" />
-            <el-table-column label="操作" width="80" align="center">
+            <el-table-column :label="$t('common.operations')" width="80" align="center">
               <template #default="{ $index }">
-                <el-button size="small" type="danger" @click="removeSn(shopOrder, $index)"> 删除 </el-button>
+                <el-button size="small" type="danger" @click="removeSn(shopOrder, $index)"> {{ $t('common.delete') }}</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -69,32 +69,32 @@
       <!-- 入库单确认对话框 -->
       <el-dialog v-model="confirmDialogVisible" title="入库单确认" width="70%">
         <el-form ref="packingFormRef" :model="formData" :rules="rules" label-width="80px">
-          <el-form-item label="栈板编号" prop="palletCode">
+          <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
             <el-input v-model="formData.palletCode" clearable placeholder="请输入栈板编号或点击选择">
               <template #append>
                 <el-button icon="Search" type="primary" @click="showPalletDialog" />
               </template>
             </el-input>
           </el-form-item>
-          <el-form-item label="目的仓库" prop="warehouseCode">
-            <el-select v-model="formData.warehouseCode" placeholder="请选择目的仓库" clearable filterable>
+          <el-form-item :label="$t('fields.destinationWarehouse')" prop="warehouseCode">
+            <el-select v-model="formData.warehouseCode" :placeholder="$t('common.choose', { field: $t('fields.destinationWarehouse') })" clearable filterable>
               <el-option v-for="warehouse in warehouseLocationList" :key="warehouse.warehouseCode" :label="`${warehouse.warehouseCode}-${warehouse.warehouseName}`" :value="warehouse.warehouseCode" />
             </el-select>
           </el-form-item>
         </el-form>
         <el-table :data="confirmData" border>
-          <el-table-column prop="shopOrder" label="工单号" align="center">
+          <el-table-column prop="shopOrder" :label="$t('fields.workOrderNumber')" align="center">
             <template #default="scope">
               <span>{{ scope.row.shopOrder.split('-')[0] || scope.row.shopOrder }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="item" label="产品料号" align="center" />
-          <el-table-column prop="itemDesc" label="产品描述" align="center" />
-          <el-table-column prop="plannedQty" label="计划数量" align="center" />
-          <el-table-column prop="totalQty" label="入库数量" align="center" />
+          <el-table-column prop="item" :label="$t('fields.productItemNumber')" align="center" />
+          <el-table-column prop="itemDesc" :label="$t('fields.productDescription')" align="center" />
+          <el-table-column prop="plannedQty" :label="$t('fields.plannedQuantity')" align="center" />
+          <el-table-column prop="totalQty" :label="$t('fields.inboundQuantity')" align="center" />
         </el-table>
         <template #footer>
-          <el-button @click="confirmDialogVisible = false">取消</el-button>
+          <el-button @click="confirmDialogVisible = false">{{ $t('common.cancel') }}</el-button>
           <el-button :loading="buttonLoading" type="primary" @click="confirmStorage">确认入库</el-button>
         </template>
       </el-dialog>
@@ -109,6 +109,7 @@
 </template>
 
 <script lang="ts" setup>
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { Delete } from '@element-plus/icons-vue';
 import { computed, nextTick, reactive, ref } from 'vue';
 import type { FormInstance } from 'element-plus';
@@ -145,7 +146,7 @@ const data = reactive<PageData<SfcForm, SfcQuery>>({
     params: {}
   },
   rules: {
-    sfc: [{ required: true, message: '产品条码不能为空', trigger: 'blur' }]
+    sfc: [{ required: true, message: requiredFieldMessage('productBarcode'), trigger: 'blur' }]
   }
 });
 
@@ -235,7 +236,7 @@ const palletSelectCallBack = (record) => {
 /** 栈板号扫码 */
 const handlePalletScan = async () => {
   if (!formData.value.palletCode) {
-    proxy.$modal.msgWarning('请输入栈板号');
+    proxy.$modal.msgWarning(translateMessage('feedback.enterPalletNumber'));
     warnVoice();
     return;
   }
@@ -249,7 +250,7 @@ const handlePalletScan = async () => {
     if (res.data) {
       // res.data.status 如果是0 1 4可以正常绑定
       if (res.data.status === 0 || res.data.status === 1 || res.data.status === 4) {
-        proxy.$modal.msgSuccess('栈板号校验通过，可以开始扫描SN码');
+        proxy.$modal.msgSuccess(translateMessage('feedback.palletVerifiedStartScanningSerialNumbers'));
         successVoice();
         palletStatusNormal.value = true;
         nextTick(() => {
@@ -318,7 +319,7 @@ const handlePalletScan = async () => {
       formData.value.packingCode = packingVo.packingCode;
     }
   } catch (error) {
-    proxy.$modal.msgError('栈板号校验失败');
+    proxy.$modal.msgError(translateMessage('feedback.palletVerificationFailed'));
     palletInputRef.value?.select();
     palletInputRef.value?.focus();
     warnVoice();
@@ -328,7 +329,7 @@ const handlePalletScan = async () => {
 /** SN码扫码 */
 const handleSnScan = async () => {
   if (!currentSn.value) {
-    proxy.$modal.msgWarning('请输入SN码');
+    proxy.$modal.msgWarning(translateMessage('feedback.enterSerialNumber'));
     warnVoice();
     return;
   }
@@ -421,7 +422,7 @@ const handleSnScan = async () => {
     currentSn.value = '';
     nextTick(() => snInput.value?.focus());
   } catch (error) {
-    proxy.$modal.msgError('SN码查询失败，请稍后重试');
+    proxy.$modal.msgError(translateMessage('feedback.serialNumberLookupFailedRetryLater'));
     warnVoice();
     snInput.value.select();
     snInput.value.focus();
@@ -523,7 +524,7 @@ const confirmStorage = async () => {
       });
       const res = await updatePacking(submitData).finally(() => (buttonLoading.value = false));
       if (res.code == HttpStatus.SUCCESS) {
-        proxy?.$modal.msgSuccess('操作成功');
+        proxy?.$modal.msgSuccess(translateMessage('common.success'));
         successVoice();
       }
     } else {
@@ -533,7 +534,7 @@ const confirmStorage = async () => {
       });
       const res = await addPacking(submitData).finally(() => (buttonLoading.value = false));
       if (res.code == HttpStatus.SUCCESS) {
-        proxy?.$modal.msgSuccess('操作成功');
+        proxy?.$modal.msgSuccess(translateMessage('common.success'));
         successVoice();
       }
     }

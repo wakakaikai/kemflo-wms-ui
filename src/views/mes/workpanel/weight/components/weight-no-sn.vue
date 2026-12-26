@@ -13,7 +13,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[40px]">
                     <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon>
-                    工序:
+                    {{ $t('pages.operation') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
@@ -29,7 +29,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center">
                     <el-icon class="mr-1.5 text-blue-500"><Cpu /></el-icon>
-                    资源:
+                    {{ $t('pages.resource') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
@@ -60,7 +60,7 @@
                 <span class="serial-status-hint">{{ connecting ? '请稍候' : isConnected ? '点击断开' : '点击连接' }}</span>
               </span>
             </button>
-            <el-button size="small" @click="getDataCollectionByShopOrder">刷新</el-button>
+            <el-button size="small" @click="getDataCollectionByShopOrder">{{ $t('common.refresh') }}</el-button>
             <el-button type="primary" size="small" :loading="loading" @click="submitForm">手动提交</el-button>
             <el-checkbox v-model="autoUpload" size="small" border>自动上传</el-checkbox>
           </div>
@@ -77,8 +77,8 @@
       <el-form ref="queryFormRef" :model="workOrderQueryParams" :rules="workOrderRules" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item label="工单号码" prop="shopOrder">
-              <HistoryInput ref="workOrderInputRef" v-model.trim="workOrderQueryParams.shopOrder" :config="shopOrderConfig" placeholder="请输入工单号码">
+            <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
+              <HistoryInput ref="workOrderInputRef" v-model.trim="workOrderQueryParams.shopOrder" :config="shopOrderConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })">
                 <template #append>
                   <el-button icon="Search" @click="openShopOrderDialog" />
                 </template>
@@ -167,13 +167,13 @@
               <span class="summary-title">最新称重结果</span>
               <span class="summary-time">{{ latestHistoryRow.timestamp }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">工单</span>
+              <span class="summary-inline-label">{{ $t('fields.workOrder') }}</span>
               <span class="hero-sfc">{{ latestHistoryRow.shopOrder }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">重量</span>
+              <span class="summary-inline-label">{{ $t('pages.weight') }}</span>
               <span class="hero-weight">{{ latestHistoryRow.actualWeight }}</span>
               <span class="summary-meta">
-                下限 <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> 上限 <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
+                {{ $t('pages.lowerLimit') }} <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> {{ $t('pages.upperLimit') }} <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
               </span>
               <el-tag class="summary-result-tag" size="small" :type="latestHistoryRow.result === 'PASS' ? 'success' : latestHistoryRow.result === 'FAIL' ? 'danger' : 'warning'">
                 {{ latestHistoryRow.result === 'PASS' ? '成功' : latestHistoryRow.result === 'FAIL' ? '失败' : latestHistoryRow.result }}
@@ -191,23 +191,23 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">历史数据</span>
-            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} 条）</span>
+            <span class="history-header-title">{{ $t('pageLabels.historicalData') }}</span>
+            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} {{ $t('pages.recordsLabel') }}</span>
           </div>
-          <el-button type="info" size="small" @click.stop="clearHistoryData">清空历史</el-button>
+          <el-button type="info" size="small" @click.stop="clearHistoryData">{{ $t('pages.clearHistory') }}</el-button>
         </div>
       </template>
 
       <div v-show="historyExpanded" class="history-card-body">
         <el-table :data="paginatedHistoryData" style="width: 100%" size="small" max-height="300" border>
-          <el-table-column prop="timestamp" label="时间" min-width="160" />
-          <el-table-column prop="shopOrder" label="工单号" min-width="140" />
-          <el-table-column prop="item" label="产品编码" min-width="120" />
-          <el-table-column prop="itemDesc" label="物料描述" min-width="150" />
-          <el-table-column prop="actualWeight" label="重量" min-width="90" />
-          <el-table-column prop="lowLimit" label="下限" min-width="80" />
-          <el-table-column prop="hightLimit" label="上限" min-width="80" />
-          <el-table-column label="结果" min-width="80">
+          <el-table-column prop="timestamp" :label="$t('fields.time')" min-width="160" />
+          <el-table-column prop="shopOrder" :label="$t('fields.workOrderNumber')" min-width="140" />
+          <el-table-column prop="item" :label="$t('pages.productCode')" min-width="120" />
+          <el-table-column prop="itemDesc" :label="$t('fields.materialDescription')" min-width="150" />
+          <el-table-column prop="actualWeight" :label="$t('pages.weight')" min-width="90" />
+          <el-table-column prop="lowLimit" :label="$t('pages.lowerLimit')" min-width="80" />
+          <el-table-column prop="hightLimit" :label="$t('pages.upperLimit')" min-width="80" />
+          <el-table-column :label="$t('pages.result')" min-width="80">
             <template #default="scope">
               <el-tag :type="scope.row.result === 'PASS' ? 'success' : scope.row.result === 'FAIL' ? 'danger' : 'warning'">
                 {{ scope.row.result === 'PASS' ? '成功' : scope.row.result === 'FAIL' ? '失败' : scope.row.result }}

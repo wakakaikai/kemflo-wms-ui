@@ -16,11 +16,11 @@
 
         <div v-show="historyExpanded" class="history-card-body">
           <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="采购单号" prop="poNumber">
-              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" placeholder="请输入采购单号" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.purchaseOrderNumber')" prop="poNumber">
+              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="项次" prop="itemNumber">
-              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" placeholder="请输入项次" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.lineItem')" prop="itemNumber">
+              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.enter', { field: $t('fields.lineItem') })" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="组件物料" prop="componentMaterial">
               <HistoryInput v-model="queryParams.componentMaterial" :config="materialConfig" placeholder="请输入组件物料" @keyup.enter="handleQuery" />
@@ -29,30 +29,30 @@
               <el-checkbox v-model="queryParams.showOpenQuantityZero" @change="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">查询</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
 
           <div class="search-result">
             <el-table ref="bomTableRef" :data="bomList" height="300" border v-loading="loading" @selection-change="handleSelectionChange">
               <el-table-column type="selection" width="55" align="center" />
-              <el-table-column v-if="columns[0].visible" label="采购单号" align="left" prop="poNumber" fixed="left" min-width="120" />
-              <el-table-column v-if="columns[1].visible" label="项次" align="left" prop="itemNumber" fixed="left" min-width="80" />
+              <el-table-column v-if="columns[0].visible" :label="$t('fields.purchaseOrderNumber')" align="left" prop="poNumber" fixed="left" min-width="120" />
+              <el-table-column v-if="columns[1].visible" :label="$t('fields.lineItem')" align="left" prop="itemNumber" fixed="left" min-width="80" />
               <el-table-column v-if="columns[2].visible" label="组件物料" align="left" prop="componentMaterial" min-width="135" />
-              <el-table-column v-if="columns[3].visible" label="物料描述" align="left" prop="componentDesc" show-overflow-tooltip min-width="140" />
-              <el-table-column v-if="columns[4].visible" label="需求数量" align="right" min-width="100">
+              <el-table-column v-if="columns[3].visible" :label="$t('fields.materialDescription')" align="left" prop="componentDesc" show-overflow-tooltip min-width="140" />
+              <el-table-column v-if="columns[4].visible" :label="$t('fields.requiredQuantity')" align="right" min-width="100">
                 <template #default="scope">{{ formatQty(scope.row.componentQty) }}</template>
               </el-table-column>
               <el-table-column v-if="columns[5].visible" label="已发数量" align="right" min-width="100">
                 <template #default="scope">{{ formatQty(scope.row.receivedQuantity) }}</template>
               </el-table-column>
-              <el-table-column v-if="columns[6].visible" label="未清数量" align="right" min-width="100">
+              <el-table-column v-if="columns[6].visible" :label="$t('pages.openQuantity')" align="right" min-width="100">
                 <template #default="scope">{{ formatQty(scope.row.openQuantity) }}</template>
               </el-table-column>
-              <el-table-column v-if="columns[7].visible" label="单位" align="center" prop="orderUnit" min-width="70" />
-              <el-table-column v-if="columns[8].visible" label="供应商代码" align="center" prop="supplierCode" min-width="120" />
-              <el-table-column v-if="columns[9].visible" label="供应商名称" align="center" prop="supplierName" show-overflow-tooltip min-width="120" />
+              <el-table-column v-if="columns[7].visible" :label="$t('fields.unit')" align="center" prop="orderUnit" min-width="70" />
+              <el-table-column v-if="columns[8].visible" :label="$t('fields.supplierCode')" align="center" prop="supplierCode" min-width="120" />
+              <el-table-column v-if="columns[9].visible" :label="$t('fields.supplierName')" align="center" prop="supplierName" show-overflow-tooltip min-width="120" />
             </el-table>
             <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
           </div>
@@ -79,7 +79,7 @@
               <span class="header-title">发料清单</span>
             </div>
             <div class="header-actions" @click.stop>
-              <el-button type="danger" @click="clearIssueList" :disabled="issueList.length === 0">清空列表</el-button>
+              <el-button type="danger" @click="clearIssueList" :disabled="issueList.length === 0">{{ $t('pages.clearList') }}</el-button>
             </div>
           </div>
         </template>
@@ -88,18 +88,18 @@
           <el-form :model="fixedIssueForm" ref="fixedIssueFormRef" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="物料单" prop="mtsnr">
-                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" placeholder="请输入物料单" />
+                <el-form-item :label="$t('pages.materialDocument')" prop="mtsnr">
+                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.enter', { field: $t('pages.materialDocument') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="抬头文本" prop="bktxt">
-                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" placeholder="请输入抬头文本" />
+                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="过账日期" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" placeholder="请选择过账日期" />
+                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -115,15 +115,15 @@
 
           <el-table :data="issueList" border style="width: 100%" v-loading="tableLoading" max-height="400">
             <el-table-column type="index" width="50" align="center" />
-            <el-table-column label="物料编码" prop="materialCode" min-width="135" />
-            <el-table-column label="物料描述" prop="materialDesc" show-overflow-tooltip min-width="140" />
-            <el-table-column label="供应商" prop="supplierCode" min-width="110" />
-            <el-table-column label="供应商" prop="supplierName" show-overflow-tooltip min-width="110" />
-            <el-table-column label="源库位信息" min-width="200">
+            <el-table-column :label="$t('fields.materialCode')" prop="materialCode" min-width="135" />
+            <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" show-overflow-tooltip min-width="140" />
+            <el-table-column :label="$t('fields.supplier')" prop="supplierCode" min-width="110" />
+            <el-table-column :label="$t('fields.supplier')" prop="supplierName" show-overflow-tooltip min-width="110" />
+            <el-table-column :label="$t('fields.sourceLocationInformation')" min-width="200">
               <template #default="scope">
                 <div class="inventory-source-cell">
                   <div v-if="scope.row.locationCode">
-                    <div>库位: {{ scope.row.locationCode || '-' }}</div>
+                    <div>{{ $t('pages.location') }} {{ scope.row.locationCode || '-' }}</div>
                     <div>批次: {{ scope.row.batchCode || '-' }}</div>
                   </div>
                   <el-tag v-else type="warning" size="small">未选择库存</el-tag>
@@ -131,12 +131,12 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column label="未清数量" min-width="155" align="right">
+            <el-table-column :label="$t('pages.openQuantity')" min-width="155" align="right">
               <template #default="scope">
                 {{ formatQtyWithUnit(scope.row.orderOpenQuantity, scope.row.orderUnit) }}
               </template>
             </el-table-column>
-            <el-table-column label="发料数量" align="center" min-width="200">
+            <el-table-column :label="$t('fields.issueQuantity')" align="center" min-width="200">
               <template #default="scope">
                 <div class="issue-qty-cell">
                   <el-input-number v-model="scope.row.issueQuantity" :min="0" :max="resolveIssueQuantityMax(scope.row)" :precision="3" size="small" controls-position="right" />
@@ -144,7 +144,7 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column label="操作" width="80" align="center">
+            <el-table-column :label="$t('common.operations')" width="80" align="center">
               <template #default="scope">
                 <el-button type="danger" link icon="Delete" @click="removeFromIssueList(scope.$index)"></el-button>
               </template>
@@ -163,6 +163,7 @@
 </template>
 
 <script setup name="PoSubcontractIssue" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { queryPoItemBomPageList, subcontractIssue } from '@/api/wms/purchaseOrderSubcontractIssue';
 import { PurchaseOrderBomQuery, PurchaseOrderBomVO } from '@/api/wms/purchaseOrderSubcontractIssue/types';
 import HistoryInput from '@/components/HistoryInput/index.vue';
@@ -344,12 +345,12 @@ const resolveRemainingOpenQuantity = (row: any, excludeIndex?: number) => {
 
 const addSelectedToIssueList = () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择需要发料的 BOM 行');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectBomLinesForIssue'));
     return;
   }
   const missingSupplier = selectedSearchItems.value.filter((item) => !item.supplierCode);
   if (missingSupplier.length > 0) {
-    proxy?.$modal.msgWarning('选中行存在未维护供应商的物料，请先维护供应商');
+    proxy?.$modal.msgWarning(translateMessage('feedback.configureMissingSuppliersForSelectedMaterialsFirst'));
     return;
   }
   const newItems = selectedSearchItems.value.map((item) => {
@@ -430,7 +431,7 @@ const handleInventoryConfirm = ({ locations }: { locations: any[] }) => {
     .filter((row) => toNumber(row.issueQuantity) > 0);
 
   if (!splitRows.length) {
-    proxy?.$modal.msgWarning('发料数量不能超过未清数量（库存单位）');
+    proxy?.$modal.msgWarning(translateMessage('feedback.issueQuantityCannotExceedOpenQuantityInStock'));
     return;
   }
 

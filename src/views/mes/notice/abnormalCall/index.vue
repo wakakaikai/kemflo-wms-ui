@@ -56,7 +56,7 @@
                 <el-icon class="mr-1">
                   <Box />
                 </el-icon>
-                物料
+                {{ $t('fields.material') }}
                 <div class="indicator-bar"></div>
               </el-button>
 
@@ -65,7 +65,7 @@
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="equipment" />
                 </div>
-                设备
+                {{ $t('fields.device') }}
                 <div class="indicator-bar"></div>
               </el-button>
 
@@ -110,7 +110,7 @@
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="other" />
                 </div>
-                其他
+                {{ $t('pageLabels.other') }}
                 <div class="indicator-bar"></div>
               </el-button>
             </div>
@@ -164,6 +164,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { Operation, HomeFilled, Close, Medal, Box, MoreFilled, Setting } from '@element-plus/icons-vue';
 
 import { ResourceTypeVO } from '@/api/mes/resourceType/types';
@@ -324,11 +325,11 @@ const removeWorkCenterInLocalStorage = () => {
 // 物料呼叫确认
 const confirmMaterialCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning('请选择工作中心');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning('请选择工位');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
     return;
   }
   ElMessageBox({
@@ -349,8 +350,8 @@ const confirmMaterialCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: '呼叫',
-    cancelButtonText: '取消',
+    confirmButtonText: translateMessage('common.call'),
+    cancelButtonText: translateMessage('common.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -371,11 +372,11 @@ const confirmMaterialCall = () => {
 // 设备呼叫确认
 const confirmEquipmentCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning('请选择工作中心');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning('请选择工位');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
     return;
   }
   ElMessageBox({
@@ -396,8 +397,8 @@ const confirmEquipmentCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: '呼叫',
-    cancelButtonText: '取消',
+    confirmButtonText: translateMessage('common.call'),
+    cancelButtonText: translateMessage('common.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -418,11 +419,11 @@ const confirmEquipmentCall = () => {
 // 品质呼叫确认
 const confirmQualityCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning('请选择工作中心');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning('请选择工位');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
     return;
   }
   ElMessageBox({
@@ -443,8 +444,8 @@ const confirmQualityCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: '呼叫',
-    cancelButtonText: '取消',
+    confirmButtonText: translateMessage('common.call'),
+    cancelButtonText: translateMessage('common.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -465,11 +466,11 @@ const confirmQualityCall = () => {
 // 制程呼叫确认
 const confirmProductCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning('请选择工作中心');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning('请选择工位');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
     return;
   }
   ElMessageBox({
@@ -490,8 +491,8 @@ const confirmProductCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: '呼叫',
-    cancelButtonText: '取消',
+    confirmButtonText: translateMessage('common.call'),
+    cancelButtonText: translateMessage('common.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -512,11 +513,11 @@ const confirmProductCall = () => {
 // 动力呼叫
 const confirmPowerCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning('请选择工作中心');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning('请选择工位');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
     return;
   }
   ElMessageBox({
@@ -537,8 +538,8 @@ const confirmPowerCall = () => {
     showClose: true,
     closeOnClickModal: false,
     closeOnPressEscape: false,
-    confirmButtonText: '呼叫',
-    cancelButtonText: '取消',
+    confirmButtonText: translateMessage('common.call'),
+    cancelButtonText: translateMessage('common.cancel'),
     dangerouslyUseHTMLString: true,
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -559,11 +560,11 @@ const confirmPowerCall = () => {
 // 治具呼叫确认函数
 const confirmFixtureCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning('请选择工作中心');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning('请选择工位');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
     return;
   }
   ElMessageBox({
@@ -584,8 +585,8 @@ const confirmFixtureCall = () => {
     showClose: true,
     closeOnClickModal: false,
     closeOnPressEscape: false,
-    confirmButtonText: '呼叫',
-    cancelButtonText: '取消',
+    confirmButtonText: translateMessage('common.call'),
+    cancelButtonText: translateMessage('common.cancel'),
     dangerouslyUseHTMLString: true,
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -606,11 +607,11 @@ const confirmFixtureCall = () => {
 // 其他呼叫确认
 const confirmOtherCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning('请选择工作中心');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning('请选择工位');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
     return;
   }
   ElMessageBox({
@@ -631,8 +632,8 @@ const confirmOtherCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: '呼叫',
-    cancelButtonText: '取消',
+    confirmButtonText: translateMessage('common.call'),
+    cancelButtonText: translateMessage('common.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {

@@ -5,19 +5,19 @@
         <el-form ref="workOrderProcessFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="工序" prop="process">
-                <el-input v-model="queryParams.process" placeholder="请输入工序" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.operation')" prop="process">
+                <el-input v-model="queryParams.process" :placeholder="$t('common.enter', { field: $t('fields.operation') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="工序描述" prop="processShortDesc">
-                <el-input v-model="queryParams.processShortDesc" placeholder="请输入工序描述" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.operationDescription')" prop="processShortDesc">
+                <el-input v-model="queryParams.processShortDesc" :placeholder="$t('common.enter', { field: $t('fields.operationDescription') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -27,28 +27,29 @@
       <el-table ref="tableRef" v-loading="loading" :data="workOrderProcessList" style="width: 100%" border @selection-change="handleSelectionChange">
         <!-- 多选列 -->
         <el-table-column type="selection" width="55" />
-        <el-table-column label="工单号" align="center" prop="workOrderNo" />
-        <el-table-column label="工序" align="center" prop="process" />
-        <el-table-column label="工序描述" align="center" prop="processShortDesc" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('fields.operation')" align="center" prop="process" />
+        <el-table-column :label="$t('fields.operationDescription')" align="center" prop="processShortDesc" />
         <el-table-column label="控制码" align="center" prop="controlCode" />
-        <el-table-column label="工艺路线" align="center" prop="router" />
-        <el-table-column label="工作中心" align="center" prop="workCenter" />
-        <el-table-column label="基本数量" align="center" prop="baseQty" />
-        <el-table-column label="员工人数" align="center" prop="personNumber" />
+        <el-table-column :label="$t('fields.routing')" align="center" prop="router" />
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('pageLabels.baseQuantity')" align="center" prop="baseQty" />
+        <el-table-column :label="$t('pageLabels.employeeCount')" align="center" prop="personNumber" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="WorkOrderProcessDialog" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import useDialog from '@/hooks/useDialog';
 import { listWorkOrderProcess } from '@/api/wms/workOrderProcess';
 import { WorkOrderProcessVO, WorkOrderProcessQuery, WorkOrderProcessForm } from '@/api/wms/workOrderProcess/types';
@@ -169,7 +170,7 @@ const handleSelectionChange = (selection: WorkOrderProcessVO[]) => {
 /** 提交按钮 */
 const submitForm = () => {
   if (selectedRows.value.length === 0) {
-    proxy?.$modal.msgWarning('请至少选择一条数据');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAtLeastOneRecord'));
     return;
   }
   emit('workOrderProcessSelectCallBack', selectedRows.value);

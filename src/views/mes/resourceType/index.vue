@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="资源类型编码" prop="resourceType">
-              <el-input v-model="queryParams.resourceType" placeholder="请输入数据行索引" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.resourceTypeCode')" prop="resourceType">
+              <el-input v-model="queryParams.resourceType" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="资源类型描述" prop="description">
-              <el-input v-model="queryParams.description" placeholder="请输入资源类型描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.resourceTypeDescription')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.resourceTypeDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:resourceType:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:resourceType:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:resourceType:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:resourceType:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:resourceType:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:resourceType:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:resourceType:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:resourceType:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,15 +40,15 @@
 
       <el-table v-loading="loading" :data="resourceTypeList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="资源类型编码" align="center" prop="resourceType" />
-        <el-table-column label="资源类型描述" align="center" prop="description" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.resourceTypeCode')" align="center" prop="resourceType" />
+        <el-table-column :label="$t('fields.resourceTypeDescription')" align="center" prop="description" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:resourceType:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:resourceType:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -58,22 +58,22 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改资源类型对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="resourceTypeFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="资源类型编码" prop="resourceType">
-          <el-input v-model="form.resourceType" placeholder="请输入资源类型编码" />
+        <el-form-item :label="$t('fields.resourceTypeCode')" prop="resourceType">
+          <el-input v-model="form.resourceType" :placeholder="$t('common.enter', { field: $t('fields.resourceTypeCode') })" />
         </el-form-item>
-        <el-form-item label="资源类型描述" prop="description">
-          <el-input v-model="form.description" placeholder="请输入资源类型描述" />
+        <el-form-item :label="$t('fields.resourceTypeDescription')" prop="description">
+          <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.resourceTypeDescription') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -81,6 +81,7 @@
 </template>
 
 <script setup name="ResourceType" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listResourceType, pageResourceType, getResourceType, delResourceType, addResourceType, updateResourceType } from '@/api/mes/resourceType';
 import { ResourceTypeVO, ResourceTypeQuery, ResourceTypeForm } from '@/api/mes/resourceType/types';
 
@@ -145,11 +146,11 @@ const data = reactive<PageData<ResourceTypeForm, ResourceTypeQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '记录唯一ID不能为空', trigger: 'blur' }],
-    handle: [{ required: true, message: '数据行索引不能为空', trigger: 'blur' }],
-    resourceType: [{ required: true, message: '资源类型编码不能为空', trigger: 'change' }],
-    description: [{ required: true, message: '资源类型描述不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }],
+    handle: [{ required: true, message: requiredFieldMessage('dataRowIndex'), trigger: 'blur' }],
+    resourceType: [{ required: true, message: requiredFieldMessage('resourceTypeCode'), trigger: 'change' }],
+    description: [{ required: true, message: requiredFieldMessage('resourceTypeDescription'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }]
   }
 });
 
@@ -222,7 +223,7 @@ const submitForm = () => {
       } else {
         await addResourceType(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -232,9 +233,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ResourceTypeVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除资源类型编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('resourceType', _ids)).finally(() => (loading.value = false));
   await delResourceType(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="工序编码" prop="operation">
-              <el-input v-model="queryParams.operation" placeholder="请输入工序编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.operationCode')" prop="operation">
+              <el-input v-model="queryParams.operation" :placeholder="$t('common.enter', { field: $t('fields.operationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="queryParams.description" placeholder="请输入描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工序类型" prop="resourceTypeBo">
-              <el-input v-model="queryParams.resourceTypeBo" placeholder="请输入" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.operationType')" prop="resourceTypeBo">
+              <el-input v-model="queryParams.resourceTypeBo" :placeholder="$t('pageLabels.enterAValue')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:operation:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['mes:operation:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:operation:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['mes:operation:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:operation:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['mes:operation:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:operation:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['mes:operation:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -43,21 +43,21 @@
 
       <el-table v-loading="loading" :data="operationList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="工序编码" align="center" prop="operation" />
-        <el-table-column label="描述" align="center" prop="description" />
-        <el-table-column label="状态" align="center" prop="status" />
-        <el-table-column label="工序类型" align="center" prop="type" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="创建者" align="center" prop="creator" />
-        <el-table-column label="创建时间" align="center" prop="createTime" />
-        <el-table-column label="更新者" align="center" prop="updater" />
-        <el-table-column label="更新时间" align="center" prop="modifyTime" width="180" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.operationCode')" align="center" prop="operation" />
+        <el-table-column :label="$t('fields.description')" align="center" prop="description" />
+        <el-table-column :label="$t('common.status')" align="center" prop="status" />
+        <el-table-column :label="$t('fields.operationType')" align="center" prop="type" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="180" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['mes:operation:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['mes:operation:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -67,25 +67,25 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改工序对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="operationFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="数据行索引" prop="handle">
-          <el-input v-model="form.handle" placeholder="请输入数据行索引" />
+        <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
+          <el-input v-model="form.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" />
         </el-form-item>
-        <el-form-item label="工序编码" prop="operation">
-          <el-input v-model="form.operation" placeholder="请输入工序编码" />
+        <el-form-item :label="$t('fields.operationCode')" prop="operation">
+          <el-input v-model="form.operation" :placeholder="$t('common.enter', { field: $t('fields.operationCode') })" />
         </el-form-item>
-        <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" placeholder="请输入描述" />
+        <el-form-item :label="$t('fields.description')" prop="description">
+          <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" />
         </el-form-item>
-        <el-form-item label="资源类型" prop="resourceTypeBo">
-          <el-input v-model="form.resourceTypeBo" placeholder="请输入" />
+        <el-form-item :label="$t('fields.resourceType')" prop="resourceTypeBo">
+          <el-input v-model="form.resourceTypeBo" :placeholder="$t('pageLabels.enterAValue')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -93,6 +93,7 @@
 </template>
 
 <script setup name="Operation" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listOperation, getOperation, delOperation, addOperation, updateOperation } from '@/api/mes/operation';
 import { OperationVO, OperationQuery, OperationForm } from '@/api/mes/operation/types';
 
@@ -149,12 +150,12 @@ const data = reactive<PageData<OperationForm, OperationQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '记录唯一ID不能为空', trigger: 'blur' }],
-    handle: [{ required: true, message: '数据行索引不能为空', trigger: 'blur' }],
-    operation: [{ required: true, message: '工序编码不能为空', trigger: 'blur' }],
-    description: [{ required: true, message: '描述不能为空', trigger: 'blur' }],
-    status: [{ required: true, message: '状态不能为空', trigger: 'change' }],
-    type: [{ required: true, message: '工序类型不能为空', trigger: 'change' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }],
+    handle: [{ required: true, message: requiredFieldMessage('dataRowIndex'), trigger: 'blur' }],
+    operation: [{ required: true, message: requiredFieldMessage('operationCode'), trigger: 'blur' }],
+    description: [{ required: true, message: requiredFieldMessage('description'), trigger: 'blur' }],
+    status: [{ required: true, message: requiredFieldMessage('status'), trigger: 'change' }],
+    type: [{ required: true, message: requiredFieldMessage('operationType'), trigger: 'change' }]
   }
 });
 
@@ -227,7 +228,7 @@ const submitForm = () => {
       } else {
         await addOperation(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -237,9 +238,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: OperationVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除工序编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('operation', _ids)).finally(() => (loading.value = false));
   await delOperation(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

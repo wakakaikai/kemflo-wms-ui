@@ -11,12 +11,12 @@
       <table class="print-table">
         <thead>
           <tr>
-            <th>工单号</th>
-            <th>物料编码</th>
-            <th>物料名称</th>
-            <th>需求数量</th>
-            <th>实发数量</th>
-            <th>单位</th>
+            <th>{{ $t('fields.workOrderNumber') }}</th>
+            <th>{{ $t('fields.materialCode') }}</th>
+            <th>{{ $t('fields.materialName') }}</th>
+            <th>{{ $t('fields.requiredQuantity') }}</th>
+            <th>{{ $t('pages.actualIssuedQuantity') }}</th>
+            <th>{{ $t('fields.unit') }}</th>
           </tr>
         </thead>
         <tbody>

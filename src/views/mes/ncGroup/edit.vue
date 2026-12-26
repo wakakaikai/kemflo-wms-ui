@@ -1,32 +1,32 @@
 <template>
   <div v-loading="loading" class="nc-group-editor">
-    <div class="action-bar"><el-button icon="ArrowLeft" :disabled="saving" @click="goBack">返回</el-button><el-button type="primary" icon="Check" :loading="saving" :disabled="!ready || loading" @click="handleSave">保存</el-button></div>
+    <div class="action-bar"><el-button icon="ArrowLeft" :disabled="saving" @click="goBack">{{ $t('common.back') }}</el-button><el-button type="primary" icon="Check" :loading="saving" :disabled="!ready || loading" @click="handleSave">{{ $t('common.save') }}</el-button></div>
     <el-alert v-if="loadFailed" title="不合格组信息加载失败，请重新加载后操作" type="error" :closable="false" show-icon><el-button type="primary" link @click="loadData">重新加载</el-button></el-alert>
     <template v-else>
       <el-card shadow="never" class="section-card">
-        <template #header><div class="section-title">基本信息</div></template>
+        <template #header><div class="section-title">{{ $t('pages.basicInformation') }}</div></template>
         <el-form ref="formRef" :model="form" :rules="rules" :disabled="saving" label-width="150px">
           <el-row :gutter="40">
             <el-col :xs="24" :lg="12"
-              ><el-form-item label="不合格组" prop="ncGroup"><el-input v-model="form.ncGroup" :disabled="isEdit" placeholder="请输入不合格组" maxlength="100" /></el-form-item
+              ><el-form-item :label="$t('fields.nonconformanceGroup')" prop="ncGroup"><el-input v-model="form.ncGroup" :disabled="isEdit" :placeholder="$t('common.enter', { field: $t('fields.nonconformanceGroup') })" maxlength="100" /></el-form-item
             ></el-col>
             <el-col :xs="24" :lg="12"
-              ><el-form-item label="描述" prop="description"><el-input v-model="form.description" placeholder="请输入描述" maxlength="200" clearable /></el-form-item
+              ><el-form-item :label="$t('fields.description')" prop="description"><el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" maxlength="200" clearable /></el-form-item
             ></el-col>
             <el-col :xs="24" :lg="12"
               ><el-form-item label="对所有工序有效" prop="validAtAllOperations"><el-switch v-model="form.validAtAllOperations" active-value="true" inactive-value="false" /></el-form-item
             ></el-col>
             <el-col :xs="24" :lg="12"
-              ><el-form-item label="筛选优先级" prop="priority"><el-input-number v-model="form.priority" :min="0" :max="2147483647" :precision="0" controls-position="right" /></el-form-item
+              ><el-form-item :label="$t('fields.filterPriority')" prop="priority"><el-input-number v-model="form.priority" :min="0" :max="2147483647" :precision="0" controls-position="right" /></el-form-item
             ></el-col>
             <el-col :span="24"
-              ><el-form-item label="备注"><el-input v-model="form.remark" type="textarea" :rows="3" maxlength="500" show-word-limit placeholder="请输入备注" /></el-form-item
+              ><el-form-item :label="$t('common.remark')"><el-input v-model="form.remark" type="textarea" :rows="3" maxlength="500" show-word-limit :placeholder="$t('common.enter', { field: $t('fields.remark') })" /></el-form-item
             ></el-col>
           </el-row>
         </el-form>
       </el-card>
       <el-card shadow="never" class="section-card">
-        <template #header><div class="section-title">不合格代码</div></template>
+        <template #header><div class="section-title">{{ $t('pages.nonconformanceCodes') }}</div></template>
         <div class="member-panel" :class="{ 'is-saving': saving }">
           <el-transfer v-model="form.ncCodeBoList" :data="transferOptions" :titles="['可用不合格代码', '已分配不合格代码']" filterable filter-placeholder="搜索代码或描述" target-order="push">
             <template #default="{ option }"
@@ -41,6 +41,7 @@
 </template>
 
 <script setup name="NcGroupEdit" lang="ts">
+import { requiredFieldMessage, translateMessage, validationMessage } from '@/utils/i18n';
 import { addNcGroup, getNcGroup, listNcGroupCodeOptions, updateNcGroup } from '@/api/mes/ncGroup';
 import type { NcGroupForm } from '@/api/mes/ncGroup/types';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -58,10 +59,10 @@ const defaults = (): NcGroupForm => ({ id: undefined, ncGroup: '', description: 
 const form = reactive<NcGroupForm>(defaults());
 const rules = {
   ncGroup: [
-    { required: true, message: '不合格组不能为空', trigger: 'blur' },
-    { pattern: /^[^,:\s]+$/, message: '不合格组不能包含空白、逗号或冒号', trigger: 'blur' }
+    { required: true, message: requiredFieldMessage('nonconformanceGroup'), trigger: 'blur' },
+    { pattern: /^[^,:\s]+$/, message: validationMessage('validation.nonconformanceGroupCannotContainSpaces'), trigger: 'blur' }
   ],
-  priority: [{ required: true, message: '筛选优先级不能为空', trigger: 'change' }]
+  priority: [{ required: true, message: requiredFieldMessage('filterPriority'), trigger: 'change' }]
 };
 
 const loadData = async () => {
@@ -115,7 +116,7 @@ const handleSave = async () => {
     const payload: NcGroupForm = { ...form, ncCodeBoList: [...form.ncCodeBoList] };
     if (isEdit.value) await updateNcGroup(payload);
     else await addNcGroup(payload);
-    proxy?.$modal.msgSuccess('保存成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.saved'));
     goBack();
   } finally {
     saving.value = false;

@@ -38,7 +38,7 @@
 
     <div v-if="!deviceId" class="empty-state">
       <el-icon><Monitor /></el-icon>
-      <span>请选择设备</span>
+      <span>{{ $t('common.choose', { field: $t('fields.device') }) }}</span>
     </div>
 
     <div v-else-if="filteredCards.length" class="metric-grid">

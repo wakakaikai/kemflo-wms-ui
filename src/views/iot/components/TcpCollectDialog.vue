@@ -7,11 +7,11 @@
           <span class="summary-value">{{ stats.total }}</span>
         </div>
         <div class="summary-item success">
-          <span class="summary-label">成功</span>
+          <span class="summary-label">{{ $t('pages.success') }}</span>
           <span class="summary-value">{{ stats.success }}</span>
         </div>
         <div class="summary-item fail">
-          <span class="summary-label">失败</span>
+          <span class="summary-label">{{ $t('pages.failed') }}</span>
           <span class="summary-value">{{ stats.fail }}</span>
         </div>
       </div>
@@ -25,13 +25,13 @@
           <div class="panel-title">数据解析结果</div>
           <el-empty v-if="!points.length" description="请先配置映射点位，数据地址请填写 V.GetData(...) " />
           <el-table v-else :data="points" border stripe max-height="480" class="map-table" table-layout="auto">
-            <el-table-column label="编码" prop="pointCode" min-width="100" show-overflow-tooltip>
+            <el-table-column :label="$t('fields.code')" prop="pointCode" min-width="100" show-overflow-tooltip>
               <template #default="scope">
                 <code>{{ scope.row.pointCode }}</code>
               </template>
             </el-table-column>
-            <el-table-column label="名称" prop="pointName" min-width="110" show-overflow-tooltip />
-            <el-table-column label="数据地址" prop="tagAddress" min-width="160" show-overflow-tooltip>
+            <el-table-column :label="$t('fields.name')" prop="pointName" min-width="110" show-overflow-tooltip />
+            <el-table-column :label="$t('pageLabels.dataAddress')" prop="tagAddress" min-width="160" show-overflow-tooltip>
               <template #default="scope">
                 <code>{{ scope.row.tagAddress || '—' }}</code>
               </template>
@@ -50,12 +50,13 @@
     <template #footer>
       <el-button icon="Camera" :loading="capturing" :disabled="!hasContent" @click="onCapture">截图保存</el-button>
       <el-button type="primary" icon="DataLine" :loading="refreshing" @click="emit('refresh')">重新采集</el-button>
-      <el-button @click="emit('update:visible', false)">关闭</el-button>
+      <el-button @click="emit('update:visible', false)">{{ $t('common.close') }}</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, nextTick, ref, watch } from 'vue';
 import type { PointReadItem, TcpMessageItem } from '@/api/iot/device';
 import html2canvas from 'html2canvas';
@@ -215,10 +216,10 @@ const onCapture = async () => {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
     const safeTitle = (props.title || 'TCP采集').replace(/[\\/:*?"<>|]/g, '_');
     await captureScreenshot(captureRef.value, `${safeTitle}_${stamp}.png`);
-    ElMessage.success('截图已保存');
+    ElMessage.success(translateMessage('feedback.screenshotSaved'));
   } catch (e) {
     console.error(e);
-    ElMessage.error('截图失败');
+    ElMessage.error(translateMessage('feedback.screenshotFailed'));
   } finally {
     capturing.value = false;
   }

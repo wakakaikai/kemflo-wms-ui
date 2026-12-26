@@ -4,23 +4,23 @@
       <div v-show="showSearch" class="mt-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="栈板编号" prop="palletCode">
-              <el-input v-model="queryParams.palletCode" placeholder="请输入栈板编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
+              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="打包编号" prop="packingCode">
-              <el-input v-model="queryParams.packingCode" placeholder="请输入打包编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.packingNumber')" prop="packingCode">
+              <el-input v-model="queryParams.packingCode" :placeholder="$t('common.enter', { field: $t('fields.packingNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="目的仓库" prop="warehouseCode">
-              <el-input v-model="queryParams.warehouseCode" placeholder="请输入目的仓库" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.destinationWarehouse')" prop="warehouseCode">
+              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.destinationWarehouse') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="标签码" prop="sn">
-              <el-input v-model="queryParams.sn" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.labelCode')" prop="sn">
+              <el-input v-model="queryParams.sn" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="操作时间" prop="dateTimeRange">
-              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" start-placeholder="请选择开始日期" end-placeholder="请选择结束日期" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
+            <el-form-item :label="$t('pages.actionTime')" prop="dateTimeRange">
+              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })" :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
             <!--            <el-form-item label="归属部门" prop="createDept">-->
             <!--              <el-tree-select-->
@@ -35,9 +35,9 @@
             <!--              />-->
             <!--            </el-form-item>-->
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
               <el-button type="warning" icon="Search" @click="handleAllTabQuery">查询所有状态</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -49,7 +49,7 @@
       <el-tab-pane name="all">
         <template #label>
           <el-badge :value="allCount" class="item" color="#67c23a" :offset="[10, 0]" :max="9999999999">
-            <span>全部</span>
+            <span>{{ $t('fields.all') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -97,7 +97,7 @@
       <template #header>
         <el-row :gutter="24" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport"> 导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport"> {{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -107,58 +107,58 @@
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column type="expand">
           <template #default="scope">
-            <el-table :data="scope.row.packingDetailVoList" style="width: calc(100% - 110px); float: right; margin: 10px 0" empty-text="暂无数据">
-              <el-table-column label="序号" align="center" width="60">
+            <el-table :data="scope.row.packingDetailVoList" style="width: calc(100% - 110px); float: right; margin: 10px 0" :empty-text="$t('pages.noData')">
+              <el-table-column :label="$t('fields.sequenceNumber')" align="center" width="60">
                 <template #default="{ $index }">
                   {{ $index + 1 }}
                 </template>
               </el-table-column>
-              <el-table-column label="工单号" align="center" width="130" prop="workOrderNo">
+              <el-table-column :label="$t('fields.workOrderNumber')" align="center" width="130" prop="workOrderNo">
                 <template #default="scope">
                   <router-link :to="{ path: '/receiptOrder/packingDetailSn', query: { packingDetailId: scope.row.id } }" class="link-type">
                     <span>{{ scope.row.workOrderNo }}</span>
                   </router-link>
                 </template>
               </el-table-column>
-              <el-table-column label="标签码" align="center" width="130" prop="sn" />
-              <el-table-column label="产品料号" align="center" prop="item" />
-              <el-table-column label="产品描述" align="left" prop="itemDesc" />
-              <el-table-column label="计划数量" align="center" prop="plannedQty" />
-              <el-table-column label="打包数量" align="center" prop="packingQty" />
-              <el-table-column label="入库检" prop="receiptInspectionFlag" align="center">
+              <el-table-column :label="$t('fields.labelCode')" align="center" width="130" prop="sn" />
+              <el-table-column :label="$t('fields.productItemNumber')" align="center" prop="item" />
+              <el-table-column :label="$t('fields.productDescription')" align="left" prop="itemDesc" />
+              <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="plannedQty" />
+              <el-table-column :label="$t('fields.packingQuantity')" align="center" prop="packingQty" />
+              <el-table-column :label="$t('pageLabels.receivingInspection')" prop="receiptInspectionFlag" align="center">
                 <template #default="scope">
                   <dict-tag :options="wms_work_order_check_enable" :value="scope.row.receiptInspectionFlag" />
                 </template>
               </el-table-column>
-              <el-table-column label="物料凭证号" prop="materialOrderNo" align="center" />
-              <el-table-column label="物料文件项次" prop="materialItem" align="center" />
-              <el-table-column label="备注" prop="remark" align="center" />
+              <el-table-column :label="$t('fields.materialDocumentNumber')" prop="materialOrderNo" align="center" />
+              <el-table-column :label="$t('fields.materialDocumentItem')" prop="materialItem" align="center" />
+              <el-table-column :label="$t('common.remark')" prop="remark" align="center" />
             </el-table>
           </template>
         </el-table-column>
-        <el-table-column label="栈板编号" align="left" prop="palletCode" />
-        <el-table-column label="打包编号" align="center" prop="packingCode" />
-        <el-table-column label="目的仓库" align="left" prop="warehouseCode">
+        <el-table-column :label="$t('fields.palletNumber')" align="left" prop="palletCode" />
+        <el-table-column :label="$t('fields.packingNumber')" align="center" prop="packingCode" />
+        <el-table-column :label="$t('fields.destinationWarehouse')" align="left" prop="warehouseCode">
           <template #default="scope">
             <span v-if="scope.row.warehouseCode">{{ `${scope.row.warehouseCode} - ${scope.row.warehouseDesc}` }}</span>
             <span v-else></span>
           </template>
         </el-table-column>
-        <el-table-column label="状态" align="center" prop="status">
+        <el-table-column :label="$t('common.status')" align="center" prop="status">
           <template #default="scope">
             <dict-tag :options="wms_packing_status" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="项次数" align="left" prop="countPackingDetail">
+        <el-table-column :label="$t('pageLabels.itemCount')" align="left" prop="countPackingDetail">
           <template #default="scope">
             <span>{{ (scope.row.packingDetailVoList || []).length }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" align="center" prop="createTime" />
-        <el-table-column label="创建者" align="center" prop="createByName" />
-        <el-table-column label="更新时间" align="center" prop="updateTime" />
-        <el-table-column label="更新者" align="center" prop="updateByName" />
-        <el-table-column label="备注" align="left" prop="remark" />
+        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column :label="$t('fields.createdBy')" align="center" prop="createByName" />
+        <el-table-column :label="$t('common.updatedAt')" align="center" prop="updateTime" />
+        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updateByName" />
+        <el-table-column :label="$t('common.remark')" align="left" prop="remark" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />

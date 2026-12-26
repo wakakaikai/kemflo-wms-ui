@@ -7,13 +7,13 @@
       <router-link v-if="collapse" key="collapse" class="sidebar-logo-link" to="/">
         <img v-if="logo" :src="logo" class="sidebar-logo" />
         <h1 v-else class="sidebar-title">
-          {{ title }}
+          {{ $i18n.locale === 'zh_CN' ? title : $t('login.title') }}
         </h1>
       </router-link>
       <router-link v-else key="expand" class="sidebar-logo-link" to="/">
         <img v-if="logo" :src="logo" class="sidebar-logo" />
         <h1 class="sidebar-title">
-          {{ title }}
+          {{ $i18n.locale === 'zh_CN' ? title : $t('login.title') }}
         </h1>
       </router-link>
     </transition>

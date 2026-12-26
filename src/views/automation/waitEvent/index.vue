@@ -8,21 +8,21 @@
               <el-select v-model="queryParams.waitType" placeholder="等待类型" clearable style="width: 160px">
                 <el-option label="审批" value="APPROVAL" />
                 <el-option label="设备响应" value="DEVICE_RESPONSE" />
-                <el-option label="消息" value="MESSAGE" />
+                <el-option :label="$t('navbar.message')" value="MESSAGE" />
                 <el-option label="定时" value="SCHEDULE" />
               </el-select>
             </el-form-item>
-            <el-form-item label="状态" prop="status">
+            <el-form-item :label="$t('common.status')" prop="status">
               <el-select v-model="queryParams.status" placeholder="等待状态" clearable style="width: 140px">
                 <el-option label="等待中" value="WAITING" />
                 <el-option label="已恢复" value="RESUMED" />
                 <el-option label="已超时" value="TIMEOUT" />
-                <el-option label="已取消" value="CANCELLED" />
+                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -35,36 +35,36 @@
       </template>
 
       <el-table v-loading="loading" :data="waitEventList" border>
-        <el-table-column label="实例ID" prop="instanceId" min-width="100" />
+        <el-table-column :label="$t('fields.instanceId')" prop="instanceId" min-width="100" />
         <el-table-column label="等待类型" align="center" width="120" prop="waitType" />
         <el-table-column label="等待键" prop="waitKey" min-width="180" show-overflow-tooltip />
-        <el-table-column label="状态" align="center" width="100">
+        <el-table-column :label="$t('common.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="waitStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="过期时间" align="center" width="170" prop="expireTime">
+        <el-table-column :label="$t('pages.expirationTime')" align="center" width="170" prop="expireTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.expireTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" label="操作" width="180">
+        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="180">
           <template #default="scope">
             <el-button
               v-if="scope.row.status === 'WAITING'"
               link type="success" icon="CircleCheck"
               @click="handleComplete(scope.row)"
-            >完成</el-button>
+            >{{ $t('fields.finish') }}</el-button>
             <el-button
               v-if="scope.row.status === 'WAITING'"
               link type="danger" icon="CircleClose"
               @click="handleCancel(scope.row)"
-            >取消</el-button>
+            >{{ $t('common.cancel') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -81,6 +81,7 @@
 </template>
 
 <script setup name="AutomationWaitEvent" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, reactive, ref, toRefs, computed, onMounted } from 'vue';
 import { FormInstance } from 'element-plus';
 import { listWaitEvent, completeWaitEvent, cancelWaitEvent } from '@/api/automation/waitEvent';
@@ -135,17 +136,17 @@ const resetQuery = () => {
 
 /** 完成 */
 const handleComplete = async (row: AutoWaitEventVo) => {
-  await proxy?.$modal.confirm('确认完成该等待事件?');
+  await proxy?.$modal.confirm(translateMessage('feedback.completeThisWaitingEvent'));
   await completeWaitEvent(row.id);
-  proxy?.$modal.msgSuccess('已完成');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.completed'));
   await getList();
 };
 
 /** 取消 */
 const handleCancel = async (row: AutoWaitEventVo) => {
-  await proxy?.$modal.confirm('确认取消该等待事件?');
+  await proxy?.$modal.confirm(translateMessage('feedback.cancelThisWaitingEvent'));
   await cancelWaitEvent(row.id);
-  proxy?.$modal.msgSuccess('已取消');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.cancelled'));
   await getList();
 };
 

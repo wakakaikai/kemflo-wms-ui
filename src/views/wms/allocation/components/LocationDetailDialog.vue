@@ -3,13 +3,13 @@
     <div v-loading="loading" class="location-detail-dialog">
       <div class="material-info">
         <el-descriptions :column="isRecommendMode ? 4 : 3" border size="small">
-          <el-descriptions-item label="物料编码">{{ material?.componentMaterial }}</el-descriptions-item>
-          <el-descriptions-item label="物料描述">{{ material?.componentDesc }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('fields.materialCode')">{{ material?.componentMaterial }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('fields.materialDescription')">{{ material?.componentDesc }}</el-descriptions-item>
           <el-descriptions-item v-if="isRecommendMode" :label="issueQtyLabel">{{ formatQty(material?.issueQty) }} {{ issueUnit }}</el-descriptions-item>
           <el-descriptions-item v-if="isRecommendMode" label="需求数量(库存单位)">
             <span class="demand-qty">{{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
-          <el-descriptions-item v-if="!isRecommendMode" label="库存单位">{{ inventoryUnit || '-' }}</el-descriptions-item>
+          <el-descriptions-item v-if="!isRecommendMode" :label="$t('fields.stockUnit')">{{ inventoryUnit || '-' }}</el-descriptions-item>
           <el-descriptions-item v-if="!isRecommendMode" label="可用合计">
             <span class="demand-qty">{{ formatQty(totalUnrestrictedQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
@@ -26,24 +26,24 @@
       <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> 查询物料实时库存，按仓库 / 库位展示；不参与备料推荐与确认 </el-alert>
 
       <div class="distribution-header">
-        <span class="header-title">库存明细</span>
+        <span class="header-title">{{ $t('pages.stockDetails') }}</span>
         <div class="header-actions">
-          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">刷新</el-button>
+          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">{{ $t('common.refresh') }}</el-button>
           <template v-if="isRecommendMode">
             <el-button v-if="!readonly" size="small" :disabled="!demandInventoryQty" @click="applyRecommendation">恢复系统推荐</el-button>
             <el-tag v-if="recommendedRows.length" type="success" size="small">推荐 {{ recommendedRows.length }} 项</el-tag>
             <el-tag v-if="shortageQty > 0" type="warning" size="small">缺口 {{ formatQty(shortageQty) }} {{ inventoryUnit }}</el-tag>
-            <el-tag v-if="selectedLocations.length" type="primary" size="small">已选 {{ selectedLocations.length }} 项</el-tag>
+            <el-tag v-if="selectedLocations.length" type="primary" size="small">{{ $t('pages.selected') }} {{ selectedLocations.length }} 项</el-tag>
             <el-tag type="info" size="small">已分配 {{ formatQty(selectedPickQty) }} / {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</el-tag>
           </template>
-          <el-tag v-else type="success" size="small">明细 {{ flatRows.length }} 条</el-tag>
+          <el-tag v-else type="success" size="small">明细 {{ flatRows.length }} {{ $t('pages.records') }}</el-tag>
         </div>
       </div>
 
       <el-table ref="tableRef" :data="flatRows" row-key="rowKey" border stripe size="small" :max-height="420" @selection-change="onSelectionChange">
         <el-table-column v-if="isRecommendMode && !readonly" type="selection" width="46" :selectable="isRowSelectable" />
-        <el-table-column prop="warehouseCode" label="仓库" min-width="110" show-overflow-tooltip />
-        <el-table-column prop="locationCode" label="库位" min-width="140" show-overflow-tooltip />
+        <el-table-column prop="warehouseCode" :label="$t('fields.warehouse')" min-width="110" show-overflow-tooltip />
+        <el-table-column prop="locationCode" :label="$t('fields.location')" min-width="140" show-overflow-tooltip />
         <el-table-column label="非限制使用" width="110" align="right">
           <template #default="{ row }">{{ formatQty(rowPickAvailableQty(row)) }}</template>
         </el-table-column>
@@ -53,34 +53,34 @@
         <el-table-column label="已冻结" width="90" align="right">
           <template #default="{ row }">{{ formatQty(row.blockedQty) }}</template>
         </el-table-column>
-        <el-table-column label="批次号" width="120" show-overflow-tooltip>
+        <el-table-column :label="$t('fields.batchNumber')" width="120" show-overflow-tooltip>
           <template #default="{ row }">{{ row.batchCode || '-' }}</template>
         </el-table-column>
         <el-table-column label="接收时间" min-width="120">
           <template #default="{ row }">{{ row.receivedDate || '' }}</template>
         </el-table-column>
-        <el-table-column label="特殊库存" align="center" prop="specialInventoryFlag" width="96">
+        <el-table-column :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag" width="96">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="showBusinessCodeColumn" label="业务编码" width="130" show-overflow-tooltip>
+        <el-table-column v-if="showBusinessCodeColumn" :label="$t('pages.businessCode')" width="130" show-overflow-tooltip>
           <template #default="scope">
             <span v-if="scope.row.specialInventoryFlag && scope.row.specialInventoryFlag !== 'N'">
               {{ scope.row.businessCode }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" label="分配数量" width="130" align="right">
+        <el-table-column v-if="isRecommendMode" :label="$t('pageLabels.allocatedQuantity')" width="130" align="right">
           <template #default="{ row }">
             <el-input-number v-if="!readonly && isPickableLeaf(row)" :model-value="row.recommendedQty ?? 0" :min="0" :max="rowPickAvailableQty(row)" :precision="3" :step="1" controls-position="right" size="small" class="pick-qty-input" @click.stop @change="(val: number | undefined) => onPickQtyChange(row, val)" />
             <span v-else-if="row.recommendedQty">{{ formatQty(row.recommendedQty) }}</span>
             <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" label="标记" width="100" align="center">
+        <el-table-column v-if="isRecommendMode" :label="$t('fields.flag')" width="100" align="center">
           <template #default="{ row }">
-            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">其他线边</el-tag>
+            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">{{ $t('pageLabels.otherLineSideLocations') }}</el-tag>
             <el-tag v-else-if="materialRequiresSalesOrderInventory && !isOperatableLocationForBom(materialSoConstraint, row)" type="info" size="small"> 不可分配 </el-tag>
             <el-tag v-else-if="row.isRecommended && !isQtyOverridden(row)" type="success" size="small">推荐</el-tag>
             <el-tag v-else-if="isQtyOverridden(row)" type="warning" size="small">已调整</el-tag>
@@ -91,19 +91,19 @@
       <div v-if="isRecommendMode" class="recommend-summary">
         <div class="recommend-summary-head">
           <span class="header-title">推荐信息</span>
-          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">暂无推荐</span>
+          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">{{ $t('pageLabels.noRecommendations') }}</span>
         </div>
         <div v-if="recommendInfoItems.length" class="recommend-picks">
           <div class="recommend-pick-head">
-            <span class="pick-col pick-loc">库位</span>
-            <span class="pick-col pick-batch">批次</span>
-            <span class="pick-col pick-qty">数量</span>
+            <span class="pick-col pick-loc">{{ $t('fields.location') }}</span>
+            <span class="pick-col pick-batch">{{ $t('entity.batch') }}</span>
+            <span class="pick-col pick-qty">{{ $t('fields.quantity') }}</span>
           </div>
           <div v-for="(pick, idx) in recommendInfoItems" :key="idx" class="recommend-pick-row" :class="{ 'is-other-line': pick.isOtherLine }">
             <span class="pick-col pick-loc" :title="pick.location">{{ pick.location }}</span>
             <span class="pick-col pick-batch" :title="pick.batch">{{ pick.batch }}</span>
             <span class="pick-col pick-qty">
-              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">其他线边</span>
+              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">{{ $t('pageLabels.otherLineSideLocations') }}</span>
               {{ pick.qty }}<span v-if="pick.unit" class="pick-unit">{{ pick.unit }}</span>
             </span>
           </div>
@@ -119,11 +119,11 @@
     <template #footer>
       <div class="dialog-footer">
         <span v-if="isRecommendMode" class="selection-summary">
-          已选 {{ selectedLocations.length }} 项，已分配 {{ formatQty(selectedPickQty) }} / 需求 {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
+          {{ $t('pages.selected') }} {{ selectedLocations.length }} 项，已分配 {{ formatQty(selectedPickQty) }} / 需求 {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
           <span v-if="pickShortageQty > 0" class="shortage-hint">（缺口 {{ formatQty(pickShortageQty) }}）</span>
         </span>
         <span v-else class="selection-summary">实时库存查询，共 {{ flatRows.length }} 条明细</span>
-        <el-button @click="handleClose">关闭</el-button>
+        <el-button @click="handleClose">{{ $t('common.close') }}</el-button>
         <el-button v-if="canConfirmShortage" type="warning" @click="confirmShortagePrep">缺料备料确认</el-button>
         <el-button v-if="isRecommendMode && !readonly" type="primary" :disabled="!canConfirm" @click="confirmSelection">确认选择</el-button>
       </div>
@@ -133,13 +133,13 @@
     <div v-loading="loading" class="location-detail-dialog">
       <div class="material-info">
         <el-descriptions :column="isRecommendMode ? 4 : 3" border size="small">
-          <el-descriptions-item label="物料编码">{{ material?.componentMaterial }}</el-descriptions-item>
-          <el-descriptions-item label="物料描述">{{ material?.componentDesc }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('fields.materialCode')">{{ material?.componentMaterial }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('fields.materialDescription')">{{ material?.componentDesc }}</el-descriptions-item>
           <el-descriptions-item v-if="isRecommendMode" :label="issueQtyLabel">{{ formatQty(material?.issueQty) }} {{ issueUnit }}</el-descriptions-item>
           <el-descriptions-item v-if="isRecommendMode" label="需求数量(库存单位)">
             <span class="demand-qty">{{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
-          <el-descriptions-item v-if="!isRecommendMode" label="库存单位">{{ inventoryUnit || '-' }}</el-descriptions-item>
+          <el-descriptions-item v-if="!isRecommendMode" :label="$t('fields.stockUnit')">{{ inventoryUnit || '-' }}</el-descriptions-item>
           <el-descriptions-item v-if="!isRecommendMode" label="可用合计">
             <span class="demand-qty">{{ formatQty(totalUnrestrictedQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
@@ -156,24 +156,24 @@
       <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> 查询物料实时库存，按仓库 / 库位展示；不参与备料推荐与确认 </el-alert>
 
       <div class="distribution-header">
-        <span class="header-title">库存明细</span>
+        <span class="header-title">{{ $t('pages.stockDetails') }}</span>
         <div class="header-actions">
-          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">刷新</el-button>
+          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">{{ $t('common.refresh') }}</el-button>
           <template v-if="isRecommendMode">
             <el-button v-if="!readonly" size="small" :disabled="!demandInventoryQty" @click="applyRecommendation">恢复系统推荐</el-button>
             <el-tag v-if="recommendedRows.length" type="success" size="small">推荐 {{ recommendedRows.length }} 项</el-tag>
             <el-tag v-if="shortageQty > 0" type="warning" size="small">缺口 {{ formatQty(shortageQty) }} {{ inventoryUnit }}</el-tag>
-            <el-tag v-if="selectedLocations.length" type="primary" size="small">已选 {{ selectedLocations.length }} 项</el-tag>
+            <el-tag v-if="selectedLocations.length" type="primary" size="small">{{ $t('pages.selected') }} {{ selectedLocations.length }} 项</el-tag>
             <el-tag type="info" size="small">已分配 {{ formatQty(selectedPickQty) }} / {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</el-tag>
           </template>
-          <el-tag v-else type="success" size="small">明细 {{ flatRows.length }} 条</el-tag>
+          <el-tag v-else type="success" size="small">明细 {{ flatRows.length }} {{ $t('pages.records') }}</el-tag>
         </div>
       </div>
 
       <el-table ref="tableRef" :data="flatRows" row-key="rowKey" border stripe size="small" :max-height="420" @selection-change="onSelectionChange">
         <el-table-column v-if="isRecommendMode && !readonly" type="selection" width="46" :selectable="isRowSelectable" />
-        <el-table-column prop="warehouseCode" label="仓库" min-width="110" show-overflow-tooltip />
-        <el-table-column prop="locationCode" label="库位" min-width="110" show-overflow-tooltip />
+        <el-table-column prop="warehouseCode" :label="$t('fields.warehouse')" min-width="110" show-overflow-tooltip />
+        <el-table-column prop="locationCode" :label="$t('fields.location')" min-width="110" show-overflow-tooltip />
         <el-table-column label="非限制使用" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(rowPickAvailableQty(row)) }}</template>
         </el-table-column>
@@ -183,34 +183,34 @@
         <el-table-column label="已冻结" min-width="90" align="right">
           <template #default="{ row }">{{ formatQty(row.blockedQty) }}</template>
         </el-table-column>
-        <el-table-column label="批次号" min-width="120" show-overflow-tooltip>
+        <el-table-column :label="$t('fields.batchNumber')" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">{{ row.batchCode || '-' }}</template>
         </el-table-column>
         <el-table-column label="接收时间" min-width="160">
           <template #default="{ row }">{{ row.receivedDate || '' }}</template>
         </el-table-column>
-        <el-table-column label="特殊库存" align="center" prop="specialInventoryFlag" min-width="96">
+        <el-table-column :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag" min-width="96">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="showBusinessCodeColumn" label="业务编码" min-width="130" show-overflow-tooltip>
+        <el-table-column v-if="showBusinessCodeColumn" :label="$t('pages.businessCode')" min-width="130" show-overflow-tooltip>
           <template #default="scope">
             <span v-if="scope.row.specialInventoryFlag && scope.row.specialInventoryFlag !== 'N'">
               {{ scope.row.businessCode }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" label="分配数量" width="130" align="right">
+        <el-table-column v-if="isRecommendMode" :label="$t('pageLabels.allocatedQuantity')" width="130" align="right">
           <template #default="{ row }">
             <el-input-number v-if="!readonly && isPickableLeaf(row)" :model-value="row.recommendedQty ?? 0" :min="0" :max="rowPickAvailableQty(row)" :precision="3" :step="1" controls-position="right" size="small" class="pick-qty-input" @click.stop @change="(val: number | undefined) => onPickQtyChange(row, val)" />
             <span v-else-if="row.recommendedQty">{{ formatQty(row.recommendedQty) }}</span>
             <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" label="标记" width="100" align="center">
+        <el-table-column v-if="isRecommendMode" :label="$t('fields.flag')" width="100" align="center">
           <template #default="{ row }">
-            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">其他线边</el-tag>
+            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">{{ $t('pageLabels.otherLineSideLocations') }}</el-tag>
             <el-tag v-else-if="materialRequiresSalesOrderInventory && !isOperatableLocationForBom(materialSoConstraint, row)" type="info" size="small"> 不可分配 </el-tag>
             <el-tag v-else-if="row.isRecommended && !isQtyOverridden(row)" type="success" size="small">推荐</el-tag>
             <el-tag v-else-if="isQtyOverridden(row)" type="warning" size="small">已调整</el-tag>
@@ -221,19 +221,19 @@
       <div v-if="isRecommendMode" class="recommend-summary">
         <div class="recommend-summary-head">
           <span class="header-title">推荐信息</span>
-          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">暂无推荐</span>
+          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">{{ $t('pageLabels.noRecommendations') }}</span>
         </div>
         <div v-if="recommendInfoItems.length" class="recommend-picks">
           <div class="recommend-pick-head">
-            <span class="pick-col pick-loc">库位</span>
-            <span class="pick-col pick-batch">批次</span>
-            <span class="pick-col pick-qty">数量</span>
+            <span class="pick-col pick-loc">{{ $t('fields.location') }}</span>
+            <span class="pick-col pick-batch">{{ $t('entity.batch') }}</span>
+            <span class="pick-col pick-qty">{{ $t('fields.quantity') }}</span>
           </div>
           <div v-for="(pick, idx) in recommendInfoItems" :key="idx" class="recommend-pick-row" :class="{ 'is-other-line': pick.isOtherLine }">
             <span class="pick-col pick-loc" :title="pick.location">{{ pick.location }}</span>
             <span class="pick-col pick-batch" :title="pick.batch">{{ pick.batch }}</span>
             <span class="pick-col pick-qty">
-              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">其他线边</span>
+              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">{{ $t('pageLabels.otherLineSideLocations') }}</span>
               {{ pick.qty }}<span v-if="pick.unit" class="pick-unit">{{ pick.unit }}</span>
             </span>
           </div>
@@ -250,11 +250,11 @@
     <template #footer>
       <div class="dialog-footer">
         <span v-if="isRecommendMode" class="selection-summary">
-          已选 {{ selectedLocations.length }} 项，已分配 {{ formatQty(selectedPickQty) }} / 需求 {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
+          {{ $t('pages.selected') }} {{ selectedLocations.length }} 项，已分配 {{ formatQty(selectedPickQty) }} / 需求 {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
           <span v-if="pickShortageQty > 0" class="shortage-hint">（缺口 {{ formatQty(pickShortageQty) }}）</span>
         </span>
         <span v-else class="selection-summary">实时库存查询，共 {{ flatRows.length }} 条明细</span>
-        <el-button @click="handleClose">关闭</el-button>
+        <el-button @click="handleClose">{{ $t('common.close') }}</el-button>
         <el-button v-if="canConfirmShortage" type="warning" @click="confirmShortagePrep">缺料备料确认</el-button>
         <el-button v-if="isRecommendMode && !readonly" type="primary" :disabled="!canConfirm" @click="confirmSelection">确认选择</el-button>
       </div>
@@ -263,6 +263,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, computed, watch, nextTick, getCurrentInstance, toRefs, type ComponentInternalInstance } from 'vue';
 import type { TableInstance } from 'element-plus';
 import { ElMessage } from 'element-plus';
@@ -669,21 +670,21 @@ const confirmShortagePrep = () => {
 /** 校验并提交库位选择结果给父组件 */
 const confirmSelection = () => {
   if (!selectedLocations.value.length) {
-    ElMessage.warning('请至少选择一条库存明细');
+    ElMessage.warning(translateMessage('feedback.selectAtLeastOneStockLine'));
     return;
   }
   if (selectedPickQty.value <= 0) {
-    ElMessage.warning('分配数量合计须大于 0');
+    ElMessage.warning(translateMessage('feedback.totalAllocationMustBePositive'));
     return;
   }
   if (isOverride.value && !overrideReason.value.trim()) {
-    ElMessage.warning('手动调整仓别/库位数量时，请填写原因');
+    ElMessage.warning(translateMessage('feedback.enterAReasonForManualWarehouseOrLocation'));
     return;
   }
   if (props.material && bomRequiresSalesOrderInventory(materialSoConstraint.value)) {
     const invalid = selectedLocations.value.filter((loc) => !isOperatableLocationForBom(materialSoConstraint.value, loc));
     if (invalid.length) {
-      ElMessage.warning('只能选择匹配销售订单及项次的 E 类型库存');
+      ElMessage.warning(translateMessage('feedback.selectOnlyEStockMatchingTheSalesOrder'));
       return;
     }
   }

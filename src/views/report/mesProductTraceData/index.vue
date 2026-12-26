@@ -7,8 +7,8 @@
             <HistoryInput v-model.trim="queryParams.sfc" :config="traceSfcConfig" placeholder="产品条码/关键件条码" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">查询</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
 
@@ -20,22 +20,22 @@
         >
           <template v-if="hasTraceData">
             <div v-for="(item, index) in resultData" :key="index" class="trace-result-block">
-              <el-divider content-position="left">基本信息</el-divider>
+              <el-divider content-position="left">{{ $t('pages.basicInformation') }}</el-divider>
               <el-descriptions :column="3" border class="trace-descriptions">
-                <el-descriptions-item label="产品条码">{{ item.transferSfc }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.productBarcode')">{{ item.transferSfc }}</el-descriptions-item>
                 <el-descriptions-item label="追溯码">{{ item.oldSfc }}</el-descriptions-item>
                 <el-descriptions-item label="栈板码/外箱">{{ item.palletSnVo?.palletNo || '' }}</el-descriptions-item>
                 <el-descriptions-item label="条码状态">{{ item.sfcStatusDesc || item.sfcStatus || '' }}</el-descriptions-item>
-                <el-descriptions-item label="目的地">{{ formatTraceDestWarehouse(item) }}</el-descriptions-item>
-                <el-descriptions-item label="工单号">{{ item.shopOrderVo?.shopOrder }}</el-descriptions-item>
-                <el-descriptions-item label="料号">{{ item.shopOrderVo?.itemBo }}</el-descriptions-item>
-                <el-descriptions-item label="描述">{{ item.itemDesc }}</el-descriptions-item>
-                <el-descriptions-item label="计划工艺路线">{{ item.shopOrderVo?.plannedRouterBo }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('pages.destination')">{{ formatTraceDestWarehouse(item) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.workOrderNumber')">{{ item.shopOrderVo?.shopOrder }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.itemNumber')">{{ item.shopOrderVo?.itemBo }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.description')">{{ item.itemDesc }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.plannedRouting')">{{ item.shopOrderVo?.plannedRouterBo }}</el-descriptions-item>
                 <el-descriptions-item label="实际工艺路线">{{ item.shopOrderVo?.routerBo }}</el-descriptions-item>
-                <el-descriptions-item label="工作中心">{{ item.shopOrderVo?.plannedWorkCenterBo }}</el-descriptions-item>
-                <el-descriptions-item label="条码数量">{{ formatTraceQty(item.qty) }}</el-descriptions-item>
-                <el-descriptions-item label="计划数量">{{ formatTraceQty(item.shopOrderVo?.qtyToBuild) }}</el-descriptions-item>
-                <el-descriptions-item label="完成数量">{{ formatTraceQty(item.shopOrderVo?.qtyDone) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.workCenter')">{{ item.shopOrderVo?.plannedWorkCenterBo }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('pageLabels.barcodeCount')">{{ formatTraceQty(item.qty) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.plannedQuantity')">{{ formatTraceQty(item.shopOrderVo?.qtyToBuild) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('fields.completedQuantity')">{{ formatTraceQty(item.shopOrderVo?.qtyDone) }}</el-descriptions-item>
                 <el-descriptions-item label="FQC">{{ item.fqcSfc || '' }}</el-descriptions-item>
               </el-descriptions>
 
@@ -50,20 +50,20 @@
                 </trace-table>
               </template>
 
-              <el-divider content-position="left">工艺路线</el-divider>
+              <el-divider content-position="left">{{ $t('fields.routing') }}</el-divider>
               <el-steps :active="item.sfcStep ?? 0" finish-status="success" size="small" class="trace-steps">
                 <el-step v-for="(step, stepIdx) in item.sfcStepVoList || []" :key="stepIdx" :title="step.operation" :description="step.operationDescription" hollow="true" />
               </el-steps>
 
               <template v-if="item.bomComponentVoList?.length">
-                <el-divider content-position="left">工单BOM</el-divider>
+                <el-divider content-position="left">{{ $t('entity.workOrderBom') }}</el-divider>
                 <trace-table :columns="bomColumns" :data="item.bomComponentVoList" />
               </template>
 
               <template v-if="(item.shopOrderVoList?.length ?? 0) > 1">
                 <el-divider content-position="left">工单流转历史</el-divider>
                 <div class="trace-toolbar">
-                  <el-button plain size="small" @click="shopOrderReverse = !shopOrderReverse">排序</el-button>
+                  <el-button plain size="small" @click="shopOrderReverse = !shopOrderReverse">{{ $t('pages.sortOrder') }}</el-button>
                 </div>
                 <el-timeline class="trace-timeline">
                   <el-timeline-item v-for="(shopOrderItem, shopOrderIdx) in getShopOrderHistory(item.shopOrderVoList)" :key="shopOrderIdx" hollow>
@@ -78,7 +78,7 @@
                 <el-button type="primary" size="small" @click="openComponentModal(index)">关键件</el-button>
                 <el-button type="primary" size="small" @click="openNcDataModal(index)">不良记录</el-button>
                 <el-button type="primary" size="small" @click="openActivityLogModal(index)">作业履历</el-button>
-                <el-button plain size="small" @click="traceReverse = !traceReverse">排序</el-button>
+                <el-button plain size="small" @click="traceReverse = !traceReverse">{{ $t('pages.sortOrder') }}</el-button>
               </div>
 
               <el-timeline class="trace-timeline trace-operation-timeline">
@@ -105,6 +105,15 @@
                       <trace-table :columns="testDataColumns" :data="operTestDataItem" :bordered="false">
                         <template #measureStatus="{ row }">
                           <trace-status-tag :status="row.measureStatus" />
+                        </template>
+                        <template #actual="{ row }">
+                          <template v-if="isFileMeasure(row)">
+                            <div v-if="getFileList(row).length" class="trace-file-preview-list">
+                              <el-image v-for="file in getFileList(row)" :key="String(file.ossId)" :src="file.url" fit="cover" class="trace-file-preview" @click="handleFilePreview(row, file)" />
+                            </div>
+                            <span v-else>{{ row.actual || '' }}</span>
+                          </template>
+                          <span v-else>{{ row.actual ?? '' }}</span>
                         </template>
                       </trace-table>
                     </template>
@@ -144,6 +153,8 @@
       <el-dialog v-model="ncDataVisible" title="不良记录" width="92%" destroy-on-close append-to-body>
         <trace-table :columns="ncDataColumns" :data="currentItem?.ncDataVoList || []" bordered />
       </el-dialog>
+
+      <OssFilePreview ref="ossPreviewRef" />
     </div>
 
     <el-tooltip content="长截图保存" placement="left">
@@ -153,13 +164,16 @@
 </template>
 
 <script setup lang="ts" name="MesProductTraceData">
+import { translateMessage, validationMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { CircleCheckFilled, CircleCloseFilled } from '@element-plus/icons-vue';
 import { traceSfc } from '@/api/mes/trace';
+import { listByIds } from '@/api/system/oss';
 import type { ActivityLogVO, ParametricMeasureVO, ProductTraceVO, ShopOrderHistoryVO } from '@/api/mes/trace/types';
 import TraceTable from './components/TraceTable.vue';
 import TraceStatusTag from './components/TraceStatusTag.vue';
+import OssFilePreview from '@/components/OssFilePreview/index.vue';
 import HistoryInput from '@/components/HistoryInput/index.vue';
 import type { HistoryConfig } from '@/types/history';
 import html2canvas from 'html2canvas';
@@ -275,6 +289,7 @@ function buildReadResultFileName(title?: string) {
 // ===== end captureReadResult =====
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const ossPreviewRef = ref<InstanceType<typeof OssFilePreview>>();
 
 const activityLogColumns = [
   { label: '操作时间', prop: 'dateTime', width: 160 },
@@ -316,7 +331,7 @@ const testDataColumns = [
   { label: '参数描述', prop: 'measureNameDesc', width: 140 },
   { label: '上限', prop: 'highLimit', width: 100 },
   { label: '下限', prop: 'lowLimit', width: 100 },
-  { label: '检测值', prop: 'actual', width: 100 }
+  { label: '检测值', prop: 'actual', width: 160, slot: 'actual' }
 ];
 
 const bomColumns = [
@@ -404,7 +419,7 @@ const traceSfcConfig: HistoryConfig = {
 };
 
 const queryRules = {
-  sfc: [{ required: true, message: '请输入追溯条码', trigger: 'blur' }]
+  sfc: [{ required: true, message: validationMessage('validation.enterTraceabilityBarcode'), trigger: 'blur' }]
 };
 
 const hasTraceData = computed(() => resultData.value.length > 0 && !!resultData.value[0].transferSfc);
@@ -457,6 +472,63 @@ const getTotalTestStatus = (group: ParametricMeasureVO[] = []): 'PASS' | 'FAIL' 
   return group.every((row) => isPassStatus(row.testStatus)) ? 'PASS' : 'FAIL';
 };
 
+const isLikelyOssId = (value: unknown) => /^\d{12,}$/.test(String(value || '').trim());
+
+const isFileMeasure = (row: ParametricMeasureVO) => {
+  const fileRow = row as ParametricMeasureVO & { unitOfMeas?: string; fileList?: TraceOssFile[] };
+  return String(fileRow.unitOfMeas || '').toLowerCase() === 'file' || !!fileRow.fileList?.length || isLikelyOssId(row.actual);
+};
+
+const getFileUrls = (row: ParametricMeasureVO): string[] => {
+  if (!isFileMeasure(row) || row.actual == null) return [];
+  return String(row.actual)
+    .split(',')
+    .map((url) => url.trim())
+    .filter((url) => /^https?:\/\//i.test(url))
+    .filter(Boolean);
+};
+
+type TraceOssFile = {
+  ossId: string | number;
+  fileName?: string;
+  originalName?: string;
+  url?: string;
+};
+
+const getFileList = (row: ParametricMeasureVO): TraceOssFile[] => {
+  const fileList = (row as ParametricMeasureVO & { fileList?: TraceOssFile[] }).fileList;
+  if (fileList?.length) return fileList.filter((file) => !!file?.ossId && !!file?.url);
+  return getFileUrls(row).map((url, index) => ({ ossId: `${row.measureName || 'file'}-${index}`, url }));
+};
+
+const handleFilePreview = (row: ParametricMeasureVO, file: TraceOssFile) => {
+  const fileList = getFileList(row).filter((item) => typeof item.ossId === 'number' || /^\d+$/.test(String(item.ossId)));
+  if (!fileList.length || (typeof file.ossId !== 'number' && !/^\d+$/.test(String(file.ossId)))) {
+    window.open(file.url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  ossPreviewRef.value?.open(file, fileList);
+};
+
+const hydrateTraceFiles = async (data: ProductTraceVO[]) => {
+  const rows: (ParametricMeasureVO & { fileList?: TraceOssFile[] })[] = [];
+  data.forEach((item) => item.operationParametricMeasureVoList?.forEach((group) => group.forEach((row) => rows.push(row))));
+  const ids = rows
+    .flatMap((row) => String(row.actual || '').split(','))
+    .map((value) => value.trim())
+    .filter(isLikelyOssId);
+  if (!ids.length) return;
+  const response = await listByIds([...new Set(ids)].join(','));
+  const fileMap = new Map(response.data.map((file) => [String(file.ossId), file]));
+  rows.forEach((row) => {
+    if (!isFileMeasure(row) && !isLikelyOssId(row.actual)) return;
+    row.fileList = String(row.actual || '')
+      .split(',')
+      .map((value) => fileMap.get(value.trim()))
+      .filter((file): file is TraceOssFile => !!file?.ossId && !!file?.url);
+  });
+};
+
 const handleQuery = async () => {
   const valid = await queryFormRef.value?.validate().catch(() => false);
   if (!valid) return;
@@ -466,6 +538,7 @@ const handleQuery = async () => {
     const res: any = await traceSfc({ sfc: queryParams.sfc.trim() });
     if (res.code === 200 || res.success) {
       resultData.value = res.data || [];
+      await hydrateTraceFiles(resultData.value);
     } else {
       resultData.value = [];
       proxy?.$modal.msgError(res.msg || res.message || '查询异常');
@@ -557,7 +630,7 @@ async function captureTraceScreenshot(root: HTMLElement, sfc?: string) {
 
 const handleCapture = async () => {
   if (!captureRef.value || !canCapture.value) {
-    ElMessage.warning('暂无可截图数据');
+    ElMessage.warning(translateMessage('feedback.noDataToCapture'));
     return;
   }
 
@@ -565,10 +638,10 @@ const handleCapture = async () => {
   try {
     await new Promise((resolve) => setTimeout(resolve, 80));
     await captureTraceScreenshot(captureRef.value, queryParams.sfc.trim());
-    ElMessage.success('截图已保存');
+    ElMessage.success(translateMessage('feedback.screenshotSaved'));
   } catch (error) {
     console.error(error);
-    ElMessage.error('截图失败');
+    ElMessage.error(translateMessage('feedback.screenshotFailed'));
   } finally {
     capturing.value = false;
   }
@@ -578,9 +651,16 @@ const handleCapture = async () => {
 <style scoped lang="scss">
 .mes-product-trace-page {
   position: relative;
+  min-height: calc(100vh - 112px);
 }
 
 .mes-product-trace {
+  min-height: calc(100vh - 112px);
+
+  & > :deep(.el-card) {
+    min-height: calc(100vh - 112px);
+  }
+
   .trace-result-block + .trace-result-block {
     margin-top: 24px;
   }
@@ -716,6 +796,22 @@ const handleCapture = async () => {
       color: #f56c6c;
       background: rgba(245, 108, 108, 0.08);
     }
+  }
+
+  .trace-file-preview-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .trace-file-preview {
+    width: 42px;
+    height: 42px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid var(--el-border-color-lighter);
   }
 
   .trace-meta-text--gap {

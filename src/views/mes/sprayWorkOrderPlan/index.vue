@@ -1,0 +1,316 @@
+<template>
+  <div class="p-2">
+    <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
+      <div v-show="showSearch" class="mb-[10px]">
+        <el-card shadow="hover">
+          <el-form ref="queryFormRef" :model="queryParams" :inline="true">
+            <el-form-item :label="$t('fields.taskName')" prop="name">
+              <el-input v-model="queryParams.name" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" clearable @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item :label="$t('pageLabels.line')" prop="line">
+              <el-input v-model="queryParams.line" :placeholder="$t('common.enter', { field: $t('pageLabels.line') })" clearable @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item :label="$t('pages.shift')" prop="shift">
+              <el-input v-model="queryParams.shift" :placeholder="$t('common.enter', { field: $t('pages.shift') })" clearable @keyup.enter="handleQuery" />
+            </el-form-item>
+            <el-form-item :label="$t('pageLabels.plannedDate')" prop="planDate">
+              <el-date-picker clearable v-model="queryParams.planDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('pageLabels.plannedDate') })" />
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            </el-form-item>
+          </el-form>
+        </el-card>
+      </div>
+    </transition>
+
+    <el-card shadow="never">
+      <template #header>
+        <el-row :gutter="10" class="mb8">
+          <el-col :span="1.5">
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sprayWorkOrderPlan:add']">{{ $t('common.add') }}</el-button>
+          </el-col>
+          <el-col :span="1.5">
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sprayWorkOrderPlan:edit']">{{ $t('common.edit') }}</el-button>
+          </el-col>
+          <el-col :span="1.5">
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sprayWorkOrderPlan:remove']">{{ $t('common.delete') }}</el-button>
+          </el-col>
+          <el-col :span="1.5">
+            <el-button type="primary" plain icon="Upload" @click="openImportDialog" v-hasPermi="['mes:sprayWorkOrderPlan:add']">导入Excel</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sprayWorkOrderPlan:export']">{{ $t('common.export') }}</el-button>
+          </el-col>
+          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+        </el-row>
+      </template>
+
+      <el-table v-loading="loading" border :data="sprayWorkOrderPlanList" @selection-change="handleSelectionChange">
+        <el-table-column type="selection" width="55" align="center" />
+        <el-table-column :label="$t('fields.taskId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.taskName')" align="center" prop="name" />
+        <el-table-column :label="$t('pageLabels.line')" align="center" prop="line" />
+        <el-table-column :label="$t('pages.shift')" align="center" prop="shift" />
+        <el-table-column :label="$t('pageLabels.plannedDate')" align="center" prop="planDate" width="180">
+          <template #default="scope">
+            <span>{{ parseTime(scope.row.planDate, '{y}-{m}-{d}') }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column :label="$t('common.operations')" align="center" fixed="right" class-name="small-padding fixed-width">
+          <template #default="scope">
+            <el-tooltip :content="$t('common.edit')" placement="top">
+              <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:sprayWorkOrderPlan:edit']"></el-button>
+            </el-tooltip>
+            <el-tooltip :content="$t('common.delete')" placement="top">
+              <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:sprayWorkOrderPlan:remove']"></el-button>
+            </el-tooltip>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
+    </el-card>
+    <!-- 添加或修改涂装工单计划任务对话框 -->
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
+      <el-form ref="sprayWorkOrderPlanFormRef" :model="form" :rules="rules" label-width="80px">
+        <el-form-item :label="$t('fields.taskName')" prop="name">
+          <el-input v-model="form.name" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" />
+        </el-form-item>
+        <el-form-item :label="$t('pageLabels.line')" prop="line">
+          <el-input v-model="form.line" :placeholder="$t('common.enter', { field: $t('pageLabels.line') })" />
+        </el-form-item>
+        <el-form-item :label="$t('pages.shift')" prop="shift">
+          <el-input v-model="form.shift" :placeholder="$t('common.enter', { field: $t('pages.shift') })" />
+        </el-form-item>
+        <el-form-item :label="$t('pageLabels.plannedDate')" prop="planDate">
+          <el-date-picker clearable v-model="form.planDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pageLabels.plannedDate') })"> </el-date-picker>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        </div>
+      </template>
+    </el-dialog>
+
+    <!-- Excel 导入 -->
+    <el-dialog title="导入涂装工单计划" v-model="importDialog.visible" width="560px" append-to-body destroy-on-close>
+      <el-upload ref="importUploadRef" drag :auto-upload="false" :limit="1" :show-file-list="true" accept=".xlsx,.xls" :on-change="handleImportFileChange" :on-remove="handleImportFileRemove" :on-exceed="handleImportFileExceed">
+        <el-icon class="el-icon--upload">
+          <UploadFilled />
+        </el-icon>
+        <div class="el-upload__text">点击选择 Excel 文件或拖拽到此处</div>
+        <template #tip>
+          <div class="el-upload__tip">按原表第一张工作表解析，日期、组别、工单明细不能为空。可删除已选文件后重新选择</div>
+        </template>
+      </el-upload>
+      <template #footer>
+        <el-button @click="closeImportDialog">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="importDialog.loading" :disabled="!importDialog.file" @click="submitImport">确认导入</el-button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup name="SprayWorkOrderPlan" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
+import { addSprayWorkOrderPlan, delSprayWorkOrderPlan, getSprayWorkOrderPlan, importSprayWorkOrderPlanExcel, listSprayWorkOrderPlan, updateSprayWorkOrderPlan } from '@/api/mes/sprayWorkOrderPlan';
+import { SprayWorkOrderPlanForm, SprayWorkOrderPlanQuery, SprayWorkOrderPlanVO } from '@/api/mes/sprayWorkOrderPlan/types';
+import { UploadFilled } from '@element-plus/icons-vue';
+
+const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+
+const sprayWorkOrderPlanList = ref<SprayWorkOrderPlanVO[]>([]);
+const buttonLoading = ref(false);
+const loading = ref(true);
+const showSearch = ref(true);
+const ids = ref<Array<string | number>>([]);
+const single = ref(true);
+const multiple = ref(true);
+const total = ref(0);
+
+const queryFormRef = ref<ElFormInstance>();
+const sprayWorkOrderPlanFormRef = ref<ElFormInstance>();
+const importUploadRef = ref<any>();
+const importDialog = reactive<{ visible: boolean; loading: boolean; file: File | null }>({
+  visible: false,
+  loading: false,
+  file: null
+});
+
+const dialog = reactive<DialogOption>({
+  visible: false,
+  title: ''
+});
+
+const initFormData: SprayWorkOrderPlanForm = {
+  id: undefined,
+  name: undefined,
+  line: undefined,
+  shift: undefined,
+  planDate: undefined
+};
+const data = reactive<PageData<SprayWorkOrderPlanForm, SprayWorkOrderPlanQuery>>({
+  form: { ...initFormData },
+  queryParams: {
+    pageNum: 1,
+    pageSize: 10,
+    name: undefined,
+    line: undefined,
+    shift: undefined,
+    planDate: undefined,
+    params: {}
+  },
+  rules: {
+    id: [{ required: true, message: requiredFieldMessage('taskId'), trigger: 'blur' }],
+    name: [{ required: true, message: requiredFieldMessage('taskName'), trigger: 'blur' }]
+  }
+});
+
+const { queryParams, form, rules } = toRefs(data);
+
+/** 查询涂装工单计划任务列表 */
+const getList = async () => {
+  loading.value = true;
+  const res = await listSprayWorkOrderPlan(queryParams.value);
+  sprayWorkOrderPlanList.value = res.rows;
+  total.value = res.total;
+  loading.value = false;
+};
+
+/** 取消按钮 */
+const cancel = () => {
+  reset();
+  dialog.visible = false;
+};
+
+/** 表单重置 */
+const reset = () => {
+  form.value = { ...initFormData };
+  sprayWorkOrderPlanFormRef.value?.resetFields();
+};
+
+/** 搜索按钮操作 */
+const handleQuery = () => {
+  queryParams.value.pageNum = 1;
+  getList();
+};
+
+/** 重置按钮操作 */
+const resetQuery = () => {
+  queryFormRef.value?.resetFields();
+  handleQuery();
+};
+
+/** 多选框选中数据 */
+const handleSelectionChange = (selection: SprayWorkOrderPlanVO[]) => {
+  ids.value = selection.map((item) => item.id);
+  single.value = selection.length != 1;
+  multiple.value = !selection.length;
+};
+
+/** 新增按钮操作 */
+const handleAdd = () => {
+  reset();
+  dialog.visible = true;
+  dialog.title = '添加涂装工单计划任务';
+};
+
+/** 修改按钮操作 */
+const handleUpdate = async (row?: SprayWorkOrderPlanVO) => {
+  reset();
+  const _id = row?.id || ids.value[0];
+  const res = await getSprayWorkOrderPlan(_id);
+  Object.assign(form.value, res.data);
+  dialog.visible = true;
+  dialog.title = '修改涂装工单计划任务';
+};
+
+/** 提交按钮 */
+const submitForm = () => {
+  sprayWorkOrderPlanFormRef.value?.validate(async (valid: boolean) => {
+    if (valid) {
+      buttonLoading.value = true;
+      if (form.value.id) {
+        await updateSprayWorkOrderPlan(form.value).finally(() => (buttonLoading.value = false));
+      } else {
+        await addSprayWorkOrderPlan(form.value).finally(() => (buttonLoading.value = false));
+      }
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      dialog.visible = false;
+      await getList();
+    }
+  });
+};
+
+/** 删除按钮操作 */
+const handleDelete = async (row?: SprayWorkOrderPlanVO) => {
+  const _ids = row?.id || ids.value;
+  await proxy?.$modal.confirm(confirmDeleteMessage('coatingPlanTask', _ids)).finally(() => (loading.value = false));
+  await delSprayWorkOrderPlan(_ids);
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  await getList();
+};
+
+/** 导出按钮操作 */
+const handleExport = () => {
+  proxy?.download(
+    'mes/sprayWorkOrderPlan/export',
+    {
+      ...queryParams.value
+    },
+    `sprayWorkOrderPlan_${new Date().getTime()}.xlsx`
+  );
+};
+
+/** 打开 Excel 导入弹窗。 */
+const openImportDialog = () => {
+  importDialog.visible = true;
+  importDialog.file = null;
+  importUploadRef.value?.clearFiles?.();
+};
+
+const closeImportDialog = () => {
+  importDialog.visible = false;
+  importDialog.file = null;
+  importUploadRef.value?.clearFiles?.();
+};
+
+const handleImportFileChange = (uploadFile: any) => {
+  const file = uploadFile?.raw as File;
+  if (!file) return;
+  importDialog.file = file;
+};
+
+const handleImportFileRemove = () => {
+  importDialog.file = null;
+};
+
+const handleImportFileExceed = (files: File[]) => {
+  importUploadRef.value?.clearFiles?.();
+  const file = files[0];
+  if (!file) return;
+  importUploadRef.value?.handleStart?.(file);
+  importDialog.file = file;
+};
+
+const submitImport = async () => {
+  if (!importDialog.file) return;
+  importDialog.loading = true;
+  try {
+    const res: any = await importSprayWorkOrderPlanExcel(importDialog.file);
+    const data = res?.data || res;
+    proxy?.$modal.msgSuccess(`导入成功：${data?.order_count || 0} 条工单`);
+    closeImportDialog();
+    queryParams.value.pageNum = 1;
+    await getList();
+  } finally {
+    importDialog.loading = false;
+  }
+};
+
+onMounted(() => {
+  getList();
+});
+</script>

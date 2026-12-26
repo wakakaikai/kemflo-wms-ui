@@ -26,7 +26,7 @@
         <el-row :gutter="18">
           <el-col :xs="24" :sm="24" :md="12">
             <div class="scan-field">
-              <el-form-item label="栈板号">
+              <el-form-item :label="$t('fields.palletNumberAlt')">
                 <el-input ref="palletNoRef" v-model.trim="queryParams.palletNo" class="w-full" placeholder="请输入或扫描栈板号" clearable @keyup.enter="handlePalletNoScan" />
               </el-form-item>
             </div>
@@ -69,8 +69,8 @@
 
       <div class="table-shell">
         <el-table :data="palletSnList" stripe style="width: 100%" v-loading="loading" :row-class-name="tableRowClassName" empty-text="请先扫描栈板号加载SN明细">
-          <el-table-column prop="sequence" label="序号" width="70" align="center" />
-          <el-table-column prop="palletNo" label="栈板号" min-width="200" show-overflow-tooltip />
+          <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="70" align="center" />
+          <el-table-column prop="palletNo" :label="$t('fields.palletNumberAlt')" min-width="200" show-overflow-tooltip />
           <el-table-column prop="sfc" label="SN" min-width="220" show-overflow-tooltip />
           <!--        <el-table-column prop="produceTime" label="生产时间" width="180">
           <template #default="{ row }">

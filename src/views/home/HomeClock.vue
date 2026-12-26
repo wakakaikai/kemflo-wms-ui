@@ -3,6 +3,7 @@
 </template>
 
 <script setup lang="ts">
+import { getLanguageTag } from '@/lang';
 import { onMounted, onUnmounted, ref } from 'vue';
 
 const currentDateTime = ref('');
@@ -10,7 +11,8 @@ let clockTimer: ReturnType<typeof setInterval> | null = null;
 
 const updateDateTime = () => {
   currentDateTime.value = new Date()
-    .toLocaleString('zh-CN', {
+    .toLocaleString(getLanguageTag(), {
+      calendar: 'gregory',
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',

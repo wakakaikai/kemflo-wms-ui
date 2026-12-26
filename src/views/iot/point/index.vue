@@ -4,20 +4,20 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover" class="search-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item v-if="!routeDeviceId" label="设备" prop="deviceId">
-              <el-select v-model="queryParams.deviceId" clearable filterable placeholder="全部设备" style="width: 200px" @change="handleQuery">
+            <el-form-item v-if="!routeDeviceId" :label="$t('fields.device')" prop="deviceId">
+              <el-select v-model="queryParams.deviceId" clearable filterable :placeholder="$t('pageLabels.allDevices')" style="width: 200px" @change="handleQuery">
                 <el-option v-for="item in deviceOptions" :key="toIdStr(item.id)" :label="item.deviceName" :value="toIdStr(item.id)" />
               </el-select>
             </el-form-item>
-            <el-form-item label="点位编码" prop="pointCode">
-              <el-input v-model="queryParams.pointCode" placeholder="点位编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.pointCode')" prop="pointCode">
+              <el-input v-model="queryParams.pointCode" :placeholder="$t('fields.pointCode')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="点位名称" prop="pointName">
-              <el-input v-model="queryParams.pointName" placeholder="点位名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.pointName')" prop="pointName">
+              <el-input v-model="queryParams.pointName" :placeholder="$t('fields.pointName')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -28,7 +28,7 @@
       <template #header>
         <div class="list-header">
           <div class="list-header__left">
-            <el-button v-if="routeDeviceId" class="back-btn" type="primary" link icon="ArrowLeft" @click="router.push('/iot/device')"> 返回设备 </el-button>
+            <el-button v-if="routeDeviceId" class="back-btn" type="primary" link icon="ArrowLeft" @click="router.push('/iot/device')"> {{ $t('pageLabels.backToDevices') }} </el-button>
             <div class="list-title">
               <el-icon class="list-title__icon"><Coin /></el-icon>
               <span>{{ isTcpClientDevice ? '数据解析' : '采集点位' }}</span>
@@ -40,25 +40,25 @@
               {{ protocolLabel }}
             </el-tag>
             <div class="stat-chips">
-              <span class="stat-chip">共 {{ total }} 个</span>
+              <span class="stat-chip">{{ $t('pages.total') }} {{ total }} {{ $t('pages.items') }}</span>
               <span class="stat-chip good">良好 {{ qualityStats.good }}</span>
               <span class="stat-chip warn">不确定 {{ qualityStats.uncertain }}</span>
               <span class="stat-chip bad">不良 {{ qualityStats.bad }}</span>
             </div>
           </div>
           <div class="list-header__right">
-            <el-tooltip :disabled="!!currentDeviceId" content="请先选择设备后再采集" placement="top" effect="dark">
+            <el-tooltip :disabled="!!currentDeviceId" :content="$t('pageLabels.selectADeviceBeforeReadingData')" placement="top" effect="dark">
               <span>
-                <el-button v-hasPermi="['iot:device:query']" type="success" plain icon="DataLine" :loading="reading" :disabled="!currentDeviceId" @click="handleRead"> 读取采集 </el-button>
+                <el-button v-hasPermi="['iot:device:query']" type="success" plain icon="DataLine" :loading="reading" :disabled="!currentDeviceId" @click="handleRead"> {{ $t('pageLabels.readData') }} </el-button>
               </span>
             </el-tooltip>
-            <el-button v-hasPermi="['iot:point:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
-            <el-tooltip :disabled="!!currentDeviceId" content="请先选择设备" placement="top" effect="dark">
+            <el-button v-hasPermi="['iot:point:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-tooltip :disabled="!!currentDeviceId" :content="$t('feedback.selectDeviceFirst')" placement="top" effect="dark">
               <span>
-                <el-button v-hasPermi="['iot:point:edit']" type="warning" plain icon="Setting" :disabled="!currentDeviceId" @click="openDisplayConfig">采集视图配置</el-button>
+                <el-button v-hasPermi="['iot:point:edit']" type="warning" plain icon="Setting" :disabled="!currentDeviceId" @click="openDisplayConfig">{{ $t('pages.collectionViewSettings') }}</el-button>
               </span>
             </el-tooltip>
-            <el-button v-hasPermi="['iot:point:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"> 删除 </el-button>
+            <el-button v-hasPermi="['iot:point:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"> {{ $t('common.delete') }}</el-button>
             <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
           </div>
         </div>
@@ -66,12 +66,12 @@
 
       <el-table v-loading="loading" :data="pointList" border stripe class="point-table" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column v-if="!routeDeviceId" label="设备" min-width="140" show-overflow-tooltip>
+        <el-table-column v-if="!routeDeviceId" :label="$t('fields.device')" min-width="140" show-overflow-tooltip>
           <template #default="scope">
             {{ resolveDeviceName(scope.row) }}
           </template>
         </el-table-column>
-        <el-table-column label="点位编码" prop="pointCode" min-width="130">
+        <el-table-column :label="$t('fields.pointCode')" prop="pointCode" min-width="130">
           <template #default="scope">
             <code class="code-text">{{ scope.row.pointCode }}</code>
           </template>
@@ -82,28 +82,28 @@
             <code class="addr-text">{{ scope.row.tagAddress }}</code>
           </template>
         </el-table-column>
-        <el-table-column v-if="isTcpClientDevice" label="类型" prop="dataType" width="100" align="center" />
-        <el-table-column v-if="isTcpClientDevice" label="系数" prop="scaleFactor" width="90" align="center" />
-        <el-table-column v-if="isModbusDeviceList" label="功能码" min-width="200" show-overflow-tooltip>
+        <el-table-column v-if="isTcpClientDevice" :label="$t('fields.type')" prop="dataType" width="100" align="center" />
+        <el-table-column v-if="isTcpClientDevice" :label="$t('pageLabels.factor')" prop="scaleFactor" width="90" align="center" />
+        <el-table-column v-if="isModbusDeviceList" :label="$t('pageLabels.functionCodeLabel')" min-width="200" show-overflow-tooltip>
           <template #default="scope">
             <span class="poll-fc-label" :title="modbusFunctionHintFromTag(scope.row.tagAddress)">
               {{ modbusFunctionLabelFromTag(scope.row.tagAddress) }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isModbusDeviceList" label="数据格式" width="130" show-overflow-tooltip>
+        <el-table-column v-if="isModbusDeviceList" :label="$t('pageLabels.dataFormat')" width="130" show-overflow-tooltip>
           <template #default="scope">
             {{ plcFormatLabel(scope.row.displayFormat, scope.row.byteOrder, scope.row.dataType) }}
           </template>
         </el-table-column>
-        <el-table-column label="读写" align="center" width="88">
+        <el-table-column :label="$t('pageLabels.readWrite')" align="center" width="88">
           <template #default="scope">
             <el-tag size="small" effect="light" :type="rwModeTag(scope.row.rwMode)" round>
               {{ rwModeLabel(scope.row.rwMode) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="当前值" min-width="130">
+        <el-table-column :label="$t('pageLabels.currentValue')" min-width="130">
           <template #default="scope">
             <div class="value-cell">
               <span class="value-text" :class="{ empty: isEmptyValue(scope.row.currentValue) }">
@@ -113,23 +113,23 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column label="质量" align="center" width="100">
+        <el-table-column :label="$t('pageLabels.quality')" align="center" width="100">
           <template #default="scope">
             <el-tag size="small" effect="light" round :type="qualityTag(scope.row.quality)">
               {{ qualityLabel(scope.row.quality) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="采集时间" align="center" width="170">
+        <el-table-column :label="$t('pageLabels.collectionTime')" align="center" width="170">
           <template #default="scope">
             <span class="time-text">{{ proxy?.parseTime(scope.row.collectTime) || '—' }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" width="150" align="center">
+        <el-table-column :label="$t('common.operations')" fixed="right" width="150" align="center">
           <template #default="scope">
             <div class="point-ops">
-              <el-button v-hasPermi="['iot:point:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)">编辑</el-button>
-              <el-button v-hasPermi="['iot:point:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+              <el-button v-hasPermi="['iot:point:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)">{{ $t('fields.edit') }}</el-button>
+              <el-button v-hasPermi="['iot:point:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.delete') }}</el-button>
             </div>
           </template>
         </el-table-column>
@@ -138,66 +138,66 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-    <IotReadCollectDialog v-if="!isTcpClientDevice" v-model:visible="readDialog.visible" :title="readDialog.title" :rows="readDialog.rows" :refreshing="reading" empty-text="暂无点位数据，请先配置点位" @refresh="handleRead" />
+    <IotReadCollectDialog v-if="!isTcpClientDevice" v-model:visible="readDialog.visible" :title="readDialog.title" :rows="readDialog.rows" :refreshing="reading" :empty-text="$t('pageLabels.configureDataPointsFirst')" @refresh="handleRead" />
     <TcpCollectDialog v-else v-model:visible="tcpReadDialog.visible" :title="tcpReadDialog.title" :raw-payload="tcpReadDialog.rawPayload" :messages="tcpReadDialog.messages" :points="tcpReadDialog.points" :refreshing="reading" @refresh="handleRead" />
 
     <el-dialog v-model="displayConfigDialog.visible" :title="displayConfigDialog.title" width="980px" destroy-on-close append-to-body class="display-config-dialog">
       <el-table v-loading="displayConfigLoading" :data="displayConfigRows" border stripe max-height="560">
-        <el-table-column label="点位编码" prop="pointCode" min-width="130">
+        <el-table-column :label="$t('fields.pointCode')" prop="pointCode" min-width="130">
           <template #default="scope">
             <code class="code-text">{{ scope.row.pointCode }}</code>
           </template>
         </el-table-column>
-        <el-table-column label="点位名称" prop="pointName" min-width="130" show-overflow-tooltip />
-        <el-table-column label="显示" width="90" align="center">
+        <el-table-column :label="$t('fields.pointName')" prop="pointName" min-width="130" show-overflow-tooltip />
+        <el-table-column :label="$t('pageLabels.show')" width="90" align="center">
           <template #default="scope">
             <el-switch v-model="scope.row.displayEnabled" active-value="1" inactive-value="0" />
           </template>
         </el-table-column>
-        <el-table-column label="显示名称" min-width="150">
+        <el-table-column :label="$t('fields.displayName')" min-width="150">
           <template #default="scope">
-            <el-input v-model="scope.row.displayName" placeholder="默认点位名称" />
+            <el-input v-model="scope.row.displayName" :placeholder="$t('pageLabels.defaultPointName')" />
           </template>
         </el-table-column>
-        <el-table-column label="模式" width="150">
+        <el-table-column :label="$t('pageLabels.mode')" width="150">
           <template #default="scope">
-            <el-select v-model="scope.row.displayMode" clearable placeholder="自动" style="width: 100%">
+            <el-select v-model="scope.row.displayMode" clearable :placeholder="$t('pageLabels.automatic')" style="width: 100%">
               <el-option v-for="item in IOT_POINT_DISPLAY_MODE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="分类" min-width="130">
+        <el-table-column :label="$t('pages.category')" min-width="130">
           <template #default="scope">
-            <el-input v-model="scope.row.displayCategory" placeholder="如 状态、温度" />
+            <el-input v-model="scope.row.displayCategory" :placeholder="$t('pageLabels.eGStatusTemperature')" />
           </template>
         </el-table-column>
-        <el-table-column label="类型" width="150">
+        <el-table-column :label="$t('fields.type')" width="150">
           <template #default="scope">
-            <el-select v-model="scope.row.displayType" clearable placeholder="自动" style="width: 100%">
+            <el-select v-model="scope.row.displayType" clearable :placeholder="$t('pageLabels.automatic')" style="width: 100%">
               <el-option v-for="item in IOT_POINT_DISPLAY_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="排序" width="110">
+        <el-table-column :label="$t('pages.sortOrder')" width="110">
           <template #default="scope">
             <el-input-number v-model="scope.row.displayOrder" :min="0" controls-position="right" style="width: 100%" />
           </template>
         </el-table-column>
       </el-table>
       <template #footer>
-        <el-button type="primary" :loading="displayConfigSaving" @click="saveDisplayConfig">保存</el-button>
-        <el-button @click="displayConfigDialog.visible = false">取消</el-button>
+        <el-button type="primary" :loading="displayConfigSaving" @click="saveDisplayConfig">{{ $t('common.save') }}</el-button>
+        <el-button @click="displayConfigDialog.visible = false">{{ $t('common.cancel') }}</el-button>
       </template>
     </el-dialog>
 
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="760px" destroy-on-close append-to-body class="point-dialog">
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
         <div class="form-section">
-          <div class="form-section__title">基础信息</div>
+          <div class="form-section__title">{{ $t('pageLabels.generalInformation') }}</div>
           <el-row :gutter="16">
             <el-col v-if="!routeDeviceId" :span="24">
-              <el-form-item label="设备" prop="deviceId">
-                <el-select v-model="form.deviceId" filterable placeholder="请选择设备" style="width: 100%" @change="onDeviceChange">
+              <el-form-item :label="$t('fields.device')" prop="deviceId">
+                <el-select v-model="form.deviceId" filterable :placeholder="$t('common.choose', { field: $t('fields.device') })" style="width: 100%" @change="onDeviceChange">
                   <el-option v-for="item in deviceOptions" :key="toIdStr(item.id)" :label="item.deviceName" :value="toIdStr(item.id)" />
                 </el-select>
               </el-form-item>
@@ -217,11 +217,11 @@
 
         <!-- TCP 数据解析 -->
         <div v-if="isTcpClientDevice" class="form-section">
-          <div class="form-section__title">数据解析</div>
+          <div class="form-section__title">{{ $t('pageLabels.dataParsing') }}</div>
           <el-row :gutter="16">
             <el-col :span="24">
-              <el-form-item label="数据地址" prop="tagAddress">
-                <el-input v-model="form.tagAddress" placeholder="V.GetData(TEST_STATUS) 或 V.GetData(GB_VALUE)" />
+              <el-form-item :label="$t('pageLabels.dataAddress')" prop="tagAddress">
+                <el-input v-model="form.tagAddress" :placeholder="$t('pageLabels.vGetdataTestStatusOrVGetdataGbValue')" />
 <!--                <div class="form-tip">快捷：</div>
                 <div class="tcp-expr-chips">
                   <el-button v-for="item in tcpExprPresets" :key="item" size="small" plain @click="form.tagAddress = `V.GetData(${item})`">{{ item }}</el-button>
@@ -229,14 +229,14 @@
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="数据类型" prop="dataType">
+              <el-form-item :label="$t('pageLabels.dataType')" prop="dataType">
                 <el-select v-model="form.dataType" style="width: 100%">
                   <el-option v-for="item in IOT_DATA_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="读写" prop="rwMode">
+              <el-form-item :label="$t('pageLabels.readWrite')" prop="rwMode">
                 <el-select v-model="form.rwMode" style="width: 100%">
                   <el-option v-for="item in IOT_READ_WRITE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
@@ -247,10 +247,10 @@
 
         <!-- Modbus 读写定义 -->
         <div v-if="protocolGroup === 'modbus'" class="form-section poll-section">
-          <div class="form-section__title">读写定义</div>
+          <div class="form-section__title">{{ $t('pageLabels.accessMode') }}</div>
           <div class="poll-rw-grid">
             <div class="poll-rw-row">
-              <label class="poll-rw-label">功能码：</label>
+              <label class="poll-rw-label">{{ $t('pageLabels.functionCode') }}</label>
               <el-select v-model="modbusFunction" class="poll-rw-control poll-fc-select" @change="onModbusFunctionChange">
                 <el-option v-for="item in IOT_MODBUS_FUNCTION_OPTIONS" :key="item.value" :label="item.label" :value="item.value">
                   <div class="poll-fc-option">
@@ -262,37 +262,37 @@
               <span class="poll-rw-hint">{{ modbusFunctionHintText }}</span>
             </div>
             <div class="poll-rw-row">
-              <label class="poll-rw-label">地址：</label>
+              <label class="poll-rw-label">{{ $t('pageLabels.address') }}</label>
               <el-input-number v-model="addrBuilder.address" class="poll-rw-control poll-rw-number" :min="0" :max="65535" :step="1" controls-position="right" @change="syncModbusAddress" />
               <span class="poll-rw-hint">0 起算。{{ modbusHumanAddrHint }}；Float 占 2 个连续寄存器</span>
             </div>
             <div class="poll-rw-row">
-              <label class="poll-rw-label">数量：</label>
+              <label class="poll-rw-label">{{ $t('pageLabels.quantity') }}</label>
               <el-input-number v-model="modbusQuantity" class="poll-rw-control poll-rw-number" :min="1" :max="form.dataType === 'STRING' ? 254 : 999" :step="1" :disabled="!quantityEditable" controls-position="right" @change="onModbusQuantityChange" />
               <span class="poll-rw-hint">{{ registerQuantityHint }}</span>
             </div>
           </div>
           <div class="poll-addr-preview">
-            点位地址：<code>{{ form.tagAddress || generatedAddress || '—' }}</code>
+            {{ $t('pageLabels.pointAddress') }}<code>{{ form.tagAddress || generatedAddress || '—' }}</code>
           </div>
         </div>
 
         <!-- 数据格式（Format 与数据类型合并，选项英文） -->
         <div v-if="!isTcpClientDevice" class="form-section poll-section">
-          <div class="form-section__title">数据格式</div>
+          <div class="form-section__title">{{ $t('pageLabels.dataFormat') }}</div>
           <el-row :gutter="16">
             <el-col v-if="showPlcFormat" :span="16">
-              <el-form-item label="数据类型" prop="plcFormat">
+              <el-form-item :label="$t('pageLabels.dataType')" prop="plcFormat">
                 <el-select v-model="plcFormat" class="poll-format-select" style="width: 100%" placeholder="Float CD AB" @change="onPlcFormatChange">
                   <el-option-group v-for="(group, gi) in pollUnifiedFormatGroups" :key="gi" :label="group.label" class="poll-format-group">
                     <el-option v-for="item in group.options" :key="item.value" :label="item.label" :value="item.value" />
                   </el-option-group>
                 </el-select>
-                <div v-if="protocolGroup === 'mc'" class="form-tip">MC 按协议小端序解码，字节序选项仅用于显示兼容，实际以数据类型为准。</div>
+                <div v-if="protocolGroup === 'mc'" class="form-tip">{{ $t('pageLabels.mcUsesLittleEndianDecodingByteOrderIsShownForCompatibilityTheDataTypeDeterminesDecoding') }}</div>
               </el-form-item>
             </el-col>
             <el-col :span="showPlcFormat ? 8 : 24">
-              <el-form-item label="读写" prop="rwMode">
+              <el-form-item :label="$t('pageLabels.readWrite')" prop="rwMode">
                 <el-select v-model="form.rwMode" style="width: 100%">
                   <el-option v-for="item in IOT_READ_WRITE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
@@ -303,21 +303,21 @@
 
         <!-- S7 / 三菱 MC 地址 -->
         <div v-if="protocolGroup !== 'modbus' && protocolGroup !== 'other' && !isTcpClientDevice" class="form-section">
-          <div class="form-section__title">地址配置</div>
+          <div class="form-section__title">{{ $t('pageLabels.addressSettings') }}</div>
           <el-row :gutter="16">
             <el-col :span="24">
-              <el-form-item label="地址生成">
+              <el-form-item :label="$t('pageLabels.addressGeneration')">
                 <div class="addr-builder">
                   <div class="addr-builder__toolbar">
                     <el-tag size="small" effect="plain" type="info">{{ protocolLabel }}</el-tag>
                     <el-switch v-model="addrAutoGenerate" inline-prompt active-text="自动" inactive-text="手动" />
-                    <el-button size="small" type="primary" plain icon="MagicStick" @click="applyGeneratedAddress">生成地址</el-button>
+                    <el-button size="small" type="primary" plain icon="MagicStick" @click="applyGeneratedAddress">{{ $t('pageLabels.generateAddress') }}</el-button>
                   </div>
 
                   <el-row :gutter="12">
                     <el-col :span="10">
                       <div class="addr-field">
-                        <span class="addr-field__label">区类型</span>
+                        <span class="addr-field__label">{{ $t('pageLabels.areaType') }}</span>
                         <el-select v-model="addrBuilder.area" style="width: 100%" :disabled="!addrAutoGenerate" @change="syncGeneratedAddress">
                           <el-option v-for="item in addressAreaOptions" :key="item.value" :label="item.label" :value="item.value" />
                         </el-select>
@@ -325,39 +325,39 @@
                     </el-col>
                     <el-col v-if="protocolGroup === 's7' && addrBuilder.area === 'DB'" :span="7">
                       <div class="addr-field">
-                        <span class="addr-field__label">DB 号</span>
+                        <span class="addr-field__label">{{ $t('pageLabels.dbNumber') }}</span>
                         <el-input-number v-model="addrBuilder.dbNumber" :min="1" :step="1" controls-position="right" style="width: 100%" :disabled="!addrAutoGenerate" @change="syncGeneratedAddress" />
                       </div>
                     </el-col>
                     <el-col v-if="protocolGroup === 's7'" :span="7">
                       <div class="addr-field">
-                        <span class="addr-field__label">字节偏移</span>
+                        <span class="addr-field__label">{{ $t('pageLabels.byteOffset') }}</span>
                         <el-input-number v-model="addrBuilder.byteOffset" :min="0" :step="1" controls-position="right" style="width: 100%" :disabled="!addrAutoGenerate" @change="syncGeneratedAddress" />
                       </div>
                     </el-col>
                     <el-col v-if="protocolGroup === 's7' && form.dataType === 'BOOL'" :span="7">
                       <div class="addr-field">
-                        <span class="addr-field__label">位偏移</span>
+                        <span class="addr-field__label">{{ $t('pageLabels.bitOffset') }}</span>
                         <el-input-number v-model="addrBuilder.bitOffset" :min="0" :max="7" :step="1" controls-position="right" style="width: 100%" :disabled="!addrAutoGenerate" @change="syncGeneratedAddress" />
                       </div>
                     </el-col>
                     <el-col v-if="form.dataType === 'STRING'" :span="7">
                       <div class="addr-field">
-                        <span class="addr-field__label">字符串长度</span>
+                        <span class="addr-field__label">{{ $t('pageLabels.stringLength') }}</span>
                         <el-input-number v-model="addrBuilder.stringLength" :min="1" :max="254" :step="1" controls-position="right" style="width: 100%" :disabled="!addrAutoGenerate" @change="syncGeneratedAddress" />
                       </div>
                     </el-col>
                   </el-row>
 
                   <div class="addr-preview">
-                    预览：<code>{{ generatedAddress || '请完善地址参数' }}</code>
+                    {{ $t('pageLabels.previewLabel') }}<code>{{ generatedAddress || '请完善地址参数' }}</code>
                   </div>
-                  <div v-if="protocolGroup === 'mc' && ['X', 'Y', 'W', 'B'].includes(addrBuilder.area)" class="form-tip">X/Y/W/B 使用十六进制编号；包含 A-F 时请切换“手动”并直接输入，例如 X1F、W2A:UINT。</div>
+                  <div v-if="protocolGroup === 'mc' && ['X', 'Y', 'W', 'B'].includes(addrBuilder.area)" class="form-tip">{{ $t('pageLabels.xYWBUseHexadecimalNumbersForAFUseManualInputEGX1fOrW2aUint') }}</div>
                 </div>
               </el-form-item>
             </el-col>
             <el-col :span="24">
-              <el-form-item label="点位地址" prop="tagAddress">
+              <el-form-item :label="$t('fields.pointAddress')" prop="tagAddress">
                 <el-input v-model="form.tagAddress" :placeholder="addressPlaceholder" :readonly="addrAutoGenerate" @input="onTagAddressManualInput" />
               </el-form-item>
             </el-col>
@@ -365,72 +365,72 @@
         </div>
 
         <div v-if="protocolGroup === 'other'" class="form-section">
-          <div class="form-section__title">点位地址</div>
-          <el-form-item label="地址" prop="tagAddress">
-            <el-input v-model="form.tagAddress" placeholder="请输入协议对应点位地址" />
+          <div class="form-section__title">{{ $t('fields.pointAddress') }}</div>
+          <el-form-item :label="$t('fields.address')" prop="tagAddress">
+            <el-input v-model="form.tagAddress" :placeholder="$t('pageLabels.enterThePointAddressForTheProtocol')" />
           </el-form-item>
         </div>
 
         <div class="form-section">
-          <div class="form-section__title">换算与展示</div>
+          <div class="form-section__title">{{ $t('pageLabels.conversionAndDisplay') }}</div>
           <el-row :gutter="16">
             <el-col v-if="isNumericPoint" :span="12">
-              <el-form-item label="系数" prop="scaleFactor">
+              <el-form-item :label="$t('pageLabels.factor')" prop="scaleFactor">
                 <el-input-number v-model="form.scaleFactor" :step="0.1" controls-position="right" style="width: 100%" />
-                <div class="form-tip">数值类型：采集值 = 原始值 × 系数</div>
+                <div class="form-tip">{{ $t('pageLabels.numericValuesRawValueFactor') }}</div>
               </el-form-item>
             </el-col>
             <el-col v-if="isNumericPoint" :span="12">
-              <el-form-item label="偏移" prop="offsetValue">
+              <el-form-item :label="$t('pageLabels.offset')" prop="offsetValue">
                 <el-input-number v-model="form.offsetValue" :step="0.1" controls-position="right" style="width: 100%" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="单位" prop="unit">
-                <el-input v-model="form.unit" placeholder="如 ℃、kPa、%" />
+              <el-form-item :label="$t('fields.unit')" prop="unit">
+                <el-input v-model="form.unit" :placeholder="$t('pageLabels.eGKpa')" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="排序" prop="sortOrder">
+              <el-form-item :label="$t('pages.sortOrder')" prop="sortOrder">
                 <el-input-number v-model="form.sortOrder" :min="0" controls-position="right" style="width: 100%" />
               </el-form-item>
             </el-col>
           </el-row>
         </div>
         <div class="form-section">
-          <div class="form-section__title">看板显示</div>
+          <div class="form-section__title">{{ $t('pageLabels.dashboardDisplay') }}</div>
           <el-row :gutter="16">
             <el-col :span="12">
-              <el-form-item label="是否显示" prop="displayEnabled">
+              <el-form-item :label="$t('pageLabels.visible')" prop="displayEnabled">
                 <el-switch v-model="form.displayEnabled" active-value="1" inactive-value="0" active-text="显示" inactive-text="隐藏" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="显示名称" prop="displayName">
-                <el-input v-model="form.displayName" placeholder="为空时使用点位名称" />
+              <el-form-item :label="$t('fields.displayName')" prop="displayName">
+                <el-input v-model="form.displayName" :placeholder="$t('pageLabels.leaveBlankToUseThePointName')" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="显示模式" prop="displayMode">
-                <el-select v-model="form.displayMode" clearable placeholder="未配置时自动判断" style="width: 100%">
+              <el-form-item :label="$t('pageLabels.displayMode')" prop="displayMode">
+                <el-select v-model="form.displayMode" clearable :placeholder="$t('pageLabels.autoDetectWhenUnset')" style="width: 100%">
                   <el-option v-for="item in IOT_POINT_DISPLAY_MODE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="显示分类" prop="displayCategory">
-                <el-input v-model="form.displayCategory" placeholder="如 状态、合模、射胶、温度" />
+              <el-form-item :label="$t('pageLabels.displayCategory')" prop="displayCategory">
+                <el-input v-model="form.displayCategory" :placeholder="$t('pageLabels.eGStatusClampingInjectionTemperature')" />
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="显示类型" prop="displayType">
-                <el-select v-model="form.displayType" clearable placeholder="未配置时自动判断" style="width: 100%">
+              <el-form-item :label="$t('pageLabels.displayType')" prop="displayType">
+                <el-select v-model="form.displayType" clearable :placeholder="$t('pageLabels.autoDetectWhenUnset')" style="width: 100%">
                   <el-option v-for="item in IOT_POINT_DISPLAY_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="12">
-              <el-form-item label="显示排序" prop="displayOrder">
+              <el-form-item :label="$t('fields.displayOrderField')" prop="displayOrder">
                 <el-input-number v-model="form.displayOrder" :min="0" controls-position="right" style="width: 100%" />
               </el-form-item>
             </el-col>
@@ -438,14 +438,15 @@
         </div>
       </el-form>
       <template #footer>
-        <el-button type="primary" @click="submitForm">确定</el-button>
-        <el-button @click="dialog.visible = false">取消</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="dialog.visible = false">{{ $t('common.cancel') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="IotPoint" lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, reactive, ref, toRefs, computed, onMounted, onActivated, onBeforeUnmount, onDeactivated, watch } from 'vue';
 import type { ElFormInstance } from 'element-plus';
 import { Coin } from '@element-plus/icons-vue';
@@ -1493,9 +1494,9 @@ const data = reactive<PageData<PointForm, PointQuery>>({
     pointName: undefined
   },
   rules: {
-    deviceId: [{ required: true, message: '设备不能为空', trigger: 'change' }],
-    pointCode: [{ required: true, message: '点位编码不能为空', trigger: 'blur' }],
-    pointName: [{ required: true, message: '点位名称不能为空', trigger: 'blur' }],
+    deviceId: [{ required: true, message: requiredFieldMessage('device'), trigger: 'change' }],
+    pointCode: [{ required: true, message: requiredFieldMessage('pointCode'), trigger: 'blur' }],
+    pointName: [{ required: true, message: requiredFieldMessage('pointName'), trigger: 'blur' }],
     tagAddress: [
       {
         validator: (_r: any, value: string, cb: (e?: Error) => void) => {
@@ -1767,7 +1768,7 @@ const syncGeneratedAddress = () => {
 const applyGeneratedAddress = () => {
   const address = generatedAddress.value;
   if (!address) {
-    proxy?.$modal.msgWarning('当前协议暂不支持自动生成，请手动填写地址');
+    proxy?.$modal.msgWarning(translateMessage('feedback.automaticGenerationUnsupportedEnterAddressManually'));
     return;
   }
   form.value.tagAddress = address;
@@ -1909,7 +1910,7 @@ const submitForm = () => {
       form.value.deviceId = toIdStr(form.value.deviceId);
     }
     form.value.id ? await updatePoint(form.value) : await addPoint(form.value);
-    proxy?.$modal.msgSuccess('操作成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.success'));
     dialog.visible = false;
     await getList();
   });
@@ -1917,15 +1918,15 @@ const submitForm = () => {
 
 const handleDelete = async (row?: PointVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('确认删除选中点位？');
+  await proxy?.$modal.confirm(translateMessage('feedback.deleteSelectedPoints'));
   await delPoint(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 
 const openDisplayConfig = async () => {
   if (!currentDeviceId.value) {
-    proxy?.$modal.msgWarning('请先选择设备');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectDeviceFirst'));
     return;
   }
   displayConfigDialog.visible = true;
@@ -1956,7 +1957,7 @@ const saveDisplayConfig = async () => {
   displayConfigSaving.value = true;
   try {
     await savePointDisplayConfig(currentDeviceId.value, payload);
-    proxy?.$modal.msgSuccess('保存成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.saved'));
     displayConfigDialog.visible = false;
     await getList();
   } finally {
@@ -1966,7 +1967,7 @@ const saveDisplayConfig = async () => {
 
 const handleRead = async () => {
   if (!currentDeviceId.value) {
-    proxy?.$modal.msgWarning('请先选择设备');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectDeviceFirst'));
     return;
   }
   reading.value = true;

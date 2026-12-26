@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="条码行号" prop="sfcBo">
-              <el-input v-model="queryParams.sfcBo" placeholder="请输入条码行号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.barcodeLine')" prop="sfcBo">
+              <el-input v-model="queryParams.sfcBo" :placeholder="$t('common.enter', { field: $t('fields.barcodeLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="BOM行号" prop="bomBo">
-              <el-input v-model="queryParams.bomBo" placeholder="请输入BOM行号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.bomLineAlt')" prop="bomBo">
+              <el-input v-model="queryParams.bomBo" :placeholder="$t('common.enter', { field: $t('fields.bomLineAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sfcBom:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sfcBom:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sfcBom:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sfcBom:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sfcBom:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sfcBom:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sfcBom:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sfcBom:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,15 +40,15 @@
 
       <el-table v-loading="loading" :data="sfcBomList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="条码行号" align="center" prop="sfcBo" />
-        <el-table-column label="BOM行号" align="center" prop="bomBo" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.barcodeLine')" align="center" prop="sfcBo" />
+        <el-table-column :label="$t('fields.bomLineAlt')" align="center" prop="bomBo" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:sfcBom:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:sfcBom:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -58,22 +58,22 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
 
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="sfcBomFormRef" :model="form" :rules="rules" label-width="90px">
-        <el-form-item label="条码行号" prop="sfcBo">
-          <el-input v-model="form.sfcBo" placeholder="请输入条码行号" />
+        <el-form-item :label="$t('fields.barcodeLine')" prop="sfcBo">
+          <el-input v-model="form.sfcBo" :placeholder="$t('common.enter', { field: $t('fields.barcodeLine') })" />
         </el-form-item>
-        <el-form-item label="BOM行号" prop="bomBo">
-          <el-input v-model="form.bomBo" placeholder="请输入BOM行号" />
+        <el-form-item :label="$t('fields.bomLineAlt')" prop="bomBo">
+          <el-input v-model="form.bomBo" :placeholder="$t('common.enter', { field: $t('fields.bomLineAlt') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -81,6 +81,7 @@
 </template>
 
 <script setup name="SfcBom" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSfcBom, getSfcBom, delSfcBom, addSfcBom, updateSfcBom } from '@/api/mes/sfcBom';
 import { SfcBomVO, SfcBomQuery, SfcBomForm } from '@/api/mes/sfcBom/types';
 
@@ -120,8 +121,8 @@ const data = reactive<PageData<SfcBomForm, SfcBomQuery>>({
     params: {}
   },
   rules: {
-    sfcBo: [{ required: true, message: '条码行号不能为空', trigger: 'blur' }],
-    bomBo: [{ required: true, message: 'BOM行号不能为空', trigger: 'blur' }]
+    sfcBo: [{ required: true, message: requiredFieldMessage('barcodeLine'), trigger: 'blur' }],
+    bomBo: [{ required: true, message: requiredFieldMessage('bomLineAlt'), trigger: 'blur' }]
   }
 });
 
@@ -185,7 +186,7 @@ const submitForm = () => {
       } else {
         await addSfcBom(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -194,9 +195,9 @@ const submitForm = () => {
 
 const handleDelete = async (row?: SfcBomVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除条码BOM编号为"' + _ids + '"的数据项？');
+  await proxy?.$modal.confirm(confirmDeleteMessage('barcodeBom', _ids));
   await delSfcBom(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

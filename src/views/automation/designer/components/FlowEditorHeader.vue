@@ -20,7 +20,7 @@
       </span>
       <el-button class="action-btn" @click="$emit('history')">
         <el-icon><Clock /></el-icon>
-        版本
+        {{ $t('fields.version') }}
       </el-button>
       <el-badge :value="issueCount" :hidden="issueCount === 0" type="danger">
         <el-button class="action-btn" @click="$emit('validate')">
@@ -34,13 +34,13 @@
       </el-button>
       <el-button class="publish-btn" :loading="publishing" @click="$emit('publish')">
         <el-icon><Upload /></el-icon>
-        发布
+        {{ $t('common.publish') }}
       </el-button>
       <el-button type="primary" class="save-btn" :loading="saving" @click="$emit('save')">
         <el-icon><DocumentChecked /></el-icon>
-        保存
+        {{ $t('common.save') }}
       </el-button>
-      <button class="close-action" title="关闭" @click="$emit('close')">
+      <button class="close-action" :title="$t('common.close')" @click="$emit('close')">
         <el-icon><Close /></el-icon>
       </button>
     </div>

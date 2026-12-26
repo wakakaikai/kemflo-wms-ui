@@ -19,7 +19,7 @@
       <el-form :model="query" label-position="top" class="query-form" @submit.prevent>
         <el-row :gutter="16" align="bottom">
           <el-col :xs="24" :sm="9" :md="6" :lg="6" :xl="6">
-            <el-form-item label="栈板号">
+            <el-form-item :label="$t('fields.palletNumberAlt')">
               <el-input v-model="query.palletNo" clearable placeholder="请输入或扫描栈板号" @keyup.enter="search" />
             </el-form-item>
           </el-col>
@@ -34,13 +34,13 @@
                 <el-icon>
                   <Search />
                 </el-icon>
-                查询
+                {{ $t('fields.search') }}
               </el-button>
               <el-button class="form-action-btn" @click="resetQuery">
                 <el-icon>
                   <RefreshLeft />
                 </el-icon>
-                重置
+                {{ $t('common.reset') }}
               </el-button>
               <el-button type="success" :disabled="!printData" class="form-action-btn" @click="printLabel">
                 <el-icon>
@@ -69,7 +69,7 @@
                   </div>
                 </td>
                 <th>
-                  <b class="label-cn">采购订单号</b>
+                  <b class="label-cn">{{ $t('fields.purchaseOrderNumberAlt') }}</b>
                   <span class="label-en">P.O.</span>
                 </th>
                 <td class="value-cell po-value-cell">{{ printData.customerPo || '' }}</td>
@@ -89,7 +89,7 @@
                   <strong>{{ printData.productId || '' }}</strong>
                 </td>
                 <th>
-                  <b class="label-cn">生产日期</b>
+                  <b class="label-cn">{{ $t('fields.productionDate') }}</b>
                   <span class="label-en">Production Date</span>
                 </th>
                 <td class="barcode-cell">
@@ -126,7 +126,7 @@
               </tr>
               <tr class="note-row">
                 <td class="note-label pd-style">
-                  <span class="label-cn">备注</span>
+                  <span class="label-cn">{{ $t('common.remark') }}</span>
                   <span class="label-en">Note</span>
                 </td>
                 <td class="spec-td" colspan="4">

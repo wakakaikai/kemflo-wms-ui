@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="表单名称" prop="formName">
-              <el-input v-model="queryParams.formName" placeholder="请输入表单名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.formName')" prop="formName">
+              <el-input v-model="queryParams.formName" :placeholder="$t('common.enter', { field: $t('fields.formName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="表单编码" prop="formCode">
-              <el-input v-model="queryParams.formCode" placeholder="请输入表单编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.formCode')" prop="formCode">
+              <el-input v-model="queryParams.formCode" :placeholder="$t('common.enter', { field: $t('fields.formCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">查询</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,10 +23,10 @@
       <template #header>
         <el-row :gutter="10">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['lowcode:form:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['lowcode:form:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['lowcode:form:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['lowcode:form:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
@@ -34,21 +34,21 @@
 
       <el-table v-loading="loading" :data="formList" border stripe @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column label="表单名称" prop="formName" min-width="140" show-overflow-tooltip />
-        <el-table-column label="表单编码" prop="formCode" min-width="140" show-overflow-tooltip />
-        <el-table-column label="创建时间" prop="createTime" width="170" align="center">
+        <el-table-column :label="$t('fields.formName')" prop="formName" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.formCode')" prop="formCode" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('common.createdAt')" prop="createTime" width="170" align="center">
           <template #default="scope">{{ proxy?.parseTime(scope.row.createTime) }}</template>
         </el-table-column>
-        <el-table-column label="状态" prop="status" width="90" align="center">
+        <el-table-column :label="$t('common.status')" prop="status" width="90" align="center">
           <template #default="scope">
             <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="320" fixed="right">
+        <el-table-column :label="$t('common.operations')" align="center" width="320" fixed="right">
           <template #default="scope">
-            <el-button v-hasPermi="['lowcode:form:edit']" link type="primary" icon="Edit" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button v-hasPermi="['lowcode:form:edit']" link type="primary" icon="Edit" @click="handleEdit(scope.row)">{{ $t('fields.edit') }}</el-button>
             <el-button v-hasPermi="['lowcode:form:design']" link type="primary" icon="Brush" @click="handleDesign(scope.row)">设计表单</el-button>
-            <el-button v-hasPermi="['lowcode:record:list']" link type="primary" icon="Tickets" @click="handleData(scope.row)">表单数据</el-button>
+            <el-button v-hasPermi="['lowcode:record:list']" link type="primary" icon="Tickets" @click="handleData(scope.row)">{{ $t('pages.formData') }}</el-button>
             <el-button link type="primary" icon="Link" @click="handleAccessUrl(scope.row)">配置地址</el-button>
           </template>
         </el-table-column>
@@ -64,21 +64,21 @@
         <el-form-item label="设计地址">
           <el-input :model-value="designUrl" readonly>
             <template #append>
-              <el-button @click="copyText(designUrl)">复制</el-button>
+              <el-button @click="copyText(designUrl)">{{ $t('fields.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
         <el-form-item label="填报地址">
           <el-input :model-value="fillUrl" readonly>
             <template #append>
-              <el-button @click="copyText(fillUrl)">复制</el-button>
+              <el-button @click="copyText(fillUrl)">{{ $t('fields.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item label="数据地址">
+        <el-form-item :label="$t('pageLabels.dataAddress')">
           <el-input :model-value="dataUrl" readonly>
             <template #append>
-              <el-button @click="copyText(dataUrl)">复制</el-button>
+              <el-button @click="copyText(dataUrl)">{{ $t('fields.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
@@ -88,6 +88,7 @@
 </template>
 
 <script setup lang="ts" name="LowcodeForm">
+import { translateMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -170,15 +171,15 @@ function handleAccessUrl(row: FormVO) {
 async function handleDelete(row?: FormVO) {
   const deleteIds = row?.id ? [row.id] : ids.value;
   if (!deleteIds.length) return;
-  await ElMessageBox.confirm('是否确认删除所选表单？', '提示', { type: 'warning' });
+  await ElMessageBox.confirm(translateMessage('feedback.deleteSelectedForms'), translateMessage('common.prompt'), { type: 'warning' });
   await delForm(deleteIds.join(','));
-  ElMessage.success('删除成功');
+  ElMessage.success(translateMessage('common.deleted'));
   getList();
 }
 
 async function copyText(text: string) {
   await navigator.clipboard.writeText(text);
-  ElMessage.success('已复制');
+  ElMessage.success(translateMessage('feedback.copied'));
 }
 
 getList();

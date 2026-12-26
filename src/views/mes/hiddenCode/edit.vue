@@ -1,34 +1,34 @@
 <template>
   <div v-loading="loading" class="hidden-code-editor">
     <div class="action-bar">
-      <el-button icon="ArrowLeft" @click="goBack">返回</el-button>
-      <el-button type="primary" icon="Check" @click="handleSave">保存</el-button>
+      <el-button icon="ArrowLeft" @click="goBack">{{ $t('common.back') }}</el-button>
+      <el-button type="primary" icon="Check" @click="handleSave">{{ $t('common.save') }}</el-button>
     </div>
 
     <el-card shadow="never" class="section-card">
-      <template #header><div class="section-title">基础信息</div></template>
+      <template #header><div class="section-title">{{ $t('pageLabels.generalInformation') }}</div></template>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="96px">
         <el-row :gutter="28">
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item label="类型" prop="groupType">
-              <el-select v-model="form.groupType" placeholder="请选择类型" class="w-full">
+            <el-form-item :label="$t('fields.type')" prop="groupType">
+              <el-select v-model="form.groupType" :placeholder="$t('common.choose', { field: $t('fields.type') })" class="w-full">
                 <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item label="隐码变量" prop="hiddenCodeGroup">
-              <el-input v-model="form.hiddenCodeGroup" :disabled="isEdit" placeholder="请输入隐码变量" maxlength="100" />
+            <el-form-item :label="$t('fields.hiddenCodeVariable')" prop="hiddenCodeGroup">
+              <el-input v-model="form.hiddenCodeGroup" :disabled="isEdit" :placeholder="$t('common.enter', { field: $t('fields.hiddenCodeVariable') })" maxlength="100" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="form.description" placeholder="请输入描述" maxlength="200" clearable />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" maxlength="200" clearable />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item label="状态" prop="status">
-              <el-select v-model="form.status" placeholder="请选择状态" class="w-full">
+            <el-form-item :label="$t('common.status')" prop="status">
+              <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" class="w-full">
                 <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
@@ -40,33 +40,34 @@
     <el-card shadow="never" class="section-card detail-card">
       <template #header><div class="section-title">详细信息</div></template>
       <div class="detail-toolbar">
-        <el-button icon="Plus" @click="handleAddDetail">新增</el-button>
-        <el-button icon="Delete" :disabled="selectedDetails.length === 0" @click="handleDeleteDetail">删除</el-button>
+        <el-button icon="Plus" @click="handleAddDetail">{{ $t('common.add') }}</el-button>
+        <el-button icon="Delete" :disabled="selectedDetails.length === 0" @click="handleDeleteDetail">{{ $t('common.delete') }}</el-button>
       </div>
       <el-table :data="detailList" border @selection-change="handleDetailSelectionChange">
         <el-table-column type="selection" width="54" align="center" />
-        <el-table-column label="顺序" min-width="180" align="center">
+        <el-table-column :label="$t('pages.sequence')" min-width="180" align="center">
           <template #default="scope">
             <el-input-number v-model="scope.row.sequence" :min="1" :max="999999" :controls="false" class="cell-input" />
           </template>
         </el-table-column>
-        <el-table-column label="实际值" min-width="260" align="center">
+        <el-table-column :label="$t('fields.actualValue')" min-width="260" align="center">
           <template #default="scope">
-            <el-input v-model="scope.row.plainCode" placeholder="请输入实际值" maxlength="100" />
+            <el-input v-model="scope.row.plainCode" :placeholder="$t('common.enter', { field: $t('fields.actualValue') })" maxlength="100" />
           </template>
         </el-table-column>
-        <el-table-column label="隐码值" min-width="260" align="center">
+        <el-table-column :label="$t('pageLabels.hiddenCodeValue')" min-width="260" align="center">
           <template #default="scope">
-            <el-input v-model="scope.row.hiddenCode" placeholder="请输入隐码值" maxlength="100" />
+            <el-input v-model="scope.row.hiddenCode" :placeholder="$t('common.enter', { field: $t('pageLabels.hiddenCodeValue') })" maxlength="100" />
           </template>
         </el-table-column>
       </el-table>
-      <div class="detail-footer">共{{ detailList.length }}条记录</div>
+      <div class="detail-footer">{{ $t('pages.total') }}{{ detailList.length }}条记录</div>
     </el-card>
   </div>
 </template>
 
 <script setup lang="ts" name="MesHiddenCodeEdit">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { addHiddenCode, getHiddenCode, listHiddenCode, updateHiddenCode } from '@/api/mes/hiddenCode';
 import type { HiddenCodeForm } from '@/api/mes/hiddenCode/types';
 import { addHiddenCodeDetail, delHiddenCodeDetail, listHiddenCodeDetail, updateHiddenCodeDetail } from '@/api/mes/hiddenCodeDetail';
@@ -106,10 +107,10 @@ const form = reactive<HiddenCodeForm>({
 });
 
 const rules: ElFormRules = {
-  groupType: [{ required: true, message: '请选择类型', trigger: 'change' }],
-  hiddenCodeGroup: [{ required: true, message: '请输入隐码变量', trigger: 'blur' }],
-  description: [{ required: true, message: '请输入描述', trigger: 'blur' }],
-  status: [{ required: true, message: '请选择状态', trigger: 'change' }]
+  groupType: [{ required: true, message: requiredFieldMessage('type', 'choose'), trigger: 'change' }],
+  hiddenCodeGroup: [{ required: true, message: requiredFieldMessage('hiddenCodeVariable', 'enter'), trigger: 'blur' }],
+  description: [{ required: true, message: requiredFieldMessage('description', 'enter'), trigger: 'blur' }],
+  status: [{ required: true, message: requiredFieldMessage('status', 'choose'), trigger: 'change' }]
 };
 
 const createDetailRow = (sequence?: number): DetailRow => ({
@@ -160,7 +161,7 @@ const handleDeleteDetail = () => {
 
 const validateDetails = () => {
   if (detailList.value.length === 0) {
-    proxy?.$modal.msgWarning('请至少新增一条详细信息');
+    proxy?.$modal.msgWarning(translateMessage('feedback.addAtLeastOneDetailLine'));
     return false;
   }
   const invalidIndex = detailList.value.findIndex((item) => !item.sequence || item.plainCode === undefined || item.plainCode === '' || item.hiddenCode === undefined || item.hiddenCode === '');
@@ -210,7 +211,7 @@ const handleSave = async () => {
       await resolveCreatedMaster();
     }
     await saveDetails();
-    proxy?.$modal.msgSuccess('保存成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.saved'));
     goBack();
   } finally {
     loading.value = false;

@@ -1,24 +1,25 @@
 <template>
   <div class="login">
     <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
-      <h3 class="title">制造管理系统</h3>
+      <div class="auth-language"><lang-select /></div>
+      <h3 class="title">{{ $t('login.title') }}</h3>
       <el-form-item v-if="tenantEnabled" prop="tenantId">
-        <el-select v-model="loginForm.tenantId" filterable placeholder="请选择/输入公司名称" style="width: 100%">
-          <el-option v-for="item in tenantList" :key="item.tenantId" :label="item.companyName" :value="item.tenantId"></el-option>
+        <el-select v-model="loginForm.tenantId" filterable :placeholder="$t('login.selectPlaceholder')" style="width: 100%">
+          <el-option v-for="item in tenantList" :key="item.tenantId" :label="translateTenantName(item.companyName)" :value="item.tenantId"></el-option>
           <template #prefix>
             <svg-icon icon-class="company" class="el-input__icon input-icon" />
           </template>
         </el-select>
       </el-form-item>
       <el-form-item prop="username">
-        <el-input v-model="loginForm.username" text size="large" auto-complete="off" placeholder="账号">
+        <el-input v-model="loginForm.username" text size="large" auto-complete="off" :placeholder="$t('login.username')">
           <template #prefix>
             <svg-icon icon-class="user" class="el-input__icon input-icon" />
           </template>
         </el-input>
       </el-form-item>
       <el-form-item prop="password">
-        <el-input v-model="loginForm.password" type="password" size="large" auto-complete="off" placeholder="密码" @keyup.enter="handleLogin" show-password>
+        <el-input v-model="loginForm.password" type="password" size="large" auto-complete="off" :placeholder="$t('login.password')" @keyup.enter="handleLogin" show-password>
           <template #prefix>
             <svg-icon icon-class="password" class="el-input__icon input-icon" />
           </template>
@@ -32,7 +33,7 @@
       <!--          <img :src="codeUrl" class="login-code-img" @click="getCode" />-->
       <!--        </div>-->
       <!--      </el-form-item>-->
-      <el-checkbox v-model="loginForm.rememberMe" style="margin: 0 0 25px 0">记住密码</el-checkbox>
+      <el-checkbox v-model="loginForm.rememberMe" style="margin: 0 0 25px 0">{{ $t('login.rememberPassword') }}</el-checkbox>
       <!--      <el-form-item style="float: right">
         <el-button circle title="微信登录" @click="doSocialLogin('wechat')">
           <svg-icon icon-class="wechat" />
@@ -52,11 +53,11 @@
       </el-form-item>-->
       <el-form-item style="width: 100%">
         <el-button :loading="loading" size="large" type="primary" style="width: 100%" @click.prevent="handleLogin">
-          <span v-if="!loading">登 录</span>
-          <span v-else>登 录 中...</span>
+          <span v-if="!loading">{{ $t('login.login') }}</span>
+          <span v-else>{{ $t('login.logging') }}</span>
         </el-button>
         <div v-if="register" style="float: right">
-          <router-link class="link-type" :to="'/register'">立即注册</router-link>
+          <router-link class="link-type" :to="'/register'">{{ $t('login.switchRegisterPage') }}</router-link>
         </div>
       </el-form-item>
     </el-form>
@@ -68,6 +69,9 @@
 </template>
 
 <script setup lang="ts">
+import { translateTenantName } from '@/utils/i18n';
+import { useI18n } from 'vue-i18n';
+import LangSelect from '@/components/LangSelect/index.vue';
 import { getCodeImg, getTenantList } from '@/api/login';
 import { authRouterUrl } from '@/api/system/social/auth';
 import { useUserStore } from '@/store/modules/user';
@@ -78,6 +82,7 @@ import { buildCopyrightText, resolveTenantCompanyName } from '@/utils/copyright'
 
 const userStore = useUserStore();
 const router = useRouter();
+const { t } = useI18n();
 
 const loginForm = ref<LoginData>({
   tenantId: '000000',
@@ -88,12 +93,12 @@ const loginForm = ref<LoginData>({
   uuid: ''
 } as LoginData);
 
-const loginRules: ElFormRules = {
-  tenantId: [{ required: true, trigger: 'blur', message: '请输入您的租户编号' }],
-  username: [{ required: true, trigger: 'blur', message: '请输入您的账号' }],
-  password: [{ required: true, trigger: 'blur', message: '请输入您的密码' }],
-  code: [{ required: true, trigger: 'change', message: '请输入验证码' }]
-};
+const loginRules = computed<ElFormRules>(() => ({
+  tenantId: [{ required: true, trigger: 'blur', message: t('login.rule.tenantId.required') }],
+  username: [{ required: true, trigger: 'blur', message: t('login.rule.username.required') }],
+  password: [{ required: true, trigger: 'blur', message: t('login.rule.password.required') }],
+  code: [{ required: true, trigger: 'change', message: t('login.rule.code.required') }]
+}));
 
 const codeUrl = ref('');
 const loading = ref(false);
@@ -243,6 +248,11 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
+.auth-language {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .login {
   display: flex;
   justify-content: flex-end;

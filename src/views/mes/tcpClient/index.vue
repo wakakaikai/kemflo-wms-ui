@@ -45,7 +45,7 @@
               </div>
             </template>
 
-            <el-input v-model="sendText" type="textarea" :rows="5" placeholder="请输入要发送的数据" resize="none" />
+            <el-input v-model="sendText" type="textarea" :rows="5" :placeholder="$t('feedback.enterDataToSend')" resize="none" />
 
             <div class="send-options">
               <el-checkbox v-model="sendOptions.autoClear">发送后自动清空</el-checkbox>
@@ -61,8 +61,8 @@
               <div class="card-header">
                 <span>接收数据</span>
                 <div>
-                  <el-button type="info" size="small" @click="clearReceivedData">清空</el-button>
-                  <el-button type="success" size="small" @click="saveReceivedData">保存</el-button>
+                  <el-button type="info" size="small" @click="clearReceivedData">{{ $t('fields.clear') }}</el-button>
+                  <el-button type="success" size="small" @click="saveReceivedData">{{ $t('common.save') }}</el-button>
                 </div>
               </div>
             </template>
@@ -71,7 +71,7 @@
 
             <div class="receive-info">
               <span>已接收: {{ receivedBytes }} 字节</span>
-              <el-checkbox v-model="receiveOptions.autoScroll">自动滚动</el-checkbox>
+              <el-checkbox v-model="receiveOptions.autoScroll">{{ $t('pageLabels.autoScroll') }}</el-checkbox>
               <el-checkbox v-model="receiveOptions.showTimestamp">显示时间戳</el-checkbox>
             </div>
           </el-card>
@@ -82,6 +82,7 @@
 </template>
 
 <script lang="ts" setup>
+import { translateMessage } from '@/utils/i18n';
 import { ref, onBeforeUnmount, nextTick, watch } from 'vue';
 import { ElMessage } from 'element-plus';
 import { TcpClient } from '@/utils/tcpClient';
@@ -123,7 +124,7 @@ const initTcpClient = () => {
       isConnected.value = true;
       connecting.value = false;
       addSystemMessage('TCP连接已建立');
-      ElMessage.success('连接成功');
+      ElMessage.success(translateMessage('feedback.connected'));
     },
     onMessage: (data) => {
       addReceivedMessage(data);
@@ -132,7 +133,7 @@ const initTcpClient = () => {
       isConnected.value = false;
       addSystemMessage('TCP连接已关闭');
       if (form.value.autoReconnect) {
-        ElMessage.warning('连接断开，正在尝试重连...');
+        ElMessage.warning(translateMessage('feedback.connectionLostReconnecting'));
       }
     },
     onError: (error) => {
@@ -150,7 +151,7 @@ const handleConnect = async () => {
   }
 
   if (!form.value.host || !form.value.port) {
-    ElMessage.warning('请输入服务器地址和端口号');
+    ElMessage.warning(translateMessage('feedback.enterServerAddressAndPort'));
     return;
   }
 
@@ -171,9 +172,9 @@ const disconnect = async () => {
     await tcpClient.value?.disconnect();
     tcpClient.value = null;
     isConnected.value = false;
-    ElMessage.info('已断开连接');
+    ElMessage.info(translateMessage('feedback.disconnected'));
   } catch (error) {
-    ElMessage.error('断开连接失败');
+    ElMessage.error(translateMessage('feedback.disconnectFailed'));
   } finally {
     connecting.value = false;
   }
@@ -182,7 +183,7 @@ const disconnect = async () => {
 // 发送数据
 const sendData = async () => {
   if (!sendText.value.trim()) {
-    ElMessage.warning('请输入要发送的数据');
+    ElMessage.warning(translateMessage('feedback.enterDataToSend'));
     return;
   }
 
@@ -252,7 +253,7 @@ const clearReceivedData = () => {
 // 保存接收数据到文件
 const saveReceivedData = () => {
   if (!receivedText.value) {
-    ElMessage.warning('没有可保存的数据');
+    ElMessage.warning(translateMessage('feedback.nothingToSave'));
     return;
   }
 
@@ -266,7 +267,7 @@ const saveReceivedData = () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  ElMessage.success('数据保存成功');
+  ElMessage.success(translateMessage('feedback.dataSaved'));
 };
 
 // 十六进制编码（示例）

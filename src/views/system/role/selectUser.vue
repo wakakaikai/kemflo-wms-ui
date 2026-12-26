@@ -1,31 +1,31 @@
 <template>
   <el-row>
-    <el-dialog v-model="visible" title="选择用户" width="800px" top="5vh" append-to-body>
+    <el-dialog v-model="visible" :title="$t('pages.selectUser')" width="800px" top="5vh" append-to-body>
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item label="账号" prop="userName">
-          <el-input v-model="queryParams.userName" placeholder="请输入账号" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.accountAlt')" prop="userName">
+          <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item label="手机号码" prop="phonenumber">
-          <el-input v-model="queryParams.phonenumber" placeholder="请输入手机号码" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
+          <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.enter', { field: $t('fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
       <el-row>
         <el-table ref="tableRef" border :data="userList" height="260px" @row-click="clickRow" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55"></el-table-column>
-          <el-table-column label="账号" prop="userName" :show-overflow-tooltip="true" />
-          <el-table-column label="姓名" prop="nickName" :show-overflow-tooltip="true" />
-          <el-table-column label="邮箱" prop="email" :show-overflow-tooltip="true" />
-          <el-table-column label="手机" prop="phonenumber" :show-overflow-tooltip="true" />
-          <el-table-column label="状态" align="center" prop="status">
+          <el-table-column :label="$t('fields.accountAlt')" prop="userName" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('fields.fullName')" prop="nickName" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('fields.email')" prop="email" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('pages.mobile')" prop="phonenumber" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('common.status')" align="center" prop="status">
             <template #default="scope">
               <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
           </el-table-column>
-          <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+          <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180">
             <template #default="scope">
               <span>{{ proxy.parseTime(scope.row.createTime) }}</span>
             </template>
@@ -35,8 +35,8 @@
       </el-row>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="handleSelectUser">确 定</el-button>
-          <el-button @click="visible = false">取 消</el-button>
+          <el-button type="primary" @click="handleSelectUser">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -44,6 +44,7 @@
 </template>
 
 <script setup name="SelectUser" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { authUserSelectAll, unallocatedUserList } from '@/api/system/role';
 import { UserVO } from '@/api/system/user/types';
 import { UserQuery } from '@/api/system/user/types';
@@ -115,11 +116,11 @@ const handleSelectUser = async () => {
   const roleId = queryParams.roleId;
   const ids = userIds.value.join(',');
   if (ids == '') {
-    proxy?.$modal.msgError('请选择要分配的用户');
+    proxy?.$modal.msgError(translateMessage('feedback.selectUsersToAssign'));
     return;
   }
   await authUserSelectAll({ roleId, userIds: ids });
-  proxy?.$modal.msgSuccess('分配成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.assigned'));
   emit('ok');
   visible.value = false;
 };

@@ -4,24 +4,24 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="shopOrderReportAbnormalTimeList" >
-        <el-table-column label="工作中心" align="center" prop="workCenter" />
-        <el-table-column label="工单号" align="center" prop="shopOrder" />
-        <el-table-column label="停机开始时间" align="center" prop="shutdownStartTime" width="180" />
-        <el-table-column label="停机结束时间" align="center" prop="shutdownEndTime" width="180" />
-        <el-table-column label="停机原因" align="center" prop="shutdownReason">
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('pages.downtimeStart')" align="center" prop="shutdownStartTime" width="180" />
+        <el-table-column :label="$t('pages.downtimeEnd')" align="center" prop="shutdownEndTime" width="180" />
+        <el-table-column :label="$t('pages.downtimeReason')" align="center" prop="shutdownReason">
           <template #default="scope">
             <dict-tag :options="mes_shutdown_reason" :value="scope.row.shutdownReason" />
           </template>
         </el-table-column>
-        <el-table-column label="停机时长" align="center" prop="shutdownDuration" />
-        <el-table-column label="有效停机时长" align="center" prop="effectiveShutdownDuration" />
+        <el-table-column :label="$t('pageLabels.downtime')" align="center" prop="shutdownDuration" />
+        <el-table-column :label="$t('pageLabels.netDowntime')" align="center" prop="effectiveShutdownDuration" />
       </el-table>
 
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage } from '@/utils/i18n';
 import { listShopOrderReportAbnormalTime } from '@/api/mes/shopOrderReportAbnormalTime';
 import { ShopOrderReportAbnormalTimeVO, ShopOrderReportAbnormalTimeQuery, ShopOrderReportAbnormalTimeForm } from '@/api/mes/shopOrderReportAbnormalTime/types';
 
@@ -97,7 +98,7 @@ const data = reactive<PageData<ShopOrderReportAbnormalTimeForm, ShopOrderReportA
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '记录唯一ID不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }]
   }
 });
 

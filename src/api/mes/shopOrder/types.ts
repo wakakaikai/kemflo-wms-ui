@@ -89,6 +89,12 @@ export interface ShopOrderVO {
    */
   qtyReleased: number;
 
+  /** 标准产能（PCS/H） */
+  standardCapacity: number;
+
+  /** 标准人数 */
+  standardPersonNumber: number;
+
   /**
    * 下达数量
    */

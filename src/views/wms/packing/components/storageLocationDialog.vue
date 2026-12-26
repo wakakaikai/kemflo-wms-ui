@@ -5,19 +5,19 @@
         <el-form ref="storageLocationFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="库位编码" prop="locationCode">
-                <el-input v-model="queryParams.locationCode" placeholder="请输入库位编码" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
+                <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="库位名称" prop="locationName">
-                <el-input v-model="queryParams.locationName" placeholder="请输入库位名称" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.locationName')" prop="locationName">
+                <el-input v-model="queryParams.locationName" :placeholder="$t('common.enter', { field: $t('fields.locationName') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -33,13 +33,13 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="仓库编码" align="center" prop="warehouseCode" />
-        <el-table-column label="仓库名称" align="center" prop="warehouseName" />
-        <el-table-column label="库区编码" align="center" prop="areaCode" />
-        <el-table-column label="库区名称" align="center" prop="areaName" />
-        <el-table-column label="库位编码" align="center" prop="locationCode" />
-        <el-table-column label="库位名称" align="center" prop="locationName" />
-        <el-table-column label="是否启用" align="center" prop="enableFlag">
+        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column :label="$t('fields.warehouseName')" align="center" prop="warehouseName" />
+        <el-table-column :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
+        <el-table-column :label="$t('fields.storageAreaName')" align="center" prop="areaName" />
+        <el-table-column :label="$t('fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column :label="$t('fields.locationName')" align="center" prop="locationName" />
+        <el-table-column :label="$t('fields.enabled')" align="center" prop="enableFlag">
           <template #default="scope">
             <dict-tag :options="sys_yes_no" :value="scope.row.enableFlag" />
           </template>
@@ -50,8 +50,8 @@
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>

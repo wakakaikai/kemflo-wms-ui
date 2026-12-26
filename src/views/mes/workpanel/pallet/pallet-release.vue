@@ -24,7 +24,7 @@
         <el-row :gutter="18">
           <el-col :xs="24" :sm="24" :md="10">
             <div class="form-field">
-              <el-form-item label="选择产品" prop="item">
+              <el-form-item :label="$t('pageLabels.selectProduct')" prop="item">
                 <ItemPalletPickField v-model="searchForm.item" @pick="handleItemPick" />
               </el-form-item>
             </div>
@@ -41,7 +41,7 @@
           </el-col>
           <el-col :xs="24" :sm="12" :md="7">
             <div class="form-field">
-              <el-form-item label="待下达数量" prop="qty">
+              <el-form-item :label="$t('fields.pendingReleaseQuantity')" prop="qty">
                 <el-input-number v-model="searchForm.qty" :min="1" :precision="0" class="w-full" controls-position="right" />
               </el-form-item>
             </div>
@@ -59,6 +59,7 @@
 </template>
 
 <script setup name="WorkPanelPalletRelease" lang="ts">
+import { validationMessage } from '@/utils/i18n';
 import { reactive, ref } from 'vue';
 import type { FormInstance, FormRules } from 'element-plus';
 import { Bell, DocumentAdd } from '@element-plus/icons-vue';
@@ -93,9 +94,9 @@ const setResult = (message: string, success = false) => {
 const getErrorMessage = (error: any, fallback: string) => error?.msg || error?.response?.data?.msg || fallback;
 
 const rules: FormRules = {
-  item: [{ required: true, message: '请选择产品!', trigger: 'change' }],
-  palletLevel: [{ required: true, message: '请选择条码类型', trigger: 'change' }],
-  qty: [{ required: true, message: '请填写下达数量!', trigger: 'blur' }]
+  item: [{ required: true, message: validationMessage('validation.selectProduct'), trigger: 'change' }],
+  palletLevel: [{ required: true, message: validationMessage('validation.selectBarcodeType'), trigger: 'change' }],
+  qty: [{ required: true, message: validationMessage('validation.enterReleaseQuantity'), trigger: 'blur' }]
 };
 
 const handleItemPick = (row: WorkPanelItemPalletVO) => {

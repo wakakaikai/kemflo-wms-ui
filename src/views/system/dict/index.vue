@@ -6,55 +6,55 @@
         <el-card shadow="hover" class="dict-card">
           <template #header>
             <div class="dict-card__header">
-              <div class="dict-card__title">字典管理</div>
+              <div class="dict-card__title">{{ $t('pages.dataDictionaries') }}</div>
               <right-toolbar v-model:show-search="showTypeSearch" @query-table="getTypeList" />
             </div>
           </template>
 
           <div v-show="showTypeSearch" class="dict-form-scroll">
             <el-form ref="typeQueryFormRef" :model="typeQueryParams" :inline="true">
-              <el-form-item label="字典名称" prop="dictName">
-                <el-input v-model="typeQueryParams.dictName" placeholder="请输入字典名称" clearable @keyup.enter="handleTypeQuery" />
+              <el-form-item :label="$t('fields.dictionaryName')" prop="dictName">
+                <el-input v-model="typeQueryParams.dictName" :placeholder="$t('common.enter', { field: $t('fields.dictionaryName') })" clearable @keyup.enter="handleTypeQuery" />
               </el-form-item>
-              <el-form-item label="字典类型" prop="dictType">
-                <el-input v-model="typeQueryParams.dictType" placeholder="请输入字典类型" clearable @keyup.enter="handleTypeQuery" />
+              <el-form-item :label="$t('fields.dictionaryType')" prop="dictType">
+                <el-input v-model="typeQueryParams.dictType" :placeholder="$t('common.enter', { field: $t('fields.dictionaryType') })" clearable @keyup.enter="handleTypeQuery" />
               </el-form-item>
-              <el-form-item label="创建时间" style="width: 308px">
-                <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD HH:mm:ss" type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"></el-date-picker>
+              <el-form-item :label="$t('common.createdAt')" style="width: 308px">
+                <el-date-picker v-model="dateRange" value-format="YYYY-MM-DD HH:mm:ss" type="daterange" range-separator="-" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"></el-date-picker>
               </el-form-item>
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleTypeQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="handleTypeResetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" @click="handleTypeQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" @click="handleTypeResetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-form>
           </div>
 
           <div class="dict-actions">
-            <el-button v-hasPermi="['system:dict:add']" type="primary" plain icon="Plus" @click="handleTypeAdd">新增</el-button>
-            <el-button v-hasPermi="['system:dict:edit']" type="success" plain icon="Edit" :disabled="typeSingle" @click="handleTypeUpdate()">修改</el-button>
-            <el-button v-hasPermi="['system:dict:remove']" type="danger" plain icon="Delete" :disabled="typeMultiple" @click="handleTypeDelete()">删除</el-button>
-            <el-button v-hasPermi="['system:dict:export']" type="warning" plain icon="Download" @click="handleTypeExport">导出</el-button>
-            <el-button v-hasPermi="['system:dict:remove']" type="danger" plain icon="Refresh" @click="handleRefreshCache">刷新缓存</el-button>
+            <el-button v-hasPermi="['system:dict:add']" type="primary" plain icon="Plus" @click="handleTypeAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['system:dict:edit']" type="success" plain icon="Edit" :disabled="typeSingle" @click="handleTypeUpdate()">{{ $t('common.edit') }}</el-button>
+            <el-button v-hasPermi="['system:dict:remove']" type="danger" plain icon="Delete" :disabled="typeMultiple" @click="handleTypeDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['system:dict:export']" type="warning" plain icon="Download" @click="handleTypeExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['system:dict:remove']" type="danger" plain icon="Refresh" @click="handleRefreshCache">{{ $t('pageLabels.refreshCache') }}</el-button>
           </div>
 
           <div class="dict-table-wrap">
             <el-table ref="typeTableRef" v-loading="typeLoading" border :data="typeList" highlight-current-row @row-click="handleTypeRowClick" @selection-change="handleTypeSelectionChange">
               <el-table-column type="selection" width="55" align="center" />
-              <el-table-column v-if="false" label="字典编号" align="center" prop="dictId" />
-              <el-table-column label="字典名称" align="center" prop="dictName" />
-              <el-table-column label="字典类型" align="center" prop="dictType">
+              <el-table-column v-if="false" :label="$t('pageLabels.dictionaryId')" align="center" prop="dictId" />
+              <el-table-column :label="$t('fields.dictionaryName')" align="center" prop="dictName" />
+              <el-table-column :label="$t('fields.dictionaryType')" align="center" prop="dictType">
                 <template #default="scope">
                   <span class="link-type" @click.stop="handleTypeRowClick(scope.row)">{{ scope.row.dictType }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="备注" align="center" prop="remark" />
+              <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
 
-              <el-table-column label="操作" fixed="right" align="center" width="120" class-name="small-padding fixed-width">
+              <el-table-column :label="$t('common.operations')" fixed="right" align="center" width="120" class-name="small-padding fixed-width">
                 <template #default="scope">
-                  <el-tooltip content="修改" placement="top">
+                  <el-tooltip :content="$t('common.edit')" placement="top">
                     <el-button v-hasPermi="['system:dict:edit']" link type="primary" icon="Edit" @click="handleTypeUpdate(scope.row)"></el-button>
                   </el-tooltip>
-                  <el-tooltip content="删除" placement="top">
+                  <el-tooltip :content="$t('common.delete')" placement="top">
                     <el-button v-hasPermi="['system:dict:remove']" link type="primary" icon="Delete" @click="handleTypeDelete(scope.row)"></el-button>
                   </el-tooltip>
                 </template>
@@ -72,7 +72,7 @@
           <template #header>
             <div class="dict-card__header">
               <div class="dict-card__title">
-                字典数据
+                {{ $t('pageLabels.dictionaryEntries') }}
                 <span class="dict-card__subtitle">{{ currentDictLabel }}</span>
               </div>
               <right-toolbar v-model:show-search="showDataSearch" @query-table="getDataList" />
@@ -81,42 +81,43 @@
 
           <div v-show="showDataSearch" class="dict-form-scroll">
             <el-form ref="dataQueryFormRef" :model="dataQueryParams" :inline="true">
-              <el-form-item label="字典标签" prop="dictLabel">
-                <el-input v-model="dataQueryParams.dictLabel" placeholder="请输入字典标签" clearable :disabled="!hasCurrentDict" @keyup.enter="handleDataQuery" />
+              <el-form-item :label="$t('fields.dictionaryLabel')" prop="dictLabel">
+                <el-input v-model="dataQueryParams.dictLabel" :placeholder="$t('common.enter', { field: $t('fields.dictionaryLabel') })" clearable :disabled="!hasCurrentDict" @keyup.enter="handleDataQuery" />
               </el-form-item>
               <el-form-item>
-                <el-button type="primary" icon="Search" :disabled="!hasCurrentDict" @click="handleDataQuery">搜索</el-button>
-                <el-button icon="Refresh" :disabled="!hasCurrentDict" @click="handleDataResetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" :disabled="!hasCurrentDict" @click="handleDataQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" :disabled="!hasCurrentDict" @click="handleDataResetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-form>
           </div>
 
           <div class="dict-actions">
-            <el-button v-hasPermi="['system:dict:add']" type="primary" plain icon="Plus" :disabled="!hasCurrentDict" @click="handleDataAdd">新增</el-button>
-            <el-button v-hasPermi="['system:dict:edit']" type="success" plain icon="Edit" :disabled="dataSingle || !hasCurrentDict" @click="handleDataUpdate()">修改</el-button>
-            <el-button v-hasPermi="['system:dict:remove']" type="danger" plain icon="Delete" :disabled="dataMultiple || !hasCurrentDict" @click="handleDataDelete()">删除</el-button>
-            <el-button v-hasPermi="['system:dict:export']" type="warning" plain icon="Download" :disabled="!hasCurrentDict" @click="handleDataExport">导出</el-button>
+            <el-button v-hasPermi="['system:dict:add']" type="primary" plain icon="Plus" :disabled="!hasCurrentDict" @click="handleDataAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['system:dict:edit']" type="success" plain icon="Edit" :disabled="dataSingle || !hasCurrentDict" @click="handleDataUpdate()">{{ $t('common.edit') }}</el-button>
+            <el-button v-hasPermi="['system:dict:remove']" type="danger" plain icon="Delete" :disabled="dataMultiple || !hasCurrentDict" @click="handleDataDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['system:dict:export']" type="warning" plain icon="Download" :disabled="!hasCurrentDict" @click="handleDataExport">{{ $t('common.export') }}</el-button>
           </div>
 
           <div class="dict-table-wrap">
             <el-table v-loading="dataLoading" border :data="dataList" @selection-change="handleDataSelectionChange">
               <el-table-column type="selection" width="55" align="center" />
-              <el-table-column v-if="false" label="字典编码" align="center" prop="dictCode" />
-              <el-table-column label="字典标签" align="center" prop="dictLabel">
+              <el-table-column v-if="false" :label="$t('pageLabels.dictionaryCode')" align="center" prop="dictCode" />
+              <el-table-column :label="$t('fields.dictionaryLabel')" align="center" prop="dictLabel">
                 <template #default="scope">
-                  <span v-if="(scope.row.listClass === '' || scope.row.listClass === 'default') && (scope.row.cssClass === '' || scope.row.cssClass == null)">{{ scope.row.dictLabel }}</span>
-                  <el-tag v-else :type="scope.row.listClass === 'primary' || scope.row.listClass === 'default' ? 'primary' : scope.row.listClass" :class="scope.row.cssClass">{{ scope.row.dictLabel }}</el-tag>
+                  <span v-if="(scope.row.listClass === '' || scope.row.listClass === 'default') && (scope.row.cssClass === '' || scope.row.cssClass == null)">{{ translateDictLabel(scope.row.dictLabel) }}</span>
+                  <el-tag v-else :type="scope.row.listClass === 'primary' || scope.row.listClass === 'default' ? 'primary' : scope.row.listClass" :class="scope.row.cssClass">{{ translateDictLabel(scope.row.dictLabel) }}</el-tag>
                 </template>
               </el-table-column>
-              <el-table-column label="字典键值" align="center" prop="dictValue" />
-              <el-table-column label="字典排序" align="center" prop="dictSort"  />
-              <el-table-column label="备注" align="center" prop="remark"  />
-              <el-table-column label="操作" fixed="right" align="center" width="120" class-name="small-padding fixed-width">
+              <el-table-column :label="$t('fields.dictionaryValue')" align="center" prop="dictValue" />
+               <el-table-column :label="$t('pageLabels.parentValue')" align="center" prop="parentDictValue" />
+              <el-table-column :label="$t('pageLabels.dictionaryOrder')" align="center" prop="dictSort"  />
+              <el-table-column :label="$t('common.remark')" align="center" prop="remark"  />
+              <el-table-column :label="$t('common.operations')" fixed="right" align="center" width="120" class-name="small-padding fixed-width">
                 <template #default="scope">
-                  <el-tooltip content="修改" placement="top">
+                  <el-tooltip :content="$t('common.edit')" placement="top">
                     <el-button v-hasPermi="['system:dict:edit']" link type="primary" icon="Edit" @click="handleDataUpdate(scope.row)"></el-button>
                   </el-tooltip>
-                  <el-tooltip content="删除" placement="top">
+                  <el-tooltip :content="$t('common.delete')" placement="top">
                     <el-button v-hasPermi="['system:dict:remove']" link type="primary" icon="Delete" @click="handleDataDelete(scope.row)"></el-button>
                   </el-tooltip>
                 </template>
@@ -132,28 +133,28 @@
     <!-- 字典类型对话框 -->
     <el-dialog v-model="typeDialog.visible" :title="typeDialog.title" width="500px" append-to-body>
       <el-form ref="typeFormRef" :model="typeForm" :rules="typeRules" label-width="100px">
-        <el-form-item label="字典名称" prop="dictName">
-          <el-input v-model="typeForm.dictName" placeholder="请输入字典名称" />
+        <el-form-item :label="$t('fields.dictionaryName')" prop="dictName">
+          <el-input v-model="typeForm.dictName" :placeholder="$t('common.enter', { field: $t('fields.dictionaryName') })" />
         </el-form-item>
         <el-form-item prop="dictType">
           <template #label>
             <span>
-              <el-tooltip content="数据存储中的Key值，如：sys_user_sex" placement="top">
+              <el-tooltip :content="$t('pageLabels.storageKeyEGSysUserSex')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
-              字典类型
+              {{ $t('fields.dictionaryType') }}
             </span>
           </template>
-          <el-input v-model="typeForm.dictType" placeholder="请输入字典类型" maxlength="100" />
+          <el-input v-model="typeForm.dictType" :placeholder="$t('common.enter', { field: $t('fields.dictionaryType') })" maxlength="100" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="typeForm.remark" type="textarea" placeholder="请输入内容"></el-input>
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="typeForm.remark" type="textarea" :placeholder="$t('pages.enterText')"></el-input>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitTypeForm">确 定</el-button>
-          <el-button @click="cancelType">取 消</el-button>
+          <el-button type="primary" @click="submitTypeForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancelType">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -161,34 +162,37 @@
     <!-- 字典数据对话框 -->
     <el-dialog v-model="dataDialog.visible" :title="dataDialog.title" width="500px" append-to-body>
       <el-form ref="dataFormRef" :model="dataForm" :rules="dataRules" label-width="80px">
-        <el-form-item label="字典类型">
+        <el-form-item :label="$t('fields.dictionaryType')">
           <el-input v-model="dataForm.dictType" :disabled="true" />
         </el-form-item>
-        <el-form-item label="数据标签" prop="dictLabel">
-          <el-input v-model="dataForm.dictLabel" placeholder="请输入数据标签" />
+        <el-form-item :label="$t('fields.dataLabel')" prop="dictLabel">
+          <el-input v-model="dataForm.dictLabel" :placeholder="$t('common.enter', { field: $t('fields.dataLabel') })" />
         </el-form-item>
-        <el-form-item label="数据键值" prop="dictValue">
-          <el-input v-model="dataForm.dictValue" placeholder="请输入数据键值" />
+        <el-form-item :label="$t('fields.dataValue')" prop="dictValue">
+          <el-input v-model="dataForm.dictValue" :placeholder="$t('common.enter', { field: $t('fields.dataValue') })" />
         </el-form-item>
-        <el-form-item label="样式属性" prop="cssClass">
-          <el-input v-model="dataForm.cssClass" placeholder="请输入样式属性" />
+        <el-form-item :label="$t('pageLabels.parentValue')" prop="parentDictValue">
+          <el-input v-model="dataForm.parentDictValue" :placeholder="$t('common.enter', { field: $t('pageLabels.parentValue') })" />
         </el-form-item>
-        <el-form-item label="显示排序" prop="dictSort">
+        <el-form-item :label="$t('pageLabels.styleProperties')" prop="cssClass">
+          <el-input v-model="dataForm.cssClass" :placeholder="$t('common.enter', { field: $t('pageLabels.styleProperties') })" />
+        </el-form-item>
+        <el-form-item :label="$t('fields.displayOrderField')" prop="dictSort">
           <el-input-number v-model="dataForm.dictSort" controls-position="right" :min="0" />
         </el-form-item>
-        <el-form-item label="回显样式" prop="listClass">
+        <el-form-item :label="$t('pageLabels.displayStyle')" prop="listClass">
           <el-select v-model="dataForm.listClass">
             <el-option v-for="item in listClassOptions" :key="item.value" :label="item.label + '(' + item.value + ')'" :value="item.value"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="dataForm.remark" type="textarea" placeholder="请输入内容"></el-input>
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="dataForm.remark" type="textarea" :placeholder="$t('pages.enterText')"></el-input>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitDataForm">确 定</el-button>
-          <el-button @click="cancelData">取 消</el-button>
+          <el-button type="primary" @click="submitDataForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancelData">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -196,6 +200,7 @@
 </template>
 
 <script setup name="Dict" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDictLabel, originalDisplayName } from '@/utils/i18n';
 import { useDictStore } from '@/store/modules/dict';
 import { listType, getType, delType, addType, updateType, refreshCache } from '@/api/system/dict/type';
 import { listData, getData, delData, addData, updateData } from '@/api/system/dict/data';
@@ -238,8 +243,8 @@ const typeState = reactive<PageData<DictTypeForm, DictTypeQuery>>({
     dictType: ''
   },
   rules: {
-    dictName: [{ required: true, message: '字典名称不能为空', trigger: 'blur' }],
-    dictType: [{ required: true, message: '字典类型不能为空', trigger: 'blur' }]
+    dictName: [{ required: true, message: requiredFieldMessage('dictionaryName'), trigger: 'blur' }],
+    dictType: [{ required: true, message: requiredFieldMessage('dictionaryType'), trigger: 'blur' }]
   }
 });
 
@@ -281,6 +286,7 @@ const dataInitFormData: DictDataForm = {
   dictCode: undefined,
   dictLabel: '',
   dictValue: '',
+  parentDictValue: '',
   cssClass: '',
   listClass: 'primary',
   dictSort: 0,
@@ -297,9 +303,9 @@ const dataState = reactive<PageData<DictDataForm, DictDataQuery>>({
     dictLabel: ''
   },
   rules: {
-    dictLabel: [{ required: true, message: '数据标签不能为空', trigger: 'blur' }],
-    dictValue: [{ required: true, message: '数据键值不能为空', trigger: 'blur' }],
-    dictSort: [{ required: true, message: '数据顺序不能为空', trigger: 'blur' }]
+    dictLabel: [{ required: true, message: requiredFieldMessage('dataLabel'), trigger: 'blur' }],
+    dictValue: [{ required: true, message: requiredFieldMessage('dataValue'), trigger: 'blur' }],
+    dictSort: [{ required: true, message: requiredFieldMessage('dataOrder'), trigger: 'blur' }]
   }
 });
 
@@ -388,7 +394,7 @@ const submitTypeForm = () => {
   typeFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       typeForm.value.dictId ? await updateType(typeForm.value) : await addType(typeForm.value);
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       typeDialog.visible = false;
       getTypeList();
     }
@@ -397,10 +403,10 @@ const submitTypeForm = () => {
 
 const handleTypeDelete = async (row?: DictTypeVO) => {
   const dictIds = row?.dictId || typeIds.value;
-  await proxy?.$modal.confirm('是否确认删除字典编号为"' + dictIds + '"的数据项？');
+  await proxy?.$modal.confirm(confirmDeleteMessage('dictionary', dictIds));
   await delType(dictIds);
   getTypeList();
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
 };
 
 const handleTypeExport = () => {
@@ -415,7 +421,7 @@ const handleTypeExport = () => {
 
 const handleRefreshCache = async () => {
   await refreshCache();
-  proxy?.$modal.msgSuccess('刷新成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.refreshed'));
   useDictStore().cleanDict();
 };
 
@@ -427,7 +433,10 @@ const getDataList = async () => {
     return;
   }
   dataLoading.value = true;
-  const res = await listData(dataQueryParams.value);
+  const res = await listData({
+    ...dataQueryParams.value,
+    dictLabel: originalDisplayName(dataQueryParams.value.dictLabel, 'dictionary') ?? ''
+  });
   dataList.value = res.rows;
   dataTotal.value = res.total;
   dataLoading.value = false;
@@ -457,7 +466,7 @@ const handleDataResetQuery = () => {
 
 const handleDataAdd = () => {
   if (!currentDict.value) {
-    proxy?.$modal.msgWarning('请先选择字典');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectADictionaryFirst'));
     return;
   }
   resetDataForm();
@@ -474,7 +483,7 @@ const handleDataSelectionChange = (selection: DictDataVO[]) => {
 
 const handleDataUpdate = async (row?: DictDataVO) => {
   if (!currentDict.value) {
-    proxy?.$modal.msgWarning('请先选择字典');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectADictionaryFirst'));
     return;
   }
   resetDataForm();
@@ -490,7 +499,7 @@ const submitDataForm = () => {
     if (valid) {
       dataForm.value.dictCode ? await updateData(dataForm.value) : await addData(dataForm.value);
       useDictStore().removeDict(dataQueryParams.value.dictType);
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dataDialog.visible = false;
       await getDataList();
     }
@@ -499,20 +508,20 @@ const submitDataForm = () => {
 
 const handleDataDelete = async (row?: DictDataVO) => {
   if (!currentDict.value) {
-    proxy?.$modal.msgWarning('请先选择字典');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectADictionaryFirst'));
     return;
   }
   const dictCodes = row?.dictCode || dataIds.value;
   await proxy?.$modal.confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？');
   await delData(dictCodes);
   await getDataList();
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   useDictStore().removeDict(dataQueryParams.value.dictType);
 };
 
 const handleDataExport = () => {
   if (!currentDict.value) {
-    proxy?.$modal.msgWarning('请先选择字典');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectADictionaryFirst'));
     return;
   }
   proxy?.download(

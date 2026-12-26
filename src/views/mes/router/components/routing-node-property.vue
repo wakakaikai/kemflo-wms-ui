@@ -21,7 +21,7 @@ const props = defineProps({
 });
 
 const form = ref<NodeForm>({});
-const stepTypeOptions = inject<Ref<any[]>>('stepTypeOptions', ref([]));
+const stepTypeOptions = inject<Ref<DictDataOption[]>>('stepTypeOptions', ref<DictDataOption[]>([]));
 
 const normalizeBoolean = (value: unknown) => value === true || value === 'true';
 
@@ -63,7 +63,7 @@ const handleSave = () => {
       <el-empty description="请选择画布中的工序节点" :image-size="72" />
     </div>
     <el-form v-else :model="form" label-width="72px" size="default" class="routing-node-property__form">
-      <el-form-item label="顺序" prop="sequence">
+      <el-form-item :label="$t('pages.sequence')" prop="sequence">
         <el-input-number v-model="form.sequence" :min="1" controls-position="right" class="w-full" @change="handleSave" />
       </el-form-item>
       <el-form-item label="开始工序" prop="startStep">
@@ -75,15 +75,15 @@ const handleSave = () => {
       <el-form-item label="报工工序" prop="isReportingStep">
         <el-switch v-model="form.isReportingStep" @change="handleSave" />
       </el-form-item>
-      <el-form-item label="类型" prop="stepType">
+      <el-form-item :label="$t('fields.type')" prop="stepType">
         <el-select v-model="form.stepType" clearable class="w-full" @change="handleSave">
-          <el-option v-for="item in stepTypeOptions" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+          <el-option v-for="item in stepTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
       <el-form-item label="ERP工序" prop="reportingStep">
         <el-input v-model="form.reportingStep" @change="handleSave" />
       </el-form-item>
-      <el-form-item label="ERP工作中心" prop="reportingCenterRef">
+      <el-form-item :label="$t('fields.erpWorkCenter')" prop="reportingCenterRef">
         <el-input v-model="form.reportingCenterRef" @change="handleSave" />
       </el-form-item>
     </el-form>

@@ -2,7 +2,7 @@
   <div class="p-2 nc-product-report">
     <el-card v-show="showSearch" shadow="never" class="mb-2">
       <el-form :model="form" inline label-width="auto" @submit.prevent="handleQuery">
-        <el-form-item label="工单">
+        <el-form-item :label="$t('fields.workOrder')">
           <el-input v-model="form.shopOrder" placeholder="工单号，支持模糊查询" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item :label="isOrder ? '计划物料' : '物料'">
@@ -16,25 +16,25 @@
           </el-select>
         </el-form-item>
         <el-form-item label="生产/记录时间" required>
-          <el-date-picker v-model="form.timeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间" :default-time="defaultTime" :shortcuts="shortcuts" />
+          <el-date-picker v-model="form.timeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" :default-time="defaultTime" :shortcuts="shortcuts" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">查询</el-button>
-          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           <el-button link type="primary" @click="advanced = !advanced">{{ advanced ? '收起筛选' : '更多筛选' }}</el-button>
         </el-form-item>
         <div v-show="advanced">
-          <el-form-item label="工序"><el-input v-model="form.operation" placeholder="工序编码" clearable @keyup.enter="handleQuery" /></el-form-item>
-          <el-form-item label="不合格代码"><el-input v-model="form.ncCode" placeholder="不合格代码" clearable @keyup.enter="handleQuery" /></el-form-item>
-          <el-form-item label="不合格组"><el-input v-model="form.ncGroup" placeholder="不合格组" clearable @keyup.enter="handleQuery" /></el-form-item>
+          <el-form-item :label="$t('fields.operation')"><el-input v-model="form.operation" :placeholder="$t('fields.operationCode')" clearable @keyup.enter="handleQuery" /></el-form-item>
+          <el-form-item :label="$t('pages.nonconformanceCodes')"><el-input v-model="form.ncCode" :placeholder="$t('pages.nonconformanceCodes')" clearable @keyup.enter="handleQuery" /></el-form-item>
+          <el-form-item :label="$t('fields.nonconformanceGroup')"><el-input v-model="form.ncGroup" :placeholder="$t('fields.nonconformanceGroup')" clearable @keyup.enter="handleQuery" /></el-form-item>
           <el-form-item label="不合格状态"
-            ><el-select v-model="form.ncState" clearable placeholder="全部"><el-option v-for="(label, value) in ncStates" :key="value" :label="label" :value="value" /></el-select
+            ><el-select v-model="form.ncState" clearable :placeholder="$t('fields.all')"><el-option v-for="(label, value) in ncStates" :key="value" :label="label" :value="value" /></el-select
           ></el-form-item>
-          <el-form-item label="工单状态"
-            ><el-select v-model="form.status" clearable placeholder="全部"><el-option v-for="(label, value) in orderStatuses" :key="value" :label="label" :value="value" /></el-select
+          <el-form-item :label="$t('fields.workOrderStatus')"
+            ><el-select v-model="form.status" clearable :placeholder="$t('fields.all')"><el-option v-for="(label, value) in orderStatuses" :key="value" :label="label" :value="value" /></el-select
           ></el-form-item>
-          <el-form-item label="工单类型"
-            ><el-select v-model="form.shopOrderType" clearable placeholder="全部"><el-option v-for="(label, value) in orderTypes" :key="value" :label="label" :value="value" /></el-select
+          <el-form-item :label="$t('fields.workOrderType')"
+            ><el-select v-model="form.shopOrderType" clearable :placeholder="$t('fields.all')"><el-option v-for="(label, value) in orderTypes" :key="value" :label="label" :value="value" /></el-select
           ></el-form-item>
         </div>
       </el-form>
@@ -44,7 +44,7 @@
         <el-tab-pane v-for="tab in tabs" :key="tab.name" :label="tab.label" :name="tab.name" />
       </el-tabs>
       <div class="report-toolbar">
-        <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="loading || !loaded" @click="handleExport">导出</el-button>
+        <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="loading || !loaded" @click="handleExport">{{ $t('common.export') }}</el-button>
         <span class="report-hint">{{ timeHint }}</span>
         <right-toolbar v-model:showSearch="showSearch" @query-table="retryList" />
       </div>
@@ -58,7 +58,7 @@
         <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="detailLoading || !detailLoaded" @click="exportDetail">导出明细</el-button>
         <span class="report-hint">沿用来源查询的时间和筛选条件</span>
       </div>
-      <el-alert v-if="detailFailed" type="error" title="明细加载失败，请重试。" :closable="false" class="mb-2"><el-button link type="primary" @click="loadDetail">重试</el-button></el-alert>
+      <el-alert v-if="detailFailed" type="error" title="明细加载失败，请重试。" :closable="false" class="mb-2"><el-button link type="primary" @click="loadDetail">{{ $t('pageLabels.retry') }}</el-button></el-alert>
       <ReportTable dimension="DETAIL" :rows="detailRows" :loading="detailLoading" :page="detailPageNum" :page-size="detailPageSize" />
       <pagination v-if="detailTotal > 0" v-model:page="detailPageNum" v-model:limit="detailPageSize" :total="detailTotal" @pagination="loadDetail" />
     </el-dialog>
@@ -66,6 +66,7 @@
 </template>
 
 <script setup name="NcProductDataReport" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import moment from 'moment';
 import { download } from '@/utils/request';
 import { listNcProductData, listNcReportItems, listNcReportWorkCenters } from '@/api/report/ncProductData';
@@ -142,7 +143,7 @@ function buildQuery(): NcReportQuery | undefined {
   const start = moment(beginTime, 'YYYY-MM-DD HH:mm:ss', true);
   const end = moment(endTime, 'YYYY-MM-DD HH:mm:ss', true);
   if (!beginTime || !endTime || !start.isValid() || !end.isValid() || end.isBefore(start) || end.diff(start, 'days', true) > 366) {
-    proxy?.$modal.msgWarning('请选择有效时间范围，最多366天');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAValidPeriodOfUpTo366'));
     return;
   }
   const { timeRange, ...filters } = form;

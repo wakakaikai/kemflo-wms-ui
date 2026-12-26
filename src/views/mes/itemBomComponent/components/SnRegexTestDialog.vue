@@ -16,7 +16,7 @@
           ><span :class="{ 'is-match': segment.matched }">{{ segment.text }}</span></template></pre>
         </div>
         <div v-if="regexPattern && !regexInvalid" class="sn-regex-meta">
-          <span v-if="matchCount > 0">共 {{ matchCount }} 处匹配</span>
+          <span v-if="matchCount > 0">{{ $t('pages.total') }} {{ matchCount }} 处匹配</span>
           <span v-else>无匹配片段</span>
           <span v-if="captureGroups.length" class="sn-regex-groups">
             捕获组：
@@ -37,7 +37,7 @@
       <el-alert v-else-if="regexPattern && testContent" type="warning" :closable="false" title="不匹配" show-icon />
     </div>
     <template #footer>
-      <el-button @click="dialogVisible = false">关闭</el-button>
+      <el-button @click="dialogVisible = false">{{ $t('common.close') }}</el-button>
       <el-button type="primary" @click="runTest">验证</el-button>
     </template>
   </el-dialog>

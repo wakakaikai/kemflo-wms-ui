@@ -4,14 +4,14 @@
       <div class="card-title">
         <span class="demand-no">{{ row.demandNo || '-' }}</span>
         <dict-tag :options="wms_prepare_demand_type" :value="row.demandType" />
-        <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">紧急</el-tag>
+        <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag>
       </div>
       <dict-tag :options="wms_prepare_demand_status" :value="row.demandStatus" />
     </div>
 
     <div class="card-kit">
       <div class="kit-label">
-        <span>齐套率</span>
+        <span>{{ $t('pages.kitCompletionRate') }}</span>
         <strong :style="{ color: kitRateColor(displayKitRate) }">{{ formatKitRate(displayKitRate) }}%</strong>
       </div>
       <el-progress :percentage="kitRatePercent" :color="kitRateColor(displayKitRate)" :stroke-width="8" :show-text="false" />
@@ -19,15 +19,15 @@
 
     <div class="card-metrics">
       <div class="metric-item metric-required">
-        <span class="metric-label">待发</span>
+        <span class="metric-label">{{ $t('pages.pendingIssue') }}</span>
         <span class="metric-value">{{ formatQty(row.totalRequired) }}</span>
       </div>
       <div class="metric-item metric-issued">
-        <span class="metric-label">已发</span>
+        <span class="metric-label">{{ $t('pages.issued') }}</span>
         <span class="metric-value">{{ formatQty(row.totalIssuedQty) }}</span>
       </div>
       <div class="metric-item metric-shortage" :class="{ danger: hasShortage }">
-        <span class="metric-label">缺料</span>
+        <span class="metric-label">{{ $t('pages.shortage') }}</span>
         <span class="metric-value">{{ formatQty(row.totalShortage) }}</span>
       </div>
       <div class="metric-item metric-pending">
@@ -37,7 +37,7 @@
     </div>
 
     <div class="card-tags">
-      <el-tag v-if="row.lineCount" type="info" size="small" effect="plain">{{ row.lineCount }} 行</el-tag>
+      <el-tag v-if="row.lineCount" type="info" size="small" effect="plain">{{ row.lineCount }} {{ $t('pages.rows') }}</el-tag>
       <span class="material-user" :title="materialUserText">{{ materialUserText }}</span>
       <span class="create-time">{{ row.createTime || '-' }}</span>
     </div>

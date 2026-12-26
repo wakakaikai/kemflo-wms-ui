@@ -3,7 +3,7 @@
     <div class="detail-header">
       <el-button class="detail-back-btn" text @click="goBack">
         <el-icon><ArrowLeftBold /></el-icon>
-        <span>返回</span>
+        <span>{{ $t('common.back') }}</span>
       </el-button>
       <el-divider direction="vertical" class="detail-header-divider" />
       <div class="detail-header-content">
@@ -32,6 +32,7 @@
 </template>
 
 <script setup name="IssueTaskDemandDetail" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, ref, watch } from 'vue';
 import type { ComponentInternalInstance } from 'vue';
 import { ArrowLeftBold } from '@element-plus/icons-vue';
@@ -139,10 +140,10 @@ const printLines = async (rows: IssueTaskLineVO[], printMode: 'normal' | 'consig
     await issuePrintRef.value?.print(rows, { ...buildPrintContext(), printMode });
   } catch (error) {
     if (error instanceof Error && error.message === 'PRINT_WINDOW_BLOCKED') {
-      ElMessage.warning('浏览器拦截了打印窗口，请允许弹窗后重试');
+      ElMessage.warning(translateMessage('feedback.browserBlockedPrintingAllowPopUpsAndRetry'));
       return;
     }
-    ElMessage.error('打印失败，请重试');
+    ElMessage.error(translateMessage('feedback.printingFailedRetry'));
   }
 };
 
@@ -161,7 +162,7 @@ const printSelectedConsignmentLines = () => {
 const issueSelectedLines = () => {
   const rows = selectedIssueableRows.value;
   if (!rows.length) {
-    ElMessage.warning('请选择可领料的发料明细');
+    ElMessage.warning(translateMessage('feedback.selectEligibleMaterialIssueLines'));
     return;
   }
   batchIssueRows.value = rows;
@@ -273,7 +274,7 @@ const loadPage = async (resetSelection = false) => {
 
 const openLineIssueAction = (row: IssueTaskLineVO) => {
   if (!canExecuteIssueTaskLine261(row) || row.demandId == null) {
-    proxy?.$modal?.msgWarning('当前备料行缺少需求单或库位信息，无法执行领料');
+    proxy?.$modal?.msgWarning(translateMessage('feedback.cannotIssueWithoutDemandOrLocationInformation'));
     return;
   }
   resultMessage.value = '';

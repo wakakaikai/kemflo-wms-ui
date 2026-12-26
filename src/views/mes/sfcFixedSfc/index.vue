@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="映射条码" prop="sfc">
-              <el-input v-model="queryParams.sfc" placeholder="请输入映射条码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.mappedBarcode')" prop="sfc">
+              <el-input v-model="queryParams.sfc" :placeholder="$t('common.enter', { field: $t('fields.mappedBarcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="固定值" prop="fixedSfc">
-              <el-input v-model="queryParams.fixedSfc" placeholder="请输入固定值" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.fixedValue')" prop="fixedSfc">
+              <el-input v-model="queryParams.fixedSfc" :placeholder="$t('common.enter', { field: $t('fields.fixedValue') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sfcFixedSfc:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sfcFixedSfc:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sfcFixedSfc:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sfcFixedSfc:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sfcFixedSfc:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sfcFixedSfc:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sfcFixedSfc:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sfcFixedSfc:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,17 +40,17 @@
 
       <el-table v-loading="loading" :data="sfcFixedSfcList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="映射条码" align="center" prop="sfc" />
-        <el-table-column label="固定值" align="center" prop="fixedSfc" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="创建者" align="center" prop="creator" />
-        <el-table-column label="创建时间" align="center" prop="createTime" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.mappedBarcode')" align="center" prop="sfc" />
+        <el-table-column :label="$t('fields.fixedValue')" align="center" prop="fixedSfc" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:sfcFixedSfc:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:sfcFixedSfc:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -60,22 +60,22 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
 
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="sfcFixedSfcFormRef" :model="form" :rules="rules" label-width="90px">
-        <el-form-item label="映射条码" prop="sfc">
-          <el-input v-model="form.sfc" placeholder="请输入映射条码" />
+        <el-form-item :label="$t('fields.mappedBarcode')" prop="sfc">
+          <el-input v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.mappedBarcode') })" />
         </el-form-item>
-        <el-form-item label="固定值" prop="fixedSfc">
-          <el-input v-model="form.fixedSfc" placeholder="请输入固定值" />
+        <el-form-item :label="$t('fields.fixedValue')" prop="fixedSfc">
+          <el-input v-model="form.fixedSfc" :placeholder="$t('common.enter', { field: $t('fields.fixedValue') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -83,6 +83,7 @@
 </template>
 
 <script setup name="SfcFixedSfc" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSfcFixedSfc, getSfcFixedSfc, delSfcFixedSfc, addSfcFixedSfc, updateSfcFixedSfc } from '@/api/mes/sfcFixedSfc';
 import { SfcFixedSfcVO, SfcFixedSfcQuery, SfcFixedSfcForm } from '@/api/mes/sfcFixedSfc/types';
 
@@ -122,8 +123,8 @@ const data = reactive<PageData<SfcFixedSfcForm, SfcFixedSfcQuery>>({
     params: {}
   },
   rules: {
-    sfc: [{ required: true, message: '映射条码不能为空', trigger: 'blur' }],
-    fixedSfc: [{ required: true, message: '固定值不能为空', trigger: 'blur' }]
+    sfc: [{ required: true, message: requiredFieldMessage('mappedBarcode'), trigger: 'blur' }],
+    fixedSfc: [{ required: true, message: requiredFieldMessage('fixedValue'), trigger: 'blur' }]
   }
 });
 
@@ -187,7 +188,7 @@ const submitForm = () => {
       } else {
         await addSfcFixedSfc(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -196,9 +197,9 @@ const submitForm = () => {
 
 const handleDelete = async (row?: SfcFixedSfcVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除条码固定码映射编号为"' + _ids + '"的数据项？');
+  await proxy?.$modal.confirm(confirmDeleteMessage('fixedBarcodeMapping', _ids));
   await delSfcFixedSfc(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

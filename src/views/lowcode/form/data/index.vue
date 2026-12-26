@@ -9,7 +9,7 @@
           </div>
           <div class="actions">
             <el-button type="primary" plain icon="Plus" @click="openEditor()">新增数据</el-button>
-            <el-button icon="Back" @click="goBack">返回</el-button>
+            <el-button icon="Back" @click="goBack">{{ $t('common.back') }}</el-button>
           </div>
         </div>
       </template>
@@ -19,13 +19,13 @@
         <el-table-column v-for="col in displayColumns" :key="col.field" :label="col.label" :prop="col.field" min-width="120" show-overflow-tooltip>
           <template #default="scope">{{ formatCell(scope.row, col.field) }}</template>
         </el-table-column>
-        <el-table-column label="创建时间" prop="createTime" width="170" align="center">
+        <el-table-column :label="$t('common.createdAt')" prop="createTime" width="170" align="center">
           <template #default="scope">{{ proxy?.parseTime(scope.row.createTime) }}</template>
         </el-table-column>
-        <el-table-column label="操作" width="160" align="center" fixed="right">
+        <el-table-column :label="$t('common.operations')" width="160" align="center" fixed="right">
           <template #default="scope">
-            <el-button link type="primary" icon="Edit" @click="openEditor(scope.row)">编辑</el-button>
-            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button link type="primary" icon="Edit" @click="openEditor(scope.row)">{{ $t('fields.edit') }}</el-button>
+            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -37,14 +37,15 @@
       <FormRenderer v-if="schema.widgets.length" ref="rendererRef" v-model="editorModel" :schema="schema" />
       <el-empty v-else description="请先在设计器中添加字段" />
       <template #footer>
-        <el-button @click="editorVisible = false">取消</el-button>
-        <el-button type="primary" :loading="submitting" @click="submitRecord">保存</el-button>
+        <el-button @click="editorVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="submitting" @click="submitRecord">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, onMounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -152,7 +153,7 @@ async function submitRecord() {
     } else {
       await addRecord(payload);
     }
-    ElMessage.success('保存成功');
+    ElMessage.success(translateMessage('common.saved'));
     editorVisible.value = false;
     getList();
   } finally {
@@ -161,9 +162,9 @@ async function submitRecord() {
 }
 
 async function handleDelete(row: RecordVO) {
-  await ElMessageBox.confirm('是否确认删除该条数据？', '提示', { type: 'warning' });
+  await ElMessageBox.confirm(translateMessage('feedback.deleteThisEntry'), translateMessage('common.prompt'), { type: 'warning' });
   await delRecord(row.id!);
-  ElMessage.success('删除成功');
+  ElMessage.success(translateMessage('common.deleted'));
   getList();
 }
 

@@ -1,3 +1,4 @@
+import { toDictOption } from '@/utils/dictOption';
 import { getDicts } from '@/api/system/dict/data';
 import { useDictStore } from '@/store/modules/dict';
 
@@ -69,9 +70,7 @@ export const useDict = (...args: string[]): { [key: string]: DictDataOption[] } 
       res.value[dictType] = dicts;
     } else {
       await getDicts(dictType).then((resp) => {
-        res.value[dictType] = resp.data.map(
-          (p): DictDataOption => ({ label: p.dictLabel, value: p.dictValue, elTagType: p.listClass, elTagClass: p.cssClass })
-        );
+        res.value[dictType] = resp.data.map(toDictOption);
         useDictStore().setDict(dictType, res.value[dictType]);
       });
     }

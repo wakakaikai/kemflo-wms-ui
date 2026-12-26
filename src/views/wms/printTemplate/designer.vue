@@ -26,16 +26,16 @@
         </el-tooltip>
         <el-button @click="dataDrawerVisible = true">
           <el-icon><DataAnalysis /></el-icon>
-          数据源
+          {{ $t('pageLabels.dataSource') }}
           <span class="count-badge">{{ businessFields.length }}</span>
         </el-button>
         <el-button @click="exportTemplate">
           <el-icon><Download /></el-icon>
-          导出
+          {{ $t('common.export') }}
         </el-button>
         <el-button @click="importInputRef?.click()">
           <el-icon><Upload /></el-icon>
-          导入
+          {{ $t('common.import') }}
         </el-button>
         <el-button type="primary" :loading="saving" @click="saveCurrent">
           <el-icon><DocumentChecked /></el-icon>
@@ -68,13 +68,13 @@
       <el-tabs>
         <el-tab-pane label="字段字典">
           <el-table :data="businessFields" border size="small" max-height="calc(100vh - 260px)">
-            <el-table-column prop="fieldLabel" label="显示名称" min-width="140" />
+            <el-table-column prop="fieldLabel" :label="$t('fields.displayName')" min-width="140" />
             <el-table-column prop="fieldKey" label="字段路径" min-width="210" show-overflow-tooltip>
               <template #default="{ row }"
                 ><code>{{ row.fieldKey }}</code></template
               >
             </el-table-column>
-            <el-table-column prop="fieldType" label="类型" width="92" align="center" />
+            <el-table-column prop="fieldType" :label="$t('fields.type')" width="92" align="center" />
           </el-table>
           <el-empty v-if="!businessFields.length" description="暂无字段，请在后台配置业务字段或样例数据" />
         </el-tab-pane>
@@ -94,7 +94,7 @@
         <PrintTemplatePreview v-if="previewTemplate" ref="previewRef" :template="previewTemplate" :print-data="sampleRows" @rendered="previewPages = $event" />
       </div>
       <template #footer>
-        <el-button @click="previewVisible = false">关闭</el-button>
+        <el-button @click="previewVisible = false">{{ $t('common.close') }}</el-button>
         <el-button type="primary" @click="previewRef?.print()">
           <el-icon><Printer /></el-icon>
           浏览器打印
@@ -105,6 +105,7 @@
 </template>
 
 <script setup lang="ts" name="PrintTemplateDesigner">
+import { translateMessage } from '@/utils/i18n';
 import { computed, nextTick, onActivated, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
@@ -260,7 +261,7 @@ async function reloadBackendData() {
 
 function validateCurrent() {
   if (templateData.value.pageWidth <= 0 || templateData.value.pageHeight <= 0) {
-    ElMessage.warning('纸张尺寸必须大于 0');
+    ElMessage.warning(translateMessage('feedback.paperDimensionsMustBePositive'));
     return false;
   }
   return true;
@@ -268,7 +269,7 @@ function validateCurrent() {
 
 async function persist(content: PrintTemplate) {
   if (!templateCode.value) {
-    ElMessage.warning('模板编码不能为空');
+    ElMessage.warning(translateMessage('feedback.templateCodeRequired'));
     return;
   }
   saving.value = true;
@@ -290,7 +291,7 @@ async function persist(content: PrintTemplate) {
     migratedLegacy.value = false;
     lastSavedAt.value = new Date().toLocaleTimeString('zh-CN', { hour12: false });
     await router.replace({ query: { code: templateCode.value, name: vo.templateName } });
-    ElMessage.success('模板已保存');
+    ElMessage.success(translateMessage('feedback.templateSaved'));
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : '模板保存失败');
   } finally {
@@ -302,7 +303,7 @@ function saveCurrent() {
   if (!validateCurrent()) return;
   const content = designerRef.value?.getTemplate() || templateData.value;
   if (!content) {
-    ElMessage.warning('设计器尚未初始化');
+    ElMessage.warning(translateMessage('feedback.designerNotInitialized'));
     return;
   }
   void persist(content);
@@ -343,12 +344,12 @@ function importTemplate(event: Event) {
       templateData.value = parseTemplateContent(parsed);
       migratedLegacy.value = isWormTemplate(parsed);
       await remountDesigner();
-      ElMessage.success('模板已导入，保存后写入后台');
+      ElMessage.success(translateMessage('feedback.templateImportedSaveToUploadItToThe'));
     } catch (error) {
       ElMessage.error(error instanceof Error ? error.message : '模板文件读取失败');
     }
   };
-  reader.onerror = () => ElMessage.error('模板文件读取失败');
+  reader.onerror = () => ElMessage.error(translateMessage('feedback.cannotReadTemplateFile'));
   reader.readAsText(file);
 }
 

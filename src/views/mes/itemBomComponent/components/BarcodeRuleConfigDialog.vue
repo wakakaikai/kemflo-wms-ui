@@ -24,10 +24,10 @@
       >
         <el-table-column width="44" align="center" class-name="barcode-drag-column">
           <template #default>
-            <span class="barcode-row-drag-handle" title="拖拽排序" aria-label="拖拽排序">⠿</span>
+            <span class="barcode-row-drag-handle" :title="$t('pageLabels.dragToSort')" :aria-label="$t('pageLabels.dragToSort')">⠿</span>
           </template>
         </el-table-column>
-        <el-table-column label="顺序" min-width="108" align="center">
+        <el-table-column :label="$t('pages.sequence')" min-width="108" align="center">
           <template #default="scope">
             <el-input-number
               v-model="scope.row.sequence"
@@ -61,12 +61,12 @@
             <el-switch v-model="scope.row.requiredFlag" :active-value="1" :inactive-value="0" />
           </template>
         </el-table-column>
-        <el-table-column label="启用" width="88" align="center">
+        <el-table-column :label="$t('pageLabels.enable')" width="88" align="center">
           <template #default="scope">
             <el-switch v-model="scope.row.enabledFlag" :active-value="1" :inactive-value="0" />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="72" align="center">
+        <el-table-column :label="$t('common.operations')" width="72" align="center">
           <template #default="scope">
             <el-button link type="danger" icon="Delete" @click="removeBarcodeRule(scope.$index)" />
           </template>
@@ -80,14 +80,15 @@
     </div>
     <template #footer>
       <div class="barcode-rule-footer">
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmBarcodeRules">确定</el-button>
+        <el-button @click="dialogVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="confirmBarcodeRules">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { BarcodeCheckRule, ItemBomComponentVO } from '@/api/mes/itemBomComponent/types';
 import Sortable from 'sortablejs';
 import { computed, nextTick, ref, watch } from 'vue';
@@ -201,20 +202,20 @@ const handleRuleTypeChange = (rule: BarcodeCheckRule) => {
 
 const confirmBarcodeRules = () => {
   if (!barcodeRuleList.value.length) {
-    proxy?.$modal.msgError('请至少配置一个SN校验项');
+    proxy?.$modal.msgError(translateMessage('feedback.configureAtLeastOneSerialNumberCheck'));
     return;
   }
   if (barcodeRuleList.value.some((rule) => !rule.checkType || !rule.checkName || !rule.sequence)) {
-    proxy?.$modal.msgError('标签类型、标签名称和顺序不能为空');
+    proxy?.$modal.msgError(translateMessage('feedback.labelTypeNameAndOrderRequired'));
     return;
   }
   if (barcodeRuleList.value.some((rule) => rule.sequence < 10 || rule.sequence % 10 !== 0)) {
-    proxy?.$modal.msgError('顺序必须按10递增，例如10、20、30');
+    proxy?.$modal.msgError(translateMessage('feedback.increaseSequenceBy10ForExample1020'));
     return;
   }
   const duplicate = new Set(barcodeRuleList.value.map((rule) => `${rule.checkType}#${rule.sequence}`));
   if (duplicate.size !== barcodeRuleList.value.length) {
-    proxy?.$modal.msgError('标签类型和顺序不能重复');
+    proxy?.$modal.msgError(translateMessage('feedback.labelTypeAndOrderCannotRepeat'));
     return;
   }
   if (props.row) {

@@ -5,14 +5,14 @@
         <div>
           <div class="notice-panel-title">
             <span class="notice-dot notice-dot--site" />
-            <h3>{{ MSG.siteNoticeTitle }}</h3>
+            <h3>{{ t('home.siteNoticeTitle') }}</h3>
             <em v-if="siteUnreadCount">{{ siteUnreadCount }}</em>
           </div>
-          <p>{{ MSG.siteNoticeDesc }}</p>
+          <p>{{ t('home.siteNoticeDesc') }}</p>
         </div>
         <div class="notice-panel-actions">
-          <button type="button" class="notice-text-btn" :disabled="!siteUnreadCount" @click="markSiteAllRead">{{ MSG.markAllRead }}</button>
-          <button type="button" class="notice-text-btn" @click="refreshSite">{{ MSG.refresh }}</button>
+          <button type="button" class="notice-text-btn" :disabled="!siteUnreadCount" @click="markSiteAllRead">{{ t('home.markAllRead') }}</button>
+          <button type="button" class="notice-text-btn" @click="refreshSite">{{ t('common.refresh') }}</button>
         </div>
       </header>
 
@@ -32,7 +32,7 @@
           </span>
           <span class="notice-item-time">{{ item.timeText }}</span>
         </button>
-        <el-empty v-if="!siteLoading && !siteNotices.length" :image-size="56" :description="MSG.noSiteNotice" />
+        <el-empty v-if="!siteLoading && !siteNotices.length" :image-size="56" :description="t('home.noSiteNotice')" />
       </div>
     </article>
 
@@ -41,14 +41,14 @@
         <div>
           <div class="notice-panel-title">
             <span class="notice-dot notice-dot--call" />
-            <h3>{{ MSG.callTitle }}</h3>
+            <h3>{{ t('home.callTitle') }}</h3>
             <em v-if="callUnreadCount">{{ callUnreadCount }}</em>
           </div>
-          <p>{{ MSG.callDesc }}</p>
+          <p>{{ t('home.callDesc') }}</p>
         </div>
         <div class="notice-panel-actions">
-          <button type="button" class="notice-text-btn" @click="goAbnormalBoard">{{ MSG.callBoard }}</button>
-          <button type="button" class="notice-text-btn" @click="refreshCall">{{ MSG.refresh }}</button>
+          <button type="button" class="notice-text-btn" @click="goAbnormalBoard">{{ t('home.callBoard') }}</button>
+          <button type="button" class="notice-text-btn" @click="refreshCall">{{ t('common.refresh') }}</button>
         </div>
       </header>
 
@@ -71,7 +71,7 @@
           </span>
           <span class="notice-item-time">{{ item.timeText }}</span>
         </button>
-        <el-empty v-if="!callLoading && !callNotices.length" :image-size="56" :description="MSG.noCallNotice" />
+        <el-empty v-if="!callLoading && !callNotices.length" :image-size="56" :description="t('home.noCallNotice')" />
       </div>
     </article>
 
@@ -84,8 +84,8 @@
         <div class="notice-detail-content" v-html="detailContent" />
       </div>
       <template #footer>
-        <el-button @click="detailVisible = false">{{ MSG.close }}</el-button>
-        <el-button v-if="detailKind === 'call'" type="primary" @click="goAbnormalBoard">{{ MSG.goCallBoard }}</el-button>
+        <el-button @click="detailVisible = false">{{ t('common.close') }}</el-button>
+        <el-button v-if="detailKind === 'call'" type="primary" @click="goAbnormalBoard">{{ t('home.goCallBoard') }}</el-button>
       </template>
     </el-dialog>
   </section>
@@ -100,7 +100,9 @@ import { markMessageAsRead, queryReceivedMessageList } from '@/api/mes/message';
 import { useNoticeStore } from '@/store/modules/notice';
 import { useAbnormalCallNoticeStore } from '@/store/modules/abnormalCallNotice';
 import { parseTime } from '@/utils/ruoyi';
-import { MSG } from '@/views/home/messages';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 interface DisplayNotice {
   key: string;
@@ -152,13 +154,13 @@ const formatTime = (value?: string) => {
 const sseSiteNotices = computed<DisplayNotice[]>(() =>
   (siteState.value.notices || []).slice(0, 8).map((item) => ({
     key: `sse-${item.id}`,
-    title: item.title || MSG.siteMessage,
+    title: item.title || t('home.siteMessage'),
     summary: item.message,
     content: item.message,
     time: item.time,
     timeText: formatTime(item.time),
     read: !!item.read,
-    tag: item.category === 'alert' ? MSG.alert : MSG.message,
+    tag: item.category === 'alert' ? t('home.alert') : t('home.message'),
     source: 'sse' as const,
     rawId: item.id
   }))
@@ -179,13 +181,13 @@ const siteNotices = computed(() => {
 const storeCallNotices = computed<DisplayNotice[]>(() =>
   (callState.value.notices || []).slice(0, 8).map((item) => ({
     key: `store-call-${item.id}`,
-    title: item.title || MSG.abnormalCall,
+    title: item.title || t('home.abnormalCall'),
     summary: item.message,
     content: item.message,
     time: item.time,
     timeText: formatTime(item.time),
     read: !!item.read,
-    tag: MSG.callTag,
+    tag: t('home.callTag'),
     source: 'call' as const,
     status: Number(item.metadata?.status ?? 1),
     workStation: item.workStation,
@@ -225,19 +227,19 @@ const loadSystemNotices = async () => {
       const content = row.noticeContent || '';
       return {
         key: `sys-${row.noticeId}`,
-        title: row.noticeTitle || MSG.systemNotice,
-        summary: stripHtml(content).slice(0, 48) || MSG.viewDetail,
+        title: row.noticeTitle || t('home.systemNotice'),
+        summary: stripHtml(content).slice(0, 48) || t('home.viewDetail'),
         content,
         time: row.createTime || '',
         timeText: formatTime(row.createTime),
         read: true,
-        tag: String(row.noticeType) === '1' ? MSG.noticeTag : MSG.bulletinTag,
+        tag: String(row.noticeType) === '1' ? t('home.noticeTag') : t('home.bulletinTag'),
         source: 'system' as const,
         rawId: row.noticeId
       };
     });
   } catch (error) {
-    console.error(MSG.loadSiteFail, error);
+    console.error(t('home.loadSiteFail'), error);
   } finally {
     siteLoading.value = false;
   }
@@ -245,13 +247,13 @@ const loadSystemNotices = async () => {
 
 const mapCallRow = (row: any): DisplayNotice => ({
   key: `api-call-${row.id}`,
-  title: row.title || MSG.abnormalCall,
+  title: row.title || t('home.abnormalCall'),
   summary: row.content || '',
   content: row.content || '',
   time: row.sendTime || '',
   timeText: formatTime(row.sendTime),
   read: Number(row.readStatus) === 1,
-  tag: Number(row.status) === 2 ? MSG.confirmedTag : MSG.pendingTag,
+  tag: Number(row.status) === 2 ? t('home.confirmedTag') : t('home.pendingTag'),
   source: 'call',
   status: Number(row.status),
   workStation: row.workStation,
@@ -262,7 +264,7 @@ const mapCallRow = (row: any): DisplayNotice => ({
 const syncCallToStore = (rows: any[]) => {
   rows.forEach((messageData) => {
     abnormalCallStore.addNotice({
-      title: messageData.title || MSG.abnormalCall,
+      title: messageData.title || t('home.abnormalCall'),
       message: messageData.content,
       category: 'abnormalCall',
       priority: messageData.priority,
@@ -290,7 +292,7 @@ const loadCallNotices = async (syncStore = false) => {
     apiCallNotices.value = rows.map(mapCallRow);
     if (syncStore) syncCallToStore(rows);
   } catch (error) {
-    console.error(MSG.loadCallFail, error);
+    console.error(t('home.loadCallFail'), error);
   } finally {
     callLoading.value = false;
   }
@@ -323,7 +325,7 @@ const openCallNotice = async (item: DisplayNotice) => {
       const target = apiCallNotices.value.find((row) => String(row.rawId) === String(item.rawId));
       if (target) target.read = true;
     } catch (error) {
-      console.error(MSG.markCallReadFail, error);
+      console.error(t('home.markCallReadFail'), error);
     }
   }
   detailKind.value = 'call';

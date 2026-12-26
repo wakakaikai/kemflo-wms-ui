@@ -4,23 +4,23 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="物料" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请输入物料" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="描述" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" placeholder="请输入描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.description')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <div v-show="showAdvancedSearch">
-              <el-form-item label="旧料号" prop="oldItem">
-                <el-input v-model="queryParams.oldItem" placeholder="请输入旧料号" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
+                <el-input v-model="queryParams.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
-              <el-form-item label="物料组" prop="itemGroup">
-                <el-input v-model="queryParams.itemGroup" placeholder="请输入物料组" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.materialGroup')" prop="itemGroup">
+                <el-input v-model="queryParams.itemGroup" :placeholder="$t('common.enter', { field: $t('fields.materialGroup') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
-              <el-form-item label="入库检" prop="receiptInspectionFlag">
+              <el-form-item :label="$t('pageLabels.receivingInspection')" prop="receiptInspectionFlag">
                 <DictRadio v-model="queryParams.receiptInspectionFlag" :radio-data="wms_boolean_type" :show-all="'all'" size="small" @change="handleQuery"></DictRadio>
               </el-form-item>
-              <el-form-item label="出货质检结果检查" prop="outboundInspectionCheck">
+              <el-form-item :label="$t('fields.shipmentInspectionCheck')" prop="outboundInspectionCheck">
                 <DictRadio v-model="queryParams.outboundInspectionCheck" :radio-data="wms_boolean_type" :show-all="'all'" size="small" @change="handleQuery"></DictRadio>
               </el-form-item>
               <el-form-item label="栈板SN检查" prop="palletSnCheck">
@@ -43,8 +43,8 @@
               </el-form-item>
             </div>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
               <el-button link type="primary" @click="toggleAdvancedSearch">
                 {{ showAdvancedSearch ? '收起' : '高级搜索' }}
                 <el-icon class="el-icon--right">
@@ -62,16 +62,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:item:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['wms:item:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:item:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['wms:item:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:item:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:item:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:item:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:item:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @query-table="getList"></right-toolbar>
         </el-row>
@@ -79,17 +79,17 @@
 
       <el-table :key="tableKey" v-loading="loading" :data="itemList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" label="物料" align="center" prop="item">
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.material')" align="center" prop="item">
           <template #default="scope">
             <router-link :to="'/warehouse/item/itemDetail/' + scope.row.item" class="link-type">
               <span>{{ scope.row.item }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[1].visible" label="描述" align="center" prop="itemDesc" min-width="200" show-overflow-tooltip />
-        <el-table-column v-if="columns[2].visible" label="旧料号" align="center" prop="oldItem" />
-        <el-table-column v-if="columns[3].visible" label="物料组" align="center" prop="itemGroup" />
-        <el-table-column v-if="columns[4].visible" label="物料类型" align="center" prop="itemType">
+        <el-table-column v-if="columns[1].visible" :label="$t('fields.description')" align="center" prop="itemDesc" min-width="200" show-overflow-tooltip />
+        <el-table-column v-if="columns[2].visible" :label="$t('fields.previousItemNumber')" align="center" prop="oldItem" />
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.materialGroup')" align="center" prop="itemGroup" />
+        <el-table-column v-if="columns[4].visible" :label="$t('fields.materialType')" align="center" prop="itemType">
           <template #default="scope">
             <dict-tag :options="wms_item_type" :value="scope.row.itemType" />
           </template>
@@ -104,7 +104,7 @@
             <dict-tag :options="wms_special_purchase" :value="scope.row.specialPurchase" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[7].visible" label="计量单位" align="center" prop="unit" />
+        <el-table-column v-if="columns[7].visible" :label="$t('fields.unitOfMeasure')" align="center" prop="unit" />
         <el-table-column v-if="columns[8].visible" label="尺寸分类" align="center" prop="sizeCategory">
           <template #default="scope">
             <dict-tag :options="wms_item_size_category" :value="scope.row.sizeCategory" />
@@ -137,15 +137,15 @@
           </template>
         </el-table-column>
         <el-table-column v-if="columns[15].visible" label="反冲标识" align="center" prop="backFlush" />
-        <el-table-column v-if="columns[16].visible" label="备注" align="center" prop="remark" />
+        <el-table-column v-if="columns[16].visible" :label="$t('common.remark')" align="center" prop="remark" />
         <el-table-column v-if="columns[17].visible" label="自制件默认库位编码" align="center" prop="defaultMakeWarehouseCode" show-overflow-tooltip />
         <el-table-column v-if="columns[18].visible" label="采购件默认库位编码" align="center" prop="defaultPurchaseWarehouseCode" show-overflow-tooltip />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['wms:item:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['wms:item:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -155,19 +155,19 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改物料对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="700px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="700px" append-to-body>
       <el-form ref="itemFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="物料" prop="item">
-          <el-input v-model="form.item" placeholder="请输入物料" />
+        <el-form-item :label="$t('fields.material')" prop="item">
+          <el-input v-model="form.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" />
         </el-form-item>
-        <el-form-item label="描述" prop="itemDesc">
-          <el-input v-model="form.itemDesc" placeholder="请输入描述" />
+        <el-form-item :label="$t('fields.description')" prop="itemDesc">
+          <el-input v-model="form.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.description') })" />
         </el-form-item>
-        <el-form-item label="旧料号" prop="oldItem">
-          <el-input v-model="form.oldItem" placeholder="请输入旧料号" />
+        <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
+          <el-input v-model="form.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" />
         </el-form-item>
-        <el-form-item label="物料组" prop="itemGroup">
-          <el-input v-model="form.itemGroup" placeholder="请输入物料组" />
+        <el-form-item :label="$t('fields.materialGroup')" prop="itemGroup">
+          <el-input v-model="form.itemGroup" :placeholder="$t('common.enter', { field: $t('fields.materialGroup') })" />
         </el-form-item>
         <el-form-item label="自制件默认库位编码" prop="defaultMakeWarehouseCode">
           <el-input v-model="form.defaultMakeWarehouseCode" placeholder="请输入自制件默认库位编码" maxlength="32" show-word-limit />
@@ -175,8 +175,8 @@
         <el-form-item label="采购件默认库位编码" prop="defaultPurchaseWarehouseCode">
           <el-input v-model="form.defaultPurchaseWarehouseCode" placeholder="请输入采购件默认库位编码" maxlength="32" show-word-limit />
         </el-form-item>
-        <el-form-item label="计量单位" prop="unit">
-          <el-input v-model="form.unit" placeholder="请输入计量单位" />
+        <el-form-item :label="$t('fields.unitOfMeasure')" prop="unit">
+          <el-input v-model="form.unit" :placeholder="$t('common.enter', { field: $t('fields.unitOfMeasure') })" />
         </el-form-item>
         <el-form-item label="尺寸分类" prop="sizeCategory">
           <el-select v-model="form.sizeCategory" placeholder="请选择尺寸分类" clearable>
@@ -186,7 +186,7 @@
         <el-form-item label="条码正则" prop="sfcRegular">
           <el-input v-model="form.sfcRegular" placeholder="请输入条码正则" />
         </el-form-item>
-        <el-form-item label="出货质检结果检查" prop="outboundInspectionCheck">
+        <el-form-item :label="$t('fields.shipmentInspectionCheck')" prop="outboundInspectionCheck">
           <el-radio-group v-model="form.outboundInspectionCheck">
             <el-radio v-for="dict in wms_boolean_type" :key="dict.value" :value="dict.value == 'true'">{{ dict.label }}</el-radio>
           </el-radio-group>
@@ -206,14 +206,14 @@
             <el-radio v-for="dict in wms_boolean_type" :key="dict.value" :value="dict.value == 'true'">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -221,6 +221,7 @@
 </template>
 
 <script setup name="Item" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { addItem, delItem, getItem, listItem, updateItem } from '@/api/wms/item';
 import { ItemForm, ItemQuery, ItemVO } from '@/api/wms/item/types';
 import { ArrowDown, ArrowUp } from '@element-plus/icons-vue';
@@ -317,11 +318,11 @@ const data = reactive<PageData<ItemForm, ItemQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    item: [{ required: true, message: '物料不能为空', trigger: 'blur' }],
-    itemDesc: [{ required: true, message: '描述不能为空', trigger: 'blur' }],
-    itemGroup: [{ required: true, message: '物料组不能为空', trigger: 'blur' }],
-    outboundInspectionCheck: [{ required: true, message: '出货质检结果检查不能为空', trigger: 'change' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    item: [{ required: true, message: requiredFieldMessage('material'), trigger: 'blur' }],
+    itemDesc: [{ required: true, message: requiredFieldMessage('description'), trigger: 'blur' }],
+    itemGroup: [{ required: true, message: requiredFieldMessage('materialGroup'), trigger: 'blur' }],
+    outboundInspectionCheck: [{ required: true, message: requiredFieldMessage('shipmentInspectionCheck'), trigger: 'change' }]
   }
 });
 
@@ -399,7 +400,7 @@ const submitForm = () => {
       } else {
         await addItem(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -409,9 +410,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ItemVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除物料编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('material', _ids)).finally(() => (loading.value = false));
   await delItem(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

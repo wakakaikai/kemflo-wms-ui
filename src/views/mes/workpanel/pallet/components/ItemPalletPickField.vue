@@ -6,7 +6,7 @@
           <el-icon v-if="modelValue" class="clear-icon" @click.stop="clearPick">
             <CircleClose />
           </el-icon>
-          <el-icon class="search-icon" title="选择产品" @click.stop="openPick">
+          <el-icon class="search-icon" :title="$t('pageLabels.selectProduct')" @click.stop="openPick">
             <Search />
           </el-icon>
         </div>

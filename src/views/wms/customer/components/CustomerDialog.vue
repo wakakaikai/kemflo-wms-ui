@@ -3,15 +3,15 @@
     <el-card>
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item label="客户代码" prop="customerCode">
-            <HistoryInput v-model="queryParams.customerCode" :config="customerCodeConfig" placeholder="请输入客户代码" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
+            <HistoryInput v-model="queryParams.customerCode" :config="customerCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="客户名称" prop="customerName">
-            <el-input v-model="queryParams.customerName" placeholder="请输入客户名称" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.customerName')" prop="customerName">
+            <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -23,19 +23,19 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="客户代码" align="left" prop="customerCode" />
-        <el-table-column label="客户名称" align="left" prop="customerName" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.customerCode')" align="left" prop="customerCode" />
+        <el-table-column :label="$t('fields.customerName')" align="left" prop="customerName" show-overflow-tooltip />
 <!--        <el-table-column label="联系人" align="center" prop="contactPerson" />-->
 <!--        <el-table-column label="电话" align="center" prop="phone" />-->
-        <el-table-column label="地址" align="left" prop="address" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.address')" align="left" prop="address" show-overflow-tooltip />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>

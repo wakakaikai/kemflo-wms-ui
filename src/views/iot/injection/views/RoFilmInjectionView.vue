@@ -9,11 +9,11 @@
       <table class="record-table">
         <thead>
           <tr>
-            <th>时间</th>
-            <th>日期</th>
+            <th>{{ $t('fields.time') }}</th>
+            <th>{{ $t('fields.date') }}</th>
             <th>置入序</th>
             <th>产品型号</th>
-            <th>料号</th>
+            <th>{{ $t('fields.itemNumber') }}</th>
             <th>开始值Kpa</th>
             <th>最终值Kpa</th>
             <th>压差值Kpa</th>
@@ -31,7 +31,7 @@
             <td class="num highlight">{{ row.diffKpa || '--' }}</td>
           </tr>
           <tr v-if="!tableRecords.length">
-            <td colspan="8" class="empty-row">暂无数据</td>
+            <td colspan="8" class="empty-row">{{ $t('pages.noData') }}</td>
           </tr>
         </tbody>
       </table>

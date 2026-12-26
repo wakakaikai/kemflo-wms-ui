@@ -13,7 +13,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[40px]">
                     <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon>
-                    工序:
+                    {{ $t('pages.operation') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
@@ -34,7 +34,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center">
                     <el-icon class="mr-1.5 text-blue-500"><Cpu /></el-icon>
-                    资源:
+                    {{ $t('pages.resource') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">

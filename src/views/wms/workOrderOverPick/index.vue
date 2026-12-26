@@ -4,17 +4,17 @@
       <template #header>
         <div class="page-header">
           <div>
-            <h2 class="title">工单超领</h2>
+            <h2 class="title">{{ $t('pages.excessMaterialIssues') }}</h2>
             <p class="subtitle">按工单BOM填写超领数量、选择超领原因，勾选物料，检查库存后生成备料计划</p>
           </div>
         </div>
       </template>
 
       <el-form :inline="true" label-width="auto" class="query-form">
-        <el-form-item label="工单号" required>
-          <el-input v-model="workOrderNo" placeholder="请输入工单号" clearable style="width: 200px" @keydown.tab.prevent="handleLoadWorkOrder" @keydown.enter.prevent="handleLoadWorkOrder" />
+        <el-form-item :label="$t('fields.workOrderNumber')" required>
+          <el-input v-model="workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable style="width: 200px" @keydown.tab.prevent="handleLoadWorkOrder" @keydown.enter.prevent="handleLoadWorkOrder" />
         </el-form-item>
-        <el-form-item label="需求人" required>
+        <el-form-item :label="$t('pageLabels.requester')" required>
           <div class="demand-user-field">
             <el-radio-group v-model="demandUserMode" @change="onDemandUserModeChange">
               <el-radio value="self">本人（{{ currentUserDisplay || '-' }}）</el-radio>
@@ -32,10 +32,10 @@
       </el-form>
 
       <el-descriptions v-if="workOrder" :column="4" border size="small" class="work-order-summary">
-        <el-descriptions-item label="工单号">{{ workOrder.workOrderNo }}</el-descriptions-item>
-        <el-descriptions-item label="产品料号">{{ workOrder.item || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="产品描述">{{ workOrder.itemDesc || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="计划数量">{{ workOrder.plannedQty }} {{ workOrder.unit }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.workOrderNumber')">{{ workOrder.workOrderNo }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.productItemNumber')">{{ workOrder.item || '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.productDescription')">{{ workOrder.itemDesc || '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.plannedQuantity')">{{ workOrder.plannedQty }} {{ workOrder.unit }}</el-descriptions-item>
       </el-descriptions>
 
       <div class="list-toolbar">
@@ -44,7 +44,7 @@
           <el-button v-if="generatedDemand" type="primary" plain size="small" @click="startNewOverPick">继续超领</el-button>
           <el-button size="small" :disabled="!pickLines.length" :loading="checkingInventory" @click="handleCheckInventory">库存检查</el-button>
           <el-button type="primary" size="small" :disabled="!canGenerate" :loading="generating" @click="openTargetLocationDialog">生成备料计划</el-button>
-          <el-button size="small" type="danger" plain :disabled="!pickLines.length" @click="clearPickLines">清空清单</el-button>
+          <el-button size="small" type="danger" plain :disabled="!pickLines.length" @click="clearPickLines">{{ $t('pageLabels.clearList') }}</el-button>
         </div>
       </div>
 
@@ -61,18 +61,18 @@
       </div>
 
       <el-table v-loading="checkingInventory" :data="pickLines" border stripe size="small" max-height="420" empty-text="请先查询工单并从 BOM 添加物料">
-        <el-table-column type="index" label="序号" width="56" align="center" />
-        <el-table-column label="库存" width="52" align="center">
+        <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="56" align="center" />
+        <el-table-column :label="$t('pages.inventory')" width="52" align="center">
           <template #default="{ row }">
             <inventory-status :material="row" />
           </template>
         </el-table-column>
-        <el-table-column prop="componentMaterial" label="物料编码" min-width="120" />
-        <el-table-column prop="componentDesc" label="物料描述" min-width="150" show-overflow-tooltip />
+        <el-table-column prop="componentMaterial" :label="$t('fields.materialCode')" min-width="120" />
+        <el-table-column prop="componentDesc" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
         <el-table-column label="BOM需求" width="100" align="right">
           <template #default="{ row }">{{ formatQty(row.componentQty) }}</template>
         </el-table-column>
-        <el-table-column label="已发料" width="90" align="right">
+        <el-table-column :label="$t('pageLabels.materialsIssued')" width="90" align="right">
           <template #default="{ row }">{{ formatQty(row.issuedQty) }}</template>
         </el-table-column>
         <el-table-column label="超领数量" min-width="170">
@@ -80,29 +80,29 @@
             <issue-qty-dual-input :row="row" :max-issue-qty="999999999" @change="(val: number) => updatePickQty($index, val)" @unit-change="(altUnit: string) => updatePickUnit($index, altUnit)" />
           </template>
         </el-table-column>
-        <el-table-column label="超领原因" min-width="180">
+        <el-table-column :label="$t('pageLabels.reasonForExcessIssue')" min-width="180">
           <template #default="{ row, $index }">
-            <el-select :model-value="row.moveReasonCode" placeholder="请选择" filterable clearable size="small" class="reason-select" @update:model-value="(val: string | number) => updateOverPickReason($index, val)">
+            <el-select :model-value="row.moveReasonCode" :placeholder="$t('common.select')" filterable clearable size="small" class="reason-select" @update:model-value="(val: string | number) => updateOverPickReason($index, val)">
               <el-option v-for="dict in overPickReasonOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="可用库存" width="100" align="right">
+        <el-table-column :label="$t('pageLabels.availableStock')" width="100" align="right">
           <template #default="{ row }">{{ formatQty(row.availableQty) }}</template>
         </el-table-column>
-        <el-table-column label="齐套率" width="100" align="center">
+        <el-table-column :label="$t('pages.kitCompletionRate')" width="100" align="center">
           <template #default="{ row }">
             <kit-rate-indicator :material="row" />
           </template>
         </el-table-column>
-        <el-table-column label="推荐明细" min-width="220">
+        <el-table-column :label="$t('pageLabels.recommendationDetails')" min-width="220">
           <template #default="{ row, $index }">
             <template v-if="getRecommendItems(row, $index).length">
               <div v-for="(pick, lineIndex) in getRecommendItems(row, $index).slice(0, 2)" :key="lineIndex" class="recommend-pick-row" :class="{ 'is-other-line': pick.isOtherLine }">
                 <span class="pick-loc" :title="pick.location">{{ pick.location }}</span>
                 <span class="pick-batch" :title="pick.batch">{{ pick.batch }}</span>
                 <span class="pick-qty">
-                  <span v-if="pick.isOtherLine" class="qty-tag">其他线边</span>
+                  <span v-if="pick.isOtherLine" class="qty-tag">{{ $t('pageLabels.otherLineSideLocations') }}</span>
                   {{ pick.qty }}<span v-if="pick.unit" class="pick-unit">{{ pick.unit }}</span>
                 </span>
               </div>
@@ -111,15 +111,15 @@
             <span v-else class="text-muted">{{ hasInventoryChecked(row) ? '暂无推荐' : '请先库存检查' }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="库位" width="140" align="center">
+        <el-table-column :label="$t('fields.location')" width="140" align="center">
           <template #default="{ row, $index }">
-            <el-button type="primary" link size="small" :disabled="!canOpenLocation(row)" @click="openLocationRecommend(row, $index)">系统推荐</el-button>
-            <el-button type="primary" link size="small" @click="openLocationQuery(row, $index)">查库存</el-button>
+            <el-button type="primary" link size="small" :disabled="!canOpenLocation(row)" @click="openLocationRecommend(row, $index)">{{ $t('pageLabels.systemRecommendation') }}</el-button>
+            <el-button type="primary" link size="small" @click="openLocationQuery(row, $index)">{{ $t('pageLabels.checkInventory') }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="80" align="center" fixed="right">
+        <el-table-column :label="$t('common.operations')" width="80" align="center" fixed="right">
           <template #default="{ $index }">
-            <el-button type="danger" link size="small" @click="removePickLine($index)">移除</el-button>
+            <el-button type="danger" link size="small" @click="removePickLine($index)">{{ $t('pages.remove') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -135,6 +135,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, nextTick, ref, toRefs, watch } from 'vue';
 import { Bell } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
@@ -297,11 +298,11 @@ const clearPickLineLocationState = (index: number) => {
 
 const openLocationRecommend = async (row: OverPickLine, index: number) => {
   if (Number(row.issueQty ?? 0) <= 0) {
-    ElMessage.warning('请先填写超领数量');
+    ElMessage.warning(translateMessage('feedback.enterExcessIssueQuantityFirst'));
     return;
   }
   if (!hasInventoryChecked(row)) {
-    ElMessage.warning('请先执行库存检查');
+    ElMessage.warning(translateMessage('feedback.checkStockFirst'));
     return;
   }
   await ensureMaterialLocations(row.componentMaterial);
@@ -321,7 +322,7 @@ const openLocationQuery = (row: OverPickLine, index: number) => {
 const onLocationConfirm = async (payload: { material: OverPickLine | null; locations: MaterialLocationRow[]; overrideReason?: string }) => {
   if (selectedMaterialIndex.value < 0) return;
   if (!payload.locations.length) {
-    ElMessage.warning('超领仅能领取现有库存，请选择库位');
+    ElMessage.warning(translateMessage('feedback.excessIssuesRequireExistingStockSelectALocation'));
     return;
   }
   const idx = selectedMaterialIndex.value;
@@ -359,7 +360,7 @@ const ensureDemandUser = () => {
 const handleLoadWorkOrder = async () => {
   const woNo = String(workOrderNo.value || '').trim();
   if (!woNo) {
-    ElMessage.warning('请输入工单号');
+    ElMessage.warning(translateMessage('feedback.enterWorkOrderNumber'));
     return;
   }
   loadingWorkOrder.value = true;
@@ -386,7 +387,7 @@ const handleLoadWorkOrder = async () => {
 
 const openBomPicker = () => {
   if (!workOrder.value) {
-    ElMessage.warning('请先查询工单');
+    ElMessage.warning(translateMessage('feedback.lookUpTheWorkOrderFirst'));
     return;
   }
   bomPickerVisible.value = true;
@@ -441,7 +442,7 @@ const clearPickLines = () => {
 
 const handleCheckInventory = async () => {
   if (!workOrder.value) {
-    ElMessage.warning('请先查询工单');
+    ElMessage.warning(translateMessage('feedback.lookUpTheWorkOrderFirst'));
     return;
   }
   if (!ensureDemandUser()) return;
@@ -486,12 +487,12 @@ const handleCheckInventory = async () => {
 
 const openTargetLocationDialog = async () => {
   if (!workOrder.value) {
-    ElMessage.warning('请先查询工单');
+    ElMessage.warning(translateMessage('feedback.lookUpTheWorkOrderFirst'));
     return;
   }
   if (!ensureDemandUser()) return;
   if (!canGenerate.value) {
-    ElMessage.warning('请添加超领物料、填写数量并选择超领原因');
+    ElMessage.warning(translateMessage('feedback.addExcessMaterialQuantityAndReason'));
     return;
   }
   if (!classifiedOrder.value) {

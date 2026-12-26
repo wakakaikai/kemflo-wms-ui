@@ -8,7 +8,7 @@
               <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
                 <ArrowRight />
               </el-icon>
-              <span class="history-header-title">采购订单明细</span>
+              <span class="history-header-title">{{ $t('entity.purchaseOrderLine') }}</span>
             </div>
             <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
           </div>
@@ -18,18 +18,18 @@
           <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :rules="queryRules" label-width="auto" class="po-search-form">
             <el-row :gutter="16">
               <el-col :xs="24" :sm="6" :md="6" :lg="6" :xl="4">
-                <el-form-item label="采购单" prop="poNumber">
-                  <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" placeholder="请输入采购单" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('pages.purchaseOrder')" prop="poNumber">
+                  <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.enter', { field: $t('pages.purchaseOrder') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="5" :md="5" :lg="5" :xl="4">
-                <el-form-item label="项次" prop="itemNumber">
-                  <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" placeholder="请输入项次" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('fields.lineItem')" prop="itemNumber">
+                  <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.enter', { field: $t('fields.lineItem') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="6" :md="6" :lg="6" :xl="4">
-                <el-form-item label="供应商代码" prop="supplierCode">
-                  <el-input :model-value="supplierQueryLabel" placeholder="请选择供应商" readonly clearable @clear="clearSupplierQuery">
+                <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
+                  <el-input :model-value="supplierQueryLabel" :placeholder="$t('common.choose', { field: $t('fields.supplier') })" readonly clearable @clear="clearSupplierQuery">
                     <template #append>
                       <el-button icon="Search" @click="openSupplierDialog" />
                     </template>
@@ -37,8 +37,8 @@
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="4" :md="4" :lg="4" :xl="4">
-                <el-form-item label="采购类别" prop="poCategory">
-                  <el-select v-model="queryParams.poCategory" placeholder="请选择采购类别" clearable>
+                <el-form-item :label="$t('pageLabels.purchasingCategory')" prop="poCategory">
+                  <el-select v-model="queryParams.poCategory" :placeholder="$t('common.choose', { field: $t('pageLabels.purchasingCategory') })" clearable>
                     <el-option v-for="dict in wms_purchase_category" :key="dict.value" :label="dict.value + ' ' + dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item>
@@ -50,8 +50,8 @@
               </el-col>
               <el-col :xs="24" :sm="5" :md="5" :lg="5" :xl="4">
                 <el-form-item class="po-search-actions">
-                  <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">搜索</el-button>
-                  <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                  <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.search') }}</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -102,11 +102,11 @@
             </div>
             <div class="header-actions" @click.stop>
               <el-radio-group v-model="inboundMode">
-                <el-radio-button label="fixed">固定库位</el-radio-button>
-                <el-radio-button label="multiple">多库位</el-radio-button>
+                <el-radio-button label="fixed">{{ $t('pages.fixedLocation') }}</el-radio-button>
+                <el-radio-button label="multiple">{{ $t('pages.multipleLocations') }}</el-radio-button>
               </el-radio-group>
               <el-button @click="openStagingDialog">持有数据{{ stagingSummaries.length ? `(${stagingSummaries.length})` : '' }}</el-button>
-              <el-button type="danger" @click="clearInboundList" :disabled="inboundList.length === 0">清空列表</el-button>
+              <el-button type="danger" @click="clearInboundList" :disabled="inboundList.length === 0">{{ $t('pages.clearList') }}</el-button>
             </div>
           </div>
         </template>
@@ -115,8 +115,8 @@
           <el-form :model="fixedInboundForm" ref="fixedInboundFormRef" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="6" :xl="4" v-if="inboundMode === 'fixed'">
-                <el-form-item label="目标库位" prop="locationCode" :rules="[{ required: true, message: '请输入目标库位编码', trigger: 'blur' }]">
-                  <HistoryInput v-model="fixedInboundForm.locationCode" :config="locationCodeConfig" placeholder="请输入目标库位编码" @keydown.tab.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)">
+                <el-form-item :label="$t('fields.destinationLocation')" prop="locationCode" :rules="[{ required: true, message: $t('common.enterTargetLocation'), trigger: 'blur' }]">
+                  <HistoryInput v-model="fixedInboundForm.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enterTargetLocation')" @keydown.tab.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)">
                     <template #append>
                       <el-button icon="Search" @click="showStorageLocationDialog(-1)"></el-button>
                     </template>
@@ -129,13 +129,13 @@
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="6" :xl="4">
-                <el-form-item label="抬头文本" prop="bktxt">
-                  <HistoryInput v-model="fixedInboundForm.bktxt" :config="bktxtConfig" placeholder="请输入抬头文本" />
+                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedInboundForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="4" :xl="4">
-                <el-form-item label="过账日期" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedInboundForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" placeholder="请选择接收日期" />
+                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedInboundForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.receiptDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -162,25 +162,25 @@
 
           <PurchaseOrderDetailTreeTable :rows="inboundList" mode="operation" :selectable="false" :default-expand-all="true" max-height="400" :loading="tableLoading">
             <template #columns>
-              <el-table-column label="序号" width="80" align="center">
+              <el-table-column :label="$t('fields.sequenceNumber')" width="80" align="center">
                 <template #default="scope">
                   {{ inboundList.findIndex((item) => item.inboundRowKey === (isPoDetailParentRow(scope.row) ? scope.row.inboundRowKey : scope.row.parentInboundRowKey)) + 1 || '' }}
                 </template>
               </el-table-column>
-              <el-table-column label="移动类型" prop="moveType" width="88" align="center" />
-              <el-table-column label="采购单" prop="poNumber" min-width="120" />
-              <el-table-column label="项次" prop="itemNumber" width="70">
+              <el-table-column :label="$t('fields.movementType')" prop="moveType" width="88" align="center" />
+              <el-table-column :label="$t('pages.purchaseOrder')" prop="poNumber" min-width="120" />
+              <el-table-column :label="$t('fields.lineItem')" prop="itemNumber" width="70">
                 <template #default="scope">
                   <span>{{ scope.row.itemNumber ?? '' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="采购类别" prop="poCategory" align="center" width="100">
+              <el-table-column :label="$t('pageLabels.purchasingCategory')" prop="poCategory" align="center" width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_purchase_category" :value="scope.row.poCategory" />
                 </template>
               </el-table-column>
-              <el-table-column label="料号" prop="materialCode" min-width="135" />
-              <el-table-column label="物料描述" prop="materialDesc" min-width="160" show-overflow-tooltip />
+              <el-table-column :label="$t('fields.itemNumber')" prop="materialCode" min-width="135" />
+              <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" min-width="160" show-overflow-tooltip />
               <el-table-column label="未清/未发数量" min-width="150" align="right">
                 <template #default="scope">
                   <div class="qty-display-cell">
@@ -189,7 +189,7 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column label="批次" min-width="160">
+              <el-table-column :label="$t('entity.batch')" min-width="160">
                 <template #default="scope">
                   <div v-if="!isPoDetailParentRow(scope.row)" class="inventory-source-cell">
                     <span v-if="scope.row.batchCode" class="batch-code-text">{{ scope.row.batchCode }}</span>
@@ -198,9 +198,9 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column label="目标库位" width="220" v-if="inboundMode === 'multiple'">
+              <el-table-column :label="$t('fields.destinationLocation')" width="220" v-if="inboundMode === 'multiple'">
                 <template #default="scope">
-                  <el-input v-if="isPoDetailParentRow(scope.row)" v-model.trim="scope.row.locationCode" placeholder="请输入目标库位编码" clearable @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
+                  <el-input v-if="isPoDetailParentRow(scope.row)" v-model.trim="scope.row.locationCode" :placeholder="$t('common.enterTargetLocation')" clearable @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
                     <template #append>
                       <el-button icon="Search" @click="showStorageLocationDialog(inboundList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                     </template>
@@ -223,7 +223,7 @@
                   </template>
                 </template>
               </el-table-column>
-              <el-table-column label="库存数量" min-width="140" align="right">
+              <el-table-column :label="$t('pageLabels.stockQuantity')" min-width="140" align="right">
                 <template #default="scope">
                   <div class="qty-display-cell">
                     <span class="qty-display-value">{{ formatQty(scope.row.inventoryQuantity) || '-' }}</span>
@@ -231,7 +231,7 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column label="操作" width="80" align="center">
+              <el-table-column :label="$t('common.operations')" width="80" align="center">
                 <template #default="scope">
                   <el-button v-if="isPoDetailParentRow(scope.row)" type="danger" link icon="Delete" @click="removeFromInboundList(inboundList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                 </template>
@@ -255,17 +255,17 @@
 
   <el-dialog v-model="stagingDialogVisible" title="持有数据（供应商编码 + 过账日期）" width="80%" append-to-body destroy-on-close>
     <el-table :data="stagingSummaries" border max-height="360" empty-text="暂无暂存数据">
-      <el-table-column label="供应商编码" prop="supplierCode" min-width="120" />
-      <el-table-column label="供应商名称" prop="supplierName" min-width="160" show-overflow-tooltip />
-      <el-table-column label="过账日期" prop="postingDate" width="110" align="center" />
+      <el-table-column :label="$t('fields.supplierCodeField')" prop="supplierCode" min-width="120" />
+      <el-table-column :label="$t('fields.supplierName')" prop="supplierName" min-width="160" show-overflow-tooltip />
+      <el-table-column :label="$t('fields.postingDate')" prop="postingDate" width="110" align="center" />
       <el-table-column label="行数" prop="lineCount" width="70" align="center" />
       <el-table-column label="暂存时间" min-width="160" align="center">
         <template #default="scope">{{ parseTime(scope.row.savedAt) }}</template>
       </el-table-column>
-      <el-table-column label="操作" width="140" align="center" fixed="right">
+      <el-table-column :label="$t('common.operations')" width="140" align="center" fixed="right">
         <template #default="scope">
           <el-button type="primary" link @click="handleLoadStaging(scope.row)">加载</el-button>
-          <el-button type="danger" link @click="handleDeleteStaging(scope.row)">删除</el-button>
+          <el-button type="danger" link @click="handleDeleteStaging(scope.row)">{{ $t('common.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -273,6 +273,7 @@
 </template>
 
 <script setup name="PurchaseReceive" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { addPurchaseInbound, listPurchaseOrderDetail } from '@/api/wms/purchaseOrderDetail';
 import { PurchaseOrderBomVO, PurchaseOrderDetailForm, PurchaseOrderDetailQuery, PurchaseOrderDetailVO } from '@/api/wms/purchaseOrderDetail/types';
 import HistoryInput from '@/components/HistoryInput/index.vue';
@@ -423,7 +424,7 @@ const clearSupplierQuery = () => {
 const supplierSelectCallBack = (record: { supplierCode?: string; supplierName?: string }) => {
   const supplierCode = String(record?.supplierCode || '').trim();
   if (!supplierCode) {
-    proxy?.$modal.msgWarning('供应商代码不能为空');
+    proxy?.$modal.msgWarning(translateMessage('feedback.supplierCodeRequired'));
     return;
   }
   queryParams.value.supplierCode = supplierCode;
@@ -663,11 +664,11 @@ const openBomInventoryDialog = (parentRow: any, bomRow: PurchaseOrderBomVO) => {
     return;
   }
   if (!String(bomRow.componentMaterial || '').trim()) {
-    proxy?.$modal.msgWarning('请先确认组件料号');
+    proxy?.$modal.msgWarning(translateMessage('feedback.confirmComponentNumberFirst'));
     return;
   }
   if (!String(parentRow.supplierCode || '').trim()) {
-    proxy?.$modal.msgWarning('缺少供应商代码，无法选择转包库存');
+    proxy?.$modal.msgWarning(translateMessage('feedback.supplierCodeRequiredForSubcontractStock'));
     return;
   }
   bomInventoryDialog.inboundIndex = inboundIndex;
@@ -740,7 +741,7 @@ const applyBomInventorySelection = ({ locations }: { locations: any[] }) => {
     .filter((row) => toNumber(row.inventoryQuantity) > 0);
 
   if (!splitRows.length) {
-    proxy?.$modal.msgWarning('扣料数量必须大于 0');
+    proxy?.$modal.msgWarning(translateMessage('feedback.deductionQuantityMustBePositive'));
     return;
   }
 
@@ -828,7 +829,7 @@ const isPurchaseDetailSelectable = (item: PoDetailTreeRow) => {
 
 const addSelectedToInboundList = async () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择要添加的采购订单明细');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectPurchaseOrderLinesToAdd'));
     return;
   }
   const existingKeys = inboundPurchaseScheduleKeys.value;
@@ -972,12 +973,12 @@ const applyStagingPayload = (payload: PurchaseInboundStagingPayload | null) => {
 
 const handleSaveStaging = async () => {
   if (inboundList.value.length === 0) {
-    proxy?.$modal.msgWarning('入库列表为空，无法暂存');
+    proxy?.$modal.msgWarning(translateMessage('feedback.cannotSaveAnEmptyReceiptList'));
     return;
   }
   const supplier = resolveInboundStagingSupplier(inboundList.value);
   if (!supplier) {
-    proxy?.$modal.msgWarning('暂存要求同一供应商：请确保入库列表中的供应商编码一致');
+    proxy?.$modal.msgWarning(translateMessage('feedback.receiptDraftsRequireASingleSupplierCode'));
     return;
   }
   const postingDate = normalizeStagingPostingDate(fixedInboundForm.value.postingDate);
@@ -999,7 +1000,7 @@ const handleSaveStaging = async () => {
     await refreshStagingSummaries();
     resultStatus.value = true;
     resultMessage.value = `已暂存：${summary.supplierCode} / ${summary.postingDate}（${summary.lineCount} 行）`;
-    proxy?.$modal.msgSuccess('暂存成功');
+    proxy?.$modal.msgSuccess(translateMessage('feedback.draftSaved'));
   } finally {
     stagingLoading.value = false;
   }
@@ -1008,7 +1009,7 @@ const handleSaveStaging = async () => {
 const handleLoadStaging = async (row: PurchaseInboundStagingSummary) => {
   const payload = await loadPurchaseInboundStaging(row.storageKey);
   if (!payload) {
-    proxy?.$modal.msgWarning('暂存数据不存在或已损坏');
+    proxy?.$modal.msgWarning(translateMessage('feedback.draftMissingOrCorrupted'));
     await refreshStagingSummaries();
     return;
   }
@@ -1022,7 +1023,7 @@ const handleLoadStaging = async (row: PurchaseInboundStagingSummary) => {
   applyStagingPayload(payload);
   stagingDialogVisible.value = false;
   transferExpanded.value = true;
-  proxy?.$modal.msgSuccess('已加载暂存数据');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.draftLoaded'));
   warnBatchShortages(await allocatePendingBomBatches());
 };
 
@@ -1034,7 +1035,7 @@ const handleDeleteStaging = async (row: PurchaseInboundStagingSummary) => {
   }
   await removePurchaseInboundStaging(row.storageKey);
   await refreshStagingSummaries();
-  proxy?.$modal.msgSuccess('已删除暂存');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.draftDeleted'));
 };
 
 const clearCurrentStagingIfPosted = async () => {
@@ -1068,7 +1069,7 @@ const submitForm = async () => {
 
   if (inboundMode.value === 'fixed') {
     if (!fixedInboundForm.value.locationCode) {
-      resultMessage.value = '请输入目标库位编码';
+      resultMessage.value = translateMessage('common.enterTargetLocation');
       resultStatus.value = false;
       return;
     }

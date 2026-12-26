@@ -1,6 +1,6 @@
 <template>
-  <el-table v-loading="loading" :data="rows" :row-key="rowKey" border stripe :max-height="560" empty-text="暂无数据" class="nc-report-table">
-    <el-table-column type="index" label="序号" width="65" fixed="left" align="center" :index="(index: number) => (page - 1) * pageSize + index + 1" />
+  <el-table v-loading="loading" :data="rows" :row-key="rowKey" border stripe :max-height="560" :empty-text="$t('pages.noData')" class="nc-report-table">
+    <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="65" fixed="left" align="center" :index="(index: number) => (page - 1) * pageSize + index + 1" />
     <el-table-column v-for="(column, index) in columns" :key="column.prop" :prop="column.prop" :label="column.label" :min-width="column.width" :align="column.numeric ? 'right' : 'left'" :fixed="index === 0 ? 'left' : undefined" show-overflow-tooltip>
       <template #default="{ row }">
         <el-button v-if="column.link" link type="primary" @click="emit('drill', row)">{{ formatCell(row, column.prop) }}</el-button>

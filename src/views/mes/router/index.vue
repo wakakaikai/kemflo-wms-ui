@@ -4,28 +4,28 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="工艺路线" prop="router">
-              <el-input v-model="queryParams.router" placeholder="请输入工艺路线" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.routing')" prop="router">
+              <el-input v-model="queryParams.router" :placeholder="$t('common.enter', { field: $t('fields.routing') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="版本" prop="revision">
-              <el-input v-model="queryParams.revision" placeholder="请输入版本" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.version')" prop="revision">
+              <el-input v-model="queryParams.revision" :placeholder="$t('common.enter', { field: $t('fields.version') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="queryParams.description" placeholder="请输入描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="类型" prop="routerType">
-              <el-select v-model="queryParams.routerType" placeholder="请选择类型" clearable style="width: 160px">
-                <el-option v-for="item in routerTypeOptions" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+            <el-form-item :label="$t('fields.type')" prop="routerType">
+              <el-select v-model="queryParams.routerType" :placeholder="$t('common.choose', { field: $t('fields.type') })" clearable style="width: 160px">
+                <el-option v-for="item in routerTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="状态" prop="status">
-              <el-select v-model="queryParams.status" placeholder="请选择状态" clearable style="width: 160px">
-                <el-option v-for="item in statusOptions" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue" />
+            <el-form-item :label="$t('common.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable style="width: 160px">
+                <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -36,13 +36,13 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:router:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['mes:router:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:router:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">编辑</el-button>
+            <el-button v-hasPermi="['mes:router:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('fields.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:router:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['mes:router:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList" />
         </el-row>
@@ -50,34 +50,34 @@
 
       <el-table v-loading="loading" :data="routerList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="工艺路线" align="center" prop="router" min-width="160" />
-        <el-table-column label="版本" align="center" prop="revision" width="100" />
-        <el-table-column label="当前版本" align="center" prop="currentRevision" width="100">
+        <el-table-column :label="$t('fields.routing')" align="center" prop="router" min-width="160" />
+        <el-table-column :label="$t('fields.version')" align="center" prop="revision" width="100" />
+        <el-table-column :label="$t('fields.currentVersion')" align="center" prop="currentRevision" width="100">
           <template #default="scope">
             <el-tag :type="scope.row.currentRevision === 'true' ? 'success' : 'info'">{{ scope.row.currentRevision === 'true' ? '是' : '否' }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="描述" align="center" prop="description" min-width="180" show-overflow-tooltip />
-        <el-table-column label="类型" align="center" prop="routerType" width="120">
+        <el-table-column :label="$t('fields.description')" align="center" prop="description" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.type')" align="center" prop="routerType" width="120">
           <template #default="scope">
             <dict-tag :options="routerTypeOptions" :value="scope.row.routerType" />
           </template>
         </el-table-column>
-        <el-table-column label="状态" align="center" prop="status" width="120">
+        <el-table-column :label="$t('common.status')" align="center" prop="status" width="120">
           <template #default="scope">
             <dict-tag :options="statusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="创建人" align="center" prop="creator" width="120" />
-        <el-table-column label="创建时间" align="center" prop="createTime" width="170" />
+        <el-table-column :label="$t('fields.createdByAlt')" align="center" prop="creator" width="120" />
+        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="170" />
         <el-table-column label="更新人" align="center" prop="updater" width="120" />
-        <el-table-column label="更新时间" align="center" prop="modifyTime" width="170" />
-        <el-table-column label="操作" align="center" width="110" fixed="right">
+        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="170" />
+        <el-table-column :label="$t('common.operations')" align="center" width="110" fixed="right">
           <template #default="scope">
-            <el-tooltip content="编辑" placement="top">
+            <el-tooltip :content="$t('fields.edit')" placement="top">
               <el-button v-hasPermi="['mes:router:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" />
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['mes:router:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)" />
             </el-tooltip>
           </template>
@@ -90,7 +90,9 @@
 </template>
 
 <script setup name="Router" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getDicts } from '@/api/system/dict/data';
+import { toDictOption } from '@/utils/dictOption';
 import { delRouter, listRouter } from '@/api/mes/router';
 import { RouterQuery, RouterVO } from '@/api/mes/router/types';
 
@@ -104,8 +106,8 @@ const ids = ref<Array<string | number>>([]);
 const single = ref(true);
 const multiple = ref(true);
 const total = ref(0);
-const routerTypeOptions = ref<any[]>([]);
-const statusOptions = ref<any[]>([]);
+const routerTypeOptions = ref<DictDataOption[]>([]);
+const statusOptions = ref<DictDataOption[]>([]);
 const queryFormRef = ref<ElFormInstance>();
 
 const queryParams = reactive<RouterQuery>({
@@ -155,14 +157,14 @@ const handleDelete = async (row?: RouterVO) => {
   const deleteIds = row?.id || ids.value;
   await proxy?.$modal.confirm(`是否确认删除工艺路线编号为 "${deleteIds}" 的数据项？`).finally(() => (loading.value = false));
   await delRouter(deleteIds);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 
 onMounted(async () => {
   const [routerTypeRes, statusRes] = await Promise.all([getDicts('mes_router_type'), getDicts('mes_router_status')]);
-  routerTypeOptions.value = routerTypeRes.data || [];
-  statusOptions.value = statusRes.data || [];
+  routerTypeOptions.value = (routerTypeRes.data || []).map(toDictOption);
+  statusOptions.value = (statusRes.data || []).map(toDictOption);
   await getList();
 });
 </script>

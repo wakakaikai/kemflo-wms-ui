@@ -9,12 +9,13 @@
       </el-checkbox-group>
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" @click="submit">保存</el-button>
-      <el-button type="danger" @click="close">关闭</el-button>
+      <el-button type="primary" @click="submit">{{ $t('common.save') }}</el-button>
+      <el-button type="danger" @click="close">{{ $t('common.close') }}</el-button>
     </el-form-item>
   </el-form>
 </template>
 <script setup name="MessageConfig" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, computed, onMounted } from 'vue';
 
 const messageRef = ref<ElFormInstance>();
@@ -41,7 +42,7 @@ const submit = () => {
   messageRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       // await updateUserProfile(props.user);
-      proxy?.$modal.msgSuccess('修改成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.updated'));
     }
   });
 };

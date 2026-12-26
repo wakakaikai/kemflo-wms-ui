@@ -9,6 +9,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed } from 'vue';
 import { ElMessage } from 'element-plus';
 import ImageUpload from '@/components/ImageUpload/index.vue';
@@ -54,11 +55,11 @@ const textValue = computed({
 
 function markPending() {
   if (!ocrValue.value.image) {
-    ElMessage.warning('请先上传待识别图片');
+    ElMessage.warning(translateMessage('feedback.uploadAnImageForRecognitionFirst'));
     return;
   }
   emit('update:modelValue', { ...ocrValue.value, status: 'pending' });
-  ElMessage.info('当前未配置 OCR 接口，请先手动录入识别结果');
+  ElMessage.info(translateMessage('feedback.ocrIsNotConfiguredEnterTheResultManually'));
 }
 </script>
 

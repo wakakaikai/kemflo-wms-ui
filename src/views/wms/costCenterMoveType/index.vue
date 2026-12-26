@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="成本中心" prop="costCenter">
-              <el-input v-model="queryParams.costCenter" placeholder="请输入成本中心" :disabled="isCostCenterScoped" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.costCenter')" prop="costCenter">
+              <el-input v-model="queryParams.costCenter" :placeholder="$t('common.enter', { field: $t('fields.costCenter') })" :disabled="isCostCenterScoped" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="成本中心名称" prop="costCenterName">
-              <el-input v-model="queryParams.costCenterName" placeholder="请输入成本中心名称" :disabled="isCostCenterScoped" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('pages.costCenterName')" prop="costCenterName">
+              <el-input v-model="queryParams.costCenterName" :placeholder="$t('common.enter', { field: $t('pages.costCenterName') })" :disabled="isCostCenterScoped" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="移动类型" prop="moveType">
-              <el-input v-model="queryParams.moveType" placeholder="请输入移动类型" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.movementType')" prop="moveType">
+              <el-input v-model="queryParams.moveType" :placeholder="$t('common.enter', { field: $t('fields.movementType') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:costCenterMoveType:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:costCenterMoveType:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:costCenterMoveType:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:costCenterMoveType:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:costCenterMoveType:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:costCenterMoveType:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:costCenterMoveType:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:costCenterMoveType:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -43,16 +43,16 @@
 
       <el-table v-loading="loading" :data="costCenterMoveTypeList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />
-        <el-table-column label="移动类型" align="center" prop="moveType" />
-        <el-table-column label="成本中心" align="center" prop="costCenter" />
-        <el-table-column label="成本中心名称" align="center" prop="costCenterName" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.uniqueId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.movementType')" align="center" prop="moveType" />
+        <el-table-column :label="$t('fields.costCenter')" align="center" prop="costCenter" />
+        <el-table-column :label="$t('pages.costCenterName')" align="center" prop="costCenterName" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:costCenterMoveType:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:costCenterMoveType:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -62,22 +62,22 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改成本中心移动类型对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="costCenterMoveTypeFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="成本中心" prop="costCenter">
-          <el-input v-model="form.costCenter" placeholder="请输入成本中心" :disabled="isCostCenterScoped" />
+        <el-form-item :label="$t('fields.costCenter')" prop="costCenter">
+          <el-input v-model="form.costCenter" :placeholder="$t('common.enter', { field: $t('fields.costCenter') })" :disabled="isCostCenterScoped" />
         </el-form-item>
-        <el-form-item label="成本中心名称" prop="costCenterName">
-          <el-input v-model="form.costCenterName" placeholder="请输入成本中心名称" :disabled="isCostCenterScoped" />
+        <el-form-item :label="$t('pages.costCenterName')" prop="costCenterName">
+          <el-input v-model="form.costCenterName" :placeholder="$t('common.enter', { field: $t('pages.costCenterName') })" :disabled="isCostCenterScoped" />
         </el-form-item>
-        <el-form-item label="移动类型" prop="moveType">
-          <el-input v-model="form.moveType" placeholder="请输入移动类型" />
+        <el-form-item :label="$t('fields.movementType')" prop="moveType">
+          <el-input v-model="form.moveType" :placeholder="$t('common.enter', { field: $t('fields.movementType') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -85,6 +85,7 @@
 </template>
 
 <script setup name="CostCenterMoveType" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCostCenterMoveType, getCostCenterMoveType, delCostCenterMoveType, addCostCenterMoveType, updateCostCenterMoveType } from '@/api/wms/costCenterMoveType';
 import { CostCenterMoveTypeVO, CostCenterMoveTypeQuery, CostCenterMoveTypeForm } from '@/api/wms/costCenterMoveType/types';
 
@@ -137,13 +138,13 @@ const data = reactive<PageData<CostCenterMoveTypeForm, CostCenterMoveTypeQuery>>
   },
   rules: {
     id: [
-      { required: true, message: "唯一ID不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('uniqueId'), trigger: "blur" }
     ],
     costCenter: [
-      { required: true, message: "成本中心不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('costCenter'), trigger: "blur" }
     ],
     moveType: [
-      { required: true, message: "移动类型不能为空", trigger: "blur" }
+      { required: true, message: requiredFieldMessage('movementType'), trigger: "blur" }
     ],
   }
 });
@@ -226,7 +227,7 @@ const submitForm = () => {
       } else {
         await addCostCenterMoveType(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess("操作成功");
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -236,9 +237,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: CostCenterMoveTypeVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除成本中心移动类型编号为"' + _ids + '"的数据项？').finally(() => loading.value = false);
+  await proxy?.$modal.confirm(confirmDeleteMessage('costCenterMovementType', _ids)).finally(() => loading.value = false);
   await delCostCenterMoveType(_ids);
-  proxy?.$modal.msgSuccess("删除成功");
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 }
 

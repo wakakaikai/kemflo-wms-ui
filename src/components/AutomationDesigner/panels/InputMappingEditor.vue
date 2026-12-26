@@ -1,7 +1,7 @@
 <template>
   <div class="input-mapping">
     <div v-if="showHeader" class="mapping-head">
-      <span>变量名</span>
+      <span>{{ $t('pageLabels.variableName') }}</span>
       <span>变量值</span>
       <span />
     </div>
@@ -36,7 +36,7 @@
         type="button"
         class="mapping-remove"
         :disabled="rows.length <= 1"
-        title="删除"
+        :title="$t('common.delete')"
         @click="removeRow(index)"
       >
         <el-icon :size="14"><Delete /></el-icon>

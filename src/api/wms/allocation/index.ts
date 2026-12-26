@@ -1,6 +1,7 @@
 import request from '@/utils/request';
 import { listInventoryDetailAll } from '@/api/wms/inventoryDetail/index';
 import { getDicts } from '@/api/system/dict/data';
+import { toDictOption } from '@/utils/dictOption';
 import { useDictStore } from '@/store/modules/dict';
 import { mapLocationSourceToRecommendationSource, PREP_LOCATION_REC_SYSTEM_RECOMMENDED } from '@/api/wms/workOrderPrepDemand/locationSource';
 import type { MaterialUnitConversionVO } from '@/api/wms/materialUnitConversion/types';
@@ -2668,14 +2669,7 @@ async function loadDictCodes(dictType: string): Promise<string[]> {
     return [...new Set(cached.map((d) => String(d.value).trim()).filter(Boolean))];
   }
   const resp = await getDicts(dictType);
-  const options = resp.data.map(
-    (p): DictDataOption => ({
-      label: p.dictLabel,
-      value: p.dictValue,
-      elTagType: p.listClass,
-      elTagClass: p.cssClass
-    })
-  );
+  const options = resp.data.map(toDictOption);
   useDictStore().setDict(dictType, options);
   return [...new Set(options.map((d) => String(d.value).trim()).filter(Boolean))];
 }

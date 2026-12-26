@@ -22,8 +22,8 @@
 
       <template #footer>
         <div class="signature-footer">
-          <el-button @click="clearCanvas">清空</el-button>
-          <el-button type="primary" @click="saveSignature">完成</el-button>
+          <el-button @click="clearCanvas">{{ $t('fields.clear') }}</el-button>
+          <el-button type="primary" @click="saveSignature">{{ $t('fields.finish') }}</el-button>
         </div>
       </template>
     </el-dialog>

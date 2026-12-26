@@ -6,45 +6,45 @@
           <el-form ref="queryFormRef" :model="queryParams" label-width="auto" class="inventory-detail-search-form">
             <el-row :gutter="16">
               <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-                <el-form-item label="物料编码" prop="itemCodeStr">
-                  <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" placeholder="请输入物料编码" @keyup.enter="handleQuery">
+                <el-form-item :label="$t('fields.materialCode')" prop="itemCodeStr">
+                  <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery">
                     <template #append>
-                      <el-button icon="CopyDocument" title="批量录入物料编码" @click="openBatchInputDialog" />
+                      <el-button icon="CopyDocument" :title="$t('pages.enterMultipleMaterialCodes')" @click="openBatchInputDialog" />
                     </template>
                   </HistoryInput>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-                <el-form-item label="特殊库存标识" prop="specialInventoryFlag">
-                  <el-select v-model="queryParams.specialInventoryFlag" placeholder="请选择特殊库存标识" filterable clearable style="width: 100%">
+                <el-form-item :label="$t('fields.specialStockIndicator')" prop="specialInventoryFlag">
+                  <el-select v-model="queryParams.specialInventoryFlag" :placeholder="$t('common.choose', { field: $t('fields.specialStockIndicator') })" filterable clearable style="width: 100%">
                     <el-option v-for="dict in wms_inventory_special_flag" :key="dict.value" :label="dict.value + ' - ' + dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-                <el-form-item label="业务伙伴" prop="businessCode">
-                  <HistoryInput v-model="queryParams.businessCode" :config="businessCodeConfig" placeholder="请输入业务伙伴" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
+                  <HistoryInput v-model="queryParams.businessCode" :config="businessCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-                <el-form-item label="批次号" prop="batchCode">
-                  <HistoryInput v-model="queryParams.batchCode" :config="batchCodeConfig" placeholder="请输入批次号" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('fields.batchNumber')" prop="batchCode">
+                  <HistoryInput v-model="queryParams.batchCode" :config="batchCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-                <el-form-item label="仓库编码" prop="warehouseCode">
-                  <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" placeholder="请输入仓库编码" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
+                  <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-                <el-form-item label="库位编码" prop="locationCode">
-                  <HistoryInput v-model="queryParams.locationCode" :config="locationCodeConfig" placeholder="请输入库位编码" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
+                  <HistoryInput v-model="queryParams.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
                 <el-form-item class="search-actions">
-                  <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                  <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -57,19 +57,19 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:inventoryDetail:add']"> 新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:inventoryDetail:add']"> {{ $t('common.add') }}</el-button>
           </el-col>
           <!--          <el-col :span="1.5">
             <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:inventoryDetail:edit']">修改 </el-button>
           </el-col>-->
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:inventoryDetail:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:inventoryDetail:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:inventoryDetail:import']" type="info" plain icon="Upload" @click="handleImport">导入</el-button>
+            <el-button v-hasPermi="['wms:inventoryDetail:import']" type="info" plain icon="Upload" @click="handleImport">{{ $t('common.import') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:inventoryDetail:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:inventoryDetail:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -79,54 +79,54 @@
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column v-if="columns[0].visible" align="left" prop="itemCode" fixed="left">
           <template #header>
-            <InventorySortHeader label="物料编码" v-bind="getSortState('itemCode')" @toggle="toggleSort('itemCode')" />
+            <InventorySortHeader :label="$t('fields.materialCode')" v-bind="getSortState('itemCode')" @toggle="toggleSort('itemCode')" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[1].visible" label="物料名称" align="left" prop="itemName" fixed="left" show-overflow-tooltip />
+        <el-table-column v-if="columns[1].visible" :label="$t('fields.materialName')" align="left" prop="itemName" fixed="left" show-overflow-tooltip />
         <el-table-column v-if="columns[2].visible" align="center" prop="batchCode" fixed="left">
           <template #header>
-            <InventorySortHeader label="批次号" v-bind="getSortState('batchCode')" @toggle="toggleSort('batchCode')" />
+            <InventorySortHeader :label="$t('fields.batchNumber')" v-bind="getSortState('batchCode')" @toggle="toggleSort('batchCode')" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[3].visible" label="非限制数量" align="center" prop="availableQuantity" fixed="left" />
-        <el-table-column v-if="columns[4].visible" label="质检数量" align="center" prop="inspectionQuantity" fixed="left" />
-        <el-table-column v-if="columns[5].visible" label="冻结数量" align="center" prop="blockedQuantity" fixed="left" />
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.unrestrictedQuantity')" align="center" prop="availableQuantity" fixed="left" />
+        <el-table-column v-if="columns[4].visible" :label="$t('fields.inspectionQuantity')" align="center" prop="inspectionQuantity" fixed="left" />
+        <el-table-column v-if="columns[5].visible" :label="$t('fields.blockedQuantity')" align="center" prop="blockedQuantity" fixed="left" />
         <el-table-column v-if="columns[6].visible" label="在途数量" align="center" prop="transitQuantity" fixed="left" />
-        <el-table-column v-if="columns[7].visible" label="特殊库存" align="center" prop="specialInventoryFlag">
+        <el-table-column v-if="columns[7].visible" :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[8].visible" label="业务伙伴" align="center" prop="businessCode" />
-        <el-table-column v-if="columns[9].visible" label="伙伴名称" align="center" prop="businessName" show-overflow-tooltip />
-        <el-table-column v-if="columns[10].visible" label="单位" align="center" prop="unit" />
+        <el-table-column v-if="columns[8].visible" :label="$t('fields.businessPartner')" align="center" prop="businessCode" />
+        <el-table-column v-if="columns[9].visible" :label="$t('fields.partnerName')" align="center" prop="businessName" show-overflow-tooltip />
+        <el-table-column v-if="columns[10].visible" :label="$t('fields.unit')" align="center" prop="unit" />
         <el-table-column v-if="columns[11].visible" align="center" prop="warehouseCode">
           <template #header>
-            <InventorySortHeader label="仓库编码" v-bind="getSortState('warehouseCode')" @toggle="toggleSort('warehouseCode')" />
+            <InventorySortHeader :label="$t('fields.warehouseCode')" v-bind="getSortState('warehouseCode')" @toggle="toggleSort('warehouseCode')" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[12].visible" label="库区编码" align="center" prop="areaCode" />
+        <el-table-column v-if="columns[12].visible" :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
         <el-table-column v-if="columns[13].visible" align="center" prop="locationCode">
           <template #header>
-            <InventorySortHeader label="库位编码" v-bind="getSortState('locationCode')" @toggle="toggleSort('locationCode')" />
+            <InventorySortHeader :label="$t('fields.locationCode')" v-bind="getSortState('locationCode')" @toggle="toggleSort('locationCode')" />
           </template>
         </el-table-column>
         <el-table-column v-if="columns[14].visible" label="检验批号" align="center" prop="inspectionNo" />
-        <el-table-column v-if="columns[15].visible" label="创建者" align="center" prop="createByName" />
-        <el-table-column v-if="columns[16].visible" label="创建时间" align="center" prop="createTime" />
-        <el-table-column v-if="columns[17].visible" label="更新者" align="center" prop="updateByName" />
-        <el-table-column v-if="columns[18].visible" label="更新时间" align="center" prop="updateTime" />
-        <el-table-column v-if="columns[19].visible" label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width" fixed="right" min-width="150">
+        <el-table-column v-if="columns[15].visible" :label="$t('fields.createdBy')" align="center" prop="createByName" />
+        <el-table-column v-if="columns[16].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[17].visible" :label="$t('fields.updatedBy')" align="center" prop="updateByName" />
+        <el-table-column v-if="columns[18].visible" :label="$t('common.updatedAt')" align="center" prop="updateTime" />
+        <el-table-column v-if="columns[19].visible" :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" fixed="right" min-width="150">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:inventoryDetail:edit']">修改</el-button>
+            <el-tooltip :content="$t('common.edit')" placement="top">
+              <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:inventoryDetail:edit']">{{ $t('common.edit') }}</el-button>
             </el-tooltip>
             <el-tooltip content="WMS盘亏" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleSubtract(scope.row)" v-hasPermi="['wms:inventoryDetail:subtract']"> WMS盘亏</el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:inventoryDetail:remove']">删除</el-button>
+            <el-tooltip :content="$t('common.delete')" placement="top">
+              <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:inventoryDetail:remove']">{{ $t('common.delete') }}</el-button>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -136,33 +136,33 @@
     </el-card>
 
     <!-- 添加或修改库存明细记录对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="inventoryDetailFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="物料编码" prop="itemCode">
-          <el-input v-model="form.itemCode" placeholder="请输入物料编码" clearable>
+        <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
+          <el-input v-model="form.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable>
             <template #append>
               <el-button icon="Search" @click="showItemDialog()"></el-button>
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item label="库存类型" prop="inventoryType">
-          <el-select v-model="form.inventoryType" placeholder="请选择库存类型" style="width: 100%">
+        <el-form-item :label="$t('fields.stockType')" prop="inventoryType">
+          <el-select v-model="form.inventoryType" :placeholder="$t('common.choose', { field: $t('fields.stockType') })" style="width: 100%">
             <el-option v-for="dict in wms_inventory_type" :key="dict.value"  :label="dict.value + ' - ' + dict.label" :value="dict.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="数量" prop="quantity">
-          <el-input-number v-model="form.quantity" placeholder="请输入数量" :precision="3" style="width: 100%" />
+        <el-form-item :label="$t('fields.quantity')" prop="quantity">
+          <el-input-number v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" :precision="3" style="width: 100%" />
         </el-form-item>
-        <el-form-item label="单位" prop="unit">
-          <el-input v-model="form.unit" placeholder="请输入单位" />
+        <el-form-item :label="$t('fields.unit')" prop="unit">
+          <el-input v-model="form.unit" :placeholder="$t('common.enter', { field: $t('fields.unit') })" />
         </el-form-item>
-        <el-form-item label="特殊库存标识" prop="specialInventoryFlag">
-          <el-select v-model="form.specialInventoryFlag" placeholder="请选择特殊库存标识" filterable clearable @change="handleSpecialInventoryFlagChange">
+        <el-form-item :label="$t('fields.specialStockIndicator')" prop="specialInventoryFlag">
+          <el-select v-model="form.specialInventoryFlag" :placeholder="$t('common.choose', { field: $t('fields.specialStockIndicator') })" filterable clearable @change="handleSpecialInventoryFlagChange">
             <el-option v-for="dict in wms_inventory_special_flag" :key="dict.value" :label="dict.label" :value="dict.value" />
           </el-select>
         </el-form-item>
-        <el-form-item v-if="!isSubcontractSpecialInventory(form.specialInventoryFlag)" label="库位编码" prop="locationCode">
-          <el-input v-model="form.locationCode" placeholder="请输入库位编码" clearable>
+        <el-form-item v-if="!isSubcontractSpecialInventory(form.specialInventoryFlag)" :label="$t('fields.locationCode')" prop="locationCode">
+          <el-input v-model="form.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable>
             <template #append>
               <el-button icon="Search" @click="showStorageLocationDialog()"></el-button>
             </template>
@@ -171,20 +171,20 @@
         <el-form-item label="批次码" prop="batchCode">
           <el-input v-model="form.batchCode" placeholder="请输入批次码" />
         </el-form-item>
-        <el-form-item label="业务伙伴" prop="businessCode">
+        <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
           <BusinessPartnerInput v-model:business-code="form.businessCode" v-model:business-name="form.businessName" :special-inventory-flag="form.specialInventoryFlag" :material-code="form.itemCode" />
         </el-form-item>
-        <el-form-item label="伙伴名称" prop="businessName">
-          <el-input v-model="form.businessName" placeholder="请输入伙伴名称" />
+        <el-form-item :label="$t('fields.partnerName')" prop="businessName">
+          <el-input v-model="form.businessName" :placeholder="$t('common.enter', { field: $t('fields.partnerName') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -192,19 +192,19 @@
     <!-- 盘亏存明细记录对话框 -->
     <el-dialog :title="subtractInventoryDialog.title" v-model="subtractInventoryDialog.visible" width="800px" append-to-body>
       <el-form ref="inventoryDetailFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="物料编码">
+        <el-form-item :label="$t('fields.materialCode')">
           <el-input v-model="form.itemCode" readonly />
         </el-form-item>
-        <el-form-item label="物料名称">
+        <el-form-item :label="$t('fields.materialName')">
           <el-input v-model="form.itemName" readonly />
         </el-form-item>
         <el-form-item label="批次码">
           <el-input v-model="form.batchCode" placeholder="请输入批次码" readonly />
         </el-form-item>
-        <el-form-item label="库位编码">
-          <el-input v-model="form.locationCode" placeholder="请输入库位编码" readonly />
+        <el-form-item :label="$t('fields.locationCode')">
+          <el-input v-model="form.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" readonly />
         </el-form-item>
-        <el-form-item label="库存数量">
+        <el-form-item :label="$t('pageLabels.stockQuantity')">
           <el-row :gutter="20">
             <el-col :sm="24" :md="8" :lg="8">
               <el-card class="box-card" shadow="never">
@@ -217,7 +217,7 @@
             <el-col :sm="24" :md="8" :lg="8">
               <el-card class="box-card" shadow="never">
                 <div class="card-content">
-                  <div class="card-label card-value-inspection">质检</div>
+                  <div class="card-label card-value-inspection">{{ $t('pages.qualityInspection') }}</div>
                   <div class="card-value">{{ form.inspectionQuantity || 0 }}</div>
                 </div>
               </el-card>
@@ -232,22 +232,22 @@
             </el-col>
           </el-row>
         </el-form-item>
-        <el-form-item label="库存类型" prop="inventoryType">
-          <el-select v-model="form.inventoryType" placeholder="请选择库存类型" style="width: 100%">
+        <el-form-item :label="$t('fields.stockType')" prop="inventoryType">
+          <el-select v-model="form.inventoryType" :placeholder="$t('common.choose', { field: $t('fields.stockType') })" style="width: 100%">
             <el-option v-for="dict in wms_inventory_type" :key="dict.value" :label="dict.label" :value="dict.value" />
           </el-select>
         </el-form-item>
         <el-form-item label="盘亏数量" prop="quantity">
           <el-input-number v-model="form.quantity" placeholder="请输入盘亏数量" :precision="3" style="width: 100%" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="subtractInventoryDialog.visible = false">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitSubtractForm">确 定</el-button>
+          <el-button @click="subtractInventoryDialog.visible = false">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitSubtractForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -258,18 +258,18 @@
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+        <div class="el-upload__text">{{ $t('pages.dropAFileHereOr') }}<em>{{ $t('pages.clickToUpload') }}</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
-            <span>仅允许导入xls、xlsx格式文件。</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">下载模板</el-link>
+            <span>{{ $t('pageLabels.onlyXlsAndXlsxFilesAreSupported') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-link>
           </div>
         </template>
       </el-upload>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="upload.open = false">取 消</el-button>
-          <el-button type="primary" :loading="upload.isUploading" @click="submitFileForm">确 定</el-button>
+          <el-button @click="upload.open = false">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" :loading="upload.isUploading" @click="submitFileForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -278,11 +278,12 @@
     <StorageLocationDialog ref="storageLocationDialogRef" @storage-location-select-call-back="storageLocationSelectCallBack" />
     <ItemDialog ref="itemDialogRef" @item-select-call-back="itemSelectCallBack" />
     <!-- 物料编码批量输入对话框 -->
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" title="批量录入物料编码" placeholder="请输入物料编码，支持多行粘贴" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pages.enterMultipleMaterialCodes')" :placeholder="$t('pages.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
   </div>
 </template>
 
 <script setup name="InventoryDetail" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { addInventoryDetail, delInventoryDetail, getInventoryDetail, listInventoryDetail, subtractInventoryDetail, updateInventoryDetail } from '@/api/wms/inventoryDetail';
 import { InventoryDetailForm, InventoryDetailQuery, InventoryDetailVO } from '@/api/wms/inventoryDetail/types';
 import ItemDialog from '@/views/wms/item/components/itemDialog.vue';
@@ -436,9 +437,9 @@ const data = reactive<PageData<InventoryDetailForm, InventoryDetailQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    itemCode: [{ required: true, message: '物料编码/设备编号不能为空' }],
-    itemName: [{ required: true, message: '物料名称/设备名称不能为空', trigger: 'blur' }],
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    itemCode: [{ required: true, message: requiredFieldMessage('materialOrDeviceCode') }],
+    itemName: [{ required: true, message: requiredFieldMessage('materialOrDeviceName'), trigger: 'blur' }],
     locationCode: [
       {
         validator: (_rule, value, callback) => {
@@ -467,8 +468,8 @@ const data = reactive<PageData<InventoryDetailForm, InventoryDetailQuery>>({
         trigger: 'blur'
       }
     ],
-    inventoryType: [{ required: true, message: '请选择库存类型', trigger: 'blur' }],
-    quantity: [{ required: true, message: '请输出库数量存数量', trigger: 'blur' }]
+    inventoryType: [{ required: true, message: requiredFieldMessage('stockType', 'choose'), trigger: 'blur' }],
+    quantity: [{ required: true, message: validationMessage('validation.enterOutboundQuantity'), trigger: 'blur' }]
   }
 });
 /*** 导入参数 */
@@ -694,7 +695,7 @@ const submitForm = () => {
       } else {
         await addInventoryDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -741,7 +742,7 @@ const submitSubtractForm = () => {
       if (form.value.id) {
         await subtractInventoryDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       subtractInventoryDialog.visible = false;
       await getList();
     }
@@ -751,9 +752,9 @@ const submitSubtractForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: InventoryDetailVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除库存明细记录编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('stockDetail', _ids)).finally(() => (loading.value = false));
   await delInventoryDetail(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

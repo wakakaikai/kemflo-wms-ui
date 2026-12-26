@@ -9,15 +9,15 @@
                 <el-button type="primary" @click="openUserSelect">选择申请人</el-button>
               </el-badge>
             </el-form-item>
-            <el-form-item label="任务名称" prop="nodeName">
-              <el-input v-model="queryParams.nodeName" placeholder="请输入任务名称" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.taskName')" prop="nodeName">
+              <el-input v-model="queryParams.nodeName" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="流程定义名称" label-width="100" prop="flowName">
-              <el-input v-model="queryParams.flowName" placeholder="请输入流程定义名称" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workflowDefinitionName')" label-width="100" prop="flowName">
+              <el-input v-model="queryParams.flowName" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionName') })" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -38,22 +38,22 @@
         </el-row>
       </template>
       <el-tabs v-model="tab" @tab-click="changeTab">
-        <el-tab-pane name="waiting" label="待办任务"> </el-tab-pane>
+        <el-tab-pane name="waiting" :label="$t('pages.pendingTasks')"> </el-tab-pane>
         <el-tab-pane name="finish" label="已办任务"> </el-tab-pane>
         <el-table v-loading="loading" border :data="taskList" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55" align="center" />
-          <el-table-column align="center" type="index" label="序号" width="60"></el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" label="业务编码"></el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" label="业务标题"></el-table-column>
-          <el-table-column :show-overflow-tooltip="true" prop="flowName" align="center" width="120" label="流程定义名称"></el-table-column>
-          <el-table-column align="center" prop="flowCode" width="120" label="流程定义编码"></el-table-column>
-          <el-table-column align="center" prop="categoryName" label="流程分类"></el-table-column>
-          <el-table-column align="center" prop="version" label="版本号" width="90">
+          <el-table-column align="center" type="index" :label="$t('fields.sequenceNumber')" width="60"></el-table-column>
+          <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" :label="$t('pages.businessCode')"></el-table-column>
+          <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" :label="$t('pageLabels.businessTitle')"></el-table-column>
+          <el-table-column :show-overflow-tooltip="true" prop="flowName" align="center" width="120" :label="$t('fields.workflowDefinitionName')"></el-table-column>
+          <el-table-column align="center" prop="flowCode" width="120" :label="$t('fields.workflowDefinitionCode')"></el-table-column>
+          <el-table-column align="center" prop="categoryName" :label="$t('pages.workflowCategories')"></el-table-column>
+          <el-table-column align="center" prop="version" :label="$t('fields.versionNumber')" width="90">
             <template #default="scope"> v{{ scope.row.version }}.0</template>
           </el-table-column>
-          <el-table-column align="center" prop="nodeName" :show-overflow-tooltip="true" label="任务名称"></el-table-column>
+          <el-table-column align="center" prop="nodeName" :show-overflow-tooltip="true" :label="$t('fields.taskName')"></el-table-column>
           <el-table-column align="center" prop="createByName" :show-overflow-tooltip="true" label="申请人"></el-table-column>
-          <el-table-column align="center" label="办理人">
+          <el-table-column align="center" :label="$t('pages.assignee')">
             <template #default="scope">
               <template v-if="tab === 'waiting'">
                 <template v-if="scope.row.assigneeNames">
@@ -70,7 +70,7 @@
               </template>
             </template>
           </el-table-column>
-          <el-table-column align="center" label="流程状态" prop="flowStatus" min-width="70">
+          <el-table-column align="center" :label="$t('pages.workflowStatus')" prop="flowStatus" min-width="70">
             <template #default="scope">
               <dict-tag :options="wf_business_status" :value="scope.row.flowStatus"></dict-tag>
             </template>
@@ -80,12 +80,12 @@
               <dict-tag :options="wf_task_status" :value="scope.row.flowTaskStatus"></dict-tag>
             </template>
           </el-table-column>
-          <el-table-column align="center" prop="createTime" label="创建时间" width="160"></el-table-column>
-          <el-table-column label="操作" align="center" :width="tab === 'finish' ? '88' : '188'">
+          <el-table-column align="center" prop="createTime" :label="$t('common.createdAt')" width="160"></el-table-column>
+          <el-table-column :label="$t('common.operations')" align="center" :width="tab === 'finish' ? '88' : '188'">
             <template #default="scope">
               <el-row :gutter="10" class="mb8">
                 <el-col :span="1.5" v-if="tab === 'waiting' || tab === 'finish'">
-                  <el-button type="primary" size="small" icon="View" @click="handleView(scope.row)">查看</el-button>
+                  <el-button type="primary" size="small" icon="View" @click="handleView(scope.row)">{{ $t('fields.view') }}</el-button>
                 </el-col>
                 <el-col :span="1.5" v-if="tab === 'waiting'">
                   <el-button type="primary" size="small" icon="Setting" @click="handleMeddle(scope.row)">流程干预 </el-button>
@@ -115,6 +115,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { pageByAllTaskWait, pageByAllTaskFinish, updateAssignee, urgeTask } from '@/api/workflow/task';
 import UserSelect from '@/components/UserSelect';
 import { TaskQuery } from '@/api/workflow/task/types';
@@ -228,23 +229,23 @@ const handleUserOpen = () => {
 
 //打开修改选人
 const handleUserTask = async (data) => {
-  await proxy?.$modal.confirm('是否确认提交？');
+  await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
   data.taskIdList = ids.value;
   await urgeTask(data);
   messageTypeRef.value.close();
-  proxy?.$modal.msgSuccess('操作成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.success'));
   handleQuery();
 };
 //修改办理人
 const submitCallback = async (data) => {
   if (data && data.length > 0) {
-    await proxy?.$modal.confirm('是否确认提交？');
+    await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
     loading.value = true;
     await updateAssignee(ids.value, data[0].userId);
     handleQuery();
-    proxy?.$modal.msgSuccess('操作成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.success'));
   } else {
-    proxy?.$modal.msgWarning('请选择用户！');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAUser'));
   }
 };
 /** 查看按钮操作 */

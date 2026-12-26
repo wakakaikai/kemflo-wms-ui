@@ -1,13 +1,13 @@
 <template>
   <div>
-    <el-dialog v-model="visible" title="选择产品" width="70%" append-to-body :close-on-click-modal="false" @closed="onClosed">
+    <el-dialog v-model="visible" :title="$t('pageLabels.selectProduct')" width="70%" append-to-body :close-on-click-modal="false" @closed="onClosed">
       <el-form ref="queryFormRef" :model="queryParams" :inline="true" @submit.prevent>
-        <el-form-item label="物料编码" prop="item">
-          <el-input v-model="queryParams.item" placeholder="请输入物料编码" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('fields.materialCode')" prop="item">
+          <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
 
@@ -19,8 +19,8 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column prop="item" label="物料编码" min-width="140" show-overflow-tooltip />
-        <el-table-column prop="description" label="描述" min-width="200" show-overflow-tooltip />
+        <el-table-column prop="item" :label="$t('fields.materialCode')" min-width="140" show-overflow-tooltip />
+        <el-table-column prop="description" :label="$t('fields.description')" min-width="200" show-overflow-tooltip />
         <el-table-column prop="palletNum" label="每板数量" width="100" align="center" />
         <!--        <el-table-column prop="sku" label="SKU" min-width="120" show-overflow-tooltip />-->
         <!--        <el-table-column prop="productId" label="产品 ID" min-width="120" show-overflow-tooltip />-->
@@ -29,8 +29,8 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
 
       <template #footer>
-        <el-button @click="visible = false">取 消</el-button>
-        <el-button type="primary" :disabled="!selectedItem" @click="submitSelect">确 定</el-button>
+        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :disabled="!selectedItem" @click="submitSelect">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

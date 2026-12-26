@@ -4,20 +4,20 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="检验单号" prop="checkNo">
-              <el-input v-model="queryParams.checkNo" placeholder="请输入检验单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.inspectionOrderNumber')" prop="checkNo">
+              <el-input v-model="queryParams.checkNo" :placeholder="$t('common.enter', { field: $t('fields.inspectionOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="入库单号" prop="receiptOrderNo">
-              <el-input v-model="queryParams.receiptOrderNo" placeholder="请输入入库单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.receiptNumber')" prop="receiptOrderNo">
+              <el-input v-model="queryParams.receiptOrderNo" :placeholder="$t('common.enter', { field: $t('fields.receiptNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工单号" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请输入物料" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料描述" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" placeholder="请输入物料描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="开始条码" prop="startSfc">
               <el-input v-model="queryParams.startSfc" placeholder="请输入开始条码" clearable @keyup.enter="handleQuery" />
@@ -25,18 +25,18 @@
             <el-form-item label="结束条码" prop="endSfc">
               <el-input v-model="queryParams.endSfc" placeholder="请输入结束条码" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="质检人" prop="checkUser">
-              <el-input v-model="queryParams.checkUser" placeholder="请输入质检人" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.qualityInspector')" prop="checkUser">
+              <el-input v-model="queryParams.checkUser" :placeholder="$t('common.enter', { field: $t('fields.qualityInspector') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="质检时间" prop="checkTime">
-              <el-date-picker v-model="queryParams.checkTime" clearable type="date" value-format="YYYY-MM-DD" placeholder="请选择质检时间" />
+            <el-form-item :label="$t('fields.qualityInspectionTime')" prop="checkTime">
+              <el-date-picker v-model="queryParams.checkTime" clearable type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.qualityInspectionTime') })" />
             </el-form-item>
-            <el-form-item label="质检结果" prop="result">
+            <el-form-item :label="$t('fields.qualityInspectionResult')" prop="result">
               <DictRadio v-model="queryParams.result" :radio-data="wms_check_result" :show-all="'all'" size="small" @change="handleQuery"></DictRadio>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -47,16 +47,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheck:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['wms:recCheck:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheck:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">修改</el-button>
+            <el-button v-hasPermi="['wms:recCheck:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheck:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:recCheck:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheck:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:recCheck:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @query-table="getList"></right-toolbar>
         </el-row>
@@ -64,39 +64,39 @@
 
       <el-table :key="tableKey" v-loading="loading" :data="recCheckList" row-key="id" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" label="检验单号" align="center" prop="checkNo">
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.inspectionOrderNumber')" align="center" prop="checkNo">
           <template #default="scope">
             <router-link :to="'/wms/check/checkDetail/index/' + scope.row.checkNo" class="link-type">
               <span>{{ scope.row.checkNo }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[1].visible" label="入库单号" align="center" prop="receiptOrderNo" />
-        <el-table-column v-if="columns[2].visible" label="工单号" align="center" prop="shopOrder" />
-        <el-table-column v-if="columns[3].visible" label="物料" align="center" prop="item" />
-        <el-table-column v-if="columns[4].visible" label="物料描述" align="center" prop="itemDesc" show-overflow-tooltip />
+        <el-table-column v-if="columns[1].visible" :label="$t('fields.receiptNumber')" align="center" prop="receiptOrderNo" />
+        <el-table-column v-if="columns[2].visible" :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.material')" align="center" prop="item" />
+        <el-table-column v-if="columns[4].visible" :label="$t('fields.materialDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
         <el-table-column v-if="columns[5].visible" label="开始条码" align="center" prop="startSfc" />
         <el-table-column v-if="columns[6].visible" label="结束条码" align="center" prop="endSfc" />
-        <el-table-column v-if="columns[7].visible" label="质检人" align="center" prop="checkUser" />
-        <el-table-column v-if="columns[8].visible" label="质检时间" align="center" prop="checkTime">
+        <el-table-column v-if="columns[7].visible" :label="$t('fields.qualityInspector')" align="center" prop="checkUser" />
+        <el-table-column v-if="columns[8].visible" :label="$t('fields.qualityInspectionTime')" align="center" prop="checkTime">
           <template #default="scope">
             <span>{{ parseTime(scope.row.checkTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
         <el-table-column v-if="columns[9].visible" label="检验数量" align="center" prop="checkQuantity" />
-        <el-table-column v-if="columns[10].visible" label="抽样数量" align="center" prop="samplingQuantity" />
-        <el-table-column v-if="columns[11].visible" label="质检结果" align="center" prop="result">
+        <el-table-column v-if="columns[10].visible" :label="$t('fields.sampleQuantity')" align="center" prop="samplingQuantity" />
+        <el-table-column v-if="columns[11].visible" :label="$t('fields.qualityInspectionResult')" align="center" prop="result">
           <template #default="scope">
             <dict-tag :options="wms_check_result" :value="scope.row.result" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[12].visible" label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column v-if="columns[12].visible" :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button v-hasPermi="['wms:recCheck:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button v-hasPermi="['wms:recCheck:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -106,25 +106,25 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <!-- 添加或修改收货检验单对话框 -->
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="700px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="700px" append-to-body>
       <el-form ref="recCheckFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="检验单号" prop="checkNo">
-          <el-input v-model="form.checkNo" placeholder="请输入检验单号" :disabled="!!form.id" />
+        <el-form-item :label="$t('fields.inspectionOrderNumber')" prop="checkNo">
+          <el-input v-model="form.checkNo" :placeholder="$t('common.enter', { field: $t('fields.inspectionOrderNumber') })" :disabled="!!form.id" />
         </el-form-item>
-        <el-form-item label="入库单号" prop="receiptOrderNo">
-          <el-input v-model="form.receiptOrderNo" placeholder="请输入入库单号" />
+        <el-form-item :label="$t('fields.receiptNumber')" prop="receiptOrderNo">
+          <el-input v-model="form.receiptOrderNo" :placeholder="$t('common.enter', { field: $t('fields.receiptNumber') })" />
         </el-form-item>
-        <el-form-item label="工单号" prop="shopOrder">
-          <el-input v-model="form.shopOrder" placeholder="请输入工单号" />
+        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item label="物料" prop="item">
-          <el-input v-model="form.item" placeholder="请选择物料" readonly>
+        <el-form-item :label="$t('fields.material')" prop="item">
+          <el-input v-model="form.item" :placeholder="$t('common.choose', { field: $t('fields.material') })" readonly>
             <template #append>
               <el-button icon="Search" @click="showItemDialog" />
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item label="物料描述" prop="itemDesc">
+        <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
           <el-input v-model="form.itemDesc" placeholder="由物料带出" disabled />
         </el-form-item>
         <el-form-item label="开始条码" prop="startSfc">
@@ -133,31 +133,31 @@
         <el-form-item label="结束条码" prop="endSfc">
           <el-input v-model="form.endSfc" placeholder="请输入结束条码" />
         </el-form-item>
-        <el-form-item label="质检人" prop="checkUser">
-          <el-input v-model="form.checkUser" placeholder="请输入质检人" />
+        <el-form-item :label="$t('fields.qualityInspector')" prop="checkUser">
+          <el-input v-model="form.checkUser" :placeholder="$t('common.enter', { field: $t('fields.qualityInspector') })" />
         </el-form-item>
-        <el-form-item label="质检时间" prop="checkTime">
-          <el-date-picker v-model="form.checkTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择质检时间" style="min-width: 50%" />
+        <el-form-item :label="$t('fields.qualityInspectionTime')" prop="checkTime">
+          <el-date-picker v-model="form.checkTime" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.qualityInspectionTime') })" style="min-width: 50%" />
         </el-form-item>
         <el-form-item label="检验数量" prop="checkQuantity">
-          <el-input-number v-model="form.checkQuantity" :min="0" controls-position="right" placeholder="请输入检验批数量" style="min-width: 50%" />
+          <el-input-number v-model="form.checkQuantity" :min="0" controls-position="right" :placeholder="$t('common.enter', { field: $t('fields.inspectionLotQuantity') })" style="min-width: 50%" />
         </el-form-item>
-        <el-form-item label="抽样数量" prop="samplingQuantity">
-          <el-input-number v-model="form.samplingQuantity" :min="0" controls-position="right" placeholder="请输入抽样数量" style="min-width: 50%" />
+        <el-form-item :label="$t('fields.sampleQuantity')" prop="samplingQuantity">
+          <el-input-number v-model="form.samplingQuantity" :min="0" controls-position="right" :placeholder="$t('common.enter', { field: $t('fields.sampleQuantity') })" style="min-width: 50%" />
         </el-form-item>
-        <el-form-item label="质检结果" prop="result">
+        <el-form-item :label="$t('fields.qualityInspectionResult')" prop="result">
           <el-radio-group v-model="form.result">
             <el-radio v-for="dict in wms_check_result" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -166,6 +166,7 @@
 </template>
 
 <script setup name="RecCheck" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listRecCheck, getRecCheck, delRecCheck, addRecCheck, updateRecCheck } from '@/api/wms/recCheck';
 import { RecCheckVO, RecCheckQuery, RecCheckForm } from '@/api/wms/recCheck/types';
 import ItemDialog from '@/views/wms/item/components/itemDialog.vue';
@@ -252,17 +253,17 @@ const data = reactive<PageData<RecCheckForm, RecCheckQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    checkNo: [{ required: true, message: '检验单号不能为空', trigger: 'blur' }],
-    receiptOrderNo: [{ required: true, message: '入库单号不能为空', trigger: 'blur' }],
-    shopOrder: [{ required: true, message: '工单号不能为空', trigger: 'blur' }],
-    item: [{ required: true, message: '物料不能为空', trigger: 'blur' }],
-    itemDesc: [{ required: true, message: '物料描述不能为空', trigger: 'blur' }],
-    checkUser: [{ required: true, message: '质检人不能为空', trigger: 'blur' }],
-    checkTime: [{ required: true, message: '质检时间不能为空', trigger: 'blur' }],
-    checkQuantity: [{ required: true, message: '检验批数量不能为空', trigger: 'blur' }],
-    samplingQuantity: [{ required: true, message: '抽样数量不能为空', trigger: 'blur' }],
-    result: [{ required: true, message: '质检结果不能为空', trigger: 'change' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    checkNo: [{ required: true, message: requiredFieldMessage('inspectionOrderNumber'), trigger: 'blur' }],
+    receiptOrderNo: [{ required: true, message: requiredFieldMessage('receiptNumber'), trigger: 'blur' }],
+    shopOrder: [{ required: true, message: requiredFieldMessage('workOrderNumber'), trigger: 'blur' }],
+    item: [{ required: true, message: requiredFieldMessage('material'), trigger: 'blur' }],
+    itemDesc: [{ required: true, message: requiredFieldMessage('materialDescription'), trigger: 'blur' }],
+    checkUser: [{ required: true, message: requiredFieldMessage('qualityInspector'), trigger: 'blur' }],
+    checkTime: [{ required: true, message: requiredFieldMessage('qualityInspectionTime'), trigger: 'blur' }],
+    checkQuantity: [{ required: true, message: requiredFieldMessage('inspectionLotQuantity'), trigger: 'blur' }],
+    samplingQuantity: [{ required: true, message: requiredFieldMessage('sampleQuantity'), trigger: 'blur' }],
+    result: [{ required: true, message: requiredFieldMessage('qualityInspectionResult'), trigger: 'change' }]
   }
 });
 
@@ -335,7 +336,7 @@ const submitForm = () => {
       } else {
         await addRecCheck(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -345,9 +346,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: RecCheckVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除收货检验单编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('receiptInspection', _ids)).finally(() => (loading.value = false));
   await delRecCheck(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

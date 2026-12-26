@@ -4,35 +4,35 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover" class="search-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="设备编码" prop="deviceCode">
-              <el-input v-model="queryParams.deviceCode" placeholder="设备编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.deviceCode')" prop="deviceCode">
+              <el-input v-model="queryParams.deviceCode" :placeholder="$t('fields.deviceCode')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="设备名称" prop="deviceName">
-              <el-input v-model="queryParams.deviceName" placeholder="设备名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.deviceName')" prop="deviceName">
+              <el-input v-model="queryParams.deviceName" :placeholder="$t('fields.deviceName')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="设备品牌" prop="deviceBrand">
-              <el-select v-model="queryParams.deviceBrand" placeholder="设备品牌" clearable filterable style="width: 140px">
+            <el-form-item :label="$t('pageLabels.deviceBrand')" prop="deviceBrand">
+              <el-select v-model="queryParams.deviceBrand" :placeholder="$t('pageLabels.deviceBrand')" clearable filterable style="width: 140px">
                 <el-option v-for="dict in iot_device_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="系统品牌" prop="systemBrand">
-              <el-select v-model="queryParams.systemBrand" placeholder="系统品牌" clearable filterable style="width: 140px">
+            <el-form-item :label="$t('pageLabels.systemBrand')" prop="systemBrand">
+              <el-select v-model="queryParams.systemBrand" :placeholder="$t('pageLabels.systemBrand')" clearable filterable style="width: 140px">
                 <el-option v-for="dict in iot_device_system_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="协议" prop="protocol">
-              <el-select v-model="queryParams.protocol" placeholder="协议" clearable style="width: 150px">
+            <el-form-item :label="$t('fields.protocol')" prop="protocol">
+              <el-select v-model="queryParams.protocol" :placeholder="$t('fields.protocol')" clearable style="width: 150px">
                 <el-option v-for="item in IOT_PROTOCOL_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="在线" prop="onlineStatus">
-              <el-select v-model="queryParams.onlineStatus" placeholder="在线状态" clearable style="width: 120px">
+            <el-form-item :label="$t('pages.onlineSessions')" prop="onlineStatus">
+              <el-select v-model="queryParams.onlineStatus" :placeholder="$t('pageLabels.connectionStatusLabel')" clearable style="width: 120px">
                 <el-option v-for="item in IOT_ONLINE_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -43,16 +43,16 @@
       <template #header>
         <div class="list-toolbar">
           <div class="toolbar-left">
-            <el-button v-hasPermi="['iot:device:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
-            <el-button v-hasPermi="['iot:device:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
-            <span class="toolbar-stat">共 {{ total }} 台设备</span>
-            <span class="toolbar-stat online">在线 {{ pageOnlineCount }}</span>
+            <el-button v-hasPermi="['iot:device:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['iot:device:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+            <span class="toolbar-stat">{{ $t('pages.total') }} {{ total }} 台设备</span>
+            <span class="toolbar-stat online">{{ $t('pages.onlineSessions') }} {{ pageOnlineCount }}</span>
             <span class="toolbar-stat offline">离线 {{ pageOfflineCount }}</span>
           </div>
           <div class="toolbar-right">
             <el-radio-group v-model="viewMode" size="small">
-              <el-radio-button value="card">卡片</el-radio-button>
-              <el-radio-button value="table">表格</el-radio-button>
+              <el-radio-button value="card">{{ $t('pageLabels.cards') }}</el-radio-button>
+              <el-radio-button value="table">{{ $t('pageLabels.table') }}</el-radio-button>
             </el-radio-group>
             <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
           </div>
@@ -89,26 +89,26 @@
 
             <div class="device-card__meta">
               <div class="meta-row">
-                <span class="meta-label">协议</span>
+                <span class="meta-label">{{ $t('fields.protocol') }}</span>
                 <el-tag size="small" effect="plain" type="primary">{{ protocolLabel(row.protocol) }}</el-tag>
               </div>
               <div class="meta-row">
-                <span class="meta-label">品牌</span>
+                <span class="meta-label">{{ $t('pageLabels.brand') }}</span>
                 <span class="meta-value">
                   <dict-tag :options="iot_device_brand" :value="row.deviceBrand" />
                   <span v-if="!row.deviceBrand">—</span>
                 </span>
               </div>
               <div class="meta-row">
-                <span class="meta-label">地址</span>
+                <span class="meta-label">{{ $t('fields.address') }}</span>
                 <span class="meta-value mono" :title="formatEndpoint(row)">{{ formatEndpoint(row) }}</span>
               </div>
               <div class="meta-row">
-                <span class="meta-label">位置</span>
+                <span class="meta-label">{{ $t('pageLabels.location') }}</span>
                 <span class="meta-value" :title="row.deviceLocation || ''">{{ row.deviceLocation || '—' }}</span>
               </div>
               <div class="meta-row">
-                <span class="meta-label">频率</span>
+                <span class="meta-label">{{ $t('pageLabels.frequency') }}</span>
                 <span class="meta-value">{{ row.collectInterval != null ? `${row.collectInterval} ms` : '—' }}</span>
               </div>
             </div>
@@ -118,83 +118,83 @@
                 <dict-tag :options="sys_normal_disable" :value="row.status" />
               </div>
               <div class="device-card__actions">
-                <el-tooltip content="读取采集" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.readData')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:query']" link type="success" icon="DataLine" :loading="readingId === row.id" @click="handleReadCollect(row)" />
                 </el-tooltip>
-                <el-tooltip content="测试连接" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.testConnection')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:query']" link type="primary" icon="Connection" :loading="actionId === row.id && actionType === 'test'" @click="handleTest(row)" />
                 </el-tooltip>
-                <el-tooltip content="数据展示" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.dataDisplay')" placement="top" effect="dark" :show-after="200">
                   <el-button link type="warning" icon="Monitor" @click="goInjectionDisplay(row)" />
                 </el-tooltip>
                 <el-tooltip :content="isTcpClientRow(row) ? '数据解析' : '点位配置'" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:point:list']" link type="primary" icon="Coin" @click="goPoints(row)" />
                 </el-tooltip>
-                <el-tooltip content="编辑设备" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.editDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:edit']" link type="primary" icon="Edit" @click="handleUpdate(row)" />
                 </el-tooltip>
-                <el-tooltip content="复制设备" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.copyDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:add']" link type="primary" icon="CopyDocument" @click="handleCopy(row)" />
                 </el-tooltip>
-                <el-tooltip content="删除设备" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.deleteDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:remove']" link type="danger" icon="Delete" @click="handleDelete(row)" />
                 </el-tooltip>
               </div>
             </div>
           </div>
-          <el-empty v-if="!deviceList.length" description="暂无采集设备" />
+          <el-empty v-if="!deviceList.length" :description="$t('pageLabels.noCollectionDevices')" />
         </div>
 
         <el-table v-else :data="deviceList" border stripe class="device-table" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="50" align="center" />
-          <el-table-column label="设备编码" prop="deviceCode" min-width="130" />
-          <el-table-column label="设备名称" prop="deviceName" min-width="140" />
-          <el-table-column label="设备品牌" align="center" width="110">
+          <el-table-column :label="$t('fields.deviceCode')" prop="deviceCode" min-width="130" />
+          <el-table-column :label="$t('fields.deviceName')" prop="deviceName" min-width="140" />
+          <el-table-column :label="$t('pageLabels.deviceBrand')" align="center" width="110">
             <template #default="scope">
               <dict-tag :options="iot_device_brand" :value="scope.row.deviceBrand" />
             </template>
           </el-table-column>
-          <el-table-column label="系统品牌" align="center" width="120">
+          <el-table-column :label="$t('pageLabels.systemBrand')" align="center" width="120">
             <template #default="scope">
               <dict-tag :options="iot_device_system_brand" :value="scope.row.systemBrand" />
             </template>
           </el-table-column>
-          <el-table-column label="协议" align="center" width="120">
+          <el-table-column :label="$t('fields.protocol')" align="center" width="120">
             <template #default="scope">
               <dict-tag :options="IOT_PROTOCOL_OPTIONS" :value="scope.row.protocol" />
             </template>
           </el-table-column>
-          <el-table-column label="主机" prop="host" min-width="130" />
-          <el-table-column label="端口" prop="port" width="80" align="center" />
-          <el-table-column label="在线" align="center" width="90">
+          <el-table-column :label="$t('pageLabels.host')" prop="host" min-width="130" />
+          <el-table-column :label="$t('pageLabels.port')" prop="port" width="80" align="center" />
+          <el-table-column :label="$t('pages.onlineSessions')" align="center" width="90">
             <template #default="scope">
               <dict-tag :options="IOT_ONLINE_STATUS_OPTIONS" :value="scope.row.onlineStatus" />
             </template>
           </el-table-column>
-          <el-table-column label="状态" align="center" width="90">
+          <el-table-column :label="$t('common.status')" align="center" width="90">
             <template #default="scope">
               <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
           </el-table-column>
-          <el-table-column label="操作" fixed="right" align="center" width="200">
+          <el-table-column :label="$t('common.operations')" fixed="right" align="center" width="200">
             <template #default="scope">
               <div class="device-ops">
-                <el-tooltip content="测试连接" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.testConnection')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:query']" link type="primary" icon="Connection" :loading="actionId === scope.row.id && actionType === 'test'" @click="handleTest(scope.row)" />
                 </el-tooltip>
-                <el-tooltip content="数据展示" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.dataDisplay')" placement="top" effect="dark" :show-after="200">
                   <el-button link type="warning" icon="Monitor" @click="goInjectionDisplay(scope.row)" />
                 </el-tooltip>
                 <el-tooltip :content="isTcpClientRow(scope.row) ? '数据解析' : '点位配置'" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:point:list']" link type="primary" icon="Coin" @click="goPoints(scope.row)" />
                 </el-tooltip>
-                <el-tooltip content="编辑设备" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.editDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" />
                 </el-tooltip>
-                <el-tooltip content="复制设备" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.copyDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:add']" link type="primary" icon="CopyDocument" @click="handleCopy(scope.row)" />
                 </el-tooltip>
-                <el-tooltip content="删除设备" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('pageLabels.deleteDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)" />
                 </el-tooltip>
               </div>
@@ -211,7 +211,7 @@
       :title="readDialog.title"
       :rows="readDialog.rows"
       :refreshing="!!readingId"
-      empty-text="暂无点位数据，请先配置点位"
+      :empty-text="$t('pageLabels.configureDataPointsFirst')"
       @refresh="handleReadCollect()"
     />
     <TcpCollectDialog
@@ -224,35 +224,35 @@
       @refresh="handleReadCollect()"
     />
 
-    <el-dialog v-model="dialog.visible" :title="dialog.title" width="820px" destroy-on-close append-to-body>
+    <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="820px" destroy-on-close append-to-body>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item label="设备编码" prop="deviceCode">
-              <el-input v-model="form.deviceCode" placeholder="唯一编码" />
+            <el-form-item :label="$t('fields.deviceCode')" prop="deviceCode">
+              <el-input v-model="form.deviceCode" :placeholder="$t('pageLabels.uniqueCode')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="设备名称" prop="deviceName">
-              <el-input v-model="form.deviceName" placeholder="设备名称" />
+            <el-form-item :label="$t('fields.deviceName')" prop="deviceName">
+              <el-input v-model="form.deviceName" :placeholder="$t('fields.deviceName')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="设备品牌" prop="deviceBrand">
-              <el-select v-model="form.deviceBrand" clearable filterable placeholder="请选择设备品牌" style="width: 100%">
+            <el-form-item :label="$t('pageLabels.deviceBrand')" prop="deviceBrand">
+              <el-select v-model="form.deviceBrand" clearable filterable :placeholder="$t('common.choose', { field: $t('pageLabels.deviceBrand') })" style="width: 100%">
                 <el-option v-for="dict in iot_device_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="系统品牌" prop="systemBrand">
-              <el-select v-model="form.systemBrand" clearable filterable placeholder="请选择系统品牌" style="width: 100%">
+            <el-form-item :label="$t('pageLabels.systemBrand')" prop="systemBrand">
+              <el-select v-model="form.systemBrand" clearable filterable :placeholder="$t('common.choose', { field: $t('pageLabels.systemBrand') })" style="width: 100%">
                 <el-option v-for="dict in iot_device_system_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="协议" prop="protocol">
+            <el-form-item :label="$t('fields.protocol')" prop="protocol">
               <el-select v-model="form.protocol" style="width: 100%" @change="onProtocolChange">
                 <el-option v-for="item in IOT_PROTOCOL_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
@@ -264,7 +264,7 @@
             </el-form-item>
           </el-col>
           <el-col v-if="!isSerialLink" :span="12">
-            <el-form-item label="端口" prop="port">
+            <el-form-item :label="$t('pageLabels.port')" prop="port">
               <el-input-number v-model="form.port" :min="1" :max="65535" controls-position="right" style="width: 100%" />
             </el-form-item>
           </el-col>
@@ -274,36 +274,36 @@
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="超时(ms)" prop="connectTimeout">
+            <el-form-item :label="$t('pageLabels.timeoutMs')" prop="connectTimeout">
               <el-input-number v-model="form.connectTimeout" :min="500" :step="500" controls-position="right" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item label="重连(ms)" prop="reconnectInterval">
+            <el-form-item :label="$t('pageLabels.reconnectMs')" prop="reconnectInterval">
               <el-input-number v-model="form.reconnectInterval" :min="1000" :step="1000" controls-position="right" style="width: 100%" />
             </el-form-item>
           </el-col>
 
           <template v-if="isTcpClient">
             <el-col :span="8">
-              <el-form-item label="自动应答心跳">
+              <el-form-item :label="$t('pageLabels.autoReplyToHeartbeat')">
                 <el-switch v-model="tcpHeartbeat.heartbeatEnable" />
               </el-form-item>
             </el-col>
             <el-col :span="24">
-              <el-form-item label="心跳询问">
+              <el-form-item :label="$t('pageLabels.heartbeatRequest')">
                 <el-input v-model="tcpHeartbeat.heartbeat" :disabled="!tcpHeartbeat.heartbeatEnable" placeholder='设备发送内容，例如 {"Heart":"Ask"}' />
-                <div class="form-tip">TCP Client 长连接被动接收该报文，识别为心跳后不会作为业务数据采集。</div>
+                <div class="form-tip">{{ $t('pageLabels.theTcpClientTreatsThisMessageAsAHeartbeatAndExcludesItFromCollectedData') }}</div>
               </el-form-item>
             </el-col>
             <el-col :span="24">
-              <el-form-item label="心跳应答">
+              <el-form-item :label="$t('pageLabels.heartbeatResponse')">
                 <el-input v-model="tcpHeartbeat.heartbeatReply" :disabled="!tcpHeartbeat.heartbeatEnable" placeholder='回复设备内容，例如 {"Back":"OK"}' />
-                <div class="form-tip">收到心跳询问后立即通过当前长连接回复。</div>
+                <div class="form-tip">{{ $t('pageLabels.replyImmediatelyOverTheCurrentConnection') }}</div>
               </el-form-item>
             </el-col>
             <el-col v-if="form.id" :span="12">
-              <el-form-item label="连接状态">
+              <el-form-item :label="$t('pageLabels.connectionStatus')">
                 <dict-tag :options="IOT_ONLINE_STATUS_OPTIONS" :value="formOnlineStatus" />
                 <span v-if="formOnlineStatus === '1' && formLastOnlineTime" class="form-tip inline">最近在线 {{ formLastOnlineTime }}</span>
                 <span v-else-if="formLastOfflineTime" class="form-tip inline">最近离线 {{ formLastOfflineTime }}</span>
@@ -312,7 +312,7 @@
           </template>
 
           <el-col v-if="isModbus && !isTcpClient" :span="24">
-            <el-form-item label="地址编号">
+            <el-form-item :label="$t('pageLabels.addressNumber')">
               <el-select v-model="modbusAddressBase" style="width: 100%">
                 <el-option v-for="item in IOT_MODBUS_ADDRESS_BASE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
@@ -320,31 +320,31 @@
           </el-col>
           <template v-if="isOpcUa">
             <el-col :span="8">
-              <el-form-item label="鉴权方式">
+              <el-form-item :label="$t('pageLabels.authenticationMethod')">
                 <el-select v-model="opcUaAuth.authType" style="width: 100%" @change="applyOpcUaAuthToForm">
                   <el-option v-for="item in IOT_OPCUA_AUTH_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item label="用户名">
-                <el-input v-model="opcUaAuth.username" :disabled="opcUaAuth.authType === 'anonymous'" placeholder="OPC UA 用户名" @change="applyOpcUaAuthToForm" />
+              <el-form-item :label="$t('fields.username')">
+                <el-input v-model="opcUaAuth.username" :disabled="opcUaAuth.authType === 'anonymous'" :placeholder="$t('pageLabels.opcUaUsername')" @change="applyOpcUaAuthToForm" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item label="密码">
-                <el-input v-model="opcUaAuth.password" :disabled="opcUaAuth.authType === 'anonymous'" type="password" show-password placeholder="OPC UA 密码" @change="applyOpcUaAuthToForm" />
+              <el-form-item :label="$t('fields.password')">
+                <el-input v-model="opcUaAuth.password" :disabled="opcUaAuth.authType === 'anonymous'" type="password" show-password :placeholder="$t('pageLabels.opcUaPassword')" @change="applyOpcUaAuthToForm" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item label="安全策略">
+              <el-form-item :label="$t('pageLabels.securityPolicy')">
                 <el-select v-model="opcUaAuth.securityPolicy" style="width: 100%" @change="onOpcUaSecurityPolicyChange">
                   <el-option v-for="item in IOT_OPCUA_SECURITY_POLICY_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item label="安全模式">
+              <el-form-item :label="$t('pageLabels.securityMode')">
                 <el-select v-model="opcUaAuth.messageSecurity" style="width: 100%" @change="applyOpcUaAuthToForm">
                   <el-option v-for="item in IOT_OPCUA_MESSAGE_SECURITY_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
@@ -357,36 +357,36 @@
             </el-col>
           </template>
           <el-col v-if="isMc" :span="24">
-            <el-alert title="三菱 MC：series 支持 A、QnA、Q_L、IQ_R；A/FX3U 使用 1E，其余系列使用 3E Binary TCP。" type="info" :closable="false" show-icon />
+            <el-alert :title="$t('pageLabels.mitsubishiMcSupportsAQnaQLAndIqRAFx3uUses1eOtherSeriesUse3eBinaryTcp')" type="info" :closable="false" show-icon />
           </el-col>
           <el-col :span="24">
-            <el-form-item label="连接参数JSON" prop="connectionParamsJson">
+            <el-form-item :label="$t('pageLabels.connectionParametersJson')" prop="connectionParamsJson">
               <el-input v-model="form.connectionParamsJson" type="textarea" :rows="isTcpClient || isSerialLink || isOpcUa || isMc ? 5 : 3" :placeholder="connectionParamsPlaceholder" @change="onConnectionParamsJsonChange" />
-              <div v-if="isTcpClient" class="form-tip">随上方保活参数自动同步；也可直接改 JSON，失焦后回写到表单。</div>
-              <div v-if="isOpcUa" class="form-tip">随上方鉴权参数自动同步；也可直接改 JSON，失焦后回写到表单。</div>
+              <div v-if="isTcpClient" class="form-tip">{{ $t('pageLabels.syncedWithKeepaliveSettingsJsonEditsApplyWhenYouLeaveTheField') }}</div>
+              <div v-if="isOpcUa" class="form-tip">{{ $t('pageLabels.syncedWithAuthenticationSettingsJsonEditsApplyWhenYouLeaveTheField') }}</div>
               <div v-if="isMc" class="form-tip">series：A/FX3U、QnA、Q_L（Q/L/FX5U/iQ-F）、IQ_R。</div>
             </el-form-item>
           </el-col>
           <el-col v-if="!isTcpClient" :span="24">
-            <el-form-item label="完整连接串" prop="connectionUrl">
+            <el-form-item :label="$t('pageLabels.fullConnectionString')" prop="connectionUrl">
               <el-input v-model="form.connectionUrl" :placeholder="connectionUrlPlaceholder" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="状态" prop="status">
+            <el-form-item :label="$t('common.status')" prop="status">
               <el-radio-group v-model="form.status">
                 <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="位置" prop="deviceLocation">
+            <el-form-item :label="$t('pageLabels.location')" prop="deviceLocation">
               <el-input v-model="form.deviceLocation" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="展示视图" prop="displayView">
-              <el-select v-model="form.displayView" clearable placeholder="默认属性看板" style="width: 100%">
+            <el-form-item :label="$t('pageLabels.displayView')" prop="displayView">
+              <el-select v-model="form.displayView" clearable :placeholder="$t('pageLabels.defaultPropertiesDashboard')" style="width: 100%">
                 <el-option v-for="item in INJECTION_VIEW_OPTIONS" :key="item.value" :label="item.label" :value="item.value">
                   <div class="display-view-option">
                     <span>{{ item.label }}</span>
@@ -394,41 +394,42 @@
                   </div>
                 </el-option>
               </el-select>
-              <div class="form-tip">进入「数据展示」时按设备加载对应视图，便于适配不同机型看板。</div>
+              <div class="form-tip">{{ $t('pageLabels.dataDisplayLoadsTheViewAssignedToEachDeviceModel') }}</div>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
-        <el-button type="primary" @click="submitForm">确定</el-button>
-        <el-button @click="dialog.visible = false">取消</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="dialog.visible = false">{{ $t('common.cancel') }}</el-button>
       </template>
     </el-dialog>
 
     <el-dialog v-model="copyDialog.visible" :title="copyDialog.title" width="520px" destroy-on-close append-to-body>
       <el-form ref="copyFormRef" :model="copyForm" :rules="copyRules" label-width="110px">
-        <el-form-item label="来源设备">
+        <el-form-item :label="$t('pageLabels.sourceDevice')">
           <el-input :model-value="copySourceText" disabled />
         </el-form-item>
-        <el-form-item label="新设备编码" prop="deviceCode">
-          <el-input v-model="copyForm.deviceCode" placeholder="请输入新设备编码" />
+        <el-form-item :label="$t('fields.newDeviceCode')" prop="deviceCode">
+          <el-input v-model="copyForm.deviceCode" :placeholder="$t('common.enter', { field: $t('fields.newDeviceCode') })" />
         </el-form-item>
-        <el-form-item label="新设备名称" prop="deviceName">
-          <el-input v-model="copyForm.deviceName" placeholder="请输入新设备名称" />
+        <el-form-item :label="$t('fields.newDeviceName')" prop="deviceName">
+          <el-input v-model="copyForm.deviceName" :placeholder="$t('common.enter', { field: $t('fields.newDeviceName') })" />
         </el-form-item>
-        <el-form-item label="采集参数">
-          <el-checkbox v-model="copyForm.copyPoints">复制点位采集参数和视图配置</el-checkbox>
+        <el-form-item :label="$t('pageLabels.collectionParameters')">
+          <el-checkbox v-model="copyForm.copyPoints">{{ $t('pageLabels.copyPointSettingsAndViewConfiguration') }}</el-checkbox>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button type="primary" :loading="copySubmitting" @click="submitCopy">确定</el-button>
-        <el-button @click="copyDialog.visible = false">取消</el-button>
+        <el-button type="primary" :loading="copySubmitting" @click="submitCopy">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="copyDialog.visible = false">{{ $t('common.cancel') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="IotDevice" lang="ts">
+import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, computed, reactive, ref, toRefs, onActivated, onBeforeUnmount, onDeactivated, onMounted, watch } from 'vue';
 import type { CheckboxValueType, FormInstance } from 'element-plus';
 import { Monitor } from '@element-plus/icons-vue';
@@ -1507,8 +1508,8 @@ const initCopyForm: DeviceCopyForm = {
 
 const copyForm = ref<DeviceCopyForm>({ ...initCopyForm });
 const copyRules = {
-  deviceCode: [{ required: true, message: '新设备编码不能为空', trigger: 'blur' }],
-  deviceName: [{ required: true, message: '新设备名称不能为空', trigger: 'blur' }]
+  deviceCode: [{ required: true, message: requiredFieldMessage('newDeviceCode'), trigger: 'blur' }],
+  deviceName: [{ required: true, message: requiredFieldMessage('newDeviceName'), trigger: 'blur' }]
 };
 const copySourceText = computed(() => {
   if (!copySource.value) return '';
@@ -1529,9 +1530,9 @@ const data = reactive<PageData<DeviceForm, DeviceQuery>>({
     status: undefined
   },
   rules: {
-    deviceCode: [{ required: true, message: '设备编码不能为空', trigger: 'blur' }],
-    deviceName: [{ required: true, message: '设备名称不能为空', trigger: 'blur' }],
-    protocol: [{ required: true, message: '协议不能为空', trigger: 'change' }],
+    deviceCode: [{ required: true, message: requiredFieldMessage('deviceCode'), trigger: 'blur' }],
+    deviceName: [{ required: true, message: requiredFieldMessage('deviceName'), trigger: 'blur' }],
+    protocol: [{ required: true, message: requiredFieldMessage('protocol'), trigger: 'change' }],
     host: [
       {
         validator: (_r, _v, cb) => {
@@ -1871,7 +1872,7 @@ const submitCopy = () => {
     copySubmitting.value = true;
     try {
       await copyDevice(copyForm.value);
-      proxy?.$modal.msgSuccess('复制成功');
+      proxy?.$modal.msgSuccess(translateMessage('feedback.copySuccessful'));
       copyDialog.visible = false;
       await getList();
     } finally {
@@ -1893,7 +1894,7 @@ const handleTest = async (row: DeviceVO) => {
   actionType.value = 'test';
   try {
     const res = await testDeviceConnection(row.id);
-    res.data ? proxy?.$modal.msgSuccess('连接成功') : proxy?.$modal.msgError('连接失败');
+    res.data ? proxy?.$modal.msgSuccess(translateMessage('feedback.connected')) : proxy?.$modal.msgError(translateMessage('feedback.connectionFailed'));
     await getList();
   } finally {
     actionId.value = undefined;
@@ -1938,7 +1939,7 @@ const submitForm = () => {
     if (form.value.transportCode) form.value.transportCode = normalizeTransportValue(form.value.transportCode);
     if (isTcpClient.value) {
       if (tcpHeartbeat.heartbeatEnable && (!tcpHeartbeat.heartbeat?.trim() || !tcpHeartbeat.heartbeatReply?.trim())) {
-        proxy?.$modal.msgError('已启用心跳，请填写心跳询问和应答内容');
+        proxy?.$modal.msgError(translateMessage('feedback.enterHeartbeatRequestAndResponseWhenEnabled'));
         return;
       }
       applyTcpHeartbeatToForm();
@@ -1947,7 +1948,7 @@ const submitForm = () => {
     }
     if (isOpcUa.value) {
       if (opcUaAuth.authType === 'username' && !opcUaAuth.username.trim()) {
-        proxy?.$modal.msgError('OPC UA 用户名不能为空');
+        proxy?.$modal.msgError(translateMessage('feedback.opcUaUsernameRequired'));
         return;
       }
       applyOpcUaAuthToForm();
@@ -1958,7 +1959,7 @@ const submitForm = () => {
     }
     applyModbusAddressBaseToForm();
     form.value.id ? await updateDevice(form.value) : await addDevice(form.value);
-    proxy?.$modal.msgSuccess('操作成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.success'));
     dialog.visible = false;
     await getList();
   });
@@ -1966,9 +1967,9 @@ const submitForm = () => {
 
 const handleDelete = async (row?: DeviceVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('确认删除选中设备及其点位？');
+  await proxy?.$modal.confirm(translateMessage('feedback.deleteSelectedDevicesAndTheirPoints'));
   await delDevice(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

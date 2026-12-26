@@ -7,7 +7,7 @@
         <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click="toggleFullscreen" />
       </div>
       <div class="header-center" @click="showSettings = true">
-        <h2>打包看板</h2>
+        <h2>{{ $t('pages.packingDashboard') }}</h2>
       </div>
       <div class="header-right">
         <div class="current-time">{{ currentDateTime }}</div>
@@ -29,27 +29,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">今日：</span>
+                        <span class="detail-label">{{ $t('pages.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalPackedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">昨日：</span>
+                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalPackedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">周平均：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgPackedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">周累计：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalPackedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">月累计：</span>
+                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalPackedQty }}</span>
                       </div>
                     </div>
@@ -69,27 +69,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">今日：</span>
+                        <span class="detail-label">{{ $t('pages.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalInboundPendingQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">昨日：</span>
+                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalInboundPendingQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">周平均：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgInboundPendingQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">周累计：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalInboundPendingQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">月累计：</span>
+                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalInboundPendingQty }}</span>
                       </div>
                     </div>
@@ -109,27 +109,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">今日：</span>
+                        <span class="detail-label">{{ $t('pages.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalReceivedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">昨日：</span>
+                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalReceivedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">周平均：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgReceivedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">周累计：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalReceivedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">月累计：</span>
+                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalReceivedQty }}</span>
                       </div>
                     </div>
@@ -149,27 +149,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">今日：</span>
+                        <span class="detail-label">{{ $t('pages.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalRejectedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">昨日：</span>
+                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalRejectedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">周平均：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgRejectedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">周累计：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalRejectedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">月累计：</span>
+                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalRejectedQty }}</span>
                       </div>
                     </div>
@@ -189,27 +189,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">今日：</span>
+                        <span class="detail-label">{{ $t('pages.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalReceivedFailedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">昨日：</span>
+                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalReceivedFailedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">周平均：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgReceivedFailedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">周累计：</span>
+                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalReceivedFailedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">月累计：</span>
+                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalReceivedFailedQty }}</span>
                       </div>
                     </div>
@@ -301,10 +301,10 @@
         <el-form ref="queryFormRef" :model="userSettingsForm" :inline="true" label-width="auto">
           <el-row :gutter="20">
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="数据刷新" prop="freshScadaData">
+              <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
                 <el-input-number v-model="userSettingsForm.freshScadaData" :min="5" :step="1">
                   <template #suffix>
-                    <span>秒</span>
+                    <span>{{ $t('pages.sec') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
@@ -314,14 +314,15 @@
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">取消</el-button>
-        <el-button type="primary" @click="saveSettings">保存</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="PackingScada" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import * as echarts from 'echarts';
 import { useRequest } from 'vue-request';
 import moment from 'moment';
@@ -391,7 +392,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning('浏览器不支持全屏');
+    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

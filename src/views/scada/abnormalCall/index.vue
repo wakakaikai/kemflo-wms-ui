@@ -100,7 +100,7 @@
               <el-form-item label="展示行数" prop="showOperationLine">
                 <el-input-number v-model="userSettingsForm.showOperationLine" :min="1" :max="100" :step="1">
                   <template #suffix>
-                    <span>行</span>
+                    <span>{{ $t('pages.rows') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
@@ -116,12 +116,12 @@
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="开始时间" prop="startTime">
+              <el-form-item :label="$t('fields.startTime')" prop="startTime">
                 <el-date-picker
                   v-model="userSettingsForm.startTime"
                   type="datetime"
                   value-format="YYYY-MM-DD HH:mm:ss"
-                  placeholder="请选择开始时间"
+                  :placeholder="$t('common.choose', { field: $t('fields.startTime') })"
                   clearable
                   :disabled-date="disabledFutureDate"
                   :shortcuts="dateShortcuts"
@@ -129,12 +129,12 @@
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="结束时间" prop="endTime">
+              <el-form-item :label="$t('fields.endTime')" prop="endTime">
                 <el-date-picker
                   v-model="userSettingsForm.endTime"
                   type="datetime"
                   value-format="YYYY-MM-DD HH:mm:ss"
-                  placeholder="请选择结束时间"
+                  :placeholder="$t('common.choose', { field: $t('fields.endTime') })"
                   clearable
                   :disabled-date="disabledFutureDate"
                   :shortcuts="dateShortcuts"
@@ -146,8 +146,8 @@
             <el-col :sm="24" :md="24" :lg="24">
               <el-form-item label="自动轮播" prop="autoPlayCarousel">
                 <el-radio-group v-model="userSettingsForm.autoPlayCarousel">
-                  <el-radio value="1" border>是</el-radio>
-                  <el-radio value="0" border>否</el-radio>
+                  <el-radio value="1" border>{{ $t('pages.yes') }}</el-radio>
+                  <el-radio value="0" border>{{ $t('pages.no') }}</el-radio>
                 </el-radio-group>
               </el-form-item>
             </el-col>
@@ -155,16 +155,16 @@
               <el-form-item label="轮播间隔" prop="autoPlayInterval">
                 <el-input-number v-model="userSettingsForm.autoPlayInterval" :min="1" :max="100" :step="1">
                   <template #suffix>
-                    <span>秒</span>
+                    <span>{{ $t('pages.sec') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="数据刷新" prop="freshScadaData">
+              <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
                 <el-input-number v-model="userSettingsForm.freshScadaData" :min="1" :step="1">
                   <template #suffix>
-                    <span>秒</span>
+                    <span>{{ $t('pages.sec') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
@@ -174,14 +174,15 @@
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">取消</el-button>
-        <el-button type="primary" @click="saveSettings">保存</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, onMounted, onUnmounted } from 'vue';
 import { ElMessage } from 'element-plus';
 import { queryAbnormalCallScada } from '@/api/mes/message';
@@ -533,7 +534,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning('浏览器不支持全屏');
+    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

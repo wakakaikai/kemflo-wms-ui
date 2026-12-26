@@ -10,7 +10,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[40px]">
                     <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon>
-                    工序:
+                    {{ $t('pages.operation') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
@@ -25,7 +25,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center">
                     <el-icon class="mr-1.5 text-blue-500"><Cpu /></el-icon>
-                    资源:
+                    {{ $t('pages.resource') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
@@ -49,7 +49,7 @@
       <div class="weight-toolbar mb-3">
         <div class="weight-toolbar-row">
           <el-form @submit.prevent class="barcode-scan-form">
-            <el-form-item label="条码" label-width="80px" class="barcode-form-item">
+            <el-form-item :label="$t('fields.barcode')" label-width="80px" class="barcode-form-item">
               <el-input ref="sfcInputRef" v-model="sfcInput" placeholder="请扫描或输入产品条码后回车" clearable class="barcode-input-sn" @keydown.tab.prevent="handleSfcEnter" @keydown.enter.prevent="handleSfcEnter" />
             </el-form-item>
           </el-form>
@@ -61,7 +61,7 @@
             </span>
           </button>
           <div class="weight-toolbar-actions">
-            <el-button type="warning" plain size="small" @click="clearFormData">清空</el-button>
+            <el-button type="warning" plain size="small" @click="clearFormData">{{ $t('fields.clear') }}</el-button>
             <label class="mode-chip" :class="{ 'is-on': scanBeforeWeight }">
               <el-checkbox v-model="scanBeforeWeight" />
               <span class="mode-chip-flow">
@@ -69,7 +69,7 @@
                 <span>扫码</span>
                 <span class="mode-chip-arrow">→</span>
                 <span class="mode-chip-n">2</span>
-                <span>称重</span>
+                <span>{{ $t('pages.weighing') }}</span>
               </span>
             </label>
           </div>
@@ -93,59 +93,59 @@
       <el-form ref="queryFormRef" :model="formData" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="6" :md="8" :sm="24">
-            <el-form-item label="工单号" prop="shopOrder">
-              <el-button class="dashed-blue-btn w-[100%]" title="点击复制" @click="copyText(formData.shopOrder)">
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.shopOrder)">
                 {{ formData.shopOrder || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="6" :md="8" :sm="24">
-            <el-form-item label="产品编码" prop="item">
-              <el-button class="dashed-blue-btn w-[100%]" title="点击复制" @click="copyText(formData.item)">
+            <el-form-item :label="$t('pages.productCode')" prop="item">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.item)">
                 {{ formData.item || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item label="产品描述" prop="itemDesc">
-              <el-button class="dashed-blue-btn w-[100%] text-ellipsis" title="点击复制" @click="copyText(formData.itemDesc)">
+            <el-form-item :label="$t('fields.productDescription')" prop="itemDesc">
+              <el-button class="dashed-blue-btn w-[100%] text-ellipsis" :title="$t('pages.clickToCopy')" @click="copyText(formData.itemDesc)">
                 {{ formData.itemDesc || '' }}
               </el-button>
             </el-form-item>
           </el-col>
 
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item label="条码" prop="sfc">
-              <el-button class="dashed-blue-btn w-[100%]" title="点击复制" @click="copyText(formData.sfc)">
+            <el-form-item :label="$t('fields.barcode')" prop="sfc">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.sfc)">
                 {{ formData.sfc || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
             <el-form-item label="收集组" prop="dcGroup">
-              <el-button class="dashed-blue-btn w-[100%]" title="点击复制" @click="copyText(formData.dcGroup)">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.dcGroup)">
                 {{ formData.dcGroup || '' }}
               </el-button>
             </el-form-item>
           </el-col>
 
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item label="重量" prop="actualWeight">
-              <el-button class="dashed-blue-btn w-[100%]" title="点击复制" @click="copyText(formData.actualWeight)">
+            <el-form-item :label="$t('pages.weight')" prop="actualWeight">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.actualWeight)">
                 <span class="font-semibold">{{ formData.actualWeight || '' }}</span>
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item label="下限" prop="lowLimit">
-              <el-button class="dashed-blue-btn w-[100%]" title="点击复制" @click="copyText(formData.lowLimit)">
+            <el-form-item :label="$t('pages.lowerLimit')" prop="lowLimit">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.lowLimit)">
                 {{ formatNumber(formData.lowLimit) }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item label="上限" prop="hightLimit">
-              <el-button class="dashed-blue-btn w-[100%]" title="点击复制" @click="copyText(formData.hightLimit)">
+            <el-form-item :label="$t('pages.upperLimit')" prop="hightLimit">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.hightLimit)">
                 {{ formatNumber(formData.hightLimit) }}
               </el-button>
             </el-form-item>
@@ -163,13 +163,13 @@
               <span class="summary-title">最新称重结果</span>
               <span class="summary-time">{{ latestHistoryRow.timestamp }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">条码</span>
-              <span class="hero-sfc" title="点击复制" @click="copyText(latestHistoryRow.sfc)">{{ latestHistoryRow.sfc }}</span>
+              <span class="summary-inline-label">{{ $t('fields.barcode') }}</span>
+              <span class="hero-sfc" :title="$t('pages.clickToCopy')" @click="copyText(latestHistoryRow.sfc)">{{ latestHistoryRow.sfc }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">重量</span>
+              <span class="summary-inline-label">{{ $t('pages.weight') }}</span>
               <span class="hero-weight">{{ latestHistoryRow.actualWeight }}</span>
               <span class="summary-meta">
-                下限 <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> 上限 <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
+                {{ $t('pages.lowerLimit') }} <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> {{ $t('pages.upperLimit') }} <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
               </span>
               <el-tag class="summary-result-tag" size="small" :type="latestHistoryRow.result === 'PASS' ? 'success' : latestHistoryRow.result === 'FAIL' ? 'danger' : 'warning'">
                 {{ latestHistoryRow.result === 'PASS' ? '成功' : latestHistoryRow.result === 'FAIL' ? '失败' : latestHistoryRow.result }}
@@ -187,23 +187,23 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">历史数据</span>
-            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} 条）</span>
+            <span class="history-header-title">{{ $t('pageLabels.historicalData') }}</span>
+            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} {{ $t('pages.recordsLabel') }}</span>
           </div>
-          <el-button type="info" size="small" @click.stop="clearHistoryData">清空历史</el-button>
+          <el-button type="info" size="small" @click.stop="clearHistoryData">{{ $t('pages.clearHistory') }}</el-button>
         </div>
       </template>
 
       <div v-show="historyExpanded" class="history-card-body">
         <el-table :data="paginatedHistoryData" style="width: 100%" size="small" max-height="300" border>
-          <el-table-column prop="timestamp" label="时间" min-width="160" />
-          <el-table-column prop="sfc" label="条码" min-width="140" />
-          <el-table-column prop="item" label="产品编码" min-width="120" />
-          <el-table-column prop="itemDesc" label="物料描述" min-width="150" />
-          <el-table-column prop="actualWeight" label="重量" min-width="90" />
-          <el-table-column prop="lowLimit" label="下限" min-width="80" />
-          <el-table-column prop="hightLimit" label="上限" min-width="80" />
-          <el-table-column label="结果" min-width="80">
+          <el-table-column prop="timestamp" :label="$t('fields.time')" min-width="160" />
+          <el-table-column prop="sfc" :label="$t('fields.barcode')" min-width="140" />
+          <el-table-column prop="item" :label="$t('pages.productCode')" min-width="120" />
+          <el-table-column prop="itemDesc" :label="$t('fields.materialDescription')" min-width="150" />
+          <el-table-column prop="actualWeight" :label="$t('pages.weight')" min-width="90" />
+          <el-table-column prop="lowLimit" :label="$t('pages.lowerLimit')" min-width="80" />
+          <el-table-column prop="hightLimit" :label="$t('pages.upperLimit')" min-width="80" />
+          <el-table-column :label="$t('pages.result')" min-width="80">
             <template #default="scope">
               <el-tag :type="scope.row.result === 'PASS' ? 'success' : scope.row.result === 'FAIL' ? 'danger' : 'warning'">
                 {{ scope.row.result === 'PASS' ? '成功' : scope.row.result === 'FAIL' ? '失败' : scope.row.result }}

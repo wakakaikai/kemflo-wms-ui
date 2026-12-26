@@ -1,36 +1,36 @@
 <template>
   <el-dialog title="容器入库" v-model="visible" width="500px" append-to-body @closed="handleClosed">
     <el-form ref="formRef" :model="form" :rules="rules" label-width="auto">
-      <el-form-item label="物料编码" prop="itemCode">
+      <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
         <el-select v-model="form.itemCode" placeholder="请选择容器物料" filterable clearable style="width: 100%">
           <el-option v-for="dict in containerMaterialCodeDict" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
-      <el-form-item label="数量" prop="quantity">
-        <el-input-number v-model="form.quantity" placeholder="请输入数量" :precision="3" style="width: 100%" />
+      <el-form-item :label="$t('fields.quantity')" prop="quantity">
+        <el-input-number v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" :precision="3" style="width: 100%" />
       </el-form-item>
-      <el-form-item label="库位编码" prop="locationCode">
-        <HistoryInput v-model="form.locationCode" :config="locationCodeConfig" placeholder="请输入库位编码">
+      <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
+        <HistoryInput v-model="form.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })">
           <template #append>
             <el-button icon="Search" @click="showStorageLocationDialog()" />
           </template>
         </HistoryInput>
       </el-form-item>
-      <el-form-item label="供应商" prop="businessCode">
-        <HistoryInput v-model="form.businessCode" :config="supplierCodeConfig" placeholder="请输入供应商代码">
+      <el-form-item :label="$t('fields.supplier')" prop="businessCode">
+        <HistoryInput v-model="form.businessCode" :config="supplierCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })">
           <template #append>
             <el-button icon="Search" @click="showSupplierDialog()" />
           </template>
         </HistoryInput>
       </el-form-item>
-      <el-form-item label="备注" prop="remark">
-        <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+      <el-form-item :label="$t('common.remark')" prop="remark">
+        <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
     <StorageLocationDialog ref="storageLocationDialogRef" @storage-location-select-call-back="storageLocationSelectCallBack" />
@@ -39,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { containerInbound } from '@/api/wms/inventoryDetail';
 import { InventoryDetailForm } from '@/api/wms/inventoryDetail/types';
 import HistoryInput from '@/components/HistoryInput/index.vue';
@@ -85,10 +86,10 @@ const form = reactive<InventoryDetailForm>({
 });
 
 const rules = {
-  itemCode: [{ required: true, message: '物料编码不能为空', trigger: 'blur' }],
-  quantity: [{ required: true, message: '数量不能为空', trigger: 'blur' }],
-  locationCode: [{ required: true, message: '库位编码不能为空', trigger: 'blur' }],
-  businessCode: [{ required: true, message: '供应商编码不能为空', trigger: 'blur' }]
+  itemCode: [{ required: true, message: requiredFieldMessage('materialCode'), trigger: 'blur' }],
+  quantity: [{ required: true, message: requiredFieldMessage('quantity'), trigger: 'blur' }],
+  locationCode: [{ required: true, message: requiredFieldMessage('locationCode'), trigger: 'blur' }],
+  businessCode: [{ required: true, message: requiredFieldMessage('supplierCodeField'), trigger: 'blur' }]
 };
 
 const locationCodeConfig: HistoryConfig = {
@@ -175,7 +176,7 @@ const submitForm = () => {
         } as InventoryDetailForm).finally(() => {
           buttonLoading.value = false;
         });
-        proxy?.$modal.msgSuccess('容器入库成功');
+        proxy?.$modal.msgSuccess(translateMessage('feedback.containerReceived'));
         visible.value = false;
         emit('success');
       } catch {

@@ -4,13 +4,13 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" inline label-width="auto">
-            <el-form-item label="检验单号" prop="inspectionNumber">
-              <el-input v-model="queryParams.inspectionNumber" clearable placeholder="请输入检验单号" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.inspectionOrderNumber')" prop="inspectionNumber">
+              <el-input v-model="queryParams.inspectionNumber" clearable :placeholder="$t('common.enter', { field: $t('fields.inspectionOrderNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料编码" prop="materialNumber">
-              <el-input v-model="queryParams.materialNumber" clearable placeholder="请输入物料编码" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialCode')" prop="materialNumber">
+              <el-input v-model="queryParams.materialNumber" clearable :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="供应商" prop="supplierName">
+            <el-form-item :label="$t('fields.supplier')" prop="supplierName">
               <el-input v-model="queryParams.supplierName" clearable placeholder="名称或关键字" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="IQC结果" prop="iqcResult">
@@ -19,14 +19,14 @@
             <el-form-item label="检验时间">
               <el-date-picker v-model="inspectionTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" start-placeholder="开始" end-placeholder="结束" />
             </el-form-item>
-            <el-form-item label="推送状态" prop="pushStatus">
-              <el-select v-model="queryParams.pushStatus" clearable placeholder="全部" style="width: 130px">
+            <el-form-item :label="$t('pages.pushStatus')" prop="pushStatus">
+              <el-select v-model="queryParams.pushStatus" clearable :placeholder="$t('fields.all')" style="width: 130px">
                 <el-option v-for="item in pushStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">查询</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -41,31 +41,31 @@
       </template>
 
       <el-table v-loading="loading" :data="documentList" border stripe>
-        <el-table-column label="检验单号" prop="inspectionNumber" fixed="left" min-width="155" show-overflow-tooltip>
+        <el-table-column :label="$t('fields.inspectionOrderNumber')" prop="inspectionNumber" fixed="left" min-width="155" show-overflow-tooltip>
           <template #default="{ row }">
             <el-button v-hasPermi="['qms:iqcDocument:query']" link type="primary" @click="handleDetail(row)">
               {{ display(row.inspectionNumber) }}
             </el-button>
           </template>
         </el-table-column>
-        <el-table-column label="物料编码" prop="materialNumber" min-width="130" show-overflow-tooltip />
-        <el-table-column label="物料名称" prop="materialName" min-width="160" show-overflow-tooltip />
-        <el-table-column label="供应商" prop="supplierName" min-width="150" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.materialCode')" prop="materialNumber" min-width="130" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.materialName')" prop="materialName" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.supplier')" prop="supplierName" min-width="150" show-overflow-tooltip />
         <el-table-column label="来料数量" prop="incomingQty" min-width="100" align="right" />
         <el-table-column label="检验时间" prop="inspectionTime" min-width="170" />
         <el-table-column label="IQC判定" prop="iqcResult" min-width="100" show-overflow-tooltip />
-        <el-table-column label="抽样数量" prop="sampleQty" min-width="100" align="right" />
-        <el-table-column label="系统工厂" prop="factoryName" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.sampleQuantity')" prop="sampleQty" min-width="100" align="right" />
+        <el-table-column :label="$t('pageLabels.systemPlant')" prop="factoryName" min-width="140" show-overflow-tooltip />
         <el-table-column label="OEM工厂" prop="oemFactoryName" min-width="150" show-overflow-tooltip />
         <el-table-column label="来源唯一键" prop="sourceUniqueKey" min-width="140" show-overflow-tooltip />
-        <el-table-column label="推送状态" prop="pushStatus" min-width="100" align="center">
+        <el-table-column :label="$t('pages.pushStatus')" prop="pushStatus" min-width="100" align="center">
           <template #default="{ row }">
             <el-tag :type="pushStatusMeta(row.pushStatus).type">{{ pushStatusMeta(row.pushStatus).label }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" fixed="right" width="90" align="center">
+        <el-table-column :label="$t('common.operations')" fixed="right" width="90" align="center">
           <template #default="{ row }">
-            <el-button v-hasPermi="['qms:iqcDocument:query']" link type="primary" @click="handleDetail(row)">详情</el-button>
+            <el-button v-hasPermi="['qms:iqcDocument:query']" link type="primary" @click="handleDetail(row)">{{ $t('fields.details') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -77,21 +77,21 @@
       <div v-loading="detailLoading" class="detail-content">
         <template v-if="detail.id">
           <section class="detail-section">
-            <div class="section-title">基本信息</div>
+            <div class="section-title">{{ $t('pages.basicInformation') }}</div>
             <el-descriptions :column="3" border>
-              <el-descriptions-item label="检验单号">{{ display(detail.inspectionNumber) }}</el-descriptions-item>
-              <el-descriptions-item label="供应商编码">{{ display(detail.supplierCode) }}</el-descriptions-item>
-              <el-descriptions-item label="供应商名称">{{ display(detail.supplierName) }}</el-descriptions-item>
-              <el-descriptions-item label="物料编码">{{ display(detail.materialNumber) }}</el-descriptions-item>
-              <el-descriptions-item label="物料名称" :span="2">{{ display(detail.materialName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('fields.inspectionOrderNumber')">{{ display(detail.inspectionNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('fields.supplierCodeField')">{{ display(detail.supplierCode) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('fields.supplierName')">{{ display(detail.supplierName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('fields.materialCode')">{{ display(detail.materialNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('fields.materialName')" :span="2">{{ display(detail.materialName) }}</el-descriptions-item>
               <el-descriptions-item label="来料数量">{{ display(detail.incomingQty) }}</el-descriptions-item>
               <el-descriptions-item label="检验时间">{{ display(detail.inspectionTime) }}</el-descriptions-item>
               <el-descriptions-item label="IQC判定">{{ display(detail.iqcResult) }}</el-descriptions-item>
               <el-descriptions-item label="免检标识">{{ display(detail.exemptFlag) }}</el-descriptions-item>
-              <el-descriptions-item label="抽样数量">{{ display(detail.sampleQty) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('fields.sampleQuantity')">{{ display(detail.sampleQty) }}</el-descriptions-item>
               <el-descriptions-item label="合格抽样">{{ display(detail.qualifiedSampleQty) }}</el-descriptions-item>
               <el-descriptions-item label="不合格抽样">{{ display(detail.unqualifiedSampleQty) }}</el-descriptions-item>
-              <el-descriptions-item label="系统工厂">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('pageLabels.systemPlant')">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
               <el-descriptions-item label="OEM工厂">{{ joinCodeName(detail.oemFactoryCode, detail.oemFactoryName) }}</el-descriptions-item>
               <el-descriptions-item label="数据来源">{{ display(detail.dataSource) }}</el-descriptions-item>
               <el-descriptions-item label="来源单据号">{{ display(detail.sourceBillNo) }}</el-descriptions-item>
@@ -103,7 +103,7 @@
             <el-tabs v-model="activeTab" class="detail-tabs">
               <el-tab-pane label="检验报告" name="regular">
                 <el-table :data="detail.regularItems || []" border stripe empty-text="暂无定性检验明细">
-                  <el-table-column label="序号" prop="serialNumber" width="70" align="center" />
+                  <el-table-column :label="$t('fields.sequenceNumber')" prop="serialNumber" width="70" align="center" />
                   <el-table-column label="检验项目" prop="inspectionItem" min-width="140" show-overflow-tooltip />
                   <el-table-column label="检验类型" prop="inspectionType" width="110" show-overflow-tooltip />
                   <el-table-column label="检验结果" prop="inspectionResult" width="100" />
@@ -113,11 +113,11 @@
               </el-tab-pane>
               <el-tab-pane label="关键尺寸" name="dim">
                 <el-table :data="detail.dimItems || []" border stripe empty-text="暂无定量检验明细">
-                  <el-table-column label="序号" prop="serialNumber" width="70" align="center" fixed="left" />
+                  <el-table-column :label="$t('fields.sequenceNumber')" prop="serialNumber" width="70" align="center" fixed="left" />
                   <el-table-column label="测量项目" prop="measureItem" min-width="120" show-overflow-tooltip />
                   <el-table-column label="标准值" prop="standardValue" width="100" />
-                  <el-table-column label="上限" prop="upperLimit" width="90" />
-                  <el-table-column label="下限" prop="lowerLimit" width="90" />
+                  <el-table-column :label="$t('pages.upperLimit')" prop="upperLimit" width="90" />
+                  <el-table-column :label="$t('pages.lowerLimit')" prop="lowerLimit" width="90" />
                   <el-table-column label="关键尺寸" prop="criticalFlag" width="90" />
                   <el-table-column v-for="col in measureColumnLabels" :key="col.key" :label="col.label" min-width="100" align="center">
                     <template #default="{ row }">{{ measureCell(row, col.index) }}</template>
@@ -127,7 +127,7 @@
               </el-tab-pane>
               <el-tab-pane label="归档推送" name="push">
                 <el-descriptions :column="2" border>
-                  <el-descriptions-item label="推送状态">
+                  <el-descriptions-item :label="$t('pages.pushStatus')">
                     <el-tag :type="pushStatusMeta(detail.pushStatus).type">{{ pushStatusMeta(detail.pushStatus).label }}</el-tag>
                   </el-descriptions-item>
                   <el-descriptions-item label="推送时间">{{ display(detail.pushTime) }}</el-descriptions-item>

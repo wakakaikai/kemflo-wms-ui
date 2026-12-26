@@ -8,13 +8,13 @@
             <span v-if="route.query.automationName" class="ml-2 text-gray-400">- {{ route.query.automationName }}</span>
           </el-col>
           <el-col :span="12" class="text-right">
-            <el-button icon="Back" @click="goBack">返回</el-button>
+            <el-button icon="Back" @click="goBack">{{ $t('common.back') }}</el-button>
           </el-col>
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="versionList" border>
-        <el-table-column label="版本号" align="center" width="100">
+        <el-table-column :label="$t('fields.versionNumber')" align="center" width="100">
           <template #default="scope">
             <el-button link type="primary" @click="handleViewFlow(scope.row)">v{{ scope.row.version }}</el-button>
           </template>
@@ -31,12 +31,12 @@
           </template>
         </el-table-column>
         <el-table-column label="校验摘要" prop="checksum" min-width="200" show-overflow-tooltip />
-        <el-table-column label="创建时间" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" label="操作" width="320">
+        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="320">
           <template #default="scope">
             <el-button link type="primary" icon="Share" @click="handleViewFlow(scope.row)">查看编排</el-button>
             <el-button link type="primary" icon="View" @click="handleViewRuntime(scope.row)">运行定义</el-button>
@@ -44,8 +44,8 @@
               v-if="scope.row.publishStatus === 'DRAFT'"
               link type="success" icon="Upload"
               @click="handlePublish(scope.row)"
-            >发布</el-button>
-            <el-button link type="primary" icon="Download" @click="handleExport(scope.row)">导出</el-button>
+            >{{ $t('common.publish') }}</el-button>
+            <el-button link type="primary" icon="Download" @click="handleExport(scope.row)">{{ $t('common.export') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -64,7 +64,7 @@
       <el-input v-model="runtimeJsonContent" type="textarea" :rows="20" readonly />
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="viewDialog.visible = false">关 闭</el-button>
+          <el-button @click="viewDialog.visible = false">{{ $t('common.close') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -74,6 +74,7 @@
 </template>
 
 <script setup name="AutomationVersion" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, reactive, ref, toRefs, computed, onMounted } from 'vue';
 import { listVersion, getVersion, getRuntimeJson, publishVersion } from '@/api/automation/version';
 import { AutoVersionQuery, AutoVersionVo } from '@/api/automation/version/types';
@@ -158,7 +159,7 @@ function formatJsonContent(content: unknown): string {
 const handlePublish = async (row: AutoVersionVo) => {
   await proxy?.$modal.confirm('确认发布版本 v' + row.version + '?');
   await publishVersion(row.id);
-  proxy?.$modal.msgSuccess('发布成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.published'));
   await getList();
 };
 
@@ -173,7 +174,7 @@ const handleExport = async (row: AutoVersionVo) => {
   a.download = `version-${row.definitionId}-v${row.version}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  proxy?.$modal.msgSuccess('导出成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.exportSuccessful'));
 };
 
 onMounted(() => {

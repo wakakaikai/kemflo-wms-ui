@@ -8,7 +8,7 @@
           <el-checkbox value="3" name="type">短信</el-checkbox>
         </el-checkbox-group>
       </el-form-item>
-      <el-form-item label="附件" v-if="buttonObj.file">
+      <el-form-item :label="$t('pageLabels.attachments')" v-if="buttonObj.file">
         <fileUpload v-model="form.fileId" :file-type="['png', 'jpg', 'jpeg', 'doc', 'docx', 'xlsx', 'xls', 'ppt', 'txt', 'pdf']" :file-size="20" />
       </el-form-item>
       <el-form-item label="抄送" v-if="buttonObj.copy">
@@ -23,7 +23,7 @@
           <el-input v-if="false" v-model="form.assigneeMap[item.nodeCode]" />
           <el-input placeholder="请选择审批人" readonly v-model="nickName[item.nodeCode]">
             <template v-slot:append>
-              <el-button @click="choosePeople(item)" icon="search">选择</el-button>
+              <el-button @click="choosePeople(item)" icon="search">{{ $t('fields.select') }}</el-button>
             </template>
           </el-input>
         </div>
@@ -34,7 +34,7 @@
     </el-form>
     <template #footer>
       <span class="dialog-footer">
-        <el-button :disabled="buttonDisabled" type="primary" @click="handleCompleteTask"> 提交 </el-button>
+        <el-button :disabled="buttonDisabled" type="primary" @click="handleCompleteTask"> {{ $t('common.submit') }}</el-button>
         <el-button v-if="task.flowStatus === 'waiting' && buttonObj.trust" :disabled="buttonDisabled" type="primary" @click="openDelegateTask">
           委托
         </el-button>
@@ -68,7 +68,7 @@
         <el-button v-if="task.flowStatus === 'waiting' && buttonObj.back" :disabled="buttonDisabled" type="danger" @click="handleBackProcessOpen">
           退回
         </el-button>
-        <el-button :disabled="buttonDisabled" @click="cancel">取消</el-button>
+        <el-button :disabled="buttonDisabled" @click="cancel">{{ $t('common.cancel') }}</el-button>
       </span>
     </template>
     <!-- 抄送 -->
@@ -92,7 +92,7 @@
     <el-dialog v-model="backVisible" draggable title="驳回" width="40%" :close-on-click-modal="false">
       <el-form v-if="task.flowStatus === 'waiting'" v-loading="backLoading" :model="backForm" label-width="120px">
         <el-form-item label="驳回节点">
-          <el-select v-model="backForm.nodeCode" clearable placeholder="请选择" style="width: 300px">
+          <el-select v-model="backForm.nodeCode" clearable :placeholder="$t('common.select')" style="width: 300px">
             <el-option v-for="item in taskNodeList" :key="item.nodeCode" :label="item.nodeName" :value="item.nodeCode" />
           </el-select>
         </el-form-item>
@@ -103,7 +103,7 @@
             <el-checkbox label="3" name="type">短信</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
-        <el-form-item v-if="task.flowStatus === 'waiting'" label="附件">
+        <el-form-item v-if="task.flowStatus === 'waiting'" :label="$t('pageLabels.attachments')">
           <fileUpload
             v-model="backForm.fileId"
             :file-type="['png', 'jpg', 'jpeg', 'doc', 'docx', 'xlsx', 'xls', 'ppt', 'txt', 'pdf']"
@@ -116,8 +116,8 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer" style="float: right; padding-bottom: 20px">
-          <el-button :disabled="backButtonDisabled" type="primary" @click="handleBackProcess">确认</el-button>
-          <el-button :disabled="backButtonDisabled" @click="backVisible = false">取消</el-button>
+          <el-button :disabled="backButtonDisabled" type="primary" @click="handleBackProcess">{{ $t('fields.confirm') }}</el-button>
+          <el-button :disabled="backButtonDisabled" @click="backVisible = false">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -125,11 +125,11 @@
     <el-dialog v-model="deleteSignatureVisible" draggable title="减签人员" width="700px" height="400px" append-to-body :close-on-click-modal="false">
       <div>
         <el-table :data="deleteUserList" border>
-          <el-table-column prop="nodeName" label="任务名称" />
-          <el-table-column prop="nickName" label="办理人" />
-          <el-table-column label="操作" align="center" width="160">
+          <el-table-column prop="nodeName" :label="$t('fields.taskName')" />
+          <el-table-column prop="nickName" :label="$t('pages.assignee')" />
+          <el-table-column :label="$t('common.operations')" align="center" width="160">
             <template #default="scope">
-              <el-button type="danger" size="small" icon="Delete" @click="deleteMultiInstanceUser(scope.row)">删除 </el-button>
+              <el-button type="danger" size="small" icon="Delete" @click="deleteMultiInstanceUser(scope.row)">{{ $t('common.delete') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -139,6 +139,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref } from 'vue';
 import { ComponentInternalInstance } from 'vue';
 import { ElForm } from 'element-plus';
@@ -305,7 +306,7 @@ const handleCompleteTask = async () => {
       }
     });
     if (verify) {
-      proxy?.$modal.msgWarning('请选择审批人！');
+      proxy?.$modal.msgWarning(translateMessage('feedback.selectAnApprover'));
       return false;
     }
   } else {
@@ -322,14 +323,14 @@ const handleCompleteTask = async () => {
     });
     form.value.flowCopyList = flowCopyList;
   }
-  await proxy?.$modal.confirm('是否确认提交？');
+  await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
   loading.value = true;
   buttonDisabled.value = true;
   try {
     await completeTask(form.value);
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess('操作成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.success'));
   } finally {
     loading.value = false;
     buttonDisabled.value = false;
@@ -352,7 +353,7 @@ const handleBackProcessOpen = async () => {
 /** 驳回流程 */
 const handleBackProcess = async () => {
   backForm.value.taskId = taskId.value;
-  await proxy?.$modal.confirm('是否确认驳回到申请人？');
+  await proxy?.$modal.confirm(translateMessage('feedback.returnToApplicant'));
   loading.value = true;
   backLoading.value = true;
   backButtonDisabled.value = true;
@@ -364,7 +365,7 @@ const handleBackProcess = async () => {
   backLoading.value = false;
   backButtonDisabled.value = false;
   emits('submitCallback');
-  proxy?.$modal.msgSuccess('操作成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.success'));
 };
 //取消
 const cancel = async () => {
@@ -406,7 +407,7 @@ const addMultiInstanceUser = async (data) => {
       message: form.value.message,
       messageType: ['1']
     });
-    await proxy?.$modal.confirm('是否确认提交？');
+    await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
     loading.value = true;
     buttonDisabled.value = true;
     await taskOperation(taskOperationBo, 'addSignature').finally(() => {
@@ -415,14 +416,14 @@ const addMultiInstanceUser = async (data) => {
     });
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess('操作成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.success'));
   } else {
-    proxy?.$modal.msgWarning('请选择用户！');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAUser'));
   }
 };
 //减签
 const deleteMultiInstanceUser = async (row) => {
-  await proxy?.$modal.confirm('是否确认提交？');
+  await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
   loading.value = true;
   buttonDisabled.value = true;
   const taskOperationBo = reactive<TaskOperationBo>({
@@ -437,7 +438,7 @@ const deleteMultiInstanceUser = async (row) => {
   });
   dialog.visible = false;
   emits('submitCallback');
-  proxy?.$modal.msgSuccess('操作成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.success'));
 };
 //打开转办
 const openTransferTask = () => {
@@ -452,7 +453,7 @@ const handleTransferTask = async (data) => {
       message: form.value.message,
       messageType: ['1']
     });
-    await proxy?.$modal.confirm('是否确认提交？');
+    await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
     loading.value = true;
     buttonDisabled.value = true;
     await taskOperation(taskOperationBo, 'transferTask').finally(() => {
@@ -461,9 +462,9 @@ const handleTransferTask = async (data) => {
     });
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess('操作成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.success'));
   } else {
-    proxy?.$modal.msgWarning('请选择用户！');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAUser'));
   }
 };
 
@@ -480,7 +481,7 @@ const handleDelegateTask = async (data) => {
       message: form.value.message,
       messageType: ['1']
     });
-    await proxy?.$modal.confirm('是否确认提交？');
+    await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
     loading.value = true;
     buttonDisabled.value = true;
     await taskOperation(taskOperationBo, 'delegateTask').finally(() => {
@@ -489,9 +490,9 @@ const handleDelegateTask = async (data) => {
     });
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess('操作成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.success'));
   } else {
-    proxy?.$modal.msgWarning('请选择用户！');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAUser'));
   }
 };
 //终止任务
@@ -500,7 +501,7 @@ const handleTerminationTask = async () => {
     taskId: taskId.value,
     comment: form.value.message
   };
-  await proxy?.$modal.confirm('是否确认终止？');
+  await proxy?.$modal.confirm(translateMessage('feedback.confirmTermination'));
   loading.value = true;
   buttonDisabled.value = true;
   await terminationTask(params).finally(() => {
@@ -509,7 +510,7 @@ const handleTerminationTask = async () => {
   });
   dialog.visible = false;
   emits('submitCallback');
-  proxy?.$modal.msgSuccess('操作成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.success'));
 };
 const handleTaskUser = async () => {
   const data = await currentTaskAllUser(taskId.value);
@@ -524,7 +525,7 @@ const handleTaskUser = async () => {
 // 选择人员
 const choosePeople = async (data) => {
   if (!data.permissionFlag) {
-    proxy?.$modal.msgError('没有可选择的人员，请联系管理员！');
+    proxy?.$modal.msgError(translateMessage('feedback.noPeopleAvailableContactYourAdministrator'));
   }
   popUserIds.value = data.permissionFlag;
   nodeCode.value = data.nodeCode;

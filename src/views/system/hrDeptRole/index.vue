@@ -4,24 +4,24 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="组织代码" prop="orgCode">
-              <el-input v-model="queryParams.orgCode" placeholder="请输入组织代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.organizationCode')" prop="orgCode">
+              <el-input v-model="queryParams.orgCode" :placeholder="$t('common.enter', { field: $t('fields.organizationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="部门ID" prop="departmentId">
-              <el-input v-model="queryParams.departmentId" placeholder="请输入部门ID" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.departmentId')" prop="departmentId">
+              <el-input v-model="queryParams.departmentId" :placeholder="$t('common.enter', { field: $t('fields.departmentId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="部门描述" prop="departmentName">
-              <el-input v-model="queryParams.departmentName" placeholder="请输入部门描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.departmentDescription')" prop="departmentName">
+              <el-input v-model="queryParams.departmentName" :placeholder="$t('common.enter', { field: $t('fields.departmentDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="角色ID" prop="roleId">
-              <el-input v-model="queryParams.roleId" placeholder="请输入角色ID" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.roleId')" prop="roleId">
+              <el-input v-model="queryParams.roleId" :placeholder="$t('common.enter', { field: $t('fields.roleId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="部门id" prop="deptId">
-              <el-input v-model="queryParams.deptId" placeholder="请输入部门id" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.departmentIdAlt')" prop="deptId">
+              <el-input v-model="queryParams.deptId" :placeholder="$t('common.enter', { field: $t('fields.departmentIdAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -32,16 +32,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['system:hrDeptRole:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['system:hrDeptRole:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['system:hrDeptRole:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['system:hrDeptRole:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['system:hrDeptRole:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['system:hrDeptRole:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:hrDeptRole:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['system:hrDeptRole:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -49,19 +49,19 @@
 
       <el-table v-loading="loading" :data="hrDeptRoleList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />
-        <el-table-column label="组织代码" align="center" prop="orgCode" />
-        <el-table-column label="部门ID" align="center" prop="departmentId" />
-        <el-table-column label="部门描述" align="center" prop="departmentName" />
-        <el-table-column label="角色ID" align="center" prop="roleId" />
-        <el-table-column label="部门id" align="center" prop="deptId" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.uniqueId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.organizationCode')" align="center" prop="orgCode" />
+        <el-table-column :label="$t('fields.departmentId')" align="center" prop="departmentId" />
+        <el-table-column :label="$t('fields.departmentDescription')" align="center" prop="departmentName" />
+        <el-table-column :label="$t('fields.roleId')" align="center" prop="roleId" />
+        <el-table-column :label="$t('fields.departmentIdAlt')" align="center" prop="deptId" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['system:hrDeptRole:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['system:hrDeptRole:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -71,31 +71,31 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改HR部门角色同步对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="hrDeptRoleFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="组织代码" prop="orgCode">
-          <el-input v-model="form.orgCode" placeholder="请输入组织代码" />
+        <el-form-item :label="$t('fields.organizationCode')" prop="orgCode">
+          <el-input v-model="form.orgCode" :placeholder="$t('common.enter', { field: $t('fields.organizationCode') })" />
         </el-form-item>
-        <el-form-item label="部门ID" prop="departmentId">
-          <el-input v-model="form.departmentId" placeholder="请输入部门ID" />
+        <el-form-item :label="$t('fields.departmentId')" prop="departmentId">
+          <el-input v-model="form.departmentId" :placeholder="$t('common.enter', { field: $t('fields.departmentId') })" />
         </el-form-item>
-        <el-form-item label="部门描述" prop="departmentName">
-          <el-input v-model="form.departmentName" placeholder="请输入部门描述" />
+        <el-form-item :label="$t('fields.departmentDescription')" prop="departmentName">
+          <el-input v-model="form.departmentName" :placeholder="$t('common.enter', { field: $t('fields.departmentDescription') })" />
         </el-form-item>
-        <el-form-item label="角色ID" prop="roleId">
-          <el-input v-model="form.roleId" placeholder="请输入角色ID" />
+        <el-form-item :label="$t('fields.roleId')" prop="roleId">
+          <el-input v-model="form.roleId" :placeholder="$t('common.enter', { field: $t('fields.roleId') })" />
         </el-form-item>
-        <el-form-item label="部门id" prop="deptId">
-          <el-input v-model="form.deptId" placeholder="请输入部门id" />
+        <el-form-item :label="$t('fields.departmentIdAlt')" prop="deptId">
+          <el-input v-model="form.deptId" :placeholder="$t('common.enter', { field: $t('fields.departmentIdAlt') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -103,6 +103,7 @@
 </template>
 
 <script setup name="HrDeptRole" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listHrDeptRole, getHrDeptRole, delHrDeptRole, addHrDeptRole, updateHrDeptRole } from '@/api/system/hrDeptRole';
 import { HrDeptRoleVO, HrDeptRoleQuery, HrDeptRoleForm } from '@/api/system/hrDeptRole/types';
 
@@ -147,13 +148,13 @@ const data = reactive<PageData<HrDeptRoleForm, HrDeptRoleQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    orgCode: [{ required: true, message: '组织代码不能为空', trigger: 'blur' }],
-    departmentId: [{ required: true, message: '部门ID不能为空', trigger: 'blur' }],
-    departmentName: [{ required: true, message: '部门描述不能为空', trigger: 'blur' }],
-    roleId: [{ required: true, message: '角色ID不能为空', trigger: 'blur' }],
-    deptId: [{ required: true, message: '部门id不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    orgCode: [{ required: true, message: requiredFieldMessage('organizationCode'), trigger: 'blur' }],
+    departmentId: [{ required: true, message: requiredFieldMessage('departmentId'), trigger: 'blur' }],
+    departmentName: [{ required: true, message: requiredFieldMessage('departmentDescription'), trigger: 'blur' }],
+    roleId: [{ required: true, message: requiredFieldMessage('roleId'), trigger: 'blur' }],
+    deptId: [{ required: true, message: requiredFieldMessage('departmentIdAlt'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }]
   }
 });
 
@@ -226,7 +227,7 @@ const submitForm = () => {
       } else {
         await addHrDeptRole(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -236,9 +237,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: HrDeptRoleVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除HR部门角色同步编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('hrDepartmentRoleSync', _ids)).finally(() => (loading.value = false));
   await delHrDeptRole(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

@@ -4,7 +4,7 @@
       <el-card ref="reportCardRef" class="attendance-report-card" :class="{ 'is-fullscreen': isFullscreen }" shadow="never">
         <template #header>
           <div class="flex items-center justify-between">
-            <span>HR员工考勤与报工差异报表</span>
+            <span>{{ $t('pages.attendanceVsReportedHours') }}</span>
             <div class="flex items-center gap-2">
               <el-tag type="info">平日=排班-请假+平日加班；假日/节日=假日/节日加班-请假</el-tag>
               <el-button :icon="isFullscreen ? 'Close' : 'FullScreen'" text @click="toggleFullscreen">
@@ -17,9 +17,9 @@
         <!-- 查询区域：支持跨日时间范围和批量工号。 -->
         <el-form ref="queryFormRef" :model="queryParams" :rules="rules" :inline="true" label-width="auto">
           <el-form-item label="考勤日期" prop="dateRange">
-            <el-date-picker v-model="queryParams.dateRange" type="daterange" value-format="YYYY-MM-DD" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" :shortcuts="shortcuts" :append-to="popperAppendTo" clearable />
+            <el-date-picker v-model="queryParams.dateRange" type="daterange" value-format="YYYY-MM-DD" :range-separator="$t('pages.to')" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :shortcuts="shortcuts" :append-to="popperAppendTo" clearable />
           </el-form-item>
-          <el-form-item label="成本中心" prop="costCenterCodes">
+          <el-form-item :label="$t('fields.costCenter')" prop="costCenterCodes">
             <el-select
               v-model="queryParams.costCenterCodes"
               multiple
@@ -29,7 +29,7 @@
               collapse-tags-tooltip
               :max-collapse-tags="1"
               :loading="costCenterLoading"
-              placeholder="请选择成本中心"
+              :placeholder="$t('common.choose', { field: $t('fields.costCenter') })"
               style="width: 280px"
             >
               <el-option
@@ -40,17 +40,17 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item label="工号" prop="employeeIdStr">
-            <el-input v-model="queryParams.employeeIdStr" placeholder="请输入工号" clearable style="width: 220px" @keyup.enter="handleQuery">
+          <el-form-item :label="$t('fields.employeeNumber')" prop="employeeIdStr">
+            <el-input v-model="queryParams.employeeIdStr" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" clearable style="width: 220px" @keyup.enter="handleQuery">
               <template #append>
-                <el-button icon="CopyDocument" title="批量录入工号" @click="batchInputVisible = true" />
+                <el-button icon="CopyDocument" :title="$t('pageLabels.enterMultipleEmployeeIds')" @click="batchInputVisible = true" />
               </template>
             </el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading || chartLoading" @click="handleQuery">查询</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
-            <el-button icon="Download" @click="handleExport">导出</el-button>
+            <el-button type="primary" icon="Search" :loading="loading || chartLoading" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-form-item>
         </el-form>
 
@@ -81,7 +81,7 @@
             <div class="detail-pane">
               <div class="audit-toolbar">
                 <el-radio-group v-model="auditTypeFilter">
-                  <el-radio-button label="all">全部</el-radio-button>
+                  <el-radio-button label="all">{{ $t('fields.all') }}</el-radio-button>
                   <el-radio-button label="shortage">报工不足</el-radio-button>
                   <el-radio-button label="excess">报工超出</el-radio-button>
                   <el-radio-button label="hrWithoutMes">HR有考勤无MES报工</el-radio-button>
@@ -94,24 +94,24 @@
                     <el-option label="中风险" value="medium" />
                     <el-option label="低风险" value="low" />
                   </el-select>
-                  <el-tag type="info">当前 {{ total }} / 全部 {{ auditRows.length }} 条</el-tag>
+                  <el-tag type="info">当前 {{ total }} / 全部 {{ auditRows.length }} {{ $t('pages.records') }}</el-tag>
                 </div>
               </div>
               <el-table v-loading="loading" :data="rows" border fit :height="tableHeight" row-key="rowKey">
-                <el-table-column label="日期" prop="attendanceDate" width="110" fixed />
+                <el-table-column :label="$t('fields.date')" prop="attendanceDate" width="110" fixed />
                 <el-table-column label="星期" prop="weekDay" width="90" />
-                <el-table-column label="工号" prop="employeeId" width="105" fixed />
-                <el-table-column label="姓名" prop="employeeName" width="100" fixed />
+                <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="105" fixed />
+                <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" fixed />
                 <el-table-column label="风险" prop="auditRisk" width="85" fixed>
                   <template #default="scope"><el-tag :type="auditRiskTagType(scope.row.auditRisk)">{{ auditRiskText(scope.row.auditRisk) }}</el-tag></template>
                 </el-table-column>
                 <el-table-column label="稽核问题" prop="auditIssueText" min-width="220" show-overflow-tooltip />
                 <!--                <el-table-column label="公司" prop="corporationName" min-width="180" show-overflow-tooltip />-->
-                <el-table-column label="部门" prop="departmentName" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('fields.department')" prop="departmentName" min-width="150" show-overflow-tooltip />
                 <el-table-column label="职位" prop="jobName" min-width="110" show-overflow-tooltip />
                 <el-table-column label="成本中心编码" prop="costCenterCode" width="130" show-overflow-tooltip />
                 <el-table-column label="成本中心描述" prop="costCenterName" min-width="170" show-overflow-tooltip />
-                <el-table-column label="班次" prop="rankName" min-width="100" />
+                <el-table-column :label="$t('fields.shift')" prop="rankName" min-width="100" />
                 <el-table-column label="班次开始" prop="workBeginTime" width="100" align="center">
                   <template #default="scope">{{ formatShiftTime(scope.row.workBeginTime) }}</template>
                 </el-table-column>
@@ -128,13 +128,11 @@
                 </el-table-column>
                 <el-table-column label="加班(h)" prop="overtimeHours" width="95" align="right">
                   <template #default="scope">
-                    <el-tooltip :content="scope.row.overtimeTypes || '无'" placement="top"
-                      ><span>{{ formatHours(scope.row.overtimeHours) }}</span></el-tooltip
-                    >
+                    <span>{{ formatHours(scope.row.overtimeHours) }}</span>
                   </template>
                 </el-table-column>
-                <el-table-column label="加班类型ID" prop="overtimeTypeIds" width="115" show-overflow-tooltip />
-                <el-table-column label="加班描述" prop="overtimeTypes" width="120" show-overflow-tooltip />
+                <el-table-column label="节假日类型编码" prop="overtimeTypeIds" width="125" show-overflow-tooltip />
+                <el-table-column label="节假日类型描述" prop="overtimeTypes" width="130" show-overflow-tooltip />
                 <el-table-column label="HR应计(h)" prop="attendanceHours" width="110" align="right" />
                 <el-table-column label="MES报工(h)" prop="reportHours" width="115" align="right" />
                 <el-table-column label="HR开始" prop="hrBeginTime" width="165" />
@@ -149,7 +147,7 @@
                     <span :class="differenceClass(scope.row.differenceHours)">{{ signed(scope.row.differenceHours) }}</span>
                   </template>
                 </el-table-column>
-                <el-table-column label="状态" prop="differenceStatus" width="100" fixed="right">
+                <el-table-column :label="$t('common.status')" prop="differenceStatus" width="100" fixed="right">
                   <template #default="scope">
                     <el-tag :type="statusType(scope.row.differenceStatus)">{{ scope.row.differenceStatus }}</el-tag>
                   </template>
@@ -167,7 +165,7 @@
                 </el-radio-group>
                 <div v-if="reportDetailType === 'online'" class="audit-toolbar__summary">
                   <el-radio-group v-model="employeeOnlineTypeFilter">
-                    <el-radio-button label="all">全部</el-radio-button>
+                    <el-radio-button label="all">{{ $t('fields.all') }}</el-radio-button>
                     <el-radio-button label="ZhiJian_001">直接</el-radio-button>
                     <el-radio-button label="ZhiJian_002">间接</el-radio-button>
                     <el-radio-button label="ZhiJian_003">办公室</el-radio-button>
@@ -178,35 +176,35 @@
                 <el-tag v-else type="danger">有效异常 {{ formatHours(effectiveShutdownDuration) }}h</el-tag>
               </div>
               <el-table v-show="reportDetailType === 'online'" v-loading="chartLoading" :data="employeeOnlinePageRows" border fit :height="tableHeight" row-key="rowKey">
-                <el-table-column label="日期" prop="reportDate" width="110" fixed />
-                <el-table-column label="报工ID" prop="reportId" width="150" />
-                <el-table-column label="工作中心" prop="workCenter" width="125" />
-                <el-table-column label="工单号" prop="shopOrder" min-width="150" show-overflow-tooltip />
-                <el-table-column label="备注" prop="employeeTypeName" width="95" />
-                <el-table-column label="工号" prop="employeeId" width="105" fixed />
-                <el-table-column label="姓名" prop="employeeName" width="100" fixed />
-                <el-table-column label="部门" prop="departmentName" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('fields.date')" prop="reportDate" width="110" fixed />
+                <el-table-column :label="$t('fields.productionReportId')" prop="reportId" width="150" />
+                <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="125" />
+                <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('common.remark')" prop="employeeTypeName" width="95" />
+                <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="105" fixed />
+                <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" fixed />
+                <el-table-column :label="$t('fields.department')" prop="departmentName" min-width="150" show-overflow-tooltip />
                 <el-table-column label="员工成本中心编码" prop="costCenterCode" width="145" />
                 <el-table-column label="员工成本中心描述" prop="costCenterName" min-width="180" show-overflow-tooltip />
-                <el-table-column label="上线时间" prop="mesBeginTime" width="165" />
-                <el-table-column label="下线时间" prop="mesEndTime" width="165" />
+                <el-table-column :label="$t('fields.clockInTime')" prop="mesBeginTime" width="165" />
+                <el-table-column :label="$t('fields.clockOutTime')" prop="mesEndTime" width="165" />
                 <el-table-column label="报工工时(h)" prop="reportHours" width="115" align="right">
                   <template #default="scope">{{ formatHours(scope.row.reportHours) }}</template>
                 </el-table-column>
               </el-table>
               <pagination v-show="reportDetailType === 'online' && filteredEmployeeOnlineRows.length > 0" v-model:page="employeeOnlinePageNum" v-model:limit="employeeOnlinePageSize" :total="filteredEmployeeOnlineRows.length" />
               <el-table v-show="reportDetailType === 'abnormal'" v-loading="chartLoading" :data="abnormalTimePageRows" border fit :height="tableHeight" row-key="rowKey">
-                <el-table-column label="日期" prop="reportDate" width="110" fixed />
-                <el-table-column label="报工ID" prop="reportId" width="150" />
-                <el-table-column label="工作中心" prop="workCenter" width="125" />
+                <el-table-column :label="$t('fields.date')" prop="reportDate" width="110" fixed />
+                <el-table-column :label="$t('fields.productionReportId')" prop="reportId" width="150" />
+                <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="125" />
                 <el-table-column label="工单工作中心" prop="shopOrderWorkCenter" width="130" />
                 <el-table-column label="工单成本中心" prop="shopOrderCostCenter" width="130" />
                 <el-table-column label="工单成本中心描述" prop="shopOrderCostCenterName" min-width="170" show-overflow-tooltip />
-                <el-table-column label="负责人" prop="shopOrderManager" width="110" />
-                <el-table-column label="工单号" prop="shopOrder" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('fields.personInCharge')" prop="shopOrderManager" width="110" />
+                <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" min-width="150" show-overflow-tooltip />
                 <el-table-column label="停机开始" prop="shutdownStartTime" width="165" />
                 <el-table-column label="停机结束" prop="shutdownEndTime" width="165" />
-                <el-table-column label="停机原因" prop="shutdownReason" min-width="140">
+                <el-table-column :label="$t('pages.downtimeReason')" prop="shutdownReason" min-width="140">
                   <template #default="scope">{{ scope.row.shutdownReasonName || scope.row.shutdownReason || '未维护原因' }}</template>
                 </el-table-column>
                 <el-table-column label="停机时长(h)" prop="shutdownHours" width="125" align="right" />
@@ -221,12 +219,13 @@
       </el-card>
 
       <!-- 批量工号录入弹窗，支持从Excel或文本中多行粘贴。 -->
-      <BatchInputDialog v-model="batchInputVisible" title="批量录入工号" placeholder="请输入工号，支持多行粘贴" :append-to-body="!isFullscreen" @confirm="handleBatchConfirm" />
+      <BatchInputDialog v-model="batchInputVisible" :title="$t('pageLabels.enterMultipleEmployeeIds')" placeholder="请输入工号，支持多行粘贴" :append-to-body="!isFullscreen" @confirm="handleBatchConfirm" />
     </div>
   </div>
 </template>
 
 <script setup name="MesReportHRDifferenceData" lang="ts">
+import { translateMessage, validationMessage } from '@/utils/i18n';
 import { getMesReportHRDifferenceDataChart, listAttendanceCostCenters } from '@/api/report/mesReportHRDifferenceData';
 import type { AttendanceAbnormalTimeVO, AttendanceCostCenterOption, AttendanceMesEmployeeOnlineVO, AttendanceShopOrderAnalysisVO, MesReportHRDifferenceDataQuery, MesReportHRDifferenceDataVO } from '@/api/report/mesReportHRDifferenceData/types';
 import BatchInputDialog from '@/components/BatchInputDialog/index.vue';
@@ -391,7 +390,7 @@ const queryParams = reactive<MesReportHRDifferenceDataQuery & { dateRange: strin
 
 /** 考勤日期必填校验规则；页面首次进入时保持为空且不执行查询。 */
 const rules = {
-  dateRange: [{ required: true, message: '请选择考勤日期范围', trigger: 'change' }]
+  dateRange: [{ required: true, message: validationMessage('validation.selectAttendanceDates'), trigger: 'change' }]
 };
 
 /** 时间范围快捷选项，与报工成功员工报表保持一致。 */
@@ -523,7 +522,7 @@ const getCostCenters = async () => {
 /** 校验用户是否选择了完整且有效的开始、结束日期。 */
 const validateDate = () => {
   if (queryParams.dateRange?.length === 2 && queryParams.dateRange[1] >= queryParams.dateRange[0]) return true;
-  proxy?.$modal.msgWarning('请选择有效的考勤日期范围');
+  proxy?.$modal.msgWarning(translateMessage('feedback.selectAValidAttendancePeriod'));
   queryFormRef.value?.validateField('dateRange').catch(() => undefined);
   return false;
 };

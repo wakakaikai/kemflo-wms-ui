@@ -1,3 +1,5 @@
+import { watch } from 'vue';
+import { getLanguage } from '@/lang';
 import { to as tos } from 'await-to-js';
 import router from './router';
 import NProgress from 'nprogress';
@@ -16,6 +18,11 @@ const whiteList = ['/login', '/register', '/social-callback', '/register*', '/re
 const isWhiteList = (path: string) => {
   return whiteList.some((pattern) => isPathMatch(pattern, path));
 };
+
+watch(getLanguage, () => {
+  const title = router.currentRoute.value.meta.title;
+  if (title) useSettingsStore().setTitle(translateRouteTitle(String(title)));
+});
 
 router.beforeEach(async (to, from, next) => {
   NProgress.start();

@@ -3,19 +3,19 @@
     <el-form ref="numberFormRef" :model="form" :rules="rules" label-width="130px" class="number-form">
       <el-card shadow="never" class="editor-section base-info-section mb-[10px]">
         <template #header>
-          <span class="section-title">基本信息</span>
+          <span class="section-title">{{ $t('pages.basicInformation') }}</span>
         </template>
         <el-row :gutter="16" class="base-info-grid">
           <el-col :span="24">
-            <el-form-item label="编号类型" prop="nextNumberType">
-              <el-select v-model="form.nextNumberType" placeholder="请选择编号类型" filterable :disabled="isEdit" @change="handleTypeChange">
+            <el-form-item :label="$t('pageLabels.numberType')" prop="nextNumberType">
+              <el-select v-model="form.nextNumberType" :placeholder="$t('common.choose', { field: $t('pageLabels.numberType') })" filterable :disabled="isEdit" @change="handleTypeChange">
                 <el-option v-for="item in nextNumberTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="定义方式" prop="definedBy">
-              <el-select v-model="form.definedBy" placeholder="请选择定义方式" filterable clearable :disabled="definedByDisabled || isEdit" @change="handleDefinedByChange">
+            <el-form-item :label="$t('pageLabels.definitionMethod')" prop="definedBy">
+              <el-select v-model="form.definedBy" :placeholder="$t('common.choose', { field: $t('pageLabels.definitionMethod') })" filterable clearable :disabled="definedByDisabled || isEdit" @change="handleDefinedByChange">
                 <el-option v-for="item in definedByOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
@@ -30,13 +30,13 @@
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item label="版本">
-              <el-input v-model="form.contextRevision" placeholder="版本" disabled />
+            <el-form-item :label="$t('fields.version')">
+              <el-input v-model="form.contextRevision" :placeholder="$t('fields.version')" disabled />
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="form.description" placeholder="请输入描述" clearable />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable />
             </el-form-item>
           </el-col>
           <el-col :span="24">
@@ -45,7 +45,7 @@
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item label="示例">
+            <el-form-item :label="$t('pages.example')">
               <span class="number-sample">{{ sample || '-' }}</span>
             </el-form-item>
           </el-col>
@@ -57,20 +57,20 @@
           <span class="section-title">编码信息</span>
         </template>
         <div class="code-toolbar">
-          <el-button plain icon="Plus" size="small" @click="addRuleLine">新增</el-button>
-          <el-button plain icon="Delete" size="small" :disabled="!selectedRuleRows.length" @click="removeRuleLine">删除</el-button>
+          <el-button plain icon="Plus" size="small" @click="addRuleLine">{{ $t('common.add') }}</el-button>
+          <el-button plain icon="Delete" size="small" :disabled="!selectedRuleRows.length" @click="removeRuleLine">{{ $t('common.delete') }}</el-button>
           <el-button plain icon="Setting" size="small" :disabled="!canEditSequence" @click="openSequenceDialog">序列编辑</el-button>
         </div>
         <el-table :data="ruleLines" border row-key="rowKey" max-height="520" @selection-change="handleRuleSelectionChange">
           <el-table-column type="selection" width="48" align="center" />
-          <el-table-column label="顺序" width="110" align="center">
+          <el-table-column :label="$t('pages.sequence')" width="110" align="center">
             <template #default="{ row }">
               <el-input-number v-model="row.sequence" :min="1" :step="10" controls-position="right" @change="refreshLine(row)" />
             </template>
           </el-table-column>
-          <el-table-column label="类型" min-width="150" align="center">
+          <el-table-column :label="$t('fields.type')" min-width="150" align="center">
             <template #default="{ row }">
-              <el-select v-model="row.partType" placeholder="请选择" @change="handlePartTypeChange(row)">
+              <el-select v-model="row.partType" :placeholder="$t('common.select')" @change="handlePartTypeChange(row)">
                 <el-option v-for="item in partTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </template>
@@ -83,13 +83,13 @@
               <el-select v-else-if="row.partType === 'RANDOM_DIGIT'" v-model="row.variableType" placeholder="请选择随机数类型" filterable @change="refreshLine(row)">
                 <el-option v-for="item in randomTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
-              <el-select v-else-if="row.partType === 'CRYPTIC_VARIABLE'" v-model="row.variableType" placeholder="请选择隐码变量" filterable @change="refreshLine(row)">
+              <el-select v-else-if="row.partType === 'CRYPTIC_VARIABLE'" v-model="row.variableType" :placeholder="$t('common.choose', { field: $t('fields.hiddenCodeVariable') })" filterable @change="refreshLine(row)">
                 <el-option v-for="item in hiddenCodeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
               <span v-else>/</span>
             </template>
           </el-table-column>
-          <el-table-column label="示例" min-width="130" align="center" prop="example1" />
+          <el-table-column :label="$t('pages.example')" min-width="130" align="center" prop="example1" />
           <el-table-column label="固定值/随机数位数" min-width="180" align="center">
             <template #default="{ row }">
               <el-input-number v-if="row.partType === 'RANDOM_DIGIT'" v-model="row.fixedValue" :min="1" :max="64" controls-position="right" @change="refreshLine(row)" />
@@ -110,24 +110,24 @@
     <el-dialog v-model="objectDialog.visible" :title="objectDialog.title" width="920px" append-to-body destroy-on-close>
       <el-form :model="objectQuery" :inline="true">
         <template v-if="form.definedBy === 'ITEM_GROUP'">
-          <el-form-item label="物料组">
-            <el-input v-model="objectQuery.itemGroup" placeholder="请输入物料组" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('fields.materialGroup')">
+            <el-input v-model="objectQuery.itemGroup" :placeholder="$t('common.enter', { field: $t('fields.materialGroup') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
-          <el-form-item label="描述">
-            <el-input v-model="objectQuery.description" placeholder="请输入描述" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('fields.description')">
+            <el-input v-model="objectQuery.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
         </template>
         <template v-else>
-          <el-form-item label="物料">
-            <el-input v-model="objectQuery.item" placeholder="请输入物料" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('fields.material')">
+            <el-input v-model="objectQuery.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
-          <el-form-item label="描述">
-            <el-input v-model="objectQuery.itemDesc" placeholder="请输入描述" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('fields.description')">
+            <el-input v-model="objectQuery.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
         </template>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleObjectQuery">查询</el-button>
-          <el-button icon="Refresh" @click="resetObjectQuery">重置</el-button>
+          <el-button type="primary" icon="Search" @click="handleObjectQuery">{{ $t('fields.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetObjectQuery">{{ $t('common.reset') }}</el-button>
         </el-form-item>
       </el-form>
       <el-table v-loading="objectDialog.loading" :data="objectList" border max-height="430" @row-dblclick="selectObject">
@@ -137,15 +137,15 @@
           </template>
         </el-table-column>
         <template v-if="form.definedBy === 'ITEM_GROUP'">
-          <el-table-column label="物料组" prop="itemGroup" min-width="160" show-overflow-tooltip />
-          <el-table-column label="描述" prop="description" min-width="220" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.materialGroup')" prop="itemGroup" min-width="160" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.description')" prop="description" min-width="220" show-overflow-tooltip />
         </template>
         <template v-else>
-          <el-table-column label="物料" prop="item" min-width="160" show-overflow-tooltip />
-          <el-table-column label="描述" min-width="220" show-overflow-tooltip>
+          <el-table-column :label="$t('fields.material')" prop="item" min-width="160" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.description')" min-width="220" show-overflow-tooltip>
             <template #default="{ row }">{{ row.itemDesc || row.description }}</template>
           </el-table-column>
-          <el-table-column label="版本" prop="revision" width="100" align="center" />
+          <el-table-column :label="$t('fields.version')" prop="revision" width="100" align="center" />
         </template>
       </el-table>
       <pagination v-show="objectTotal > 0" v-model:page="objectQuery.pageNum" v-model:limit="objectQuery.pageSize" :total="objectTotal" @pagination="getObjectList" />
@@ -173,19 +173,20 @@
             <el-option v-for="item in resetRuleOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="示例">
+        <el-form-item :label="$t('pages.example')">
           <el-input :model-value="buildSequenceSample(sequenceForm)" disabled />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="sequenceDialog.visible = false">取消</el-button>
-        <el-button type="primary" @click="saveSequenceDialog">确定</el-button>
+        <el-button @click="sequenceDialog.visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSequenceDialog">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage, translateMessage, validationMessage } from '@/utils/i18n';
 import { listHiddenCode } from '@/api/mes/hiddenCode';
 import { addNumberDetail, getNumberDetail, listNumberItem, listNumberItemGroup, updateNumberDetail } from '@/api/mes/number';
 import { NumberDetailForm, NumberDetailVO, NumberRuleLineVO } from '@/api/mes/number/types';
@@ -343,8 +344,8 @@ const numberFormRef = ref<ElFormInstance>();
 const sequenceFormRef = ref<ElFormInstance>();
 
 const rules = {
-  nextNumberType: [{ required: true, message: '请选择编号类型', trigger: 'change' }],
-  description: [{ required: true, message: '请输入描述', trigger: 'blur' }]
+  nextNumberType: [{ required: true, message: validationMessage('validation.selectNumberingType'), trigger: 'change' }],
+  description: [{ required: true, message: requiredFieldMessage('description', 'enter'), trigger: 'blur' }]
 };
 
 const sequenceDialog = reactive<DialogOption>({
@@ -377,9 +378,9 @@ const sequenceForm = reactive<NumberRuleLineVO>({
 });
 
 const sequenceRules = {
-  sequenceLength: [{ required: true, message: '请输入序列长度', trigger: 'blur' }],
-  minSequence: [{ required: true, message: '请输入最小序列', trigger: 'blur' }],
-  resetRule: [{ required: true, message: '请选择重置规则', trigger: 'change' }]
+  sequenceLength: [{ required: true, message: validationMessage('validation.enterSequenceLength'), trigger: 'blur' }],
+  minSequence: [{ required: true, message: validationMessage('validation.enterMinimumSequence'), trigger: 'blur' }],
+  resetRule: [{ required: true, message: validationMessage('validation.selectResetRule'), trigger: 'change' }]
 };
 
 const commitImmediately = computed({
@@ -429,7 +430,7 @@ const handleObjectQuery = () => {
 
 const openObjectDialog = () => {
   if (!form.value.definedBy) {
-    proxy?.$modal.msgWarning('请先选择定义方式');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectDefinitionMethodFirst'));
     return;
   }
   selectedObjectHandle.value = form.value.contextBo || '';
@@ -475,7 +476,7 @@ const handleObjectClear = () => {
 
 const selectObject = (row: ObjectRow) => {
   if (!row?.handle) {
-    proxy?.$modal.msgWarning('所选数据缺少handle字段');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectedDataMissingHandleField'));
     return;
   }
   const objectCode = getObjectCode(row) || row.handle;
@@ -564,12 +565,12 @@ const submit = () => {
       return;
     }
     if (!ruleLines.value.length) {
-      proxy?.$modal.msgWarning('请至少维护一条编码信息');
+      proxy?.$modal.msgWarning(translateMessage('feedback.configureAtLeastOneNumberingEntry'));
       return;
     }
     const invalidLine = ruleLines.value.find((line) => !line.partType || line.sequence === undefined || line.sequence === null);
     if (invalidLine) {
-      proxy?.$modal.msgWarning('请完善编码信息的顺序和类型');
+      proxy?.$modal.msgWarning(translateMessage('feedback.completeNumberingSequenceAndType'));
       return;
     }
     buttonLoading.value = true;
@@ -587,7 +588,7 @@ const submit = () => {
       } else {
         await addNumberDetail(payload);
       }
-      proxy?.$modal.msgSuccess('保存成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.saved'));
       emit('saved');
     } finally {
       buttonLoading.value = false;

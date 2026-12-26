@@ -4,9 +4,9 @@
       <!-- 物料信息 -->
       <div class="material-info">
         <el-descriptions :column="4" border size="small">
-          <el-descriptions-item label="物料编码">{{ materialCode }}</el-descriptions-item>
-          <el-descriptions-item label="物料描述">{{ materialDesc || '-' }}</el-descriptions-item>
-          <el-descriptions-item label="需求数量">
+          <el-descriptions-item :label="$t('fields.materialCode')">{{ materialCode }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('fields.materialDescription')">{{ materialDesc || '-' }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('fields.requiredQuantity')">
             <span class="demand-qty">{{ formatQty(issueQty) }} {{ unit }}</span>
           </el-descriptions-item>
           <el-descriptions-item label="可用合计">
@@ -21,11 +21,11 @@
 
       <!-- 工具栏 -->
       <div class="toolbar">
-        <span class="toolbar-title">库存明细</span>
+        <span class="toolbar-title">{{ $t('pages.stockDetails') }}</span>
         <div class="toolbar-actions">
-          <el-button size="small" :loading="loading" @click="loadData">刷新</el-button>
-          <el-tag type="info" size="small">明细 {{ inventoryRows.length }} 条</el-tag>
-          <el-tag v-if="selectedCount" type="primary" size="small">已选 {{ selectedCount }} 项</el-tag>
+          <el-button size="small" :loading="loading" @click="loadData">{{ $t('common.refresh') }}</el-button>
+          <el-tag type="info" size="small">明细 {{ inventoryRows.length }} {{ $t('pages.records') }}</el-tag>
+          <el-tag v-if="selectedCount" type="primary" size="small">{{ $t('pages.selected') }} {{ selectedCount }} 项</el-tag>
           <el-tag type="success" size="small">已分配 {{ formatQty(totalPicked) }} / {{ formatQty(issueQty) }} {{ unit }}</el-tag>
         </div>
       </div>
@@ -33,21 +33,21 @@
       <!-- 库存表格 -->
       <el-table ref="tableRef" :data="inventoryRows" row-key="rowKey" border stripe size="small" max-height="420" @selection-change="onSelectionChange">
         <el-table-column type="selection" width="46" :selectable="isRowSelectable" />
-        <el-table-column v-if="showWarehouseLocation" prop="warehouseCode" label="仓库" min-width="100" show-overflow-tooltip />
-        <el-table-column v-if="showWarehouseLocation" prop="locationCode" label="库位" min-width="120" show-overflow-tooltip />
-        <el-table-column prop="batchCode" label="批次号" min-width="110" show-overflow-tooltip>
+        <el-table-column v-if="showWarehouseLocation" prop="warehouseCode" :label="$t('fields.warehouse')" min-width="100" show-overflow-tooltip />
+        <el-table-column v-if="showWarehouseLocation" prop="locationCode" :label="$t('fields.location')" min-width="120" show-overflow-tooltip />
+        <el-table-column prop="batchCode" :label="$t('fields.batchNumber')" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">{{ row.batchCode || '-' }}</template>
         </el-table-column>
-        <el-table-column v-if="props.autoRecommendFifo" prop="receivedDate" label="接收日期" min-width="155" show-overflow-tooltip>
+        <el-table-column v-if="props.autoRecommendFifo" prop="receivedDate" :label="$t('fields.receiptDate')" min-width="155" show-overflow-tooltip>
           <template #default="{ row }">{{ row.receivedDate || '-' }}</template>
         </el-table-column>
-        <el-table-column label="非限制数量" min-width="110" align="right">
+        <el-table-column :label="$t('fields.unrestrictedQuantity')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(row.availableQuantity) }}</template>
         </el-table-column>
-        <el-table-column label="质检数量" min-width="110" align="right">
+        <el-table-column :label="$t('fields.inspectionQuantity')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(row.inspectionQty) }}</template>
         </el-table-column>
-        <el-table-column label="冻结数量" min-width="110" align="right">
+        <el-table-column :label="$t('fields.blockedQuantity')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(row.blockedQty) }}</template>
         </el-table-column>
         <el-table-column label="可用数量" min-width="110" align="right">
@@ -59,15 +59,15 @@
             <span v-else class="text-muted">-</span>
           </template>
         </el-table-column>
-        <el-table-column label="特殊库存" min-width="90" align="center">
+        <el-table-column :label="$t('fields.specialStock')" min-width="90" align="center">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="!generalOnly" prop="businessCode" label="业务伙伴" min-width="120">
+        <el-table-column v-if="!generalOnly" prop="businessCode" :label="$t('fields.businessPartner')" min-width="120">
           <template #default="{ row }">{{ row.businessCode || '-' }}</template>
         </el-table-column>
-        <el-table-column v-if="!generalOnly" prop="businessName" label="业务伙伴名称" min-width="150">
+        <el-table-column v-if="!generalOnly" prop="businessName" :label="$t('fields.businessPartnerName')" min-width="150">
           <template #default="{ row }">{{ row.businessName || '-' }}</template>
         </el-table-column>
       </el-table>
@@ -76,10 +76,10 @@
     <template #footer>
       <div class="dialog-footer">
         <span class="selection-summary">
-          已选 {{ selectedCount }} 项，已分配 {{ formatQty(totalPicked) }} / 需求 {{ formatQty(issueQty) }} {{ unit }}
+          {{ $t('pages.selected') }} {{ selectedCount }} 项，已分配 {{ formatQty(totalPicked) }} / 需求 {{ formatQty(issueQty) }} {{ unit }}
           <span v-if="shortageQty > 0" class="shortage-hint">（缺口 {{ formatQty(shortageQty) }} {{ unit }}）</span>
         </span>
-        <el-button @click="handleClose">取消</el-button>
+        <el-button @click="handleClose">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" :disabled="!canConfirm" @click="handleConfirm">确认选择</el-button>
       </div>
     </template>
@@ -87,6 +87,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, computed, watch, nextTick, getCurrentInstance, toRefs } from 'vue';
 import { ElMessage } from 'element-plus';
 import type { TableInstance } from 'element-plus';
@@ -368,7 +369,7 @@ const loadData = async () => {
   if (!props.materialCode) return;
   const specialInventoryFlag = resolveQuerySpecialInventoryFlag();
   if (!specialInventoryFlag) {
-    ElMessage.warning('调用页面未指定库存类型，无法查询库存');
+    ElMessage.warning(translateMessage('feedback.cannotQueryStockWithoutAStockTypeFrom'));
     inventoryRows.value = [];
     return;
   }
@@ -428,7 +429,7 @@ const loadData = async () => {
       .sort(props.autoRecommendFifo ? compareByReceivedDate : () => 0);
     await applyFifoRecommendation();
   } catch (error) {
-    ElMessage.error('查询库存失败');
+    ElMessage.error(translateMessage('feedback.stockQueryFailed'));
     inventoryRows.value = [];
   } finally {
     loading.value = false;
@@ -454,11 +455,11 @@ watch(visible, (val) => {
 const handleConfirm = () => {
   const picked = selectedRows.value.map((r) => ({ ...r }));
   if (!picked.length) {
-    ElMessage.warning('请至少选择一条库存明细并填写本次数量');
+    ElMessage.warning(translateMessage('feedback.selectAtLeastOneStockLineAndEnter'));
     return;
   }
   if (hasDemandCap.value && totalPicked.value > demandQty.value) {
-    ElMessage.warning('本次发料合计不能超过待发/需求数量');
+    ElMessage.warning(translateMessage('feedback.totalIssueExceedsPendingOrRequiredQuantity'));
     return;
   }
   emit('confirm', { locations: picked });

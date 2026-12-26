@@ -76,6 +76,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, onMounted, onUnmounted } from 'vue';
 import { ElMessage } from 'element-plus';
 
@@ -179,7 +180,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning('浏览器不支持全屏');
+    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

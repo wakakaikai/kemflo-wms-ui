@@ -1,8 +1,8 @@
 <template>
   <div v-loading="loading" class="number-edit-page">
     <div class="number-edit-page__actions">
-      <el-button @click="goBack">返回</el-button>
-      <el-button type="primary" :loading="editorRef?.buttonLoading" @click="handleSave">保存</el-button>
+      <el-button @click="goBack">{{ $t('common.back') }}</el-button>
+      <el-button type="primary" :loading="editorRef?.buttonLoading" @click="handleSave">{{ $t('common.save') }}</el-button>
     </div>
     <NumberRuleEditor ref="editorRef" :id="id" @loaded="loading = false" @saved="goBack" />
   </div>

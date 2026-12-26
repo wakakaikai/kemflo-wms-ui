@@ -4,22 +4,22 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover" class="container-difference-header-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="物料编码" prop="itemCodeStr">
-              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" placeholder="请输入物料编码" @keyup.enter="handleQuery">
+            <el-form-item :label="$t('fields.materialCode')" prop="itemCodeStr">
+              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery">
                 <template #append>
-                  <el-button icon="CopyDocument" @click="openBatchInputDialog" title="批量录入物料编码" />
+                  <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('pages.enterMultipleMaterialCodes')" />
                 </template>
               </HistoryInput>
             </el-form-item>
-            <el-form-item label="仓库编码" prop="warehouseCode">
-              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" placeholder="请输入仓库编码" @save="handleQuery" @select="handleQuery" />
+            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
+              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" @save="handleQuery" @select="handleQuery" />
             </el-form-item>
-            <el-form-item label="移动时间" prop="dateTimeRange">
-              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
+            <el-form-item :label="$t('fields.movementTime')" prop="dateTimeRange">
+              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -30,20 +30,20 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:containerDiff:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:containerDiff:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="containerDiffList" style="width: 100%" border>
-        <el-table-column label="物料编码" align="left" prop="itemCode" min-width="120" />
-        <el-table-column label="物料名称" align="left" prop="itemName" min-width="180" show-overflow-tooltip />
-        <el-table-column label="仓库编码" align="center" prop="warehouseCode" min-width="100" />
+        <el-table-column :label="$t('fields.materialCode')" align="left" prop="itemCode" min-width="120" />
+        <el-table-column :label="$t('fields.materialName')" align="left" prop="itemName" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" min-width="100" />
         <el-table-column label="目标编码" align="center" prop="businessCode" min-width="100" />
         <el-table-column label="目标名称" align="center" prop="businessName" min-width="100" />
-        <el-table-column label="入库数量" align="right" prop="inboundQuantity" min-width="100" />
-        <el-table-column label="出库数量" align="right" prop="outboundQuantity" min-width="100" />
+        <el-table-column :label="$t('fields.inboundQuantity')" align="right" prop="inboundQuantity" min-width="100" />
+        <el-table-column :label="$t('fields.outboundQuantity')" align="right" prop="outboundQuantity" min-width="100" />
         <el-table-column label="差异数量" align="right" prop="diffQuantity" min-width="100">
           <template #default="scope">
             <span :class="{ 'text-red': scope.row.diffQuantity > 0, 'text-green': scope.row.diffQuantity === 0, 'text-warn': scope.row.diffQuantity < 0 }">
@@ -56,7 +56,7 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" title="批量录入物料编码" placeholder="请输入物料编码，支持多行粘贴" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pages.enterMultipleMaterialCodes')" :placeholder="$t('pages.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
   </div>
 </template>
 

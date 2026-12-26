@@ -10,7 +10,7 @@
         </el-form-item>
         <el-form-item label="打印记录">
           <div>
-            选中的记录数量: <strong>{{ selectedRecords.length }}</strong> 条
+            选中的记录数量: <strong>{{ selectedRecords.length }}</strong> {{ $t('pages.records') }}
           </div>
         </el-form-item>
       </el-form>
@@ -24,40 +24,40 @@
           <div v-if="currentTemplate === 'receiptOrderTemplate'" :class="['production-receipt', getPaperSizeClass(currentTemplate)]" ref="printPreviewContent">
             <div class="receipt-header">
               <div class="company-name-container">
-                <span class="company-name">半成品、成品入库单</span>
+                <span class="company-name">{{ $t('pageLabels.semiFinishedAndFinishedGoodsReceipt') }}</span>
               </div>
             </div>
             <hr class="top-hr" />
             <div class="receipt-body">
               <div class="content-section">
                 <div class="info-row full-row">
-                  <label>工单号码</label>
+                  <label>{{ $t('fields.workOrderNumberField') }}</label>
                   <span class="work-order-content">
                     <span>{{ workOrderInfo.workOrderNo }}</span>
                     <span class="version-text">V{{ workOrderInfo.version }}</span>
                   </span>
                 </div>
                 <div class="info-row full-row">
-                  <label>产品品号</label>
+                  <label>{{ $t('pages.productNumber') }}</label>
                   <span>{{ workOrderInfo.material }}</span>
                 </div>
                 <div class="info-row product-description">
-                  <label>产品描述</label>
+                  <label>{{ $t('fields.productDescription') }}</label>
                   <span>{{ workOrderInfo.materialDesc }}</span>
                 </div>
                 <div class="info-with-qr">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>入库数量</label>
+                      <label>{{ $t('fields.inboundQuantity') }}</label>
                       <span>{{ formattedQty(workOrderInfo.qty) }} {{ workOrderInfo.unit }}</span>
                       <span>{{ workOrderInfo.remark }}</span>
                     </div>
                     <div class="info-row">
-                      <label>生产日期</label>
+                      <label>{{ $t('fields.productionDate') }}</label>
                       <span>{{ workOrderInfo.productDate }}</span>
                     </div>
                     <div class="info-row">
-                      <label>生产线别</label>
+                      <label>{{ $t('pages.productionLine') }}</label>
                       <span>{{ workOrderInfo.productLine }}</span>
                     </div>
                     <div class="info-row">
@@ -85,7 +85,7 @@
           <div v-if="currentTemplate === 'receiptOrderTemplate2'" :class="['size9784-2']" ref="printPreviewContent">
             <div class="receipt-header">
               <div class="company-name-container">
-                <span class="company-name">半成品、成品入库单</span>
+                <span class="company-name">{{ $t('pageLabels.semiFinishedAndFinishedGoodsReceipt') }}</span>
                 <span>第{{ workOrderInfo.sequence }}张/共{{ workOrderInfo.printTotal }}张</span>
               </div>
             </div>
@@ -93,7 +93,7 @@
             <div class="receipt-body">
               <div class="content-section">
                 <div class="info-row">
-                  <label>工单号码</label>
+                  <label>{{ $t('fields.workOrderNumberField') }}</label>
                   <span class="work-order-content">
                     <span class="work-order-main">
                       <span class="work-order-no">{{ workOrderInfo.workOrderNo }}</span>
@@ -105,7 +105,7 @@
                 <div class="info-with-qr">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>客户订单</label>
+                      <label>{{ $t('pageLabels.customerOrder') }}</label>
                       <span class="work-order-content">
                         <span>{{ workOrderInfo.salesOrderNo }}</span>
                       </span>
@@ -117,13 +117,13 @@
                       </span>
                     </div>
                     <div class="info-row">
-                      <label>工单数量</label>
+                      <label>{{ $t('pageLabels.orderQuantity') }}</label>
                       <span class="work-order-content">
                         <span>{{ Number(workOrderInfo.plannedQty) }}&nbsp;{{ workOrderInfo.unit }}</span>
                       </span>
                     </div>
                     <div class="info-row">
-                      <label>产品品号</label>
+                      <label>{{ $t('pages.productNumber') }}</label>
                       <span>{{ workOrderInfo.material }}</span>
                     </div>
                   </div>
@@ -141,7 +141,7 @@
                   </div>
                 </div>
                 <div class="info-row product-description">
-                  <label>产品描述</label>
+                  <label>{{ $t('fields.productDescription') }}</label>
                   <span>{{ workOrderInfo.materialDesc }}</span>
                 </div>
                 <hr class="split-line" />
@@ -152,21 +152,21 @@
                       <span class="span-content-hidden">{{ workOrderInfo.curProcess }}</span>
                     </div>
                     <div class="info-row">
-                      <label>生产线别</label>
+                      <label>{{ $t('pages.productionLine') }}</label>
                       <span>{{ workOrderInfo.productLine }}</span>
                     </div>
                     <div class="info-row">
-                      <label>预计开工</label>
+                      <label>{{ $t('pages.plannedStart') }}</label>
                       <span>{{ parseTime(workOrderInfo.plannedStartDate) }}</span>
                     </div>
                     <div class="info-row">
-                      <label>预计完工</label>
+                      <label>{{ $t('pageLabels.plannedFinish') }}</label>
                       <span>{{ parseTime(workOrderInfo.plannedEndDate) }}</span>
                     </div>
                   </div>
                   <div class="info-column">
                     <div class="info-row">
-                      <label>标准产能</label>
+                      <label>{{ $t('fields.standardCapacity') }}</label>
                       <span class="standard-capacity-main">
                         <span class="standard-capacity">{{ workOrderInfo.standardPersonCapacity ? Number(workOrderInfo.standardPersonCapacity) : '' }}PCS/H</span>
                         <span class="standard-person">{{ workOrderInfo.standardPersonNumber ? Number(workOrderInfo.standardPersonNumber) : '' }}人</span>
@@ -177,11 +177,11 @@
                       <span>{{ workOrderInfo.actualCapacity }}</span>
                     </div>
                     <div class="info-row">
-                      <label>实际开工</label>
+                      <label>{{ $t('pages.actualStart') }}</label>
                       <span>{{ workOrderInfo.actualStartTime }}</span>
                     </div>
                     <div class="info-row">
-                      <label>实际完工</label>
+                      <label>{{ $t('pages.actualFinish') }}</label>
                       <span>{{ workOrderInfo.actualEndTime }}</span>
                     </div>
                   </div>
@@ -194,17 +194,17 @@
                       <span>{{ formatPreviousOrderNo(workOrderInfo.previousOrderNo) }} {{ workOrderInfo.previousWorkCenter }}</span>
                     </div>
                     <div class="info-row">
-                      <label>下一制程</label>
+                      <label>{{ $t('pageLabels.nextProcess') }}</label>
                       <span>{{ formatPreviousOrderNo(workOrderInfo.nextOrderNo) }} {{ workOrderInfo.nextWorkCenter }}</span>
                     </div>
                   </div>
                   <div class="info-column">
                     <div class="info-row">
-                      <label>完工时间</label>
+                      <label>{{ $t('fields.completionTime') }}</label>
                       <span>{{ workOrderInfo.previousEndDate }}</span>
                     </div>
                     <div class="info-row">
-                      <label>预计开工</label>
+                      <label>{{ $t('pages.plannedStart') }}</label>
                       <span>{{ parseTime(workOrderInfo.nextPlannedStartDate) }}</span>
                     </div>
                   </div>
@@ -215,7 +215,7 @@
             <div class="receipt-bottom">
               <div class="bottom-info-row">
                 <div class="bottom-item operator-item">
-                  <span class="bottom-label">操作员</span>
+                  <span class="bottom-label">{{ $t('pageLabels.operatorLabel') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.operator }}</span>
                 </div>
                 <div class="bottom-item inspector-item">
@@ -234,14 +234,14 @@
           <div v-if="currentTemplate === 'receiptOrderTemplate3'" :class="['size9784-3']" ref="printPreviewContent">
             <div class="receipt-header">
               <div class="company-name-container">
-                <span class="company-name">半成品、成品入库单</span>
+                <span class="company-name">{{ $t('pageLabels.semiFinishedAndFinishedGoodsReceipt') }}</span>
               </div>
             </div>
             <hr class="top-hr" />
             <div class="receipt-body">
               <div class="content-section">
                 <div class="info-row full-row">
-                  <label>工单号码</label>
+                  <label>{{ $t('fields.workOrderNumberField') }}</label>
                   <span class="work-order-content">
                     <span>{{ workOrderInfo.workOrderNo }}</span>
                     <span class="version-text">V{{ workOrderInfo.version }}</span>
@@ -250,7 +250,7 @@
                 <div class="info-row-container">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>客户订单</label>
+                      <label>{{ $t('pageLabels.customerOrder') }}</label>
                       <span>{{ workOrderInfo.salesOrderNo }}</span>
                     </div>
                     <div class="info-row">
@@ -258,7 +258,7 @@
                       <span>{{ parseTime(workOrderInfo.soDeliveryDate, '{y}-{m}-{d}') }}</span>
                     </div>
                     <div class="info-row">
-                      <label>产品品号</label>
+                      <label>{{ $t('pages.productNumber') }}</label>
                       <span>{{ workOrderInfo.material }}</span>
                     </div>
                   </div>
@@ -272,26 +272,26 @@
                   </div>
                 </div>
                 <div class="info-row product-description">
-                  <label>产品描述</label>
+                  <label>{{ $t('fields.productDescription') }}</label>
                   <span>{{ workOrderInfo.materialDesc }}</span>
                 </div>
                 <div class="info-row-container">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>工单数量</label>
+                      <label>{{ $t('pageLabels.orderQuantity') }}</label>
                       <span>{{ Number(workOrderInfo.plannedQty) }}&nbsp;{{ workOrderInfo.unit }}</span>
                     </div>
                     <div class="info-row">
-                      <label>入库数量</label>
+                      <label>{{ $t('fields.inboundQuantity') }}</label>
                       <span>{{ workOrderInfo.qty }} {{ inboundUnitDisplay }}</span>
                       <span>{{ workOrderInfo.remark }}</span>
                     </div>
                     <div class="info-row">
-                      <label>生产日期</label>
+                      <label>{{ $t('fields.productionDate') }}</label>
                       <span>{{ workOrderInfo.productDate }}</span>
                     </div>
                     <div class="info-row">
-                      <label>生产线别</label>
+                      <label>{{ $t('pages.productionLine') }}</label>
                       <span>{{ workOrderInfo.productLine }}</span>
                     </div>
                     <div class="info-row">
@@ -311,13 +311,13 @@
                 <div class="info-row-container">
                   <div class="info-column">
                     <div class="info-row">
-                      <label style="font-size: 12px">下一制程</label>
+                      <label style="font-size: 12px">{{ $t('pageLabels.nextProcess') }}</label>
                       <span style="font-size: 12px">{{ formatPreviousOrderNo(workOrderInfo.nextOrderNo) }} {{ workOrderInfo.nextWorkCenter }}</span>
                     </div>
                   </div>
                   <div class="info-column">
                     <div class="info-row">
-                      <label style="font-size: 12px">预计开工</label>
+                      <label style="font-size: 12px">{{ $t('pages.plannedStart') }}</label>
                       <span style="font-size: 12px">{{ parseTime(workOrderInfo.nextPlannedStartDate) }}</span>
                     </div>
                   </div>
@@ -328,7 +328,7 @@
             <div class="receipt-bottom">
               <div class="bottom-info-row">
                 <div class="bottom-item operator-item">
-                  <span class="bottom-label">操作员</span>
+                  <span class="bottom-label">{{ $t('pageLabels.operatorLabel') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.operator }}</span>
                 </div>
                 <div class="bottom-item inspector-item">
@@ -384,7 +384,7 @@
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">取 消</el-button>
+        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
         <el-button :loading="printLoading" type="primary" @click="handleBatchPrint">确定打印</el-button>
       </div>
     </template>
@@ -392,6 +392,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref, watch, nextTick, onMounted } from 'vue';
 import QRCode from 'qrcode';
 import { parseTime } from '@/utils/ruoyi';
@@ -834,14 +835,14 @@ const buildPrintPageStyles = () => {
 
 const handleBatchPrint = async () => {
   if (props.selectedRecords.length === 0) {
-    proxy?.$modal.msgWarning('没有可打印的记录');
+    proxy?.$modal.msgWarning(translateMessage('feedback.noRecordsToPrint'));
     return;
   }
   if (!printPreviewContent.value || printLoading.value) return;
 
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    proxy?.$modal.msgError('打印窗口被拦截，请允许弹窗后重试');
+    proxy?.$modal.msgError(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
   printWindow.document.write('<!doctype html><html><head><title>正在准备打印</title></head><body>正在准备打印数据，请稍候...</body></html>');

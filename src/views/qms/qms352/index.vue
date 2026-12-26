@@ -146,12 +146,12 @@
           <div class="record-section">
             <div class="record-heading">
               <div>
-                <strong>本次上传记录</strong><span>共 {{ attachments.length }} 个附件</span>
+                <strong>本次上传记录</strong><span>{{ $t('pages.total') }} {{ attachments.length }} 个附件</span>
               </div>
               <span class="record-hint">附件 ID 可直接复制</span>
             </div>
             <el-table :data="attachments" class="attachment-table" empty-text="暂无上传记录" row-key="uid">
-              <el-table-column label="文件" prop="fileName" min-width="220">
+              <el-table-column :label="$t('fields.file')" prop="fileName" min-width="220">
                 <template #default="scope">
                   <div class="file-cell">
                     <QmsFileTypeIcon class="file-icon" :file-name="scope.row.fileName" /><span
@@ -167,7 +167,7 @@
                 >
               </el-table-column>
               <el-table-column label="上传时间" prop="uploadTime" width="190" />
-              <el-table-column label="操作" width="120" align="center">
+              <el-table-column :label="$t('common.operations')" width="120" align="center">
                 <template #default="scope">
                   <el-button link type="primary" icon="CopyDocument" :disabled="!scope.row.attachmentId" @click="copyId(scope.row.attachmentId)">复制 ID</el-button>
                 </template>
@@ -181,6 +181,7 @@
 </template>
 
 <script setup name="Qms352Upload" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { UploadFile, UploadRawFile } from 'element-plus';
 import QmsFileTypeIcon from '@/components/QmsFileTypeIcon/index.vue';
 import { globalHeaders } from '@/utils/request';
@@ -217,7 +218,7 @@ const isExcel = (name: string) => /\.xlsx?$/i.test(name);
 
 const beforeDataUpload = (file: UploadRawFile) => {
   if (!isExcel(file.name)) {
-    proxy?.$modal.msgError('业务数据只能上传 Excel');
+    proxy?.$modal.msgError(translateMessage('feedback.onlyExcelFilesAreAcceptedForBusinessData'));
     return false;
   }
   return true;
@@ -297,11 +298,11 @@ const submitData = () => {
 
 const beforeAttachmentUpload = (file: UploadRawFile) => {
   if (isExcel(file.name)) {
-    proxy?.$modal.msgError('Excel 业务数据请使用「Excel数据导入」，附件管理不接收表格');
+    proxy?.$modal.msgError(translateMessage('feedback.useExcelImportForSpreadsheetsAttachmentsDoNot'));
     return false;
   }
   if (!/^[A-Za-z0-9_-]+$/.test(fileModule.value || '')) {
-    proxy?.$modal.msgError('文件模块只允许英文字母、数字、下划线和横杠');
+    proxy?.$modal.msgError(translateMessage('feedback.fileModuleAllowsOnlyEnglishLettersDigitsUnderscores'));
     return false;
   }
   return true;
@@ -347,7 +348,7 @@ const extractAttachmentId = (data: unknown) => {
 
 const copyId = async (id: string) => {
   await navigator.clipboard.writeText(id);
-  proxy?.$modal.msgSuccess('已复制附件ID');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.attachmentIdCopied'));
 };
 </script>
 

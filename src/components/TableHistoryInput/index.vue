@@ -69,8 +69,8 @@
       </template>
 
       <div v-if="filteredHistory.length > 0" class="history-footer">
-        <span class="history-count"> 共 {{ filteredHistory.length }} 条 </span>
-        <el-button text size="small" @click="clearAll"> 清空历史 </el-button>
+        <span class="history-count"> {{ $t('pages.total') }} {{ filteredHistory.length }} {{ $t('pages.records') }} </span>
+        <el-button text size="small" @click="clearAll"> {{ $t('pages.clearHistory') }} </el-button>
       </div>
     </div>
   </div>

@@ -6,7 +6,7 @@
     <div class="card-top">
       <div class="card-header-row">
         <div class="card-header-main">
-          <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">紧急</el-tag>
+          <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag>
           <span class="work-order-no" :title="row.workOrderNo">{{ row.workOrderNo || '-' }}</span>
         </div>
         <div class="card-header-tags">
@@ -34,12 +34,12 @@
       </div>
       <div v-if="showTargetLocation || materialUserLabel !== '-'" class="location-node location-node--target location-node--combined">
         <div v-if="materialUserLabel !== '-'" class="location-node-inline location-node-inline--user">
-          <span class="location-node-label">需求人</span>
+          <span class="location-node-label">{{ $t('pageLabels.requester') }}</span>
           <span class="location-node-code" :title="materialUserLabel">{{ materialUserLabel }}</span>
         </div>
         <div v-if="materialUserLabel !== '-' && showTargetLocation" class="location-node-split" aria-hidden="true" />
         <div v-if="showTargetLocation" class="location-node-inline location-node-inline--target">
-          <span class="location-node-label">目标库位</span>
+          <span class="location-node-label">{{ $t('fields.destinationLocation') }}</span>
           <span class="location-node-code" :title="targetLocationTitle">{{ targetLocationCode }}</span>
         </div>
       </div>
@@ -56,15 +56,15 @@
         <span class="metric-value">{{ row.reserveItemNo || '-' }}</span>
       </div>
       <div class="metric-item">
-        <span class="metric-label">批次</span>
+        <span class="metric-label">{{ $t('entity.batch') }}</span>
         <span class="metric-value">{{ row.batchCode || '-' }}</span>
       </div>
       <div class="metric-item highlight primary">
-        <span class="metric-label">待发</span>
+        <span class="metric-label">{{ $t('pages.pendingIssue') }}</span>
         <span class="metric-value">{{ formatQtyWithUnit(row.issueQty, row.inventoryUnit) }}</span>
       </div>
       <div class="metric-item highlight">
-        <span class="metric-label">已发</span>
+        <span class="metric-label">{{ $t('pages.issued') }}</span>
         <span class="metric-value">{{ formatQtyWithUnit(row.issuedQty, row.inventoryUnit) }}</span>
       </div>
       <div class="metric-item highlight success actual-issue">
@@ -93,7 +93,7 @@
             <div class="recommendation-reason-value">{{ userSelectedReason || '-' }}</div>
           </div>
         </el-popover>
-        <el-tag v-else-if="row.recommendationSource == 'SYSTEM_RECOMMENDED'" type="primary" size="small" effect="plain">系统推荐</el-tag>
+        <el-tag v-else-if="row.recommendationSource == 'SYSTEM_RECOMMENDED'" type="primary" size="small" effect="plain">{{ $t('pageLabels.systemRecommendation') }}</el-tag>
         <el-popover v-if="isSpecialInventory" v-model:visible="partnerPopoverVisible" placement="top" :width="280" trigger="hover" :show-arrow="true">
           <template #reference>
             <span class="inventory-flag-trigger" @mouseenter="openPartnerPopover" @mouseleave="closePartnerPopoverLater" @click.stop="togglePartnerPopover">
@@ -103,11 +103,11 @@
           <div class="partner-popover" @mouseenter="openPartnerPopover" @mouseleave="closePartnerPopoverLater">
             <div class="partner-popover-title">特殊库存明细</div>
             <div class="partner-popover-row">
-              <span class="partner-popover-label">业务伙伴</span>
+              <span class="partner-popover-label">{{ $t('fields.businessPartner') }}</span>
               <span class="partner-popover-value" :title="businessPartner.businessCode">{{ businessPartner.businessCode || '-' }}</span>
             </div>
             <div class="partner-popover-row">
-              <span class="partner-popover-label">伙伴名称</span>
+              <span class="partner-popover-label">{{ $t('fields.partnerName') }}</span>
               <span class="partner-popover-value" :title="businessPartner.businessName">{{ businessPartner.businessName || '-' }}</span>
             </div>
           </div>
@@ -117,7 +117,7 @@
     </div>
 
     <div class="card-actions card-actions-main">
-      <el-button color="#626aef" size="small" icon="Printer" @click="$emit('print', row)">打印</el-button>
+      <el-button color="#626aef" size="small" icon="Printer" @click="$emit('print', row)">{{ $t('fields.print') }}</el-button>
       <template v-if="canShowIssue">
         <el-tooltip v-if="!canExecute" content="缺少需求单或库位信息" placement="top">
           <el-button link type="success" size="small" disabled v-hasPermi="['wms:materialIssue:issue']">{{ issueActionLabel }}</el-button>
@@ -126,7 +126,7 @@
       </template>
     </div>
     <div v-if="!canShowIssue && isLineCompleted" class="card-actions card-remark">
-      <span class="remark-label">备注</span>
+      <span class="remark-label">{{ $t('common.remark') }}</span>
       <span class="remark-text" :title="lineRemark">{{ lineRemark || '-' }}</span>
     </div>
   </div>

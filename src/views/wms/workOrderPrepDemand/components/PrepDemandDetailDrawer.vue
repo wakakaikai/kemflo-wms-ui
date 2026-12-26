@@ -8,7 +8,7 @@
               <h3>{{ demand.demandNo }}</h3>
               <dict-tag :options="wms_prepare_demand_type" :value="demand.demandType" />
               <dict-tag :options="wms_prepare_demand_status" :value="demand.demandStatus" />
-              <el-tag v-if="demand.isEmergency" type="danger" size="small" effect="dark">紧急</el-tag>
+              <el-tag v-if="demand.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag>
             </div>
             <p class="hero-meta">
               创建于 {{ demand.createTime || '-' }}
@@ -18,14 +18,14 @@
 
           <div class="hero-kit">
             <el-progress type="circle" :percentage="kitRatePercent" :color="kitRateColor(displayKitRate)" :width="70" />
-            <span class="kit-caption">齐套率</span>
+            <span class="kit-caption">{{ $t('pages.kitCompletionRate') }}</span>
           </div>
         </div>
 
         <el-row :gutter="12" class="kpi-row">
           <el-col :xs="12" :sm="6">
             <div class="kpi-card">
-              <div class="kpi-label">工单数</div>
+              <div class="kpi-label">{{ $t('pageLabels.orderCount') }}</div>
               <div class="kpi-value">{{ demand.workOrderCount ?? 0 }}</div>
             </div>
           </el-col>
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { formatQty, formatQtyWithUnit } from '@/utils/ruoyi';
 import { computed, getCurrentInstance, ref, watch } from 'vue';
 import type { ComponentInternalInstance } from 'vue';
@@ -159,7 +160,7 @@ const loadDetail = async () => {
     const res = await getPrepDemand(props.demandId);
     demand.value = res.data ?? null;
   } catch {
-    ElMessage.error('获取备料需求详情失败');
+    ElMessage.error(translateMessage('feedback.cannotLoadPreparationDemandDetails'));
     demand.value = null;
   } finally {
     loading.value = false;

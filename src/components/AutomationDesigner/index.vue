@@ -30,13 +30,13 @@
               <el-icon><MagicStick /></el-icon>AI编排
             </el-button>
             <el-button size="small" type="primary" @click="handleSave">
-              <el-icon><Check /></el-icon>保存
+              <el-icon><Check /></el-icon>{{ $t('common.save') }}
             </el-button>
             <el-button size="small" @click="handleValidate">
               <el-icon><Select /></el-icon>校验
             </el-button>
             <el-button size="small" type="success" @click="handlePublish">
-              <el-icon><Upload /></el-icon>发布
+              <el-icon><Upload /></el-icon>{{ $t('common.publish') }}
             </el-button>
             <el-button size="small" type="warning" :loading="running" @click="handleRun">
               <el-icon><VideoPlay /></el-icon>执行
@@ -166,7 +166,7 @@
 
     <el-dialog v-model="runDialogVisible" title="执行流程" width="520px" destroy-on-close append-to-body>
       <el-form label-width="90px">
-        <el-form-item label="输入变量">
+        <el-form-item :label="$t('pageLabels.inputVariables')">
           <el-input
             v-model="runVariablesText"
             type="textarea"
@@ -174,18 +174,18 @@
             placeholder='JSON 对象，例如: {"orderId":"SO-1","amount":15000}'
           />
         </el-form-item>
-        <el-form-item v-if="runningInstanceId" label="实例ID">
+        <el-form-item v-if="runningInstanceId" :label="$t('fields.instanceId')">
           <span>{{ runningInstanceId }}</span>
           <el-tag class="ml-2" size="small">{{ runningInstanceStatus }}</el-tag>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="runDialogVisible = false">关闭</el-button>
+        <el-button @click="runDialogVisible = false">{{ $t('common.close') }}</el-button>
         <el-button type="primary" :loading="running" @click="confirmRun">开始执行</el-button>
       </template>
     </el-dialog>
 
-    <el-dialog v-model="aiComposeDialogVisible" title="AI流程编排" width="640px" destroy-on-close append-to-body>
+    <el-dialog v-model="aiComposeDialogVisible" :title="$t('common.aiWorkflow')" width="640px" destroy-on-close append-to-body>
       <div class="ai-compose">
         <div class="ai-template-row">
           <button
@@ -208,7 +208,7 @@
         />
       </div>
       <template #footer>
-        <el-button @click="aiComposeDialogVisible = false">取消</el-button>
+        <el-button @click="aiComposeDialogVisible = false">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" :loading="aiComposing" @click="handleAiCompose">生成草稿</el-button>
       </template>
     </el-dialog>
@@ -216,6 +216,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, onMounted, onUnmounted, nextTick, watch, computed } from 'vue';
 import { Graph, Node, Edge, MiniMap } from '@antv/x6';
 import {
@@ -443,8 +444,8 @@ onMounted(async () => {
       const current = nd.label || '';
       try {
         const { value } = await ElMessageBox.prompt('请输入节点名称', '修改名称', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
+          confirmButtonText: translateMessage('common.confirm'),
+          cancelButtonText: translateMessage('common.cancel'),
           inputValue: current,
           inputValidator: (v) => (!!v?.trim() ? true : '名称不能为空'),
         });
@@ -748,7 +749,7 @@ async function handleSave() {
   if (!graph) return;
   const id = resolveDefinitionId();
   if (!id) {
-    ElMessage.warning('请先保存流程基本配置');
+    ElMessage.warning(translateMessage('feedback.saveBasicWorkflowSettingsFirst'));
     return;
   }
   const designData = exportDesignJson(graph);
@@ -759,7 +760,7 @@ async function handleSave() {
     setDirty(false);
     emit('saved', designData);
     addLog('success', '设计已保存');
-    ElMessage.success('设计已保存');
+    ElMessage.success(translateMessage('feedback.designSaved'));
   } catch {
     addLog('error', '设计保存失败');
   }
@@ -780,7 +781,7 @@ async function handleValidate(): Promise<FlowDesignIssue[]> {
   }
   if (!id) {
     addLog('success', '前端校验通过（未绑定定义，跳过后端校验）');
-    ElMessage.success('校验通过');
+    ElMessage.success(translateMessage('feedback.validationPassed'));
     return issues;
   }
   try {
@@ -809,7 +810,7 @@ async function handleValidate(): Promise<FlowDesignIssue[]> {
       description: msg,
     });
     emit('issues', issues);
-    ElMessage.warning('校验失败，请查看日志');
+    ElMessage.warning(translateMessage('feedback.validationFailedSeeLogs'));
   }
   return issues;
 }
@@ -824,16 +825,16 @@ async function reloadDesign() {
 async function handlePublish() {
   const id = resolveDefinitionId();
   if (!id) {
-    ElMessage.warning('请先保存流程定义');
+    ElMessage.warning(translateMessage('feedback.saveWorkflowDefinitionFirst'));
     return;
   }
   if (!graph) return;
   try {
     const issues = await handleValidate();
     if (issues.some((issue) => issue.level === 'error')) return;
-    await ElMessageBox.confirm('发布后将生成可执行版本，确定继续吗？', '发布流程', {
-      confirmButtonText: '发布',
-      cancelButtonText: '取消',
+    await ElMessageBox.confirm(translateMessage('feedback.publishingCreatesAnExecutableVersionContinue'), translateMessage('common.publishFlow'), {
+      confirmButtonText: translateMessage('common.publish'),
+      cancelButtonText: translateMessage('common.cancel'),
       type: 'warning',
     });
     const designData = exportDesignJson(graph);
@@ -843,7 +844,7 @@ async function handlePublish() {
     graph.cleanHistory();
     setDirty(false);
     addLog('success', '流程已发布（已生成 LiteFlow EL）');
-    ElMessage.success('发布成功');
+    ElMessage.success(translateMessage('feedback.published'));
     emit('published');
   } catch (e: any) {
     if (e === 'cancel' || e === 'close') return;
@@ -854,7 +855,7 @@ async function handlePublish() {
 function handleRun() {
   const id = resolveDefinitionId();
   if (!id) {
-    ElMessage.warning('请先保存流程定义');
+    ElMessage.warning(translateMessage('feedback.saveWorkflowDefinitionFirst'));
     return;
   }
   runDialogVisible.value = true;
@@ -1007,14 +1008,14 @@ async function handleAiCompose() {
   if (!graph) return;
   const prompt = aiComposePrompt.value.trim();
   if (!prompt) {
-    ElMessage.warning('请输入编排需求');
+    ElMessage.warning(translateMessage('feedback.describeWorkflowRequirements'));
     return;
   }
   if (graph.getCells().length > 0) {
     try {
-      await ElMessageBox.confirm('生成草稿会替换当前画布内容，是否继续？', 'AI流程编排', {
-        confirmButtonText: '继续',
-        cancelButtonText: '取消',
+      await ElMessageBox.confirm(translateMessage('feedback.generatingADraftReplacesTheCurrentCanvasContinue'), translateMessage('common.aiWorkflow'), {
+        confirmButtonText: translateMessage('common.continueAction'),
+        cancelButtonText: translateMessage('common.cancel'),
         type: 'warning',
       });
     } catch {
@@ -1057,7 +1058,7 @@ async function handleAiCompose() {
     showEmptyHint.value = false;
     aiComposeDialogVisible.value = false;
     addLog('success', `AI流程草稿已生成：${steps.length} 个节点`);
-    ElMessage.success('AI流程草稿已生成');
+    ElMessage.success(translateMessage('feedback.aiWorkflowDraftGenerated'));
   } finally {
     aiComposing.value = false;
   }
@@ -1070,7 +1071,7 @@ async function confirmRun() {
   try {
     variables = runVariablesText.value?.trim() ? JSON.parse(runVariablesText.value) : {};
   } catch {
-    ElMessage.error('输入变量必须是合法 JSON 对象');
+    ElMessage.error(translateMessage('feedback.inputVariablesMustFormAValidJsonObject'));
     return;
   }
   running.value = true;
@@ -1089,11 +1090,11 @@ async function confirmRun() {
     runningInstanceId.value = instanceId;
     runningInstanceStatus.value = 'RUNNING';
     addLog('success', `已启动实例 ${instanceId}`);
-    ElMessage.success('已启动执行');
+    ElMessage.success(translateMessage('feedback.executionStarted'));
     startPoll(instanceId);
   } catch (e: any) {
     addLog('error', e?.message || e?.msg || '执行失败');
-    ElMessage.error('执行失败');
+    ElMessage.error(translateMessage('feedback.executionFailed'));
   } finally {
     running.value = false;
   }

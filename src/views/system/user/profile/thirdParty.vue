@@ -1,7 +1,7 @@
 <template>
   <div>
     <el-table :data="auths" border style="width: 100%; height: 100%; font-size: 14px">
-      <el-table-column label="序号" width="50" type="index" />
+      <el-table-column :label="$t('fields.sequenceNumber')" width="50" type="index" />
       <el-table-column label="绑定账号平台" width="140" align="center" prop="source" show-overflow-tooltip />
       <el-table-column label="头像" width="120" align="center" prop="avatar">
         <template #default="scope">
@@ -10,9 +10,9 @@
       </el-table-column>
       <el-table-column label="系统账号" width="180" align="center" prop="userName" :show-overflow-tooltip="true" />
       <el-table-column label="绑定时间" width="180" align="center" prop="createTime" />
-      <el-table-column label="操作" width="80" align="center" class-name="small-padding fixed-width">
+      <el-table-column :label="$t('common.operations')" width="80" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button size="small" text @click="unlockAuth(scope.row)">解绑</el-button>
+          <el-button size="small" text @click="unlockAuth(scope.row)">{{ $t('pageLabels.unbind') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -56,6 +56,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { authUnlock, authRouterUrl } from '@/api/system/social/auth';
 import { propTypes } from '@/utils/propTypes';
 import { useUserStore } from '@/store/modules/user';
@@ -74,7 +75,7 @@ const unlockAuth = (row: any) => {
     })
     .then((res: any) => {
       if (res.code === 200) {
-        proxy?.$modal.msgSuccess('解绑成功');
+        proxy?.$modal.msgSuccess(translateMessage('feedback.unlinked'));
         proxy?.$tab.refreshPage();
       } else {
         proxy?.$modal.msgError(res.msg);

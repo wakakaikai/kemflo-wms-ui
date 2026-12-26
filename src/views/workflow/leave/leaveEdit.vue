@@ -16,30 +16,30 @@
     </el-card>
     <el-card shadow="never" style="height: 78vh; overflow-y: auto">
       <el-form ref="leaveFormRef" v-loading="loading" :disabled="routeParams.type === 'view'" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="流程定义" v-if="routeParams.type === 'add'">
+        <el-form-item :label="$t('pages.workflowDefinitions')" v-if="routeParams.type === 'add'">
           <el-select v-model="flowCode" placeholder="选择流程定义" style="width: 100%">
             <el-option v-for="item in flowCodeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="请假类型" prop="leaveType">
-          <el-select v-model="form.leaveType" placeholder="请选择请假类型" style="width: 100%">
+        <el-form-item :label="$t('fields.leaveType')" prop="leaveType">
+          <el-select v-model="form.leaveType" :placeholder="$t('common.choose', { field: $t('fields.leaveType') })" style="width: 100%">
             <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="请假时间" required>
+        <el-form-item :label="$t('fields.leaveTime')" required>
           <el-date-picker
             v-model="leaveTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
             range-separator="To"
-            start-placeholder="开始时间"
-            end-placeholder="结束时间"
+            :start-placeholder="$t('fields.startTime')"
+            :end-placeholder="$t('fields.endTime')"
             :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
             @change="changeLeaveTime()"
           />
         </el-form-item>
-        <el-form-item label="请假天数" prop="leaveDays">
-          <el-input v-model="form.leaveDays" disabled type="number" placeholder="请输入请假天数" />
+        <el-form-item :label="$t('fields.leaveDays')" prop="leaveDays">
+          <el-input v-model="form.leaveDays" disabled type="number" :placeholder="$t('common.enter', { field: $t('fields.leaveDays') })" />
         </el-form-item>
         <el-form-item label="请假原因" prop="remark">
           <el-input v-model="form.remark" type="textarea" :rows="3" placeholder="请输入请假原因" />
@@ -54,6 +54,7 @@
 </template>
 
 <script setup name="Leave" lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { addLeave, getLeave, submitAndFlowStart, updateLeave } from '@/api/workflow/leave';
 import { LeaveForm, LeaveQuery, LeaveVO } from '@/api/workflow/leave/types';
 import { startWorkFlow } from '@/api/workflow/task';
@@ -150,10 +151,10 @@ const data = reactive<PageData<LeaveForm, LeaveQuery>>({
     endLeaveDays: undefined
   },
   rules: {
-    id: [{ required: true, message: '主键不能为空', trigger: 'blur' }],
-    leaveType: [{ required: true, message: '请假类型不能为空', trigger: 'blur' }],
-    leaveTime: [{ required: true, message: '请假时间不能为空', trigger: 'blur' }],
-    leaveDays: [{ required: true, message: '请假天数不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('primaryKey'), trigger: 'blur' }],
+    leaveType: [{ required: true, message: requiredFieldMessage('leaveType'), trigger: 'blur' }],
+    leaveTime: [{ required: true, message: requiredFieldMessage('leaveTime'), trigger: 'blur' }],
+    leaveDays: [{ required: true, message: requiredFieldMessage('leaveDays'), trigger: 'blur' }]
   }
 });
 
@@ -190,7 +191,7 @@ const getInfo = () => {
 /** 提交按钮 */
 const submitForm = (status: string, mode: boolean) => {
   if (leaveTime.value.length === 0) {
-    proxy?.$modal.msgError('请假时间不能为空');
+    proxy?.$modal.msgError(translateMessage('feedback.leaveTimeRequired'));
     return;
   }
   try {
@@ -204,7 +205,7 @@ const submitForm = (status: string, mode: boolean) => {
           const res = await submitAndFlowStart(form.value).finally(() => (buttonLoading.value = false));
           form.value = res.data;
           buttonLoading.value = false;
-          proxy?.$modal.msgSuccess('操作成功');
+          proxy?.$modal.msgSuccess(translateMessage('common.success'));
           proxy.$tab.closePage(proxy.$route);
           proxy.$router.go(-1);
         } else {
@@ -217,7 +218,7 @@ const submitForm = (status: string, mode: boolean) => {
           form.value = res.data;
           if (status === 'draft') {
             buttonLoading.value = false;
-            proxy?.$modal.msgSuccess('暂存成功');
+            proxy?.$modal.msgSuccess(translateMessage('feedback.draftSaved'));
             proxy.$tab.closePage(proxy.$route);
             proxy.$router.go(-1);
           } else {

@@ -1,6 +1,6 @@
 <template>
   <el-dropdown trigger="click" placement="bottom-end" popper-class="flow-node-menu-popper" @command="onCommand" @click.stop>
-    <button class="node-menu-btn" title="更多" @click.stop @mousedown.stop>
+    <button class="node-menu-btn" :title="$t('pageLabels.more')" @click.stop @mousedown.stop>
       <el-icon><MoreFilled /></el-icon>
     </button>
     <template #dropdown>
@@ -20,13 +20,13 @@
         <el-dropdown-item v-if="showCopy" command="copy" divided>
           <span class="menu-item-inner">
             <el-icon><CopyDocument /></el-icon>
-            <span>复制</span>
+            <span>{{ $t('fields.copy') }}</span>
           </span>
         </el-dropdown-item>
         <el-dropdown-item v-if="showDelete" command="delete">
           <span class="menu-item-inner danger-text">
             <el-icon><Delete /></el-icon>
-            <span>删除</span>
+            <span>{{ $t('common.delete') }}</span>
           </span>
         </el-dropdown-item>
       </el-dropdown-menu>

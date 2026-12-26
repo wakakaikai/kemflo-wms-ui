@@ -4,51 +4,51 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="产品条码" prop="productSn">
-              <el-input v-model="queryParams.productSn" placeholder="请输入产品条码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.productBarcode')" prop="productSn">
+              <el-input v-model="queryParams.productSn" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料编码" prop="itemCode">
-              <el-input v-model="queryParams.itemCode" placeholder="请输入物料编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
+              <el-input v-model="queryParams.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="批次号" prop="batchNo">
-              <el-input v-model="queryParams.batchNo" placeholder="请输入批次号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.batchNumber')" prop="batchNo">
+              <el-input v-model="queryParams.batchNo" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="库存方向" prop="inventoryDirection">
-              <el-input v-model="queryParams.inventoryDirection" placeholder="请输入库存方向" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.stockDirection')" prop="inventoryDirection">
+              <el-input v-model="queryParams.inventoryDirection" :placeholder="$t('common.enter', { field: $t('fields.stockDirection') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="单据编号" prop="sourceDocCode">
-              <el-input v-model="queryParams.sourceDocCode" placeholder="请输入单据编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.documentNumber')" prop="sourceDocCode">
+              <el-input v-model="queryParams.sourceDocCode" :placeholder="$t('common.enter', { field: $t('fields.documentNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="仓库编码" prop="warehouseCode">
-              <el-input v-model="queryParams.warehouseCode" placeholder="请输入仓库编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
+              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="库区编码" prop="areaCode">
-              <el-input v-model="queryParams.areaCode" placeholder="请输入库区编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.storageAreaCode')" prop="areaCode">
+              <el-input v-model="queryParams.areaCode" :placeholder="$t('common.enter', { field: $t('fields.storageAreaCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="库位编码" prop="locationCode">
-              <el-input v-model="queryParams.locationCode" placeholder="请输入库位编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
+              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="栈板编号" prop="palletCode">
-              <el-input v-model="queryParams.palletCode" placeholder="请输入栈板编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
+              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="特殊库存标识" prop="specialInventoryFlag">
-              <el-input v-model="queryParams.specialInventoryFlag" placeholder="请输入特殊库存标识" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.specialStockIndicator')" prop="specialInventoryFlag">
+              <el-input v-model="queryParams.specialInventoryFlag" :placeholder="$t('common.enter', { field: $t('fields.specialStockIndicator') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="移动时间" prop="moveDate">
-              <el-date-picker clearable v-model="queryParams.moveDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择移动时间" />
+            <el-form-item :label="$t('fields.movementTime')" prop="moveDate">
+              <el-date-picker clearable v-model="queryParams.moveDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.movementTime') })" />
             </el-form-item>
-            <el-form-item label="业务伙伴" prop="businessCode">
-              <el-input v-model="queryParams.businessCode" placeholder="请输入业务伙伴" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
+              <el-input v-model="queryParams.businessCode" :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="SAP凭证年度" prop="sapMaterialDocYear">
-              <el-input v-model="queryParams.sapMaterialDocYear" placeholder="请输入SAP凭证年度" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.sapDocumentYear')" prop="sapMaterialDocYear">
+              <el-input v-model="queryParams.sapMaterialDocYear" :placeholder="$t('common.enter', { field: $t('fields.sapDocumentYear') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="SAP物料凭证号" prop="sapMaterialOrderNo">
-              <el-input v-model="queryParams.sapMaterialOrderNo" placeholder="请输入SAP物料凭证号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.sapMaterialDocumentNumber')" prop="sapMaterialOrderNo">
+              <el-input v-model="queryParams.sapMaterialOrderNo" :placeholder="$t('common.enter', { field: $t('fields.sapMaterialDocumentNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -59,16 +59,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventorySnMovement:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventorySnMovement:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventorySnMovement:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventorySnMovement:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventorySnMovement:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventorySnMovement:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventorySnMovement:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventorySnMovement:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -76,44 +76,44 @@
 
       <el-table v-loading="loading" :data="palletInventorySnMovementList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="移动记录ID" align="center" prop="id" v-if="true" />
-        <el-table-column label="移动类型" align="center" prop="moveType" />
-        <el-table-column label="产品条码" align="center" prop="productSn" />
-        <el-table-column label="物料编码" align="center" prop="itemCode" />
-        <el-table-column label="物料名称" align="center" prop="itemName" show-overflow-tooltip />
-        <el-table-column label="批次号" align="center" prop="batchNo" />
-        <el-table-column label="库存方向" align="center" prop="inventoryDirection" />
-        <el-table-column label="关联的移动ID" align="center" prop="relatedMoveId" />
-        <el-table-column label="数量" align="center" prop="quantity" />
-        <el-table-column label="基本单位" align="center" prop="unit" />
-        <el-table-column label="单据类型" align="center" prop="sourceDocType" />
-        <el-table-column label="单据编号" align="center" prop="sourceDocCode" />
-        <el-table-column label="仓库编码" align="center" prop="warehouseCode" />
-        <el-table-column label="仓库名称" align="center" prop="warehouseName" />
-        <el-table-column label="库区编码" align="center" prop="areaCode" />
-        <el-table-column label="库区名称" align="center" prop="areaName" />
-        <el-table-column label="库位编码" align="center" prop="locationCode" />
-        <el-table-column label="库位名称" align="center" prop="locationName" />
-        <el-table-column label="栈板编号" align="center" prop="palletCode" />
-        <el-table-column label="打包编号" align="center" prop="packingCode" />
-        <el-table-column label="特殊库存标识" align="center" prop="specialInventoryFlag" />
-        <el-table-column label="移动时间" align="center" prop="moveDate" width="180">
+        <el-table-column :label="$t('fields.movementRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.movementType')" align="center" prop="moveType" />
+        <el-table-column :label="$t('fields.productBarcode')" align="center" prop="productSn" />
+        <el-table-column :label="$t('fields.materialCode')" align="center" prop="itemCode" />
+        <el-table-column :label="$t('fields.materialName')" align="center" prop="itemName" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.batchNumber')" align="center" prop="batchNo" />
+        <el-table-column :label="$t('fields.stockDirection')" align="center" prop="inventoryDirection" />
+        <el-table-column :label="$t('fields.relatedMovementId')" align="center" prop="relatedMoveId" />
+        <el-table-column :label="$t('fields.quantity')" align="center" prop="quantity" />
+        <el-table-column :label="$t('fields.baseUnit')" align="center" prop="unit" />
+        <el-table-column :label="$t('fields.documentTypeField')" align="center" prop="sourceDocType" />
+        <el-table-column :label="$t('fields.documentNumber')" align="center" prop="sourceDocCode" />
+        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column :label="$t('fields.warehouseName')" align="center" prop="warehouseName" />
+        <el-table-column :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
+        <el-table-column :label="$t('fields.storageAreaName')" align="center" prop="areaName" />
+        <el-table-column :label="$t('fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column :label="$t('fields.locationName')" align="center" prop="locationName" />
+        <el-table-column :label="$t('fields.palletNumber')" align="center" prop="palletCode" />
+        <el-table-column :label="$t('fields.packingNumber')" align="center" prop="packingCode" />
+        <el-table-column :label="$t('fields.specialStockIndicator')" align="center" prop="specialInventoryFlag" />
+        <el-table-column :label="$t('fields.movementTime')" align="center" prop="moveDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.moveDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="业务伙伴" align="center" prop="businessCode" />
-        <el-table-column label="伙伴名称" align="center" prop="businessName" />
-        <el-table-column label="SAP凭证年度" align="center" prop="sapMaterialDocYear" />
-        <el-table-column label="SAP物料凭证号" align="center" prop="sapMaterialOrderNo" />
-        <el-table-column label="SAP物料文件项次" align="center" prop="sapMaterialItem" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.businessPartner')" align="center" prop="businessCode" />
+        <el-table-column :label="$t('fields.partnerName')" align="center" prop="businessName" />
+        <el-table-column :label="$t('fields.sapDocumentYear')" align="center" prop="sapMaterialDocYear" />
+        <el-table-column :label="$t('fields.sapMaterialDocumentNumber')" align="center" prop="sapMaterialOrderNo" />
+        <el-table-column :label="$t('fields.sapMaterialDocumentItem')" align="center" prop="sapMaterialItem" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:palletInventorySnMovement:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:palletInventorySnMovement:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -123,88 +123,88 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改栈板SN库存移动记录对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="palletInventorySnMovementFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="产品条码" prop="productSn">
-          <el-input v-model="form.productSn" placeholder="请输入产品条码" />
+        <el-form-item :label="$t('fields.productBarcode')" prop="productSn">
+          <el-input v-model="form.productSn" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" />
         </el-form-item>
-        <el-form-item label="物料编码" prop="itemCode">
-          <el-input v-model="form.itemCode" placeholder="请输入物料编码" />
+        <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
+          <el-input v-model="form.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" />
         </el-form-item>
-        <el-form-item label="物料名称" prop="itemName">
-          <el-input v-model="form.itemName" placeholder="请输入物料名称" />
+        <el-form-item :label="$t('fields.materialName')" prop="itemName">
+          <el-input v-model="form.itemName" :placeholder="$t('common.enter', { field: $t('fields.materialName') })" />
         </el-form-item>
-        <el-form-item label="批次号" prop="batchNo">
-          <el-input v-model="form.batchNo" placeholder="请输入批次号" />
+        <el-form-item :label="$t('fields.batchNumber')" prop="batchNo">
+          <el-input v-model="form.batchNo" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" />
         </el-form-item>
-        <el-form-item label="库存方向" prop="inventoryDirection">
-          <el-input v-model="form.inventoryDirection" placeholder="请输入库存方向" />
+        <el-form-item :label="$t('fields.stockDirection')" prop="inventoryDirection">
+          <el-input v-model="form.inventoryDirection" :placeholder="$t('common.enter', { field: $t('fields.stockDirection') })" />
         </el-form-item>
-        <el-form-item label="关联的移动ID" prop="relatedMoveId">
-          <el-input v-model="form.relatedMoveId" placeholder="请输入关联的移动ID" />
+        <el-form-item :label="$t('fields.relatedMovementId')" prop="relatedMoveId">
+          <el-input v-model="form.relatedMoveId" :placeholder="$t('common.enter', { field: $t('fields.relatedMovementId') })" />
         </el-form-item>
-        <el-form-item label="数量" prop="quantity">
-          <el-input v-model="form.quantity" placeholder="请输入数量" />
+        <el-form-item :label="$t('fields.quantity')" prop="quantity">
+          <el-input v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
         </el-form-item>
-        <el-form-item label="基本单位" prop="unit">
-          <el-input v-model="form.unit" placeholder="请输入基本单位" />
+        <el-form-item :label="$t('fields.baseUnit')" prop="unit">
+          <el-input v-model="form.unit" :placeholder="$t('common.enter', { field: $t('fields.baseUnit') })" />
         </el-form-item>
-        <el-form-item label="单据编号" prop="sourceDocCode">
-          <el-input v-model="form.sourceDocCode" placeholder="请输入单据编号" />
+        <el-form-item :label="$t('fields.documentNumber')" prop="sourceDocCode">
+          <el-input v-model="form.sourceDocCode" :placeholder="$t('common.enter', { field: $t('fields.documentNumber') })" />
         </el-form-item>
-        <el-form-item label="仓库编码" prop="warehouseCode">
-          <el-input v-model="form.warehouseCode" placeholder="请输入仓库编码" />
+        <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
+          <el-input v-model="form.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" />
         </el-form-item>
-        <el-form-item label="仓库名称" prop="warehouseName">
-          <el-input v-model="form.warehouseName" placeholder="请输入仓库名称" />
+        <el-form-item :label="$t('fields.warehouseName')" prop="warehouseName">
+          <el-input v-model="form.warehouseName" :placeholder="$t('common.enter', { field: $t('fields.warehouseName') })" />
         </el-form-item>
-        <el-form-item label="库区编码" prop="areaCode">
-          <el-input v-model="form.areaCode" placeholder="请输入库区编码" />
+        <el-form-item :label="$t('fields.storageAreaCode')" prop="areaCode">
+          <el-input v-model="form.areaCode" :placeholder="$t('common.enter', { field: $t('fields.storageAreaCode') })" />
         </el-form-item>
-        <el-form-item label="库区名称" prop="areaName">
-          <el-input v-model="form.areaName" placeholder="请输入库区名称" />
+        <el-form-item :label="$t('fields.storageAreaName')" prop="areaName">
+          <el-input v-model="form.areaName" :placeholder="$t('common.enter', { field: $t('fields.storageAreaName') })" />
         </el-form-item>
-        <el-form-item label="库位编码" prop="locationCode">
-          <el-input v-model="form.locationCode" placeholder="请输入库位编码" />
+        <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
+          <el-input v-model="form.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" />
         </el-form-item>
-        <el-form-item label="库位名称" prop="locationName">
-          <el-input v-model="form.locationName" placeholder="请输入库位名称" />
+        <el-form-item :label="$t('fields.locationName')" prop="locationName">
+          <el-input v-model="form.locationName" :placeholder="$t('common.enter', { field: $t('fields.locationName') })" />
         </el-form-item>
-        <el-form-item label="栈板编号" prop="palletCode">
-          <el-input v-model="form.palletCode" placeholder="请输入栈板编号" />
+        <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
+          <el-input v-model="form.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" />
         </el-form-item>
-        <el-form-item label="打包编号" prop="packingCode">
-          <el-input v-model="form.packingCode" placeholder="请输入打包编号" />
+        <el-form-item :label="$t('fields.packingNumber')" prop="packingCode">
+          <el-input v-model="form.packingCode" :placeholder="$t('common.enter', { field: $t('fields.packingNumber') })" />
         </el-form-item>
-        <el-form-item label="特殊库存标识" prop="specialInventoryFlag">
-          <el-input v-model="form.specialInventoryFlag" placeholder="请输入特殊库存标识" />
+        <el-form-item :label="$t('fields.specialStockIndicator')" prop="specialInventoryFlag">
+          <el-input v-model="form.specialInventoryFlag" :placeholder="$t('common.enter', { field: $t('fields.specialStockIndicator') })" />
         </el-form-item>
-        <el-form-item label="移动时间" prop="moveDate">
-          <el-date-picker clearable v-model="form.moveDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择移动时间"> </el-date-picker>
+        <el-form-item :label="$t('fields.movementTime')" prop="moveDate">
+          <el-date-picker clearable v-model="form.moveDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.movementTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="业务伙伴" prop="businessCode">
-          <el-input v-model="form.businessCode" placeholder="请输入业务伙伴" />
+        <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
+          <el-input v-model="form.businessCode" :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })" />
         </el-form-item>
-        <el-form-item label="伙伴名称" prop="businessName">
-          <el-input v-model="form.businessName" placeholder="请输入伙伴名称" />
+        <el-form-item :label="$t('fields.partnerName')" prop="businessName">
+          <el-input v-model="form.businessName" :placeholder="$t('common.enter', { field: $t('fields.partnerName') })" />
         </el-form-item>
-        <el-form-item label="SAP凭证年度" prop="sapMaterialDocYear">
-          <el-input v-model="form.sapMaterialDocYear" placeholder="请输入SAP凭证年度" />
+        <el-form-item :label="$t('fields.sapDocumentYear')" prop="sapMaterialDocYear">
+          <el-input v-model="form.sapMaterialDocYear" :placeholder="$t('common.enter', { field: $t('fields.sapDocumentYear') })" />
         </el-form-item>
-        <el-form-item label="SAP物料凭证号" prop="sapMaterialOrderNo">
-          <el-input v-model="form.sapMaterialOrderNo" placeholder="请输入SAP物料凭证号" />
+        <el-form-item :label="$t('fields.sapMaterialDocumentNumber')" prop="sapMaterialOrderNo">
+          <el-input v-model="form.sapMaterialOrderNo" :placeholder="$t('common.enter', { field: $t('fields.sapMaterialDocumentNumber') })" />
         </el-form-item>
-        <el-form-item label="SAP物料文件项次" prop="sapMaterialItem">
-          <el-input v-model="form.sapMaterialItem" placeholder="请输入SAP物料文件项次" />
+        <el-form-item :label="$t('fields.sapMaterialDocumentItem')" prop="sapMaterialItem">
+          <el-input v-model="form.sapMaterialItem" :placeholder="$t('common.enter', { field: $t('fields.sapMaterialDocumentItem') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -212,6 +212,7 @@
 </template>
 
 <script setup name="PalletInventorySnMovement" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listPalletInventorySnMovement,
   getPalletInventorySnMovement,
@@ -305,34 +306,34 @@ const data = reactive<PageData<PalletInventorySnMovementForm, PalletInventorySnM
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '移动记录ID不能为空', trigger: 'blur' }],
-    moveType: [{ required: true, message: '移动类型不能为空', trigger: 'change' }],
-    productSn: [{ required: true, message: '产品条码不能为空', trigger: 'blur' }],
-    itemCode: [{ required: true, message: '物料编码不能为空', trigger: 'blur' }],
-    itemName: [{ required: true, message: '物料名称不能为空', trigger: 'blur' }],
-    batchNo: [{ required: true, message: '批次号不能为空', trigger: 'blur' }],
-    inventoryDirection: [{ required: true, message: '库存方向不能为空', trigger: 'blur' }],
-    relatedMoveId: [{ required: true, message: '关联的移动ID不能为空', trigger: 'blur' }],
-    quantity: [{ required: true, message: '数量不能为空', trigger: 'blur' }],
-    unit: [{ required: true, message: '基本单位不能为空', trigger: 'blur' }],
-    sourceDocType: [{ required: true, message: '单据类型不能为空', trigger: 'change' }],
-    sourceDocCode: [{ required: true, message: '单据编号不能为空', trigger: 'blur' }],
-    warehouseCode: [{ required: true, message: '仓库编码不能为空', trigger: 'blur' }],
-    warehouseName: [{ required: true, message: '仓库名称不能为空', trigger: 'blur' }],
-    areaCode: [{ required: true, message: '库区编码不能为空', trigger: 'blur' }],
-    areaName: [{ required: true, message: '库区名称不能为空', trigger: 'blur' }],
-    locationCode: [{ required: true, message: '库位编码不能为空', trigger: 'blur' }],
-    locationName: [{ required: true, message: '库位名称不能为空', trigger: 'blur' }],
-    palletCode: [{ required: true, message: '栈板编号不能为空', trigger: 'blur' }],
-    packingCode: [{ required: true, message: '打包编号不能为空', trigger: 'blur' }],
-    specialInventoryFlag: [{ required: true, message: '特殊库存标识不能为空', trigger: 'blur' }],
-    moveDate: [{ required: true, message: '移动时间不能为空', trigger: 'blur' }],
-    businessCode: [{ required: true, message: '业务伙伴不能为空', trigger: 'blur' }],
-    businessName: [{ required: true, message: '伙伴名称不能为空', trigger: 'blur' }],
-    sapMaterialDocYear: [{ required: true, message: 'SAP凭证年度不能为空', trigger: 'blur' }],
-    sapMaterialOrderNo: [{ required: true, message: 'SAP物料凭证号不能为空', trigger: 'blur' }],
-    sapMaterialItem: [{ required: true, message: 'SAP物料文件项次不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('movementRecordId'), trigger: 'blur' }],
+    moveType: [{ required: true, message: requiredFieldMessage('movementType'), trigger: 'change' }],
+    productSn: [{ required: true, message: requiredFieldMessage('productBarcode'), trigger: 'blur' }],
+    itemCode: [{ required: true, message: requiredFieldMessage('materialCode'), trigger: 'blur' }],
+    itemName: [{ required: true, message: requiredFieldMessage('materialName'), trigger: 'blur' }],
+    batchNo: [{ required: true, message: requiredFieldMessage('batchNumber'), trigger: 'blur' }],
+    inventoryDirection: [{ required: true, message: requiredFieldMessage('stockDirection'), trigger: 'blur' }],
+    relatedMoveId: [{ required: true, message: requiredFieldMessage('relatedMovementId'), trigger: 'blur' }],
+    quantity: [{ required: true, message: requiredFieldMessage('quantity'), trigger: 'blur' }],
+    unit: [{ required: true, message: requiredFieldMessage('baseUnit'), trigger: 'blur' }],
+    sourceDocType: [{ required: true, message: requiredFieldMessage('documentTypeField'), trigger: 'change' }],
+    sourceDocCode: [{ required: true, message: requiredFieldMessage('documentNumber'), trigger: 'blur' }],
+    warehouseCode: [{ required: true, message: requiredFieldMessage('warehouseCode'), trigger: 'blur' }],
+    warehouseName: [{ required: true, message: requiredFieldMessage('warehouseName'), trigger: 'blur' }],
+    areaCode: [{ required: true, message: requiredFieldMessage('storageAreaCode'), trigger: 'blur' }],
+    areaName: [{ required: true, message: requiredFieldMessage('storageAreaName'), trigger: 'blur' }],
+    locationCode: [{ required: true, message: requiredFieldMessage('locationCode'), trigger: 'blur' }],
+    locationName: [{ required: true, message: requiredFieldMessage('locationName'), trigger: 'blur' }],
+    palletCode: [{ required: true, message: requiredFieldMessage('palletNumber'), trigger: 'blur' }],
+    packingCode: [{ required: true, message: requiredFieldMessage('packingNumber'), trigger: 'blur' }],
+    specialInventoryFlag: [{ required: true, message: requiredFieldMessage('specialStockIndicator'), trigger: 'blur' }],
+    moveDate: [{ required: true, message: requiredFieldMessage('movementTime'), trigger: 'blur' }],
+    businessCode: [{ required: true, message: requiredFieldMessage('businessPartner'), trigger: 'blur' }],
+    businessName: [{ required: true, message: requiredFieldMessage('partnerName'), trigger: 'blur' }],
+    sapMaterialDocYear: [{ required: true, message: requiredFieldMessage('sapDocumentYear'), trigger: 'blur' }],
+    sapMaterialOrderNo: [{ required: true, message: requiredFieldMessage('sapMaterialDocumentNumber'), trigger: 'blur' }],
+    sapMaterialItem: [{ required: true, message: requiredFieldMessage('sapMaterialDocumentItem'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }]
   }
 });
 
@@ -408,7 +409,7 @@ const submitForm = () => {
       } else {
         await addPalletInventorySnMovement(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -418,9 +419,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: PalletInventorySnMovementVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除栈板SN库存移动记录编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('palletSnMovement', _ids)).finally(() => (loading.value = false));
   await delPalletInventorySnMovement(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

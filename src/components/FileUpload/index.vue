@@ -37,7 +37,7 @@
           <el-icon><document /></el-icon> {{ getFileName(file.name) }}
         </el-link>
         <div class="ele-upload-list__item-content-action">
-          <el-button type="danger" v-if="!disabled" link @click="handleDelete(index)">删除</el-button>
+          <el-button type="danger" v-if="!disabled" link @click="handleDelete(index)">{{ $t('common.delete') }}</el-button>
         </div>
       </li>
     </transition-group>
@@ -45,6 +45,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { propTypes } from '@/utils/propTypes';
 import { delOss, listByIds } from '@/api/system/oss';
 import { globalHeaders } from '@/utils/request';
@@ -130,7 +131,7 @@ const handleBeforeUpload = (file: any) => {
   }
   // 校检文件名是否包含特殊字符
   if (file.name.includes(',')) {
-    proxy?.$modal.msgError('文件名不正确，不能包含英文逗号!');
+    proxy?.$modal.msgError(translateMessage('feedback.filenameCannotContainCommas'));
     return false;
   }
   // 校检文件大小
@@ -153,7 +154,7 @@ const handleExceed = () => {
 
 // 上传失败
 const handleUploadError = () => {
-  proxy?.$modal.msgError('上传文件失败');
+  proxy?.$modal.msgError(translateMessage('feedback.uploadFailed'));
 };
 
 // 上传成功回调

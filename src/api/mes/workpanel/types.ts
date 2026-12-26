@@ -16,6 +16,7 @@ export interface WorkCenterEmployeeBindingVO {
 }
 
 export interface WorkPanelDataVO {
+  workCenter?: string;
   reportList: ShopOrderReportVO[];
   onlineEmployeeList: WorkCenterEmployeeBindingVO[];
   reportEmployeeList: ShopOrderReportEmployeeVO[];

@@ -42,7 +42,7 @@
               <span class="badge-corner badge-corner-bl" />
               <span class="badge-corner badge-corner-br" />
               <span class="badge-text">
-                共<em class="count-num">{{ openShortageLines.length }}</em> 条
+                {{ $t('pages.total') }}<em class="count-num">{{ openShortageLines.length }}</em> {{ $t('pages.records') }}
               </span>
             </div>
           </template>
@@ -70,7 +70,7 @@
         <ShortagePanel title="库存满足分析">
           <ShortageFulfillmentPanel :summary="fulfillmentSummary" />
         </ShortagePanel>
-        <ShortagePanel title="可用库存" flex class="stock-panel-wrap">
+        <ShortagePanel :title="$t('pageLabels.availableStock')" flex class="stock-panel-wrap">
           <template #title-extra>
             <div class="open-count-badge open-count-badge--stock">
               <span class="badge-corner badge-corner-tl" />
@@ -78,7 +78,7 @@
               <span class="badge-corner badge-corner-bl" />
               <span class="badge-corner badge-corner-br" />
               <span class="badge-text">
-                共<em class="count-num">{{ realtimeStockList.length }}</em> 条
+                {{ $t('pages.total') }}<em class="count-num">{{ realtimeStockList.length }}</em> {{ $t('pages.records') }}
               </span>
             </div>
           </template>
@@ -125,21 +125,22 @@
           <el-col :span="24" v-if="settingsForm.autoRefresh">
             <el-form-item :label="'刷新间隔'">
               <el-input-number v-model="settingsForm.refreshInterval" :min="15" :max="300" :step="5">
-                <template #suffix>秒</template>
+                <template #suffix>{{ $t('pages.sec') }}</template>
               </el-input-number>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
-        <el-button size="large" @click="showSettings = false">取消</el-button>
-        <el-button type="primary" size="large" @click="saveSettings">保存配置</el-button>
+        <el-button size="large" @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" size="large" @click="saveSettings">{{ $t('pages.saveSettings') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, onMounted, onUnmounted, reactive, ref, watch, getCurrentInstance, type ComponentInternalInstance } from 'vue';
 import { dayjs } from 'element-plus';
 import { Clock } from '@element-plus/icons-vue';
@@ -496,7 +497,7 @@ function updateDateTime() {
 
 function toggleFullscreen() {
   if (!document.fullscreenEnabled) {
-    proxy?.$modal?.msgWarning('当前浏览器不支持全屏模式');
+    proxy?.$modal?.msgWarning(translateMessage('feedback.fullScreenUnavailableInThisBrowser'));
     return;
   }
   if (!isFullscreen.value) {
@@ -537,7 +538,7 @@ function syncChromeVisibility() {
 
 function saveSettings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...settingsForm }));
-  proxy?.$modal?.msgSuccess('看板配置保存成功');
+  proxy?.$modal?.msgSuccess(translateMessage('feedback.dashboardConfigurationSaved'));
   showSettings.value = false;
 }
 

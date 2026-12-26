@@ -1,7 +1,10 @@
-export const errorCode: any = {
-  '401': '认证失败，无法访问系统资源',
-  '403': '当前操作没有权限',
-  '404': '访问资源不存在',
-  default: '系统未知错误，请反馈给管理员'
+import i18n from '@/lang';
+
+const statusKeys: Readonly<Partial<Record<number, string>>> = {
+  401: 'request.unauthorized',
+  403: 'request.forbidden',
+  404: 'request.notFound'
 };
-export default errorCode;
+
+export const getApiErrorMessage = (code?: number, message?: string): string =>
+  String(message ?? '').trim() || i18n.global.t((code === undefined ? undefined : statusKeys[code]) ?? 'request.unknown');

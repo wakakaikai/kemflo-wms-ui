@@ -4,30 +4,30 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="隐码变量" prop="hiddenCodeGroup">
+            <el-form-item :label="$t('fields.hiddenCodeVariable')" prop="hiddenCodeGroup">
               <el-input
                 v-model="queryParams.hiddenCodeGroup"
-                placeholder="请输入隐码变量"
+                :placeholder="$t('common.enter', { field: $t('fields.hiddenCodeVariable') })"
                 clearable
                 @keyup.enter="handleQuery"
               />
             </el-form-item>
-            <el-form-item label="描述" prop="description">
-              <el-input v-model="queryParams.description" placeholder="请输入描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.description')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="状态" prop="status">
-              <el-select v-model="queryParams.status" placeholder="请选择状态" clearable style="width: 160px">
+            <el-form-item :label="$t('common.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable style="width: 160px">
                 <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="类型" prop="groupType">
-              <el-select v-model="queryParams.groupType" placeholder="请选择类型" clearable style="width: 160px">
+            <el-form-item :label="$t('fields.type')" prop="groupType">
+              <el-select v-model="queryParams.groupType" :placeholder="$t('common.choose', { field: $t('fields.type') })" clearable style="width: 160px">
                 <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">查询</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -38,7 +38,7 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:hiddenCode:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+            <el-button v-hasPermi="['mes:hiddenCode:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button
@@ -48,7 +48,7 @@
               icon="Edit"
               :disabled="single"
               @click="handleUpdate"
-            >编辑</el-button>
+            >{{ $t('fields.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button
@@ -58,10 +58,10 @@
               icon="Delete"
               :disabled="multiple"
               @click="handleDelete"
-            >删除</el-button>
+            >{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:hiddenCode:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['mes:hiddenCode:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
@@ -69,25 +69,25 @@
 
       <el-table v-loading="loading" :data="hiddenCodeList" border highlight-current-row @selection-change="handleSelectionChange" @row-dblclick="handleRowDblClick">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column label="序号" type="index" width="70" align="center">
+        <el-table-column :label="$t('fields.sequenceNumber')" type="index" width="70" align="center">
           <template #default="scope">
             {{ (queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1 }}
           </template>
         </el-table-column>
-        <el-table-column label="隐码变量" prop="hiddenCodeGroup" min-width="180" align="center" show-overflow-tooltip />
-        <el-table-column label="描述" prop="description" min-width="180" align="center" show-overflow-tooltip />
-        <el-table-column label="状态" prop="status" width="110" align="center">
+        <el-table-column :label="$t('fields.hiddenCodeVariable')" prop="hiddenCodeGroup" min-width="180" align="center" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.description')" prop="description" min-width="180" align="center" show-overflow-tooltip />
+        <el-table-column :label="$t('common.status')" prop="status" width="110" align="center">
           <template #default="scope">
             <el-tag :type="scope.row.status === 'ENABLED' ? 'success' : 'info'">
               {{ getStatusLabel(scope.row.status) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="类型" prop="groupType" width="100" align="center">
+        <el-table-column :label="$t('fields.type')" prop="groupType" width="100" align="center">
           <template #default="scope">{{ getTypeLabel(scope.row.groupType) }}</template>
         </el-table-column>
-        <el-table-column label="创建人" prop="creator" width="110" align="center" show-overflow-tooltip />
-        <el-table-column label="创建时间" prop="createTime" width="165" align="center" />
+        <el-table-column :label="$t('fields.createdByAlt')" prop="creator" width="110" align="center" show-overflow-tooltip />
+        <el-table-column :label="$t('common.createdAt')" prop="createTime" width="165" align="center" />
         <el-table-column label="最终修改人" prop="updater" width="120" align="center" show-overflow-tooltip />
         <el-table-column label="最终修改时间" prop="modifyTime" width="165" align="center" />
       </el-table>
@@ -104,6 +104,7 @@
 </template>
 
 <script setup lang="ts" name="MesHiddenCode">
+import { translateMessage } from '@/utils/i18n';
 import { delHiddenCode, listHiddenCode } from '@/api/mes/hiddenCode';
 import type { HiddenCodeQuery, HiddenCodeVO } from '@/api/mes/hiddenCode/types';
 
@@ -183,7 +184,7 @@ const handleDelete = async (row?: HiddenCodeVO) => {
   const deleteIds = row?.id ? [row.id] : ids.value;
   await proxy?.$modal.confirm(`是否确认删除选中的隐码变量？`);
   await delHiddenCode(deleteIds.join(','));
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

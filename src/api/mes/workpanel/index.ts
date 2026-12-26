@@ -1,20 +1,6 @@
 import request from '@/utils/request';
 import type { AxiosPromise } from 'axios';
-import type {
-  WorkCenterEmployeeBindingVO,
-  WorkPanelCompleteForm,
-  WorkPanelCompletePrepareForm,
-  WorkPanelCompletePrepareVO,
-  WorkPanelDataVO,
-  WorkPanelEmployeeForm,
-  WorkPanelEmployeeFavoriteForm,
-  WorkPanelEmployeeFavoriteVO,
-  WorkPanelEmployeeOnlineStatusVO,
-  WorkPanelProductionShiftVO,
-  WorkPanelRouterStepVO,
-  WorkPanelStartForm,
-  WorkPanelStartTimeLimitVO
-} from '@/api/mes/workpanel/types';
+import type { WorkCenterEmployeeBindingVO, WorkPanelCompleteForm, WorkPanelCompletePrepareForm, WorkPanelCompletePrepareVO, WorkPanelDataVO, WorkPanelEmployeeForm, WorkPanelEmployeeFavoriteForm, WorkPanelEmployeeFavoriteVO, WorkPanelEmployeeOnlineStatusVO, WorkPanelProductionShiftVO, WorkPanelRouterStepVO, WorkPanelStartForm, WorkPanelStartTimeLimitVO } from '@/api/mes/workpanel/types';
 import type { ShopOrderReportVO } from '@/api/mes/shopOrderReport/types';
 
 export const replaceSfcComponent = (data: any) => {
@@ -164,12 +150,7 @@ export const getWorkPanelStartTimeLimit = (): AxiosPromise<WorkPanelStartTimeLim
   });
 };
 
-export const getWorkPanelData = (params: {
-  workCenter?: string;
-  resrce?: string;
-  shopOrder?: string;
-  reportId?: string | number;
-}): AxiosPromise<WorkPanelDataVO> => {
+export const getWorkPanelData = (params: { workCenter?: string; resrce?: string; shopOrder?: string; reportId?: string | number }): AxiosPromise<WorkPanelDataVO> => {
   return request({
     url: '/mes/workpanel/data',
     method: 'get',
@@ -277,6 +258,14 @@ export const employeeOnline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCe
 export const employeeOffline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
     url: '/mes/workpanel/employee/offline',
+    method: 'post',
+    data
+  });
+};
+
+export const employeeCancelOnline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
+  return request({
+    url: '/mes/workpanel/employee/online/cancel',
     method: 'post',
     data
   });

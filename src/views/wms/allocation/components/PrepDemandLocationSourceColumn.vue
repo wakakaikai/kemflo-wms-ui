@@ -10,7 +10,7 @@
           <div class="recommendation-reason-value">{{ resolvePrepRowLocationAdjustRemark(row) || '-' }}</div>
         </div>
       </el-popover>
-      <el-tag v-else-if="isPrepLocationSystemRecommended(resolvePrepLocationRecommendationSource(row))" type="info" size="small">系统推荐</el-tag>
+      <el-tag v-else-if="isPrepLocationSystemRecommended(resolvePrepLocationRecommendationSource(row))" type="info" size="small">{{ $t('pageLabels.systemRecommendation') }}</el-tag>
       <span v-else class="text-muted">-</span>
     </template>
   </el-table-column>
@@ -19,7 +19,7 @@
       <span>{{ resolvePrepRowLocationAdjustRemark(row) || '-' }}</span>
     </template>
   </el-table-column>
-  <el-table-column label="备注" min-width="120" show-overflow-tooltip>
+  <el-table-column :label="$t('common.remark')" min-width="120" show-overflow-tooltip>
     <template #default="{ row }">
       <span>{{ resolvePrepRowRemark(row) || '-' }}</span>
     </template>

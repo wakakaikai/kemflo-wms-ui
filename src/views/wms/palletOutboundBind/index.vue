@@ -8,17 +8,17 @@
               <svg-icon icon-class="menu-pallet-outbound-bind" />
             </div>
             <div>
-              <div class="page-title">栈板出货绑定</div>
-              <div class="page-subtitle">导入智米配货单后，从下方记录打开任务，扫描栈板完成确认与标签打印</div>
+              <div class="page-title">{{ $t('pageLabels.palletShipmentBinding') }}</div>
+              <div class="page-subtitle">{{ $t('pageLabels.importTheSmartmiPickingListOpenTheTaskBelowThenScanPalletsToConfirmAndPrintLabels') }}</div>
             </div>
           </div>
           <div class="flow-steps">
-            <el-button v-hasPermi="['wms:palletOutboundBind:import']" type="primary" icon="Upload" class="create-button flow-import-button" @click="handleImport">导入配货单</el-button>
-            <div class="flow-step is-active"><span>1</span>导入配货单</div>
+            <el-button v-hasPermi="['wms:palletOutboundBind:import']" type="primary" icon="Upload" class="create-button flow-import-button" @click="handleImport">{{ $t('pageLabels.importPickingList') }}</el-button>
+            <div class="flow-step is-active"><span>1</span>{{ $t('pageLabels.importPickingList') }}</div>
             <i></i>
-            <div class="flow-step" :class="{ 'is-active': activeBind }"><span>2</span>扫描绑定</div>
+            <div class="flow-step" :class="{ 'is-active': activeBind }"><span>2</span>{{ $t('pageLabels.scanToBind') }}</div>
             <i></i>
-            <div class="flow-step" :class="{ 'is-active': activeBind?.status === STATUS_CONFIRMED }"><span>3</span>确认打印</div>
+            <div class="flow-step" :class="{ 'is-active': activeBind?.status === STATUS_CONFIRMED }"><span>3</span>{{ $t('pageLabels.confirmPrinting') }}</div>
           </div>
         </div>
       </template>
@@ -35,9 +35,9 @@
                 </el-icon>
               </div>
               <div>
-                <div class="card-title">当前绑定任务</div>
+                <div class="card-title">{{ $t('pageLabels.currentBindingTask') }}</div>
                 <div class="card-subtitle">
-                  <span class="warehouse-name-text">{{ activeBind.destWarehouseName }}</span
+                  <span class="warehouse-name-text">{{ translateDictLabel(activeBind.destWarehouseName) }}</span
                   ><span class="dot-divider">·</span>{{ sourceTypeLabel(activeBind.sourceType) }}
                 </div>
               </div>
@@ -57,7 +57,7 @@
               </el-icon>
             </div>
             <div>
-              <span>出货数量</span><strong>{{ activeBind.qty ?? 0 }}</strong>
+              <span>{{ $t('pageLabels.shipmentQuantity') }}</span><strong>{{ activeBind.qty ?? 0 }}</strong>
             </div>
           </div>
           <div class="stat-item">
@@ -67,7 +67,7 @@
               </el-icon>
             </div>
             <div>
-              <span>已绑定栈板</span><strong>{{ activeBind.palletCount || 0 }}<small> 托</small></strong>
+              <span>{{ $t('pageLabels.boundPallets') }}</span><strong>{{ activeBind.palletCount || 0 }}<small> {{ $t('pageLabels.pallets') }}</small></strong>
             </div>
           </div>
           <div class="stat-item">
@@ -77,7 +77,7 @@
               </el-icon>
             </div>
             <div>
-              <span>已绑定 SN</span><strong>{{ activeBind.snCount || 0 }}<small> 个</small></strong>
+              <span>{{ $t('pageLabels.boundSns') }}</span><strong>{{ activeBind.snCount || 0 }}<small> {{ $t('pages.items') }}</small></strong>
             </div>
           </div>
           <div class="stat-item shipping-no">
@@ -87,7 +87,7 @@
               </el-icon>
             </div>
             <div>
-              <span>系统出货号</span><strong>{{ activeBind.shippingNo }}</strong>
+              <span>{{ $t('pageLabels.systemShipmentNo') }}</span><strong>{{ activeBind.shippingNo }}</strong>
             </div>
           </div>
         </div>
@@ -98,9 +98,9 @@
               <el-icon>
                 <Aim />
               </el-icon>
-              <span>扫描栈板</span>
+              <span>{{ $t('pageLabels.scanPallet') }}</span>
             </div>
-            <div class="scan-tip">支持扫码枪 Enter / Tab 自动提交</div>
+            <div class="scan-tip">{{ $t('pageLabels.submitScansAutomaticallyWithEnterOrTab') }}</div>
           </div>
           <div class="scan-row">
             <el-input ref="palletInputRef" v-model="palletNo" size="large" clearable :disabled="!editable" :placeholder="scanPlaceholder" @keydown="handlePalletScanKeydown">
@@ -110,8 +110,8 @@
                 </el-icon>
               </template>
             </el-input>
-            <el-button type="primary" size="large" icon="Link" :disabled="!editable" :loading="binding" @click="handleBindPallet">绑定栈板</el-button>
-            <el-button type="success" size="large" icon="CircleCheck" :disabled="!editable || !activeBind.palletCount" @click="handleConfirm">确认绑定</el-button>
+            <el-button type="primary" size="large" icon="Link" :disabled="!editable" :loading="binding" @click="handleBindPallet">{{ $t('pageLabels.bindPallet') }}</el-button>
+            <el-button type="success" size="large" icon="CircleCheck" :disabled="!editable || !activeBind.palletCount" @click="handleConfirm">{{ $t('pageLabels.confirmBinding') }}</el-button>
           </div>
         </div>
 
@@ -128,18 +128,18 @@
             <el-icon>
               <List />
             </el-icon>
-            <span>已绑定栈板明细</span>
+            <span>{{ $t('pageLabels.boundPalletDetails') }}</span>
           </div>
         </div>
-        <el-table class="detail-table" :data="activeBind.detailList || []" border stripe row-key="id" empty-text="请扫描栈板号进行绑定" highlight-current-row :row-class-name="detailRowClassName" @row-click="selectPreviewDetail">
-          <el-table-column prop="sequence" label="序号" width="80" align="center" />
-          <el-table-column prop="palletNo" label="栈板号" min-width="190" />
-          <el-table-column prop="materialCode" label="物料编码" min-width="130" />
-          <el-table-column prop="materialDesc" label="物料描述" min-width="180" show-overflow-tooltip />
-          <el-table-column label="操作" width="150" align="center" fixed="right">
+        <el-table class="detail-table" :data="activeBind.detailList || []" border stripe row-key="id" :empty-text="$t('pageLabels.scanThePalletNumberToBind')" highlight-current-row :row-class-name="detailRowClassName" @row-click="selectPreviewDetail">
+          <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="80" align="center" />
+          <el-table-column prop="palletNo" :label="$t('fields.palletNumberAlt')" min-width="190" />
+          <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="130" />
+          <el-table-column prop="materialDesc" :label="$t('fields.materialDescription')" min-width="180" show-overflow-tooltip />
+          <el-table-column :label="$t('common.operations')" width="150" align="center" fixed="right">
             <template #default="scope">
-              <el-button link type="primary" :disabled="!isPrintAllowed || !scope.row.palletNo" @click.stop="printSingleLabel(scope.row)">打印</el-button>
-              <el-button link type="danger" :disabled="!canUnbindPallet" @click.stop="handleRemovePallet(scope.row.palletNo)">解绑</el-button>
+              <el-button link type="primary" :disabled="!isPrintAllowed || !scope.row.palletNo" @click.stop="printSingleLabel(scope.row)">{{ $t('fields.print') }}</el-button>
+              <el-button link type="danger" :disabled="!canUnbindPallet" @click.stop="handleRemovePallet(scope.row.palletNo)">{{ $t('pageLabels.unbind') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -155,7 +155,7 @@
                 </el-icon>
               </div>
               <div>
-                <div class="card-title">标签预览</div>
+                <div class="card-title">{{ $t('pageLabels.labelPreview') }}</div>
                 <div class="card-subtitle">
                   97 × 84 mm
                   <span v-if="previewDetail">（{{ previewIndexText }}）</span>
@@ -163,8 +163,8 @@
               </div>
             </div>
             <div class="preview-actions">
-              <el-button icon="Printer" :disabled="!canPrintSingle" @click="printPreviewLabel">打印当前</el-button>
-              <el-button type="primary" icon="Printer" :disabled="!canPrintAll" @click="printAllLabels">打印全部</el-button>
+              <el-button icon="Printer" :disabled="!canPrintSingle" @click="printPreviewLabel">{{ $t('pageLabels.printCurrent') }}</el-button>
+              <el-button type="primary" icon="Printer" :disabled="!canPrintAll" @click="printAllLabels">{{ $t('pageLabels.printAll') }}</el-button>
             </div>
           </div>
         </template>
@@ -175,9 +175,9 @@
             <img :src="miLogo" class="mi-logo" alt="MI" />
             <canvas ref="qrCanvasRef" class="qr-code"></canvas>
             <div class="destination">
-              <div class="destination-title">目的仓：</div>
+              <div class="destination-title">{{ $t('pageLabels.destinationWarehouseLabel') }}</div>
               <div class="destination-line">
-                <div class="destination-name">{{ activeBind.destWarehouseName }}</div>
+                <div class="destination-name">{{ translateDictLabel(activeBind.destWarehouseName) }}</div>
                 <div class="label-index">{{ previewIndexText }}</div>
               </div>
             </div>
@@ -188,7 +188,7 @@
             <el-icon>
               <FullScreen />
             </el-icon>
-            二维码内容
+            {{ $t('pageLabels.qrCodeContent') }}
           </div>
           <div class="qr-payload-value">{{ qrPayload || '请先绑定栈板' }}</div>
         </div>
@@ -201,8 +201,8 @@
           <Box />
         </el-icon>
       </div>
-      <div class="empty-title">尚未打开绑定任务</div>
-      <div class="empty-description">请先导入智米配货单，再从下方绑定记录中打开任务</div>
+      <div class="empty-title">{{ $t('pageLabels.noBindingTaskOpen') }}</div>
+      <div class="empty-description">{{ $t('pageLabels.importTheSmartmiPickingListThenOpenTheTaskFromTheBindingRecordsBelow') }}</div>
     </div>
 
     <el-card shadow="never" class="history-card">
@@ -215,8 +215,8 @@
               </el-icon>
             </div>
             <div>
-              <div class="card-title">绑定记录查询</div>
-              <div class="card-subtitle">查询历史出货绑定，展开记录可查看并维护栈板明细</div>
+              <div class="card-title">{{ $t('pageLabels.searchBindingHistory') }}</div>
+              <div class="card-subtitle">{{ $t('pageLabels.expandAPastShipmentToViewAndUpdateItsPalletDetails') }}</div>
             </div>
           </div>
         </div>
@@ -224,32 +224,32 @@
 
       <div class="history-filter-panel">
         <el-form :model="historyQueryParams" :inline="true" class="history-query-form" label-width="auto" @submit.prevent>
-          <el-form-item label="出货号">
-            <el-input v-model="historyQueryParams.shippingNo" clearable placeholder="出货号/智米发货单号" style="width: 230px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('pageLabels.shipmentNumber')">
+            <el-input v-model="historyQueryParams.shippingNo" clearable :placeholder="$t('pageLabels.shipmentOrSmartmiDeliveryNumber')" style="width: 230px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item label="客户物料编码">
-            <el-input v-model="historyQueryParams.customerItemCode" clearable placeholder="请输入客户物料编码" style="width: 180px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('pageLabels.customerMaterialCode')">
+            <el-input v-model="historyQueryParams.customerItemCode" clearable :placeholder="$t('common.enter', { field: $t('pageLabels.customerMaterialCode') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item label="商品ID">
-            <el-input v-model="historyQueryParams.productId" clearable placeholder="请输入商品ID" style="width: 180px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('pageLabels.productId')">
+            <el-input v-model="historyQueryParams.productId" clearable :placeholder="$t('common.enter', { field: $t('pageLabels.productId') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item label="采购订单">
-            <el-input v-model="historyQueryParams.purchaseOrderNo" clearable placeholder="请输入采购订单" style="width: 180px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('entity.purchaseOrder')">
+            <el-input v-model="historyQueryParams.purchaseOrderNo" clearable :placeholder="$t('common.enter', { field: $t('entity.purchaseOrder') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item label="栈板号">
-            <el-input v-model="historyQueryParams.palletNo" clearable placeholder="请输入明细栈板号" style="width: 230px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('fields.palletNumberAlt')">
+            <el-input v-model="historyQueryParams.palletNo" clearable :placeholder="$t('pageLabels.enterThePalletNumber')" style="width: 230px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item label="目的仓">
-            <DestWarehouseSelectDialog v-model:warehouse-code="historyQueryParams.destWarehouseCode" v-model:warehouse-name="historyWarehousePickerName" :warehouse-options="warehouseOptions" placeholder="请选择目的仓" clearable field-width="340px" />
+          <el-form-item :label="$t('pageLabels.destinationWarehouse')">
+            <DestWarehouseSelectDialog v-model:warehouse-code="historyQueryParams.destWarehouseCode" v-model:warehouse-name="historyWarehousePickerName" :warehouse-options="warehouseOptions" :placeholder="$t('feedback.selectDestinationWarehouse')" clearable field-width="340px" />
           </el-form-item>
-          <el-form-item label="状态">
-            <el-select v-model="historyQueryParams.status" clearable placeholder="全部" style="width: 110px">
+          <el-form-item :label="$t('common.status')">
+            <el-select v-model="historyQueryParams.status" clearable :placeholder="$t('fields.all')" style="width: 110px">
               <el-option v-for="item in bindStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="historyLoading" @click="handleHistoryQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetHistoryQuery">重置</el-button>
+            <el-button type="primary" icon="Search" :loading="historyLoading" @click="handleHistoryQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetHistoryQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -258,42 +258,44 @@
         <el-table-column type="expand">
           <template #default="{ row }">
             <div class="history-expand-panel">
-              <el-table :data="row.detailList || []" border size="small" empty-text="暂无栈板明细">
-                <el-table-column prop="sequence" label="序号" width="70" align="center" />
-                <el-table-column prop="palletNo" label="栈板号" min-width="200" align="center" />
-                <el-table-column prop="materialCode" label="物料编码" min-width="160" align="center" />
-                <el-table-column prop="materialDesc" label="物料描述" min-width="180" show-overflow-tooltip />
-                <el-table-column label="操作" width="90" align="center">
+              <el-table :data="row.detailList || []" border size="small" :empty-text="$t('pageLabels.noPalletDetails')">
+                <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="70" align="center" />
+                <el-table-column prop="palletNo" :label="$t('fields.palletNumberAlt')" min-width="200" align="center" />
+                <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="160" align="center" />
+                <el-table-column prop="materialDesc" :label="$t('fields.materialDescription')" min-width="180" show-overflow-tooltip />
+                <el-table-column :label="$t('common.operations')" width="90" align="center">
                   <template #default="scope">
-                    <el-button link type="danger" :disabled="!canUnbindHistoryRow(row)" @click="handleHistoryUnbind(row, scope.row.palletNo)">解绑</el-button>
+                    <el-button link type="danger" :disabled="!canUnbindHistoryRow(row)" @click="handleHistoryUnbind(row, scope.row.palletNo)">{{ $t('pageLabels.unbind') }}</el-button>
                   </template>
                 </el-table-column>
               </el-table>
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="shippingNo" label="出货号" min-width="160" show-overflow-tooltip />
-        <el-table-column label="状态" width="90" align="center">
+        <el-table-column prop="shippingNo" :label="$t('pageLabels.shipmentNumber')" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('common.status')" width="90" align="center">
           <template #default="scope">
             <el-tag :type="getStatusMeta(scope.row.status).type">{{ getStatusMeta(scope.row.status).label }}</el-tag>
           </template>
         </el-table-column>
         <!--        <el-table-column prop="planNo" label="计划号" min-width="120" show-overflow-tooltip />-->
-        <el-table-column prop="customerItemCode" label="客户物料编码" min-width="120" show-overflow-tooltip />
-        <el-table-column prop="productId" label="商品ID" min-width="80" show-overflow-tooltip />
-        <el-table-column prop="purchaseOrderNo" label="采购订单" min-width="110" show-overflow-tooltip />
-        <el-table-column prop="qty" label="出货数量" width="80" align="center" />
-        <el-table-column prop="snCount" label="绑定数量" width="80" align="center" />
-        <el-table-column prop="destWarehouseName" label="收货仓库" min-width="160" show-overflow-tooltip />
-        <el-table-column prop="receiveProvince" label="收货省" width="90" show-overflow-tooltip />
+        <el-table-column prop="customerItemCode" :label="$t('pageLabels.customerMaterialCode')" min-width="120" show-overflow-tooltip />
+        <el-table-column prop="productId" :label="$t('pageLabels.productId')" min-width="80" show-overflow-tooltip />
+        <el-table-column prop="purchaseOrderNo" :label="$t('entity.purchaseOrder')" min-width="110" show-overflow-tooltip />
+        <el-table-column prop="qty" :label="$t('pageLabels.shipmentQuantity')" width="80" align="center" />
+        <el-table-column prop="snCount" :label="$t('pageLabels.boundQuantity')" width="80" align="center" />
+        <el-table-column prop="destWarehouseName" :label="$t('pageLabels.receivingWarehouse')" min-width="160" show-overflow-tooltip>
+          <template #default="{ row }">{{ translateDictLabel(row.destWarehouseName) }}</template>
+        </el-table-column>
+        <el-table-column prop="receiveProvince" :label="$t('pageLabels.destinationProvince')" width="90" show-overflow-tooltip />
         <!--        <el-table-column prop="receiveCity" label="收货市" width="100" show-overflow-tooltip />-->
         <!--        <el-table-column prop="palletCount" label="栈板数" width="80" align="center" />-->
         <!--       <el-table-column label="确认时间" prop="confirmTime" width="170" align="center" />
        <el-table-column label="创建时间" prop="createTime" width="170" align="center" />
                <el-table-column label="创建人" prop="createByName" width="100" align="center" />-->
-        <el-table-column label="操作" width="150" align="center" fixed="right">
+        <el-table-column :label="$t('common.operations')" width="150" align="center" fixed="right">
           <template #default="scope">
-            <el-button link type="primary" @click="openBind(scope.row.id)">绑定</el-button>
+            <el-button link type="primary" @click="openBind(scope.row.id)">{{ $t('pageLabels.bind') }}</el-button>
             <!--            <el-button v-if="canUnbindHistoryRow(scope.row)" link type="primary" @click="openDestWarehouseDialog(scope.row)">修改</el-button>-->
           </template>
         </el-table-column>
@@ -302,33 +304,33 @@
       <pagination v-show="historyTotal > 0" v-model:page="historyQueryParams.pageNum" v-model:limit="historyQueryParams.pageSize" :total="historyTotal" @pagination="loadHistory" />
     </el-card>
 
-    <el-dialog v-model="confirmDialogVisible" title="确认出货绑定" width="520px" destroy-on-close @closed="resetConfirmForm">
-      <el-alert type="info" show-icon :closable="false" class="confirm-dialog-tip" title="请核对目的仓与栈板数量，可在此修改目的仓后再确认。" />
+    <el-dialog v-model="confirmDialogVisible" :title="$t('pageLabels.confirmShipmentBinding')" width="520px" destroy-on-close @closed="resetConfirmForm">
+      <el-alert type="info" show-icon :closable="false" class="confirm-dialog-tip" :title="$t('pageLabels.checkTheDestinationAndPalletCountYouCanEditTheDestinationBeforeConfirming')" />
       <div class="confirm-dialog-meta">
         <div>出货号：{{ confirmForm.shippingNo }}</div>
         <div>已绑定栈板：{{ confirmForm.palletCount }} 托 · SN {{ confirmForm.snCount }}</div>
       </div>
       <el-form label-width="88px">
-        <el-form-item label="目的仓" required>
+        <el-form-item :label="$t('pageLabels.destinationWarehouse')" required>
           <DestWarehouseSelectDialog v-model:warehouse-code="confirmForm.destWarehouseCode" v-model:warehouse-name="confirmForm.destWarehouseName" :warehouse-options="warehouseOptions" field-width="100%" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="confirmDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="confirmSaving" @click="submitConfirm">确认提交</el-button>
+        <el-button @click="confirmDialogVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="confirmSaving" @click="submitConfirm">{{ $t('pageLabels.confirmSubmission') }}</el-button>
       </template>
     </el-dialog>
 
-    <el-dialog v-model="destWarehouseDialogVisible" title="修改目的仓" width="480px" destroy-on-close @closed="resetDestWarehouseForm">
+    <el-dialog v-model="destWarehouseDialogVisible" :title="$t('pageLabels.changeDestinationWarehouse')" width="480px" destroy-on-close @closed="resetDestWarehouseForm">
       <div v-if="destWarehouseForm.shippingNo" class="dest-dialog-shipping-no">出货号：{{ destWarehouseForm.shippingNo }}</div>
       <el-form label-width="88px">
-        <el-form-item label="目的仓" required>
+        <el-form-item :label="$t('pageLabels.destinationWarehouse')" required>
           <DestWarehouseSelectDialog v-model:warehouse-code="destWarehouseForm.destWarehouseCode" v-model:warehouse-name="destWarehouseForm.destWarehouseName" :warehouse-options="warehouseOptions" field-width="100%" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="destWarehouseDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="destWarehouseSaving" @click="submitDestWarehouse">保存</el-button>
+        <el-button @click="destWarehouseDialogVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="destWarehouseSaving" @click="submitDestWarehouse">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
 
@@ -337,22 +339,22 @@
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+        <div class="el-upload__text">{{ $t('pages.dropAFileHereOr') }}<em>{{ $t('pages.clickToUpload') }}</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
             <div class="el-upload__tip">
               <el-checkbox v-model="upload.updateSupport" />
-              是否更新已存在的出货号
+              {{ $t('pageLabels.updateExistingShipments') }}
             </div>
-            <span>仅允许导入 xls、xlsx 格式文件。</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">下载模板</el-link>
+            <span>{{ $t('pageLabels.onlyXlsAndXlsxFilesAreSupportedLabel') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-link>
           </div>
         </template>
       </el-upload>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="upload.open = false">取 消</el-button>
-          <el-button type="primary" @click="submitFileForm">确 定</el-button>
+          <el-button @click="upload.open = false">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitFileForm">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -360,6 +362,7 @@
 </template>
 
 <script setup name="PalletOutboundBind" lang="ts">
+import { translateMessage, translateDictLabel } from '@/utils/i18n';
 import type { ComponentInternalInstance } from 'vue';
 import { computed, getCurrentInstance, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { Aim, Bell, Box, Clock, Document, FullScreen, Goods, List, Printer, Tickets } from '@element-plus/icons-vue';
@@ -574,7 +577,7 @@ const openDestWarehouseDialog = (row: PalletOutboundBindVO) => {
 
 const submitDestWarehouse = async () => {
   if (!destWarehouseForm.id || !destWarehouseForm.destWarehouseCode || !destWarehouseForm.destWarehouseName) {
-    ElMessage.warning('请选择目的仓');
+    ElMessage.warning(translateMessage('feedback.selectDestinationWarehouse'));
     return;
   }
   destWarehouseSaving.value = true;
@@ -586,7 +589,7 @@ const submitDestWarehouse = async () => {
     }
     syncHistoryRowAndDetails(vo);
     destWarehouseDialogVisible.value = false;
-    ElMessage.success('目的仓已更新');
+    ElMessage.success(translateMessage('feedback.destinationWarehouseUpdated'));
     await loadHistory();
   } finally {
     destWarehouseSaving.value = false;
@@ -704,7 +707,7 @@ const handleHistoryUnbind = async (row: PalletOutboundBindVO, palletNoValue: str
       printAlertMessage.value = '已解绑栈板，请重新确认后再打印标签。';
     }
   }
-  ElMessage.success('栈板已解绑');
+  ElMessage.success(translateMessage('feedback.palletUnlinked'));
   await loadHistory();
 };
 
@@ -745,7 +748,7 @@ const handleRemovePallet = async (value: string) => {
   if (!isPrintAllowed.value) {
     printAlertMessage.value = '已解绑栈板，请重新确认后再打印标签。';
   }
-  ElMessage.success('栈板已解绑');
+  ElMessage.success(translateMessage('feedback.palletUnlinked'));
   await loadHistory();
 };
 
@@ -771,7 +774,7 @@ const handleConfirm = () => {
 
 const submitConfirm = async () => {
   if (!confirmForm.id || !confirmForm.destWarehouseCode || !confirmForm.destWarehouseName) {
-    ElMessage.warning('请选择目的仓');
+    ElMessage.warning(translateMessage('feedback.selectDestinationWarehouse'));
     return;
   }
   confirmSaving.value = true;
@@ -781,7 +784,7 @@ const submitConfirm = async () => {
     syncHistoryRowAndDetails(res.data);
     printAlertMessage.value = '';
     confirmDialogVisible.value = false;
-    ElMessage.success('出货绑定已确认');
+    ElMessage.success(translateMessage('feedback.shipmentBindingConfirmed'));
     await loadHistory();
   } finally {
     confirmSaving.value = false;
@@ -838,7 +841,7 @@ const openPrintWindow = async (items: LabelPrintItem[]) => {
   }
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    ElMessage.error('打印窗口被拦截，请允许弹窗后重试');
+    ElMessage.error(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
   try {
@@ -870,7 +873,7 @@ const openPrintWindow = async (items: LabelPrintItem[]) => {
     printWindow.document.close();
   } catch {
     printWindow.close();
-    ElMessage.error('二维码生成失败');
+    ElMessage.error(translateMessage('feedback.qrCodeGenerationFailed'));
   }
 };
 

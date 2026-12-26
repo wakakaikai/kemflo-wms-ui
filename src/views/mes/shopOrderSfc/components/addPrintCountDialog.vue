@@ -2,28 +2,28 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="500px" append-to-body @opened="handleOpenDialog">
       <el-form ref="printCountFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="基本信息">
+        <el-form-item :label="$t('pages.basicInformation')">
           <el-descriptions :column="2" border>
-            <el-descriptions-item label="工单号">{{ form.shopOrder }}</el-descriptions-item>
+            <el-descriptions-item :label="$t('fields.workOrderNumber')">{{ form.shopOrder }}</el-descriptions-item>
             <el-descriptions-item label="条码个数">{{ props.selectedShopOrderSfcList.length }}</el-descriptions-item>
           </el-descriptions>
         </el-form-item>
-        <el-form-item label="打印类型" prop="printType">
-          <el-select v-model="form.printType" filterable placeholder="请选择打印类型" style="width: 100%">
+        <el-form-item :label="$t('fields.printType')" prop="printType">
+          <el-select v-model="form.printType" filterable :placeholder="$t('common.choose', { field: $t('fields.printType') })" style="width: 100%">
             <el-option v-for="item in printTypeList" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="增加次数" prop="reprintQuantity">
+        <el-form-item :label="$t('fields.additionalCount')" prop="reprintQuantity">
           <el-input-number v-model="form.reprintQuantity" :min="1" :max="999" placeholder="请输入要增加的打印次数" style="width: 100%" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注信息" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.notes') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">取 消</el-button>
-          <el-button type="primary" @click="submitForm" :loading="buttonLoading">确 定</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitForm" :loading="buttonLoading">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { ref, reactive } from 'vue';
 import { ShopOrderSfcReprintAuthorizeHistoryForm, ShopOrderSfcReprintAuthorizeHistoryQuery } from '@/api/mes/shopOrderSfcReprintAuthorizeHistory/types';
 import useDialog from '@/hooks/useDialog';
@@ -91,11 +92,11 @@ const data = reactive<PageData<ShopOrderSfcReprintAuthorizeHistoryForm, ShopOrde
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    shopOrder: [{ required: true, message: '工单号不能为空', trigger: 'blur' }],
-    reprintQuantity: [{ required: true, message: '增加次数不能为空', trigger: 'blur' }],
-    printType: [{ required: true, message: '打印类型不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注信息不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    shopOrder: [{ required: true, message: requiredFieldMessage('workOrderNumber'), trigger: 'blur' }],
+    reprintQuantity: [{ required: true, message: requiredFieldMessage('additionalCount'), trigger: 'blur' }],
+    printType: [{ required: true, message: requiredFieldMessage('printType'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('notes'), trigger: 'blur' }]
   }
 });
 
@@ -122,7 +123,7 @@ const submitForm = async () => {
       buttonLoading.value = true;
       await addPrintCount(form.value).finally(() => (buttonLoading.value = false));
       emit('confirm', { ...form });
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       closeDialog();
     }
   });

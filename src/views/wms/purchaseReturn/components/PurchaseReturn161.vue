@@ -16,20 +16,20 @@
 
         <div v-show="historyExpanded" class="history-card-body">
           <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="采购单" prop="poNumber">
-              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" placeholder="请输入采购单" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('pages.purchaseOrder')" prop="poNumber">
+              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.enter', { field: $t('pages.purchaseOrder') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="项次" prop="itemNumber">
-              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" placeholder="请输入项次" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.lineItem')" prop="itemNumber">
+              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.enter', { field: $t('fields.lineItem') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="供应商代码" prop="supplierCode">
-              <el-input v-model="queryParams.supplierCode" placeholder="请输入供应商代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
+              <el-input v-model="queryParams.supplierCode" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="供应商名称" prop="supplierName">
-              <el-input v-model="queryParams.supplierName" placeholder="请输入供应商名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.supplierName')" prop="supplierName">
+              <el-input v-model="queryParams.supplierName" :placeholder="$t('common.enter', { field: $t('fields.supplierName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="采购类别" prop="poCategory">
-              <el-select v-model="queryParams.poCategory" placeholder="请选择采购类别" clearable>
+            <el-form-item :label="$t('pageLabels.purchasingCategory')" prop="poCategory">
+              <el-select v-model="queryParams.poCategory" :placeholder="$t('common.choose', { field: $t('pageLabels.purchasingCategory') })" clearable>
                 <el-option v-for="dict in wms_purchase_category" :key="dict.value" :label="dict.value + ' - ' + dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
@@ -37,8 +37,8 @@
               <el-checkbox v-model="queryParams.showOpenQuantityZero" @change="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
 
@@ -69,7 +69,7 @@
               <span class="header-title">退货列表</span>
             </div>
             <div class="header-actions" @click.stop>
-              <el-button type="danger" @click="clearReturnList" :disabled="returnList.length === 0">清空列表</el-button>
+              <el-button type="danger" @click="clearReturnList" :disabled="returnList.length === 0">{{ $t('pages.clearList') }}</el-button>
             </div>
           </div>
         </template>
@@ -83,13 +83,13 @@
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="抬头文本" prop="bktxt">
-                  <HistoryInput v-model="fixedReturnForm.bktxt" :config="bktxtConfig" placeholder="请输入抬头文本" />
+                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedReturnForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="过账日期" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedReturnForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" placeholder="请选择过账日期" />
+                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedReturnForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -105,26 +105,26 @@
 
           <PurchaseOrderDetailTreeTable :rows="returnList" mode="operation" :selectable="false" :default-expand-all="true" max-height="400" :loading="tableLoading">
             <template #columns>
-              <el-table-column label="序号" width="60" align="center">
+              <el-table-column :label="$t('fields.sequenceNumber')" width="60" align="center">
                 <template #default="scope">
                   <span v-if="isPoDetailParentRow(scope.row)">{{ returnList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey) + 1 || '' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="移动类型" prop="moveType" width="88" align="center" />
-              <el-table-column label="采购单" prop="poNumber" min-width="120" />
-              <el-table-column label="项次" prop="itemNumber" width="70">
+              <el-table-column :label="$t('fields.movementType')" prop="moveType" width="88" align="center" />
+              <el-table-column :label="$t('pages.purchaseOrder')" prop="poNumber" min-width="120" />
+              <el-table-column :label="$t('fields.lineItem')" prop="itemNumber" width="70">
                 <template #default="scope">
                   <span>{{ scope.row.itemNumber ?? '' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="采购类别" prop="poCategory" align="center" width="100">
+              <el-table-column :label="$t('pageLabels.purchasingCategory')" prop="poCategory" align="center" width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_purchase_category" :value="scope.row.poCategory" />
                 </template>
               </el-table-column>
-              <el-table-column label="料号" prop="materialCode" min-width="135" />
-              <el-table-column label="物料描述" prop="materialDesc" min-width="160" show-overflow-tooltip />
-              <el-table-column label="未清数量" min-width="120" align="center">
+              <el-table-column :label="$t('fields.itemNumber')" prop="materialCode" min-width="135" />
+              <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" min-width="160" show-overflow-tooltip />
+              <el-table-column :label="$t('pages.openQuantity')" min-width="120" align="center">
                 <template #default="scope">
                   <template v-if="isPoDetailParentRow(scope.row)">
                     {{ formatQtyWithUnit(scope.row.openQuantity, scope.row.orderUnit) }}
@@ -134,30 +134,30 @@
                   </template>
                 </template>
               </el-table-column>
-              <el-table-column label="源库位信息" min-width="180">
+              <el-table-column :label="$t('fields.sourceLocationInformation')" min-width="180">
                 <template #default="scope">
                   <div v-if="isPoDetailParentRow(scope.row)" class="source-location-cell">
                     <div>
-                      <div>仓库: {{ scope.row.sourceWarehouseCode || '-' }}</div>
-                      <div>库区: {{ scope.row.sourceAreaCode || '-' }}</div>
-                      <div>库位: {{ scope.row.sourceLocationCode || '-' }}</div>
+                      <div>{{ $t('pages.warehouse') }} {{ scope.row.sourceWarehouseCode || '-' }}</div>
+                      <div>{{ $t('pages.zone') }} {{ scope.row.sourceAreaCode || '-' }}</div>
+                      <div>{{ $t('pages.location') }} {{ scope.row.sourceLocationCode || '-' }}</div>
                     </div>
                     <el-button link type="primary" icon="Search" @click="openInventoryDialog(scope.row)"></el-button>
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column label="批次号" prop="batchCode" min-width="120" show-overflow-tooltip />
-              <el-table-column label="库存标识" align="center" prop="specialInventoryFlag" min-width="100">
+              <el-table-column :label="$t('fields.batchNumber')" prop="batchCode" min-width="120" show-overflow-tooltip />
+              <el-table-column :label="$t('pages.stockId')" align="center" prop="specialInventoryFlag" min-width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
                 </template>
               </el-table-column>
-              <el-table-column label="业务伙伴" align="center" min-width="120" show-overflow-tooltip>
+              <el-table-column :label="$t('fields.businessPartner')" align="center" min-width="120" show-overflow-tooltip>
                 <template #default="scope">
                   <span v-if="isPoDetailParentRow(scope.row)">{{ scope.row.businessCode || '-' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column label="库存类型" prop="inventoryType" align="center" min-width="100">
+              <el-table-column :label="$t('fields.stockType')" prop="inventoryType" align="center" min-width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_inventory_type" :value="scope.row.inventoryType" />
                 </template>
@@ -179,7 +179,7 @@
                   {{ formatQtyWithUnit(scope.row.inventoryQuantity, scope.row.inventoryUnit || scope.row.orderUnit) }}
                 </template>
               </el-table-column>
-              <el-table-column label="操作" width="80" align="center">
+              <el-table-column :label="$t('common.operations')" width="80" align="center">
                 <template #default="scope">
                   <el-button v-if="isPoDetailParentRow(scope.row)" type="danger" link icon="Delete" @click="removeFromReturnList(returnList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                 </template>
@@ -206,6 +206,7 @@
 </template>
 
 <script setup name="PurchaseReturn161" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listPurchaseOrderDetail } from '@/api/wms/purchaseOrderDetail';
 import { PurchaseOrderDetailVO, PurchaseOrderDetailQuery, PurchaseOrderDetailForm } from '@/api/wms/purchaseOrderDetail/types';
 import { returnPurchaseInventory } from '@/api/wms/inventoryDetail';
@@ -469,7 +470,7 @@ const handleSelectionChange = (selection: PoDetailTreeRow[]) => {
 
 const addSelectedToReturnList = () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择要退货的采购订单明细');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectPurchaseOrderLinesToReturn'));
     return;
   }
   const newItems = selectedSearchItems.value.map((item) => {
@@ -535,7 +536,7 @@ const openInventoryDialog = (row: any) => {
     return;
   }
   if (!String(row.materialCode || '').trim()) {
-    proxy?.$modal.msgWarning('请先填写料号');
+    proxy?.$modal.msgWarning(translateMessage('feedback.enterItemNumberFirst'));
     return;
   }
   inventoryDialog.visible = true;

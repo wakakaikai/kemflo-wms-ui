@@ -7,7 +7,7 @@
         <img src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" title="点击切换全屏" @click.stop="toggleFullscreen" />
       </div>
       <div class="header-center" title="点击打开看板配置" @click="showSettings = true">
-        <h2 class="page-title">物料超市看板</h2>
+        <h2 class="page-title">{{ $t('pages.materialSupermarketDashboard') }}</h2>
         <el-tag v-if="lastRefreshTime" type="primary" effect="light" class="refresh-tag">数据更新 {{ lastRefreshTime }}</el-tag>
       </div>
       <div class="header-right">
@@ -47,7 +47,7 @@
                 {{ currentCarouselIndex + 1 }} / {{ materialGroups.length }}
               </span>
               <div class="stock-legend">
-                <span class="legend-item legend-normal">正常</span>
+                <span class="legend-item legend-normal">{{ $t('pages.normal') }}</span>
                 <span class="legend-item legend-low">不足</span>
                 <span class="legend-item legend-over">超储</span>
               </div>
@@ -90,26 +90,27 @@
     >
       <div class="settings-content">
         <el-form ref="queryFormRef" :model="userSettingsForm" label-width="110px">
-          <el-form-item label="数据刷新" prop="freshScadaData">
+          <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
             <el-input-number v-model="userSettingsForm.freshScadaData" :min="5" :step="1" />
-            <span class="settings-unit">秒</span>
+            <span class="settings-unit">{{ $t('pages.sec') }}</span>
           </el-form-item>
           <el-form-item label="轮播间隔" prop="autoPlayInterval">
             <el-input-number v-model="userSettingsForm.autoPlayInterval" :min="3" :step="1" />
-            <span class="settings-unit">秒</span>
+            <span class="settings-unit">{{ $t('pages.sec') }}</span>
           </el-form-item>
         </el-form>
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">取消</el-button>
-        <el-button type="primary" @click="saveSettings">保存</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="MaterialSupermarketScada" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import * as echarts from 'echarts';
 import { useRequest } from 'vue-request';
 
@@ -294,7 +295,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning('浏览器不支持全屏');
+    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

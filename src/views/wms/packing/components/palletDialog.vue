@@ -5,19 +5,19 @@
         <el-form ref="palletFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="栈板编号" prop="palletCode">
-                <el-input v-model="queryParams.palletCode" placeholder="请输入栈板编号" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
+                <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="栈板描述" prop="description">
-                <el-input v-model="queryParams.description" placeholder="请输入栈板描述" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('pageLabels.palletDescription')" prop="description">
+                <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('pageLabels.palletDescription') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -33,9 +33,9 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="栈板编号" align="center" prop="palletCode" />
-        <el-table-column label="栈板描述" align="center" prop="description" />
-        <el-table-column label="状态" align="center" prop="status">
+        <el-table-column :label="$t('fields.palletNumber')" align="center" prop="palletCode" />
+        <el-table-column :label="$t('pageLabels.palletDescription')" align="center" prop="description" />
+        <el-table-column :label="$t('common.status')" align="center" prop="status">
           <template #default="scope">
             <dict-tag :options="wms_pallet_status" :value="scope.row.status" />
           </template>
@@ -46,8 +46,8 @@
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>

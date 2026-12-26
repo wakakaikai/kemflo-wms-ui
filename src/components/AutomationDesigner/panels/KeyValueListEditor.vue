@@ -32,7 +32,7 @@
         type="button"
         class="kv-remove"
         :disabled="rows.length <= minRows"
-        title="删除"
+        :title="$t('common.delete')"
         @click="removeRow(index)"
       >
         <el-icon :size="14"><Delete /></el-icon>

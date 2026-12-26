@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px] search-container">
         <el-card shadow="never" class="search-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="BOM料号" prop="bomItem" :rules="[{ required: true, message: 'BOM料号不能为空', trigger: 'blur' }]">
-              <HistoryInput v-model.trim="queryParams.bomItem" :config="bomItemConfig" placeholder="请输入BOM料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.bomItem')" prop="bomItem" :rules="[{ required: true, message: requiredFieldMessage('bomItem'), trigger: 'blur' }]">
+              <HistoryInput v-model.trim="queryParams.bomItem" :config="bomItemConfig" :placeholder="$t('common.enter', { field: $t('fields.bomItem') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="组件料号" prop="componentItem">
-              <HistoryInput v-model.trim="queryParams.componentItem" :config="componentItemConfig" placeholder="请输入组件料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.componentItemNumber')" prop="componentItem">
+              <HistoryInput v-model.trim="queryParams.componentItem" :config="componentItemConfig" :placeholder="$t('common.enter', { field: $t('fields.componentItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -28,19 +28,19 @@
                       </el-button>
                     </el-col>-->
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Check" :loading="buttonLoading" @click="saveInlineEdit" v-hasPermi="['mes:itemBomComponent:save']">保存</el-button>
+            <el-button type="success" plain icon="Check" :loading="buttonLoading" @click="saveInlineEdit" v-hasPermi="['mes:itemBomComponent:save']">{{ $t('common.save') }}</el-button>
           </el-col>
           <!--          <el-col :span="1.5">
                       <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:itemBomComponent:edit']">修改</el-button>
                     </el-col>-->
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:itemBomComponent:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:itemBomComponent:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button type="info" plain icon="CircleCheck" @click="openSnRegexTestDialog">正则测试</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:itemBomComponent:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:itemBomComponent:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
@@ -52,27 +52,27 @@
             <span class="text-gray-400 text-xs"></span>
           </template>
           <template #default>
-            <span class="bom-row-drag-handle" title="拖拽排序" aria-label="拖拽排序">⠿</span>
+            <span class="bom-row-drag-handle" :title="$t('pageLabels.dragToSort')" :aria-label="$t('pageLabels.dragToSort')">⠿</span>
           </template>
         </el-table-column>
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[2].visible" label="顺序号" align="center" prop="sequence" width="88">
+        <el-table-column v-if="columns[2].visible" :label="$t('fields.sequenceNumberAlt')" align="center" prop="sequence" width="88">
           <template #default="scope">
-            <el-input v-if="isEditMode" v-model.trim="scope.row.sequence" class="bom-cell-input" placeholder="顺序号" />
+            <el-input v-if="isEditMode" v-model.trim="scope.row.sequence" class="bom-cell-input" :placeholder="$t('fields.sequenceNumberAlt')" />
             <span v-else>{{ scope.row.sequence }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[0].visible" label="BOM料号" align="center" prop="bomItem" width="120" show-overflow-tooltip />
-        <el-table-column v-if="columns[1].visible" label="组件料号" align="center" prop="componentItem" min-width="120" show-overflow-tooltip>
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.bomItem')" align="center" prop="bomItem" width="120" show-overflow-tooltip />
+        <el-table-column v-if="columns[1].visible" :label="$t('fields.componentItemNumber')" align="center" prop="componentItem" min-width="120" show-overflow-tooltip>
           <template #default="scope">
-            <el-input v-if="isEditMode" v-model.trim="scope.row.componentItem" class="bom-cell-input" placeholder="组件料号" />
+            <el-input v-if="isEditMode" v-model.trim="scope.row.componentItem" class="bom-cell-input" :placeholder="$t('fields.componentItemNumber')" />
             <span v-else class="bom-ellipsis">{{ scope.row.componentItem }}</span>
           </template>
         </el-table-column>
 
-        <el-table-column v-if="columns[3].visible" label="组件类型" align="center" prop="type" width="108">
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.componentType')" align="center" prop="type" width="108">
           <template #default="scope">
-            <el-select v-if="isEditMode" v-model.trim="scope.row.type" class="bom-cell-select" placeholder="类型">
+            <el-select v-if="isEditMode" v-model.trim="scope.row.type" class="bom-cell-select" :placeholder="$t('fields.type')">
               <el-option v-for="dict in mes_bom_component_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
             </el-select>
             <dict-tag v-else :options="mes_bom_component_type" :value="scope.row.type" />
@@ -84,36 +84,36 @@
             <span v-else class="text-gray-400">-</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[4].visible" label="组件数量" align="center" prop="quantity" width="128">
+        <el-table-column v-if="columns[4].visible" :label="$t('fields.componentQuantity')" align="center" prop="quantity" width="128">
           <template #default="scope">
             <el-input-number v-if="isEditMode" v-model="scope.row.quantity" class="bom-qty-input" :min="1" :max="100" :step="1" controls-position="right" />
             <span v-else>{{ scope.row.quantity }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[5].visible" label="组件工序" align="center" prop="operation" width="100" show-overflow-tooltip>
+        <el-table-column v-if="columns[5].visible" :label="$t('fields.componentOperation')" align="center" prop="operation" width="100" show-overflow-tooltip>
           <template #default="scope">
-            <el-input v-if="isEditMode" v-model="scope.row.operation" class="bom-cell-input" placeholder="工序" />
+            <el-input v-if="isEditMode" v-model="scope.row.operation" class="bom-cell-input" :placeholder="$t('fields.operation')" />
             <span v-else>{{ scope.row.operation }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[6].visible" label="条码规则" align="center" prop="snRegex" min-width="100">
+        <el-table-column v-if="columns[6].visible" :label="$t('fields.barcodeRule')" align="center" prop="snRegex" min-width="100">
           <template #default="scope">
-            <el-input v-model.trim="scope.row.snRegex" class="bom-cell-input" placeholder="条码规则" clearable />
+            <el-input v-model.trim="scope.row.snRegex" class="bom-cell-input" :placeholder="$t('fields.barcodeRule')" clearable />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[7].visible" label="备注" align="center" prop="remark" width="88" show-overflow-tooltip>
+        <el-table-column v-if="columns[7].visible" :label="$t('common.remark')" align="center" prop="remark" width="88" show-overflow-tooltip>
           <template #default="scope">
-            <el-input v-if="isEditMode" v-model="scope.row.remark" class="bom-cell-input" placeholder="备注" />
+            <el-input v-if="isEditMode" v-model="scope.row.remark" class="bom-cell-input" :placeholder="$t('fields.remark')" />
             <span v-else>{{ scope.row.remark }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[8].visible" label="创建者" align="center" prop="creator" />
-        <el-table-column v-if="columns[9].visible" label="创建时间" align="center" prop="createTime" />
-        <el-table-column v-if="columns[10].visible" label="更新者" align="center" prop="updater" />
-        <el-table-column v-if="columns[11].visible" label="更新时间" align="center" prop="modifyTime" />
-        <el-table-column label="操作" align="center" width="56" class-name="small-padding bom-op-column">
+        <el-table-column v-if="columns[8].visible" :label="$t('fields.createdBy')" align="center" prop="creator" />
+        <el-table-column v-if="columns[9].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[10].visible" :label="$t('fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column v-if="columns[11].visible" :label="$t('common.updatedAt')" align="center" prop="modifyTime" />
+        <el-table-column :label="$t('common.operations')" align="center" width="56" class-name="small-padding bom-op-column">
           <template #default="scope">
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:itemBomComponent:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -133,9 +133,9 @@
         <div class="shop-order-sync-header">
           <span class="shop-order-sync-title">工单号同步</span>
           <div class="shop-order-sync-toolbar">
-            <el-input v-model="shopOrderQueryParams.shopOrder" class="shop-order-search-input" placeholder="请输入工单" clearable @keyup.enter="handleShopOrderQuery" />
+            <el-input v-model="shopOrderQueryParams.shopOrder" class="shop-order-search-input" :placeholder="$t('common.enter', { field: $t('fields.workOrder') })" clearable @keyup.enter="handleShopOrderQuery" />
             <div class="shop-order-sync-actions">
-              <el-button type="primary" icon="Search" @click="handleShopOrderQuery">搜索</el-button>
+              <el-button type="primary" icon="Search" @click="handleShopOrderQuery">{{ $t('common.search') }}</el-button>
               <el-button :loading="buttonLoading" type="success" icon="Refresh" @click="syncSelectedOrders" v-hasPermi="['mes:shopOrderBomComponent:save']">同步</el-button>
             </div>
           </div>
@@ -144,53 +144,53 @@
 
       <el-table ref="workOrderTableRef" v-loading="tableLoading" stripe class="shop-order-table" table-layout="fixed" style="width: 100%" :data="shopOrderList" @selection-change="handleWorkOrderSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="工单" align="center" prop="shopOrder" width="140" fixed />
-        <el-table-column label="状态" align="center" prop="statusDesc" />
-        <el-table-column label="工单类型" align="center" prop="shopOrderTypeDesc" />
-        <el-table-column label="计划工作中心" align="center" prop="plannedWorkCenter" width="180" />
-        <el-table-column label="计划物料" align="center" prop="plannedItem" width="180" />
-        <el-table-column label="描述" align="left" prop="itemDesc" min-width="120" show-overflow-tooltip />
-        <el-table-column label="计划工艺路线" align="center" prop="plannedRouter" width="180" />
-        <el-table-column label="计划数量" align="center" prop="qtyToBuild" />
+        <el-table-column :label="$t('fields.workOrder')" align="center" prop="shopOrder" width="140" fixed />
+        <el-table-column :label="$t('common.status')" align="center" prop="statusDesc" />
+        <el-table-column :label="$t('fields.workOrderType')" align="center" prop="shopOrderTypeDesc" />
+        <el-table-column :label="$t('fields.plannedWorkCenter')" align="center" prop="plannedWorkCenter" width="180" />
+        <el-table-column :label="$t('fields.plannedMaterial')" align="center" prop="plannedItem" width="180" />
+        <el-table-column :label="$t('fields.description')" align="left" prop="itemDesc" min-width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.plannedRouting')" align="center" prop="plannedRouter" width="180" />
+        <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="qtyToBuild" />
       </el-table>
 
       <pagination v-show="shopOrderTotal > 0" :total="shopOrderTotal" v-model:page="shopOrderQueryParams.pageNum" v-model:limit="shopOrderQueryParams.pageSize" @pagination="handleShopOrderQuery" />
     </el-card>
 
     <!-- 原有的弹窗保持不变，用于批量修改 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="itemBomComponentFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="BOM料号" prop="bomItem">
-          <el-input v-model="form.bomItem" placeholder="请输入BOM料号" />
+        <el-form-item :label="$t('fields.bomItem')" prop="bomItem">
+          <el-input v-model="form.bomItem" :placeholder="$t('common.enter', { field: $t('fields.bomItem') })" />
         </el-form-item>
-        <el-form-item label="组件料号" prop="componentItem">
-          <el-input v-model="form.componentItem" placeholder="请输入组件料号" />
+        <el-form-item :label="$t('fields.componentItemNumber')" prop="componentItem">
+          <el-input v-model="form.componentItem" :placeholder="$t('common.enter', { field: $t('fields.componentItemNumber') })" />
         </el-form-item>
-        <el-form-item label="顺序号" prop="sequence">
-          <el-input v-model="form.sequence" placeholder="请输入顺序号" />
+        <el-form-item :label="$t('fields.sequenceNumberAlt')" prop="sequence">
+          <el-input v-model="form.sequence" :placeholder="$t('common.enter', { field: $t('fields.sequenceNumberAlt') })" />
         </el-form-item>
-        <el-form-item label="组件类型" prop="type">
-          <el-select v-model="form.type" placeholder="请选择组件类型">
+        <el-form-item :label="$t('fields.componentType')" prop="type">
+          <el-select v-model="form.type" :placeholder="$t('common.choose', { field: $t('fields.componentType') })">
             <el-option v-for="dict in mes_bom_component_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="组件数量" prop="quantity">
-          <el-input-number v-model="form.quantity" placeholder="请输入组件数量" size="small" :min="1" :max="100" :step="1" :precision="3" />
+        <el-form-item :label="$t('fields.componentQuantity')" prop="quantity">
+          <el-input-number v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.componentQuantity') })" size="small" :min="1" :max="100" :step="1" :precision="3" />
         </el-form-item>
-        <el-form-item label="组件工序" prop="operation">
-          <el-input v-model="form.operation" placeholder="请输入组件工序" />
+        <el-form-item :label="$t('fields.componentOperation')" prop="operation">
+          <el-input v-model="form.operation" :placeholder="$t('common.enter', { field: $t('fields.componentOperation') })" />
         </el-form-item>
-        <el-form-item label="条码规则" prop="snRegex">
-          <el-input v-model="form.snRegex" placeholder="请输入条码规则" />
+        <el-form-item :label="$t('fields.barcodeRule')" prop="snRegex">
+          <el-input v-model="form.snRegex" :placeholder="$t('common.enter', { field: $t('fields.barcodeRule') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -202,6 +202,7 @@
 </template>
 
 <script setup name="ItemBomComponent" lang="ts">
+import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { addBatchItemBomComponent, addItemBomComponent, getItemBomComponent, listItemBomComponent, updateItemBomComponent } from '@/api/mes/itemBomComponent';
 import { ItemBomComponentForm, ItemBomComponentQuery, ItemBomComponentVO } from '@/api/mes/itemBomComponent/types';
 
@@ -315,13 +316,13 @@ const data = reactive<PageData<ItemBomComponentForm, ItemBomComponentQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '记录唯一ID不能为空', trigger: 'blur' }],
-    bomItem: [{ required: true, message: 'BOM料号不能为空', trigger: 'blur' }],
-    componentItem: [{ required: true, message: '组件料号不能为空', trigger: 'blur' }],
-    sequence: [{ required: true, message: '顺序号不能为空', trigger: 'blur' }],
-    type: [{ required: true, message: '组件类型0：唯一码 1：固定码不能为空', trigger: 'change' }],
-    quantity: [{ required: true, message: '组件数量不能为空', trigger: 'blur' }],
-    operation: [{ required: true, message: '组件工序不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }],
+    bomItem: [{ required: true, message: requiredFieldMessage('bomItem'), trigger: 'blur' }],
+    componentItem: [{ required: true, message: requiredFieldMessage('componentItemNumber'), trigger: 'blur' }],
+    sequence: [{ required: true, message: requiredFieldMessage('sequenceNumberAlt'), trigger: 'blur' }],
+    type: [{ required: true, message: requiredFieldMessage('componentType0Unique1'), trigger: 'change' }],
+    quantity: [{ required: true, message: requiredFieldMessage('componentQuantity'), trigger: 'blur' }],
+    operation: [{ required: true, message: requiredFieldMessage('componentOperation'), trigger: 'blur' }]
   }
 });
 
@@ -646,10 +647,10 @@ const saveInlineEdit = async () => {
       bomItem: queryParams.value.bomItem,
       itemBomComponentBoList: submitData
     });
-    proxy?.$modal.msgSuccess('批量保存成功');
+    proxy?.$modal.msgSuccess(translateMessage('feedback.batchSaved'));
     handleQuery(); // 重新加载数据
   } catch (error) {
-    proxy?.$modal.msgError('批量保存失败');
+    proxy?.$modal.msgError(translateMessage('feedback.batchSaveFailed'));
   } finally {
     buttonLoading.value = false;
   }
@@ -701,7 +702,7 @@ const submitForm = () => {
       } else {
         await addItemBomComponent(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -743,7 +744,7 @@ const handleExport = () => {
 const handleShopOrderQuery = async () => {
   try {
     if (!queryParams.value.bomItem) {
-      proxy?.$modal.msgWarning('请先填写BOM料号');
+      proxy?.$modal.msgWarning(translateMessage('feedback.enterBomItemNumberFirst'));
       return;
     }
     tableLoading.value = true;
@@ -754,7 +755,7 @@ const handleShopOrderQuery = async () => {
     shopOrderList.value = res.rows;
     shopOrderTotal.value = res.total;
   } catch (error) {
-    proxy?.$modal.msgError('刷新失败');
+    proxy?.$modal.msgError(translateMessage('feedback.refreshFailed'));
   } finally {
     tableLoading.value = false;
   }
@@ -768,7 +769,7 @@ const handleWorkOrderSelectionChange = (selection: any[]) => {
 /** 同步选中工单 */
 const syncSelectedOrders = async () => {
   if (selectedWorkOrders.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择要同步的工单');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectWorkOrdersToSync'));
     return;
   }
 
@@ -780,9 +781,9 @@ const syncSelectedOrders = async () => {
     workOrderTableRef.value?.clearSelection();
     selectedWorkOrders.value = [];
 
-    proxy?.$modal.msgSuccess('同步完成');
+    proxy?.$modal.msgSuccess(translateMessage('feedback.syncComplete'));
   } catch (error) {
-    proxy?.$modal.msgError('同步失败');
+    proxy?.$modal.msgError(translateMessage('feedback.syncFailed'));
   }
 };
 

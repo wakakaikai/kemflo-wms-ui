@@ -1,7 +1,7 @@
 <template>
   <div class="node-settings-panel loop-settings">
     <section class="settings-section">
-      <div class="section-title">输入变量</div>
+      <div class="section-title">{{ $t('pageLabels.inputVariables') }}</div>
       <InputMappingEditor v-model="inputMapping" :node="node" @change="emitChange" />
     </section>
 
@@ -41,7 +41,7 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">输出变量</div>
+      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
       <el-input v-model="form.outputVar" placeholder="loopResult" @change="emitChange" />
       <p class="section-desc">循环结束后需要保留的变量请在此配置，否则会被清理。</p>
     </section>

@@ -8,7 +8,7 @@
 
       <div v-if="isGet" class="var-list">
         <div v-for="(row, index) in getRows" :key="index" class="var-row">
-          <el-input v-model="row.name" placeholder="变量名" @change="emitChange" />
+          <el-input v-model="row.name" :placeholder="$t('pageLabels.variableName')" @change="emitChange" />
           <button type="button" class="var-remove" :disabled="getRows.length <= 1" @click="removeGetRow(index)">
             <el-icon :size="14"><Delete /></el-icon>
           </button>
@@ -18,12 +18,12 @@
 
       <div v-else class="var-list">
         <div class="set-head">
-          <span>变量名</span>
+          <span>{{ $t('pageLabels.variableName') }}</span>
           <span>变量值</span>
           <span />
         </div>
         <div v-for="(row, index) in setRows" :key="index" class="set-row">
-          <el-input v-model="row.name" placeholder="变量名" @change="emitChange" />
+          <el-input v-model="row.name" :placeholder="$t('pageLabels.variableName')" @change="emitChange" />
           <div class="set-value-cell">
             <el-select v-model="row.mode" class="set-mode" @change="emitChange">
               <el-option label="引用变量" value="ref" />
@@ -51,7 +51,7 @@
     </section>
 
     <section v-if="isGet" class="settings-section">
-      <div class="section-title">输出变量</div>
+      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
       <p class="section-desc">每个已配置的变量名将自动生成同名 string 输出字段。</p>
     </section>
   </div>

@@ -10,17 +10,17 @@
             <el-form-item label="业务类型" prop="businessType">
               <el-input v-model="queryParams.businessType" placeholder="请输入业务类型" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="状态" prop="status">
+            <el-form-item :label="$t('common.status')" prop="status">
               <el-select v-model="queryParams.status" placeholder="消费状态" clearable style="width: 140px">
                 <el-option label="待消费" value="PENDING" />
                 <el-option label="消费中" value="CONSUMING" />
                 <el-option label="已消费" value="CONSUMED" />
-                <el-option label="失败" value="FAILED" />
+                <el-option :label="$t('pages.failed')" value="FAILED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -39,16 +39,16 @@
 
       <el-table v-loading="loading" :data="eventOutboxList" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column label="事件ID" prop="eventId" min-width="160" />
+        <el-table-column :label="$t('fields.eventId')" prop="eventId" min-width="160" />
         <el-table-column label="事件类型" prop="eventType" min-width="140" />
         <el-table-column label="业务类型" align="center" width="120" prop="businessType" />
-        <el-table-column label="业务ID" prop="businessId" min-width="140" show-overflow-tooltip />
-        <el-table-column label="状态" align="center" width="100">
+        <el-table-column :label="$t('fields.businessId')" prop="businessId" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('common.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="outboxStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="重试次数" align="center" width="80" prop="retryCount" />
+        <el-table-column :label="$t('pageLabels.retryCount')" align="center" width="80" prop="retryCount" />
         <el-table-column label="下次重试" align="center" width="170" prop="nextRetryTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.nextRetryTime) }}</span>
@@ -59,12 +59,12 @@
             <span>{{ proxy?.parseTime(scope.row.consumeTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" label="操作" width="120">
+        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="120">
           <template #default="scope">
             <el-button
               v-if="scope.row.status === 'FAILED' || scope.row.status === 'PENDING'"
@@ -87,6 +87,7 @@
 </template>
 
 <script setup name="AutomationEventOutbox" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getCurrentInstance, ComponentInternalInstance, reactive, ref, toRefs, computed, onMounted } from 'vue';
 import { FormInstance } from 'element-plus';
 import { listEventOutbox, redeliverEventOutbox } from '@/api/automation/eventOutbox';
@@ -148,23 +149,23 @@ const handleSelectionChange = (selection: AutoEventOutboxVo[]) => {
 
 /** 重新投递 */
 const handleRedeliver = async (row: AutoEventOutboxVo) => {
-  await proxy?.$modal.confirm('确认重新投递该事件?');
+  await proxy?.$modal.confirm(translateMessage('feedback.redeliverThisEvent'));
   await redeliverEventOutbox(row.id);
-  proxy?.$modal.msgSuccess('已触发重新投递');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.redeliveryTriggered'));
   await getList();
 };
 
 /** 批量重新投递 */
 const handleBatchRedeliver = async () => {
   if (selectedIds.value.length === 0) {
-    proxy?.$modal.msgWarning('请先选择要重新投递的事件');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectEventsToRedeliver'));
     return;
   }
   await proxy?.$modal.confirm('确认重新投递选中的 ' + selectedIds.value.length + ' 个事件?');
   for (const id of selectedIds.value) {
     await redeliverEventOutbox(id);
   }
-  proxy?.$modal.msgSuccess('批量重新投递成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.batchRedeliverySuccessful'));
   await getList();
 };
 

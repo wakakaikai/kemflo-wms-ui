@@ -4,7 +4,7 @@
       <template #header>
         <div class="workbench-header">
           <div>
-            <h2 class="title">工单发料工作台</h2>
+            <h2 class="title">{{ $t('pages.materialIssueWorkstation') }}</h2>
             <p class="subtitle">{{ WORKBENCH_SUBTITLE }}</p>
           </div>
         </div>

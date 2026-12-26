@@ -10,7 +10,7 @@
       <strong>{{ formatDisplayDuration(totalStats.operationDuration) }}</strong>
     </div>
     <div class="summary-item effective">
-      <span>有效时长</span>
+      <span>{{ $t('fields.validityPeriod') }}</span>
       <strong>{{ formatDisplayDuration(totalStats.effectiveDuration) }}</strong>
     </div>
     <div class="summary-item warning">
@@ -35,14 +35,14 @@
     <div class="chart-panel">
       <div class="chart-title">
         <span>员工累计操作时长 TOP10</span>
-        <small>按总操作{{ unitLabel }}排序</small>
+        <small>按总操作{{ unitLabel }}{{ $t('pages.sortOrder') }}</small>
       </div>
       <div ref="employeeTopRef" class="chart-box"></div>
     </div>
     <div class="chart-panel">
       <div class="chart-title">
         <span>重复上线 TOP10</span>
-        <small>按重复上线{{ unitLabel }}排序</small>
+        <small>按重复上线{{ unitLabel }}{{ $t('pages.sortOrder') }}</small>
       </div>
       <div ref="duplicateTopRef" class="chart-box"></div>
     </div>

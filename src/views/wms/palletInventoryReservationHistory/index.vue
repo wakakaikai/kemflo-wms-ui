@@ -4,30 +4,30 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="预约编号" prop="reservationCode">
-              <el-input v-model="queryParams.reservationCode" placeholder="请输入预约编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.reservationNumber')" prop="reservationCode">
+              <el-input v-model="queryParams.reservationCode" :placeholder="$t('common.enter', { field: $t('fields.reservationNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="栈板编号" prop="palletCode">
-              <el-input v-model="queryParams.palletCode" placeholder="请输入栈板编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
+              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料编码" prop="itemCode">
-              <el-input v-model="queryParams.itemCode" placeholder="请输入物料编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
+              <el-input v-model="queryParams.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="库位编码" prop="locationCode">
-              <el-input v-model="queryParams.locationCode" placeholder="请输入库位编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
+              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="目标库位编码" prop="targetLocationCode">
-              <el-input v-model="queryParams.targetLocationCode" placeholder="请输入目标库位编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.targetLocationCode')" prop="targetLocationCode">
+              <el-input v-model="queryParams.targetLocationCode" :placeholder="$t('common.enterTargetLocation')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="预约时间" prop="reservationDateTimeRange">
+            <el-form-item :label="$t('fields.reservationTime')" prop="reservationDateTimeRange">
               <el-date-picker
                 v-model="queryParams.reservationDateTimeRange"
                 type="datetimerange"
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 range-separator="-"
-                start-placeholder="请选择开始日期"
-                end-placeholder="请选择结束日期"
+                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
+                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
@@ -38,14 +38,14 @@
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 range-separator="-"
-                start-placeholder="请选择开始日期"
-                end-placeholder="请选择结束日期"
+                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
+                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -57,7 +57,7 @@
       <el-tab-pane name="">
         <template #label>
           <el-badge :value="allCount" class="item" color="#67c23a" :offset="[10, 0]" :max="9999999999">
-            <span>全部</span>
+            <span>{{ $t('fields.all') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -81,7 +81,7 @@
       <el-tab-pane name="-1">
         <template #label>
           <el-badge :value="cancelledCount" class="item" color="#f56c6c" :offset="[10, 0]" :max="9999999999">
-            <span>已取消</span>
+            <span>{{ $t('feedback.cancelled') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -91,16 +91,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventoryReservationHistory:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventoryReservationHistory:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventoryReservationHistory:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventoryReservationHistory:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventoryReservationHistory:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventoryReservationHistory:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventoryReservationHistory:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventoryReservationHistory:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button
@@ -121,47 +121,47 @@
 
       <el-table v-loading="loading" :data="palletInventoryReservationHistoryList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" label="预约编号" align="center" prop="reservationCode" />
-        <el-table-column v-if="columns[1].visible" label="预约时间" align="center" prop="reservationDate" />
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.reservationNumber')" align="center" prop="reservationCode" />
+        <el-table-column v-if="columns[1].visible" :label="$t('fields.reservationTime')" align="center" prop="reservationDate" />
 
-        <el-table-column v-if="columns[2].visible" label="预约状态" align="center" prop="reservationStatus">
+        <el-table-column v-if="columns[2].visible" :label="$t('fields.reservationStatus')" align="center" prop="reservationStatus">
           <template #default="scope">
             <dict-tag :options="wms_reservation_status" :value="scope.row.reservationStatus" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[3].visible" label="预约数量" align="center" prop="reservationQuantity" />
+        <el-table-column v-if="columns[3].visible" :label="$t('fields.reservedQuantity')" align="center" prop="reservationQuantity" />
         <el-table-column v-if="columns[4].visible" label="发货时间" align="center" prop="shippedDate" />
-        <el-table-column v-if="columns[5].visible" label="发货数量" align="center" prop="shippedDate" />
-        <el-table-column v-if="columns[6].visible" label="栈板编号" align="center" prop="palletCode" />
-        <el-table-column v-if="columns[7].visible" label="打包编号" align="center" prop="packingCode" />
+        <el-table-column v-if="columns[5].visible" :label="$t('fields.shippedQuantity')" align="center" prop="shippedDate" />
+        <el-table-column v-if="columns[6].visible" :label="$t('fields.palletNumber')" align="center" prop="palletCode" />
+        <el-table-column v-if="columns[7].visible" :label="$t('fields.packingNumber')" align="center" prop="packingCode" />
         <el-table-column v-if="columns[8].visible" label="物料标识卡SN" align="center" prop="materialSn" />
-        <el-table-column v-if="columns[9].visible" label="物料编码" align="center" prop="itemCode" />
-        <el-table-column v-if="columns[10].visible" label="物料名称" align="center" prop="itemName" show-overflow-tooltip />
-        <el-table-column v-if="columns[11].visible" label="批次号" align="center" prop="batchCode" />
-        <el-table-column v-if="columns[12].visible" label="特殊库存标识" align="center" prop="specialInventoryFlag">
+        <el-table-column v-if="columns[9].visible" :label="$t('fields.materialCode')" align="center" prop="itemCode" />
+        <el-table-column v-if="columns[10].visible" :label="$t('fields.materialName')" align="center" prop="itemName" show-overflow-tooltip />
+        <el-table-column v-if="columns[11].visible" :label="$t('fields.batchNumber')" align="center" prop="batchCode" />
+        <el-table-column v-if="columns[12].visible" :label="$t('fields.specialStockIndicator')" align="center" prop="specialInventoryFlag">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[13].visible" label="单位" align="center" prop="unit" />
-        <el-table-column v-if="columns[14].visible" label="预约人" align="center" prop="reservedName" />
-        <el-table-column v-if="columns[15].visible" label="单据类型" align="center" prop="sourceDocType" />
-        <el-table-column v-if="columns[16].visible" label="单据编号" align="center" prop="sourceDocCode" />
-        <el-table-column v-if="columns[17].visible" label="仓库编码" align="center" prop="warehouseCode" />
-        <el-table-column v-if="columns[18].visible" label="库区编码" align="center" prop="areaCode" />
-        <el-table-column v-if="columns[19].visible" label="库位编码" align="center" prop="locationCode" />
-        <el-table-column v-if="columns[20].visible" label="目标仓库编码" align="center" prop="targetWarehouseCode" />
-        <el-table-column v-if="columns[21].visible" label="目标库区编码" align="center" prop="targetAreaCode" />
-        <el-table-column v-if="columns[22].visible" label="目标库位编码" align="center" prop="targetLocationCode" />
-        <el-table-column v-if="columns[23].visible" label="业务伙伴" align="center" prop="businessCode" />
-        <el-table-column v-if="columns[24].visible" label="业务伙伴名称" align="center" prop="businessName" />
-        <el-table-column v-if="columns[25].visible" label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column v-if="columns[13].visible" :label="$t('fields.unit')" align="center" prop="unit" />
+        <el-table-column v-if="columns[14].visible" :label="$t('fields.reservedBy')" align="center" prop="reservedName" />
+        <el-table-column v-if="columns[15].visible" :label="$t('fields.documentTypeField')" align="center" prop="sourceDocType" />
+        <el-table-column v-if="columns[16].visible" :label="$t('fields.documentNumber')" align="center" prop="sourceDocCode" />
+        <el-table-column v-if="columns[17].visible" :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column v-if="columns[18].visible" :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
+        <el-table-column v-if="columns[19].visible" :label="$t('fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column v-if="columns[20].visible" :label="$t('fields.targetWarehouseCode')" align="center" prop="targetWarehouseCode" />
+        <el-table-column v-if="columns[21].visible" :label="$t('fields.targetAreaCode')" align="center" prop="targetAreaCode" />
+        <el-table-column v-if="columns[22].visible" :label="$t('fields.targetLocationCode')" align="center" prop="targetLocationCode" />
+        <el-table-column v-if="columns[23].visible" :label="$t('fields.businessPartner')" align="center" prop="businessCode" />
+        <el-table-column v-if="columns[24].visible" :label="$t('fields.businessPartnerName')" align="center" prop="businessName" />
+        <el-table-column v-if="columns[25].visible" :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:palletInventoryReservationHistory:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:palletInventoryReservationHistory:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -171,10 +171,10 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改栈板库存预约记录对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="700px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="700px" append-to-body>
       <el-form ref="palletInventoryReservationHistoryFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="预约编号" prop="reservationCode">
-          <el-input v-model="form.reservationCode" placeholder="请输入预约编号" />
+        <el-form-item :label="$t('fields.reservationNumber')" prop="reservationCode">
+          <el-input v-model="form.reservationCode" :placeholder="$t('common.enter', { field: $t('fields.reservationNumber') })" />
         </el-form-item>
         <!--        <el-form-item label="预约时间" prop="reservationDate">
           <el-date-picker clearable v-model="form.reservationDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择预约时间"> </el-date-picker>
@@ -182,13 +182,13 @@
         <el-form-item label="已发货时间" prop="shippedDate">
           <el-date-picker clearable v-model="form.shippedDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择已发货时间"> </el-date-picker>
         </el-form-item>-->
-        <el-form-item label="预约状态" prop="reservationStatus">
-          <el-select v-model="form.reservationStatus" placeholder="请选择预约状态">
+        <el-form-item :label="$t('fields.reservationStatus')" prop="reservationStatus">
+          <el-select v-model="form.reservationStatus" :placeholder="$t('common.choose', { field: $t('fields.reservationStatus') })">
             <el-option v-for="dict in wms_reservation_status" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="预约数量" prop="reservationQuantity">
-          <el-input v-model="form.reservationQuantity" placeholder="请输入预约数量" />
+        <el-form-item :label="$t('fields.reservedQuantity')" prop="reservationQuantity">
+          <el-input v-model="form.reservationQuantity" :placeholder="$t('common.enter', { field: $t('fields.reservedQuantity') })" />
         </el-form-item>
         <!--        <el-form-item label="实际数量" prop="actualQuantity">
           <el-input v-model="form.actualQuantity" placeholder="请输入实际数量" />
@@ -243,10 +243,10 @@
         <el-form-item label="目标库区编码" prop="targetAreaCode">
           <el-input v-model="form.targetAreaCode" placeholder="请输入目标库区编码" />
         </el-form-item>-->
-        <el-form-item label="目标库位编码" prop="targetLocationCode">
+        <el-form-item :label="$t('fields.targetLocationCode')" prop="targetLocationCode">
           <el-input
             v-model.trim="form.targetLocationCode"
-            placeholder="请输入目标库位编码"
+            :placeholder="$t('common.enterTargetLocation')"
             clearable
             @keydown.tab.prevent="locationCodeKeyDownTab(form.targetLocationCode)"
             @keydown.enter.prevent="locationCodeKeyDownTab(form.targetLocationCode)"
@@ -262,14 +262,14 @@
         <el-form-item label="业务伙伴名称" prop="businessName">
           <el-input v-model="form.businessName" placeholder="请输入业务伙伴名称" />
         </el-form-item>-->
-        <el-form-item label="备注" prop="remark">
-          <el-input type="textarea" v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input type="textarea" v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -280,6 +280,7 @@
 </template>
 
 <script setup name="PalletInventoryReservationHistory" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listPalletInventoryReservationHistory,
   getPalletInventoryReservationHistory,
@@ -386,33 +387,33 @@ const data = reactive<PageData<PalletInventoryReservationHistoryForm, PalletInve
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID 不能为空', trigger: 'blur' }],
-    // reservationCode: [{ required: true, message: '预约编号不能为空', trigger: 'blur' }],
-    // reservationDate: [{ required: true, message: '预约时间不能为空', trigger: 'blur' }],
-    reservationStatus: [{ required: true, message: '预约状态不能为空', trigger: 'change' }],
-    // shippedDate: [{ required: true, message: '已发货时间不能为空', trigger: 'blur' }],
-    reservationQuantity: [{ required: true, message: '预约数量不能为空', trigger: 'blur' }],
-    // actualQuantity: [{ required: true, message: '发货数量不能为空', trigger: 'blur' }],
-    palletCode: [{ required: true, message: '栈板编号不能为空', trigger: 'blur' }],
-    packingCode: [{ required: true, message: '打包编号不能为空', trigger: 'blur' }],
-    materialSn: [{ required: true, message: '物料标识卡 SN 不能为空', trigger: 'blur' }],
-    itemCode: [{ required: true, message: '物料编码不能为空', trigger: 'blur' }],
-    itemName: [{ required: true, message: '物料名称不能为空', trigger: 'blur' }],
-    batchCode: [{ required: true, message: '批次号不能为空', trigger: 'blur' }],
-    specialInventoryFlag: [{ required: true, message: '特殊库存标识不能为空', trigger: 'blur' }],
-    unit: [{ required: true, message: '单位不能为空', trigger: 'blur' }],
-    reservedBy: [{ required: true, message: '预约人不能为空', trigger: 'blur' }],
-    sourceDocType: [{ required: true, message: '单据类型不能为空', trigger: 'change' }],
-    sourceDocCode: [{ required: true, message: '单据编号不能为空', trigger: 'blur' }],
-    warehouseCode: [{ required: true, message: '仓库编码不能为空', trigger: 'blur' }],
-    areaCode: [{ required: true, message: '库区编码不能为空', trigger: 'blur' }],
-    locationCode: [{ required: true, message: '库位编码不能为空', trigger: 'blur' }],
-    targetWarehouseCode: [{ required: true, message: '目标仓库编码不能为空', trigger: 'blur' }],
-    targetAreaCode: [{ required: true, message: '目标库区编码不能为空', trigger: 'blur' }],
-    targetLocationCode: [{ required: true, message: '目标库位编码不能为空', trigger: 'blur' }],
-    businessCode: [{ required: true, message: '业务伙伴不能为空', trigger: 'blur' }],
-    businessName: [{ required: true, message: '业务伙伴名称不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    // reservationCode: [{ required: true, message: requiredFieldMessage('reservationNumber'), trigger: 'blur' }],
+    // reservationDate: [{ required: true, message: requiredFieldMessage('reservationTime'), trigger: 'blur' }],
+    reservationStatus: [{ required: true, message: requiredFieldMessage('reservationStatus'), trigger: 'change' }],
+    // shippedDate: [{ required: true, message: requiredFieldMessage('shipmentTime'), trigger: 'blur' }],
+    reservationQuantity: [{ required: true, message: requiredFieldMessage('reservedQuantity'), trigger: 'blur' }],
+    // actualQuantity: [{ required: true, message: requiredFieldMessage('shippedQuantity'), trigger: 'blur' }],
+    palletCode: [{ required: true, message: requiredFieldMessage('palletNumber'), trigger: 'blur' }],
+    packingCode: [{ required: true, message: requiredFieldMessage('packingNumber'), trigger: 'blur' }],
+    materialSn: [{ required: true, message: requiredFieldMessage('materialCardSn'), trigger: 'blur' }],
+    itemCode: [{ required: true, message: requiredFieldMessage('materialCode'), trigger: 'blur' }],
+    itemName: [{ required: true, message: requiredFieldMessage('materialName'), trigger: 'blur' }],
+    batchCode: [{ required: true, message: requiredFieldMessage('batchNumber'), trigger: 'blur' }],
+    specialInventoryFlag: [{ required: true, message: requiredFieldMessage('specialStockIndicator'), trigger: 'blur' }],
+    unit: [{ required: true, message: requiredFieldMessage('unit'), trigger: 'blur' }],
+    reservedBy: [{ required: true, message: requiredFieldMessage('reservedBy'), trigger: 'blur' }],
+    sourceDocType: [{ required: true, message: requiredFieldMessage('documentTypeField'), trigger: 'change' }],
+    sourceDocCode: [{ required: true, message: requiredFieldMessage('documentNumber'), trigger: 'blur' }],
+    warehouseCode: [{ required: true, message: requiredFieldMessage('warehouseCode'), trigger: 'blur' }],
+    areaCode: [{ required: true, message: requiredFieldMessage('storageAreaCode'), trigger: 'blur' }],
+    locationCode: [{ required: true, message: requiredFieldMessage('locationCode'), trigger: 'blur' }],
+    targetWarehouseCode: [{ required: true, message: requiredFieldMessage('targetWarehouseCode'), trigger: 'blur' }],
+    targetAreaCode: [{ required: true, message: requiredFieldMessage('targetAreaCode'), trigger: 'blur' }],
+    targetLocationCode: [{ required: true, message: requiredFieldMessage('targetLocationCode'), trigger: 'blur' }],
+    businessCode: [{ required: true, message: requiredFieldMessage('businessPartner'), trigger: 'blur' }],
+    businessName: [{ required: true, message: requiredFieldMessage('businessPartnerName'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }]
   }
 });
 
@@ -626,7 +627,7 @@ const submitForm = () => {
       } else {
         await addPalletInventoryReservationHistory(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -636,9 +637,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: PalletInventoryReservationHistoryVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除栈板库存预约记录编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('palletStockReservation', _ids)).finally(() => (loading.value = false));
   await delPalletInventoryReservationHistory(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

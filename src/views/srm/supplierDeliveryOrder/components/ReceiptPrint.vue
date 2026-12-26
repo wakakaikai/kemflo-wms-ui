@@ -16,7 +16,7 @@
         <span>物流单号：{{ printOrder.trackingNo || '-' }}</span>
       </div>
       <table>
-        <thead><tr><th>序号</th><th>采购订单/行</th><th>物料</th><th>批次</th><th>送货数量</th><th>实收数量</th><th>库位</th><th>状态</th></tr></thead>
+        <thead><tr><th>{{ $t('fields.sequenceNumber') }}</th><th>采购订单/行</th><th>{{ $t('fields.material') }}</th><th>{{ $t('entity.batch') }}</th><th>{{ $t('fields.deliveryQuantity') }}</th><th>实收数量</th><th>{{ $t('fields.location') }}</th><th>{{ $t('common.status') }}</th></tr></thead>
         <tbody>
           <tr v-for="(line, index) in printOrder.details" :key="line.id">
             <td>{{ index + 1 }}</td><td>{{ line.poNumber }}/{{ line.itemNumber }}</td>

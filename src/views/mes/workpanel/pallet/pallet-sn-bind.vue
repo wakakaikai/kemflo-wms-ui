@@ -18,7 +18,7 @@
         <el-row :gutter="18" align="bottom">
           <el-col :xs="24" :sm="24" :md="12">
             <div class="form-field">
-              <el-form-item label="选择产品">
+              <el-form-item :label="$t('pageLabels.selectProduct')">
                 <ItemPalletPickField v-model="searchForm.item" @pick="handleItemPick" />
               </el-form-item>
             </div>
@@ -56,7 +56,7 @@
         <el-col :xs="24" :sm="24" :md="10">
           <div class="scan-field">
             <el-form label-width="70px" class="work-form" @submit.prevent>
-              <el-form-item label="栈板号">
+              <el-form-item :label="$t('fields.palletNumberAlt')">
                 <el-input ref="palletNoInputRef" v-model="palletNo" placeholder="请扫描栈板号" clearable @keydown.tab.prevent="handlePalletNoScan" @keydown.enter.prevent="handlePalletNoScan" />
               </el-form-item>
             </el-form>
@@ -73,7 +73,7 @@
         </el-col>
         <el-col :xs="24" :sm="24" :md="4">
           <div class="action-bar">
-            <el-button v-if="dataSource.length > 0 && searchForm.palletNum > 0 && dataSource.length === searchForm.palletNum" type="primary" class="primary-action" @click="bindPalletSn"> 绑定栈板</el-button>
+            <el-button v-if="dataSource.length > 0 && searchForm.palletNum > 0 && dataSource.length === searchForm.palletNum" type="primary" class="primary-action" @click="bindPalletSn"> {{ $t('pageLabels.bindPallet') }}</el-button>
           </div>
         </el-col>
         <el-col v-if="resultMessage" :span="24">
@@ -88,12 +88,12 @@
         <el-col :span="24">
           <div class="table-shell">
             <el-table :data="pagedDataSource" stripe row-key="sfc">
-              <el-table-column prop="sequence" label="序号" width="80" align="center" sortable />
+              <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="80" align="center" sortable />
               <el-table-column prop="sfc" label="SN" min-width="200" align="center" show-overflow-tooltip />
               <el-table-column prop="snProductTime" label="生产时间" min-width="180" align="center" />
-              <el-table-column label="操作" width="100" align="center" fixed="right">
+              <el-table-column :label="$t('common.operations')" width="100" align="center" fixed="right">
                 <template #default="{ row, $index }">
-                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row, $index)">删除</el-button>
+                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row, $index)">{{ $t('common.delete') }}</el-button>
                 </template>
               </el-table-column>
             </el-table>

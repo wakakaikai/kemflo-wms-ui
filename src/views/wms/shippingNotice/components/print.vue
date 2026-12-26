@@ -4,35 +4,35 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="客户代码" prop="customerCode">
-              <el-input v-model="queryParams.customerCode" placeholder="请输入客户代码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
+              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="客户名称" prop="customerName">
-              <el-input v-model="queryParams.customerName" placeholder="请输入客户名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.customerName')" prop="customerName">
+              <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="客户单号" prop="customerNo">
+            <el-form-item :label="$t('pages.customerOrderNo')" prop="customerNo">
               <el-input v-model="queryParams.customerNo" placeholder="请输入客户订单号" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="发货日期" prop="deliveryTime">
-              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择发货日期" :shortcuts="shortcuts" />
+            <el-form-item :label="$t('fields.shippingDate')" prop="deliveryTime">
+              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.shippingDate') })" :shortcuts="shortcuts" />
             </el-form-item>
-            <el-form-item label="物料" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请输入物料" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="旧料号" prop="oldItem">
-              <el-input v-model="queryParams.oldItem" placeholder="请输入旧料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
+              <el-input v-model="queryParams.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料描述" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" placeholder="请输入物料描述" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="状态" prop="statusList" style="width: 308px">
-              <el-select v-model="queryParams.statusList" placeholder="请选择状态" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="5">
+            <el-form-item :label="$t('common.status')" prop="statusList" style="width: 308px">
+              <el-select v-model="queryParams.statusList" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="5">
                 <el-option v-for="dict in wms_shipping_notice_status" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -64,7 +64,7 @@
             </template>
           </el-dropdown>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingNotice:print']" color="#626aef" plain icon="Printer" @click="handlePrint"> 打印</el-button>
+            <el-button v-hasPermi="['wms:shippingNotice:print']" color="#626aef" plain icon="Printer" @click="handlePrint"> {{ $t('fields.print') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -87,7 +87,7 @@
       >
         <el-table-column type="selection" width="55" align="center"  />
         <el-table-column :label="(queryParams.deliveryTime ? parseTime(queryParams.deliveryTime, '{y}-{m}-{d}') : '') + ' 出货单'">
-          <el-table-column label="状态" align="center" prop="status">
+          <el-table-column :label="$t('common.status')" align="center" prop="status">
             <template #default="scope">
               <dict-tag :options="wms_shipping_notice_status" :value="scope.row.status" />
             </template>
@@ -143,6 +143,7 @@
 </template>
 
 <script setup name="ShippingNotice" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { reactive, ref } from 'vue';
 import { listShippingNotice, updateBatchShippingNotice } from '@/api/wms/shippingNotice';
 import { ShippingNoticeForm, ShippingNoticeQuery, ShippingNoticeVO } from '@/api/wms/shippingNotice/types';
@@ -449,7 +450,7 @@ const handlePrint = () => {
     updateBatchShippingNotice({ shippingNoticeBoList: checkedShippingNoticeList.value });
     handleQuery();
   } else {
-    proxy?.$modal.msgWarning('请选择需要打印的数据');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectDataToPrint'));
   }
 };
 

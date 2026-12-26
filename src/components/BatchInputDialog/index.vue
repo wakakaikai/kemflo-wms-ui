@@ -6,12 +6,12 @@
       </el-form-item>
       <el-form-item>
         <el-button icon="Plus" type="primary" @click="handleAddItems">添加</el-button>
-        <el-button icon="Delete" type="danger" @click="resetInput">清空</el-button>
+        <el-button icon="Delete" type="danger" @click="resetInput">{{ $t('fields.clear') }}</el-button>
       </el-form-item>
     </el-form>
     <el-table :data="items" max-height="300" style="margin-top: 10px" border stripe fixed-header fit>
-      <el-table-column prop="value" label="条码" width="300" align="left" />
-      <el-table-column label="操作" align="center">
+      <el-table-column prop="value" :label="$t('fields.barcode')" width="300" align="left" />
+      <el-table-column :label="$t('common.operations')" align="center">
         <template #default="scope">
           <el-button link type="danger" icon="Delete" @click="removeItem(scope.$index)"></el-button>
         </template>
@@ -19,8 +19,8 @@
     </el-table>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="handleCancel">取 消</el-button>
-        <el-button type="primary" @click="handleSubmit">确 定</el-button>
+        <el-button @click="handleCancel">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="handleSubmit">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>

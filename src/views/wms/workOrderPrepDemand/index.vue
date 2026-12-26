@@ -4,7 +4,7 @@
       <el-tab-pane name="all">
         <template #label>
           <el-badge :value="tabCounts.all" class="tab-badge" :color="ALL_TAB_BADGE_COLOR" :offset="[10, 0]" :show-zero="true" :max="9999999999">
-            <span>全部</span>
+            <span>{{ $t('fields.all') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -28,37 +28,37 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="需求单号" prop="demandNo">
-              <el-input v-model="queryParams.demandNo" placeholder="需求单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.demandNumber')" prop="demandNo">
+              <el-input v-model="queryParams.demandNo" :placeholder="$t('fields.demandNumber')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料编码" prop="materialCode">
-              <el-input v-model="queryParams.materialCode" placeholder="物料编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
+              <el-input v-model="queryParams.materialCode" :placeholder="$t('fields.materialCode')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="单据类型" prop="demandType">
-              <el-select v-model="queryParams.demandType" placeholder="全部" clearable style="width: 140px">
+            <el-form-item :label="$t('fields.documentTypeField')" prop="demandType">
+              <el-select v-model="queryParams.demandType" :placeholder="$t('fields.all')" clearable style="width: 140px">
                 <el-option v-for="opt in wms_prepare_demand_type" :key="opt.value" :label="opt.label" :value="opt.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="状态" prop="demandStatus">
-              <el-select v-model="queryParams.demandStatus" placeholder="全部" clearable :disabled="statusTab !== 'all'" style="width: 140px">
+            <el-form-item :label="$t('common.status')" prop="demandStatus">
+              <el-select v-model="queryParams.demandStatus" :placeholder="$t('fields.all')" clearable :disabled="statusTab !== 'all'" style="width: 140px">
                 <el-option v-for="opt in wms_prepare_demand_status" :key="opt.value" :label="opt.label" :value="opt.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="紧急" prop="isEmergency">
-              <el-select v-model="queryParams.isEmergency" placeholder="全部" clearable style="width: 100px">
-                <el-option label="是" :value="true" />
-                <el-option label="否" :value="false" />
+            <el-form-item :label="$t('pages.urgent')" prop="isEmergency">
+              <el-select v-model="queryParams.isEmergency" :placeholder="$t('fields.all')" clearable style="width: 100px">
+                <el-option :label="$t('pages.yes')" :value="true" />
+                <el-option :label="$t('pages.no')" :value="false" />
               </el-select>
             </el-form-item>
             <!--            <el-form-item label="创建时间">
               <el-date-picker v-model="dateRange" type="daterange" value-format="YYYY-MM-DD" range-separator="-" start-placeholder="开始" end-placeholder="结束" style="width: 240px" />
             </el-form-item>-->
-            <el-form-item label="创建时间" prop="dateTimeRange">
-              <el-date-picker v-model="dateRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" start-placeholder="请选择开始日期" end-placeholder="请选择结束日期" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
+            <el-form-item :label="$t('common.createdAt')" prop="dateTimeRange">
+              <el-date-picker v-model="dateRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })" :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -69,14 +69,14 @@
       <template #header>
         <div class="list-toolbar">
           <div class="toolbar-left">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderPrepDemand:edit']">修改</el-button>
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderPrepDemand:remove']">删除</el-button>
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderPrepDemand:export']">导出</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderPrepDemand:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderPrepDemand:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderPrepDemand:export']">{{ $t('common.export') }}</el-button>
           </div>
           <div class="toolbar-right">
             <el-radio-group v-model="viewMode" size="small">
-              <el-radio-button value="card">卡片</el-radio-button>
-              <el-radio-button value="table">表格</el-radio-button>
+              <el-radio-button value="card">{{ $t('pageLabels.cards') }}</el-radio-button>
+              <el-radio-button value="table">{{ $t('pageLabels.table') }}</el-radio-button>
             </el-radio-group>
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
           </div>
@@ -92,24 +92,24 @@
         <template v-else>
           <el-table :data="prepDemandList" @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="55" align="center" />
-            <el-table-column label="需求单号" align="center" prop="demandNo" min-width="160">
+            <el-table-column :label="$t('fields.demandNumber')" align="center" prop="demandNo" min-width="160">
               <template #default="{ row }">
                 <router-link :to="'/workOrderPrepDemandLine?demandNo=' + row.demandNo" class="link-type">
                   <span>{{ row.demandNo }}</span>
                 </router-link>
               </template>
             </el-table-column>
-            <el-table-column label="单据类型" align="center" min-width="110">
+            <el-table-column :label="$t('fields.documentTypeField')" align="center" min-width="110">
               <template #default="{ row }">
                 <dict-tag :options="wms_prepare_demand_type" :value="row.demandType" />
               </template>
             </el-table-column>
-            <el-table-column label="状态" align="center" prop="demandStatus" min-width="100">
+            <el-table-column :label="$t('common.status')" align="center" prop="demandStatus" min-width="100">
               <template #default="{ row }">
                 <dict-tag :options="wms_prepare_demand_status" :value="row.demandStatus" />
               </template>
             </el-table-column>
-            <el-table-column label="齐套率" align="center" min-width="120">
+            <el-table-column :label="$t('pages.kitCompletionRate')" align="center" min-width="120">
               <template #default="{ row }">
                 <div class="table-kit">
                   <span :style="{ color: kitRateColor(resolvePrepDemandKitRate(row)) }">{{ formatKitRate(resolvePrepDemandKitRate(row)) }}%</span>
@@ -118,20 +118,20 @@
               </template>
             </el-table-column>
             <!--            <el-table-column label="工单数" align="center" prop="workOrderCount" min-width="80" />-->
-            <el-table-column label="待发" align="center" min-width="80">
+            <el-table-column :label="$t('pages.pendingIssue')" align="center" min-width="80">
               <template #default="{ row }">{{ formatQty(row.totalRequired) ?? '-' }}</template>
             </el-table-column>
-            <el-table-column label="已发" align="center" min-width="80">
+            <el-table-column :label="$t('pages.issued')" align="center" min-width="80">
               <template #default="{ row }">{{ formatQty(row.totalIssuedQty) ?? '-' }}</template>
             </el-table-column>
-            <el-table-column label="缺料" align="center" min-width="80">
+            <el-table-column :label="$t('pages.shortage')" align="center" min-width="80">
               <template #default="{ row }">{{ formatQty(row.totalShortage) ?? '-' }}</template>
             </el-table-column>
-            <el-table-column label="紧急" align="center" min-width="70">
-              <template #default="{ row }"><el-tag v-if="row.isEmergency" type="danger" size="small">是</el-tag><span v-else>-</span></template>
+            <el-table-column :label="$t('pages.urgent')" align="center" min-width="70">
+              <template #default="{ row }"><el-tag v-if="row.isEmergency" type="danger" size="small">{{ $t('pages.yes') }}</el-tag><span v-else>-</span></template>
             </el-table-column>
-            <el-table-column label="创建时间" align="center" prop="createTime" min-width="160"> </el-table-column>
-            <el-table-column label="操作" align="center" width="160" fixed="right">
+            <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" min-width="160"> </el-table-column>
+            <el-table-column :label="$t('common.operations')" align="center" width="160" fixed="right">
               <template #default="{ row }">
                 <el-button link type="primary" icon="View" @click="openDetail(row.id)" v-hasPermi="['wms:workOrderPrepDemand:query']"></el-button>
                 <el-button link type="primary" icon="Edit" @click="handleUpdate(row)" v-hasPermi="['wms:workOrderPrepDemand:edit']" />
@@ -147,25 +147,25 @@
 
     <prep-demand-detail-drawer v-model="detailVisible" :demand-id="currentDemandId" @edit="openEditFromDetail" @go-issue="openIssue" />
 
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="520px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="520px" append-to-body>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
-        <el-form-item label="需求单号"><el-input v-model="form.demandNo" disabled /></el-form-item>
-        <el-form-item label="单据类型">
+        <el-form-item :label="$t('fields.demandNumber')"><el-input v-model="form.demandNo" disabled /></el-form-item>
+        <el-form-item :label="$t('fields.documentTypeField')">
           <el-input :model-value="proxy?.selectDictLabel(wms_prepare_demand_type, form.demandType)" disabled />
         </el-form-item>
-        <el-form-item label="状态" prop="demandStatus">
-          <el-select v-model="form.demandStatus" placeholder="请选择状态" style="width: 100%">
+        <el-form-item :label="$t('common.status')" prop="demandStatus">
+          <el-select v-model="form.demandStatus" :placeholder="$t('common.choose', { field: $t('fields.status') })" style="width: 100%">
             <el-option v-for="opt in wms_prepare_demand_status" :key="opt.value" :label="opt.label" :value="opt.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="紧急" prop="isEmergency"><el-switch v-model="form.isEmergency" /></el-form-item>
-        <el-form-item v-if="form.isEmergency" label="紧急等级" prop="emergencyLevel"><el-input-number v-model="form.emergencyLevel" :min="1" :max="9" /></el-form-item>
-        <el-form-item v-if="form.isEmergency" label="紧急原因" prop="emergencyReason"><el-input v-model="form.emergencyReason" type="textarea" :rows="2" /></el-form-item>
-        <el-form-item label="备注" prop="remark"><el-input v-model="form.remark" type="textarea" :rows="3" /></el-form-item>
+        <el-form-item :label="$t('pages.urgent')" prop="isEmergency"><el-switch v-model="form.isEmergency" /></el-form-item>
+        <el-form-item v-if="form.isEmergency" :label="$t('fields.urgencyLevel')" prop="emergencyLevel"><el-input-number v-model="form.emergencyLevel" :min="1" :max="9" /></el-form-item>
+        <el-form-item v-if="form.isEmergency" :label="$t('fields.urgencyReason')" prop="emergencyReason"><el-input v-model="form.emergencyReason" type="textarea" :rows="2" /></el-form-item>
+        <el-form-item :label="$t('common.remark')" prop="remark"><el-input v-model="form.remark" type="textarea" :rows="3" /></el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="dialog.visible = false">取消</el-button>
-        <el-button type="primary" :loading="buttonLoading" @click="submitForm">确定</el-button>
+        <el-button @click="dialog.visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="buttonLoading" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
 
@@ -174,6 +174,7 @@
 </template>
 
 <script setup name="WorkOrderPrepDemand" lang="ts">
+import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { formatQty, formatQtyWithUnit } from '@/utils/ruoyi';
 import { listWorkOrderPrepDemand, getPrepDemand, updateWorkOrderPrepDemand, delWorkOrderPrepDemand } from '@/api/wms/workOrderPrepDemand';
 import type { WorkOrderPrepDemandForm, WorkOrderPrepDemandQuery, WorkOrderPrepDemandVO } from '@/api/wms/workOrderPrepDemand/types';
@@ -231,7 +232,7 @@ const data = reactive<PageData<WorkOrderPrepDemandForm, WorkOrderPrepDemandQuery
     isEmergency: undefined,
     params: {}
   },
-  rules: { demandStatus: [{ required: true, message: '状态不能为空', trigger: 'change' }] }
+  rules: { demandStatus: [{ required: true, message: requiredFieldMessage('status'), trigger: 'change' }] }
 });
 const { queryParams, form, rules } = toRefs(data);
 
@@ -471,7 +472,7 @@ const submitForm = () => {
     buttonLoading.value = true;
     try {
       await updateWorkOrderPrepDemand(form.value);
-      proxy?.$modal.msgSuccess('修改成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.updated'));
       dialog.visible = false;
       await getList();
     } finally {
@@ -483,7 +484,7 @@ const handleDelete = async (row?: WorkOrderPrepDemandVO) => {
   const deleteIds = row?.id ?? ids.value;
   await proxy?.$modal.confirm(`是否确认删除备料需求编号为"${deleteIds}"的数据项？`);
   await delWorkOrderPrepDemand(deleteIds);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 const handleExport = () => {

@@ -48,7 +48,7 @@
               <el-button :disabled="!lastRows.length" @click="applyPreview">{{ t('printDesigner.apiDataset.applyPreview') }}</el-button>
             </div>
           </div>
-          <div class="pds-hint">{{ t('printDesigner.apiDataset.urlHint') }}</div>
+          <div class="pds-hint">{{ t('printDesigner.apiDataset.urlHint', { example: '${paramName}' }) }}</div>
         </el-form-item>
       </el-form>
 

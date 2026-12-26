@@ -5,7 +5,7 @@
         <el-card shadow="hover">
           <template #header>
             <Monitor style="width: 1em; height: 1em; vertical-align: middle" />
-            <span style="vertical-align: middle">基本信息</span>
+            <span style="vertical-align: middle">{{ $t('pages.basicInformation') }}</span>
           </template>
 
           <div class="el-table el-table--enable-row-hover el-table--medium">
@@ -25,7 +25,7 @@
                     <div v-if="cache.info" class="cell">{{ cache.info.redis_mode === 'standalone' ? '单机' : '集群' }}</div>
                   </td>
                   <td class="el-table__cell is-leaf">
-                    <div class="cell">端口</div>
+                    <div class="cell">{{ $t('pageLabels.port') }}</div>
                   </td>
                   <td class="el-table__cell is-leaf">
                     <div v-if="cache.info" class="cell">{{ cache.info.tcp_port }}</div>

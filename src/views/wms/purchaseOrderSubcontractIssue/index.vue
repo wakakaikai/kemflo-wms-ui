@@ -2,7 +2,7 @@
   <div class="p-2">
     <el-card shadow="never">
       <el-tabs v-model="activeTab">
-        <el-tab-pane label="采购单" name="po">
+        <el-tab-pane :label="$t('pages.purchaseOrder')" name="po">
           <PoSubcontractIssue />
         </el-tab-pane>
         <el-tab-pane label="物料+供应商" name="material" lazy>

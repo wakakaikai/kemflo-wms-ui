@@ -2,7 +2,7 @@
   <transition name="drawer-slide">
     <aside v-if="visible" class="settings-drawer" role="dialog" aria-modal="false">
       <header class="drawer-header">
-        <button class="drawer-icon-btn" aria-label="关闭" @click="handleCancel">
+        <button class="drawer-icon-btn" :aria-label="$t('common.close')" @click="handleCancel">
           <el-icon><Close /></el-icon>
         </button>
         <div class="drawer-title-wrap">
@@ -15,10 +15,10 @@
         <button class="drawer-icon-btn" title="修改名称" @click="renameNode">
           <el-icon><EditPen /></el-icon>
         </button>
-        <button v-if="canCopy" class="drawer-icon-btn" title="复制" @click="copyNode">
+        <button v-if="canCopy" class="drawer-icon-btn" :title="$t('fields.copy')" @click="copyNode">
           <el-icon><CopyDocument /></el-icon>
         </button>
-        <button v-if="canDelete" class="drawer-icon-btn is-danger" title="删除" @click="deleteNode">
+        <button v-if="canDelete" class="drawer-icon-btn is-danger" :title="$t('common.delete')" @click="deleteNode">
           <el-icon><Delete /></el-icon>
         </button>
       </header>
@@ -28,7 +28,7 @@
           v-model="description"
           type="textarea"
           :rows="2"
-          placeholder="描述"
+          :placeholder="$t('fields.description')"
           @change="onDescriptionChange"
         />
       </div>
@@ -91,6 +91,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref, watch } from 'vue';
 import { Node } from '@antv/x6';
 import { Close, CopyDocument, Delete, EditPen } from '@element-plus/icons-vue';
@@ -206,8 +207,8 @@ async function renameNode() {
   try {
     const { value } = await ElMessageBox.prompt('请输入节点名称', '修改名称', {
       inputValue: drawerTitle.value,
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
+      confirmButtonText: translateMessage('common.confirm'),
+      cancelButtonText: translateMessage('common.cancel'),
       inputValidator: (val) => (val?.trim() ? true : '名称不能为空'),
     });
     const name = value?.trim();

@@ -78,9 +78,9 @@ export interface MesReportHRDifferenceDataVO {
   leaveTypeIds?: string;
   /** 当天涉及的请假简称。 */
   leaveTypes?: string;
-  /** 当天涉及的加班类型ID。 */
+  /** 排班节假日类型InfoCode。 */
   overtimeTypeIds?: string;
-  /** 当天涉及的加班描述，来源于AttendanceType.ShortName。 */
+  /** 排班节假日类型描述，来源于CodeInfo.ScName。 */
   overtimeTypes?: string;
   /** 当天MES成功报工记录数。 */
   reportCount: number;

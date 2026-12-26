@@ -7,7 +7,7 @@
           v-model="state.menuQuery"
           class="layout-search-dialog__autocomplete"
           :fetch-suggestions="menuSearch"
-          placeholder="搜索"
+          :placeholder="$t('fields.searchAlt')"
           :fit-input-width="true"
           @select="onHandleSelect"
         >
@@ -27,6 +27,7 @@
 </template>
 
 <script setup lang="ts" name="layoutBreadcrumbSearch">
+import { translateRouteTitle } from '@/utils/i18n';
 import { getNormalPath } from '@/utils/ruoyi';
 import { isHttp } from '@/utils/validate';
 import { usePermissionStore } from '@/store/modules/permission';
@@ -51,11 +52,14 @@ const state = reactive<SearchState>({
   menuList: []
 });
 
+watchEffect(() => {
+  if (state.isShowSearch) state.menuList = generateRoutes(routes.value as any);
+});
+
 // 搜索弹窗打开
 const openSearch = () => {
   state.menuQuery = '';
   state.isShowSearch = true;
-  state.menuList = generateRoutes(routes.value as any);
   nextTick(() => {
     setTimeout(() => {
       layoutMenuAutocompleteRef.value.focus();
@@ -88,7 +92,7 @@ const generateRoutes = (routes: RouteRecordRaw[], basePath = '', prefixTitle: st
         title: [...prefixTitle]
       };
       if (r.meta && r.meta.title) {
-        data.title = [...data.title, r.meta.title];
+        data.title = [...data.title, translateRouteTitle(String(r.meta.title))];
         if (r.redirect !== 'noRedirect') {
           // only push the routes with title
           // special case: need to exclude parent router without redirect

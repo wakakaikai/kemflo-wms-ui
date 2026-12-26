@@ -1,15 +1,15 @@
 <template>
   <div class="node-settings-panel jdbc-settings">
     <section class="settings-section">
-      <div class="section-title">输入变量</div>
+      <div class="section-title">{{ $t('pageLabels.inputVariables') }}</div>
       <InputMappingEditor v-model="inputMapping" :node="node" @change="emitChange" />
     </section>
 
     <section class="settings-section">
-      <div class="section-title">数据源</div>
+      <div class="section-title">{{ $t('pageLabels.dataSource') }}</div>
       <div class="datasource-row">
         <el-input v-model="form.dataSourceName" placeholder="master / 业务数据源" @change="emitChange" />
-        <el-button @click="emitChange">选择</el-button>
+        <el-button @click="emitChange">{{ $t('fields.select') }}</el-button>
       </div>
     </section>
 
@@ -26,7 +26,7 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">输出变量</div>
+      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
       <div class="output-row">
         <el-select v-model="form.outputType" class="output-type-select" @change="emitChange">
           <el-option label="object[]" value="object[]" />

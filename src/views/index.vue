@@ -2,8 +2,8 @@
   <div class="app-container home">
     <el-row :gutter="20">
       <el-col :sm="24" :lg="12" style="padding-left: 20px">
-        <h2>制造管理系统</h2>
-        <p><b>当前版本:</b> <span>v1.0.0</span></p>
+        <h2>{{ $t('login.title') }}</h2>
+        <p><b>{{ $t('home.version') }}</b> <span>v1.0.0</span></p>
       </el-col>
     </el-row>
     <el-divider />

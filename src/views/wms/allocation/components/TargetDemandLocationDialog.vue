@@ -18,8 +18,8 @@
             <el-radio v-model="selectedId" :value="rowKey(row)">&nbsp;</el-radio>
           </template>
         </el-table-column>
-        <el-table-column prop="locationCode" label="库位编码" min-width="120" />
-        <el-table-column label="库位名称" min-width="200" show-overflow-tooltip>
+        <el-table-column prop="locationCode" :label="$t('fields.locationCode')" min-width="120" />
+        <el-table-column :label="$t('fields.locationName')" min-width="200" show-overflow-tooltip>
           <template #default="{ row }">{{ row.locationName || '-' }}</template>
         </el-table-column>
         <el-table-column prop="warehouseCode" label="仓别代码" min-width="100" show-overflow-tooltip />
@@ -27,12 +27,13 @@
       <el-empty v-if="!loading && !locationList.length" description="当前需求人暂无负责库位" :image-size="72" />
     </div>
     <template #footer>
-      <el-button @click="handleClose">取消</el-button>
+      <el-button @click="handleClose">{{ $t('common.cancel') }}</el-button>
       <el-button type="primary" :loading="submitting" :disabled="!selectedRow" @click="handleConfirm">确认生成</el-button>
     </template>
   </el-dialog>
 </template>
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, watch } from 'vue';
 import { ElMessage } from 'element-plus';
 import { listLineWarehouseUser } from '@/api/wms/lineWarehouseUser/index';
@@ -89,7 +90,7 @@ const loadLocations = async () => {
     locationList.value = rows.filter((row) => String(row.locationCode || '').trim());
   } catch {
     locationList.value = [];
-    ElMessage.error('加载负责库位失败');
+    ElMessage.error(translateMessage('feedback.cannotLoadAssignedLocations'));
   } finally {
     loading.value = false;
   }
@@ -123,7 +124,7 @@ const handleConfirm = () => {
   const row = selectedRow.value;
   const locationCode = String(row?.locationCode || '').trim();
   if (!locationCode) {
-    ElMessage.warning('请选择目标库位');
+    ElMessage.warning(translateMessage('feedback.selectTargetLocation'));
     return;
   }
   emit('confirm', {

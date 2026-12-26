@@ -4,20 +4,20 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="工单号" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="条码" prop="sfc">
-              <el-input v-model="queryParams.sfc" placeholder="请输入条码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.barcode')" prop="sfc">
+              <el-input v-model="queryParams.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="打印类型" prop="type">
-              <el-select v-model="queryParams.type" placeholder="请选择打印类型" clearable>
+            <el-form-item :label="$t('fields.printType')" prop="type">
+              <el-select v-model="queryParams.type" :placeholder="$t('common.choose', { field: $t('fields.printType') })" clearable>
                 <el-option v-for="dict in mes_shop_order_sfc_print_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -37,7 +37,7 @@
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderSfcReprintAuthorizeHistory:remove']">删除</el-button>
           </el-col>-->
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderSfcReprintAuthorizeHistory:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderSfcReprintAuthorizeHistory:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -46,20 +46,20 @@
       <el-table v-loading="loading" :data="shopOrderSfcReprintAuthorizeHistoryList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="追踪ID" align="center" prop="traceId" />-->
-        <el-table-column v-if="columns[0].visible" label="工单号" align="center" prop="shopOrder" />
-        <el-table-column v-if="columns[1].visible" label="条码" align="center" prop="sfc" />
-        <el-table-column v-if="columns[2].visible" label="打印类型" align="center" prop="type">
+        <el-table-column v-if="columns[0].visible" :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column v-if="columns[1].visible" :label="$t('fields.barcode')" align="center" prop="sfc" />
+        <el-table-column v-if="columns[2].visible" :label="$t('fields.printType')" align="center" prop="type">
           <template #default="scope">
             <dict-tag :options="mes_shop_order_sfc_print_type" :value="scope.row.type" />
           </template>
         </el-table-column>
         <el-table-column v-if="columns[3].visible" label="授权时间" align="center" prop="dateTime" />
         <el-table-column v-if="columns[4].visible" label="补打次数" align="center" prop="reprintQuantity" />
-        <el-table-column v-if="columns[5].visible" label="创建者" align="center" prop="creator" />
-        <el-table-column v-if="columns[6].visible" label="创建时间" align="center" prop="createTime" />
-        <el-table-column v-if="columns[7].visible" label="更新者" align="center" prop="updater" />
-        <el-table-column v-if="columns[8].visible" label="更新时间" align="center" prop="modifyTime" />
-        <el-table-column v-if="columns[9].visible" label="备注" align="center" prop="remark" width="180" show-overflow-tooltip />
+        <el-table-column v-if="columns[5].visible" :label="$t('fields.createdBy')" align="center" prop="creator" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[7].visible" :label="$t('fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column v-if="columns[8].visible" :label="$t('common.updatedAt')" align="center" prop="modifyTime" />
+        <el-table-column v-if="columns[9].visible" :label="$t('common.remark')" align="center" prop="remark" width="180" show-overflow-tooltip />
         <!--        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
@@ -75,13 +75,13 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改工单条码补打授权历史对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderSfcReprintAuthorizeHistoryFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item label="工单号" prop="shopOrder">
-          <el-input v-model="form.shopOrder" placeholder="请输入工单号" />
+        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item label="条码" prop="sfc">
-          <el-input v-model="form.sfc" placeholder="请输入条码" />
+        <el-form-item :label="$t('fields.barcode')" prop="sfc">
+          <el-input v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" />
         </el-form-item>
         <el-form-item label="授权时间" prop="dateTime">
           <el-date-picker clearable v-model="form.dateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择授权时间"> </el-date-picker>
@@ -89,29 +89,29 @@
         <el-form-item label="授权补打次数" prop="reprintQuantity">
           <el-input v-model="form.reprintQuantity" placeholder="请输入授权补打次数" />
         </el-form-item>
-        <el-form-item label="创建者" prop="creator">
-          <el-input v-model="form.creator" placeholder="请输入创建者" />
+        <el-form-item :label="$t('fields.createdBy')" prop="creator">
+          <el-input v-model="form.creator" :placeholder="$t('common.enter', { field: $t('fields.createdBy') })" />
         </el-form-item>
-        <el-form-item label="更新者" prop="updater">
-          <el-input v-model="form.updater" placeholder="请输入更新者" />
+        <el-form-item :label="$t('fields.updatedBy')" prop="updater">
+          <el-input v-model="form.updater" :placeholder="$t('common.enter', { field: $t('fields.updatedBy') })" />
         </el-form-item>
-        <el-form-item label="更新时间" prop="modifyTime">
-          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择更新时间"> </el-date-picker>
+        <el-form-item :label="$t('common.updatedAt')" prop="modifyTime">
+          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('common.updatedAt') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="租户组织ID" prop="tenantOrgId">
-          <el-input v-model="form.tenantOrgId" placeholder="请输入租户组织ID" />
+        <el-form-item :label="$t('fields.tenantOrganizationId')" prop="tenantOrgId">
+          <el-input v-model="form.tenantOrgId" :placeholder="$t('common.enter', { field: $t('fields.tenantOrganizationId') })" />
         </el-form-item>
         <el-form-item label="组织ID" prop="belongOrgId">
           <el-input v-model="form.belongOrgId" placeholder="请输入组织ID" />
         </el-form-item>
-        <el-form-item label="删除标识" prop="deleteFlag">
-          <el-input v-model="form.deleteFlag" placeholder="请输入删除标识" />
+        <el-form-item :label="$t('fields.deletionFlag')" prop="deleteFlag">
+          <el-input v-model="form.deleteFlag" :placeholder="$t('common.enter', { field: $t('fields.deletionFlag') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -119,6 +119,7 @@
 </template>
 
 <script setup name="ShopOrderSfcReprintAuthorizeHistory" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listShopOrderSfcReprintAuthorizeHistory,
   getShopOrderSfcReprintAuthorizeHistory,
@@ -184,9 +185,9 @@ const data = reactive<PageData<ShopOrderSfcReprintAuthorizeHistoryForm, ShopOrde
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    shopOrder: [{ required: true, message: '工单号不能为空', trigger: 'blur' }],
-    sfc: [{ required: true, message: '条码不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    shopOrder: [{ required: true, message: requiredFieldMessage('workOrderNumber'), trigger: 'blur' }],
+    sfc: [{ required: true, message: requiredFieldMessage('barcode'), trigger: 'blur' }]
   }
 });
 
@@ -272,7 +273,7 @@ const submitForm = () => {
       } else {
         await addShopOrderSfcReprintAuthorizeHistory(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -282,9 +283,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: ShopOrderSfcReprintAuthorizeHistoryVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除工单条码补打授权历史编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('barcodeReprintAuthorizationHistory', _ids)).finally(() => (loading.value = false));
   await delShopOrderSfcReprintAuthorizeHistory(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

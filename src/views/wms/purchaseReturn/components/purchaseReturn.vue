@@ -16,15 +16,15 @@
       <div v-show="historyExpanded" class="history-card-body">
         <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
           <!-- 默认显示的搜索项 -->
-          <el-form-item label="物料凭证号" prop="sapMaterialOrderNo">
-            <HistoryInput v-model="queryParams.sapMaterialOrderNo" :config="sapMaterialOrderNoConfig" placeholder="请输入物料凭证号" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.materialDocumentNumber')" prop="sapMaterialOrderNo">
+            <HistoryInput v-model="queryParams.sapMaterialOrderNo" :config="sapMaterialOrderNoConfig" :placeholder="$t('common.enter', { field: $t('fields.materialDocumentNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="采购单号" prop="sourceDocCode">
-            <HistoryInput v-model="queryParams.sourceDocCode" :config="sourceDocCodeConfig" placeholder="请输入采购单号" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.purchaseOrderNumber')" prop="sourceDocCode">
+            <HistoryInput v-model="queryParams.sourceDocCode" :config="sourceDocCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
 
@@ -53,10 +53,10 @@
           </div>
           <div class="header-actions" @click.stop>
             <el-radio-group v-model="transferMode" @change="handleTransferModeChange">
-              <el-radio-button label="fixed">固定库位</el-radio-button>
-              <el-radio-button label="multiple">多库位</el-radio-button>
+              <el-radio-button label="fixed">{{ $t('pages.fixedLocation') }}</el-radio-button>
+              <el-radio-button label="multiple">{{ $t('pages.multipleLocations') }}</el-radio-button>
             </el-radio-group>
-            <el-button type="danger" @click="clearTransferList" :disabled="transferList.length === 0">清空列表</el-button>
+            <el-button type="danger" @click="clearTransferList" :disabled="transferList.length === 0">{{ $t('pages.clearList') }}</el-button>
             <right-toolbar :search="false" :columns="transferColumns" />
           </div>
         </div>
@@ -82,13 +82,13 @@
                 </el-form-item>
               </el-col>-->
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="抬头文本" prop="bktxt">
-                  <HistoryInput v-model="fixedTransferForm.bktxt" :config="bktxtConfig" placeholder="请输入抬头文本" />
+                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedTransferForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="过账日期" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedTransferForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" placeholder="请选择接收日期" />
+                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedTransferForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.receiptDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -111,42 +111,42 @@
           <!--            <el-table-column label="物料凭证号" prop="sapMaterialOrderNo" />
             <el-table-column label="凭证项次" prop="sapMaterialItem" />-->
           <!--          <el-table-column label="移动类型" prop="moveType" width="88" align="center" />-->
-          <el-table-column v-if="transferColumns[0].visible" label="采购单号" prop="sourceDocCode" min-width="120" />
+          <el-table-column v-if="transferColumns[0].visible" :label="$t('fields.purchaseOrderNumber')" prop="sourceDocCode" min-width="120" />
           <el-table-column v-if="transferColumns[1].visible" label="采购项次" prop="poItemNo" width="88" align="center">
             <template #default="scope">
               <span>{{ scope.row.poItemNo ?? scope.row.sourceDocItem ?? '' }}</span>
             </template>
           </el-table-column>
-          <el-table-column v-if="transferColumns[2].visible" label="物料编码" prop="itemCode" min-width="130" />
-          <el-table-column v-if="transferColumns[3].visible" label="物料名称" prop="itemName" min-width="160" show-overflow-tooltip />
-          <el-table-column v-if="transferColumns[5].visible" label="源库位信息" min-width="200">
+          <el-table-column v-if="transferColumns[2].visible" :label="$t('fields.materialCode')" prop="itemCode" min-width="130" />
+          <el-table-column v-if="transferColumns[3].visible" :label="$t('fields.materialName')" prop="itemName" min-width="160" show-overflow-tooltip />
+          <el-table-column v-if="transferColumns[5].visible" :label="$t('fields.sourceLocationInformation')" min-width="200">
             <template #default="scope">
               <div class="source-location-cell">
                 <div>
-                  <div>仓库: {{ scope.row.sourceWarehouseCode || scope.row.warehouseCode || '-' }}</div>
-                  <div>库位: {{ scope.row.sourceLocationCode || scope.row.locationCode || '-' }}</div>
+                  <div>{{ $t('pages.warehouse') }} {{ scope.row.sourceWarehouseCode || scope.row.warehouseCode || '-' }}</div>
+                  <div>{{ $t('pages.location') }} {{ scope.row.sourceLocationCode || scope.row.locationCode || '-' }}</div>
                   <div>批次: {{ scope.row.batchCode || '-' }}</div>
                 </div>
                 <el-button v-if="isTreeParentRow(scope.row)" link type="primary" icon="Search" @click="openInventoryDialog(scope.row)"></el-button>
               </div>
             </template>
           </el-table-column>
-          <el-table-column v-if="transferColumns[6].visible" label="库存标识" align="center" prop="specialInventoryFlag" min-width="100">
+          <el-table-column v-if="transferColumns[6].visible" :label="$t('pages.stockId')" align="center" prop="specialInventoryFlag" min-width="100">
             <template #default="scope">
               <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
             </template>
           </el-table-column>
-          <el-table-column v-if="transferColumns[7].visible" label="业务伙伴" align="center" min-width="120">
+          <el-table-column v-if="transferColumns[7].visible" :label="$t('fields.businessPartner')" align="center" min-width="120">
             <template #default="scope">
-              <el-input v-model="scope.row.supplierCode" placeholder="供应商寄售编码" v-if="scope.row.specialInventoryFlag == 'K'" />
-              <el-input v-model="scope.row.customerCode" placeholder="客户寄售编码" v-else-if="scope.row.specialInventoryFlag == 'W'" />
+              <el-input v-model="scope.row.supplierCode" :placeholder="$t('pageLabels.supplierConsignmentCode')" v-if="scope.row.specialInventoryFlag == 'K'" />
+              <el-input v-model="scope.row.customerCode" :placeholder="$t('pageLabels.customerConsignmentCode')" v-else-if="scope.row.specialInventoryFlag == 'W'" />
               <span v-else />
             </template>
           </el-table-column>
 
-          <el-table-column v-if="transferColumns[8].visible" label="库存类型" prop="inventoryType" align="center" min-width="130">
+          <el-table-column v-if="transferColumns[8].visible" :label="$t('fields.stockType')" prop="inventoryType" align="center" min-width="130">
             <template #default="scope">
-              <el-select v-model="scope.row.inventoryType" placeholder="请选择库存类型" style="width: 100%" @change="handleInventoryTypeChange(scope.row)">
+              <el-select v-model="scope.row.inventoryType" :placeholder="$t('common.choose', { field: $t('fields.stockType') })" style="width: 100%" @change="handleInventoryTypeChange(scope.row)">
                 <el-option v-for="dict in wms_inventory_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </template>
@@ -179,7 +179,7 @@
               {{ formatQtyWithUnit(scope.row.inventoryQuantity, scope.row.inventoryUnit || scope.row.unit) }}
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="80" align="center">
+          <el-table-column :label="$t('common.operations')" width="80" align="center">
             <template #default="scope">
               <el-button v-if="isTreeParentRow(scope.row)" type="danger" link icon="Delete" @click.stop="removeFromTransferList(scope.row.transferRowKey)"></el-button>
             </template>
@@ -209,6 +209,7 @@
 </template>
 
 <script setup name="PurchaseReturn" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref, reactive, onMounted } from 'vue';
 import { listInventoryMovement } from '@/api/wms/inventoryMovement';
 import ReverseMovementTreeTable from '@/views/wms/inventoryReverse/components/ReverseMovementTreeTable.vue';
@@ -714,7 +715,7 @@ const handleSelectionChange = (selection: ReverseTreeRow[]) => {
 /** 添加选中项到移转列表（101 主行 + 接口 childMovementList 的 543 子行） */
 const addSelectedToTransferList = async () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy.$modal.msgWarning('请先选择要退货的记录');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectRecordsToReturn'));
     return;
   }
 
@@ -872,7 +873,7 @@ const openInventoryDialog = (row: any) => {
     return;
   }
   if (!String(row.itemCode || row.materialCode || '').trim()) {
-    proxy.$modal.msgWarning('请先选择物料');
+    proxy.$modal.msgWarning(translateMessage('feedback.selectMaterialFirst'));
     return;
   }
   const remainingOrderQty = resolveRemainingReturnQuantity(row, row);
@@ -937,7 +938,7 @@ const applyInventorySelection = (payload: { locations: any[] }) => {
     .filter((row) => toNumber(row.returnQuantity) > 0 || toNumber(row.inventoryQuantity) > 0);
 
   if (!splitRows.length) {
-    proxy.$modal.msgWarning('退货数量必须大于 0');
+    proxy.$modal.msgWarning(translateMessage('feedback.returnQuantityMustBePositive'));
     return;
   }
 

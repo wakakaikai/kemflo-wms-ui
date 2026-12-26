@@ -1,15 +1,15 @@
 <template>
   <el-dialog v-model="visible" :title="title" width="70%" append-to-body>
     <el-form ref="packingFormRef" :model="form" :rules="rules" label-width="80px">
-      <el-form-item label="栈板编号" prop="palletCode">
+      <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
         <el-input v-model="form.palletCode" clearable placeholder="请输入栈板编号或点击选择" @keydown.tab.prevent="palletCodeKeyDownTab" @keydown.enter.prevent="palletCodeKeyDownTab">
           <template #append>
             <el-button icon="Search" type="primary" @click="showPalletDialog" />
           </template>
         </el-input>
       </el-form-item>
-      <el-form-item label="目的仓库" prop="warehouseCode">
-        <el-select v-model="form.warehouseCode" placeholder="请选择目的仓库" clearable filterable>
+      <el-form-item :label="$t('fields.destinationWarehouse')" prop="warehouseCode">
+        <el-select v-model="form.warehouseCode" :placeholder="$t('common.choose', { field: $t('fields.destinationWarehouse') })" clearable filterable>
           <el-option v-for="warehouse in warehouseLocationList" :key="warehouse.warehouseCode" :label="`${warehouse.warehouseCode}-${warehouse.warehouseName}`" :value="warehouse.warehouseCode" />
         </el-select>
       </el-form-item>
@@ -19,17 +19,17 @@
             <h3>栈板物料记录表</h3>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item label="入库单" prop="sn">
+            <el-form-item :label="$t('entity.receipt')" prop="sn">
               <el-input ref="snInputRef" v-model="form.sn" clearable placeholder="请扫码入库标签二维码" @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab" />
             </el-form-item>
           </el-col>
         </el-row>
-        <el-table v-loading="loading" :data="filteredData" border style="width: 100%" empty-text="暂无数据">
-          <el-table-column label="工单号" align="center" width="130" prop="workOrderNo">
+        <el-table v-loading="loading" :data="filteredData" border style="width: 100%" :empty-text="$t('pages.noData')">
+          <el-table-column :label="$t('fields.workOrderNumber')" align="center" width="130" prop="workOrderNo">
             <template #header>
               <div class="filter-header">
                 <div class="collapse__title">
-                  <span>工单号</span>
+                  <span>{{ $t('fields.workOrderNumber') }}</span>
                   <el-icon>
                     <Filter />
                   </el-icon>
@@ -38,14 +38,14 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column label="条码" align="center" width="130" prop="sn" />
+          <el-table-column :label="$t('fields.barcode')" align="center" width="130" prop="sn" />
           <el-table-column label="标签料号" align="center" width="150" prop="materialCode" />
-          <el-table-column label="描述" align="left" prop="materialName" :show-overflow-tooltip="true" />
-          <el-table-column label="计划数量" align="center" prop="plannedQty" />
-          <el-table-column label="打包数量" align="center" min-width="120" prop="packingQty"> </el-table-column>
-          <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+          <el-table-column :label="$t('fields.description')" align="left" prop="materialName" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="plannedQty" />
+          <el-table-column :label="$t('fields.packingQuantity')" align="center" min-width="120" prop="packingQty"> </el-table-column>
+          <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
             <template #default="{ $index }">
-              <el-tooltip content="删除" placement="top">
+              <el-tooltip :content="$t('common.delete')" placement="top">
                 <el-button link type="danger" icon="Delete" @click="deleteRecord($index)"></el-button>
               </el-tooltip>
             </template>
@@ -55,8 +55,8 @@
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -78,22 +78,23 @@
           </el-radio>
         </template>
       </el-table-column>
-      <el-table-column label="条码" align="center" prop="sn" />
-      <el-table-column label="工单号" align="center" prop="workOrderNo" />
-      <el-table-column label="产品料号" align="center" prop="item" />
-      <el-table-column label="产品描述" align="center" prop="itemDesc" />
-      <el-table-column label="数量" align="center" prop="qty" />
+      <el-table-column :label="$t('fields.barcode')" align="center" prop="sn" />
+      <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
+      <el-table-column :label="$t('fields.productItemNumber')" align="center" prop="item" />
+      <el-table-column :label="$t('fields.productDescription')" align="center" prop="itemDesc" />
+      <el-table-column :label="$t('fields.quantity')" align="center" prop="qty" />
     </el-table>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="snSelectVisible = false">取 消</el-button>
-        <el-button type="primary" @click="confirmSnSelect">确 定</el-button>
+        <el-button @click="snSelectVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="confirmSnSelect">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="PackingDialog" lang="ts">
+import { requiredFieldMessage, translateMessage, validationMessage } from '@/utils/i18n';
 import { nextTick, onMounted, reactive, ref } from 'vue';
 import { WarehouseVO } from '@/api/wms/warehouse/types';
 import { listWarehouse } from '@/api/wms/warehouse';
@@ -153,9 +154,9 @@ const data = reactive<PageData<WorkOrderForm, WorkOrderQuery>>({
     params: {}
   },
   rules: {
-    palletCode: [{ required: true, message: '栈板编号不能为空', trigger: 'change' }],
+    palletCode: [{ required: true, message: requiredFieldMessage('palletNumber'), trigger: 'change' }],
     packingQty: [
-      { required: true, message: '请输入工单打包数量', trigger: 'blur' },
+      { required: true, message: validationMessage('validation.enterWorkOrderPackingQuantity'), trigger: 'blur' },
       {
         validator: (rule, value, callback) => {
           const maxInboundQty = Math.max(form.value.plannedQty - form.value.deliveredQty, 0);
@@ -235,7 +236,7 @@ const submitForm = () => {
       const invalidItem = packingDetailBoList.value.find((item) => item.packingQty === null || item.packingQty === undefined || isNaN(Number(item.packingQty)) || Number(item.packingQty) <= 0);
 
       if (invalidItem) {
-        proxy?.$modal.msgError('请填写有效的打包数量');
+        proxy?.$modal.msgError(translateMessage('feedback.enterAValidPackingQuantity'));
         buttonLoading.value = false;
         return;
       }
@@ -259,7 +260,7 @@ const submitForm = () => {
         await addPacking(submitData).finally(() => (buttonLoading.value = false));
       }
 
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       visible.value = false;
       emit('packingCallBack');
     }
@@ -293,7 +294,7 @@ const keyDownTab = async () => {
   }
   const res = await getSnInfo(form.value.sn);
   if (!res.data) {
-    proxy?.$modal.msgError('请输入正确的SN码');
+    proxy?.$modal.msgError(translateMessage('feedback.enterAValidSerialNumber'));
     return;
   }
   // 如果返回的条码数组长度大于1，则显示一个弹框，让用户选择，否则直接添加
@@ -321,7 +322,7 @@ const handleSnSelect = (row) => {
 
 const confirmSnSelect = () => {
   if (!selectedSn.value) {
-    proxy?.$modal.msgError('请选择一个条码');
+    proxy?.$modal.msgError(translateMessage('feedback.selectABarcode'));
     return;
   }
 
@@ -356,14 +357,14 @@ const resetForm = () => {
 
 // 删除记录
 const deleteRecord = (index: any) => {
-  ElMessageBox.confirm('确定要删除此记录吗?', '提示', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
+  ElMessageBox.confirm(translateMessage('feedback.deleteThisRecord'), translateMessage('common.prompt'), {
+    confirmButtonText: translateMessage('common.confirm'),
+    cancelButtonText: translateMessage('common.cancel'),
     type: 'warning'
   })
     .then(() => {
       packingDetailBoList.value.splice(index, 1);
-      proxy?.$modal.msgSuccess('删除成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
     })
     .catch(() => {
       // 取消操作

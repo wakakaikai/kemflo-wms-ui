@@ -4,27 +4,27 @@
       <div v-show="showSearch" class="mt-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="栈板编号" prop="palletCode">
-              <el-input v-model="queryParams.palletCode" placeholder="请输入栈板编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
+              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="打包编号" prop="packingCode">
-              <el-input v-model="queryParams.packingCode" placeholder="请输入打包编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.packingNumber')" prop="packingCode">
+              <el-input v-model="queryParams.packingCode" :placeholder="$t('common.enter', { field: $t('fields.packingNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="目的仓库" prop="warehouseCode">
-              <el-input v-model="queryParams.warehouseCode" placeholder="请输入目的仓库" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.destinationWarehouse')" prop="warehouseCode">
+              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.destinationWarehouse') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="标签码" prop="sn">
-              <el-input v-model="queryParams.sn" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.labelCode')" prop="sn">
+              <el-input v-model="queryParams.sn" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="操作时间" prop="dateTimeRange">
-              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" start-placeholder="请选择开始日期" end-placeholder="请选择结束日期" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
+            <el-form-item :label="$t('pages.actionTime')" prop="dateTimeRange">
+              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })" :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -44,7 +44,7 @@
       <el-tab-pane name="all">
         <template #label>
           <el-badge :value="allCount" class="item" color="#67c23a" :offset="[10, 0]" :max="9999999999">
-            <span>全部</span>
+            <span>{{ $t('fields.all') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -102,14 +102,14 @@
             <el-button v-hasPermi="['wms:packing:receiptOrderNo']" type="success" plain icon="Edit" :disabled="single" @click="handleScanUpdate()">修改入库单打包</el-button>
           </el-col>
           <el-col v-if="tabActiveName == 'all' || tabActiveName == 'waitInStore'" :span="1.5">
-            <el-button v-hasPermi="['wms:packing:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">删除</el-button>
+            <el-button v-hasPermi="['wms:packing:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
           </el-col>
 
           <!--          <el-col v-if="tabActiveName == 'waitInStore'" :span="1.5">
             <el-button v-hasPermi="['wms:packing:edit']" type="success" plain icon="ShoppingCart" :disabled="multiple" @click="handleMultiPendingInbound()">送仓</el-button>
           </el-col>-->
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:packing:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+            <el-button v-hasPermi="['wms:packing:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -119,53 +119,53 @@
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column type="expand">
           <template #default="scope">
-            <el-table :data="scope.row.packingDetailVoList" style="width: calc(100% - 110px); float: right; margin: 10px 0" empty-text="暂无数据">
-              <el-table-column label="序号" align="center" width="60">
+            <el-table :data="scope.row.packingDetailVoList" style="width: calc(100% - 110px); float: right; margin: 10px 0" :empty-text="$t('pages.noData')">
+              <el-table-column :label="$t('fields.sequenceNumber')" align="center" width="60">
                 <template #default="{ $index }">
                   {{ $index + 1 }}
                 </template>
               </el-table-column>
-              <el-table-column label="工单号" align="center" width="130" prop="workOrderNo">
+              <el-table-column :label="$t('fields.workOrderNumber')" align="center" width="130" prop="workOrderNo">
                 <template #default="scope">
                   <router-link :to="{ path: '/receiptOrder/packingDetailSn', query: { packingDetailId: scope.row.id } }" class="link-type">
                     <span>{{ scope.row.workOrderNo }}</span>
                   </router-link>
                 </template>
               </el-table-column>
-              <el-table-column label="标签码" align="center" width="130" prop="sn" />
+              <el-table-column :label="$t('fields.labelCode')" align="center" width="130" prop="sn" />
               <el-table-column label="标签料号" align="center" width="150" prop="materialCode" />
               <el-table-column label="标签描述" align="left" prop="materialName" />
-              <el-table-column label="计划数量" align="center" width="130" prop="plannedQty" />
-              <el-table-column label="打包数量" align="center" width="130" prop="packingQty" />
-              <el-table-column label="备注" align="left" prop="remark" />
+              <el-table-column :label="$t('fields.plannedQuantity')" align="center" width="130" prop="plannedQty" />
+              <el-table-column :label="$t('fields.packingQuantity')" align="center" width="130" prop="packingQty" />
+              <el-table-column :label="$t('common.remark')" align="left" prop="remark" />
             </el-table>
           </template>
         </el-table-column>
-        <el-table-column label="栈板编号" align="left" prop="palletCode" />
-        <el-table-column label="打包编号" align="left" prop="packingCode" />
-        <el-table-column label="目的仓库" align="left" prop="warehouseCode">
+        <el-table-column :label="$t('fields.palletNumber')" align="left" prop="palletCode" />
+        <el-table-column :label="$t('fields.packingNumber')" align="left" prop="packingCode" />
+        <el-table-column :label="$t('fields.destinationWarehouse')" align="left" prop="warehouseCode">
           <template #default="scope">
             <span v-if="scope.row.warehouseCode">{{ `${scope.row.warehouseCode} - ${scope.row.warehouseDesc}` }}</span>
             <span v-else></span>
           </template>
         </el-table-column>
-        <el-table-column label="库区" align="left" prop="areaCode" />
-        <el-table-column label="库位" align="left" prop="locationCode" />
-        <el-table-column label="状态" align="center" prop="status" min-width="110">
+        <el-table-column :label="$t('fields.storageArea')" align="left" prop="areaCode" />
+        <el-table-column :label="$t('fields.location')" align="left" prop="locationCode" />
+        <el-table-column :label="$t('common.status')" align="center" prop="status" min-width="110">
           <template #default="scope">
             <dict-tag :options="wms_packing_status" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="项次数" align="left" prop="countPackingDetail">
+        <el-table-column :label="$t('pageLabels.itemCount')" align="left" prop="countPackingDetail">
           <template #default="scope">
             <span>{{ (scope.row.packingDetailVoList || []).length }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="创建时间" align="center" prop="createTime" />
-        <el-table-column label="创建者" align="center" prop="createByName" />
-        <el-table-column label="更新时间" align="center" prop="updateTime" />
-        <el-table-column label="更新者" align="center" prop="updateByName" />
-        <el-table-column label="备注" align="left" prop="remark" min-width="140">
+        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" />
+        <el-table-column :label="$t('fields.createdBy')" align="center" prop="createByName" />
+        <el-table-column :label="$t('common.updatedAt')" align="center" prop="updateTime" />
+        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updateByName" />
+        <el-table-column :label="$t('common.remark')" align="left" prop="remark" min-width="140">
           <template #default="scope">
             <el-tooltip v-if="scope.row.remark" :content="scope.row.remark" placement="top" :show-after="300">
               <div class="remark-clamp">{{ scope.row.remark }}</div>
@@ -173,9 +173,9 @@
             <span v-else></span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" class-name="small-padding" fixed="right" width="220">
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding" fixed="right" width="220">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top" v-if="scope.row.packingType == 0 && (scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5)">
+            <el-tooltip :content="$t('common.edit')" placement="top" v-if="scope.row.packingType == 0 && (scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5)">
               <el-button v-hasPermi="['wms:packing:workOrder']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改工单打包</el-button>
             </el-tooltip>
             <el-tooltip content="扫码修改" placement="top" v-if="scope.row.packingType == 1 && (scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5)">
@@ -184,13 +184,13 @@
             <el-tooltip content="送仓" placement="top" v-if="scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5">
               <el-button v-hasPermi="['wms:packing:edit']" link type="success" icon="ShoppingCart" @click="handlePendingInbound(scope.row)">送仓</el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top" v-if="scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5">
-              <el-button v-hasPermi="['wms:packing:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+            <el-tooltip :content="$t('common.delete')" placement="top" v-if="scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5">
+              <el-button v-hasPermi="['wms:packing:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.delete') }}</el-button>
             </el-tooltip>
             <!--            <el-tooltip content="下达标签" placement="top" v-if="scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5">
                           <el-button v-hasPermi="['wms:workOrderSn:add']" link type="primary" icon="Collection" @click="handleGeneratePackingDetailSn(scope.row)">下达标签</el-button>
                         </el-tooltip>-->
-            <el-tooltip content="打印" placement="top" v-if="scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5">
+            <el-tooltip :content="$t('fields.print')" placement="top" v-if="scope.row.status == 1 || scope.row.status == 4 || scope.row.status == 5">
               <el-button v-hasPermi="['wms:workOrderSn:print']" link type="primary" :icon="Printer" @click="handlePrintDialog(scope.row)">打印标签</el-button>
             </el-tooltip>
           </template>
@@ -211,18 +211,18 @@
       <el-form ref="packingFormRef" :model="form" :rules="rules" label-width="120px">
         <el-row>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item label="打包编号">
+            <el-form-item :label="$t('fields.packingNumber')">
               <el-text> {{ form.packingCode }}</el-text>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item label="栈板编号">
+            <el-form-item :label="$t('fields.palletNumber')">
               <el-text> {{ form.palletCode }}</el-text>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item label="目的仓库" prop="warehouseCode">
-              <el-select v-model="form.warehouseCode" placeholder="请选择目的仓库" clearable filterable>
+            <el-form-item :label="$t('fields.destinationWarehouse')" prop="warehouseCode">
+              <el-select v-model="form.warehouseCode" :placeholder="$t('common.choose', { field: $t('fields.destinationWarehouse') })" clearable filterable>
                 <el-option v-for="warehouse in warehouseLocationList" :key="warehouse.warehouseCode" :label="`${warehouse.warehouseCode}-${warehouse.warehouseName}`" :value="warehouse.warehouseCode" />
               </el-select>
             </el-form-item>
@@ -231,8 +231,8 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="visible = false">取 消</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitInbound">确 定</el-button>
+          <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitInbound">{{ $t('common.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -249,7 +249,7 @@
           </el-form-item>
           <el-form-item label="打印记录">
             <div>
-              选中的记录数量: <strong>{{ selectedRecords.length }}</strong> 条
+              选中的记录数量: <strong>{{ selectedRecords.length }}</strong> {{ $t('pages.records') }}
             </div>
           </el-form-item>
         </el-form>
@@ -271,7 +271,7 @@
                 <div class="content-section">
                   <!-- 工单号码占一行 -->
                   <div class="info-row full-row">
-                    <label>工单号码</label>
+                    <label>{{ $t('fields.workOrderNumberField') }}</label>
                     <span class="work-order-content">
                       <span>{{ previewWorkOrderInfo.workOrderNo }}</span>
                       <span class="version-text">V{{ previewWorkOrderInfo.version }}</span>
@@ -280,27 +280,27 @@
 
                   <!-- 产品品号占一行 -->
                   <div class="info-row full-row">
-                    <label>产品品号</label>
+                    <label>{{ $t('pages.productNumber') }}</label>
                     <span>{{ previewWorkOrderInfo.material }}</span>
                   </div>
                   <div class="info-row product-description">
-                    <label>产品描述</label>
+                    <label>{{ $t('fields.productDescription') }}</label>
                     <span>{{ previewWorkOrderInfo.materialDesc }}</span>
                   </div>
                   <!-- 其他字段与二维码同行 -->
                   <div class="info-with-qr">
                     <div class="info-column">
                       <div class="info-row">
-                        <label>入库数量</label>
+                        <label>{{ $t('fields.inboundQuantity') }}</label>
                         <span>{{ formattedQty(previewWorkOrderInfo.qty) }} {{ previewWorkOrderInfo.unit }}</span>
                         <span>{{ previewWorkOrderInfo.remark }}</span>
                       </div>
                       <div class="info-row">
-                        <label>生产日期</label>
+                        <label>{{ $t('fields.productionDate') }}</label>
                         <span>{{ previewWorkOrderInfo.productDate }}</span>
                       </div>
                       <div class="info-row">
-                        <label>生产线别</label>
+                        <label>{{ $t('pages.productionLine') }}</label>
                         <span>{{ previewWorkOrderInfo.productLine }}</span>
                       </div>
                       <div class="info-row">
@@ -365,7 +365,7 @@
 
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="printDialogVisible = false">取 消</el-button>
+          <el-button @click="printDialogVisible = false">{{ $t('common.cancel') }}</el-button>
           <el-button :loading="printLoading" type="primary" @click="handleBatchPrint">确定打印</el-button>
         </div>
       </template>
@@ -374,6 +374,7 @@
 </template>
 
 <script setup name="Packing" lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { delPacking, generatePackingDetailSn, inBoundPending, listDeptDataPackingDetail } from '@/api/wms/packing';
 import { PackingForm, PackingQuery, PackingVO } from '@/api/wms/packing/types';
 import PackingDialog from '@/views/wms/packing/components/packingDialog.vue';
@@ -516,9 +517,9 @@ const data = reactive<PageData<PackingForm, PackingQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    palletCode: [{ required: true, message: '栈板编号不能为空', trigger: 'blur' }],
-    warehouseCode: [{ required: true, message: '仓库不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    palletCode: [{ required: true, message: requiredFieldMessage('palletNumber'), trigger: 'blur' }],
+    warehouseCode: [{ required: true, message: requiredFieldMessage('warehouse'), trigger: 'blur' }]
   }
 });
 
@@ -632,7 +633,7 @@ const handleDelete = async (row?: PackingVO) => {
   const _packingCode = row?.packingCode || selectedPackingList.value;
   await proxy?.$modal.confirm('确认是否删除打包记录编号为"' + _packingCode + '"的数据项？').finally(() => (loading.value = false));
   await delPacking(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 /** 打包详情生成标签操作 */
@@ -641,7 +642,7 @@ const handleGeneratePackingDetailSn = async (row?: PackingVO) => {
   await proxy?.$modal.confirm('确认是否生成打包记录编号为"' + _packingCode + '"的标签？').finally(() => (loading.value = false));
   // await delPacking(_ids);
   await generatePackingDetailSn(row);
-  proxy?.$modal.msgSuccess('生成成功');
+  proxy?.$modal.msgSuccess(translateMessage('feedback.generated'));
   await getList();
 };
 
@@ -756,7 +757,7 @@ const formattedQty = (qty: number | string | null | undefined): string => {
 const handlePrintDialog = (row?: PackingVO) => {
   selectedRecords.value = row.packingDetailVoList;
   if (selectedRecords.value.length === 0) {
-    proxy?.$modal.msgWarning('请至少选择一条记录进行打印');
+    proxy?.$modal.msgWarning(translateMessage('feedback.selectAtLeastOneRecordToPrint'));
     return;
   }
   printDialogVisible.value = true;
@@ -909,7 +910,7 @@ const generatePreviewQRCode = () => {
 // 执行批量打印操作
 const handleBatchPrint = async () => {
   if (selectedRecords.value.length === 0) {
-    proxy?.$modal.msgWarning('没有可打印的记录');
+    proxy?.$modal.msgWarning(translateMessage('feedback.noRecordsToPrint'));
     return;
   }
 
@@ -989,7 +990,7 @@ const handleBatchPrint = async () => {
     }
   } catch (error) {
     console.error('打印失败:', error);
-    proxy?.$modal.msgError('打印失败，请重试');
+    proxy?.$modal.msgError(translateMessage('feedback.printingFailedRetry'));
   } finally {
     printLoading.value = false;
     printDialogVisible.value = false;

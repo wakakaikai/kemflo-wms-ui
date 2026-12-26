@@ -5,32 +5,32 @@
       <el-checkbox-group v-model="selectedCategories" class="category-checkboxes">
         <el-checkbox v-for="option in categoryOptions" :key="option.value" :value="option.value"> {{ option.label }}（{{ categoryCounts[option.value] }}） </el-checkbox>
       </el-checkbox-group>
-      <span class="filter-summary">显示 {{ filteredRows.length }} / {{ rows.length }} 条</span>
+      <span class="filter-summary">{{ $t('pageLabels.show') }} {{ filteredRows.length }} / {{ rows.length }} {{ $t('pages.records') }}</span>
     </div>
 
     <el-table v-if="filteredRows.length" :data="filteredRows" border stripe size="small" height="100%" class="material-table-body" :row-key="rowKey">
-      <el-table-column label="分类" width="122" align="center" fixed="left">
+      <el-table-column :label="$t('pages.category')" width="122" align="center" fixed="left">
         <template #default="{ row }">
           <el-tag :type="categoryMeta(row).tagType" size="small">{{ categoryMeta(row).label }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="workOrderNo" label="工单号" min-width="128" fixed="left" show-overflow-tooltip />
-      <el-table-column prop="materialCode" label="物料编码" min-width="130" fixed="left" show-overflow-tooltip />
-      <el-table-column prop="materialDesc" label="物料描述" min-width="190" show-overflow-tooltip />
-      <el-table-column label="库存类型" width="100" align="center">
+      <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="128" fixed="left" show-overflow-tooltip />
+      <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="130" fixed="left" show-overflow-tooltip />
+      <el-table-column prop="materialDesc" :label="$t('fields.materialDescription')" min-width="190" show-overflow-tooltip />
+      <el-table-column :label="$t('fields.stockType')" width="100" align="center">
         <template #default="{ row }">
           <dict-tag :options="wms_inventory_special_flag" :value="resolveDemandRowInventoryFlag(row)" />
         </template>
       </el-table-column>
-      <el-table-column prop="prepQtyText" label="本次备料数量" min-width="126" align="right" />
+      <el-table-column prop="prepQtyText" :label="$t('fields.currentPreparationQuantity')" min-width="126" align="right" />
       <el-table-column label="推荐仓别" width="100">
         <template #default="{ row }">{{ row.recommendedWarehouse || '-' }}</template>
       </el-table-column>
-      <el-table-column label="推荐库位" min-width="120" show-overflow-tooltip>
+      <el-table-column :label="$t('pageLabels.recommendedLocation')" min-width="120" show-overflow-tooltip>
         <template #default="{ row }">{{ row.recommendedLocation || '-' }}</template>
       </el-table-column>
       <prep-demand-location-source-column show-remark :rows="filteredRows" />
-      <el-table-column v-if="!readOnly" label="操作" width="72" fixed="right">
+      <el-table-column v-if="!readOnly" :label="$t('common.operations')" width="72" fixed="right">
         <template #default="{ row }">
           <el-button type="primary" link size="small" @click="emit('adjust', row)">调整</el-button>
         </template>

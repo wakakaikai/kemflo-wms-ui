@@ -147,22 +147,22 @@
     <!-- 出货详情对话框 -->
     <el-dialog v-model="detailVisible" title="出货详情" width="60%">
       <el-descriptions :column="2" border>
-        <el-descriptions-item label="订单号">{{ currentShipment.orderNo }}</el-descriptions-item>
-        <el-descriptions-item label="客户名称">{{ currentShipment.customerName }}</el-descriptions-item>
-        <el-descriptions-item label="产品编码">{{ currentShipment.productCode }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.orderNumber')">{{ currentShipment.orderNo }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.customerName')">{{ currentShipment.customerName }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('pages.productCode')">{{ currentShipment.productCode }}</el-descriptions-item>
         <el-descriptions-item label="产品名称">{{ currentShipment.productName }}</el-descriptions-item>
         <el-descriptions-item label="规格型号">{{ currentShipment.specification }}</el-descriptions-item>
-        <el-descriptions-item label="批次号">{{ currentShipment.batchNo }}</el-descriptions-item>
-        <el-descriptions-item label="出货数量">{{ currentShipment.quantity }} {{ currentShipment.unit }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('fields.batchNumber')">{{ currentShipment.batchNo }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('pageLabels.shipmentQuantity')">{{ currentShipment.quantity }} {{ currentShipment.unit }}</el-descriptions-item>
         <el-descriptions-item label="运输方式">{{ currentShipment.transportType }}</el-descriptions-item>
         <el-descriptions-item label="物流单号">{{ currentShipment.trackingNo || '暂无' }}</el-descriptions-item>
         <el-descriptions-item label="计划时间">{{ currentShipment.planTime }}</el-descriptions-item>
         <el-descriptions-item label="实际时间">{{ currentShipment.actualTime || '未完成' }}</el-descriptions-item>
-        <el-descriptions-item label="状态">{{ currentShipment.status }}</el-descriptions-item>
-        <el-descriptions-item label="备注">{{ currentShipment.remark || '无' }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.status')">{{ currentShipment.status }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.remark')">{{ currentShipment.remark || '无' }}</el-descriptions-item>
       </el-descriptions>
       <template #footer>
-        <el-button @click="detailVisible = false">关闭</el-button>
+        <el-button @click="detailVisible = false">{{ $t('common.close') }}</el-button>
         <el-button type="primary" @click="printShipment">打印出货单</el-button>
       </template>
     </el-dialog>
@@ -176,19 +176,20 @@
         <el-form-item label="启用滚动">
           <el-switch v-model="settingForm.enableScroll" />
         </el-form-item>
-        <el-form-item label="滚动速度">
+        <el-form-item :label="$t('pageLabels.scrollSpeed')">
           <el-slider v-model="settingForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input :disabled="!settingForm.enableScroll" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="settingVisible = false">取消</el-button>
-        <el-button type="primary" @click="saveSettings">确定</el-button>
+        <el-button @click="settingVisible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import * as echarts from 'echarts';
 import { onMounted, ref, nextTick, onUnmounted, reactive, computed } from 'vue';
 import moment from 'moment';
@@ -726,7 +727,7 @@ const saveSettings = () => {
 // 全屏切换
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning('浏览器不支持全屏');
+    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

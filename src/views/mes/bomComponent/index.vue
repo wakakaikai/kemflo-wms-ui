@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="数据行索引" prop="handle">
-              <el-input v-model="queryParams.handle" placeholder="请输入数据行索引" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
+              <el-input v-model="queryParams.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料清单行号" prop="bomBo">
-              <el-input v-model="queryParams.bomBo" placeholder="请输入物料清单行号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.bomLine')" prop="bomBo">
+              <el-input v-model="queryParams.bomBo" :placeholder="$t('common.enter', { field: $t('fields.bomLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="组件料号行号" prop="componentGbo">
-              <el-input v-model="queryParams.componentGbo" placeholder="请输入组件料号行号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.componentItemLine')" prop="componentGbo">
+              <el-input v-model="queryParams.componentGbo" :placeholder="$t('common.enter', { field: $t('fields.componentItemLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:bomComponent:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:bomComponent:add']">{{ $t('common.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:bomComponent:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:bomComponent:edit']">{{ $t('common.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:bomComponent:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:bomComponent:remove']">{{ $t('common.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:bomComponent:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:bomComponent:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -43,25 +43,25 @@
 
       <el-table v-loading="loading" :data="bomComponentList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="记录唯一ID" align="center" prop="id" v-if="true" />
-        <el-table-column label="数据行索引" align="center" prop="handle" />
-        <el-table-column label="物料清单行号" align="center" prop="bomBo" />
-        <el-table-column label="顺序号" align="center" prop="sequence" />
-        <el-table-column label="组件料号行号" align="center" prop="componentGbo" />
-        <el-table-column label="物料组件类型" align="center" prop="bomComponentType" />
-        <el-table-column label="启用物料清单替代料" align="center" prop="useBomDefaults" />
-        <el-table-column label="装配数据类型行号" align="center" prop="assyDataTypeBo" />
-        <el-table-column label="数量" align="center" prop="qty" />
-        <el-table-column label="组件工序行号" align="center" prop="assemblyOperationBo" />
-        <el-table-column label="组件最大使用次数" align="center" prop="maximumUsage" />
-        <el-table-column label="参考点" align="center" prop="refDes" />
-        <el-table-column label="备注" align="center" prop="remark" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('fields.dataRowIndex')" align="center" prop="handle" />
+        <el-table-column :label="$t('fields.bomLine')" align="center" prop="bomBo" />
+        <el-table-column :label="$t('fields.sequenceNumberAlt')" align="center" prop="sequence" />
+        <el-table-column :label="$t('fields.componentItemLine')" align="center" prop="componentGbo" />
+        <el-table-column :label="$t('fields.materialComponentType')" align="center" prop="bomComponentType" />
+        <el-table-column :label="$t('fields.bomSubstitutionFlag')" align="center" prop="useBomDefaults" />
+        <el-table-column :label="$t('fields.assemblyDataTypeLine')" align="center" prop="assyDataTypeBo" />
+        <el-table-column :label="$t('fields.quantity')" align="center" prop="qty" />
+        <el-table-column :label="$t('fields.componentOperationLine')" align="center" prop="assemblyOperationBo" />
+        <el-table-column :label="$t('fields.maximumComponentUses')" align="center" prop="maximumUsage" />
+        <el-table-column :label="$t('fields.referencePoint')" align="center" prop="refDes" />
+        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:bomComponent:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:bomComponent:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -71,46 +71,46 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改物料清单组件对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="bomComponentFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="数据行索引" prop="handle">
-          <el-input v-model="form.handle" placeholder="请输入数据行索引" />
+        <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
+          <el-input v-model="form.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" />
         </el-form-item>
-        <el-form-item label="物料清单行号" prop="bomBo">
-          <el-input v-model="form.bomBo" placeholder="请输入物料清单行号" />
+        <el-form-item :label="$t('fields.bomLine')" prop="bomBo">
+          <el-input v-model="form.bomBo" :placeholder="$t('common.enter', { field: $t('fields.bomLine') })" />
         </el-form-item>
-        <el-form-item label="顺序号" prop="sequence">
-          <el-input v-model="form.sequence" placeholder="请输入顺序号" />
+        <el-form-item :label="$t('fields.sequenceNumberAlt')" prop="sequence">
+          <el-input v-model="form.sequence" :placeholder="$t('common.enter', { field: $t('fields.sequenceNumberAlt') })" />
         </el-form-item>
-        <el-form-item label="组件料号行号" prop="componentGbo">
-          <el-input v-model="form.componentGbo" placeholder="请输入组件料号行号" />
+        <el-form-item :label="$t('fields.componentItemLine')" prop="componentGbo">
+          <el-input v-model="form.componentGbo" :placeholder="$t('common.enter', { field: $t('fields.componentItemLine') })" />
         </el-form-item>
-        <el-form-item label="启用物料清单替代料" prop="useBomDefaults">
-          <el-input v-model="form.useBomDefaults" placeholder="请输入启用物料清单替代料" />
+        <el-form-item :label="$t('fields.bomSubstitutionFlag')" prop="useBomDefaults">
+          <el-input v-model="form.useBomDefaults" :placeholder="$t('common.enter', { field: $t('fields.bomSubstitutionFlag') })" />
         </el-form-item>
-        <el-form-item label="装配数据类型行号" prop="assyDataTypeBo">
-          <el-input v-model="form.assyDataTypeBo" placeholder="请输入装配数据类型行号" />
+        <el-form-item :label="$t('fields.assemblyDataTypeLine')" prop="assyDataTypeBo">
+          <el-input v-model="form.assyDataTypeBo" :placeholder="$t('common.enter', { field: $t('fields.assemblyDataTypeLine') })" />
         </el-form-item>
-        <el-form-item label="数量" prop="qty">
-          <el-input v-model="form.qty" placeholder="请输入数量" />
+        <el-form-item :label="$t('fields.quantity')" prop="qty">
+          <el-input v-model="form.qty" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
         </el-form-item>
-        <el-form-item label="组件工序行号" prop="assemblyOperationBo">
-          <el-input v-model="form.assemblyOperationBo" placeholder="请输入组件工序行号" />
+        <el-form-item :label="$t('fields.componentOperationLine')" prop="assemblyOperationBo">
+          <el-input v-model="form.assemblyOperationBo" :placeholder="$t('common.enter', { field: $t('fields.componentOperationLine') })" />
         </el-form-item>
-        <el-form-item label="组件最大使用次数" prop="maximumUsage">
-          <el-input v-model="form.maximumUsage" placeholder="请输入组件最大使用次数" />
+        <el-form-item :label="$t('fields.maximumComponentUses')" prop="maximumUsage">
+          <el-input v-model="form.maximumUsage" :placeholder="$t('common.enter', { field: $t('fields.maximumComponentUses') })" />
         </el-form-item>
-        <el-form-item label="参考点" prop="refDes">
-          <el-input v-model="form.refDes" placeholder="请输入参考点" />
+        <el-form-item :label="$t('fields.referencePoint')" prop="refDes">
+          <el-input v-model="form.refDes" :placeholder="$t('common.enter', { field: $t('fields.referencePoint') })" />
         </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+        <el-form-item :label="$t('common.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -118,6 +118,7 @@
 </template>
 
 <script setup name="BomComponent" lang="ts">
+import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listBomComponent, getBomComponent, delBomComponent, addBomComponent, updateBomComponent } from '@/api/mes/bomComponent';
 import { BomComponentVO, BomComponentQuery, BomComponentForm } from '@/api/mes/bomComponent/types';
 
@@ -198,31 +199,31 @@ const data = reactive<PageData<BomComponentForm, BomComponentQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '记录唯一ID不能为空', trigger: 'blur' }],
-    handle: [{ required: true, message: '数据行索引不能为空', trigger: 'blur' }],
-    bomBo: [{ required: true, message: '物料清单行号不能为空', trigger: 'blur' }],
-    sequence: [{ required: true, message: '顺序号不能为空', trigger: 'blur' }],
-    componentGbo: [{ required: true, message: '组件料号行号不能为空', trigger: 'blur' }],
-    bomComponentType: [{ required: true, message: '物料组件类型不能为空', trigger: 'change' }],
-    useBomDefaults: [{ required: true, message: '启用物料清单替代料不能为空', trigger: 'blur' }],
-    assyDataTypeBo: [{ required: true, message: '装配数据类型行号不能为空', trigger: 'blur' }],
-    qty: [{ required: true, message: '数量不能为空', trigger: 'blur' }],
-    assemblyOperationBo: [{ required: true, message: '组件工序行号不能为空', trigger: 'blur' }],
-    maximumUsage: [{ required: true, message: '组件最大使用次数不能为空', trigger: 'blur' }],
-    refDes: [{ required: true, message: '参考点不能为空', trigger: 'blur' }],
-    remark: [{ required: true, message: '备注不能为空', trigger: 'blur' }],
-    createUserId: [{ required: true, message: '记录创建者ID不能为空', trigger: 'blur' }],
-    creator: [{ required: true, message: '记录创建者不能为空', trigger: 'blur' }],
-    modifyUserId: [{ required: true, message: '记录最后更新者ID不能为空', trigger: 'blur' }],
-    updater: [{ required: true, message: '记录最后更新者不能为空', trigger: 'blur' }],
-    modifyTime: [{ required: true, message: '记录最后更新时间不能为空', trigger: 'blur' }],
-    deleteFlag: [{ required: true, message: '删除标记不能为空', trigger: 'blur' }],
-    auditDataVersion: [{ required: true, message: '锁版本不能为空', trigger: 'blur' }],
-    secBuId: [{ required: true, message: '数据归属组织id不能为空', trigger: 'blur' }],
-    secUserId: [{ required: true, message: '数据归属雇员id不能为空', trigger: 'blur' }],
-    secOuId: [{ required: true, message: '数据归属公司id不能为空', trigger: 'blur' }],
-    belongOrgId: [{ required: true, message: '所属组织ID不能为空', trigger: 'blur' }],
-    tenantOrgId: [{ required: true, message: '租户组织ID不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }],
+    handle: [{ required: true, message: requiredFieldMessage('dataRowIndex'), trigger: 'blur' }],
+    bomBo: [{ required: true, message: requiredFieldMessage('bomLine'), trigger: 'blur' }],
+    sequence: [{ required: true, message: requiredFieldMessage('sequenceNumberAlt'), trigger: 'blur' }],
+    componentGbo: [{ required: true, message: requiredFieldMessage('componentItemLine'), trigger: 'blur' }],
+    bomComponentType: [{ required: true, message: requiredFieldMessage('materialComponentType'), trigger: 'change' }],
+    useBomDefaults: [{ required: true, message: requiredFieldMessage('bomSubstitutionFlag'), trigger: 'blur' }],
+    assyDataTypeBo: [{ required: true, message: requiredFieldMessage('assemblyDataTypeLine'), trigger: 'blur' }],
+    qty: [{ required: true, message: requiredFieldMessage('quantity'), trigger: 'blur' }],
+    assemblyOperationBo: [{ required: true, message: requiredFieldMessage('componentOperationLine'), trigger: 'blur' }],
+    maximumUsage: [{ required: true, message: requiredFieldMessage('maximumComponentUses'), trigger: 'blur' }],
+    refDes: [{ required: true, message: requiredFieldMessage('referencePoint'), trigger: 'blur' }],
+    remark: [{ required: true, message: requiredFieldMessage('remark'), trigger: 'blur' }],
+    createUserId: [{ required: true, message: requiredFieldMessage('creatorId'), trigger: 'blur' }],
+    creator: [{ required: true, message: requiredFieldMessage('recordCreator'), trigger: 'blur' }],
+    modifyUserId: [{ required: true, message: requiredFieldMessage('lastEditorId'), trigger: 'blur' }],
+    updater: [{ required: true, message: requiredFieldMessage('lastEditor'), trigger: 'blur' }],
+    modifyTime: [{ required: true, message: requiredFieldMessage('lastUpdateTime'), trigger: 'blur' }],
+    deleteFlag: [{ required: true, message: requiredFieldMessage('deletionFlagField'), trigger: 'blur' }],
+    auditDataVersion: [{ required: true, message: requiredFieldMessage('lockVersion'), trigger: 'blur' }],
+    secBuId: [{ required: true, message: requiredFieldMessage('ownerOrganizationId'), trigger: 'blur' }],
+    secUserId: [{ required: true, message: requiredFieldMessage('ownerEmployeeId'), trigger: 'blur' }],
+    secOuId: [{ required: true, message: requiredFieldMessage('ownerCompanyId'), trigger: 'blur' }],
+    belongOrgId: [{ required: true, message: requiredFieldMessage('organizationId'), trigger: 'blur' }],
+    tenantOrgId: [{ required: true, message: requiredFieldMessage('tenantOrganizationId'), trigger: 'blur' }]
   }
 });
 
@@ -295,7 +296,7 @@ const submitForm = () => {
       } else {
         await addBomComponent(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
@@ -305,9 +306,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: BomComponentVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除物料清单组件编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(confirmDeleteMessage('bomComponent', _ids)).finally(() => (loading.value = false));
   await delBomComponent(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
 };
 

@@ -11,7 +11,7 @@
         <span>车牌号：{{ printOrder.vehicleNo || '-' }}</span><span>包装总数：{{ printOrder.totalPackages || printOrder.details.length }}</span>
       </div>
       <table>
-        <thead><tr><th>标签行</th><th>采购订单</th><th>项次/计划行</th><th>物料</th><th>供应商批次</th><th>数量</th><th>箱号</th></tr></thead>
+        <thead><tr><th>标签行</th><th>{{ $t('entity.purchaseOrder') }}</th><th>项次/计划行</th><th>{{ $t('fields.material') }}</th><th>{{ $t('fields.supplierBatch') }}</th><th>{{ $t('fields.quantity') }}</th><th>箱号</th></tr></thead>
         <tbody><tr v-for="line in printOrder.details" :key="line.labelCode"><td>{{ line.lineNo }}</td><td>{{ line.poNumber }}</td><td>{{ line.itemNumber }}/{{ line.scheduleNumber || '-' }}</td><td>{{ line.materialCode }}<br />{{ line.materialDesc }}</td><td>{{ line.batchCode }}</td><td>{{ line.quantity }} {{ line.unit }}</td><td>{{ line.packageNo }}/{{ line.packageCount }}</td></tr></tbody>
       </table>
       <div class="signatures"><span>送货人：</span><span>承运人：</span><span>供应商盖章：</span><span>日期：</span></div>

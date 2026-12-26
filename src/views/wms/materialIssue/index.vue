@@ -1,43 +1,43 @@
 <template>
   <div class="p-2">
     <el-tabs v-model="statusTab" class="mb-2" @tab-change="onStatusTabChange">
-      <el-tab-pane label="全部" name="" />
+      <el-tab-pane :label="$t('fields.all')" name="" />
       <el-tab-pane label="待发料" name="PENDING" />
       <el-tab-pane label="发料中" name="ISSUING" />
-      <el-tab-pane label="已完成" name="COMPLETED" />
-      <el-tab-pane label="已取消" name="CANCELLED" />
+      <el-tab-pane :label="$t('feedback.completed')" name="COMPLETED" />
+      <el-tab-pane :label="$t('feedback.cancelled')" name="CANCELLED" />
     </el-tabs>
 
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="发料单号" prop="issueNo">
-              <el-input v-model="queryParams.issueNo" placeholder="发料单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('pages.issueDocumentNo')" prop="issueNo">
+              <el-input v-model="queryParams.issueNo" :placeholder="$t('pages.issueDocumentNo')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('fields.workOrderNumber')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item label="发料状态" prop="issueStatus">
-              <el-select v-model="queryParams.issueStatus" placeholder="全部" clearable style="width: 140px">
+              <el-select v-model="queryParams.issueStatus" :placeholder="$t('fields.all')" clearable style="width: 140px">
                 <el-option label="待发料" value="PENDING" />
                 <el-option label="发料中" value="ISSUING" />
-                <el-option label="已完成" value="COMPLETED" />
-                <el-option label="已取消" value="CANCELLED" />
+                <el-option :label="$t('feedback.completed')" value="COMPLETED" />
+                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
               </el-select>
             </el-form-item>
             <el-form-item label="发料类型" prop="issueType">
-              <el-select v-model="queryParams.issueType" placeholder="全部" clearable style="width: 120px">
-                <el-option label="正常" value="NORMAL" />
-                <el-option label="紧急" value="EMERGENCY" />
+              <el-select v-model="queryParams.issueType" :placeholder="$t('fields.all')" clearable style="width: 120px">
+                <el-option :label="$t('pages.normal')" value="NORMAL" />
+                <el-option :label="$t('pages.urgent')" value="EMERGENCY" />
               </el-select>
             </el-form-item>
-            <el-form-item label="领料人" prop="receiverName">
+            <el-form-item :label="$t('pageLabels.materialRecipient')" prop="receiverName">
               <el-input v-model="queryParams.receiverName" placeholder="领料人姓名" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -51,25 +51,25 @@
             <el-button type="primary" plain icon="Plus" @click="openEmergencyDialog" v-hasPermi="['wms:materialIssue:emergency']">紧急建单</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:materialIssue:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:materialIssue:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="materialIssueList">
-        <el-table-column label="发料单号" align="center" prop="issueNo" min-width="140">
+        <el-table-column :label="$t('pages.issueDocumentNo')" align="center" prop="issueNo" min-width="140">
           <template #default="{ row }">
             <el-link type="primary" @click="openIssueProcess(row.id)">{{ row.issueNo }}</el-link>
           </template>
         </el-table-column>
-        <el-table-column label="工单号" align="center" prop="workOrderNo" min-width="120" show-overflow-tooltip />
-        <el-table-column label="状态" align="center" prop="issueStatus" width="100">
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('common.status')" align="center" prop="issueStatus" width="100">
           <template #default="{ row }">
             <el-tag :type="statusTag(row.issueStatus)" size="small">{{ statusLabel(row.issueStatus) }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="类型" align="center" prop="issueType" width="90">
+        <el-table-column :label="$t('fields.type')" align="center" prop="issueType" width="90">
           <template #default="{ row }">
             <el-tag :type="row.issueType === 'EMERGENCY' ? 'danger' : 'info'" size="small">
               {{ row.issueType === 'EMERGENCY' ? '紧急' : '正常' }}
@@ -79,7 +79,7 @@
         <el-table-column label="项数/数量" align="center" width="120">
           <template #default="{ row }">{{ row.totalItems }} / {{ row.totalQuantity }}</template>
         </el-table-column>
-        <el-table-column label="领料人" align="center" prop="receiverName" width="100" />
+        <el-table-column :label="$t('pageLabels.materialRecipient')" align="center" prop="receiverName" width="100" />
         <el-table-column label="领料部门" align="center" prop="receiverDept" width="120" show-overflow-tooltip />
         <el-table-column label="发料时间" align="center" prop="issueTime" width="160">
           <template #default="scope">
@@ -91,7 +91,7 @@
             <span>{{ parseTime(scope.row.confirmTime, '{y}-{m}-{d} {h}:{i}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="200" fixed="right">
+        <el-table-column :label="$t('common.operations')" align="center" width="200" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" @click="openIssueProcess(row.id)" v-hasPermi="['wms:materialIssue:query']">领料</el-button>
             <el-button
@@ -107,7 +107,7 @@
               type="danger"
               @click="handleDelete(row)"
               v-hasPermi="['wms:materialIssue:remove']"
-            >删除</el-button>
+            >{{ $t('common.delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -119,18 +119,18 @@
 
     <el-dialog v-model="emergencyVisible" title="紧急建发料单" width="480px" append-to-body>
       <el-form ref="emergencyFormRef" :model="emergencyForm" :rules="emergencyRules" label-width="100px">
-        <el-form-item label="工单号" prop="workOrderNo">
-          <el-input v-model="emergencyForm.workOrderNo" placeholder="工单号" />
+        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+          <el-input v-model="emergencyForm.workOrderNo" :placeholder="$t('fields.workOrderNumber')" />
         </el-form-item>
-        <el-form-item label="领料人" prop="receiverName">
+        <el-form-item :label="$t('pageLabels.materialRecipient')" prop="receiverName">
           <el-input v-model="emergencyForm.receiverName" />
         </el-form-item>
-        <el-form-item label="备注">
+        <el-form-item :label="$t('common.remark')">
           <el-input v-model="emergencyForm.remark" type="textarea" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="emergencyVisible = false">取消</el-button>
+        <el-button @click="emergencyVisible = false">{{ $t('common.cancel') }}</el-button>
         <el-button type="primary" :loading="emergencyLoading" @click="submitEmergency">创建</el-button>
       </template>
     </el-dialog>
@@ -138,6 +138,7 @@
 </template>
 
 <script setup name="MaterialIssue" lang="ts">
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { listMaterialIssue, delMaterialIssue, createMaterialIssueFromWorkOrder, syncMaterialIssueSap } from '@/api/wms/materialIssue';
 import { MaterialIssueVO, MaterialIssueQuery } from '@/api/wms/materialIssue/types';
 import IssueProcessDrawer from './components/IssueProcessDrawer.vue';
@@ -168,7 +169,7 @@ const emergencyForm = reactive({
   remark: ''
 });
 const emergencyRules = {
-  workOrderNo: [{ required: true, message: '工单号不能为空', trigger: 'blur' }]
+  workOrderNo: [{ required: true, message: requiredFieldMessage('workOrderNumber'), trigger: 'blur' }]
 };
 
 const queryParams = ref<MaterialIssueQuery>({
@@ -232,7 +233,7 @@ const submitEmergency = () => {
     emergencyLoading.value = true;
     try {
       const res = await createMaterialIssueFromWorkOrder({ ...emergencyForm });
-      proxy?.$modal.msgSuccess('创建成功');
+      proxy?.$modal.msgSuccess(translateMessage('feedback.created'));
       emergencyVisible.value = false;
       await getList();
       if (res.data) openIssueProcess(res.data);
@@ -245,7 +246,7 @@ const submitEmergency = () => {
 const handleDelete = async (row: MaterialIssueVO) => {
   await proxy?.$modal.confirm(`确认删除发料单 ${row.issueNo}？`);
   await delMaterialIssue(row.id);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   getList();
 };
 

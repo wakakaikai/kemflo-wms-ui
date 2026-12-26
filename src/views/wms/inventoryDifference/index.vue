@@ -4,23 +4,23 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover" class="inventory-difference-header-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" :rules="rules">
-            <el-form-item label="物料编码" prop="itemCodeStr">
-              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" placeholder="请输入物料编码" @keyup.enter="handleQuery()">
+            <el-form-item :label="$t('fields.materialCode')" prop="itemCodeStr">
+              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery()">
                 <template #append>
-                  <el-button icon="CopyDocument" @click="openBatchInputDialog" title="批量录入物料编码" />
+                  <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('pages.enterMultipleMaterialCodes')" />
                 </template>
               </HistoryInput>
             </el-form-item>
-            <el-form-item label="仓库编码" prop="warehouseCode" >
-              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" placeholder="请输入仓库编码" @keyup.enter="handleQuery()">
+            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode" >
+              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" @keyup.enter="handleQuery()">
                 <template #append>
                   <el-button icon="Search" type="primary" @click="showWarehouseDialog" />
                 </template>
               </HistoryInput>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery()">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery()">{{ $t('common.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -30,7 +30,7 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="exportData" v-hasPermi="['wms:inventoryDifference:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="exportData" v-hasPermi="['wms:inventoryDifference:export']">{{ $t('common.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button type="danger" plain icon="Download" @click="exportDiffData" v-hasPermi="['wms:inventoryDifference:export']">导出差异物料</el-button>
@@ -48,9 +48,9 @@
       </el-tabs>
 
       <el-table v-loading="loading" :data="displayList" style="width: 100%" border>
-        <el-table-column label="物料编码" align="left" prop="itemCode" min-width="100" />
-        <el-table-column label="物料名称" align="left" prop="itemName" min-width="200" show-overflow-tooltip />
-        <el-table-column label="仓库编码" align="center" prop="warehouseCode" min-width="100" />
+        <el-table-column :label="$t('fields.materialCode')" align="left" prop="itemCode" min-width="100" />
+        <el-table-column :label="$t('fields.materialName')" align="left" prop="itemName" min-width="200" show-overflow-tooltip />
+        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" min-width="100" />
         <el-table-column label="SAP库存" align="center" prop="sapQuantity" min-width="120" />
         <el-table-column label="WMS库存" align="center" prop="totalQuantity" min-width="120" />
         <el-table-column label="差异数量" align="center" prop="diffQuantity" min-width="120">
@@ -60,10 +60,10 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="单位" align="center" prop="unit" min-width="80" />
-        <el-table-column label="操作" align="center" width="100" fixed="right">
+        <el-table-column :label="$t('fields.unit')" align="center" prop="unit" min-width="80" />
+        <el-table-column :label="$t('common.operations')" align="center" width="100" fixed="right">
           <template #default="scope">
-            <el-button link type="primary" icon="View" @click="goToInventoryDetail(scope.row)">库存明细</el-button>
+            <el-button link type="primary" icon="View" @click="goToInventoryDetail(scope.row)">{{ $t('pages.stockDetails') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -75,11 +75,12 @@
     <!-- 库位选择对话框 -->
     <WarehouseDialog ref="warehouseDialogRef" @warehouse-select-call-back="warehouseSelectCallBack" />
     <!-- 物料编码批量输入对话框 -->
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" title="批量录入物料编码" placeholder="请输入物料编码，支持多行粘贴" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pages.enterMultipleMaterialCodes')" :placeholder="$t('pages.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
   </div>
 </template>
 
 <script setup name="InventoryDifference" lang="ts">
+import { requiredFieldMessage } from '@/utils/i18n';
 import { listInventoryDiff } from '@/api/wms/InventoryDifference';
 import { InventoryDiffVO, InventoryDiffQuery } from '@/api/wms/InventoryDifference/types';
 import WarehouseDialog from '@/views/wms/warehouse/components/warehouseDialog.vue';
@@ -116,7 +117,7 @@ const data = reactive<PageData<any, InventoryDiffQuery>>({
     params: {}
   },
   rules: {
-    warehouseCode: [{ required: true, message: '仓库编码不能为空', trigger: 'blur' }]
+    warehouseCode: [{ required: true, message: requiredFieldMessage('warehouseCode'), trigger: 'blur' }]
   }
 });
 const { queryParams, rules } = toRefs(data);

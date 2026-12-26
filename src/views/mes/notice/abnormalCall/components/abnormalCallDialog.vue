@@ -2,16 +2,16 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="70%" append-to-body @opened="getList" @closed="closeDialogRefresh">
       <el-table v-loading="loading" :data="messageList" @selection-change="handleSelectionChange">
-        <el-table-column label="工作中心" align="center" prop="workCenter" width="100" />
-        <el-table-column label="工作岗位" align="center" prop="workStationDesc" width="150" />
-        <el-table-column label="消息标题" align="center" prop="title" width="100" />
-        <el-table-column label="消息内容" align="center" prop="content" />
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" width="100" />
+        <el-table-column :label="$t('fields.workstation')" align="center" prop="workStationDesc" width="150" />
+        <el-table-column :label="$t('fields.messageTitle')" align="center" prop="title" width="100" />
+        <el-table-column :label="$t('fields.messageContent')" align="center" prop="content" />
         <el-table-column label="发送人" align="center" prop="sendUser" width="100" />
         <el-table-column label="消息发送时间" align="center" prop="sendTime" width="180" />
-        <el-table-column label="操作" align="center" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
-            <el-tooltip content="确认" placement="top">
-              <el-button v-hasPermi="['mes:message:edit']" link type="primary" icon="Edit" @click="confirmMessage(scope.row)">确认</el-button>
+            <el-tooltip :content="$t('fields.confirm')" placement="top">
+              <el-button v-hasPermi="['mes:message:edit']" link type="primary" icon="Edit" @click="confirmMessage(scope.row)">{{ $t('fields.confirm') }}</el-button>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -21,6 +21,7 @@
 </template>
 
 <script setup name="Message" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listMessage, getMessage, delMessage, addMessage, updateMessage } from '@/api/mes/message';
 import { MessageVO, MessageQuery, MessageForm } from '@/api/mes/message/types';
 import useDialog from '@/hooks/useDialog';
@@ -102,9 +103,9 @@ const handleSelectionChange = (selection: MessageVO[]) => {
 };
 
 const confirmMessage = async (row) => {
-  await ElMessageBox.confirm(`确认【${row.content}】异常呼叫已被响应?`, '提示', {
-    confirmButtonText: '确认',
-    cancelButtonText: '取消',
+  await ElMessageBox.confirm(`确认【${row.content}】异常呼叫已被响应?`, translateMessage('common.prompt'), {
+    confirmButtonText: translateMessage('common.confirm'),
+    cancelButtonText: translateMessage('common.cancel'),
     type: 'warning'
   })
     .then(async () => {
@@ -113,7 +114,7 @@ const confirmMessage = async (row) => {
         row.status = 2;
         await updateMessage(row);
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.success'));
       await getList(); // 重新查询列表
 
       // 如果列表为空则关闭弹框，否则保持打开

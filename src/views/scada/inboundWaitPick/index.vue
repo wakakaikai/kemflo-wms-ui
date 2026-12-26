@@ -6,7 +6,7 @@
         <img src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click.stop="toggleFullscreen" />
       </div>
       <div class="header-center">
-        <h2>入库待拣看板</h2>
+        <h2>{{ $t('pages.pendingInboundPicks') }}</h2>
 <!--        <el-tag type="info" class="header-tag">{{ settingsForm.warehouseCode }}</el-tag>-->
       </div>
       <div class="header-right">
@@ -28,21 +28,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">总移转:</span>
+                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.sclTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">部门移转:</span>
+                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.sclDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">仓库移转:</span>
+                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.sclWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">已预约:</span>
+                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
                       <span class="detail-value">{{ stats.sclReservedQty }}</span>
                     </div>
                   </div>
@@ -62,21 +62,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">总移转:</span>
+                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.ysjTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">部门移转:</span>
+                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.ysjDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">仓库移转:</span>
+                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.ysjWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">已预约:</span>
+                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
                       <span class="detail-value">{{ stats.ysjReservedQty }}</span>
                     </div>
                   </div>
@@ -96,21 +96,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">总移转:</span>
+                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.lxTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">部门移转:</span>
+                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.lxDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">仓库移转:</span>
+                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.lxWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">已预约:</span>
+                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
                       <span class="detail-value">{{ stats.lxReservedQty }}</span>
                     </div>
                   </div>
@@ -130,21 +130,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">总移转:</span>
+                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.ppTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">部门移转:</span>
+                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.ppDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">仓库移转:</span>
+                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.ppWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">已预约:</span>
+                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
                       <span class="detail-value">{{ stats.ppReservedQty }}</span>
                     </div>
                   </div>
@@ -164,21 +164,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">总移转:</span>
+                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.cn10TotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">部门移转:</span>
+                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.cn10DeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">仓库移转:</span>
+                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.cn10WarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">已预约:</span>
+                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
                       <span class="detail-value">{{ stats.cn10ReservedQty }}</span>
                     </div>
                   </div>
@@ -190,7 +190,7 @@
         <div class="card-wrapper">
           <div class="top-item-box item-box-four">
             <div class="card-content">
-              <div class="card-title-large">其他</div>
+              <div class="card-title-large">{{ $t('pageLabels.other') }}</div>
               <div class="card-main">
                 <div class="card-value-wrapper">
                   <div class="card-value">{{ stats.otherAvailableReservedQty }}</div>
@@ -198,21 +198,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">总移转:</span>
+                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.otherTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">部门移转:</span>
+                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.otherDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">仓库移转:</span>
+                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.otherWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">已预约:</span>
+                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
                       <span class="detail-value">{{ stats.otherReservedQty }}</span>
                     </div>
                   </div>
@@ -234,18 +234,18 @@
           <!-- 固定表头 -->
           <div class="table-header-fixed layout-desktop">
             <div class="header-row">
-              <div class="header-cell work-order">工单</div>
-              <div class="header-cell material-code">料号</div>
-              <div class="header-cell material-desc">描述</div>
-              <div class="header-cell quantity">数量</div>
-              <div class="header-cell unit">单位</div>
-              <div class="header-cell next-process">下制程</div>
+              <div class="header-cell work-order">{{ $t('fields.workOrder') }}</div>
+              <div class="header-cell material-code">{{ $t('fields.itemNumber') }}</div>
+              <div class="header-cell material-desc">{{ $t('fields.description') }}</div>
+              <div class="header-cell quantity">{{ $t('fields.quantity') }}</div>
+              <div class="header-cell unit">{{ $t('fields.unit') }}</div>
+              <div class="header-cell next-process">{{ $t('pageLabels.nextProcessLabel') }}</div>
               <div class="header-cell next-process-unit">下制程单位</div>
               <div class="header-cell start-date">开工日</div>
               <div class="header-cell days-to-start">距开工天数</div>
-              <div class="header-cell reserved-status">预约状态</div>
+              <div class="header-cell reserved-status">{{ $t('fields.reservationStatus') }}</div>
               <div class="header-cell material-operator">物料员</div>
-              <div class="header-cell location">库位</div>
+              <div class="header-cell location">{{ $t('fields.location') }}</div>
             </div>
           </div>
 
@@ -253,7 +253,7 @@
           <div class="scroll-wrapper layout-desktop">
             <div class="scroll-container">
               <!-- 无数据提示 -->
-              <div v-if="filteredTableData.length == 0" class="no-data">暂无数据</div>
+              <div v-if="filteredTableData.length == 0" class="no-data">{{ $t('pages.noData') }}</div>
 
               <!-- 无缝滚动表格 -->
               <Vue3SeamlessScroll
@@ -317,22 +317,22 @@
             <el-slider v-model="settingsForm.displayLimit" :min="1" :max="50" :step="1" show-input />
             <div class="setting-tip">设置表格同时显示的数据条数</div>
           </el-form-item>
-          <el-form-item label="滚动速度">
+          <el-form-item :label="$t('pageLabels.scrollSpeed')">
             <el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input />
             <div class="setting-tip">数值越大滚动越快</div>
           </el-form-item>
           <el-form-item label="刷新间隔" v-if="settingsForm.autoRefresh">
             <el-input-number v-model="settingsForm.refreshInterval" :min="30" :max="300" :step="5">
               <template #suffix>
-                <span>秒</span>
+                <span>{{ $t('pages.sec') }}</span>
               </template>
             </el-input-number>
           </el-form-item>
-          <el-form-item label="仓库">
+          <el-form-item :label="$t('fields.warehouse')">
             <el-input v-model="settingsForm.warehouseCode" placeholder="请输入仓库代码" clearable style="width: 100%" />
           </el-form-item>
-          <el-form-item label="下一制程">
-            <el-select v-model="settingsForm.selectedProcess" placeholder="请选择下一制程" multiple style="width: 100%">
+          <el-form-item :label="$t('pageLabels.nextProcess')">
+            <el-select v-model="settingsForm.selectedProcess" :placeholder="$t('common.choose', { field: $t('pageLabels.nextProcess') })" multiple style="width: 100%">
               <el-option v-for="process in processOptions" :key="process.value" :label="process.label" :value="process.value" />
             </el-select>
           </el-form-item>
@@ -340,14 +340,15 @@
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">取消</el-button>
-        <el-button type="primary" @click="saveSettings">保存</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, computed, onMounted, onUnmounted, reactive, watch } from 'vue';
 import { dayjs } from 'element-plus';
 import { Vue3SeamlessScroll } from 'vue3-seamless-scroll';
@@ -587,7 +588,7 @@ const updateDateTime = () => {
 // 全屏切换
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    proxy.$modal.msgWarning('浏览器不支持全屏');
+    proxy.$modal.msgWarning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {
@@ -614,7 +615,7 @@ const handleRefresh = () => {
 // 保存设置
 const saveSettings = () => {
   localStorage.setItem('inboundWaitPickSettings', JSON.stringify(settingsForm));
-  proxy.$modal.msgSuccess('设置成功');
+  proxy.$modal.msgSuccess(translateMessage('feedback.settingsSaved'));
   showSettings.value = false;
 
   stepVal.value = settingsForm.scrollSpeed;

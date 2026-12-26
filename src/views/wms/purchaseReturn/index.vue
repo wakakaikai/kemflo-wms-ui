@@ -1,7 +1,7 @@
 <template>
   <div class="p-2">
     <el-tabs v-model="activeTab" :tab-position="'top'" @tab-click="handleTabClick">
-      <el-tab-pane name="purchase-return" label="采购退货">
+      <el-tab-pane name="purchase-return" :label="$t('pages.purchaseReturns')">
         <PurchaseReturn />
       </el-tab-pane>
       <el-tab-pane name="purchase-return-161" label="采购退货161">

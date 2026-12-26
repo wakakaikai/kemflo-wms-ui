@@ -31,7 +31,7 @@
             <el-radio-group v-model="activeLayoutMode" @change="onLayoutModeChange">
               <el-radio-button value="card">
                 <el-icon><Grid /></el-icon>
-                <span>卡片</span>
+                <span>{{ $t('pageLabels.cards') }}</span>
               </el-radio-button>
               <el-radio-button value="table">
                 <el-icon><ListIcon /></el-icon>
@@ -39,26 +39,26 @@
               </el-radio-button>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="需求单号" prop="demandNo">
-            <el-input v-model="queryParams.demandNo" placeholder="需求单号" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.demandNumber')" prop="demandNo">
+            <el-input v-model="queryParams.demandNo" :placeholder="$t('fields.demandNumber')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="工单号" prop="workOrderNo">
-            <el-input v-model="queryParams.workOrderNo" placeholder="工单号" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+            <el-input v-model="queryParams.workOrderNo" :placeholder="$t('fields.workOrderNumber')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item label="需求人姓名" prop="materialUserName">
             <el-input v-model="queryParams.materialUserName" placeholder="需求人姓名" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="物料编码" prop="materialCode">
-            <el-input v-model="queryParams.materialCode" placeholder="物料编码" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
+            <el-input v-model="queryParams.materialCode" :placeholder="$t('fields.materialCode')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="特殊库存" prop="specialInventoryFlag">
-            <el-select v-model="queryParams.specialInventoryFlag" placeholder="特殊库存" clearable style="width: 120px">
+          <el-form-item :label="$t('fields.specialStock')" prop="specialInventoryFlag">
+            <el-select v-model="queryParams.specialInventoryFlag" :placeholder="$t('fields.specialStock')" clearable style="width: 120px">
               <el-option v-for="dict in wms_inventory_special_flag" :key="dict.value" :label="dict.value + ' - ' + dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-            <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </transition>
@@ -75,34 +75,34 @@
           <el-empty v-if="!loading && !issueTaskGroupList.length" description="暂无发料任务" />
         </div>
         <el-table v-else v-loading="loading" :data="issueTaskGroupList" border stripe row-key="key" class="group-table" @row-dblclick="goIssueTaskDetail">
-          <el-table-column prop="demandNo" label="需求单号" min-width="160" fixed="left" show-overflow-tooltip />
-          <el-table-column label="类型" width="110" align="center">
+          <el-table-column prop="demandNo" :label="$t('fields.demandNumber')" min-width="160" fixed="left" show-overflow-tooltip />
+          <el-table-column :label="$t('fields.type')" width="110" align="center">
             <template #default="{ row }"><dict-tag :options="wms_prepare_demand_type" :value="row.demandType" /></template>
           </el-table-column>
-          <el-table-column label="状态" width="110" align="center">
+          <el-table-column :label="$t('common.status')" width="110" align="center">
             <template #default="{ row }"><dict-tag :options="wms_prepare_demand_status" :value="row.demandStatus" /></template>
           </el-table-column>
-          <el-table-column label="需求人" min-width="130" show-overflow-tooltip>
+          <el-table-column :label="$t('pageLabels.requester')" min-width="130" show-overflow-tooltip>
             <template #default="{ row }">{{ formatMaterialUser(row) }}</template>
           </el-table-column>
-          <el-table-column prop="workOrderCount" label="工单数" width="82" align="right" />
+          <el-table-column prop="workOrderCount" :label="$t('pageLabels.orderCount')" width="82" align="right" />
           <el-table-column prop="lineCount" label="行数" width="76" align="right" />
-          <el-table-column label="齐套率" width="150">
+          <el-table-column :label="$t('pages.kitCompletionRate')" width="150">
             <template #default="{ row }">
               <el-progress :percentage="groupKitRate(row)" :stroke-width="8" />
             </template>
           </el-table-column>
-          <el-table-column prop="totalRequired" label="待发" width="100" align="right" />
-          <el-table-column prop="totalIssuedQty" label="已发" width="100" align="right" />
-          <el-table-column prop="totalShortage" label="缺料" width="100" align="right">
+          <el-table-column prop="totalRequired" :label="$t('pages.pendingIssue')" width="100" align="right" />
+          <el-table-column prop="totalIssuedQty" :label="$t('pages.issued')" width="100" align="right" />
+          <el-table-column prop="totalShortage" :label="$t('pages.shortage')" width="100" align="right">
             <template #default="{ row }"><span :class="{ 'shortage-value': Number(row.totalShortage || 0) > 0 }">{{ row.totalShortage ?? 0 }}</span></template>
           </el-table-column>
           <el-table-column prop="pendingPickCount" label="待拣" width="82" align="right" />
-          <el-table-column label="紧急" width="72" align="center">
-            <template #default="{ row }"><el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">紧急</el-tag><span v-else>-</span></template>
+          <el-table-column :label="$t('pages.urgent')" width="72" align="center">
+            <template #default="{ row }"><el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag><span v-else>-</span></template>
           </el-table-column>
-          <el-table-column prop="createTime" label="创建时间" width="168" />
-          <el-table-column label="操作" width="92" align="center" fixed="right">
+          <el-table-column prop="createTime" :label="$t('common.createdAt')" width="168" />
+          <el-table-column :label="$t('common.operations')" width="92" align="center" fixed="right">
             <template #default="{ row }"><el-button link type="primary" @click="goIssueTaskDetail(row)">查看明细</el-button></template>
           </el-table-column>
           <template #empty><el-empty description="暂无发料任务" /></template>
@@ -119,6 +119,7 @@
 </template>
 
 <script setup name="IssueTask" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, onMounted, ref } from 'vue';
 import { Close, Grid, List as ListIcon } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
@@ -230,10 +231,10 @@ const printLines = async (rows: IssueTaskLineVO[], printMode: 'normal' | 'consig
     });
   } catch (error) {
     if (error instanceof Error && error.message === 'PRINT_WINDOW_BLOCKED') {
-      ElMessage.warning('浏览器拦截了打印窗口，请允许弹窗后重试');
+      ElMessage.warning(translateMessage('feedback.browserBlockedPrintingAllowPopUpsAndRetry'));
       return;
     }
-    ElMessage.error('打印失败，请重试');
+    ElMessage.error(translateMessage('feedback.printingFailedRetry'));
   }
 };
 
@@ -252,7 +253,7 @@ const printSelectedConsignmentLines = () => {
 const issueSelectedLines = () => {
   const rows = selectedIssueableRows.value;
   if (!rows.length) {
-    ElMessage.warning('请选择可领料的发料明细');
+    ElMessage.warning(translateMessage('feedback.selectEligibleMaterialIssueLines'));
     return;
   }
   batchIssueRows.value = rows;
@@ -422,7 +423,7 @@ const resetQuery = () => {
 
 const openLineIssueAction = (row: IssueTaskLineVO) => {
   if (!canExecuteIssueTaskLine261(row) || row.demandId == null) {
-    proxy?.$modal?.msgWarning('当前备料行缺少需求单或库位信息，无法执行领料');
+    proxy?.$modal?.msgWarning(translateMessage('feedback.cannotIssueWithoutDemandOrLocationInformation'));
     return;
   }
   resultMessage.value = '';

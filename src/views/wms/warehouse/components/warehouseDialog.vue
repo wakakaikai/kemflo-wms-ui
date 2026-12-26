@@ -5,19 +5,19 @@
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="仓库编码" prop="warehouseCode">
-                <el-input v-model="queryParams.warehouseCode" placeholder="请输入仓库编码" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
+                <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item label="仓库名称" prop="warehouseName">
-                <el-input v-model="queryParams.warehouseName" placeholder="请输入仓库名称" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('fields.warehouseName')" prop="warehouseName">
+                <el-input v-model="queryParams.warehouseName" :placeholder="$t('common.enter', { field: $t('fields.warehouseName') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-                <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -33,9 +33,9 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column label="仓库编码" align="center" prop="warehouseCode" />
-        <el-table-column label="仓库名称" align="center" prop="warehouseName" />
-        <el-table-column label="是否启用" align="center" prop="enableFlag">
+        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column :label="$t('fields.warehouseName')" align="center" prop="warehouseName" />
+        <el-table-column :label="$t('fields.enabled')" align="center" prop="enableFlag">
           <template #default="scope">
             <dict-tag :options="sys_yes_no" :value="scope.row.enableFlag" />
           </template>
@@ -46,14 +46,15 @@
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">取 消</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
+        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="WarehouseDialog" lang="ts">
+import { requiredFieldMessage } from '@/utils/i18n';
 import useDialog from '@/hooks/useDialog';
 import { pageWarehouse } from '@/api/wms/warehouse';
 import { WarehouseQuery, WarehouseForm, WarehouseVO } from '@/api/wms/warehouse/types';
@@ -94,9 +95,9 @@ const data = reactive<PageData<WarehouseForm, WarehouseQuery>>({
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '唯一ID不能为空', trigger: 'blur' }],
-    warehouseCode: [{ required: true, message: '仓库编码不能为空', trigger: 'blur' }],
-    warehouseName: [{ required: true, message: '仓库名称不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    warehouseCode: [{ required: true, message: requiredFieldMessage('warehouseCode'), trigger: 'blur' }],
+    warehouseName: [{ required: true, message: requiredFieldMessage('warehouseName'), trigger: 'blur' }]
   }
 });
 const { queryParams, form } = toRefs(data);

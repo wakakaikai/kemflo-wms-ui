@@ -4,7 +4,7 @@
       <template #header>
         <div class="page-header">
           <div>
-            <h2 class="page-title">特殊工单入库</h2>
+            <h2 class="page-title">{{ $t('pages.specialOrderReceipts') }}</h2>
             <p class="page-subtitle">按工单类型匹配移动规则，添加入库物料并确认目标库位</p>
           </div>
           <el-tag v-if="workOrder" type="primary" effect="light">{{ currentReceiveRule.moveType }} · {{ currentReceiveRule.moveTypeName }}</el-tag>
@@ -40,19 +40,19 @@
 
         <div v-if="workOrder" class="work-order-meta">
           <span class="meta-item"
-            ><span>工单号</span><strong>{{ workOrder.workOrderNo }}</strong></span
+            ><span>{{ $t('fields.workOrderNumber') }}</span><strong>{{ workOrder.workOrderNo }}</strong></span
           >
           <span class="meta-item"
-            ><span>工单类型</span><strong>{{ workOrder.workOrderType || '-' }}</strong></span
+            ><span>{{ $t('fields.workOrderType') }}</span><strong>{{ workOrder.workOrderType || '-' }}</strong></span
           >
           <span class="meta-item"
-            ><span>移动类型</span><strong>{{ currentReceiveRule.moveType }} {{ currentReceiveRule.moveTypeName }}</strong></span
+            ><span>{{ $t('fields.movementType') }}</span><strong>{{ currentReceiveRule.moveType }} {{ currentReceiveRule.moveTypeName }}</strong></span
           >
           <span class="meta-item"
-            ><span>产品料号</span><strong>{{ workOrder.item || '-' }}</strong></span
+            ><span>{{ $t('fields.productItemNumber') }}</span><strong>{{ workOrder.item || '-' }}</strong></span
           >
           <span class="meta-item meta-item-wide"
-            ><span>产品描述</span><strong>{{ workOrder.itemDesc || '-' }}</strong></span
+            ><span>{{ $t('fields.productDescription') }}</span><strong>{{ workOrder.itemDesc || '-' }}</strong></span
           >
         </div>
 
@@ -65,19 +65,19 @@
             <el-radio-group v-model="materialSource" class="material-source-radio" @change="onMaterialSourceChange">
               <el-radio-button v-for="option in materialSourceOptions" :key="option.value" :value="option.value">{{ option.label }}</el-radio-button>
             </el-radio-group>
-            <el-input v-if="materialSource === 'workOrder'" :model-value="workOrderItemDisplay" readonly placeholder="当前工单无产品料号" class="material-input" />
-            <el-input v-else-if="materialSource === 'bom'" v-model="selectedBomDisplay" readonly placeholder="请选择BOM物料" class="material-input">
+            <el-input v-if="materialSource === 'workOrder'" :model-value="workOrderItemDisplay" readonly :placeholder="$t('feedback.workOrderHasNoProductNumber')" class="material-input" />
+            <el-input v-else-if="materialSource === 'bom'" v-model="selectedBomDisplay" readonly :placeholder="$t('feedback.selectBomMaterial')" class="material-input">
               <template #append>
                 <el-button icon="Search" @click="openBomDialog" />
               </template>
             </el-input>
-            <HistoryInput v-else v-model="manualMaterialCode" :config="materialCodeConfig" placeholder="请输入物料编码" class="manual-material-input" @keydown.enter.prevent="handleAddMaterial">
+            <HistoryInput v-else v-model="manualMaterialCode" :config="materialCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" class="manual-material-input" @keydown.enter.prevent="handleAddMaterial">
               <template #append>
                 <el-button icon="Search" @click="showItemDialog" />
               </template>
             </HistoryInput>
-            <el-input-number v-model="addQty" :min="0" :precision="3" :step="1" controls-position="right" placeholder="数量" class="quantity-input" />
-            <el-button type="primary" :loading="loadingAdd" :disabled="!canAdd" @click="handleAddMaterial">添加到清单</el-button>
+            <el-input-number v-model="addQty" :min="0" :precision="3" :step="1" controls-position="right" :placeholder="$t('fields.quantity')" class="quantity-input" />
+            <el-button type="primary" :loading="loadingAdd" :disabled="!canAdd" @click="handleAddMaterial">{{ $t('pageLabels.addToList') }}</el-button>
           </div>
         </div>
 
@@ -85,10 +85,10 @@
         <div class="list-toolbar">
           <div class="list-heading">
             <span class="list-title">入库清单</span>
-            <el-tag type="info" effect="plain">{{ receiveLines.length }} 条</el-tag>
+            <el-tag type="info" effect="plain">{{ receiveLines.length }} {{ $t('pages.records') }}</el-tag>
           </div>
           <div class="list-actions">
-            <el-button type="danger" plain :disabled="!receiveLines.length" @click="receiveLines = []">清空</el-button>
+            <el-button type="danger" plain :disabled="!receiveLines.length" @click="receiveLines = []">{{ $t('fields.clear') }}</el-button>
             <el-button type="primary" class="submit-button" :loading="submitting" :disabled="!receiveLines.length" @click="handleSubmit">
               <el-icon><UploadFilled /></el-icon>
               提交入库
@@ -97,32 +97,32 @@
         </div>
 
         <el-table :data="receiveLines" border stripe height="100%" class="receive-table" empty-text="请选择工单后添加入库物料">
-          <el-table-column type="index" label="序号" width="56" align="center" />
-          <el-table-column prop="moveType" label="移动类型" width="100" align="center">
+          <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="56" align="center" />
+          <el-table-column prop="moveType" :label="$t('fields.movementType')" width="100" align="center">
             <template #default="{ row }">
               <el-tag>{{ row.moveType }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="materialCode" label="物料编码" min-width="120" />
-          <el-table-column prop="materialName" label="物料描述" min-width="150" show-overflow-tooltip />
-          <el-table-column prop="unit" label="单位" width="70" align="center" />
-          <el-table-column label="入库数量" min-width="130">
+          <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="120" />
+          <el-table-column prop="materialName" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
+          <el-table-column prop="unit" :label="$t('fields.unit')" width="70" align="center" />
+          <el-table-column :label="$t('fields.inboundQuantity')" min-width="130">
             <template #default="{ row }">
               <el-input-number v-model="row.quantity" :min="0.001" :precision="3" :step="1" controls-position="right" size="small" style="width: 100%" />
             </template>
           </el-table-column>
-          <el-table-column label="库位编码" min-width="180">
+          <el-table-column :label="$t('fields.locationCode')" min-width="180">
             <template #default="{ row, $index }">
-              <TableHistoryInput v-model="row.locationCode" :config="locationCodeConfig" placeholder="请输入库位编码" @keydown.tab.prevent="locationCodeKeyDownTab(row)" @keydown.enter.prevent="locationCodeKeyDownTab(row)">
+              <TableHistoryInput v-model="row.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" @keydown.tab.prevent="locationCodeKeyDownTab(row)" @keydown.enter.prevent="locationCodeKeyDownTab(row)">
                 <template #append>
                   <el-button icon="Search" @click="showStorageLocationDialog($index)" />
                 </template>
               </TableHistoryInput>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="70" align="center" fixed="right">
+          <el-table-column :label="$t('common.operations')" width="70" align="center" fixed="right">
             <template #default="{ $index }">
-              <el-button type="danger" link @click="receiveLines.splice($index, 1)">移除</el-button>
+              <el-button type="danger" link @click="receiveLines.splice($index, 1)">{{ $t('pages.remove') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -144,15 +144,15 @@
                 </el-radio>
               </template>
             </el-table-column>
-            <el-table-column prop="componentMaterial" label="物料编码" min-width="130" />
-            <el-table-column prop="componentDesc" label="物料描述" min-width="160" show-overflow-tooltip />
+            <el-table-column prop="componentMaterial" :label="$t('fields.materialCode')" min-width="130" />
+            <el-table-column prop="componentDesc" :label="$t('fields.materialDescription')" min-width="160" show-overflow-tooltip />
             <el-table-column prop="componentQty" label="BOM数量" width="100" align="right" />
-            <el-table-column prop="issuedQty" label="已发料" width="90" align="right" />
-            <el-table-column prop="unit" label="单位" width="70" align="center" />
+            <el-table-column prop="issuedQty" :label="$t('pageLabels.materialsIssued')" width="90" align="right" />
+            <el-table-column prop="unit" :label="$t('fields.unit')" width="70" align="center" />
           </el-table>
           <template #footer>
-            <el-button @click="bomDialogVisible = false">取消</el-button>
-            <el-button type="primary" :disabled="!bomDialogSelectedCode" @click="confirmBomSelect">确定</el-button>
+            <el-button @click="bomDialogVisible = false">{{ $t('common.cancel') }}</el-button>
+            <el-button type="primary" :disabled="!bomDialogSelectedCode" @click="confirmBomSelect">{{ $t('common.confirm') }}</el-button>
           </template>
         </el-dialog>
 
@@ -164,6 +164,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref } from 'vue';
 import { Plus, Tickets, Box, UploadFilled } from '@element-plus/icons-vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -379,7 +380,7 @@ function appendReceiveLine(matCode: string, matName: string, matUnit: string, qt
     receiveLines.value[existing].quantity = qty;
     receiveLines.value[existing].materialName = matName || receiveLines.value[existing].materialName;
     receiveLines.value[existing].unit = matUnit || receiveLines.value[existing].unit;
-    ElMessage.success('已更新数量');
+    ElMessage.success(translateMessage('feedback.quantityUpdated'));
     return;
   }
   receiveLines.value.push({
@@ -394,7 +395,7 @@ function appendReceiveLine(matCode: string, matName: string, matUnit: string, qt
     batchCode: '',
     remark: ''
   });
-  ElMessage.success('已添加入库清单');
+  ElMessage.success(translateMessage('feedback.addedToReceiptList'));
 }
 
 const canAdd = computed(() => {
@@ -470,7 +471,7 @@ const handleOrderSelection = async (orders: WorkOrderVO[]) => {
 
 const openBomDialog = async () => {
   if (!workOrder.value) {
-    ElMessage.warning('请先选择工单');
+    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
     return;
   }
   bomKeyword.value = '';
@@ -496,12 +497,12 @@ const onBomRowChange = (row: WorkOrderBomVO | null) => {
 const confirmBomSelect = () => {
   const code = bomDialogSelectedCode.value;
   if (!code) {
-    ElMessage.warning('请选择BOM物料');
+    ElMessage.warning(translateMessage('feedback.selectBomMaterial'));
     return;
   }
   const bom = bomList.value.find((b) => b.componentMaterial === code);
   if (!bom) {
-    ElMessage.warning('未找到所选BOM物料');
+    ElMessage.warning(translateMessage('feedback.selectedBomMaterialNotFound'));
     return;
   }
   selectedBomMaterial.value = bom.componentMaterial;
@@ -540,7 +541,7 @@ function isBomMaterialCode(code: string) {
 
 async function ensureBomListLoaded() {
   if (!workOrder.value?.workOrderNo) {
-    ElMessage.warning('请先选择工单');
+    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
     return false;
   }
   if (bomList.value.length) {
@@ -560,16 +561,16 @@ async function ensureBomListLoaded() {
 
 const handleAddMaterial = async () => {
   if (!workOrder.value) {
-    ElMessage.warning('请先选择工单');
+    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
     return;
   }
   const qty = Number(addQty.value) || 0;
   if (qty <= 0) {
-    ElMessage.warning('请输入入库数量');
+    ElMessage.warning(translateMessage('feedback.enterReceiptQuantity'));
     return;
   }
   if (!currentReceiveRule.value.sources.includes(materialSource.value)) {
-    ElMessage.warning('当前工单类型不支持该物料来源');
+    ElMessage.warning(translateMessage('feedback.materialSourceUnsupportedForThisWorkOrderType'));
     return;
   }
 
@@ -635,7 +636,7 @@ const handleSubmit = async () => {
   if (!workOrder.value) return;
   const lines = receiveLines.value.filter((r) => r.quantity > 0);
   if (!lines.length) {
-    ElMessage.warning('请添加入库物料');
+    ElMessage.warning(translateMessage('feedback.addInboundMaterial'));
     return;
   }
   const missingLocation = lines.find((r) => !r.locationCode?.trim());
