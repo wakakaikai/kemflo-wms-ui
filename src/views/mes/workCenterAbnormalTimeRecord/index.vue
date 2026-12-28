@@ -3,42 +3,33 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
-          <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.workCenterLine')" prop="workCenterBo">
-              <el-input v-model="queryParams.workCenterBo" :placeholder="$t('common.enter', { field: $t('fields.workCenterLine') })" clearable @keyup.enter="handleQuery" />
+          <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
+            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenterLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workOrderLine')" prop="shopOrderBo">
-              <el-input v-model="queryParams.shopOrderBo" :placeholder="$t('common.enter', { field: $t('fields.workOrderLine') })" clearable @keyup.enter="handleQuery" />
-            </el-form-item>
-            <el-form-item :label="$t('pages.shiftStartDate')" prop="productionShiftStartDate">
-              <el-date-picker clearable
-                v-model="queryParams.productionShiftStartDate"
-                type="date"
-                value-format="YYYY-MM-DD"
-                :placeholder="$t('common.choose', { field: $t('pages.shiftStartDate') })"
-              />
+            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item :label="$t('pages.downtimeStart')" prop="shutdownStartTime">
-              <el-date-picker clearable
-                v-model="queryParams.shutdownStartTime"
-                type="date"
-                value-format="YYYY-MM-DD"
-                :placeholder="$t('common.choose', { field: $t('pages.downtimeStart') })"
-              />
+              <el-date-picker clearable v-model="queryParams.shutdownStartTime" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('pages.downtimeStart') })" />
             </el-form-item>
             <el-form-item :label="$t('pages.downtimeEnd')" prop="shutdownEndTime">
-              <el-date-picker clearable
-                v-model="queryParams.shutdownEndTime"
-                type="date"
-                value-format="YYYY-MM-DD"
-                :placeholder="$t('common.choose', { field: $t('pages.downtimeEnd') })"
-              />
+              <el-date-picker clearable v-model="queryParams.shutdownEndTime" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('pages.downtimeEnd') })" />
             </el-form-item>
             <el-form-item :label="$t('pages.downtimeCategory')" prop="abnormalClass">
-              <el-input v-model="queryParams.abnormalClass" :placeholder="$t('common.enter', { field: $t('pages.downtimeCategory') })" clearable @keyup.enter="handleQuery" />
+              <el-select v-model="queryParams.abnormalClass" clearable :placeholder="$t('common.choose', { field: $t('pages.downtimeCategory') })">
+                <el-option v-for="item in mes_abnormal_class" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
+            </el-form-item>
+            <el-form-item :label="$t('pages.downtimeType')" prop="abnormalType">
+              <el-select v-model="queryParams.abnormalType" clearable :placeholder="$t('common.choose', { field: $t('pages.downtimeType') })">
+                <el-option v-for="item in mes_abnormal_type" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
             </el-form-item>
             <el-form-item :label="$t('pages.downtimeReason')" prop="shutdownReason">
-              <el-input v-model="queryParams.shutdownReason" :placeholder="$t('common.enter', { field: $t('pages.downtimeReason') })" clearable @keyup.enter="handleQuery" />
+              <el-select v-model="queryParams.shutdownReason" clearable :placeholder="$t('common.choose', { field: $t('pages.downtimeReason') })">
+                <el-option v-for="item in queryShutdownReasonOptions" :key="item.value" :label="item.label" :value="item.value" />
+              </el-select>
             </el-form-item>
             <el-form-item>
               <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
@@ -70,28 +61,26 @@
 
       <el-table v-loading="loading" border :data="workCenterAbnormalTimeRecordList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.workCenterLine')" align="center" prop="workCenterBo" />
-        <el-table-column :label="$t('fields.workOrderLine')" align="center" prop="shopOrderBo" />
-        <el-table-column :label="$t('pages.shiftStartDate')" align="center" prop="productionShiftStartDate" width="180">
+        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('pages.downtimeStart')" align="center" prop="shutdownStartTime" width="180"></el-table-column>
+        <el-table-column :label="$t('pages.downtimeEnd')" align="center" prop="shutdownEndTime" width="180"></el-table-column>
+        <el-table-column :label="$t('pages.downtimeCategory')" align="center" prop="abnormalClass">
           <template #default="scope">
-            <span>{{ parseTime(scope.row.productionShiftStartDate, '{y}-{m}-{d}') }}</span>
+            <dict-tag :options="mes_abnormal_class" :value="scope.row.abnormalClass" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.downtimeStart')" align="center" prop="shutdownStartTime" width="180">
+        <el-table-column :label="$t('pages.downtimeType')" align="center" prop="abnormalType">
           <template #default="scope">
-            <span>{{ parseTime(scope.row.shutdownStartTime, '{y}-{m}-{d}') }}</span>
+            <dict-tag :options="mes_abnormal_type" :value="scope.row.abnormalType" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.downtimeEnd')" align="center" prop="shutdownEndTime" width="180">
+        <el-table-column :label="$t('pages.downtimeReason')" align="center" prop="shutdownReason">
           <template #default="scope">
-            <span>{{ parseTime(scope.row.shutdownEndTime, '{y}-{m}-{d}') }}</span>
+            <dict-tag :options="mes_shutdown_reason" :value="scope.row.shutdownReason" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.downtimeCategory')" align="center" prop="abnormalClass" />
-        <el-table-column :label="$t('pages.downtimeType')" align="center" prop="abnormalType" />
-        <el-table-column :label="$t('pages.downtimeReason')" align="center" prop="shutdownReason" />
-        <el-table-column :label="$t('common.operations')" align="center" fixed="right"  class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.operations')" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip :content="$t('common.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:workCenterAbnormalTimeRecord:edit']"></el-button>
@@ -107,7 +96,7 @@
     </el-card>
     <!-- 添加或修改产线异常时间登记对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
-      <el-form ref="workCenterAbnormalTimeRecordFormRef" :model="form" :rules="rules" label-width="80px">
+      <el-form ref="workCenterAbnormalTimeRecordFormRef" :model="form" :rules="rules" label-width="auto">
         <el-form-item :label="$t('fields.workCenterLine')" prop="workCenterBo">
           <el-input v-model="form.workCenterBo" :placeholder="$t('common.enter', { field: $t('fields.workCenterLine') })" />
         </el-form-item>
@@ -115,34 +104,28 @@
           <el-input v-model="form.shopOrderBo" :placeholder="$t('common.enter', { field: $t('fields.workOrderLine') })" />
         </el-form-item>
         <el-form-item :label="$t('pages.shiftStartDate')" prop="productionShiftStartDate">
-          <el-date-picker clearable
-            v-model="form.productionShiftStartDate"
-            type="datetime"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            :placeholder="$t('common.choose', { field: $t('pages.shiftStartDate') })">
-          </el-date-picker>
+          <el-date-picker clearable v-model="form.productionShiftStartDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pages.shiftStartDate') })"></el-date-picker>
         </el-form-item>
         <el-form-item :label="$t('pages.downtimeStart')" prop="shutdownStartTime">
-          <el-date-picker clearable
-            v-model="form.shutdownStartTime"
-            type="datetime"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            :placeholder="$t('common.choose', { field: $t('pages.downtimeStart') })">
-          </el-date-picker>
+          <el-date-picker clearable v-model="form.shutdownStartTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pages.downtimeStart') })"></el-date-picker>
         </el-form-item>
         <el-form-item :label="$t('pages.downtimeEnd')" prop="shutdownEndTime">
-          <el-date-picker clearable
-            v-model="form.shutdownEndTime"
-            type="datetime"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            :placeholder="$t('common.choose', { field: $t('pages.downtimeEnd') })">
-          </el-date-picker>
+          <el-date-picker clearable v-model="form.shutdownEndTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pages.downtimeEnd') })"></el-date-picker>
         </el-form-item>
         <el-form-item :label="$t('pages.downtimeCategory')" prop="abnormalClass">
-          <el-input v-model="form.abnormalClass" :placeholder="$t('common.enter', { field: $t('pages.downtimeCategory') })" />
+          <el-select v-model="form.abnormalClass" clearable :placeholder="$t('common.choose', { field: $t('pages.downtimeCategory') })">
+            <el-option v-for="item in mes_abnormal_class" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
+        <el-form-item :label="$t('pages.downtimeType')" prop="abnormalType">
+          <el-select v-model="form.abnormalType" clearable :placeholder="$t('common.choose', { field: $t('pages.downtimeType') })">
+            <el-option v-for="item in mes_abnormal_type" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
         </el-form-item>
         <el-form-item :label="$t('pages.downtimeReason')" prop="shutdownReason">
-          <el-input v-model="form.shutdownReason" :placeholder="$t('common.enter', { field: $t('pages.downtimeReason') })" />
+          <el-select v-model="form.shutdownReason" clearable :placeholder="$t('common.choose', { field: $t('pages.downtimeReason') })">
+            <el-option v-for="item in formShutdownReasonOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -156,11 +139,12 @@
 </template>
 
 <script setup name="WorkCenterAbnormalTimeRecord" lang="ts">
-import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
-import { listWorkCenterAbnormalTimeRecord, getWorkCenterAbnormalTimeRecord, delWorkCenterAbnormalTimeRecord, addWorkCenterAbnormalTimeRecord, updateWorkCenterAbnormalTimeRecord } from '@/api/mes/workCenterAbnormalTimeRecord';
-import { WorkCenterAbnormalTimeRecordVO, WorkCenterAbnormalTimeRecordQuery, WorkCenterAbnormalTimeRecordForm } from '@/api/mes/workCenterAbnormalTimeRecord/types';
+import { confirmDeleteMessage, requiredFieldMessage, translateDialogTitle, translateMessage } from '@/utils/i18n';
+import { addWorkCenterAbnormalTimeRecord, delWorkCenterAbnormalTimeRecord, getWorkCenterAbnormalTimeRecord, listWorkCenterAbnormalTimeRecord, updateWorkCenterAbnormalTimeRecord } from '@/api/mes/workCenterAbnormalTimeRecord';
+import { WorkCenterAbnormalTimeRecordForm, WorkCenterAbnormalTimeRecordQuery, WorkCenterAbnormalTimeRecordVO } from '@/api/mes/workCenterAbnormalTimeRecord/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const { mes_abnormal_class, mes_abnormal_type, mes_shutdown_reason } = toRefs<any>(proxy?.useDict('mes_abnormal_class', 'mes_abnormal_type', 'mes_shutdown_reason'));
 
 const workCenterAbnormalTimeRecordList = ref<WorkCenterAbnormalTimeRecordVO[]>([]);
 const buttonLoading = ref(false);
@@ -188,10 +172,10 @@ const initFormData: WorkCenterAbnormalTimeRecordForm = {
   shutdownEndTime: undefined,
   abnormalClass: undefined,
   abnormalType: undefined,
-  shutdownReason: undefined,
-}
+  shutdownReason: undefined
+};
 const data = reactive<PageData<WorkCenterAbnormalTimeRecordForm, WorkCenterAbnormalTimeRecordQuery>>({
-  form: {...initFormData},
+  form: { ...initFormData },
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -203,17 +187,40 @@ const data = reactive<PageData<WorkCenterAbnormalTimeRecordForm, WorkCenterAbnor
     abnormalClass: undefined,
     abnormalType: undefined,
     shutdownReason: undefined,
-    params: {
-    }
+    params: {}
   },
   rules: {
-    id: [
-      { required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: "blur" }
-    ],
+    id: [{ required: true, message: requiredFieldMessage('uniqueRecordId'), trigger: 'blur' }]
   }
 });
 
 const { queryParams, form, rules } = toRefs(data);
+
+/** 停机原因字典通过 parentDictValue 关联停机类型编码。 */
+const filterShutdownReasons = (parentType: unknown) => {
+  const parent = String(parentType ?? '').trim();
+  if (!parent) return [];
+  return (mes_shutdown_reason.value || []).filter((item: DictDataOption) => String(item.parentDictValue ?? '').trim() === parent);
+};
+const queryShutdownReasonOptions = computed(() => filterShutdownReasons(queryParams.value.abnormalType));
+const formShutdownReasonOptions = computed(() => filterShutdownReasons(form.value.abnormalType));
+
+watch(
+  () => queryParams.value.abnormalType,
+  () => {
+    if (queryParams.value.shutdownReason && !queryShutdownReasonOptions.value.some((item) => item.value === queryParams.value.shutdownReason)) {
+      queryParams.value.shutdownReason = undefined;
+    }
+  }
+);
+watch(
+  () => form.value.abnormalType,
+  () => {
+    if (form.value.shutdownReason && !formShutdownReasonOptions.value.some((item) => item.value === form.value.shutdownReason)) {
+      form.value.shutdownReason = undefined;
+    }
+  }
+);
 
 /** 查询产线异常时间登记列表 */
 const getList = async () => {
@@ -222,55 +229,55 @@ const getList = async () => {
   workCenterAbnormalTimeRecordList.value = res.rows;
   total.value = res.total;
   loading.value = false;
-}
+};
 
 /** 取消按钮 */
 const cancel = () => {
   reset();
   dialog.visible = false;
-}
+};
 
 /** 表单重置 */
 const reset = () => {
-  form.value = {...initFormData};
+  form.value = { ...initFormData };
   workCenterAbnormalTimeRecordFormRef.value?.resetFields();
-}
+};
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.value.pageNum = 1;
   getList();
-}
+};
 
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
   handleQuery();
-}
+};
 
 /** 多选框选中数据 */
 const handleSelectionChange = (selection: WorkCenterAbnormalTimeRecordVO[]) => {
-  ids.value = selection.map(item => item.id);
+  ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-}
+};
 
 /** 新增按钮操作 */
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = "添加产线异常时间登记";
-}
+  dialog.title = '添加产线异常时间登记';
+};
 
 /** 修改按钮操作 */
 const handleUpdate = async (row?: WorkCenterAbnormalTimeRecordVO) => {
   reset();
-  const _id = row?.id || ids.value[0]
+  const _id = row?.id || ids.value[0];
   const res = await getWorkCenterAbnormalTimeRecord(_id);
   Object.assign(form.value, res.data);
   dialog.visible = true;
-  dialog.title = "修改产线异常时间登记";
-}
+  dialog.title = '修改产线异常时间登记';
+};
 
 /** 提交按钮 */
 const submitForm = () => {
@@ -278,32 +285,36 @@ const submitForm = () => {
     if (valid) {
       buttonLoading.value = true;
       if (form.value.id) {
-        await updateWorkCenterAbnormalTimeRecord(form.value).finally(() =>  buttonLoading.value = false);
+        await updateWorkCenterAbnormalTimeRecord(form.value).finally(() => (buttonLoading.value = false));
       } else {
-        await addWorkCenterAbnormalTimeRecord(form.value).finally(() =>  buttonLoading.value = false);
+        await addWorkCenterAbnormalTimeRecord(form.value).finally(() => (buttonLoading.value = false));
       }
       proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
   });
-}
+};
 
 /** 删除按钮操作 */
 const handleDelete = async (row?: WorkCenterAbnormalTimeRecordVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm(confirmDeleteMessage('lineDowntimeRecord', _ids)).finally(() => loading.value = false);
+  await proxy?.$modal.confirm(confirmDeleteMessage('lineDowntimeRecord', _ids)).finally(() => (loading.value = false));
   await delWorkCenterAbnormalTimeRecord(_ids);
   proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
-}
+};
 
 /** 导出按钮操作 */
 const handleExport = () => {
-  proxy?.download('mes/workCenterAbnormalTimeRecord/export', {
-    ...queryParams.value
-  }, `workCenterAbnormalTimeRecord_${new Date().getTime()}.xlsx`)
-}
+  proxy?.download(
+    'mes/workCenterAbnormalTimeRecord/export',
+    {
+      ...queryParams.value
+    },
+    `workCenterAbnormalTimeRecord_${new Date().getTime()}.xlsx`
+  );
+};
 
 onMounted(() => {
   getList();

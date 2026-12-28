@@ -469,7 +469,7 @@ const handleUpdate = async (row: MenuVO) => {
   await getTreeselect();
   if (row.menuId) {
     const { data } = await getMenu(row.menuId);
-    form.value = data;
+    Object.assign(form.value, data);
   }
   dialog.visible = true;
   dialog.title = '修改菜单';
@@ -478,7 +478,13 @@ const handleUpdate = async (row: MenuVO) => {
 const submitForm = () => {
   menuFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
-      form.value.menuId ? await updateMenu(form.value) : await addMenu(form.value);
+      // 页面展示可能经过多语言转换，提交时必须还原数据库中的原始菜单名称。
+      const payload: MenuForm = {
+        ...form.value,
+        menuName: originalDisplayName(form.value.menuName, 'menu'),
+        parentId: form.value.parentId == null || form.value.parentId === '' ? 0 : form.value.parentId
+      };
+      payload.menuId ? await updateMenu(payload) : await addMenu(payload);
       proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();

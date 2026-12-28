@@ -132,6 +132,20 @@ export const constantRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    // 涂装工单计划明细使用前端固定路由，不依赖后端菜单返回的路径。
+    path: '/mes/sprayWorkOrderPlanDetail',
+    component: Layout,
+    hidden: true,
+    children: [
+      {
+        path: '',
+        component: () => import('@/views/mes/sprayWorkOrderPlanDetail/index.vue'),
+        name: 'MesSprayWorkOrderPlanDetailStandalone',
+        meta: { title: '涂装工单计划明细', activeMenu: '/mes/sprayWorkOrderPlan', noCache: true }
+      }
+    ]
+  },
+  {
     path: '/lowcode/form/designer/index/:formId',
     component: () => import('@/views/lowcode/form/designer/index.vue'),
     name: 'LowcodeFormDesigner',

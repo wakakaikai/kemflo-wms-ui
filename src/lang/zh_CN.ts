@@ -441,7 +441,7 @@ export default {
     "enableCaching": "是否缓存",
     "toCacheThePageWithKeepAliveMatchTheComponentNameToItsRoute": "选择是则会被`keep-alive`缓存，需要匹配组件的`name`和地址保持一致",
     "routeParameters": "路由参数",
-    "defaultRouteParametersInJsonFormat": "访问路由的默认传递参数，如：`{\"id\": 1, \"name\": \"ry\"}`",
+    "defaultRouteParametersInJsonFormat": "访问路由的默认传递参数，如：id=1，name=ry",
     "controllerPermissionEGSystemUserList": "控制器中定义的权限字符，如：{'@'}SaCheckPermission('system:user:list')",
     "permissionKey": "权限标识",
     "componentPath": "组件路径",

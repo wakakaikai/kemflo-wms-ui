@@ -48,7 +48,11 @@
       <el-table v-loading="loading" border :data="sprayWorkOrderPlanList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column :label="$t('fields.taskId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.taskName')" align="center" prop="name" />
+        <el-table-column :label="$t('fields.taskName')" align="center" prop="name">
+          <template #default="scope">
+            <el-link type="primary" :underline="false" @click="openTaskDetail(scope.row)">{{ scope.row.name }}</el-link>
+          </template>
+        </el-table-column>
         <el-table-column :label="$t('pageLabels.line')" align="center" prop="line" />
         <el-table-column :label="$t('pages.shift')" align="center" prop="shift" />
         <el-table-column :label="$t('pageLabels.plannedDate')" align="center" prop="planDate" width="180">
@@ -120,8 +124,10 @@ import { addSprayWorkOrderPlan, delSprayWorkOrderPlan, getSprayWorkOrderPlan, im
 import { SprayWorkOrderPlanForm, SprayWorkOrderPlanQuery, SprayWorkOrderPlanVO } from '@/api/mes/sprayWorkOrderPlan/types';
 import { UploadFilled } from '@element-plus/icons-vue';
 import { formatApiErrorMessage } from '@/utils/formatApiErrorMessage';
+import { useRouter } from 'vue-router';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const router = useRouter();
 
 const sprayWorkOrderPlanList = ref<SprayWorkOrderPlanVO[]>([]);
 const buttonLoading = ref(false);
@@ -172,6 +178,15 @@ const data = reactive<PageData<SprayWorkOrderPlanForm, SprayWorkOrderPlanQuery>>
 });
 
 const { queryParams, form, rules } = toRefs(data);
+
+/** 点击任务名称进入涂装工单计划明细。 */
+const openTaskDetail = (row: SprayWorkOrderPlanVO) => {
+  if (!row?.id) return;
+  router.push({
+    path: '/mes/sprayWorkOrderPlanDetail',
+    query: { taskId: String(row.id) }
+  });
+};
 
 /** 查询涂装工单计划任务列表 */
 const getList = async () => {
