@@ -93,9 +93,9 @@
 </template>
 
 <script setup name="WorkOrderBom" lang="ts">
-import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
-import { listWorkOrderBom, getWorkOrderBom, delWorkOrderBom, addWorkOrderBom, updateWorkOrderBom } from '@/api/wms/workOrderBom';
-import { WorkOrderBomVO, WorkOrderBomQuery, WorkOrderBomForm } from '@/api/wms/workOrderBom/types';
+import { confirmDeleteMessage, requiredFieldMessage, translateDialogTitle, translateMessage } from '@/utils/i18n';
+import { addWorkOrderBom, delWorkOrderBom, getWorkOrderBom, listWorkOrderBom, updateWorkOrderBom } from '@/api/wms/workOrderBom';
+import { WorkOrderBomForm, WorkOrderBomQuery, WorkOrderBomVO } from '@/api/wms/workOrderBom/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -124,9 +124,9 @@ const initFormData: WorkOrderBomForm = {
   issuedQty: undefined,
   unit: undefined,
   remark: undefined
-}
+};
 const data = reactive<PageData<WorkOrderBomForm, WorkOrderBomQuery>>({
-  form: {...initFormData},
+  form: { ...initFormData },
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -135,16 +135,11 @@ const data = reactive<PageData<WorkOrderBomForm, WorkOrderBomQuery>>({
     componentQty: undefined,
     issuedQty: undefined,
     unit: undefined,
-    params: {
-    }
+    params: {}
   },
   rules: {
-    id: [
-      { required: true, message: requiredFieldMessage('uniqueId'), trigger: "blur" }
-    ],
-    workOrderNo: [
-      { required: true, message: requiredFieldMessage('workOrderNumber'), trigger: "blur" }
-    ],
+    id: [{ required: true, message: requiredFieldMessage('uniqueId'), trigger: 'blur' }],
+    workOrderNo: [{ required: true, message: requiredFieldMessage('workOrderNumber'), trigger: 'blur' }]
   }
 });
 
@@ -157,55 +152,55 @@ const getList = async () => {
   workOrderBomList.value = res.rows;
   total.value = res.total;
   loading.value = false;
-}
+};
 
 /** 取消按钮 */
 const cancel = () => {
   reset();
   dialog.visible = false;
-}
+};
 
 /** 表单重置 */
 const reset = () => {
-  form.value = {...initFormData};
+  form.value = { ...initFormData };
   workOrderBomFormRef.value?.resetFields();
-}
+};
 
 /** 搜索按钮操作 */
 const handleQuery = () => {
   queryParams.value.pageNum = 1;
   getList();
-}
+};
 
 /** 重置按钮操作 */
 const resetQuery = () => {
   queryFormRef.value?.resetFields();
   handleQuery();
-}
+};
 
 /** 多选框选中数据 */
 const handleSelectionChange = (selection: WorkOrderBomVO[]) => {
-  ids.value = selection.map(item => item.id);
+  ids.value = selection.map((item) => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
-}
+};
 
 /** 新增按钮操作 */
 const handleAdd = () => {
   reset();
   dialog.visible = true;
-  dialog.title = "添加工单BOM";
-}
+  dialog.title = '添加工单BOM';
+};
 
 /** 修改按钮操作 */
 const handleUpdate = async (row?: WorkOrderBomVO) => {
   reset();
-  const _id = row?.id || ids.value[0]
+  const _id = row?.id || ids.value[0];
   const res = await getWorkOrderBom(_id);
   Object.assign(form.value, res.data);
   dialog.visible = true;
-  dialog.title = "修改工单BOM";
-}
+  dialog.title = '修改工单BOM';
+};
 
 /** 提交按钮 */
 const submitForm = () => {
@@ -213,32 +208,36 @@ const submitForm = () => {
     if (valid) {
       buttonLoading.value = true;
       if (form.value.id) {
-        await updateWorkOrderBom(form.value).finally(() =>  buttonLoading.value = false);
+        await updateWorkOrderBom(form.value).finally(() => (buttonLoading.value = false));
       } else {
-        await addWorkOrderBom(form.value).finally(() =>  buttonLoading.value = false);
+        await addWorkOrderBom(form.value).finally(() => (buttonLoading.value = false));
       }
       proxy?.$modal.msgSuccess(translateMessage('common.success'));
       dialog.visible = false;
       await getList();
     }
   });
-}
+};
 
 /** 删除按钮操作 */
 const handleDelete = async (row?: WorkOrderBomVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm(confirmDeleteMessage('workOrderBom', _ids)).finally(() => loading.value = false);
+  await proxy?.$modal.confirm(confirmDeleteMessage('workOrderBom', _ids)).finally(() => (loading.value = false));
   await delWorkOrderBom(_ids);
   proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
   await getList();
-}
+};
 
 /** 导出按钮操作 */
 const handleExport = () => {
-  proxy?.download('wms/workOrderBom/export', {
-    ...queryParams.value
-  }, `workOrderBom_${new Date().getTime()}.xlsx`)
-}
+  proxy?.download(
+    'wms/workOrderBom/export',
+    {
+      ...queryParams.value
+    },
+    `workOrderBom_${new Date().getTime()}.xlsx`
+  );
+};
 
 onMounted(() => {
   getList();

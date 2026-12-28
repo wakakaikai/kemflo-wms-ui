@@ -1,7 +1,7 @@
 <template>
   <div class="spray-page">
-    <el-tabs v-model="activeTab" type="border-card" class="spray-tabs" @tab-change="onTabChange">
-      <el-tab-pane label="每日报工" name="report">
+    <el-tabs v-model="activeTab" class="spray-tabs" @tab-change="onTabChange">
+      <el-tab-pane :label="$t('pages.dailyReport')" name="report">
         <SprayScheduleReportTab />
       </el-tab-pane>
       <el-tab-pane :label="$t('pages.scheduleResults')" name="result">
@@ -27,16 +27,19 @@ import { translateMessage } from '@/utils/i18n';
  *   GET    /mes/spraySchedule/abnormalRecords/{taskId} 按任务查询异常登记记录
  * ------------------------------------------------------------------
  */
-import { type ComponentInternalInstance, computed, getCurrentInstance, nextTick, onMounted, provide, reactive, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, provide, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
+import FileSaver from 'file-saver';
+import { blobValidate } from '@/utils/ruoyi';
 import request from '@/utils/request';
 import SprayScheduleReportTab from './SprayScheduleReportTab.vue';
 import SprayScheduleResultTab from './SprayScheduleResultTab.vue';
 import { SPRAY_SCHEDULE_CONTEXT } from './sprayScheduleContext';
+import { overallSprayOee } from './sprayOee';
+import { sprayCapacity } from './sprayCapacity';
 import { kemfloWmsDB } from '@/utils/indexedDB';
 import { getProductionShiftList } from '@/api/mes/workpanel';
 
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const API_ROOT = '/mes/spraySchedule';
 
 /** request 拦截器返回 { code, msg, data }，这里统一取出 data；兼容直接返回数据的情况 */
@@ -54,6 +57,7 @@ const api = {
   },
   getBatch: (id: any) => request({ url: `/mes/sprayWorkOrderPlanDetail/task/${id}`, method: 'get' }).then(dataOf),
   getReport: (id: any) => request({ url: `${API_ROOT}/reports/${id}`, method: 'get' }).then(dataOf),
+  exportReport: (id: any) => request({ url: `${API_ROOT}/reports/${id}/export`, method: 'get', responseType: 'blob' }),
   saveReport: (body: any) => request({ url: `${API_ROOT}/calculateReport`, method: 'post', data: body }).then(dataOf),
   submitReports: (body: any) => request({ url: `${API_ROOT}/submitReports`, method: 'post', data: body }).then(dataOf),
   listShopOrderReports: (taskId: any) => request({ url: `${API_ROOT}/shopOrderReports/${taskId}`, method: 'get' }).then(dataOf),
@@ -114,6 +118,28 @@ const productionShifts = ref<any[]>([]);
 const uidSeq = ref(1);
 const nextUid = (prefix: string) => prefix + uidSeq.value++;
 const sprayReportDraftKey = (taskId: any) => `mes:spraySchedule:taskId:${String(taskId)}`;
+const sprayReportDraftPrefix = 'mes:spraySchedule:taskId:';
+const sprayReportDraftRetentionMs = 31 * 24 * 60 * 60 * 1000;
+const getDraftSavedAtMs = (draft: any) => {
+  if (typeof draft?.savedAtMs === 'number' && Number.isFinite(draft.savedAtMs)) return draft.savedAtMs;
+  const parsed = Date.parse(String(draft?.savedAt || ''));
+  return Number.isFinite(parsed) ? parsed : undefined;
+};
+const isExpiredSprayReportDraft = (draft: any) => {
+  const savedAtMs = getDraftSavedAtMs(draft);
+  return savedAtMs !== undefined && Date.now() - savedAtMs > sprayReportDraftRetentionMs;
+};
+const cleanupExpiredSprayReportDrafts = async () => {
+  const keys = await kemfloWmsDB.keys();
+  await Promise.all(
+    keys
+      .filter((key) => key.startsWith(sprayReportDraftPrefix))
+      .map(async (key) => {
+        const draft = await kemfloWmsDB.get(key);
+        if (isExpiredSprayReportDraft(draft)) await kemfloWmsDB.remove(key);
+      })
+  );
+};
 
 const productionShiftOptionOf = (item: any) => String(item?.shiftDesc || item?.shiftId || '');
 const resolveProductionShiftOption = (value: any) => {
@@ -241,8 +267,7 @@ const hasReportQuantity = (row: any) => {
 };
 const capacityOf = (row: any) => {
   if (row?.type !== 'import') return Number(manualOf(row?.key)?.capacity) || 0;
-  const shopOrderCapacity = Number(shopOrderOf(row)?.standardCapacity) || 0;
-  return shopOrderCapacity > 0 ? shopOrderCapacity : Number(row.ref?.standardCapacity) || 0;
+  return sprayCapacity(row.ref);
 };
 const standardPersonNumberOf = (resultRow: any) => {
   const source = rowOrder.value.find((row: any) => (row?.type === 'import' ? String(row.ref?.id) === String(resultRow?.id) || row.ref?.workOrderNo === resultRow?.work_order_no : row?.type === 'manual' && manualOf(row.key)?.order_no === resultRow?.work_order_no));
@@ -346,7 +371,7 @@ const loadBatchDetail = async (id: any) => {
       oldMaterialCode: row.oldMaterialCode ?? row.old_material_code,
       materialName: row.materialName ?? row.material_name,
       planQty: row.planQty ?? row.plan_qty,
-      standardCapacity: row.standardCapacity ?? row.standard_capacity,
+      standardCapacity: sprayCapacity(row),
       theoryTime: row.theoryTime ?? row.theory_time,
       actualTime: row.actualTime ?? row.actual_time,
       startTime: row.startTime ?? row.start_time,
@@ -373,9 +398,15 @@ const loadBatchDetail = async (id: any) => {
     currentReportId.value = null;
     reportValidationActive.value = false;
 
-    const localDraft = await kemfloWmsDB.get(sprayReportDraftKey(id));
-    hasLocalDraft.value = !!localDraft;
-    draftStatus.value = localDraft ? '检测到本机缓存，可点击“加载缓存”' : '未暂存';
+    const draftKey = sprayReportDraftKey(id);
+    const localDraft = await kemfloWmsDB.get(draftKey);
+    if (isExpiredSprayReportDraft(localDraft)) {
+      await kemfloWmsDB.remove(draftKey);
+    }
+    if (String(id) !== String(reportBatch.value)) return;
+    const validLocalDraft = localDraft && !isExpiredSprayReportDraft(localDraft) ? localDraft : undefined;
+    hasLocalDraft.value = !!validLocalDraft;
+    draftStatus.value = validLocalDraft ? '检测到本机缓存，可点击“加载缓存”' : '未暂存';
     renderRows();
     await nextTick();
     autoSaveSuspended.value = false;
@@ -409,7 +440,12 @@ const loadCachedDraft = async () => {
 
 /** 从浏览器 IndexedDB 按 taskId 恢复报工页面数据。 */
 const restoreLocalDraft = async (taskId: any) => {
-  let draft: any = await kemfloWmsDB.get(sprayReportDraftKey(taskId));
+  const draftKey = sprayReportDraftKey(taskId);
+  let draft: any = await kemfloWmsDB.get(draftKey);
+  if (isExpiredSprayReportDraft(draft)) {
+    await kemfloWmsDB.remove(draftKey);
+    return false;
+  }
   if (typeof draft === 'string') {
     try {
       draft = JSON.parse(draft);
@@ -610,7 +646,7 @@ const removeRow = (key: any) => {
 };
 const qtyAllPlan = () => {
   rowOrder.value.forEach((row) => {
-    if (row.type === 'import') draftOf(row.ref.id).good_qty = reportableQtyOf(row);
+    if (row.type === 'import') draftOf(row.ref.id).good_qty = Number(productionQtyOf(row)) || 0;
     else if (row.type === 'manual') {
       const m = manualOf(row.key);
       if (m) m.good_qty = reportableQtyOf(row);
@@ -669,7 +705,7 @@ const windowHintText = computed(() => {
   const h = (new Date(endTime.value).getTime() - new Date(startTime.value).getTime()) / 3600000;
   const mode = allocMode.value === 'standard' ? '按标准工时进行计算' : '总工时，按权重分摊';
   const defect = defectIncluded.value === '1' ? '计入' : '不计入';
-  return `时间窗 ${h.toFixed(2)} 小时 · ${mode} · 不良品${defect} · 换粉 按粉末切换自动（${powderChangeMin.value || 0} 分钟/次）`;
+  return `时间窗 ${h.toFixed(2)} 小时 · ${mode} · 不良品${defect} · 换粉按前端指定（${powderChangeMin.value || 0} 分钟/次）`;
 });
 const orderCountLabel = computed(() => `（导入 ${currentOrders.value.length} 单 + 手工 ${manualOrders.value.length} 单 + 换粉 ${rowOrder.value.filter((r) => r.type === 'change').length} 次）`);
 const footStatsHtml = computed(() => {
@@ -753,7 +789,7 @@ const collectSequence = () => {
           manual_index: selectedManualKeys.indexOf(r.key)
         };
       }
-      return { kind: 'changeover', minutes: Number(r.ref.minutes) || 0, note: r.ref.note || '' };
+      return { kind: 'changeover', minutes: Number(r.ref.minutes) || 0, remark: r.ref.note || '' };
     });
 };
 const buildReportPayload = () => {
@@ -819,7 +855,8 @@ const persistDraft = async () => {
     manualOrders: manualOrders.value,
     rowOrder: rowOrder.value,
     reportEmployees: reportEmployees.value,
-    savedAt
+    savedAt,
+    savedAtMs: Date.now()
   });
   draftStatus.value = `已自动保存 ${savedAt}`;
 };
@@ -924,18 +961,9 @@ const sourceRowForResult = (resultRow: any) => {
   if (!orderNo) return undefined;
   return rowOrder.value.find((row) => row.type === 'manual' && String(manualOf(row.key)?.order_no || '').trim() === orderNo);
 };
-const scheduleSourceOf = (resultRow: any) => {
-  const source = sourceRowForResult(resultRow);
-  if (!source) return Number(resultRow?.user_input) === 1 ? '实际' : '计划';
-  const draft = source.type === 'import' ? draftOf(source.ref?.id) : manualOf(source.key);
-  const good = Number(draft?.good_qty) || 0;
-  const defect = Number(draft?.defect_qty) || 0;
-  return good > 0 || (defect > 0 && defectIncluded.value === '1') ? '实际' : '计划';
-};
-const scheduleQtyForResult = (resultRow: any) => {
-  const source = sourceRowForResult(resultRow);
-  return source ? scheduleQtyOf(source) : Number(resultRow?.actual_qty || 0);
-};
+// 历史结果和当前草稿相互独立，表格、甘特图均使用本次排程返回的数量和计算方式。
+const resultIncludesDefects = ref(false);
+const hasActualQuantity = (row: any) => Number(row.good_qty ?? row.qty_report ?? 0) > 0 || (resultIncludesDefects.value && Number(row.defect_qty ?? row.qty_scrapped ?? 0) > 0);
 
 /** 提交成功后把本次良品累加到页面完成数量，拆分第二次报工时按剩余可报数量计算。 */
 const applySubmittedCompletedQty = (rows: any[]) => {
@@ -987,9 +1015,7 @@ const submitReports = async (rows: any[]) => {
     activeTab.value = 'report';
     const invalid = invalidRows[0];
     const order = invalid.work_order_no || invalid.shop_order || '-';
-    ElMessage.warning(defectIncluded.value === '1'
-      ? translateMessage('sprayReport.actualRequired', { order })
-      : translateMessage('sprayReport.goodRequired', { order }));
+    ElMessage.warning(defectIncluded.value === '1' ? translateMessage('sprayReport.actualRequired', { order }) : translateMessage('sprayReport.goodRequired', { order }));
     return;
   }
   const productionShift = selectedShiftId();
@@ -1019,10 +1045,12 @@ const submitReports = async (rows: any[]) => {
   try {
     const taskId = String(reportBatch.value);
     // 服务端依前后工单归属换粉记录，必须保留时间线顺序。
-    const submitRows = rows.filter((row) => row.kind === 'changeover' || Number(row.user_input) === 1).map((row: any) => {
-      const { reportResult, report_result, ...submitRow } = row;
-      return { ...submitRow, productionShift };
-    });
+    const submitRows = rows
+      .filter((row) => row.kind === 'changeover' || Number(row.user_input) === 1)
+      .map((row: any) => {
+        const { reportResult, report_result, ...submitRow } = row;
+        return { ...submitRow, productionShift };
+      });
     await api.submitReports({
       // 任务 ID 是 bigint，必须按字符串传递，禁止转换为 Number 丢失精度。
       task_id: taskId,
@@ -1214,11 +1242,11 @@ const playActionLabel = (row: any) => {
   return '';
 };
 
-/** 回退操作按钮：删除开工 / 取消完工状态 / 取消SAP报工 / 恢复报工。 */
+/** 回退操作按钮：删除开工 / 取消SAP报工 / 恢复报工。 */
 const replayActionLabel = (row: any) => {
   const status = reportStatusOf(row);
-  if (status === 0) return '删除开工';
-  if (status === 1 || status === 4 || status === 7) return '取消完工状态';
+  if (status === 0) return translateMessage('sprayReport.deleteStart');
+  if (status === 1 || status === 4 || status === 7) return translateMessage('sprayReport.deleteStart');
   if (status === 3) return '取消SAP报工';
   if (status === 8) return '恢复报工';
   return '';
@@ -1234,8 +1262,8 @@ const playConfirmText = (row: any) => {
 
 const replayConfirmText = (row: any) => {
   const status = reportStatusOf(row);
-  if (status === 0) return '确定删除开工登记吗？';
-  if (status === 1 || status === 4 || status === 7) return '确认要取消该笔报工？取消后无法恢复。';
+  if (status === 0) return translateMessage('sprayReport.deleteStartConfirm');
+  if (status === 1 || status === 4 || status === 7) return translateMessage('sprayReport.deleteStartConfirm');
   if (status === 3) return '确定取消SAP报工吗？';
   if (status === 8) return '确定恢复报工吗？';
   return '确定执行该操作吗？';
@@ -1387,6 +1415,7 @@ const employeeSchedules = ref<any[]>([]);
 const scheduleSummary = ref<any>(null);
 const taskNameOf = (task: any, fallback: any) => task?.name || task?.taskName || task?.task_name || task?.batchName || fallback;
 const loadResultReports = async () => {
+  if (calculating.value && !calculatedPayload.value) return;
   const revision = resultRevision;
   try {
     const list = await api.listBatches();
@@ -1476,14 +1505,12 @@ const deriveSummary = (rows: any[]) => {
     changeover_time: +ch.toFixed(4),
     total_elapsed_time: +elapsed.toFixed(4),
     person_time: prod.reduce((sum, row) => sum + Number(row.person_time || 0), 0),
-    oee: prod.length ? prod.reduce((sum, row) => sum + Number(row.oee || 0), 0) / prod.length : 0
+    oee: overallSprayOee(prod)
   };
 };
 const renderResult = (result: any) => {
-  const resultCalcType = result?.calc_type ?? result?.calcType;
-  if (resultCalcType !== undefined && resultCalcType !== null) {
-    defectIncluded.value = String(resultCalcType) === '1' ? '1' : '0';
-  }
+  const resultCalcType = result?.calc_type ?? result?.calcType ?? result?.rows?.[0]?.calc_type;
+  resultIncludesDefects.value = Number(resultCalcType) === 1;
   scheduleRows.value = result?.rows || [];
   employeeSchedules.value = result?.employee_schedules || [];
   scheduleSummary.value = result?.summary || deriveSummary(scheduleRows.value);
@@ -1492,8 +1519,8 @@ const statCards = computed(() => {
   const s = scheduleSummary.value;
   if (!s) return [];
   return [
-    { cls: 'blue', label: translateMessage('pages.totalOrders'), value: s.order_count, unit: '单' },
-    { cls: 'orange', label: translateMessage('pages.powderChanges'), value: s.changeover_count, unit: '次' },
+    { cls: 'blue', label: translateMessage('pages.totalOrders'), value: s.order_count, unit: '' },
+    { cls: 'orange', label: translateMessage('pages.powderChanges'), value: s.changeover_count, unit: '' },
     { cls: '', label: translateMessage('pages.timeWindow'), value: (Number(s.window_time || 0) * 60).toFixed(2), unit: translateMessage('sprayReport.minute') },
     { cls: '', label: translateMessage('pages.theoreticalTime'), value: (Number(s.theory_time || 0) * 60).toFixed(2), unit: translateMessage('sprayReport.minute') },
     { cls: 'blue', label: translateMessage('pages.allocatedTime'), value: (Number(s.actual_time || 0) * 60).toFixed(2), unit: translateMessage('sprayReport.minute') },
@@ -1501,17 +1528,6 @@ const statCards = computed(() => {
     { cls: 'green', label: translateMessage('pages.overallOee'), value: (Number(s.oee || 0) * 100).toFixed(2), unit: '%' }
   ];
 });
-const ganttSourceRow = (resultRow: any) => {
-  const orderNo = String(resultRow?.work_order_no || resultRow?.workOrderNo || resultRow?.shop_order || resultRow?.shopOrder || '').trim();
-  return rowOrder.value.find((row: any) => {
-    if (row.type === 'import') {
-      const refOrderNo = String(row.ref?.workOrderNo || row.ref?.work_order_no || row.ref?.orderNo || '').trim();
-      return (resultRow?.id != null && String(row.ref?.id) === String(resultRow.id)) || (orderNo && refOrderNo === orderNo);
-    }
-    const manual = row.type === 'manual' ? manualOf(row.key) || row.ref : null;
-    return row.type === 'manual' && orderNo && String(manual?.order_no || manual?.work_order_no || '').trim() === orderNo;
-  });
-};
 const ganttModel = computed(() => {
   const rows = scheduleRows.value;
   if (!rows.length) return null;
@@ -1529,25 +1545,46 @@ const ganttModel = computed(() => {
     const b = toTime(r.end_time);
     const left = +(((a - t0) / span) * 100).toFixed(2);
     const width = +Math.max(((b - a) / span) * 100, 0.3).toFixed(2);
-    const label = r.kind === 'changeover' ? r.powder || '换粉' : r.work_order_no;
+    const change = r.kind === 'changeover';
+    const changeName = translateMessage('pages.powderChange');
+    const label = change ? [changeName, r.powder].filter(Boolean).join(' · ') : r.work_order_no;
     const goodQty = Number(r.good_qty ?? r.qty_report ?? 0);
     const defectQty = Number(r.defect_qty ?? r.qty_scrapped ?? 0);
-    const hasActualInput = goodQty > 0 || (defectIncluded.value === '1' && defectQty > 0);
-    const source = ganttSourceRow(r);
-    const scheduleQty = source ? scheduleQtyOf(source) : Number(r.actual_qty || 0);
-    const quantityText = defectIncluded.value === '1' ? `良品${goodQty} + 不良品${defectQty}` : `良品${goodQty}`;
-    const qtyText = r.kind === 'changeover' ? '' : ` ${quantityText} · 排产数量${scheduleQty}`;
-    const displayLabel = r.kind === 'changeover' ? `换粉${r.powder ? ` · ${r.powder}` : ''}` : hasActualInput ? `${label} · ${quantityText} · 排产数量${scheduleQty}` : `${label} · 排产数量${scheduleQty}`;
+    const hasActualInput = hasActualQuantity(r);
+    const scheduleQty = Number(r.actual_qty || 0);
+    const goodText = translateMessage('adminText.goodUnits') + ' ' + goodQty;
+    const quantityText = resultIncludesDefects.value ? goodText + ' + ' + translateMessage('pages.defects') + ' ' + defectQty : goodText;
+    const scheduleText = translateMessage('pages.plannedProductionQuantity') + ' ' + scheduleQty;
+    const displayLabel = change ? label : [label, hasActualInput && quantityText, scheduleText].filter(Boolean).join(' · ');
     const actualMinutes = Number(r.actual_time || 0) * 60;
-    const title = `${label}${qtyText} ${String(r.start_time || '').slice(11, 16)}-${String(r.end_time || '').slice(11, 16)} (${actualMinutes.toFixed(2)}分钟)`;
+    const time = String(r.start_time || '').slice(11, 16) + '-' + String(r.end_time || '').slice(11, 16);
+    const title = displayLabel + ' ' + time + ' (' + actualMinutes.toFixed(2) + ' ' + translateMessage('sprayReport.minute') + ')';
     const cls = r.kind === 'changeover' ? 'change' : hasActualInput ? 'prod-actual' : scheduleQty > 0 ? 'prod-schedule' : 'prod-plan';
-    return { seq: r.seq, label: displayLabel, left, width, title, cls };
+    return {
+      seq: r.seq,
+      rowLabel: displayLabel,
+      barLabel: '',
+      title,
+      left,
+      width,
+      cls
+    };
   });
   return { ticks: axis, rows: bars };
 });
-const exportResult = () => {
+const exportResult = async () => {
   if (!currentReportId.value) return ElMessage.warning(translateMessage('feedback.calculateTheScheduleFirst'));
-  (proxy as any)?.download(`${API_ROOT}/reports/${currentReportId.value}/export`, {}, `schedule_${currentReportId.value}.xlsx`);
+  try {
+    const blob = await api.exportReport(currentReportId.value);
+    if (!blobValidate(blob) || String(blob?.type || '').includes('json')) {
+      const text = await blob.text();
+      const error = JSON.parse(text);
+      throw new Error(error?.msg || error?.message || translateMessage('request.downloadFailed'));
+    }
+    FileSaver.saveAs(blob, `schedule_${currentReportId.value}.xlsx`);
+  } catch (error: any) {
+    ElMessage.error(error?.msg || error?.message || translateMessage('request.downloadFailed'));
+  }
 };
 
 const onTabChange = (name: string) => {
@@ -1579,8 +1616,9 @@ const sprayScheduleState = {
   addReportEmployees,
   removeReportEmployee,
   reportValidationActive,
-  scheduleSourceOf,
-  scheduleQtyForResult,
+  resultIncludesDefects,
+  calculatedPayload,
+  hasActualQuantity,
   rowClasses,
   onRowDragStart,
   onRowDragOver,
@@ -1662,6 +1700,7 @@ const sprayScheduleState = {
 provide(SPRAY_SCHEDULE_CONTEXT, sprayScheduleState);
 
 onMounted(async () => {
+  await cleanupExpiredSprayReportDrafts();
   await loadProductionShifts();
   startTime.value = fmtDateTimeLocal(new Date());
   endTime.value = fmtDateTimeLocal(new Date(Date.now() + 11.5 * 3600000));
@@ -1679,6 +1718,10 @@ onMounted(async () => {
 
 .spray-tabs :deep(.el-tabs__header) {
   margin-bottom: 16px;
+}
+
+.spray-tabs :deep(.el-tabs__nav-wrap) {
+  padding-left: 16px;
 }
 
 .spray-tabs :deep(.el-tabs__item) {
@@ -1862,8 +1905,9 @@ onMounted(async () => {
 }
 
 .mini-select {
-  width: auto;
-  min-width: 150px;
+  width: 360px;
+  min-width: 280px;
+  max-width: 42vw;
 }
 
 .preview-actions {
@@ -1997,6 +2041,42 @@ tbody tr:hover {
 
 .report-table td {
   padding: 6px 10px;
+}
+
+.report-condition-card .title-row {
+  padding: 12px 14px;
+  border: 1px solid #e2eaf5;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(90deg, #f7fbff 0%, #fff 72%);
+  margin-bottom: 0;
+}
+
+.report-condition-card .title-row > span:first-child {
+  color: #123b68;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.report-condition-card > .table-scroll {
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  box-shadow: inset 0 1px 0 rgba(226, 234, 245, 0.5);
+}
+
+.report-condition-card .report-table thead th {
+  height: 42px;
+  background: linear-gradient(180deg, #f7faff 0%, #edf4fc 100%);
+  color: #385a7c;
+  font-weight: 700;
+}
+
+.report-condition-card .report-table tbody tr {
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.report-condition-card .report-table tbody tr:hover {
+  background: #f3f8ff;
+  box-shadow: inset 3px 0 0 #60a5fa;
 }
 
 .report-table :deep(.el-input__wrapper),
@@ -2220,6 +2300,38 @@ tbody tr:hover {
 
 .task-record-card {
   margin-top: 16px;
+  border: 1px solid #e1eaf5;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(31, 71, 122, 0.06);
+}
+
+.task-record-card .condition-head {
+  padding: 2px 0 14px;
+  border-bottom-color: #e2eaf5;
+}
+
+.task-record-card .condition-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #123b68;
+  font-size: 17px;
+}
+
+.task-record-card .condition-title::before {
+  width: 4px;
+  height: 19px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2563eb, #60a5fa);
+  content: '';
+}
+
+.record-head-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .task-record-card .condition-head p {
@@ -2235,12 +2347,46 @@ tbody tr:hover {
   margin-bottom: 14px;
 }
 
+.report-status-toolbar-main {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.report-status-toolbar-main .report-status-filters {
+  flex: 1 1 auto;
+  margin-bottom: 0;
+}
+
+.report-status-toolbar-main > .muted {
+  margin-left: auto;
+}
+
+.report-status-filters :deep(.el-check-tag) {
+  padding: 7px 12px;
+  border: 1px solid #dbe7f3;
+  border-radius: 999px;
+  background: #f8fbff;
+  color: #58718c;
+  transition: all 0.16s ease;
+}
+
+.report-status-filters :deep(.el-check-tag.is-checked) {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 7px rgba(37, 99, 235, 0.12);
+}
+
 .report-status-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid #e6eef7;
+  border-radius: 9px;
+  background: #f8fbff;
 }
 
 .report-status-group {
@@ -2304,7 +2450,7 @@ tbody tr:hover {
 
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -2479,6 +2625,23 @@ tbody tr:hover {
 
   .stat-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .spray-result-tab .page-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .spray-result-tab .head-actions {
+    width: 100%;
+  }
+
+  .spray-result-tab .mini-select {
+    min-width: 0;
+    max-width: none;
+    flex: 1;
   }
 }
 </style>

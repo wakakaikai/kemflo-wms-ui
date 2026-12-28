@@ -84,6 +84,18 @@ export class IndexedDBStorage {
     });
   }
 
+  /** 获取当前 object store 的全部 key。 */
+  async keys(): Promise<string[]> {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(this.storeName, 'readonly');
+      const store = tx.objectStore(this.storeName);
+      const req = store.getAllKeys();
+      req.onsuccess = () => resolve(req.result.map((key) => String(key)));
+      req.onerror = () => reject(req.error);
+    });
+  }
+
   /** 清空整个 object store */
   async clear(): Promise<void> {
     const db = await this.open();

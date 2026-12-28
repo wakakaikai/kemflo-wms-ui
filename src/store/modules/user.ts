@@ -57,6 +57,14 @@ export const useUserStore = defineStore('user', () => {
     return Promise.reject(err);
   };
 
+  /** 仅清理本地会话，不调用后端登出接口（用于登录态失效或 getInfo 失败） */
+  const clearSession = (): void => {
+    token.value = '';
+    roles.value = [];
+    permissions.value = [];
+    removeToken();
+  };
+
   // 注销
   const logout = async (): Promise<void> => {
     try {
@@ -65,10 +73,7 @@ export const useUserStore = defineStore('user', () => {
       console.error('登出API调用失败:', error);
       // 即使API调用失败，也要清除本地token和用户信息
     } finally {
-      token.value = '';
-      roles.value = [];
-      permissions.value = [];
-      removeToken();
+      clearSession();
     }
   };
 
@@ -87,6 +92,7 @@ export const useUserStore = defineStore('user', () => {
     permissions,
     login,
     getInfo,
+    clearSession,
     logout,
     setAvatar
   };

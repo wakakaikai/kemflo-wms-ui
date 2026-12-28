@@ -542,6 +542,7 @@ export default {
     "pendingTasks": "Pending tasks",
     "workflowVersions": "Workflow versions",
     "scheduleResults": "Schedule results",
+    "dailyReport": "Daily reporting",
     "noDowntimeRecords": "No downtime records",
     "downtimeRecords": "Downtime records",
     "noProductionEntries": "No production entries",
@@ -559,6 +560,7 @@ export default {
     "removeWorkOrder": "Remove work order",
     "doubleClickToFillGoodQuantity": "Double-click to fill good quantity",
     "doubleClickToFillPlannedQuantity": "Double-click to fill planned quantity",
+    "fillAllByPlannedQuantity": "Fill all by planned quantity",
     "productName": "Product name",
     "theoreticalShare": "Theoretical share",
     "theoreticalMinutes": "Theoretical minutes",
@@ -570,7 +572,7 @@ export default {
     "selectAllClearSelection": "Select all / clear selection",
     "addPowderChange": "Add powder change",
     "addWorkOrder": "Add work order",
-    "onlySelectedOrdersAreReportedDoubleClickTheAvailableQuantityToFillItIn": "Only selected orders are reported. Double-click the available quantity to fill it in.",
+    "onlySelectedOrdersAreReportedDoubleClickTheAvailableQuantityToFillItIn": "Only selected orders are reported · Double-click planned or reportable quantity to fill actual good quantity",
     "reportByWorkOrder": "Report by work order",
     "mode1UseStandardTime": "1 - Use standard time",
     "mode2AllocateTotalTimeByWeight": "2 - Allocate total time by weight",
@@ -621,6 +623,15 @@ export default {
     "production": "Production",
     "actual": "Actual"
   },
+  orderRelease: {
+    title: 'Release work order',
+    available: 'Available to release',
+    preview: 'Barcode preview',
+    sample: 'Sample barcode',
+    quantity: 'Quantity per barcode',
+    positive: 'Release quantity must be greater than zero.',
+    confirm: 'Release and download'
+  },
   clockIn: {
     centerTitle: 'Work center clock-in and clock-out',
     now: 'Now',
@@ -639,6 +650,8 @@ export default {
     details: 'Clock-in details',
     transfer: 'Clock out and transfer to this work center',
     transferOrder: 'Clock out and transfer to this order',
+    cancelAndTransfer: 'Cancel clock-in and transfer to this work center',
+    selectRecordsToCancel: 'Select records to cancel clock-in',
     choose: 'Choose an action',
     command: '{id} {name}, clocked in at {time}',
     onOrder: '{id} clocked in at {time} at {center} on order {order}',
@@ -648,7 +661,15 @@ export default {
     batchSuccess: 'Employees clocked in — {count}',
     already: '{id} is already clocked in',
     cancelled: 'Clock-in canceled for {id}',
-    outSuccess: '{id} clocked out'
+    outSuccess: '{id} clocked out',
+    batchIn: 'Batch clock in',
+    batchOut: 'Batch clock out',
+    batchOutSuccess: '{count} employees clocked out',
+    batchCancel: 'Batch cancel clock-in',
+    batchCancelSuccess: 'Clock-in canceled for {count} employees',
+    selectAllOnline: 'Select all',
+    deselectAllOnline: 'Deselect all',
+    selectOnlineToBatchOut: 'Select online employees to clock out'
   },
   sprayReport: {
     availability: 'Availability', labor: 'Total labor time', minute: 'min',
@@ -664,6 +685,8 @@ export default {
     calculationFailed: 'Could not calculate the schedule.',
     submitted: 'Production reports submitted — {count}',
     submitFailed: 'Could not submit production reports.',
+    deleteStart: 'Delete start record',
+    deleteStartConfirm: 'Delete this start record? This action cannot be undone.',
     goodRequired: 'Enter a good quantity greater than zero for {order}.',
     actualRequired: 'Enter a good or defective quantity for {order}.'
   },

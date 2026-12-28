@@ -1,6 +1,6 @@
 import request from '@/utils/request';
 import type { AxiosPromise } from 'axios';
-import type { WorkCenterEmployeeBindingVO, WorkPanelCompleteForm, WorkPanelCompletePrepareForm, WorkPanelCompletePrepareVO, WorkPanelDataVO, WorkPanelEmployeeForm, WorkPanelEmployeeFavoriteForm, WorkPanelEmployeeFavoriteVO, WorkPanelEmployeeOnlineStatusVO, WorkPanelProductionShiftVO, WorkPanelRouterStepVO, WorkPanelStartForm, WorkPanelStartTimeLimitVO } from '@/api/mes/workpanel/types';
+import type { WorkCenterEmployeeBindingVO, WorkPanelCompleteForm, WorkPanelCompletePrepareForm, WorkPanelCompletePrepareVO, WorkPanelDataVO, WorkPanelEmployeeBatchCancelOnlineForm, WorkPanelEmployeeBatchOfflineForm, WorkPanelEmployeeBatchOnlineForm, WorkPanelEmployeeBatchOnlineVO, WorkPanelEmployeeForm, WorkPanelEmployeeFavoriteForm, WorkPanelEmployeeFavoriteVO, WorkPanelEmployeeOnlineStatusVO, WorkPanelProductionShiftVO, WorkPanelRouterStepVO, WorkPanelStartForm, WorkPanelStartTimeLimitVO } from '@/api/mes/workpanel/types';
 import type { ShopOrderReportVO } from '@/api/mes/shopOrderReport/types';
 
 export const replaceSfcComponent = (data: any) => {
@@ -255,6 +255,14 @@ export const employeeOnline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCe
   });
 };
 
+export const employeeBatchOnline = (data: WorkPanelEmployeeBatchOnlineForm): AxiosPromise<WorkPanelEmployeeBatchOnlineVO> => {
+  return request({
+    url: '/mes/workpanel/employee/online/batch',
+    method: 'post',
+    data
+  });
+};
+
 export const employeeOffline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
     url: '/mes/workpanel/employee/offline',
@@ -263,9 +271,25 @@ export const employeeOffline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkC
   });
 };
 
+export const employeeBatchOffline = (data: WorkPanelEmployeeBatchOfflineForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
+  return request({
+    url: '/mes/workpanel/employee/offline/batch',
+    method: 'post',
+    data
+  });
+};
+
 export const employeeCancelOnline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
     url: '/mes/workpanel/employee/online/cancel',
+    method: 'post',
+    data
+  });
+};
+
+export const employeeBatchCancelOnline = (data: WorkPanelEmployeeBatchCancelOnlineForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
+  return request({
+    url: '/mes/workpanel/employee/online/cancel/batch',
     method: 'post',
     data
   });

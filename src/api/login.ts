@@ -93,11 +93,15 @@ export function callback(data: LoginData): AxiosPromise<any> {
   });
 }
 
-// 获取用户详细信息
+// 获取用户详细信息（登录后的首次加载由路由守卫统一处理过期弹窗与错误提示）
 export function getInfo(): AxiosPromise<UserInfo> {
   return request({
     url: '/system/user/getInfo',
-    method: 'get'
+    method: 'get',
+    headers: {
+      skipSessionDialog: true,
+      isShowError: false
+    }
   });
 }
 

@@ -542,6 +542,7 @@ export default {
     "pendingTasks": "งานรอดำเนินการ",
     "workflowVersions": "เวอร์ชันเวิร์กโฟลว์",
     "scheduleResults": "ผลการจัดตาราง",
+    "dailyReport": "รายงานประจำวัน",
     "noDowntimeRecords": "ไม่มีบันทึกการหยุด",
     "downtimeRecords": "บันทึกการหยุด",
     "noProductionEntries": "ไม่มีรายการรายงาน",
@@ -559,6 +560,7 @@ export default {
     "removeWorkOrder": "ลบใบสั่งผลิตนี้",
     "doubleClickToFillGoodQuantity": "ดับเบิลคลิกเพื่อใส่จำนวนชิ้นดีจริง",
     "doubleClickToFillPlannedQuantity": "ดับเบิลคลิกเพื่อใส่จำนวนตามแผน",
+    "fillAllByPlannedQuantity": "กรอกจำนวนตามแผนทั้งหมดในครั้งเดียว",
     "productName": "ชื่อสินค้า",
     "theoreticalShare": "สัดส่วนเวลาตามทฤษฎี",
     "theoreticalMinutes": "เวลาตามทฤษฎี (นาที)",
@@ -570,7 +572,7 @@ export default {
     "selectAllClearSelection": "เลือกทั้งหมด / ยกเลิกทั้งหมด",
     "addPowderChange": "เพิ่มการเปลี่ยนผงสี",
     "addWorkOrder": "เพิ่มใบสั่งผลิต",
-    "onlySelectedOrdersAreReportedDoubleClickTheAvailableQuantityToFillItIn": "รายงานเฉพาะใบสั่งที่เลือก ดับเบิลคลิกจำนวนที่รายงานได้เพื่อกรอกค่า",
+    "onlySelectedOrdersAreReportedDoubleClickTheAvailableQuantityToFillItIn": "รายงานเฉพาะใบสั่งที่เลือก · ดับเบิลคลิกจำนวนตามแผนหรือจำนวนที่รายงานได้เพื่อกรอกจำนวนชิ้นดีจริง",
     "reportByWorkOrder": "รายงานตามใบสั่งผลิต",
     "mode1UseStandardTime": "1 - คำนวณตามเวลามาตรฐาน",
     "mode2AllocateTotalTimeByWeight": "2 - แบ่งเวลารวมตามน้ำหนัก",
@@ -621,6 +623,15 @@ export default {
     "production": "ผลิต",
     "actual": "จริง"
   },
+  orderRelease: {
+    title: 'สั่งผลิตตามใบสั่งผลิต',
+    available: 'จำนวนที่สั่งผลิตได้',
+    preview: 'ตัวอย่างบาร์โค้ด',
+    sample: 'ตัวอย่างบาร์โค้ด',
+    quantity: 'จำนวนต่อบาร์โค้ด',
+    positive: 'จำนวนที่สั่งผลิตต้องมากกว่า 0',
+    confirm: 'ยืนยันการสั่งผลิตและดาวน์โหลด'
+  },
   clockIn: {
     centerTitle: 'ลงเวลาเข้าและออกตามศูนย์งาน',
     now: 'ตอนนี้',
@@ -639,6 +650,8 @@ export default {
     details: 'รายละเอียดการลงเวลาเข้า',
     transfer: 'ลงเวลาออกและย้ายมาที่ศูนย์งานนี้',
     transferOrder: 'ลงเวลาออกและย้ายมายังใบสั่งผลิตนี้',
+    cancelAndTransfer: 'ยกเลิกการลงเวลาเข้าและย้ายมาที่ศูนย์งานนี้',
+    selectRecordsToCancel: 'โปรดเลือกรายการที่จะยกเลิกการลงเวลาเข้า',
     choose: 'เลือกการดำเนินการ',
     command: '{id} {name} ลงเวลาเข้าเมื่อ {time}',
     onOrder: '{id} ลงเวลาเข้าเมื่อ {time} ที่ศูนย์งาน {center} ในใบสั่งผลิต {order}',
@@ -648,7 +661,15 @@ export default {
     batchSuccess: 'พนักงานลงเวลาเข้าแล้ว {count} คน',
     already: '{id} ลงเวลาเข้าแล้ว',
     cancelled: 'ยกเลิกการลงเวลาเข้าของ {id} แล้ว',
-    outSuccess: '{id} ลงเวลาออกแล้ว'
+    outSuccess: '{id} ลงเวลาออกแล้ว',
+    batchIn: 'ลงเวลาเข้าแบบกลุ่ม',
+    batchOut: 'ลงเวลาออกแบบกลุ่ม',
+    batchOutSuccess: 'ลงเวลาออกให้พนักงาน {count} คนแล้ว',
+    batchCancel: 'ยกเลิกการลงเวลาเข้าแบบกลุ่ม',
+    batchCancelSuccess: 'ยกเลิกการลงเวลาเข้าให้พนักงาน {count} คนแล้ว',
+    selectAllOnline: 'เลือกทั้งหมด',
+    deselectAllOnline: 'ยกเลิกการเลือกทั้งหมด',
+    selectOnlineToBatchOut: 'โปรดเลือกพนักงานที่ลงเวลาเข้าแล้วที่จะลงเวลาออก'
   },
   sprayReport: {
     availability: 'อัตราการเดินเครื่อง', labor: 'เวลาทำงานรวมของพนักงาน', minute: 'นาที',
@@ -664,6 +685,8 @@ export default {
     calculationFailed: 'คำนวณตารางงานไม่สำเร็จ',
     submitted: 'ส่งรายงานการผลิตแล้ว {count} รายการ',
     submitFailed: 'ส่งรายงานการผลิตไม่สำเร็จ',
+    deleteStart: 'ลบรายการเริ่มงาน',
+    deleteStartConfirm: 'ต้องการลบรายการเริ่มงานนี้หรือไม่? การลบไม่สามารถย้อนกลับได้',
     goodRequired: 'กรอกจำนวนชิ้นงานดีของ {order} ให้มากกว่า 0',
     actualRequired: 'กรอกจำนวนชิ้นงานดีหรือของเสียสำหรับ {order}'
   },

@@ -5,12 +5,6 @@
         <h1>{{ $t('pages.scheduleResults') }}</h1>
         <p>{{ $t('pages.scheduledStartAndFinishTimesAndEfficiencyByOrder') }}</p>
       </div>
-      <div class="head-actions">
-        <el-select v-model="resultReport" size="default" class="mini-select" @change="loadSchedule(resultReport)">
-          <el-option v-for="r in resultReports" :key="r.id" :value="r.id" :label="r.label" />
-        </el-select>
-        <el-button type="primary" @click="exportResult">{{ $t('pages.exportExcel') }}</el-button>
-      </div>
     </div>
 
     <div v-if="statCards.length" class="stat-grid">
@@ -32,13 +26,13 @@
           </div>
         </div>
         <div v-for="g in ganttModel.rows" :key="g.seq" class="gantt-row">
-          <div class="gantt-label" :title="g.title">{{ g.label }}</div>
+          <div class="gantt-label" :title="g.title">{{ g.rowLabel }}</div>
           <div class="gantt-track">
-            <div class="gantt-bar" :class="g.cls" :style="{ left: g.left + '%', width: g.width + '%' }" :title="g.title">{{ g.label }}</div>
+            <div class="gantt-bar" :class="g.cls" :style="{ left: g.left + '%', width: g.width + '%' }" :title="g.title">{{ g.barLabel }}</div>
           </div>
         </div>
         <div class="gantt-legend">
-          <div class="legend-item"><span class="legend-color" style="background: #16a34a"></span>{{ defectIncluded === '1' ? $t('adminText.allUnits') : $t('adminText.goodUnits') }}</div>
+          <div class="legend-item"><span class="legend-color" style="background: #16a34a"></span>{{ resultIncludesDefects ? $t('adminText.allUnits') : $t('adminText.goodUnits') }}</div>
           <div class="legend-item"><span class="legend-color" style="background: #94a3b8"></span>{{ $t('pages.plannedProductionQuantity') }}</div>
           <div class="legend-item"><span class="legend-color" style="background: #f97316"></span>{{ $t('pages.powderChange') }}</div>
         </div>
@@ -49,7 +43,7 @@
     <div class="card" style="margin-top: 18px">
       <div class="card-title title-row">
         <span>{{ $t('pages.scheduleDetails') }}</span>
-        <span v-if="scheduleRows.length && !canSubmit && !submitting" class="text-orange-600">{{ $t('sprayReport.recalculate') }}</span>
+        <span v-if="scheduleRows.length && calculatedPayload && !canSubmit && !submitting" class="text-orange-600">{{ $t('sprayReport.recalculate') }}</span>
         <el-button type="primary" :loading="submitting" :disabled="!scheduleRows.length || !canSubmit" @click="submitReports(scheduleRows)">{{ $t('pages.submitProductionReport') }}</el-button>
       </div>
       <div class="table-scroll">
@@ -105,9 +99,9 @@
               </template>
               <td>
                 <template v-if="r.kind !== 'changeover'">
-                  {{ Number(r.actual_qty ?? scheduleQtyForResult(r)).toFixed(3) }}
-                  <span class="qty-source" :class="scheduleSourceOf(r) === '实际' ? 'qty-source-actual' : 'qty-source-plan'">
-                    {{ scheduleSourceOf(r) === '实际' ? $t('pages.actual') : $t('pages.planned') }}
+                  {{ Number(r.actual_qty ?? 0).toFixed(3) }}
+                  <span class="qty-source" :class="hasActualQuantity(r) ? 'qty-source-actual' : 'qty-source-plan'">
+                    {{ hasActualQuantity(r) ? $t('pages.actual') : $t('pages.planned') }}
                   </span>
                 </template>
                 <span v-else>—</span>
@@ -136,7 +130,7 @@
     </div>
     <div class="card" style="margin-top: 18px" v-if="employeeSchedules.length">
       <div class="card-title">{{ $t('pages.workCenterAttendance') }}</div>
-      <div class="table-scroll">
+      <div class="table-scroll employee-table-scroll">
         <table class="schedule-table">
           <thead>
             <tr>
@@ -172,7 +166,7 @@ import { SPRAY_SCHEDULE_CONTEXT } from './sprayScheduleContext';
 
 const state = inject(SPRAY_SCHEDULE_CONTEXT);
 if (!state) throw new Error('spray schedule context is not provided');
-const { defectIncluded, resultReport, loadSchedule, resultReports, loadResultReports, exportResult, statCards, ganttModel, scheduleRows, employeeSchedules, standardPersonNumberOf, scheduleSourceOf, scheduleQtyForResult, submitReports, submitting, canSubmit } = state;
+const { resultIncludesDefects, calculatedPayload, loadResultReports, statCards, ganttModel, scheduleRows, employeeSchedules, standardPersonNumberOf, hasActualQuantity, submitReports, submitting, canSubmit } = state;
 
 // 使用计算快照，避免草稿修改后显示值和提交的工时、OEE 不一致。
 const standardPersonNumber = (row: any) => Number(row.personNumber ?? row.person_number ?? standardPersonNumberOf(row) ?? 0);
@@ -183,18 +177,78 @@ onMounted(() => loadResultReports());
 
 <style scoped>
 .spray-result-tab .page-head {
-  padding: 2px 2px 4px;
+  padding: 12px 4px 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e5edf7;
+}
+
+.spray-result-tab .page-head h1 {
+  color: #123b68;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+}
+
+.spray-result-tab .page-head p {
+  color: #7890aa;
+  margin-top: 6px;
 }
 
 .spray-result-tab .card {
   overflow: hidden;
-  border-color: #e3eaf4;
-  box-shadow: 0 4px 16px rgba(31, 71, 122, 0.06);
+  border: 1px solid #e1eaf5;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff 0%, #fbfdff 100%);
+  box-shadow: 0 8px 24px rgba(31, 71, 122, 0.07);
 }
 
 .spray-result-tab .card-title {
   color: #153b67;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0.2px;
+}
+
+.spray-result-tab .card-title:not(.title-row)::before {
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  margin-right: 9px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2563eb, #60a5fa);
+  content: '';
+  vertical-align: -3px;
+}
+
+.spray-result-tab .stat-grid {
+  gap: 16px;
+}
+
+.spray-result-tab .stat {
+  position: relative;
+  min-height: 92px;
+  padding: 16px 18px;
+  border-color: #e0e9f4;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(31, 71, 122, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.spray-result-tab .stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(31, 71, 122, 0.13);
+}
+
+.spray-result-tab .stat::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 42px 0 14px;
+  background: rgba(59, 130, 246, 0.06);
+  content: '';
 }
 
 .spray-result-tab .title-row {
@@ -214,6 +268,31 @@ onMounted(() => loadResultReports());
   border-radius: 3px;
   background: #3b82f6;
   content: '';
+}
+
+.spray-result-tab .gantt {
+  padding: 12px 4px 4px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fbfdff 0%, #f7fbff 100%);
+}
+
+.spray-result-tab .gantt-row {
+  min-height: 31px;
+  margin-bottom: 3px;
+}
+
+.spray-result-tab .gantt-track {
+  border: 1px solid #edf2f8;
+  background: #f1f5f9;
+  box-shadow: inset 0 1px 2px rgba(30, 64, 175, 0.04);
+}
+
+.spray-result-tab .gantt-bar {
+  box-shadow: 0 2px 6px rgba(22, 101, 52, 0.18);
+}
+
+.spray-result-tab .gantt-bar.change {
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.2);
 }
 
 .spray-result-tab .table-scroll {
@@ -314,6 +393,49 @@ onMounted(() => loadResultReports());
   height: 120px;
   color: #94a3b8;
   font-weight: 400;
+}
+
+.spray-result-tab .employee-table-scroll {
+  max-height: none;
+  overflow: visible;
+}
+
+.spray-result-tab .employee-table-scroll .schedule-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.spray-result-tab .employee-table-scroll .schedule-table th,
+.spray-result-tab .employee-table-scroll .schedule-table td {
+  padding: 8px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.spray-result-tab .employee-table-scroll .schedule-table th:nth-child(1),
+.spray-result-tab .employee-table-scroll .schedule-table td:nth-child(1) {
+  width: 12%;
+}
+.spray-result-tab .employee-table-scroll .schedule-table th:nth-child(2),
+.spray-result-tab .employee-table-scroll .schedule-table td:nth-child(2) {
+  width: 14%;
+}
+.spray-result-tab .employee-table-scroll .schedule-table th:nth-child(3),
+.spray-result-tab .employee-table-scroll .schedule-table td:nth-child(3) {
+  width: 16%;
+}
+.spray-result-tab .employee-table-scroll .schedule-table th:nth-child(4),
+.spray-result-tab .employee-table-scroll .schedule-table td:nth-child(4),
+.spray-result-tab .employee-table-scroll .schedule-table th:nth-child(5),
+.spray-result-tab .employee-table-scroll .schedule-table td:nth-child(5) {
+  width: 17%;
+}
+.spray-result-tab .employee-table-scroll .schedule-table th:nth-child(6),
+.spray-result-tab .employee-table-scroll .schedule-table td:nth-child(6),
+.spray-result-tab .employee-table-scroll .schedule-table th:nth-child(7),
+.spray-result-tab .employee-table-scroll .schedule-table td:nth-child(7) {
+  width: 12%;
 }
 
 @media (max-width: 1100px) {

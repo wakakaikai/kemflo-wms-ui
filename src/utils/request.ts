@@ -207,16 +207,19 @@ export function download(url: string, params: any, fileName: string) {
     if (isLogin) {
       const blob = new Blob([resp]);
       FileSaver.saveAs(blob, fileName);
+      return true;
     } else {
       const blob = new Blob([resp]);
       const resText = await blob.text();
       const rspObj = JSON.parse(resText);
       const errMsg = getApiErrorMessage(rspObj.code, rspObj.msg);
       ElMessage.error(errMsg);
+      return false;
     }
   }).catch((r: any) => {
     console.error(r);
     ElMessage.error(i18n.global.t('request.downloadFailed'));
+    return false;
   }).finally(() => {
     downloadLoadingInstance.close();
   });

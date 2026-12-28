@@ -66,7 +66,7 @@
         <div class="employee-main">
           <div v-if="editableActionTime" class="employee-time-row">
             <span class="employee-time-label">{{ actionTimeLabel }}</span>
-            <el-date-picker :model-value="actionDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" class="action-time-picker" @update:model-value="emit('update:actionDateTime', $event)" />
+            <el-date-picker :model-value="actionDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" :shortcuts="workPanelDateTimeShortcuts" class="action-time-picker" @update:model-value="emit('update:actionDateTime', $event)" />
             <el-button link type="primary" @click="emit('reset-action-time')">现在</el-button>
           </div>
           <div class="employee-input-row">
@@ -148,6 +148,7 @@ import { computed, ref } from 'vue';
 import type { ShopOrderReportEmployeeVO } from '@/api/mes/shopOrderReportEmployee/types';
 import type { WorkCenterEmployeeBindingVO, WorkPanelProductionShiftVO } from '@/api/mes/workpanel/types';
 import { createStartDateDisabledFn, formatShiftDetail } from '@/views/mes/workpanel/utils/workPanelShift';
+import { workPanelDateTimeShortcuts } from '@/views/mes/workpanel/utils/workPanelDateTimeShortcuts';
 
 type EmployeeFavorite = {
   employeeId: string;

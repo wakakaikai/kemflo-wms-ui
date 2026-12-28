@@ -96,6 +96,7 @@
 
     <!-- Excel 导入 -->
     <el-dialog title="导入涂装工单计划" v-model="importDialog.visible" width="560px" append-to-body destroy-on-close>
+      <el-alert v-if="importDialog.errorMessage" :title="$t('common.failed')" :description="importDialog.errorMessage" type="error" show-icon :closable="false" class="mb-[12px]" />
       <el-upload ref="importUploadRef" drag :auto-upload="false" :limit="1" :show-file-list="true" accept=".xlsx,.xls" :on-change="handleImportFileChange" :on-remove="handleImportFileRemove" :on-exceed="handleImportFileExceed">
         <el-icon class="el-icon--upload">
           <UploadFilled />
@@ -118,6 +119,7 @@ import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translate
 import { addSprayWorkOrderPlan, delSprayWorkOrderPlan, getSprayWorkOrderPlan, importSprayWorkOrderPlanExcel, listSprayWorkOrderPlan, updateSprayWorkOrderPlan } from '@/api/mes/sprayWorkOrderPlan';
 import { SprayWorkOrderPlanForm, SprayWorkOrderPlanQuery, SprayWorkOrderPlanVO } from '@/api/mes/sprayWorkOrderPlan/types';
 import { UploadFilled } from '@element-plus/icons-vue';
+import { formatApiErrorMessage } from '@/utils/formatApiErrorMessage';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
@@ -133,10 +135,11 @@ const total = ref(0);
 const queryFormRef = ref<ElFormInstance>();
 const sprayWorkOrderPlanFormRef = ref<ElFormInstance>();
 const importUploadRef = ref<any>();
-const importDialog = reactive<{ visible: boolean; loading: boolean; file: File | null }>({
+const importDialog = reactive<{ visible: boolean; loading: boolean; file: File | null; errorMessage: string }>({
   visible: false,
   loading: false,
-  file: null
+  file: null,
+  errorMessage: ''
 });
 
 const dialog = reactive<DialogOption>({
@@ -268,12 +271,14 @@ const handleExport = () => {
 const openImportDialog = () => {
   importDialog.visible = true;
   importDialog.file = null;
+  importDialog.errorMessage = '';
   importUploadRef.value?.clearFiles?.();
 };
 
 const closeImportDialog = () => {
   importDialog.visible = false;
   importDialog.file = null;
+  importDialog.errorMessage = '';
   importUploadRef.value?.clearFiles?.();
 };
 
@@ -281,10 +286,12 @@ const handleImportFileChange = (uploadFile: any) => {
   const file = uploadFile?.raw as File;
   if (!file) return;
   importDialog.file = file;
+  importDialog.errorMessage = '';
 };
 
 const handleImportFileRemove = () => {
   importDialog.file = null;
+  importDialog.errorMessage = '';
 };
 
 const handleImportFileExceed = (files: File[]) => {
@@ -293,18 +300,26 @@ const handleImportFileExceed = (files: File[]) => {
   if (!file) return;
   importUploadRef.value?.handleStart?.(file);
   importDialog.file = file;
+  importDialog.errorMessage = '';
 };
 
 const submitImport = async () => {
   if (!importDialog.file) return;
   importDialog.loading = true;
+  importDialog.errorMessage = '';
   try {
-    const res: any = await importSprayWorkOrderPlanExcel(importDialog.file);
+    const res: any = await importSprayWorkOrderPlanExcel(importDialog.file, true);
+    if (res?.code !== undefined && Number(res.code) !== 200) {
+      importDialog.errorMessage = formatApiErrorMessage(res?.msg) || translateMessage('common.failed');
+      return;
+    }
     const data = res?.data || res;
     proxy?.$modal.msgSuccess(`导入成功：${data?.order_count || 0} 条工单`);
     closeImportDialog();
     queryParams.value.pageNum = 1;
     await getList();
+  } catch (error: any) {
+    importDialog.errorMessage = formatApiErrorMessage(error?.response?.data?.msg || error?.msg || error?.message) || translateMessage('common.failed');
   } finally {
     importDialog.loading = false;
   }

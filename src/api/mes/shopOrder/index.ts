@@ -96,7 +96,7 @@ export const addShopOrder = (data: ShopOrderForm) => {
  * 工单下达
  * @param data
  */
-export const releaseShopOrderSfc = (data: SfcPreviewVO) => {
+export const releaseShopOrderSfc = (data: Pick<SfcPreviewVO, 'shopOrder' | 'releaseQty' | 'sample'>) => {
   return request({
     url: '/mes/shopOrder/release',
     method: 'post',

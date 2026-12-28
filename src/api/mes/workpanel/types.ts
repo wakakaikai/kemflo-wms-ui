@@ -76,6 +76,36 @@ export interface WorkPanelEmployeeForm {
   employeeName?: string;
   dateTime?: string;
   bindingIdList?: Array<string | number>;
+  /** 上线前处理 bindingIdList 时按取消上线（撤销）而非正常下线处理 */
+  cancelBeforeOnline?: boolean;
+}
+
+export interface WorkPanelEmployeeBatchOfflineForm {
+  workCenter?: string;
+  resrce?: string;
+  bindingIdList: Array<string | number>;
+  dateTime?: string;
+}
+
+export interface WorkPanelEmployeeBatchCancelOnlineForm {
+  workCenter?: string;
+  resrce?: string;
+  bindingIdList: Array<string | number>;
+}
+
+export interface WorkPanelEmployeeBatchOnlineForm {
+  reportId?: string | number;
+  workCenter?: string;
+  resrce?: string;
+  shopOrder?: string;
+  employeeIdList: string[];
+  dateTime?: string;
+}
+
+export interface WorkPanelEmployeeBatchOnlineVO {
+  bindings?: WorkCenterEmployeeBindingVO[];
+  conflicts?: WorkPanelEmployeeOnlineStatusVO[];
+  messages?: string[];
 }
 
 /** 0未上线 1已在工作中心上线 2已在当前工单上线 3已在其他工单上线 4已在其他工作中心上线 */

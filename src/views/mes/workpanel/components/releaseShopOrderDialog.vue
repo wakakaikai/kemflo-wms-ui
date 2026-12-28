@@ -2,18 +2,20 @@
   <div class="release-shop-order-root">
     <el-dialog
       v-model="visible"
-      :title="title"
+      :title="$t('orderRelease.title')"
       width="70%"
       append-to-body
       destroy-on-close
       :close-on-click-modal="false"
+      :close-on-press-escape="!loading"
+      :show-close="!loading"
       @opened="handleOpenDialog"
     >
-      <el-form ref="queryFormRef" :model="queryParams" :rules="rules" label-width="auto">
+      <el-form ref="queryFormRef" :disabled="loading" :model="queryParams" :rules="rules" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="10" :md="10" :sm="24" :offset="5">
-            <el-form-item :label="$t('fields.workOrderNumberField')" prop="workOrderNo">
-              <el-input ref="workOrderInputRef" v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })">
+            <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
+              <el-input ref="workOrderInputRef" v-model.trim="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })">
                 <template #append>
                   <el-button icon="Search" @click="openShopOrderDialog" />
                 </template>
@@ -28,7 +30,7 @@
                 clearable
                 controls-position="right"
                 style="width: 100%"
-                @keyup.enter="handleQuery"
+                @keyup.enter="submitForm"
               />
             </el-form-item>
           </el-col>
@@ -45,13 +47,13 @@
           </el-col>
           <el-col :lg="10" :md="10" :sm="24">
             <el-form-item :label="$t('fields.plannedQuantity')" prop="qtyToBuild">
-              <span>{{ queryParams.qtyToBuild ? parseFloat(queryParams.qtyToBuild) : '' }}</span>
+              <span>{{ queryParams.qtyToBuild ?? '' }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="14" :md="14" :sm="24">
-            <el-form-item label="可下达数量" prop="qtyCanBeRelease">
+            <el-form-item :label="$t('orderRelease.available')" prop="qtyCanBeRelease">
               <div class="big-content" :class="[queryParams.canReleaseQty == 0 ? 'special-tip-color' : 'normal-color']">
-                {{ queryParams.canReleaseQty ? parseFloat(queryParams.canReleaseQty) : '' }}
+                {{ queryParams.canReleaseQty ?? '' }}
               </div>
             </el-form-item>
           </el-col>
@@ -66,20 +68,20 @@
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item label="计划开始" prop="plannedStartDate">
+            <el-form-item :label="$t('fields.plannedStartTime')" prop="plannedStartDate">
               <span>{{ queryParams.plannedStartDate }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="14" :md="14" :sm="24">
-            <el-form-item label="计划结束" prop="plannedCompDate">
+            <el-form-item :label="$t('fields.plannedCompletionTime')" prop="plannedCompDate">
               <span>{{ queryParams.plannedCompDate }}</span>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
-        <el-button @click="closeDialog">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button :disabled="loading" @click="closeDialog">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="loading" @click="submitForm">{{ $t('common.confirm') }}</el-button>
       </template>
     </el-dialog>
 
@@ -89,9 +91,10 @@
 </template>
 
 <script setup lang="ts">
-import { requiredFieldMessage } from '@/utils/i18n';
+import { download } from '@/utils/request';
+import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { listShopOrder } from '@/api/mes/shopOrder';
-import { ShopOrderVO, ShopOrderQuery, ShopOrderForm, SfcPreviewVO } from '@/api/mes/shopOrder/types';
+import type { FormRules } from 'element-plus';
 import useDialog from '@/hooks/useDialog';
 
 import ShopOrderDialog from '@/views/mes/workpanel/components/shopOrderDialog.vue';
@@ -99,84 +102,33 @@ import ShopOrderSfcPreviewDialog from '@/views/mes/workpanel/components/shopOrde
 
 const shopOrderDialogRef = ref<InstanceType<typeof ShopOrderDialog>>();
 const shopOrderSfcPreviewDialogRef = ref<InstanceType<typeof ShopOrderSfcPreviewDialog>>();
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
-
-const shopOrderList = ref<ShopOrderVO[]>([]);
-const loading = ref(true);
-const sfcPreviewConfirm = ref(false);
-const total = ref(0);
+const loading = ref(false);
+const preview = ref<{ shopOrder: string; releaseQty: number }>();
 const queryFormRef = ref<ElFormInstance>();
-const operationFormRef = ref<ElFormInstance>();
 const outPodConfig = ref<{ [key: string]: any }>({});
-const initFormData: ShopOrderForm = {
-  id: undefined,
-  handle: undefined,
-  shopOrder: undefined,
-  status: undefined,
-  statusDesc: undefined,
-  shopOrderType: undefined,
-  priority: undefined,
-  plannedWorkCenterBo: undefined,
-  plannedItemBo: undefined,
-  plannedBomBo: undefined,
-  plannedRouterBo: undefined,
-  itemBo: undefined,
-  bomBo: undefined,
-  routerBo: undefined,
-  releaseQty: undefined,
-  qtyToBuild: undefined,
-  qtyReleased: undefined,
-  plannedStartDate: undefined,
-  plannedCompDate: undefined,
-  releasedDate: undefined,
-  qtyDone: undefined,
-  qtyScrapped: undefined,
-  actualStartDate: undefined,
-  actualCompDate: undefined,
-  customer: undefined,
-  customerOrder: undefined,
-  overDeliveryTolerance: undefined,
-  considerScrap: undefined,
-  remark: undefined
-};
-const data = reactive<PageData<ShopOrderForm, ShopOrderQuery>>({
-  form: { ...initFormData },
-  queryParams: {
-    pageNum: 1,
-    pageSize: 10,
-    handle: undefined,
-    shopOrder: undefined,
-    status: undefined,
-    shopOrderType: undefined,
-    priority: undefined,
-    plannedWorkCenterBo: undefined,
-    plannedItemBo: undefined,
-    plannedBomBo: undefined,
-    plannedRouterBo: undefined,
-    itemBo: undefined,
-    bomBo: undefined,
-    routerBo: undefined,
-    qtyToBuild: undefined,
-    qtyReleased: undefined,
-    plannedStartDate: undefined,
-    plannedCompDate: undefined,
-    releasedDate: undefined,
-    qtyDone: undefined,
-    qtyScrapped: undefined,
-    actualStartDate: undefined,
-    actualCompDate: undefined,
-    customer: undefined,
-    customerOrder: undefined,
-    overDeliveryTolerance: undefined,
-    considerScrap: undefined,
-    params: {}
-  },
-  rules: {
-    releaseQty: [{ required: true, message: requiredFieldMessage('pendingReleaseQuantity'), trigger: 'blur' }]
-  }
-});
+interface ReleaseForm {
+  shopOrder?: string;
+  releaseQty?: number;
+  statusDesc?: string;
+  plannedRouter?: string;
+  plannedRouterVersion?: string;
+  qtyToBuild?: number;
+  canReleaseQty?: number;
+  plannedItem?: string;
+  itemDesc?: string;
+  plannedStartDate?: string;
+  plannedCompDate?: string;
+}
 
-const { queryParams, form, rules } = toRefs(data);
+const queryParams = ref<ReleaseForm>({});
+const rules = computed<FormRules<ReleaseForm>>(() => ({
+  shopOrder: [{ required: true, whitespace: true, message: requiredFieldMessage('workOrderNumberField'), trigger: 'blur' }],
+  releaseQty: [
+    { required: true, message: requiredFieldMessage('pendingReleaseQuantity'), trigger: 'blur' },
+    { type: 'number', validator: (_rule, value, done) => Number(value) > 0 ? done() : done(new Error(translateMessage('orderRelease.positive'))), trigger: 'blur' }
+  ]
+}));
+
 const props = withDefaults(
   defineProps<{
     podConfig?: Record<string, any>;
@@ -189,69 +141,36 @@ const emit = defineEmits<{
   shopOrderCallBack: [row: Record<string, any>];
   closed: [];
 }>();
-const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '工单下达'
-});
-const finishRelease = () => {
-  closeDialog();
-  emit('closed');
-};
+const { visible, openDialog, closeDialog } = useDialog({ title: translateMessage('orderRelease.title') });
 
-/** 查询工序列表 */
-const getList = async () => {
+const submitForm = async () => {
+  if (loading.value || !queryFormRef.value) return;
   loading.value = true;
-  const res = await listShopOrder(queryParams.value);
-  shopOrderList.value = res.rows;
-  total.value = res.total;
-  loading.value = false;
+  try {
+    if (!(await queryFormRef.value.validate().catch(() => false))) return;
+    const request = { shopOrder: String(queryParams.value.shopOrder).trim(), releaseQty: Number(queryParams.value.releaseQty) };
+    preview.value = request;
+    await shopOrderSfcPreviewDialogRef.value?.initSfcPreviewDialog(request.shopOrder, request.releaseQty);
+  } finally {
+    loading.value = false;
+  }
 };
 
-/** 选中数据 */
-const selectedRowData = ref({ id: '' });
-const handleRowClick = (val: any) => {
-  selectedRowData.value = val;
-  form.value = selectedRowData.value;
-};
-
-/** 表单重置 */
-const reset = () => {
-  form.value = { ...initFormData };
-  operationFormRef.value?.resetFields();
-};
-
-/** 搜索按钮操作 */
-const handleQuery = () => {
-  queryParams.value.pageNum = 1;
-  getList();
-};
-
-/** 重置按钮操作 */
-const resetQuery = () => {
-  queryFormRef.value?.resetFields();
-  selectedRowData.value.id = '';
-  queryParams.value.plannedRouterVersion = '';
-};
-
-/** 提交表单 */
-const submitForm = () => {
-  queryFormRef.value.validate((valid) => {
-    if (valid) {
-      if (sfcPreviewConfirm.value) {
-        emit('shopOrderCallBack', selectedRowData.value);
-        const parmas: SfcPreviewVO = {
-          shopOrder: queryParams.value.shopOrder,
-          releaseQty: queryParams.value.releaseQty
-        };
-        proxy?.download('/mes/shopOrder/releaseAndDownload', parmas, `shopOrderSfc_${new Date().getTime()}.xlsx`).finally(() => {
-          loading.value = false;
-        });
-        finishRelease();
-        sfcPreviewConfirm.value = false;
-      } else {
-        openShopOrderSfcPreviewDialog();
-      }
-    }
-  });
+const sfcPreviewCallBack = async () => {
+  if (loading.value || !preview.value) return;
+  const request = preview.value;
+  preview.value = undefined;
+  if (request.shopOrder !== queryParams.value.shopOrder?.trim() || request.releaseQty !== Number(queryParams.value.releaseQty)) return;
+  loading.value = true;
+  try {
+    const success = await download('/mes/shopOrder/releaseAndDownload', request, 'shopOrderSfc_' + Date.now() + '.xlsx');
+    if (!success) return;
+    emit('shopOrderCallBack', { ...queryParams.value, ...request });
+    closeDialog();
+    emit('closed');
+  } finally {
+    loading.value = false;
+  }
 };
 
 // 工单对话框
@@ -261,37 +180,25 @@ const openShopOrderDialog = () => {
   shopOrderDialogRef.value.openDialog();
 };
 
-const shopOrderCallBack = (data: any) => {
-  resetQuery();
-  outPodConfig.value.shopOrder = data.shopOrder;
-  outPodConfig.value.shopOrderDesc = data.itemDesc;
-  queryParams.value = data;
+const shopOrderCallBack = (row: ReleaseForm) => {
+  preview.value = undefined;
+  queryParams.value = { ...row, releaseQty: undefined };
+  queryFormRef.value?.clearValidate();
 };
 
-// 工单条码预览
-const openShopOrderSfcPreviewDialog = () => {
-  shopOrderSfcPreviewDialogRef.value.openDialog();
-  shopOrderSfcPreviewDialogRef.value.initSfcPreviewDialog(queryParams.value.shopOrder);
-};
-
-const sfcPreviewCallBack = (confirmFlag: boolean) => {
-  sfcPreviewConfirm.value = confirmFlag;
-};
-const handleOpenDialog = () => {
-  resetQuery();
-  outPodConfig.value = props.podConfig;
-  queryParams.value.shopOrder = props.podConfig.shopOrder;
-  if (queryParams.value.shopOrder) {
-    listShopOrder({
-      pageNum: 0,
-      pageSize: 10,
-      shopOrder: queryParams.value.shopOrder
-    }).then((res) => {
-      queryParams.value = res.rows[0];
-    });
+const handleOpenDialog = async () => {
+  preview.value = undefined;
+  outPodConfig.value = { ...props.podConfig };
+  const shopOrder = props.podConfig.shopOrder;
+  queryParams.value = { shopOrder };
+  queryFormRef.value?.clearValidate();
+  if (!shopOrder) return;
+  const res = await listShopOrder({ pageNum: 1, pageSize: 10, shopOrder });
+  const row = res.rows?.find((item) => item.shopOrder === shopOrder);
+  if (row && queryParams.value.shopOrder === shopOrder && !queryParams.value.releaseQty) {
+    shopOrderCallBack(row);
   }
 };
-onMounted(async () => {});
 
 const openReleaseDialog = () => {
   openDialog();

@@ -40,7 +40,7 @@
               <el-icon>
                 <DocumentAdd />
               </el-icon>
-              工单下达
+              {{ $t('orderRelease.title') }}
             </el-button>
             <el-button color="#3b82f6" class="text-white" @click="openWorkStartPage">
               <el-icon>
@@ -655,7 +655,8 @@ const openEmployeeDialog = async (mode: 'online' | 'offline') => {
   await loadPanelData({ keepSelection: true });
   employeeDialog.mode = mode;
   employeePanelTab.value = 'shopOrder';
-  employeeForm.dateTime = now();
+  // 保留用户已选择的上下线时间，仅在尚未设置时使用当前时间作为默认值。
+  if (!employeeForm.dateTime) employeeForm.dateTime = now();
   resetEmployeeSwipeState();
   syncEmployeeDialogContext();
   await Promise.all([loadProductionShiftList(), loadEmployeeFavorites(), refreshEmployeeDialogData()]);
