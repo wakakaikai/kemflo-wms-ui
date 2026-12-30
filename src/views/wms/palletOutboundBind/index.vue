@@ -8,17 +8,17 @@
               <svg-icon icon-class="menu-pallet-outbound-bind" />
             </div>
             <div>
-              <div class="page-title">{{ $t('pageLabels.palletShipmentBinding') }}</div>
-              <div class="page-subtitle">{{ $t('pageLabels.importTheSmartmiPickingListOpenTheTaskBelowThenScanPalletsToConfirmAndPrintLabels') }}</div>
+              <div class="page-title">{{ $t('wms.palletOutboundBind.palletShipmentBinding') }}</div>
+              <div class="page-subtitle">{{ $t('wms.palletOutboundBind.importTheSmartmiPickingListOpenTheTaskBelowThenScanPalletsToConfirmAndPrintLabels') }}</div>
             </div>
           </div>
           <div class="flow-steps">
-            <el-button v-hasPermi="['wms:palletOutboundBind:import']" type="primary" icon="Upload" class="create-button flow-import-button" @click="handleImport">{{ $t('pageLabels.importPickingList') }}</el-button>
-            <div class="flow-step is-active"><span>1</span>{{ $t('pageLabels.importPickingList') }}</div>
+            <el-button v-hasPermi="['wms:palletOutboundBind:import']" type="primary" icon="Upload" class="create-button flow-import-button" @click="handleImport">{{ $t('wms.palletOutboundBind.importPickingList') }}</el-button>
+            <div class="flow-step is-active"><span>1</span>{{ $t('wms.palletOutboundBind.importPickingList') }}</div>
             <i></i>
-            <div class="flow-step" :class="{ 'is-active': activeBind }"><span>2</span>{{ $t('pageLabels.scanToBind') }}</div>
+            <div class="flow-step" :class="{ 'is-active': activeBind }"><span>2</span>{{ $t('wms.palletOutboundBind.scanToBind') }}</div>
             <i></i>
-            <div class="flow-step" :class="{ 'is-active': activeBind?.status === STATUS_CONFIRMED }"><span>3</span>{{ $t('pageLabels.confirmPrinting') }}</div>
+            <div class="flow-step" :class="{ 'is-active': activeBind?.status === STATUS_CONFIRMED }"><span>3</span>{{ $t('wms.palletOutboundBind.confirmPrinting') }}</div>
           </div>
         </div>
       </template>
@@ -35,7 +35,7 @@
                 </el-icon>
               </div>
               <div>
-                <div class="card-title">{{ $t('pageLabels.currentBindingTask') }}</div>
+                <div class="card-title">{{ $t('wms.palletOutboundBind.currentBindingTask') }}</div>
                 <div class="card-subtitle">
                   <span class="warehouse-name-text">{{ translateDictLabel(activeBind.destWarehouseName) }}</span
                   ><span class="dot-divider">·</span>{{ sourceTypeLabel(activeBind.sourceType) }}
@@ -57,7 +57,7 @@
               </el-icon>
             </div>
             <div>
-              <span>{{ $t('pageLabels.shipmentQuantity') }}</span><strong>{{ activeBind.qty ?? 0 }}</strong>
+              <span>{{ $t('common.label.shipmentQuantity') }}</span><strong>{{ activeBind.qty ?? 0 }}</strong>
             </div>
           </div>
           <div class="stat-item">
@@ -67,7 +67,7 @@
               </el-icon>
             </div>
             <div>
-              <span>{{ $t('pageLabels.boundPallets') }}</span><strong>{{ activeBind.palletCount || 0 }}<small> {{ $t('pageLabels.pallets') }}</small></strong>
+              <span>{{ $t('wms.palletOutboundBind.boundPallets') }}</span><strong>{{ activeBind.palletCount || 0 }}<small> {{ $t('wms.palletOutboundBind.pallets') }}</small></strong>
             </div>
           </div>
           <div class="stat-item">
@@ -77,7 +77,7 @@
               </el-icon>
             </div>
             <div>
-              <span>{{ $t('pageLabels.boundSns') }}</span><strong>{{ activeBind.snCount || 0 }}<small> {{ $t('pages.items') }}</small></strong>
+              <span>{{ $t('wms.palletOutboundBind.boundSns') }}</span><strong>{{ activeBind.snCount || 0 }}<small> {{ $t('common.label.items') }}</small></strong>
             </div>
           </div>
           <div class="stat-item shipping-no">
@@ -87,7 +87,7 @@
               </el-icon>
             </div>
             <div>
-              <span>{{ $t('pageLabels.systemShipmentNo') }}</span><strong>{{ activeBind.shippingNo }}</strong>
+              <span>{{ $t('wms.palletOutboundBind.systemShipmentNo') }}</span><strong>{{ activeBind.shippingNo }}</strong>
             </div>
           </div>
         </div>
@@ -98,9 +98,9 @@
               <el-icon>
                 <Aim />
               </el-icon>
-              <span>{{ $t('pageLabels.scanPallet') }}</span>
+              <span>{{ $t('wms.palletOutboundBind.scanPallet') }}</span>
             </div>
-            <div class="scan-tip">{{ $t('pageLabels.submitScansAutomaticallyWithEnterOrTab') }}</div>
+            <div class="scan-tip">{{ $t('wms.palletOutboundBind.submitScansAutomaticallyWithEnterOrTab') }}</div>
           </div>
           <div class="scan-row">
             <el-input ref="palletInputRef" v-model="palletNo" size="large" clearable :disabled="!editable" :placeholder="scanPlaceholder" @keydown="handlePalletScanKeydown">
@@ -110,8 +110,8 @@
                 </el-icon>
               </template>
             </el-input>
-            <el-button type="primary" size="large" icon="Link" :disabled="!editable" :loading="binding" @click="handleBindPallet">{{ $t('pageLabels.bindPallet') }}</el-button>
-            <el-button type="success" size="large" icon="CircleCheck" :disabled="!editable || !activeBind.palletCount" @click="handleConfirm">{{ $t('pageLabels.confirmBinding') }}</el-button>
+            <el-button type="primary" size="large" icon="Link" :disabled="!editable" :loading="binding" @click="handleBindPallet">{{ $t('common.label.bindPallet') }}</el-button>
+            <el-button type="success" size="large" icon="CircleCheck" :disabled="!editable || !activeBind.palletCount" @click="handleConfirm">{{ $t('wms.palletOutboundBind.confirmBinding') }}</el-button>
           </div>
         </div>
 
@@ -128,18 +128,18 @@
             <el-icon>
               <List />
             </el-icon>
-            <span>{{ $t('pageLabels.boundPalletDetails') }}</span>
+            <span>{{ $t('wms.palletOutboundBind.boundPalletDetails') }}</span>
           </div>
         </div>
-        <el-table class="detail-table" :data="activeBind.detailList || []" border stripe row-key="id" :empty-text="$t('pageLabels.scanThePalletNumberToBind')" highlight-current-row :row-class-name="detailRowClassName" @row-click="selectPreviewDetail">
-          <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="80" align="center" />
-          <el-table-column prop="palletNo" :label="$t('fields.palletNumberAlt')" min-width="190" />
-          <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="130" />
-          <el-table-column prop="materialDesc" :label="$t('fields.materialDescription')" min-width="180" show-overflow-tooltip />
-          <el-table-column :label="$t('common.operations')" width="150" align="center" fixed="right">
+        <el-table class="detail-table" :data="activeBind.detailList || []" border stripe row-key="id" :empty-text="$t('wms.palletOutboundBind.scanThePalletNumberToBind')" highlight-current-row :row-class-name="detailRowClassName" @row-click="selectPreviewDetail">
+          <el-table-column prop="sequence" :label="$t('common.fields.sequenceNumber')" width="80" align="center" />
+          <el-table-column prop="palletNo" :label="$t('common.fields.palletNumberAlt')" min-width="190" />
+          <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="130" />
+          <el-table-column prop="materialDesc" :label="$t('common.fields.materialDescription')" min-width="180" show-overflow-tooltip />
+          <el-table-column :label="$t('common.label.operations')" width="150" align="center" fixed="right">
             <template #default="scope">
-              <el-button link type="primary" :disabled="!isPrintAllowed || !scope.row.palletNo" @click.stop="printSingleLabel(scope.row)">{{ $t('fields.print') }}</el-button>
-              <el-button link type="danger" :disabled="!canUnbindPallet" @click.stop="handleRemovePallet(scope.row.palletNo)">{{ $t('pageLabels.unbind') }}</el-button>
+              <el-button link type="primary" :disabled="!isPrintAllowed || !scope.row.palletNo" @click.stop="printSingleLabel(scope.row)">{{ $t('common.fields.print') }}</el-button>
+              <el-button link type="danger" :disabled="!canUnbindPallet" @click.stop="handleRemovePallet(scope.row.palletNo)">{{ $t('common.label.unbind') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -155,7 +155,7 @@
                 </el-icon>
               </div>
               <div>
-                <div class="card-title">{{ $t('pageLabels.labelPreview') }}</div>
+                <div class="card-title">{{ $t('wms.common.labelPreview') }}</div>
                 <div class="card-subtitle">
                   97 × 84 mm
                   <span v-if="previewDetail">（{{ previewIndexText }}）</span>
@@ -163,8 +163,8 @@
               </div>
             </div>
             <div class="preview-actions">
-              <el-button icon="Printer" :disabled="!canPrintSingle" @click="printPreviewLabel">{{ $t('pageLabels.printCurrent') }}</el-button>
-              <el-button type="primary" icon="Printer" :disabled="!canPrintAll" @click="printAllLabels">{{ $t('pageLabels.printAll') }}</el-button>
+              <el-button icon="Printer" :disabled="!canPrintSingle" @click="printPreviewLabel">{{ $t('wms.palletOutboundBind.printCurrent') }}</el-button>
+              <el-button type="primary" icon="Printer" :disabled="!canPrintAll" @click="printAllLabels">{{ $t('wms.palletOutboundBind.printAll') }}</el-button>
             </div>
           </div>
         </template>
@@ -175,7 +175,7 @@
             <img :src="miLogo" class="mi-logo" alt="MI" />
             <canvas ref="qrCanvasRef" class="qr-code"></canvas>
             <div class="destination">
-              <div class="destination-title">{{ $t('pageLabels.destinationWarehouseLabel') }}</div>
+              <div class="destination-title">{{ $t('wms.common.destinationWarehouseLabel') }}</div>
               <div class="destination-line">
                 <div class="destination-name">{{ translateDictLabel(activeBind.destWarehouseName) }}</div>
                 <div class="label-index">{{ previewIndexText }}</div>
@@ -188,9 +188,9 @@
             <el-icon>
               <FullScreen />
             </el-icon>
-            {{ $t('pageLabels.qrCodeContent') }}
+            {{ $t('wms.palletOutboundBind.qrCodeContent') }}
           </div>
-          <div class="qr-payload-value">{{ qrPayload || '请先绑定栈板' }}</div>
+          <div class="qr-payload-value">{{ qrPayload || $t('wms.auto.pleaseBindThePallet_2d0295') }}</div>
         </div>
       </el-card>
     </div>
@@ -201,8 +201,8 @@
           <Box />
         </el-icon>
       </div>
-      <div class="empty-title">{{ $t('pageLabels.noBindingTaskOpen') }}</div>
-      <div class="empty-description">{{ $t('pageLabels.importTheSmartmiPickingListThenOpenTheTaskFromTheBindingRecordsBelow') }}</div>
+      <div class="empty-title">{{ $t('wms.palletOutboundBind.noBindingTaskOpen') }}</div>
+      <div class="empty-description">{{ $t('wms.palletOutboundBind.importTheSmartmiPickingListThenOpenTheTaskFromTheBindingRecordsBelow') }}</div>
     </div>
 
     <el-card shadow="never" class="history-card">
@@ -215,8 +215,8 @@
               </el-icon>
             </div>
             <div>
-              <div class="card-title">{{ $t('pageLabels.searchBindingHistory') }}</div>
-              <div class="card-subtitle">{{ $t('pageLabels.expandAPastShipmentToViewAndUpdateItsPalletDetails') }}</div>
+              <div class="card-title">{{ $t('wms.palletOutboundBind.searchBindingHistory') }}</div>
+              <div class="card-subtitle">{{ $t('wms.palletOutboundBind.expandAPastShipmentToViewAndUpdateItsPalletDetails') }}</div>
             </div>
           </div>
         </div>
@@ -224,32 +224,32 @@
 
       <div class="history-filter-panel">
         <el-form :model="historyQueryParams" :inline="true" class="history-query-form" label-width="auto" @submit.prevent>
-          <el-form-item :label="$t('pageLabels.shipmentNumber')">
-            <el-input v-model="historyQueryParams.shippingNo" clearable :placeholder="$t('pageLabels.shipmentOrSmartmiDeliveryNumber')" style="width: 230px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('wms.palletOutboundBind.shipmentNumber')">
+            <el-input v-model="historyQueryParams.shippingNo" clearable :placeholder="$t('wms.palletOutboundBind.shipmentOrSmartmiDeliveryNumber')" style="width: 230px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item :label="$t('pageLabels.customerMaterialCode')">
-            <el-input v-model="historyQueryParams.customerItemCode" clearable :placeholder="$t('common.enter', { field: $t('pageLabels.customerMaterialCode') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('wms.palletOutboundBind.customerMaterialCode')">
+            <el-input v-model="historyQueryParams.customerItemCode" clearable :placeholder="$t('common.message.enter', { field: $t('wms.palletOutboundBind.customerMaterialCode') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item :label="$t('pageLabels.productId')">
-            <el-input v-model="historyQueryParams.productId" clearable :placeholder="$t('common.enter', { field: $t('pageLabels.productId') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('wms.palletOutboundBind.productId')">
+            <el-input v-model="historyQueryParams.productId" clearable :placeholder="$t('common.message.enter', { field: $t('wms.palletOutboundBind.productId') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item :label="$t('entity.purchaseOrder')">
-            <el-input v-model="historyQueryParams.purchaseOrderNo" clearable :placeholder="$t('common.enter', { field: $t('entity.purchaseOrder') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('common.entity.purchaseOrder')">
+            <el-input v-model="historyQueryParams.purchaseOrderNo" clearable :placeholder="$t('common.message.enter', { field: $t('common.entity.purchaseOrder') })" style="width: 180px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.palletNumberAlt')">
-            <el-input v-model="historyQueryParams.palletNo" clearable :placeholder="$t('pageLabels.enterThePalletNumber')" style="width: 230px" @keyup.enter="handleHistoryQuery" />
+          <el-form-item :label="$t('common.fields.palletNumberAlt')">
+            <el-input v-model="historyQueryParams.palletNo" clearable :placeholder="$t('wms.palletOutboundBind.enterThePalletNumber')" style="width: 230px" @keyup.enter="handleHistoryQuery" />
           </el-form-item>
-          <el-form-item :label="$t('pageLabels.destinationWarehouse')">
-            <DestWarehouseSelectDialog v-model:warehouse-code="historyQueryParams.destWarehouseCode" v-model:warehouse-name="historyWarehousePickerName" :warehouse-options="warehouseOptions" :placeholder="$t('feedback.selectDestinationWarehouse')" clearable field-width="340px" />
+          <el-form-item :label="$t('wms.palletOutboundBind.destinationWarehouse')">
+            <DestWarehouseSelectDialog v-model:warehouse-code="historyQueryParams.destWarehouseCode" v-model:warehouse-name="historyWarehousePickerName" :warehouse-options="warehouseOptions" :placeholder="$t('wms.common.selectDestinationWarehouse')" clearable field-width="340px" />
           </el-form-item>
-          <el-form-item :label="$t('common.status')">
-            <el-select v-model="historyQueryParams.status" clearable :placeholder="$t('fields.all')" style="width: 110px">
+          <el-form-item :label="$t('common.label.status')">
+            <el-select v-model="historyQueryParams.status" clearable :placeholder="$t('common.fields.all')" style="width: 110px">
               <el-option v-for="item in bindStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="historyLoading" @click="handleHistoryQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetHistoryQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" :loading="historyLoading" @click="handleHistoryQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetHistoryQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -258,44 +258,44 @@
         <el-table-column type="expand">
           <template #default="{ row }">
             <div class="history-expand-panel">
-              <el-table :data="row.detailList || []" border size="small" :empty-text="$t('pageLabels.noPalletDetails')">
-                <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="70" align="center" />
-                <el-table-column prop="palletNo" :label="$t('fields.palletNumberAlt')" min-width="200" align="center" />
-                <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="160" align="center" />
-                <el-table-column prop="materialDesc" :label="$t('fields.materialDescription')" min-width="180" show-overflow-tooltip />
-                <el-table-column :label="$t('common.operations')" width="90" align="center">
+              <el-table :data="row.detailList || []" border size="small" :empty-text="$t('wms.palletOutboundBind.noPalletDetails')">
+                <el-table-column prop="sequence" :label="$t('common.fields.sequenceNumber')" width="70" align="center" />
+                <el-table-column prop="palletNo" :label="$t('common.fields.palletNumberAlt')" min-width="200" align="center" />
+                <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="160" align="center" />
+                <el-table-column prop="materialDesc" :label="$t('common.fields.materialDescription')" min-width="180" show-overflow-tooltip />
+                <el-table-column :label="$t('common.label.operations')" width="90" align="center">
                   <template #default="scope">
-                    <el-button link type="danger" :disabled="!canUnbindHistoryRow(row)" @click="handleHistoryUnbind(row, scope.row.palletNo)">{{ $t('pageLabels.unbind') }}</el-button>
+                    <el-button link type="danger" :disabled="!canUnbindHistoryRow(row)" @click="handleHistoryUnbind(row, scope.row.palletNo)">{{ $t('common.label.unbind') }}</el-button>
                   </template>
                 </el-table-column>
               </el-table>
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="shippingNo" :label="$t('pageLabels.shipmentNumber')" min-width="160" show-overflow-tooltip />
-        <el-table-column :label="$t('common.status')" width="90" align="center">
+        <el-table-column prop="shippingNo" :label="$t('wms.palletOutboundBind.shipmentNumber')" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.status')" width="90" align="center">
           <template #default="scope">
             <el-tag :type="getStatusMeta(scope.row.status).type">{{ getStatusMeta(scope.row.status).label }}</el-tag>
           </template>
         </el-table-column>
         <!--        <el-table-column prop="planNo" label="计划号" min-width="120" show-overflow-tooltip />-->
-        <el-table-column prop="customerItemCode" :label="$t('pageLabels.customerMaterialCode')" min-width="120" show-overflow-tooltip />
-        <el-table-column prop="productId" :label="$t('pageLabels.productId')" min-width="80" show-overflow-tooltip />
-        <el-table-column prop="purchaseOrderNo" :label="$t('entity.purchaseOrder')" min-width="110" show-overflow-tooltip />
-        <el-table-column prop="qty" :label="$t('pageLabels.shipmentQuantity')" width="80" align="center" />
-        <el-table-column prop="snCount" :label="$t('pageLabels.boundQuantity')" width="80" align="center" />
-        <el-table-column prop="destWarehouseName" :label="$t('pageLabels.receivingWarehouse')" min-width="160" show-overflow-tooltip>
+        <el-table-column prop="customerItemCode" :label="$t('wms.palletOutboundBind.customerMaterialCode')" min-width="120" show-overflow-tooltip />
+        <el-table-column prop="productId" :label="$t('wms.palletOutboundBind.productId')" min-width="80" show-overflow-tooltip />
+        <el-table-column prop="purchaseOrderNo" :label="$t('common.entity.purchaseOrder')" min-width="110" show-overflow-tooltip />
+        <el-table-column prop="qty" :label="$t('common.label.shipmentQuantity')" width="80" align="center" />
+        <el-table-column prop="snCount" :label="$t('wms.palletOutboundBind.boundQuantity')" width="80" align="center" />
+        <el-table-column prop="destWarehouseName" :label="$t('wms.palletOutboundBind.receivingWarehouse')" min-width="160" show-overflow-tooltip>
           <template #default="{ row }">{{ translateDictLabel(row.destWarehouseName) }}</template>
         </el-table-column>
-        <el-table-column prop="receiveProvince" :label="$t('pageLabels.destinationProvince')" width="90" show-overflow-tooltip />
+        <el-table-column prop="receiveProvince" :label="$t('wms.palletOutboundBind.destinationProvince')" width="90" show-overflow-tooltip />
         <!--        <el-table-column prop="receiveCity" label="收货市" width="100" show-overflow-tooltip />-->
         <!--        <el-table-column prop="palletCount" label="栈板数" width="80" align="center" />-->
         <!--       <el-table-column label="确认时间" prop="confirmTime" width="170" align="center" />
        <el-table-column label="创建时间" prop="createTime" width="170" align="center" />
                <el-table-column label="创建人" prop="createByName" width="100" align="center" />-->
-        <el-table-column :label="$t('common.operations')" width="150" align="center" fixed="right">
+        <el-table-column :label="$t('common.label.operations')" width="150" align="center" fixed="right">
           <template #default="scope">
-            <el-button link type="primary" @click="openBind(scope.row.id)">{{ $t('pageLabels.bind') }}</el-button>
+            <el-button link type="primary" @click="openBind(scope.row.id)">{{ $t('wms.palletOutboundBind.bind') }}</el-button>
             <!--            <el-button v-if="canUnbindHistoryRow(scope.row)" link type="primary" @click="openDestWarehouseDialog(scope.row)">修改</el-button>-->
           </template>
         </el-table-column>
@@ -304,33 +304,33 @@
       <pagination v-show="historyTotal > 0" v-model:page="historyQueryParams.pageNum" v-model:limit="historyQueryParams.pageSize" :total="historyTotal" @pagination="loadHistory" />
     </el-card>
 
-    <el-dialog v-model="confirmDialogVisible" :title="$t('pageLabels.confirmShipmentBinding')" width="520px" destroy-on-close @closed="resetConfirmForm">
-      <el-alert type="info" show-icon :closable="false" class="confirm-dialog-tip" :title="$t('pageLabels.checkTheDestinationAndPalletCountYouCanEditTheDestinationBeforeConfirming')" />
+    <el-dialog v-model="confirmDialogVisible" :title="$t('wms.palletOutboundBind.confirmShipmentBinding')" width="520px" destroy-on-close @closed="resetConfirmForm">
+      <el-alert type="info" show-icon :closable="false" class="confirm-dialog-tip" :title="$t('wms.palletOutboundBind.checkTheDestinationAndPalletCountYouCanEditTheDestinationBeforeConfirming')" />
       <div class="confirm-dialog-meta">
-        <div>出货号：{{ confirmForm.shippingNo }}</div>
-        <div>已绑定栈板：{{ confirmForm.palletCount }} 托 · SN {{ confirmForm.snCount }}</div>
+        <div>{{ $t('wms.auto.shipmentNumber_ecc749') }}{{ confirmForm.shippingNo }}</div>
+        <div>{{ $t('wms.auto.boundPallets_dcf1b7') }}{{ confirmForm.palletCount }} {{ $t('wms.auto.palletSn_aa24cd') }} {{ confirmForm.snCount }}</div>
       </div>
       <el-form label-width="88px">
-        <el-form-item :label="$t('pageLabels.destinationWarehouse')" required>
+        <el-form-item :label="$t('wms.palletOutboundBind.destinationWarehouse')" required>
           <DestWarehouseSelectDialog v-model:warehouse-code="confirmForm.destWarehouseCode" v-model:warehouse-name="confirmForm.destWarehouseName" :warehouse-options="warehouseOptions" field-width="100%" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="confirmDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="confirmSaving" @click="submitConfirm">{{ $t('pageLabels.confirmSubmission') }}</el-button>
+        <el-button @click="confirmDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :loading="confirmSaving" @click="submitConfirm">{{ $t('wms.palletOutboundBind.confirmSubmission') }}</el-button>
       </template>
     </el-dialog>
 
-    <el-dialog v-model="destWarehouseDialogVisible" :title="$t('pageLabels.changeDestinationWarehouse')" width="480px" destroy-on-close @closed="resetDestWarehouseForm">
-      <div v-if="destWarehouseForm.shippingNo" class="dest-dialog-shipping-no">出货号：{{ destWarehouseForm.shippingNo }}</div>
+    <el-dialog v-model="destWarehouseDialogVisible" :title="$t('wms.palletOutboundBind.changeDestinationWarehouse')" width="480px" destroy-on-close @closed="resetDestWarehouseForm">
+      <div v-if="destWarehouseForm.shippingNo" class="dest-dialog-shipping-no">{{ $t('wms.auto.shipmentNumber_ecc749') }}{{ destWarehouseForm.shippingNo }}</div>
       <el-form label-width="88px">
-        <el-form-item :label="$t('pageLabels.destinationWarehouse')" required>
+        <el-form-item :label="$t('wms.palletOutboundBind.destinationWarehouse')" required>
           <DestWarehouseSelectDialog v-model:warehouse-code="destWarehouseForm.destWarehouseCode" v-model:warehouse-name="destWarehouseForm.destWarehouseName" :warehouse-options="warehouseOptions" field-width="100%" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="destWarehouseDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="destWarehouseSaving" @click="submitDestWarehouse">{{ $t('common.save') }}</el-button>
+        <el-button @click="destWarehouseDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :loading="destWarehouseSaving" @click="submitDestWarehouse">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
 
@@ -339,22 +339,22 @@
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">{{ $t('pages.dropAFileHereOr') }}<em>{{ $t('pages.clickToUpload') }}</em></div>
+        <div class="el-upload__text">{{ $t('common.label.dropAFileHereOr') }}<em>{{ $t('common.label.clickToUpload') }}</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
             <div class="el-upload__tip">
               <el-checkbox v-model="upload.updateSupport" />
-              {{ $t('pageLabels.updateExistingShipments') }}
+              {{ $t('wms.palletOutboundBind.updateExistingShipments') }}
             </div>
-            <span>{{ $t('pageLabels.onlyXlsAndXlsxFilesAreSupportedLabel') }}</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-link>
+            <span>{{ $t('wms.palletOutboundBind.onlyXlsAndXlsxFilesAreSupportedLabel') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('common.label.downloadTemplate') }}</el-link>
           </div>
         </template>
       </el-upload>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="upload.open = false">{{ $t('common.cancel') }}</el-button>
-          <el-button type="primary" @click="submitFileForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="upload.open = false">{{ $t('common.action.cancel') }}</el-button>
+          <el-button type="primary" @click="submitFileForm">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -384,10 +384,10 @@ const STATUS_CONFIRMED = 2;
 const LABEL_WIDTH_MM = 97;
 const LABEL_HEIGHT_MM = 84;
 const bindStatusOptions = [
-  { label: '草稿', value: 0 },
-  { label: '绑定中', value: 1 },
-  { label: '已确认', value: 2 },
-  { label: '已取消', value: 3 }
+  { label: translateMessage('wms.auto.draft_0f4368'), value: 0 },
+  { label: translateMessage('wms.auto.binding_87d39f'), value: 1 },
+  { label: translateMessage('home.confirmedTag'), value: 2 },
+  { label: translateMessage('common.message.cancelled'), value: 3 }
 ];
 const DICT_TYPE = 'wms_mi_shipping_destination_warehouse';
 
@@ -442,12 +442,12 @@ const scanPlaceholder = computed(() => (activeBind.value?.sourceType === PALLET_
 
 const getStatusMeta = (status: number) => {
   const map: Record<number, { label: string; type: 'info' | 'primary' | 'success' | 'danger' }> = {
-    0: { label: '草稿', type: 'info' },
-    1: { label: '绑定中', type: 'primary' },
-    2: { label: '已确认', type: 'success' },
-    3: { label: '已取消', type: 'danger' }
+    0: { label: translateMessage('wms.auto.draft_0f4368'), type: 'info' },
+    1: { label: translateMessage('wms.auto.binding_87d39f'), type: 'primary' },
+    2: { label: translateMessage('home.confirmedTag'), type: 'success' },
+    3: { label: translateMessage('common.message.cancelled'), type: 'danger' }
   };
-  return map[status] || { label: '未知', type: 'info' as const };
+  return map[status] || { label: translateMessage('wms.auto.unknown_d9c32a'), type: 'info' as const };
 };
 
 const statusMeta = computed(() => getStatusMeta(activeBind.value?.status ?? 0));
@@ -577,7 +577,7 @@ const openDestWarehouseDialog = (row: PalletOutboundBindVO) => {
 
 const submitDestWarehouse = async () => {
   if (!destWarehouseForm.id || !destWarehouseForm.destWarehouseCode || !destWarehouseForm.destWarehouseName) {
-    ElMessage.warning(translateMessage('feedback.selectDestinationWarehouse'));
+    ElMessage.warning(translateMessage('wms.common.selectDestinationWarehouse'));
     return;
   }
   destWarehouseSaving.value = true;
@@ -589,7 +589,7 @@ const submitDestWarehouse = async () => {
     }
     syncHistoryRowAndDetails(vo);
     destWarehouseDialogVisible.value = false;
-    ElMessage.success(translateMessage('feedback.destinationWarehouseUpdated'));
+    ElMessage.success(translateMessage('wms.palletOutboundBind.destinationWarehouseUpdated'));
     await loadHistory();
   } finally {
     destWarehouseSaving.value = false;
@@ -673,7 +673,7 @@ const handleFileSuccess = async (response: any, file: UploadFile) => {
   upload.open = false;
   upload.isUploading = false;
   uploadRef.value?.handleRemove(file);
-  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + '</div>', '导入结果', {
+  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + '</div>', translateMessage('common.label.importResult'), {
     dangerouslyUseHTMLString: true
   });
   await Promise.all([loadWarehouseOptions(), loadHistory()]);
@@ -691,7 +691,7 @@ const syncHistoryRowAndDetails = (vo: PalletOutboundBindVO) => {
 };
 
 const doRemovePallet = async (bindId: string | number, palletNoValue: string) => {
-  await ElMessageBox.confirm(`确认解绑栈板 ${palletNoValue}？`, '解绑栈板', { type: 'warning' });
+  await ElMessageBox.confirm(`${translateMessage('wms.auto.confirmUnbindingOfPallet_9aecae')} ${palletNoValue}？`, translateMessage('mes.pallet.unlinkPallet'), { type: 'warning' });
   const res = await removeOutboundPallet(bindId, palletNoValue);
   return res.data;
 };
@@ -707,7 +707,7 @@ const handleHistoryUnbind = async (row: PalletOutboundBindVO, palletNoValue: str
       printAlertMessage.value = '已解绑栈板，请重新确认后再打印标签。';
     }
   }
-  ElMessage.success(translateMessage('feedback.palletUnlinked'));
+  ElMessage.success(translateMessage('wms.palletOutboundBind.palletUnlinked'));
   await loadHistory();
 };
 
@@ -748,7 +748,7 @@ const handleRemovePallet = async (value: string) => {
   if (!isPrintAllowed.value) {
     printAlertMessage.value = '已解绑栈板，请重新确认后再打印标签。';
   }
-  ElMessage.success(translateMessage('feedback.palletUnlinked'));
+  ElMessage.success(translateMessage('wms.palletOutboundBind.palletUnlinked'));
   await loadHistory();
 };
 
@@ -774,7 +774,7 @@ const handleConfirm = () => {
 
 const submitConfirm = async () => {
   if (!confirmForm.id || !confirmForm.destWarehouseCode || !confirmForm.destWarehouseName) {
-    ElMessage.warning(translateMessage('feedback.selectDestinationWarehouse'));
+    ElMessage.warning(translateMessage('wms.common.selectDestinationWarehouse'));
     return;
   }
   confirmSaving.value = true;
@@ -784,7 +784,7 @@ const submitConfirm = async () => {
     syncHistoryRowAndDetails(res.data);
     printAlertMessage.value = '';
     confirmDialogVisible.value = false;
-    ElMessage.success(translateMessage('feedback.shipmentBindingConfirmed'));
+    ElMessage.success(translateMessage('wms.palletOutboundBind.shipmentBindingConfirmed'));
     await loadHistory();
   } finally {
     confirmSaving.value = false;
@@ -841,7 +841,7 @@ const openPrintWindow = async (items: LabelPrintItem[]) => {
   }
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    ElMessage.error(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
+    ElMessage.error(translateMessage('wms.common.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
   try {
@@ -873,7 +873,7 @@ const openPrintWindow = async (items: LabelPrintItem[]) => {
     printWindow.document.close();
   } catch {
     printWindow.close();
-    ElMessage.error(translateMessage('feedback.qrCodeGenerationFailed'));
+    ElMessage.error(translateMessage('wms.palletOutboundBind.qrCodeGenerationFailed'));
   }
 };
 

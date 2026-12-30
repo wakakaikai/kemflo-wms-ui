@@ -4,12 +4,12 @@
       <!-- 物料信息 -->
       <div class="material-info">
         <el-descriptions :column="4" border size="small">
-          <el-descriptions-item :label="$t('fields.materialCode')">{{ materialCode }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('fields.materialDescription')">{{ materialDesc || '-' }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('fields.requiredQuantity')">
+          <el-descriptions-item :label="$t('common.fields.materialCode')">{{ materialCode }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('common.fields.materialDescription')">{{ materialDesc || '-' }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('common.fields.requiredQuantity')">
             <span class="demand-qty">{{ formatQty(issueQty) }} {{ unit }}</span>
           </el-descriptions-item>
-          <el-descriptions-item label="可用合计">
+          <el-descriptions-item :label="$t('wms.auto.totalAvailable_e64445')">
             <span class="total-qty">{{ formatQty(totalAvailable) }} {{ unit }}</span>
           </el-descriptions-item>
         </el-descriptions>
@@ -21,53 +21,53 @@
 
       <!-- 工具栏 -->
       <div class="toolbar">
-        <span class="toolbar-title">{{ $t('pages.stockDetails') }}</span>
+        <span class="toolbar-title">{{ $t('wms.common.stockDetails') }}</span>
         <div class="toolbar-actions">
-          <el-button size="small" :loading="loading" @click="loadData">{{ $t('common.refresh') }}</el-button>
-          <el-tag type="info" size="small">明细 {{ inventoryRows.length }} {{ $t('pages.records') }}</el-tag>
-          <el-tag v-if="selectedCount" type="primary" size="small">{{ $t('pages.selected') }} {{ selectedCount }} 项</el-tag>
-          <el-tag type="success" size="small">已分配 {{ formatQty(totalPicked) }} / {{ formatQty(issueQty) }} {{ unit }}</el-tag>
+          <el-button size="small" :loading="loading" @click="loadData">{{ $t('common.action.refresh') }}</el-button>
+          <el-tag type="info" size="small">{{ $t('wms.auto.details_a4d2f7') }} {{ inventoryRows.length }} {{ $t('common.label.records') }}</el-tag>
+          <el-tag v-if="selectedCount" type="primary" size="small">{{ $t('common.label.selected') }} {{ selectedCount }} {{ $t('wms.common.items') }}</el-tag>
+          <el-tag type="success" size="small">{{ $t('wms.common.allocated') }} {{ formatQty(totalPicked) }} / {{ formatQty(issueQty) }} {{ unit }}</el-tag>
         </div>
       </div>
 
       <!-- 库存表格 -->
       <el-table ref="tableRef" :data="inventoryRows" row-key="rowKey" border stripe size="small" max-height="420" @selection-change="onSelectionChange">
         <el-table-column type="selection" width="46" :selectable="isRowSelectable" />
-        <el-table-column v-if="showWarehouseLocation" prop="warehouseCode" :label="$t('fields.warehouse')" min-width="100" show-overflow-tooltip />
-        <el-table-column v-if="showWarehouseLocation" prop="locationCode" :label="$t('fields.location')" min-width="120" show-overflow-tooltip />
-        <el-table-column prop="batchCode" :label="$t('fields.batchNumber')" min-width="110" show-overflow-tooltip>
+        <el-table-column v-if="showWarehouseLocation" prop="warehouseCode" :label="$t('common.fields.warehouse')" min-width="100" show-overflow-tooltip />
+        <el-table-column v-if="showWarehouseLocation" prop="locationCode" :label="$t('common.fields.location')" min-width="120" show-overflow-tooltip />
+        <el-table-column prop="batchCode" :label="$t('common.fields.batchNumber')" min-width="110" show-overflow-tooltip>
           <template #default="{ row }">{{ row.batchCode || '-' }}</template>
         </el-table-column>
-        <el-table-column v-if="props.autoRecommendFifo" prop="receivedDate" :label="$t('fields.receiptDate')" min-width="155" show-overflow-tooltip>
+        <el-table-column v-if="props.autoRecommendFifo" prop="receivedDate" :label="$t('common.fields.receiptDate')" min-width="155" show-overflow-tooltip>
           <template #default="{ row }">{{ row.receivedDate || '-' }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.unrestrictedQuantity')" min-width="110" align="right">
+        <el-table-column :label="$t('common.fields.unrestrictedQuantity')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(row.availableQuantity) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.inspectionQuantity')" min-width="110" align="right">
+        <el-table-column :label="$t('common.fields.inspectionQuantity')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(row.inspectionQty) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.blockedQuantity')" min-width="110" align="right">
+        <el-table-column :label="$t('common.fields.blockedQuantity')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(row.blockedQty) }}</template>
         </el-table-column>
-        <el-table-column label="可用数量" min-width="110" align="right">
+        <el-table-column :label="$t('wms.common.availableQuantity')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(row.usableQuantity) }}</template>
         </el-table-column>
-        <el-table-column label="本次数量" min-width="150" align="right">
+        <el-table-column :label="$t('wms.auto.quantityForThisTime_0fc3ef')" min-width="150" align="right">
           <template #default="{ row }">
             <el-input-number v-if="isRowSelected(row)" :model-value="row.pickQty" :min="0" :max="getPickQtyMax(row)" :precision="3" :step="1" controls-position="right" size="small" class="pick-qty-input" :disabled="!isRowSelected(row)" @click.stop @change="(val: number | undefined) => onPickQtyChange(row, val)" />
             <span v-else class="text-muted">-</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.specialStock')" min-width="90" align="center">
+        <el-table-column :label="$t('common.fields.specialStock')" min-width="90" align="center">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="!generalOnly" prop="businessCode" :label="$t('fields.businessPartner')" min-width="120">
+        <el-table-column v-if="!generalOnly" prop="businessCode" :label="$t('common.fields.businessPartner')" min-width="120">
           <template #default="{ row }">{{ row.businessCode || '-' }}</template>
         </el-table-column>
-        <el-table-column v-if="!generalOnly" prop="businessName" :label="$t('fields.businessPartnerName')" min-width="150">
+        <el-table-column v-if="!generalOnly" prop="businessName" :label="$t('common.fields.businessPartnerName')" min-width="150">
           <template #default="{ row }">{{ row.businessName || '-' }}</template>
         </el-table-column>
       </el-table>
@@ -76,11 +76,11 @@
     <template #footer>
       <div class="dialog-footer">
         <span class="selection-summary">
-          {{ $t('pages.selected') }} {{ selectedCount }} 项，已分配 {{ formatQty(totalPicked) }} / 需求 {{ formatQty(issueQty) }} {{ unit }}
-          <span v-if="shortageQty > 0" class="shortage-hint">（缺口 {{ formatQty(shortageQty) }} {{ unit }}）</span>
+          {{ $t('common.label.selected') }} {{ selectedCount }} {{ $t('wms.auto.itemsAllocated_860f2f') }} {{ formatQty(totalPicked) }} {{ $t('wms.auto.demand_5f6c84') }} {{ formatQty(issueQty) }} {{ unit }}
+          <span v-if="shortageQty > 0" class="shortage-hint">{{ $t('wms.auto.shortfall_86ac97') }} {{ formatQty(shortageQty) }} {{ unit }}）</span>
         </span>
-        <el-button @click="handleClose">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :disabled="!canConfirm" @click="handleConfirm">确认选择</el-button>
+        <el-button @click="handleClose">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :disabled="!canConfirm" @click="handleConfirm">{{ $t('wms.common.confirmSelection') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -369,12 +369,12 @@ const loadData = async () => {
   if (!props.materialCode) return;
   const specialInventoryFlag = resolveQuerySpecialInventoryFlag();
   if (!specialInventoryFlag) {
-    ElMessage.warning(translateMessage('feedback.cannotQueryStockWithoutAStockTypeFrom'));
+    ElMessage.warning(translateMessage('wms.inventoryDetail.cannotQueryStockWithoutAStockTypeFrom'));
     inventoryRows.value = [];
     return;
   }
   if (['O', 'K', 'W'].includes(specialInventoryFlag.toUpperCase()) && !String(props.businessCode || '').trim()) {
-    ElMessage.warning(`特殊库存 ${specialInventoryFlag} 必须指定业务伙伴`);
+    ElMessage.warning(`${translateMessage('common.fields.specialStock')} ${specialInventoryFlag} ${translateMessage('wms.auto.businessPartnerMustBe_bc8c06')}`);
     inventoryRows.value = [];
     return;
   }
@@ -429,7 +429,7 @@ const loadData = async () => {
       .sort(props.autoRecommendFifo ? compareByReceivedDate : () => 0);
     await applyFifoRecommendation();
   } catch (error) {
-    ElMessage.error(translateMessage('feedback.stockQueryFailed'));
+    ElMessage.error(translateMessage('wms.common.stockQueryFailed'));
     inventoryRows.value = [];
   } finally {
     loading.value = false;
@@ -455,11 +455,11 @@ watch(visible, (val) => {
 const handleConfirm = () => {
   const picked = selectedRows.value.map((r) => ({ ...r }));
   if (!picked.length) {
-    ElMessage.warning(translateMessage('feedback.selectAtLeastOneStockLineAndEnter'));
+    ElMessage.warning(translateMessage('wms.inventoryDetail.selectAtLeastOneStockLineAndEnter'));
     return;
   }
   if (hasDemandCap.value && totalPicked.value > demandQty.value) {
-    ElMessage.warning(translateMessage('feedback.totalIssueExceedsPendingOrRequiredQuantity'));
+    ElMessage.warning(translateMessage('wms.inventoryDetail.totalIssueExceedsPendingOrRequiredQuantity'));
     return;
   }
   emit('confirm', { locations: picked });

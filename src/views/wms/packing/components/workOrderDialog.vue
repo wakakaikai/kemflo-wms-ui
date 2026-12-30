@@ -5,17 +5,17 @@
       <el-card>
         <template #header>
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
-            <el-form-item :label="$t('fields.productItemNumber')" prop="item">
-              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.productItemNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.productItemNumber')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.productItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </template>
@@ -28,10 +28,10 @@
               </el-radio>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('fields.workOrderNumber')" align="center" width="130" prop="workOrderNo" />
-          <el-table-column :label="$t('fields.productItemNumber')" align="center" width="150" prop="item" />
-          <el-table-column :label="$t('fields.productDescription')" align="left" prop="itemDesc" />
-          <el-table-column :label="$t('fields.plannedQuantity')" align="center" width="130" prop="plannedQty" />
+          <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" width="130" prop="workOrderNo" />
+          <el-table-column :label="$t('common.fields.productItemNumber')" align="center" width="150" prop="item" />
+          <el-table-column :label="$t('common.fields.productDescription')" align="left" prop="itemDesc" />
+          <el-table-column :label="$t('common.fields.plannedQuantity')" align="center" width="130" prop="plannedQty" />
 <!--          <el-table-column label="已交货数量" align="center" width="130" prop="deliveredQty" />-->
           <!--          <el-table-column label="已打包数量" align="center" width="130" prop="waitStockQty" />-->
         </el-table>
@@ -39,28 +39,28 @@
         <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getWorkOrderList" />
       </el-card>
       <template #footer>
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" :disabled="!selectedWorkOrder" @click="confirmWorkOrder">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" :disabled="!selectedWorkOrder" @click="confirmWorkOrder">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
 
     <!-- 工单打包选择对话框 -->
-    <el-dialog v-model="inboundDialogVisible" :title="`打包工单（工单号: ${form.workOrderNo}）`" width="70%" @opened="handlePackingQtyDialogOpen">
+    <el-dialog v-model="inboundDialogVisible" :title="`${$t('wms.auto.packingWorkOrderWork_a400c5')} ${form.workOrderNo}）`" width="70%" @opened="handlePackingQtyDialogOpen">
       <el-form ref="recordFormRef" :model="form" :rules="rules" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item :label="$t('fields.productItemNumber')">
+            <el-form-item :label="$t('common.fields.productItemNumber')">
               <el-text> {{ form.item }}</el-text>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item label="品名描述">
+            <el-form-item :label="$t('wms.auto.productNameDescription_5dae8c')">
               <el-text> {{ form.itemDesc }}</el-text>
             </el-form-item>
           </el-col>
 
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item :label="$t('fields.requiredQuantity')">
+            <el-form-item :label="$t('common.fields.requiredQuantity')">
               <el-text> {{ form.plannedQty }}</el-text>
             </el-form-item>
           </el-col>
@@ -70,28 +70,29 @@
             </el-form-item>
           </el-col>-->
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item label="工单总的包数量">
+            <el-form-item :label="$t('wms.auto.totalNumberOfPackages_6cb45d')">
               <el-text> {{ packedQty }}</el-text>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item :label="$t('fields.packingQuantity')" prop="packingQty" style="width: 100%">
-              <el-input-number ref="packingQtyRef" v-model="form.packingQty" :min="1" :precision="0" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
-              <div class="el-form-item__tip">最大可入库数量: {{ getMaxInboundQty }}</div>
+            <el-form-item :label="$t('common.fields.packingQuantity')" prop="packingQty" style="width: 100%">
+              <el-input-number ref="packingQtyRef" v-model="form.packingQty" :min="1" :precision="0" :placeholder="$t('common.message.enter', { field: $t('common.fields.quantity') })" />
+              <div class="el-form-item__tip">{{ $t('wms.auto.maximumQuantityThatCan_6fa6d0') }} {{ getMaxInboundQty }}</div>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
 
       <template #footer>
-        <el-button @click="inboundDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="submitForm">{{ $t('common.submit') }}</el-button>
+        <el-button @click="inboundDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.action.submit') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup name="WorkOrderDialog" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { validationMessage } from '@/utils/i18n';
 import { onMounted, reactive, ref } from 'vue';
 import { listWorkOrder } from '@/api/wms/workOrder';
@@ -139,13 +140,13 @@ const data = reactive<PageData<WorkOrderForm, WorkOrderQuery>>({
   },
   rules: {
     packingQty: [
-      { required: true, message: validationMessage('validation.enterWorkOrderPackingQuantity'), trigger: 'blur' },
+      { required: true, message: validationMessage('common.validation.enterWorkOrderPackingQuantity'), trigger: 'blur' },
       {
         validator: (rule, value, callback) => {
           const totalPackedInList = records.value.filter((r) => r.workOrderNo === form.value.workOrderNo).reduce((sum, record) => sum + Number(record.packingQty), 0);
           const maxInboundQty = Math.max(form.value.plannedQty - (Number(packedQty.value) + totalPackedInList), 0);
           if (value > maxInboundQty) {
-            callback(new Error(`工单打包数量不能超过${maxInboundQty}`));
+            callback(new Error(`${translateMessage('wms.auto.thePackingQuantityOf_51995e')}${maxInboundQty}`));
           } else {
             callback();
           }
@@ -157,7 +158,7 @@ const data = reactive<PageData<WorkOrderForm, WorkOrderQuery>>({
 });
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择工单'
+  title: translateMessage('wms.auto.selectWorkOrder_7a8fe2')
 });
 
 // 计算剩余数量

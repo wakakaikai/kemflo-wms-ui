@@ -1,6 +1,6 @@
 <template>
   <div class="user-info-head" @click="editCropper()">
-    <img :src="options.img" title="点击上传头像" class="img-circle img-lg" />
+    <img :src="options.img" :title="$t('system.auto.tapToUploadProfile_86d00f')" class="img-circle img-lg" />
     <el-dialog v-model="open" :title="title" width="800px" append-to-body @opened="modalOpened" @close="closeDialog">
       <el-row>
         <el-col :xs="24" :md="12" :style="{ height: '350px' }">
@@ -28,7 +28,7 @@
         <el-col :lg="2" :md="2">
           <el-upload action="#" :http-request="requestUpload" :show-file-list="false" :before-upload="beforeUpload">
             <el-button>
-              {{ $t('fields.select') }}
+              {{ $t('common.fields.select') }}
               <el-icon class="el-icon--right">
                 <Upload />
               </el-icon>
@@ -48,7 +48,7 @@
           <el-button icon="RefreshRight" @click="rotateRight()"></el-button>
         </el-col>
         <el-col :lg="{ span: 2, offset: 6 }" :md="2">
-          <el-button type="primary" @click="uploadImg()">{{ $t('common.submit') }}</el-button>
+          <el-button type="primary" @click="uploadImg()">{{ $t('common.action.submit') }}</el-button>
         </el-col>
       </el-row>
     </el-dialog>
@@ -122,7 +122,7 @@ const changeScale = (num: number) => {
 /** 上传预处理 */
 const beforeUpload = (file: UploadRawFile): any => {
   if (file.type.indexOf('image/') == -1) {
-    proxy?.$modal.msgError(translateMessage('feedback.uploadAnImageSuchAsJpgOrPng'));
+    proxy?.$modal.msgError(translateMessage('system.user.uploadAnImageSuchAsJpgOrPng'));
   } else {
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -141,7 +141,7 @@ const uploadImg = async () => {
     open.value = false;
     options.img = res.data.imgUrl;
     userStore.setAvatar(options.img);
-    proxy?.$modal.msgSuccess(translateMessage('common.updated'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.updated'));
     visible.value = false;
   });
 };

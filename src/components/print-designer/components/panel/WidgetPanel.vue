@@ -41,7 +41,7 @@ import IconVLine from './icons/IconVLine.vue';
 const { t } = useI18n();
 
 function categoryTitle(cat: WidgetCategory): string {
-  return t(`printDesigner.panel.${cat}`);
+  return t(`wms.printDesigner.panel.${cat}`);
 }
 
 function widgetLabel(w: WidgetOption): string {

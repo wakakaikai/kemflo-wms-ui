@@ -7,7 +7,7 @@
             <el-icon class="inventory-collapse-icon" :class="{ 'is-expanded': inventoryExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="inventory-header-title">{{ $t('pages.stockDetails') }}</span>
+            <span class="inventory-header-title">{{ $t('wms.common.stockDetails') }}</span>
           </div>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList" />
         </div>
@@ -15,37 +15,37 @@
 
       <div v-show="inventoryExpanded" class="inventory-card-body">
         <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="compact-form">
-          <el-form-item :label="$t('fields.materialCode')" prop="itemCodeStr">
-            <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery">
+          <el-form-item :label="$t('common.fields.materialCode')" prop="itemCodeStr">
+            <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" @keyup.enter="handleQuery">
               <template #append>
-                <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('pages.enterMultipleMaterialCodes')" />
+                <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('wms.common.enterMultipleMaterialCodes')" />
               </template>
             </HistoryInput>
           </el-form-item>
-          <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-            <HistoryInput v-model.trim="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+            <HistoryInput v-model.trim="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-            <HistoryInput v-model.trim="queryParams.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+            <HistoryInput v-model.trim="queryParams.locationCode" :config="locationCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" @keyup.enter="handleQuery" />
           </el-form-item>
           <div v-show="showAdvancedSearch">
-            <el-form-item :label="$t('fields.specialStock')" prop="specialInventoryFlag">
-              <el-select v-model="queryParams.specialInventoryFlag" :placeholder="$t('common.choose', { field: $t('fields.specialStockIndicator') })" filterable clearable>
+            <el-form-item :label="$t('common.fields.specialStock')" prop="specialInventoryFlag">
+              <el-select v-model="queryParams.specialInventoryFlag" :placeholder="$t('common.message.choose', { field: $t('common.fields.specialStockIndicator') })" filterable clearable>
                 <el-option v-for="dict in wms_inventory_special_flag" :key="dict.value" :label="dict.value + ' - ' + dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
-              <HistoryInput v-model="queryParams.businessCode" :config="businessCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.businessPartner')" prop="businessCode">
+              <HistoryInput v-model="queryParams.businessCode" :config="businessCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.businessPartner') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.batchNumber')" prop="batchCode">
-              <el-input v-model="queryParams.batchCode" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.batchNumber')" prop="batchCode">
+              <el-input v-model="queryParams.batchCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
           </div>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             <el-button link type="primary" @click="toggleAdvancedSearch">
-              {{ showAdvancedSearch ? '收起' : '高级搜索' }}
+              {{ showAdvancedSearch ? $t('wms.auto.close_5d5815') : $t('wms.auto.advancedSearch_83af44') }}
               <el-icon class="el-icon--right">
                 <ArrowDown v-if="!showAdvancedSearch" />
                 <ArrowUp v-else />
@@ -59,52 +59,52 @@
             <el-table-column type="selection" width="40" align="center" />
             <el-table-column v-if="columns[0].visible" align="left" prop="itemCode" min-width="100" show-overflow-tooltip>
               <template #header>
-                <InventorySortHeader :label="$t('fields.materialCode')" v-bind="getSortState('itemCode')" @toggle="toggleSort('itemCode')" />
+                <InventorySortHeader :label="$t('common.fields.materialCode')" v-bind="getSortState('itemCode')" @toggle="toggleSort('itemCode')" />
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[1].visible" :label="$t('fields.materialName')" align="left" prop="itemName" min-width="120" show-overflow-tooltip />
+            <el-table-column v-if="columns[1].visible" :label="$t('common.fields.materialName')" align="left" prop="itemName" min-width="120" show-overflow-tooltip />
             <el-table-column v-if="columns[2].visible" align="center" prop="batchCode" min-width="90" show-overflow-tooltip>
               <template #header>
-                <InventorySortHeader :label="$t('fields.batchNumber')" v-bind="getSortState('batchCode')" @toggle="toggleSort('batchCode')" />
+                <InventorySortHeader :label="$t('common.fields.batchNumber')" v-bind="getSortState('batchCode')" @toggle="toggleSort('batchCode')" />
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[3].visible" :label="$t('fields.unrestrictedQuantity')" align="left" min-width="90">
+            <el-table-column v-if="columns[3].visible" :label="$t('common.fields.unrestrictedQuantity')" align="left" min-width="90">
               <template #default="scope">{{ formatQty(scope.row.availableQuantity) }}</template>
             </el-table-column>
-            <el-table-column v-if="columns[4].visible" :label="$t('fields.inspectionQuantity')" align="left" min-width="80">
+            <el-table-column v-if="columns[4].visible" :label="$t('common.fields.inspectionQuantity')" align="left" min-width="80">
               <template #default="scope">{{ formatQty(scope.row.inspectionQuantity) }}</template>
             </el-table-column>
-            <el-table-column v-if="columns[5].visible" :label="$t('fields.blockedQuantity')" align="left" min-width="80">
+            <el-table-column v-if="columns[5].visible" :label="$t('common.fields.blockedQuantity')" align="left" min-width="80">
               <template #default="scope">{{ formatQty(scope.row.blockedQuantity) }}</template>
             </el-table-column>
-            <el-table-column v-if="columns[6].visible" label="在途" align="right" prop="transitQuantity" min-width="70">
+            <el-table-column v-if="columns[6].visible" :label="$t('wms.common.inTransit')" align="right" prop="transitQuantity" min-width="70">
               <template #default="scope">{{ formatQty(scope.row.transitQuantity) }}</template>
             </el-table-column>
-            <el-table-column v-if="columns[7].visible" :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag" min-width="80">
+            <el-table-column v-if="columns[7].visible" :label="$t('common.fields.specialStock')" align="center" prop="specialInventoryFlag" min-width="80">
               <template #default="scope">
                 <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[8].visible && showInventoryBusinessPartnerColumn" :label="$t('fields.businessPartner')" align="center" min-width="90">
+            <el-table-column v-if="columns[8].visible && showInventoryBusinessPartnerColumn" :label="$t('common.fields.businessPartner')" align="center" min-width="90">
               <template #default="scope">
                 <span v-if="scope.row.specialInventoryFlag">{{ scope.row.businessCode }}</span>
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[9].visible && showInventoryBusinessPartnerColumn" :label="$t('fields.partnerName')" align="center" min-width="100" show-overflow-tooltip>
+            <el-table-column v-if="columns[9].visible && showInventoryBusinessPartnerColumn" :label="$t('common.fields.partnerName')" align="center" min-width="100" show-overflow-tooltip>
               <template #default="scope">
                 <span v-if="scope.row.specialInventoryFlag && scope.row.specialInventoryFlag !== 'N'">{{ scope.row.businessName }}</span>
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[10].visible" :label="$t('fields.unit')" align="center" prop="unit" width="80" />
+            <el-table-column v-if="columns[10].visible" :label="$t('common.fields.unit')" align="center" prop="unit" width="80" />
             <el-table-column v-if="columns[11].visible" align="left" prop="warehouseCode" min-width="70" show-overflow-tooltip>
               <template #header>
-                <InventorySortHeader :label="$t('fields.warehouse')" v-bind="getSortState('warehouseCode')" @toggle="toggleSort('warehouseCode')" />
+                <InventorySortHeader :label="$t('common.fields.warehouse')" v-bind="getSortState('warehouseCode')" @toggle="toggleSort('warehouseCode')" />
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[12].visible" :label="$t('fields.storageArea')" align="left" prop="areaCode" min-width="70" show-overflow-tooltip />
+            <el-table-column v-if="columns[12].visible" :label="$t('common.fields.storageArea')" align="left" prop="areaCode" min-width="70" show-overflow-tooltip />
             <el-table-column v-if="columns[13].visible" align="left" prop="locationCode" min-width="90" show-overflow-tooltip>
               <template #header>
-                <InventorySortHeader :label="$t('fields.location')" v-bind="getSortState('locationCode')" @toggle="toggleSort('locationCode')" />
+                <InventorySortHeader :label="$t('common.fields.location')" v-bind="getSortState('locationCode')" @toggle="toggleSort('locationCode')" />
               </template>
             </el-table-column>
           </el-table>
@@ -125,7 +125,7 @@
     <el-card shadow="never" class="transfer-main-card">
       <template #header>
         <div class="transfer-header">
-          <span class="header-title">移转列表</span>
+          <span class="header-title">{{ $t('wms.auto.transferList_5a8dca') }}</span>
           <div class="header-actions">
             <el-form :inline="true" class="move-type-form">
               <el-form-item label="">
@@ -135,12 +135,12 @@
                 <span class="move-type-desc">{{ moveTypeDesc }}</span>
               </el-form-item>
             </el-form>
-            <el-checkbox v-model="skipSap" :disabled="moveType === '321'">仅WMS移转</el-checkbox>
+            <el-checkbox v-model="skipSap" :disabled="moveType === '321'">{{ $t('wms.auto.wmsTransferOnly_8d21f3') }}</el-checkbox>
             <el-radio-group v-if="canSelectTargetLocationMove" v-model="transferMode" @change="handleTransferModeChange">
-              <el-radio-button label="fixed">{{ $t('pages.fixedLocation') }}</el-radio-button>
-              <el-radio-button label="multiple">{{ $t('pages.multipleLocations') }}</el-radio-button>
+              <el-radio-button label="fixed">{{ $t('wms.common.fixedLocation') }}</el-radio-button>
+              <el-radio-button label="multiple">{{ $t('wms.common.multipleLocations') }}</el-radio-button>
             </el-radio-group>
-            <el-button type="danger" @click="clearTransferList" :disabled="transferList.length === 0">{{ $t('fields.clear') }}</el-button>
+            <el-button type="danger" @click="clearTransferList" :disabled="transferList.length === 0">{{ $t('common.fields.clear') }}</el-button>
             <right-toolbar :search="false" :columns="transferColumns" />
           </div>
         </div>
@@ -150,8 +150,8 @@
         <el-form :model="fixedTransferForm" ref="fixedTransferFormRef" label-width="auto" :inline="true">
           <el-row :gutter="12">
             <el-col :sm="24" :md="8" :lg="8" v-if="canSelectTargetLocationMove && transferMode === 'fixed'">
-              <el-form-item :label="$t('fields.destinationLocation')" prop="targetLocationCode" :rules="targetLocationRules">
-                <HistoryInput v-model.trim="fixedTransferForm.targetLocationCode" :config="locationCodeConfig" :placeholder="$t('common.enterTargetLocation')" @keydown.tab.prevent="locationCodeKeyDownTab(fixedTransferForm.targetLocationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(fixedTransferForm.targetLocationCode)">
+              <el-form-item :label="$t('common.fields.destinationLocation')" prop="targetLocationCode" :rules="targetLocationRules">
+                <HistoryInput v-model.trim="fixedTransferForm.targetLocationCode" :config="locationCodeConfig" :placeholder="$t('wms.common.enterTargetLocation')" @keydown.tab.prevent="locationCodeKeyDownTab(fixedTransferForm.targetLocationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(fixedTransferForm.targetLocationCode)">
                   <template #append>
                     <el-button icon="Search" @click="showStorageLocationDialog(-1)"></el-button>
                   </template>
@@ -159,13 +159,13 @@
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="8" :lg="8">
-              <el-form-item :label="$t('pages.materialDocument')">
-                <HistoryInput v-model="fixedTransferForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.enter', { field: $t('pages.materialDocument') })" />
+              <el-form-item :label="$t('wms.common.materialDocument')">
+                <HistoryInput v-model="fixedTransferForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.message.enter', { field: $t('wms.common.materialDocument') })" />
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="7" :lg="7">
-              <el-form-item :label="$t('pageLabels.documentHeaderText')">
-                <HistoryInput v-model="fixedTransferForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('pageLabels.documentHeaderText') })" />
+              <el-form-item :label="$t('wms.common.documentHeaderText')">
+                <HistoryInput v-model="fixedTransferForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.message.enter', { field: $t('wms.common.documentHeaderText') })" />
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="1" :lg="1" class="transfer-more-toggle-col">
@@ -181,8 +181,8 @@
           </el-row>
           <el-row v-show="showTransferMore" :gutter="12" class="transfer-form-more">
             <el-col :sm="24" :md="8" :lg="8">
-              <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
-                <el-date-picker clearable v-model="fixedTransferForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.receiptDate') })" />
+              <el-form-item :label="$t('common.fields.postingDate')" prop="postingDate">
+                <el-date-picker clearable v-model="fixedTransferForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.fields.receiptDate') })" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -198,67 +198,67 @@
 
       <el-table :data="transferList" border class="transfer-table" v-loading="tableLoading" :max-height="transferTableHeight">
         <el-table-column type="index" width="40" align="center" />
-        <el-table-column v-if="transferColumns[0].visible" :label="$t('fields.materialCode')" prop="itemCode" min-width="100" show-overflow-tooltip />
-        <el-table-column v-if="transferColumns[1].visible" :label="$t('fields.materialName')" prop="itemName" min-width="120" show-overflow-tooltip />
-        <el-table-column v-if="transferColumns[2].visible" :label="$t('fields.batchNumber')" prop="batchCode" min-width="90" show-overflow-tooltip />
-        <el-table-column v-if="transferColumns[3].visible" :label="$t('fields.sourceLocationInformation')" width="180">
+        <el-table-column v-if="transferColumns[0].visible" :label="$t('common.fields.materialCode')" prop="itemCode" min-width="100" show-overflow-tooltip />
+        <el-table-column v-if="transferColumns[1].visible" :label="$t('common.fields.materialName')" prop="itemName" min-width="120" show-overflow-tooltip />
+        <el-table-column v-if="transferColumns[2].visible" :label="$t('common.fields.batchNumber')" prop="batchCode" min-width="90" show-overflow-tooltip />
+        <el-table-column v-if="transferColumns[3].visible" :label="$t('common.fields.sourceLocationInformation')" width="180">
           <template #default="scope">
             <div>
-              <div>{{ $t('pages.warehouse') }} {{ scope.row.sourceWarehouseCode }}</div>
-              <div>{{ $t('pages.zone') }} {{ scope.row.sourceAreaCode }}</div>
-              <div>{{ $t('pages.location') }} {{ scope.row.sourceLocationCode }}</div>
+              <div>{{ $t('wms.common.warehouse') }} {{ scope.row.sourceWarehouseCode }}</div>
+              <div>{{ $t('wms.common.zone') }} {{ scope.row.sourceAreaCode }}</div>
+              <div>{{ $t('wms.common.location') }} {{ scope.row.sourceLocationCode }}</div>
             </div>
           </template>
         </el-table-column>
-        <el-table-column v-if="transferColumns[4].visible" :label="$t('fields.quantity')" min-width="180">
+        <el-table-column v-if="transferColumns[4].visible" :label="$t('common.fields.quantity')" min-width="180">
           <template #default="scope">
             <div>
-              <div>非限制数量: {{ formatQty(scope.row.availableQuantity) }}</div>
-              <div>质 检 数 量: {{ formatQty(scope.row.inspectionQuantity) }}</div>
-              <div>冻 结 数 量: {{ formatQty(scope.row.blockedQuantity) }}</div>
+              <div>{{ $t('wms.common.unrestrictedQuantity') }} {{ formatQty(scope.row.availableQuantity) }}</div>
+              <div>{{ $t('wms.common.quantityUnderInspection') }} {{ formatQty(scope.row.inspectionQuantity) }}</div>
+              <div>{{ $t('wms.common.blockedQuantity') }} {{ formatQty(scope.row.blockedQuantity) }}</div>
             </div>
           </template>
         </el-table-column>
-        <el-table-column v-if="transferColumns[5].visible" :label="$t('fields.unit')" prop="unit" align="center" width="80" />
-        <el-table-column v-if="transferColumns[6].visible" :label="$t('pages.stockId')" align="center" prop="specialInventoryFlag" min-width="90">
+        <el-table-column v-if="transferColumns[5].visible" :label="$t('common.fields.unit')" prop="unit" align="center" width="80" />
+        <el-table-column v-if="transferColumns[6].visible" :label="$t('wms.common.stockId')" align="center" prop="specialInventoryFlag" min-width="90">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="transferColumns[7].visible && showBusinessPartnerColumn" :label="$t('fields.businessPartner')" align="center" min-width="110">
+        <el-table-column v-if="transferColumns[7].visible && showBusinessPartnerColumn" :label="$t('common.fields.businessPartner')" align="center" min-width="110">
           <template #default="scope">
             <template v-if="scope.row.specialInventoryFlag && scope.row.specialInventoryFlag !== 'N'">
-              <el-input v-model="scope.row.supplierCode" :placeholder="$t('pageLabels.supplierConsignmentCode')" v-if="scope.row.specialInventoryFlag === 'K'" />
-              <el-input v-model="scope.row.customerCode" :placeholder="$t('pageLabels.customerConsignmentCode')" v-else-if="scope.row.specialInventoryFlag === 'W'" />
+              <el-input v-model="scope.row.supplierCode" :placeholder="$t('wms.common.supplierConsignmentCode')" v-if="scope.row.specialInventoryFlag === 'K'" />
+              <el-input v-model="scope.row.customerCode" :placeholder="$t('wms.common.customerConsignmentCode')" v-else-if="scope.row.specialInventoryFlag === 'W'" />
               <span v-else-if="scope.row.specialInventoryFlag === 'E'">{{ scope.row.businessCode }}</span>
               <span v-else>{{ scope.row.businessCode || '-' }}</span>
             </template>
           </template>
         </el-table-column>
 
-        <el-table-column v-if="transferColumns[8].visible && showInventoryTypeColumn" :label="isStockStatusMove || isMaterialConversionMove ? '源类型' : '库存类型'" prop="inventoryType" align="center" min-width="110">
+        <el-table-column v-if="transferColumns[8].visible && showInventoryTypeColumn" :label="isStockStatusMove || isMaterialConversionMove ? $t('wms.auto.sourceType_fd76d4') : $t('common.fields.stockType')" prop="inventoryType" align="center" min-width="110">
           <template #default="scope">
-            <el-select v-model="scope.row.inventoryType" :placeholder="$t('common.choose', { field: $t('fields.stockType') })" style="width: 100%" :disabled="isStockStatusMove" @change="handleInventoryTypeChange(scope.$index, scope.row)">
-              <el-option :label="$t('pageLabels.unrestrictedStock')" value="N"></el-option>
-              <el-option label="质检库存" value="X"></el-option>
-              <el-option label="冻结库存" value="S"></el-option>
+            <el-select v-model="scope.row.inventoryType" :placeholder="$t('common.message.choose', { field: $t('common.fields.stockType') })" style="width: 100%" :disabled="isStockStatusMove" @change="handleInventoryTypeChange(scope.$index, scope.row)">
+              <el-option :label="$t('wms.common.unrestrictedStock')" value="N"></el-option>
+              <el-option :label="$t('wms.common.stockUnderInspection')" value="X"></el-option>
+              <el-option :label="$t('wms.common.blockedStock')" value="S"></el-option>
             </el-select>
           </template>
         </el-table-column>
 
-        <el-table-column v-if="transferColumns[9].visible && showTargetInventoryTypeColumn" label="目标类型" prop="targetInventoryType" align="center" min-width="110">
+        <el-table-column v-if="transferColumns[9].visible && showTargetInventoryTypeColumn" :label="$t('wms.auto.targetType_c44a4e')" prop="targetInventoryType" align="center" min-width="110">
           <template #default="scope">
-            <el-select v-model="scope.row.targetInventoryType" placeholder="请选择目标库存类型" style="width: 100%" :disabled="needsTargetSalesOrder || isMaterialConversionMove || moveType === '321' || moveType === '343' || moveType === '344'">
-              <el-option :label="$t('pageLabels.unrestrictedStock')" value="N"></el-option>
-              <el-option label="质检库存" value="X"></el-option>
-              <el-option label="冻结库存" value="S"></el-option>
+            <el-select v-model="scope.row.targetInventoryType" :placeholder="$t('wms.auto.pleaseSelectTheTarget_edfa1b')" style="width: 100%" :disabled="needsTargetSalesOrder || isMaterialConversionMove || moveType === '321' || moveType === '343' || moveType === '344'">
+              <el-option :label="$t('wms.common.unrestrictedStock')" value="N"></el-option>
+              <el-option :label="$t('wms.common.stockUnderInspection')" value="X"></el-option>
+              <el-option :label="$t('wms.common.blockedStock')" value="S"></el-option>
             </el-select>
           </template>
         </el-table-column>
 
-        <el-table-column v-if="needsTargetSalesOrder" label="目标销售订单" min-width="180">
+        <el-table-column v-if="needsTargetSalesOrder" :label="$t('wms.auto.targetSalesOrder_16efe4')" min-width="180">
           <template #default="scope">
-            <el-input v-model="scope.row.targetBusinessCode" :placeholder="$t('feedback.selectSalesOrderLines')" readonly>
+            <el-input v-model="scope.row.targetBusinessCode" :placeholder="$t('wms.common.selectSalesOrderLines')" readonly>
               <template #append>
                 <el-button icon="Search" @click="showSalesOrderDetailDialog(scope.$index)"></el-button>
               </template>
@@ -266,9 +266,9 @@
           </template>
         </el-table-column>
 
-        <el-table-column v-if="isMaterialConversionMove" label="目标物料" min-width="180">
+        <el-table-column v-if="isMaterialConversionMove" :label="$t('wms.auto.targetMaterial_86f4af')" min-width="180">
           <template #default="scope">
-            <el-input v-model="scope.row.targetItemCode" placeholder="请选择目标物料" readonly>
+            <el-input v-model="scope.row.targetItemCode" :placeholder="$t('wms.auto.pleaseSelectTheTarget_02bad4')" readonly>
               <template #append>
                 <el-button icon="Search" @click="showTargetItemDialog(scope.$index)"></el-button>
               </template>
@@ -277,9 +277,9 @@
           </template>
         </el-table-column>
 
-        <el-table-column v-if="transferColumns[10].visible && canSelectTargetLocationMove && transferMode === 'multiple'" :label="$t('fields.destinationLocation')" min-width="160">
+        <el-table-column v-if="transferColumns[10].visible && canSelectTargetLocationMove && transferMode === 'multiple'" :label="$t('common.fields.destinationLocation')" min-width="160">
           <template #default="scope">
-            <TableHistoryInput v-model="scope.row.targetLocationCode" :config="locationCodeConfig" :placeholder="$t('common.enterTargetLocation')" @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.targetLocationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.targetLocationCode)">
+            <TableHistoryInput v-model="scope.row.targetLocationCode" :config="locationCodeConfig" :placeholder="$t('wms.common.enterTargetLocation')" @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.targetLocationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.targetLocationCode)">
               <template #append>
                 <el-button icon="Search" @click="showStorageLocationDialog(scope.$index)"></el-button>
               </template>
@@ -287,21 +287,21 @@
           </template>
         </el-table-column>
 
-        <el-table-column v-if="transferColumns[11].visible" label="移转数量" min-width="120">
+        <el-table-column v-if="transferColumns[11].visible" :label="$t('wms.auto.transferQuantity_a59c60')" min-width="120">
           <template #default="scope">
             <el-input-number v-model="scope.row.transferQuantity" :min="0" :max="scope.row.currentQuantity ? parseFloat(scope.row.currentQuantity) : scope.row.currentQuantity" :precision="3" controls-position="right" style="width: 100%" />
           </template>
         </el-table-column>
 
-        <el-table-column v-if="transferColumns[12].visible && showMoveReasonColumn" :label="$t('fields.movementReason')" min-width="180">
+        <el-table-column v-if="transferColumns[12].visible && showMoveReasonColumn" :label="$t('common.fields.movementReason')" min-width="180">
           <template #default="scope">
-            <el-select v-model="scope.row.moveReasonCode" :placeholder="$t('common.choose', { field: $t('fields.movementReason') })" clearable filterable :loading="moveTypeReasonLoading" style="width: 100%" @change="(code: string) => handleRowMoveReasonChange(scope.row, code)">
+            <el-select v-model="scope.row.moveReasonCode" :placeholder="$t('common.message.choose', { field: $t('common.fields.movementReason') })" clearable filterable :loading="moveTypeReasonLoading" style="width: 100%" @change="(code: string) => handleRowMoveReasonChange(scope.row, code)">
               <el-option v-for="item in moveTypeReasonOptions" :key="item.id" :label="item.moveReasonCode + ' - ' + item.moveReasonDesc" :value="item.moveReasonCode" />
             </el-select>
           </template>
         </el-table-column>
 
-        <el-table-column :label="$t('common.operations')" width="80" align="center" fixed="right">
+        <el-table-column :label="$t('common.label.operations')" width="80" align="center" fixed="right">
           <template #default="scope">
             <el-button type="danger" link icon="Delete" @click="removeFromTransferList(scope.$index)"></el-button>
           </template>
@@ -310,11 +310,11 @@
 
       <div class="submit-bar">
         <el-button :loading="buttonLoading" type="primary" @click="submitTransfer" :disabled="transferList.length === 0">{{ moveType }} {{ moveTypeDesc }}</el-button>
-        <span class="transfer-count">{{ $t('pages.total') }} {{ transferList.length }} {{ $t('pages.records') }}</span>
+        <span class="transfer-count">{{ $t('common.label.total') }} {{ transferList.length }} {{ $t('common.label.records') }}</span>
       </div>
     </el-card>
     <!-- 物料编码批量输入对话框 -->
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pages.enterMultipleMaterialCodes')" :placeholder="$t('pages.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('wms.common.enterMultipleMaterialCodes')" :placeholder="$t('wms.common.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
     <!-- 库位选择对话框 -->
     <StorageLocationDialog ref="storageLocationDialogRef" @storage-location-select-call-back="storageLocationSelectCallBack" />
     <!-- 销售订单明细选择 -->
@@ -575,37 +575,37 @@ const { queryParams, form, rules } = toRefs(data);
 
 // 库存明细列显隐
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `物料编码`, visible: true, children: [] },
-  { key: 1, label: `物料名称`, visible: true, children: [] },
-  { key: 2, label: `批次号`, visible: true, children: [] },
-  { key: 3, label: `非限制数量`, visible: true, children: [] },
-  { key: 4, label: `质检数量`, visible: true, children: [] },
-  { key: 5, label: `冻结数量`, visible: true, children: [] },
-  { key: 6, label: `在途数量`, visible: false, children: [] },
-  { key: 7, label: `特殊库存`, visible: true, children: [] },
-  { key: 8, label: `业务伙伴`, visible: true, children: [] },
-  { key: 9, label: `伙伴名称`, visible: false, children: [] },
-  { key: 10, label: `单位`, visible: true, children: [] },
-  { key: 11, label: `仓库编码`, visible: false, children: [] },
-  { key: 12, label: `库区编码`, visible: false, children: [] },
-  { key: 13, label: `库位编码`, visible: true, children: [] }
+  { key: 0, label: translateMessage('common.fields.materialCode'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.materialName'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.batchNumber'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.unrestrictedQuantity'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.inspectionQuantity'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.blockedQuantity'), visible: true, children: [] },
+  { key: 6, label: translateMessage('wms.auto.quantityInTransit_151796'), visible: false, children: [] },
+  { key: 7, label: translateMessage('common.fields.specialStock'), visible: true, children: [] },
+  { key: 8, label: translateMessage('common.fields.businessPartner'), visible: true, children: [] },
+  { key: 9, label: translateMessage('common.fields.partnerName'), visible: false, children: [] },
+  { key: 10, label: translateMessage('common.fields.unit'), visible: true, children: [] },
+  { key: 11, label: translateMessage('common.fields.warehouseCode'), visible: false, children: [] },
+  { key: 12, label: translateMessage('common.fields.storageAreaCode'), visible: false, children: [] },
+  { key: 13, label: translateMessage('common.fields.locationCode'), visible: true, children: [] }
 ]);
 
 // 移转列表列显隐
 const transferColumns = ref<FieldOption[]>([
-  { key: 0, label: `物料编码`, visible: true, children: [] },
-  { key: 1, label: `物料名称`, visible: true, children: [] },
-  { key: 2, label: `批次号`, visible: true, children: [] },
-  { key: 3, label: `源库位信息`, visible: true, children: [] },
-  { key: 4, label: `数量`, visible: true, children: [] },
-  { key: 5, label: `单位`, visible: false, children: [] },
-  { key: 6, label: `库存标识`, visible: true, children: [] },
-  { key: 7, label: `业务伙伴`, visible: true, children: [] },
-  { key: 8, label: `库存类型`, visible: true, children: [] },
-  { key: 9, label: `目标类型`, visible: true, children: [] },
-  { key: 10, label: `目标库位`, visible: true, children: [] },
-  { key: 11, label: `移转数量`, visible: true, children: [] },
-  { key: 12, label: `移动原因`, visible: true, children: [] }
+  { key: 0, label: translateMessage('common.fields.materialCode'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.materialName'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.batchNumber'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.sourceLocationInformation'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.quantity'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.unit'), visible: false, children: [] },
+  { key: 6, label: translateMessage('wms.common.stockId'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.fields.businessPartner'), visible: true, children: [] },
+  { key: 8, label: translateMessage('common.fields.stockType'), visible: true, children: [] },
+  { key: 9, label: translateMessage('wms.auto.targetType_c44a4e'), visible: true, children: [] },
+  { key: 10, label: translateMessage('common.fields.destinationLocation'), visible: true, children: [] },
+  { key: 11, label: translateMessage('wms.auto.transferQuantity_a59c60'), visible: true, children: [] },
+  { key: 12, label: translateMessage('common.entity.movementReason'), visible: true, children: [] }
 ]);
 
 // 禁用未来的时间
@@ -665,7 +665,7 @@ const handleSelectionChange = (selection: InventoryDetailVO[]) => {
 /** 添加选中项到移转列表 */
 const addSelectedToTransferList = () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectStockToAdd'));
+    proxy.$modal.msgWarning(translateMessage('wms.common.selectStockToAdd'));
     return;
   }
 
@@ -720,7 +720,7 @@ const addSelectedToTransferList = () => {
     addedCount++;
   });
 
-  proxy.$modal.msgSuccess(`成功添加${addedCount}条记录到移转列表`);
+  proxy.$modal.msgSuccess(`${translateMessage('wms.auto.addedSuccessfully_79ef76')}${addedCount}${translateMessage('wms.auto.recordsToTransferList_d92f4b')}`);
 };
 
 /** 从移转列表中移除 */
@@ -952,7 +952,7 @@ const submitTransfer = async () => {
   if (needsTargetLocationMove.value) {
     if (transferMode.value === 'fixed') {
       if (!fixedTransferForm.value.targetLocationCode) {
-        resultMessage.value = translateMessage('common.enterTargetLocation');
+        resultMessage.value = translateMessage('wms.common.enterTargetLocation');
         resultStatus.value = false;
         return;
       }
@@ -1002,7 +1002,7 @@ const submitTransfer = async () => {
 
   if (skipSap.value) {
     try {
-      await proxy?.$modal.confirm(translateMessage('feedback.wmsOnlyTransferSkipsSapPostingContinue'));
+      await proxy?.$modal.confirm(translateMessage('wms.inventoryTransfer.wmsOnlyTransferSkipsSapPostingContinue'));
     } catch {
       return;
     }

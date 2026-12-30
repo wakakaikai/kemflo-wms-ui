@@ -29,8 +29,8 @@ const props = withDefaults(
     readonly?: boolean;
   }>(),
   {
-    buttonText: '识别文本',
-    placeholder: '识别结果可在这里录入或修正',
+    buttonText: translateMessage('lowcode.auto.recognizeText_e601e7'),
+    placeholder: translateMessage('lowcode.auto.recognitionResultsCanBe_b8f9fd'),
     disabled: false,
     readonly: false
   }
@@ -55,11 +55,11 @@ const textValue = computed({
 
 function markPending() {
   if (!ocrValue.value.image) {
-    ElMessage.warning(translateMessage('feedback.uploadAnImageForRecognitionFirst'));
+    ElMessage.warning(translateMessage('lowcode.designer.uploadAnImageForRecognitionFirst'));
     return;
   }
   emit('update:modelValue', { ...ocrValue.value, status: 'pending' });
-  ElMessage.info(translateMessage('feedback.ocrIsNotConfiguredEnterTheResultManually'));
+  ElMessage.info(translateMessage('lowcode.designer.ocrIsNotConfiguredEnterTheResultManually'));
 }
 </script>
 

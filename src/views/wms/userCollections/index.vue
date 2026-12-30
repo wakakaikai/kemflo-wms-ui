@@ -4,20 +4,20 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.employeeNumber')" prop="userName">
-              <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.employeeNumber')" prop="userName">
+              <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.fullName')" prop="nickName">
-              <el-input v-model="queryParams.nickName" :placeholder="$t('common.enter', { field: $t('fields.fullName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.fullName')" prop="nickName">
+              <el-input v-model="queryParams.nickName" :placeholder="$t('common.message.enter', { field: $t('common.fields.fullName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.favoriteType')" prop="collectionType">
-              <el-select v-model="queryParams.collectionType" :placeholder="$t('common.choose', { field: $t('fields.favoriteType') })" clearable>
+            <el-form-item :label="$t('common.fields.favoriteType')" prop="collectionType">
+              <el-select v-model="queryParams.collectionType" :placeholder="$t('common.message.choose', { field: $t('common.fields.favoriteType') })" clearable>
                 <el-option v-for="dict in wms_user_collect_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -28,16 +28,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:userCollections:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:userCollections:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:userCollections:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:userCollections:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:userCollections:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:userCollections:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:userCollections:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:userCollections:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -45,21 +45,21 @@
 
       <el-table v-loading="loading" :data="userCollectionsList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.employeeNumber')" align="center" prop="userName" />
-        <el-table-column :label="$t('fields.fullName')" align="center" prop="nickName" />
-        <el-table-column :label="$t('fields.favoriteType')" align="center" prop="collectionType">
+        <el-table-column :label="$t('common.fields.employeeNumber')" align="center" prop="userName" />
+        <el-table-column :label="$t('common.fields.fullName')" align="center" prop="nickName" />
+        <el-table-column :label="$t('common.fields.favoriteType')" align="center" prop="collectionType">
           <template #default="scope">
             <dict-tag :options="wms_user_collect_type" :value="scope.row.collectionType" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.displayOrderField')" align="center" prop="sequence" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.displayOrderField')" align="center" prop="sequence" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:userCollections:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:userCollections:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -71,25 +71,25 @@
     <!-- 添加或修改用户收藏对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="userCollectionsFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.employeeNumber')" prop="userName">
-          <el-input v-model="form.userName" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" />
+        <el-form-item :label="$t('common.fields.employeeNumber')" prop="userName">
+          <el-input v-model="form.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.favoriteType')" prop="collectionType">
-          <el-select v-model="form.collectionType" :placeholder="$t('common.choose', { field: $t('fields.favoriteType') })">
+        <el-form-item :label="$t('common.fields.favoriteType')" prop="collectionType">
+          <el-select v-model="form.collectionType" :placeholder="$t('common.message.choose', { field: $t('common.fields.favoriteType') })">
             <el-option v-for="dict in wms_user_collect_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.displayOrderField')" prop="sequence">
+        <el-form-item :label="$t('common.fields.displayOrderField')" prop="sequence">
           <el-input-number v-model="form.sequence" controls-position="right" :min="0" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -219,7 +219,7 @@ const submitForm = () => {
       } else {
         await addUserCollections(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -231,7 +231,7 @@ const handleDelete = async (row?: UserCollectionsVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('favorite', _ids)).finally(() => (loading.value = false));
   await delUserCollections(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

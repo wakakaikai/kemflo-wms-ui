@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="组件名称" prop="componentName">
-              <el-input v-model="queryParams.componentName" placeholder="请输入组件名称" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('workflow.spel.componentName')" prop="componentName">
+              <el-input v-model="queryParams.componentName" :placeholder="$t('common.message.enter', { field: $t('workflow.spel.componentName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="方法名" prop="methodName">
-              <el-input v-model="queryParams.methodName" placeholder="请输入方法名" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('workflow.auto.methodName_6e8e2e')" prop="methodName">
+              <el-input v-model="queryParams.methodName" :placeholder="$t('workflow.auto.pleaseEnterTheMethod_41c7e3')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,13 +23,13 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['workflow:spel:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['workflow:spel:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['workflow:spel:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['workflow:spel:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['workflow:spel:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['workflow:spel:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -37,44 +37,44 @@
 
       <el-table v-loading="loading" border :data="spelList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.sequenceNumber')" type="index" width="60" align="center">
+        <el-table-column :label="$t('common.fields.sequenceNumber')" type="index" width="60" align="center">
           <template #default="scope">
             <span>{{ (queryParams.pageNum - 1) * queryParams.pageSize + scope.$index + 1 }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="组件名称" align="center">
+        <el-table-column :label="$t('workflow.spel.componentName')" align="center">
           <template #default="scope">
             {{ scope.row.componentName || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="方法名称" align="center">
+        <el-table-column :label="$t('workflow.spel.methodName')" align="center">
           <template #default="scope">
             {{ scope.row.methodName || '-' }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.parameterName')" align="center">
+        <el-table-column :label="$t('common.fields.parameterName')" align="center">
           <template #default="scope">
             {{ scope.row.methodParams || '-' }}
           </template>
         </el-table-column>
-        <el-table-column label="SPEL表达式" align="center" prop="viewSpel" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status">
+        <el-table-column :label="$t('workflow.auto.spelExpression_711db2')" align="center" prop="viewSpel" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status">
           <template #default="scope">
-            <el-tag v-if="scope.row.status === '0'">{{ $t('pages.normal') }}</el-tag>
-            <el-tag v-else>停用</el-tag>
+            <el-tag v-if="scope.row.status === '0'">{{ $t('common.label.normal') }}</el-tag>
+            <el-tag v-else>{{ $t('common.label.disabled') }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.remark')" align="center">
+        <el-table-column :label="$t('common.label.remark')" align="center">
           <template #default="scope">
             {{ scope.row.remark || '-' }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['workflow:spel:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['workflow:spel:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -87,61 +87,59 @@
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="550px" append-to-body>
       <el-form ref="spelFormRef" :model="form" :rules="rules" label-width="100px">
         <!-- 组件名称 -->
-        <el-form-item label="组件名称" prop="componentName">
-          <el-input v-model="form.componentName" placeholder="请输入组件名称" @input="updateViewSpel" />
+        <el-form-item :label="$t('workflow.spel.componentName')" prop="componentName">
+          <el-input v-model="form.componentName" :placeholder="$t('common.message.enter', { field: $t('workflow.spel.componentName') })" @input="updateViewSpel" />
           <template #label>
             <span>
-              <el-tooltip content="注册到Spring容器中的组件名，如：spelRuleComponent" placement="top">
+              <el-tooltip :content="$t('workflow.auto.theNameOfThe_a64c59')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
-              组件名称
+              {{ $t('workflow.spel.componentName') }}
             </span>
           </template>
         </el-form-item>
-        <el-form-item label="方法名称" prop="methodName">
-          <el-input v-model="form.methodName" placeholder="请输入方法名称" @input="updateViewSpel" />
+        <el-form-item :label="$t('workflow.spel.methodName')" prop="methodName">
+          <el-input v-model="form.methodName" :placeholder="$t('common.message.enter', { field: $t('workflow.spel.methodName') })" @input="updateViewSpel" />
           <template #label>
             <span>
-              <el-tooltip content="组件中的方法名称，如：selectDeptLeaderById" placement="top">
+              <el-tooltip :content="$t('workflow.auto.methodNameInThe_ca56d0')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
-              方法名称
+              {{ $t('workflow.spel.methodName') }}
             </span>
           </template>
         </el-form-item>
-        <el-form-item label="方法参数" prop="methodParams">
-          <el-input v-model="form.methodParams" placeholder="请输入方法参数" @input="updateViewSpel" />
+        <el-form-item :label="$t('workflow.auto.methodParameters_933606')" prop="methodParams">
+          <el-input v-model="form.methodParams" :placeholder="$t('workflow.auto.pleaseEnterTheMethod_2352de')" @input="updateViewSpel" />
           <template #label>
             <span>
-              <el-tooltip content="方法参数，如：deptId, 多个使用 ',' 分隔，单参数变量仅支持单个方法参数" placement="top">
+              <el-tooltip :content="$t('workflow.auto.methodParametersEG_042fda')" placement="top">
                 <el-icon><question-filled /></el-icon>
-              </el-tooltip>
-              方法参数
-            </span>
+              </el-tooltip> {{ $t('workflow.auto.methodParameters_933606') }} </span>
           </template>
         </el-form-item>
 
         <!-- 改为只读文本展示 -->
-        <el-form-item label="SPEL表达式">
+        <el-form-item :label="$t('workflow.auto.spelExpression_711db2')">
           <span class="preview-box">
-            {{ form.viewSpel || '例如：#{@组件名.方法名(#方法参数)} 或 ${方法参数}' }}
+            {{ form.viewSpel || $t('workflow.auto.forExampleComponentnameMethodname_926465') }}
           </span>
         </el-form-item>
-        <el-form-item :label="$t('common.status')" prop="status">
+        <el-form-item :label="$t('common.label.status')" prop="status">
           <el-radio-group v-model="form.status">
             <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.value">
               {{ dict.label }}
             </el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :rows="3" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :rows="3" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -271,7 +269,7 @@ const submitForm = () => {
       } else {
         await addSpel(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -283,7 +281,7 @@ const handleDelete = async (row?: SpelVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('workflowSpelDefinition', _ids)).finally(() => loading.value = false);
   await delSpel(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 }
 

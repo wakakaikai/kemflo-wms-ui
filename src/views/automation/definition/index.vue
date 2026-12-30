@@ -3,28 +3,28 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="search-bar">
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="search-form">
-          <el-form-item :label="$t('fields.workflowName')" prop="automationName">
+          <el-form-item :label="$t('common.fields.workflowName')" prop="automationName">
             <el-input
               v-model="queryParams.automationName"
-              :placeholder="$t('common.enter', { field: $t('fields.workflowName') })"
+              :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowName') })"
               clearable
               style="width: 220px"
               @keyup.enter="handleQuery"
             />
           </el-form-item>
-          <el-form-item :label="$t('fields.triggerType')" prop="triggerType">
-            <el-select v-model="queryParams.triggerType" :placeholder="$t('fields.all')" clearable style="width: 140px">
+          <el-form-item :label="$t('common.fields.triggerType')" prop="triggerType">
+            <el-select v-model="queryParams.triggerType" :placeholder="$t('common.fields.all')" clearable style="width: 140px">
               <el-option v-for="item in triggerTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
-          <el-form-item :label="$t('common.status')" prop="status">
-            <el-select v-model="queryParams.status" :placeholder="$t('fields.all')" clearable style="width: 120px">
+          <el-form-item :label="$t('common.label.status')" prop="status">
+            <el-select v-model="queryParams.status" :placeholder="$t('common.fields.all')" clearable style="width: 120px">
               <el-option v-for="item in definitionStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -43,7 +43,7 @@
           @click="handleAdd()"
         >
           <span class="add-icon">+</span>
-          <span class="add-text">添加流程</span>
+          <span class="add-text">{{ $t('automation.auto.addProcess_4118cf') }}</span>
         </button>
 
         <article
@@ -66,28 +66,28 @@
               <time class="flow-card__time">{{ proxy?.parseTime(row.createTime) }}</time>
             </div>
             <el-tag v-if="row.status === 'PUBLISHED'" size="small" type="success" effect="light" class="flow-card__status">
-              已发布
+              {{ $t('common.label.published') }}
             </el-tag>
             <el-dropdown trigger="click" @command="(cmd: string) => handleMoreAction(cmd, row)" @click.stop>
-              <button type="button" class="flow-card__menu" aria-label="更多操作" @click.stop>
+              <button type="button" class="flow-card__menu" :aria-label="$t('automation.auto.moreActions_77836d')" @click.stop>
                 <el-icon><MoreFilled /></el-icon>
               </button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item v-hasPermi="['automation:definition:edit']" command="edit" icon="Edit">{{ $t('fields.edit') }}</el-dropdown-item>
-                  <el-dropdown-item v-hasPermi="['automation:definition:design']" command="design" icon="Brush">设计</el-dropdown-item>
-                  <el-dropdown-item v-hasPermi="['automation:definition:version']" command="version" icon="Timer">{{ $t('fields.version') }}</el-dropdown-item>
-                  <el-dropdown-item v-if="row.status === 'DRAFT'" command="publish" icon="Upload" divided>{{ $t('common.publish') }}</el-dropdown-item>
-                  <el-dropdown-item v-if="row.status === 'PUBLISHED'" command="disable" icon="VideoPause">停用</el-dropdown-item>
-                  <el-dropdown-item v-if="row.status === 'DISABLED'" command="enable" icon="VideoPlay">{{ $t('pageLabels.enable') }}</el-dropdown-item>
-                  <el-dropdown-item v-if="row.status !== 'ARCHIVED'" command="archive" icon="FolderDelete" divided>归档</el-dropdown-item>
-                  <el-dropdown-item command="delete" icon="Delete" divided>{{ $t('common.delete') }}</el-dropdown-item>
+                  <el-dropdown-item v-hasPermi="['automation:definition:edit']" command="edit" icon="Edit">{{ $t('common.fields.edit') }}</el-dropdown-item>
+                  <el-dropdown-item v-hasPermi="['automation:definition:design']" command="design" icon="Brush">{{ $t('wms.printTemplate.design') }}</el-dropdown-item>
+                  <el-dropdown-item v-hasPermi="['automation:definition:version']" command="version" icon="Timer">{{ $t('common.fields.version') }}</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status === 'DRAFT'" command="publish" icon="Upload" divided>{{ $t('common.action.publish') }}</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status === 'PUBLISHED'" command="disable" icon="VideoPause">{{ $t('common.label.disabled') }}</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status === 'DISABLED'" command="enable" icon="VideoPlay">{{ $t('common.label.enable') }}</el-dropdown-item>
+                  <el-dropdown-item v-if="row.status !== 'ARCHIVED'" command="archive" icon="FolderDelete" divided>{{ $t('automation.auto.archive_ddfde7') }}</el-dropdown-item>
+                  <el-dropdown-item command="delete" icon="Delete" divided>{{ $t('common.action.delete') }}</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
           </header>
 
-          <p class="flow-card__desc">{{ row.description?.trim() || '暂无描述' }}</p>
+          <p class="flow-card__desc">{{ row.description?.trim() || $t('automation.auto.noDescriptionYet_4b64e7') }}</p>
 
           <footer class="flow-card__foot" @click.stop>
             <span class="flow-tag">{{ triggerLabel(row.triggerType) }}</span>
@@ -99,8 +99,8 @@
               :active-value="1"
               :inactive-value="0"
               inline-prompt
-              active-text="启"
-              inactive-text="停"
+              :active-text="$t('automation.definition.on')"
+              :inactive-text="$t('automation.definition.off')"
               size="small"
               class="flow-card__switch"
               @change="handleEnabledChange(row)"
@@ -108,7 +108,7 @@
           </footer>
         </article>
 
-        <el-empty v-if="!loading && definitionList.length === 0" description="暂无流程，点击左侧添加" class="flow-empty" />
+        <el-empty v-if="!loading && definitionList.length === 0" :description="$t('automation.auto.thereIsNoProcess_ed9a24')" class="flow-empty" />
       </div>
 
       <pagination
@@ -122,25 +122,25 @@
 
     <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" destroy-on-close append-to-body width="600px">
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px">
-        <el-form-item :label="$t('fields.automationCode')" prop="automationCode">
-          <el-input v-model="form.automationCode" :placeholder="$t('common.enter', { field: $t('fields.automationCode') })" :disabled="!!form.id" />
+        <el-form-item :label="$t('common.fields.automationCode')" prop="automationCode">
+          <el-input v-model="form.automationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.automationCode') })" :disabled="!!form.id" />
         </el-form-item>
-        <el-form-item :label="$t('fields.automationName')" prop="automationName">
-          <el-input v-model="form.automationName" :placeholder="$t('common.enter', { field: $t('fields.automationName') })" />
+        <el-form-item :label="$t('common.fields.automationName')" prop="automationName">
+          <el-input v-model="form.automationName" :placeholder="$t('common.message.enter', { field: $t('common.fields.automationName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.triggerType')" prop="triggerType">
-          <el-select v-model="form.triggerType" :placeholder="$t('common.choose', { field: $t('fields.triggerType') })" style="width: 100%">
+        <el-form-item :label="$t('common.fields.triggerType')" prop="triggerType">
+          <el-select v-model="form.triggerType" :placeholder="$t('common.message.choose', { field: $t('common.fields.triggerType') })" style="width: 100%">
             <el-option v-for="item in triggerTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.description')" prop="description">
-          <el-input v-model="form.description" type="textarea" :rows="3" :placeholder="$t('common.enter', { field: $t('fields.description') })" />
+        <el-form-item :label="$t('common.fields.description')" prop="description">
+          <el-input v-model="form.description" type="textarea" :rows="3" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -265,12 +265,12 @@ const submitForm = () => {
     if (valid) {
       if (form.value.id) {
         await updateDefinition(form.value);
-        proxy?.$modal.msgSuccess(translateMessage('common.success'));
+        proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
         dialog.visible = false;
         await getList();
       } else {
         const res = await addDefinition(form.value);
-        proxy?.$modal.msgSuccess(translateMessage('feedback.workflowCreatedContinueEditing'));
+        proxy?.$modal.msgSuccess(translateMessage('automation.definition.workflowCreatedContinueEditing'));
         dialog.visible = false;
         const id = res.data?.id;
         if (id) {
@@ -286,7 +286,7 @@ const submitForm = () => {
 const handleDelete = async (row: AutoDefinitionVo) => {
   await proxy?.$modal.confirm('是否确认删除自动化流程"' + row.automationName + '"的数据项?');
   await delDefinition(row.id);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
@@ -304,20 +304,20 @@ const handleMoreAction = async (cmd: string, row: AutoDefinitionVo) => {
     case 'publish':
       await proxy?.$modal.confirm('确认发布流程"' + row.automationName + '"?');
       await publishDefinition(row.id);
-      proxy?.$modal.msgSuccess(translateMessage('feedback.published'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.published'));
       break;
     case 'disable':
       await disableDefinition(row.id);
-      proxy?.$modal.msgSuccess(translateMessage('feedback.disabled'));
+      proxy?.$modal.msgSuccess(translateMessage('automation.definition.disabled'));
       break;
     case 'enable':
       await enableDefinition(row.id);
-      proxy?.$modal.msgSuccess(translateMessage('feedback.enabled'));
+      proxy?.$modal.msgSuccess(translateMessage('automation.definition.enabled'));
       break;
     case 'archive':
       await proxy?.$modal.confirm('确认归档流程"' + row.automationName + '"?');
       await archiveDefinition(row.id);
-      proxy?.$modal.msgSuccess(translateMessage('feedback.archived'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.archived'));
       break;
     case 'delete':
       await handleDelete(row);

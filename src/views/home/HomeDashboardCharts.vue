@@ -4,8 +4,8 @@
       <el-card shadow="never" class="chart-card">
         <template #header>
           <div class="chart-card-head">
-            <span class="chart-title">近 7 日业务趋势</span>
-            <span class="chart-sub">入库 / 出库 / 移库（示意）</span>
+            <span class="chart-title">{{ $t('home.auto.businessTrendsInThe_fec013') }}</span>
+            <span class="chart-sub">{{ $t('home.auto.incomingOutgoingMovingSchematic_0b223d') }}</span>
           </div>
         </template>
         <div ref="trendRef" class="chart-box chart-box--trend" />
@@ -15,8 +15,8 @@
       <el-card shadow="never" class="chart-card">
         <template #header>
           <div class="chart-card-head">
-            <span class="chart-title">菜单模块分布</span>
-            <span class="chart-sub">按当前账号权限统计</span>
+            <span class="chart-title">{{ $t('home.auto.menuModuleDistribution_141b22') }}</span>
+            <span class="chart-sub">{{ $t('home.auto.statisticsBasedOnCurrent_840dce') }}</span>
           </div>
         </template>
         <div ref="pieRef" class="chart-box chart-box--pie" />
@@ -33,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import type { ECharts, EChartsOption } from 'echarts';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
@@ -89,9 +90,9 @@ const buildTrendOption = (): EChartsOption => {
       axisLabel: { color: '#64748b' }
     },
     series: [
-      { name: '入库', type: 'line', smooth: true, symbolSize: 6, areaStyle: { opacity: 0.08 }, data: mk(12) },
-      { name: '出库', type: 'line', smooth: true, symbolSize: 6, areaStyle: { opacity: 0.08 }, data: mk(18) },
-      { name: '移库', type: 'line', smooth: true, symbolSize: 6, areaStyle: { opacity: 0.06 }, data: mk(8) }
+      { name: translateMessage('wms.common.inbound'), type: 'line', smooth: true, symbolSize: 6, areaStyle: { opacity: 0.08 }, data: mk(12) },
+      { name: translateMessage('wms.common.outbound'), type: 'line', smooth: true, symbolSize: 6, areaStyle: { opacity: 0.08 }, data: mk(18) },
+      { name: translateMessage('home.auto.moveDatabase_629085'), type: 'line', smooth: true, symbolSize: 6, areaStyle: { opacity: 0.06 }, data: mk(8) }
     ]
   };
 };
@@ -118,7 +119,7 @@ const buildPieOption = (items: ModulePieItem[]): EChartsOption => {
         avoidLabelOverlap: true,
         itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
         label: { show: false },
-        data: data.length ? data : [{ name: '暂无菜单', value: 1, itemStyle: { color: '#e2e8f0' } }]
+        data: data.length ? data : [{ name: translateMessage('home.auto.noMenuYet_6a2e55'), value: 1, itemStyle: { color: '#e2e8f0' } }]
       }
     ]
   };

@@ -3,129 +3,129 @@
     <div v-loading="loading" class="location-detail-dialog">
       <div class="material-info">
         <el-descriptions :column="isRecommendMode ? 4 : 3" border size="small">
-          <el-descriptions-item :label="$t('fields.materialCode')">{{ material?.componentMaterial }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('fields.materialDescription')">{{ material?.componentDesc }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('common.fields.materialCode')">{{ material?.componentMaterial }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('common.fields.materialDescription')">{{ material?.componentDesc }}</el-descriptions-item>
           <el-descriptions-item v-if="isRecommendMode" :label="issueQtyLabel">{{ formatQty(material?.issueQty) }} {{ issueUnit }}</el-descriptions-item>
-          <el-descriptions-item v-if="isRecommendMode" label="需求数量(库存单位)">
+          <el-descriptions-item v-if="isRecommendMode" :label="$t('wms.auto.demandQuantityStockKeeping_3c5b46')">
             <span class="demand-qty">{{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
-          <el-descriptions-item v-if="!isRecommendMode" :label="$t('fields.stockUnit')">{{ inventoryUnit || '-' }}</el-descriptions-item>
-          <el-descriptions-item v-if="!isRecommendMode" label="可用合计">
+          <el-descriptions-item v-if="!isRecommendMode" :label="$t('common.fields.stockUnit')">{{ inventoryUnit || '-' }}</el-descriptions-item>
+          <el-descriptions-item v-if="!isRecommendMode" :label="$t('wms.auto.totalAvailable_e64445')">
             <span class="demand-qty">{{ formatQty(totalUnrestrictedQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
         </el-descriptions>
       </div>
 
       <template v-if="isRecommendMode">
-        <el-alert v-if="readonly" type="info" :closable="false" show-icon class="tip-alert">查看缺料分析推荐结果（只读）</el-alert>
-        <el-alert v-else-if="demandInventoryQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> 请先填写本次备料数量后再使用系统推荐 </el-alert>
-        <el-alert v-else-if="materialRequiresSalesOrderInventory" type="warning" :closable="false" show-icon class="tip-alert"> 本物料需使用销售订单库存（E），仅可分配匹配的销售订单及项次：{{ formatSalesOrderInventoryLabel(materialSoConstraint) }} </el-alert>
-        <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> 系统按 FIFO 自动推荐分配数量；可直接修改任意库位分配数量，与推荐不一致须填写调整原因 </el-alert>
-        <el-alert v-if="isRecommendMode && allowShortageConfirm && demandInventoryQty > 0 && totalUnrestrictedQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> 当前无可用库存，可点击「缺料备料确认」；后续确认分类时将生成缺料需求行 </el-alert>
+        <el-alert v-if="readonly" type="info" :closable="false" show-icon class="tip-alert">{{ $t('wms.auto.viewMaterialShortageAnalysis_7a803f') }}</el-alert>
+        <el-alert v-else-if="demandInventoryQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.pleaseEnterTheQuantity_f1b7e7') }} </el-alert>
+        <el-alert v-else-if="materialRequiresSalesOrderInventory" type="warning" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.thisMaterialRequiresThe_35472f') }}{{ formatSalesOrderInventoryLabel(materialSoConstraint) }} </el-alert>
+        <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.theSystemAutomaticallyRecommends_491f8b') }} </el-alert>
+        <el-alert v-if="isRecommendMode && allowShortageConfirm && demandInventoryQty > 0 && totalUnrestrictedQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.thereIsCurrentlyNo_fa7d3c') }} </el-alert>
       </template>
-      <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> 查询物料实时库存，按仓库 / 库位展示；不参与备料推荐与确认 </el-alert>
+      <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.queryRealTimeInventory_92c7b3') }} </el-alert>
 
       <div class="distribution-header">
-        <span class="header-title">{{ $t('pages.stockDetails') }}</span>
+        <span class="header-title">{{ $t('wms.common.stockDetails') }}</span>
         <div class="header-actions">
-          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">{{ $t('common.refresh') }}</el-button>
+          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">{{ $t('common.action.refresh') }}</el-button>
           <template v-if="isRecommendMode">
-            <el-button v-if="!readonly" size="small" :disabled="!demandInventoryQty" @click="applyRecommendation">恢复系统推荐</el-button>
-            <el-tag v-if="recommendedRows.length" type="success" size="small">推荐 {{ recommendedRows.length }} 项</el-tag>
-            <el-tag v-if="shortageQty > 0" type="warning" size="small">缺口 {{ formatQty(shortageQty) }} {{ inventoryUnit }}</el-tag>
-            <el-tag v-if="selectedLocations.length" type="primary" size="small">{{ $t('pages.selected') }} {{ selectedLocations.length }} 项</el-tag>
-            <el-tag type="info" size="small">已分配 {{ formatQty(selectedPickQty) }} / {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</el-tag>
+            <el-button v-if="!readonly" size="small" :disabled="!demandInventoryQty" @click="applyRecommendation">{{ $t('wms.allocation.restoreRecommendations') }}</el-button>
+            <el-tag v-if="recommendedRows.length" type="success" size="small">{{ $t('wms.allocation.recommended') }} {{ recommendedRows.length }} {{ $t('wms.common.items') }}</el-tag>
+            <el-tag v-if="shortageQty > 0" type="warning" size="small">{{ $t('wms.auto.shortage_55f3ec') }} {{ formatQty(shortageQty) }} {{ inventoryUnit }}</el-tag>
+            <el-tag v-if="selectedLocations.length" type="primary" size="small">{{ $t('common.label.selected') }} {{ selectedLocations.length }} {{ $t('wms.common.items') }}</el-tag>
+            <el-tag type="info" size="small">{{ $t('wms.common.allocated') }} {{ formatQty(selectedPickQty) }} / {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</el-tag>
           </template>
-          <el-tag v-else type="success" size="small">明细 {{ flatRows.length }} {{ $t('pages.records') }}</el-tag>
+          <el-tag v-else type="success" size="small">{{ $t('wms.auto.details_a4d2f7') }} {{ flatRows.length }} {{ $t('common.label.records') }}</el-tag>
         </div>
       </div>
 
       <el-table ref="tableRef" :data="flatRows" row-key="rowKey" border stripe size="small" :max-height="420" @selection-change="onSelectionChange">
         <el-table-column v-if="isRecommendMode && !readonly" type="selection" width="46" :selectable="isRowSelectable" />
-        <el-table-column prop="warehouseCode" :label="$t('fields.warehouse')" min-width="110" show-overflow-tooltip />
-        <el-table-column prop="locationCode" :label="$t('fields.location')" min-width="140" show-overflow-tooltip />
-        <el-table-column label="非限制使用" width="110" align="right">
+        <el-table-column prop="warehouseCode" :label="$t('common.fields.warehouse')" min-width="110" show-overflow-tooltip />
+        <el-table-column prop="locationCode" :label="$t('common.fields.location')" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('wms.auto.unrestrictedUse_5cce06')" width="110" align="right">
           <template #default="{ row }">{{ formatQty(rowPickAvailableQty(row)) }}</template>
         </el-table-column>
-        <el-table-column label="质量检验" width="100" align="right">
+        <el-table-column :label="$t('wms.auto.qualityInspection_555692')" width="100" align="right">
           <template #default="{ row }">{{ formatQty(row.inspectionQty) }}</template>
         </el-table-column>
-        <el-table-column label="已冻结" width="90" align="right">
+        <el-table-column :label="$t('wms.auto.frozen_f30750')" width="90" align="right">
           <template #default="{ row }">{{ formatQty(row.blockedQty) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.batchNumber')" width="120" show-overflow-tooltip>
+        <el-table-column :label="$t('common.fields.batchNumber')" width="120" show-overflow-tooltip>
           <template #default="{ row }">{{ row.batchCode || '-' }}</template>
         </el-table-column>
-        <el-table-column label="接收时间" min-width="120">
+        <el-table-column :label="$t('wms.auto.timeReceived_407c94')" min-width="120">
           <template #default="{ row }">{{ row.receivedDate || '' }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag" width="96">
+        <el-table-column :label="$t('common.fields.specialStock')" align="center" prop="specialInventoryFlag" width="96">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="showBusinessCodeColumn" :label="$t('pages.businessCode')" width="130" show-overflow-tooltip>
+        <el-table-column v-if="showBusinessCodeColumn" :label="$t('common.label.businessCode')" width="130" show-overflow-tooltip>
           <template #default="scope">
             <span v-if="scope.row.specialInventoryFlag && scope.row.specialInventoryFlag !== 'N'">
               {{ scope.row.businessCode }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" :label="$t('pageLabels.allocatedQuantity')" width="130" align="right">
+        <el-table-column v-if="isRecommendMode" :label="$t('wms.common.allocatedQuantity')" width="130" align="right">
           <template #default="{ row }">
             <el-input-number v-if="!readonly && isPickableLeaf(row)" :model-value="row.recommendedQty ?? 0" :min="0" :max="rowPickAvailableQty(row)" :precision="3" :step="1" controls-position="right" size="small" class="pick-qty-input" @click.stop @change="(val: number | undefined) => onPickQtyChange(row, val)" />
             <span v-else-if="row.recommendedQty">{{ formatQty(row.recommendedQty) }}</span>
             <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" :label="$t('fields.flag')" width="100" align="center">
+        <el-table-column v-if="isRecommendMode" :label="$t('common.fields.flag')" width="100" align="center">
           <template #default="{ row }">
-            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">{{ $t('pageLabels.otherLineSideLocations') }}</el-tag>
-            <el-tag v-else-if="materialRequiresSalesOrderInventory && !isOperatableLocationForBom(materialSoConstraint, row)" type="info" size="small"> 不可分配 </el-tag>
-            <el-tag v-else-if="row.isRecommended && !isQtyOverridden(row)" type="success" size="small">推荐</el-tag>
-            <el-tag v-else-if="isQtyOverridden(row)" type="warning" size="small">已调整</el-tag>
+            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">{{ $t('wms.common.otherLineSideLocations') }}</el-tag>
+            <el-tag v-else-if="materialRequiresSalesOrderInventory && !isOperatableLocationForBom(materialSoConstraint, row)" type="info" size="small"> {{ $t('wms.auto.unassignable_6d6c67') }} </el-tag>
+            <el-tag v-else-if="row.isRecommended && !isQtyOverridden(row)" type="success" size="small">{{ $t('wms.allocation.recommended') }}</el-tag>
+            <el-tag v-else-if="isQtyOverridden(row)" type="warning" size="small">{{ $t('wms.auto.adjusted_b73fcc') }}</el-tag>
           </template>
         </el-table-column>
       </el-table>
 
       <div v-if="isRecommendMode" class="recommend-summary">
         <div class="recommend-summary-head">
-          <span class="header-title">推荐信息</span>
-          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">{{ $t('pageLabels.noRecommendations') }}</span>
+          <span class="header-title">{{ $t('wms.auto.recommendationInformation_85d8ed') }}</span>
+          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">{{ $t('wms.common.noRecommendations') }}</span>
         </div>
         <div v-if="recommendInfoItems.length" class="recommend-picks">
           <div class="recommend-pick-head">
-            <span class="pick-col pick-loc">{{ $t('fields.location') }}</span>
-            <span class="pick-col pick-batch">{{ $t('entity.batch') }}</span>
-            <span class="pick-col pick-qty">{{ $t('fields.quantity') }}</span>
+            <span class="pick-col pick-loc">{{ $t('common.fields.location') }}</span>
+            <span class="pick-col pick-batch">{{ $t('common.entity.batch') }}</span>
+            <span class="pick-col pick-qty">{{ $t('common.fields.quantity') }}</span>
           </div>
           <div v-for="(pick, idx) in recommendInfoItems" :key="idx" class="recommend-pick-row" :class="{ 'is-other-line': pick.isOtherLine }">
             <span class="pick-col pick-loc" :title="pick.location">{{ pick.location }}</span>
             <span class="pick-col pick-batch" :title="pick.batch">{{ pick.batch }}</span>
             <span class="pick-col pick-qty">
-              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">{{ $t('pageLabels.otherLineSideLocations') }}</span>
+              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">{{ $t('wms.common.otherLineSideLocations') }}</span>
               {{ pick.qty }}<span v-if="pick.unit" class="pick-unit">{{ pick.unit }}</span>
             </span>
           </div>
         </div>
-        <div v-if="material?.locationOverrideReason" class="recommend-reason">数量调整原因：{{ material.locationOverrideReason }}</div>
+        <div v-if="material?.locationOverrideReason" class="recommend-reason">{{ $t('wms.auto.reasonForQuantityAdjustment_fc0f8d') }}{{ material.locationOverrideReason }}</div>
       </div>
 
       <div v-if="isRecommendMode && isOverride && !readonly" class="override-reason">
-        <div class="reason-label">数量调整原因 <span class="required">*</span></div>
-        <el-input v-model="overrideReason" type="textarea" :rows="2" maxlength="200" show-word-limit placeholder="手动调整仓别/库位数量时，请说明原因" />
+        <div class="reason-label">{{ $t('wms.auto.reasonForQuantityAdjustment_741341') }} <span class="required">*</span></div>
+        <el-input v-model="overrideReason" type="textarea" :rows="2" maxlength="200" show-word-limit :placeholder="$t('wms.auto.whenManuallyAdjustingThe_4c39dc')" />
       </div>
     </div>
     <template #footer>
       <div class="dialog-footer">
         <span v-if="isRecommendMode" class="selection-summary">
-          {{ $t('pages.selected') }} {{ selectedLocations.length }} 项，已分配 {{ formatQty(selectedPickQty) }} / 需求 {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
-          <span v-if="pickShortageQty > 0" class="shortage-hint">（缺口 {{ formatQty(pickShortageQty) }}）</span>
+          {{ $t('common.label.selected') }} {{ selectedLocations.length }} {{ $t('wms.auto.itemsAllocated_860f2f') }} {{ formatQty(selectedPickQty) }} {{ $t('wms.auto.demand_5f6c84') }} {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
+          <span v-if="pickShortageQty > 0" class="shortage-hint">{{ $t('wms.auto.shortfall_86ac97') }} {{ formatQty(pickShortageQty) }}）</span>
         </span>
-        <span v-else class="selection-summary">实时库存查询，共 {{ flatRows.length }} 条明细</span>
-        <el-button @click="handleClose">{{ $t('common.close') }}</el-button>
-        <el-button v-if="canConfirmShortage" type="warning" @click="confirmShortagePrep">缺料备料确认</el-button>
-        <el-button v-if="isRecommendMode && !readonly" type="primary" :disabled="!canConfirm" @click="confirmSelection">确认选择</el-button>
+        <span v-else class="selection-summary">{{ $t('wms.auto.realTimeInventoryQuery_46536d') }} {{ flatRows.length }} {{ $t('wms.auto.details_651a20') }}</span>
+        <el-button @click="handleClose">{{ $t('common.action.close') }}</el-button>
+        <el-button v-if="canConfirmShortage" type="warning" @click="confirmShortagePrep">{{ $t('wms.allocation.confirmShortagePreparation') }}</el-button>
+        <el-button v-if="isRecommendMode && !readonly" type="primary" :disabled="!canConfirm" @click="confirmSelection">{{ $t('wms.common.confirmSelection') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -133,130 +133,130 @@
     <div v-loading="loading" class="location-detail-dialog">
       <div class="material-info">
         <el-descriptions :column="isRecommendMode ? 4 : 3" border size="small">
-          <el-descriptions-item :label="$t('fields.materialCode')">{{ material?.componentMaterial }}</el-descriptions-item>
-          <el-descriptions-item :label="$t('fields.materialDescription')">{{ material?.componentDesc }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('common.fields.materialCode')">{{ material?.componentMaterial }}</el-descriptions-item>
+          <el-descriptions-item :label="$t('common.fields.materialDescription')">{{ material?.componentDesc }}</el-descriptions-item>
           <el-descriptions-item v-if="isRecommendMode" :label="issueQtyLabel">{{ formatQty(material?.issueQty) }} {{ issueUnit }}</el-descriptions-item>
-          <el-descriptions-item v-if="isRecommendMode" label="需求数量(库存单位)">
+          <el-descriptions-item v-if="isRecommendMode" :label="$t('wms.auto.demandQuantityStockKeeping_3c5b46')">
             <span class="demand-qty">{{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
-          <el-descriptions-item v-if="!isRecommendMode" :label="$t('fields.stockUnit')">{{ inventoryUnit || '-' }}</el-descriptions-item>
-          <el-descriptions-item v-if="!isRecommendMode" label="可用合计">
+          <el-descriptions-item v-if="!isRecommendMode" :label="$t('common.fields.stockUnit')">{{ inventoryUnit || '-' }}</el-descriptions-item>
+          <el-descriptions-item v-if="!isRecommendMode" :label="$t('wms.auto.totalAvailable_e64445')">
             <span class="demand-qty">{{ formatQty(totalUnrestrictedQty) }} {{ inventoryUnit }}</span>
           </el-descriptions-item>
         </el-descriptions>
       </div>
 
       <template v-if="isRecommendMode">
-        <el-alert v-if="readonly" type="info" :closable="false" show-icon class="tip-alert">查看缺料分析推荐结果（只读）</el-alert>
-        <el-alert v-else-if="demandInventoryQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> 请先填写本次备料数量后再使用系统推荐 </el-alert>
-        <el-alert v-else-if="materialRequiresSalesOrderInventory" type="warning" :closable="false" show-icon class="tip-alert"> 本物料需使用销售订单库存（E），仅可分配匹配的销售订单及项次：{{ formatSalesOrderInventoryLabel(materialSoConstraint) }} </el-alert>
-        <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> 系统按 FIFO 自动推荐分配数量；可直接修改任意库位分配数量，与推荐不一致须填写调整原因 </el-alert>
-        <el-alert v-if="isRecommendMode && allowShortageConfirm && demandInventoryQty > 0 && totalUnrestrictedQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> 当前无可用库存，可点击「缺料备料确认」；后续确认分类时将生成缺料需求行 </el-alert>
+        <el-alert v-if="readonly" type="info" :closable="false" show-icon class="tip-alert">{{ $t('wms.auto.viewMaterialShortageAnalysis_7a803f') }}</el-alert>
+        <el-alert v-else-if="demandInventoryQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.pleaseEnterTheQuantity_f1b7e7') }} </el-alert>
+        <el-alert v-else-if="materialRequiresSalesOrderInventory" type="warning" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.thisMaterialRequiresThe_35472f') }}{{ formatSalesOrderInventoryLabel(materialSoConstraint) }} </el-alert>
+        <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.theSystemAutomaticallyRecommends_491f8b') }} </el-alert>
+        <el-alert v-if="isRecommendMode && allowShortageConfirm && demandInventoryQty > 0 && totalUnrestrictedQty <= 0" type="warning" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.thereIsCurrentlyNo_fa7d3c') }} </el-alert>
       </template>
-      <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> 查询物料实时库存，按仓库 / 库位展示；不参与备料推荐与确认 </el-alert>
+      <el-alert v-else type="info" :closable="false" show-icon class="tip-alert"> {{ $t('wms.auto.queryRealTimeInventory_92c7b3') }} </el-alert>
 
       <div class="distribution-header">
-        <span class="header-title">{{ $t('pages.stockDetails') }}</span>
+        <span class="header-title">{{ $t('wms.common.stockDetails') }}</span>
         <div class="header-actions">
-          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">{{ $t('common.refresh') }}</el-button>
+          <el-button v-if="!isRecommendMode" size="small" :loading="loading" @click="loadLocationData">{{ $t('common.action.refresh') }}</el-button>
           <template v-if="isRecommendMode">
-            <el-button v-if="!readonly" size="small" :disabled="!demandInventoryQty" @click="applyRecommendation">恢复系统推荐</el-button>
-            <el-tag v-if="recommendedRows.length" type="success" size="small">推荐 {{ recommendedRows.length }} 项</el-tag>
-            <el-tag v-if="shortageQty > 0" type="warning" size="small">缺口 {{ formatQty(shortageQty) }} {{ inventoryUnit }}</el-tag>
-            <el-tag v-if="selectedLocations.length" type="primary" size="small">{{ $t('pages.selected') }} {{ selectedLocations.length }} 项</el-tag>
-            <el-tag type="info" size="small">已分配 {{ formatQty(selectedPickQty) }} / {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</el-tag>
+            <el-button v-if="!readonly" size="small" :disabled="!demandInventoryQty" @click="applyRecommendation">{{ $t('wms.allocation.restoreRecommendations') }}</el-button>
+            <el-tag v-if="recommendedRows.length" type="success" size="small">{{ $t('wms.allocation.recommended') }} {{ recommendedRows.length }} {{ $t('wms.common.items') }}</el-tag>
+            <el-tag v-if="shortageQty > 0" type="warning" size="small">{{ $t('wms.auto.shortage_55f3ec') }} {{ formatQty(shortageQty) }} {{ inventoryUnit }}</el-tag>
+            <el-tag v-if="selectedLocations.length" type="primary" size="small">{{ $t('common.label.selected') }} {{ selectedLocations.length }} {{ $t('wms.common.items') }}</el-tag>
+            <el-tag type="info" size="small">{{ $t('wms.common.allocated') }} {{ formatQty(selectedPickQty) }} / {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}</el-tag>
           </template>
-          <el-tag v-else type="success" size="small">明细 {{ flatRows.length }} {{ $t('pages.records') }}</el-tag>
+          <el-tag v-else type="success" size="small">{{ $t('wms.auto.details_a4d2f7') }} {{ flatRows.length }} {{ $t('common.label.records') }}</el-tag>
         </div>
       </div>
 
       <el-table ref="tableRef" :data="flatRows" row-key="rowKey" border stripe size="small" :max-height="420" @selection-change="onSelectionChange">
         <el-table-column v-if="isRecommendMode && !readonly" type="selection" width="46" :selectable="isRowSelectable" />
-        <el-table-column prop="warehouseCode" :label="$t('fields.warehouse')" min-width="110" show-overflow-tooltip />
-        <el-table-column prop="locationCode" :label="$t('fields.location')" min-width="110" show-overflow-tooltip />
-        <el-table-column label="非限制使用" min-width="110" align="right">
+        <el-table-column prop="warehouseCode" :label="$t('common.fields.warehouse')" min-width="110" show-overflow-tooltip />
+        <el-table-column prop="locationCode" :label="$t('common.fields.location')" min-width="110" show-overflow-tooltip />
+        <el-table-column :label="$t('wms.auto.unrestrictedUse_5cce06')" min-width="110" align="right">
           <template #default="{ row }">{{ formatQty(rowPickAvailableQty(row)) }}</template>
         </el-table-column>
-        <el-table-column label="质量检验" min-width="100" align="right">
+        <el-table-column :label="$t('wms.auto.qualityInspection_555692')" min-width="100" align="right">
           <template #default="{ row }">{{ formatQty(row.inspectionQty) }}</template>
         </el-table-column>
-        <el-table-column label="已冻结" min-width="90" align="right">
+        <el-table-column :label="$t('wms.auto.frozen_f30750')" min-width="90" align="right">
           <template #default="{ row }">{{ formatQty(row.blockedQty) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.batchNumber')" min-width="120" show-overflow-tooltip>
+        <el-table-column :label="$t('common.fields.batchNumber')" min-width="120" show-overflow-tooltip>
           <template #default="{ row }">{{ row.batchCode || '-' }}</template>
         </el-table-column>
-        <el-table-column label="接收时间" min-width="160">
+        <el-table-column :label="$t('wms.auto.timeReceived_407c94')" min-width="160">
           <template #default="{ row }">{{ row.receivedDate || '' }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag" min-width="96">
+        <el-table-column :label="$t('common.fields.specialStock')" align="center" prop="specialInventoryFlag" min-width="96">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="showBusinessCodeColumn" :label="$t('pages.businessCode')" min-width="130" show-overflow-tooltip>
+        <el-table-column v-if="showBusinessCodeColumn" :label="$t('common.label.businessCode')" min-width="130" show-overflow-tooltip>
           <template #default="scope">
             <span v-if="scope.row.specialInventoryFlag && scope.row.specialInventoryFlag !== 'N'">
               {{ scope.row.businessCode }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" :label="$t('pageLabels.allocatedQuantity')" width="130" align="right">
+        <el-table-column v-if="isRecommendMode" :label="$t('wms.common.allocatedQuantity')" width="130" align="right">
           <template #default="{ row }">
             <el-input-number v-if="!readonly && isPickableLeaf(row)" :model-value="row.recommendedQty ?? 0" :min="0" :max="rowPickAvailableQty(row)" :precision="3" :step="1" controls-position="right" size="small" class="pick-qty-input" @click.stop @change="(val: number | undefined) => onPickQtyChange(row, val)" />
             <span v-else-if="row.recommendedQty">{{ formatQty(row.recommendedQty) }}</span>
             <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="isRecommendMode" :label="$t('fields.flag')" width="100" align="center">
+        <el-table-column v-if="isRecommendMode" :label="$t('common.fields.flag')" width="100" align="center">
           <template #default="{ row }">
-            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">{{ $t('pageLabels.otherLineSideLocations') }}</el-tag>
-            <el-tag v-else-if="materialRequiresSalesOrderInventory && !isOperatableLocationForBom(materialSoConstraint, row)" type="info" size="small"> 不可分配 </el-tag>
-            <el-tag v-else-if="row.isRecommended && !isQtyOverridden(row)" type="success" size="small">推荐</el-tag>
-            <el-tag v-else-if="isQtyOverridden(row)" type="warning" size="small">已调整</el-tag>
+            <el-tag v-if="isNonUserLineWarehouse(row)" type="danger" size="small">{{ $t('wms.common.otherLineSideLocations') }}</el-tag>
+            <el-tag v-else-if="materialRequiresSalesOrderInventory && !isOperatableLocationForBom(materialSoConstraint, row)" type="info" size="small"> {{ $t('wms.auto.unassignable_6d6c67') }} </el-tag>
+            <el-tag v-else-if="row.isRecommended && !isQtyOverridden(row)" type="success" size="small">{{ $t('wms.allocation.recommended') }}</el-tag>
+            <el-tag v-else-if="isQtyOverridden(row)" type="warning" size="small">{{ $t('wms.auto.adjusted_b73fcc') }}</el-tag>
           </template>
         </el-table-column>
       </el-table>
 
       <div v-if="isRecommendMode" class="recommend-summary">
         <div class="recommend-summary-head">
-          <span class="header-title">推荐信息</span>
-          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">{{ $t('pageLabels.noRecommendations') }}</span>
+          <span class="header-title">{{ $t('wms.auto.recommendationInformation_85d8ed') }}</span>
+          <span v-if="!recommendInfoItems.length && demandInventoryQty > 0" class="text-muted">{{ $t('wms.common.noRecommendations') }}</span>
         </div>
         <div v-if="recommendInfoItems.length" class="recommend-picks">
           <div class="recommend-pick-head">
-            <span class="pick-col pick-loc">{{ $t('fields.location') }}</span>
-            <span class="pick-col pick-batch">{{ $t('entity.batch') }}</span>
-            <span class="pick-col pick-qty">{{ $t('fields.quantity') }}</span>
+            <span class="pick-col pick-loc">{{ $t('common.fields.location') }}</span>
+            <span class="pick-col pick-batch">{{ $t('common.entity.batch') }}</span>
+            <span class="pick-col pick-qty">{{ $t('common.fields.quantity') }}</span>
           </div>
           <div v-for="(pick, idx) in recommendInfoItems" :key="idx" class="recommend-pick-row" :class="{ 'is-other-line': pick.isOtherLine }">
             <span class="pick-col pick-loc" :title="pick.location">{{ pick.location }}</span>
             <span class="pick-col pick-batch" :title="pick.batch">{{ pick.batch }}</span>
             <span class="pick-col pick-qty">
-              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">{{ $t('pageLabels.otherLineSideLocations') }}</span>
+              <span v-if="pick.isOtherLine" class="qty-tag qty-tag-hint">{{ $t('wms.common.otherLineSideLocations') }}</span>
               {{ pick.qty }}<span v-if="pick.unit" class="pick-unit">{{ pick.unit }}</span>
             </span>
           </div>
         </div>
-        <div v-if="material?.locationOverrideReason" class="recommend-reason">数量调整原因：{{ material.locationOverrideReason }}</div>
+        <div v-if="material?.locationOverrideReason" class="recommend-reason">{{ $t('wms.auto.reasonForQuantityAdjustment_fc0f8d') }}{{ material.locationOverrideReason }}</div>
       </div>
 
       <div v-if="isRecommendMode && isOverride && !readonly" class="override-reason">
-        <div class="reason-label">数量调整原因 <span class="required">*</span></div>
-        <el-input v-model="overrideReason" type="textarea" :rows="2" maxlength="200" show-word-limit placeholder="手动调整仓别/库位数量时，请说明原因" />
+        <div class="reason-label">{{ $t('wms.auto.reasonForQuantityAdjustment_741341') }} <span class="required">*</span></div>
+        <el-input v-model="overrideReason" type="textarea" :rows="2" maxlength="200" show-word-limit :placeholder="$t('wms.auto.whenManuallyAdjustingThe_4c39dc')" />
       </div>
     </div>
 
     <template #footer>
       <div class="dialog-footer">
         <span v-if="isRecommendMode" class="selection-summary">
-          {{ $t('pages.selected') }} {{ selectedLocations.length }} 项，已分配 {{ formatQty(selectedPickQty) }} / 需求 {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
-          <span v-if="pickShortageQty > 0" class="shortage-hint">（缺口 {{ formatQty(pickShortageQty) }}）</span>
+          {{ $t('common.label.selected') }} {{ selectedLocations.length }} {{ $t('wms.auto.itemsAllocated_860f2f') }} {{ formatQty(selectedPickQty) }} {{ $t('wms.auto.demand_5f6c84') }} {{ formatQty(demandInventoryQty) }} {{ inventoryUnit }}
+          <span v-if="pickShortageQty > 0" class="shortage-hint">{{ $t('wms.auto.shortfall_86ac97') }} {{ formatQty(pickShortageQty) }}）</span>
         </span>
-        <span v-else class="selection-summary">实时库存查询，共 {{ flatRows.length }} 条明细</span>
-        <el-button @click="handleClose">{{ $t('common.close') }}</el-button>
-        <el-button v-if="canConfirmShortage" type="warning" @click="confirmShortagePrep">缺料备料确认</el-button>
-        <el-button v-if="isRecommendMode && !readonly" type="primary" :disabled="!canConfirm" @click="confirmSelection">确认选择</el-button>
+        <span v-else class="selection-summary">{{ $t('wms.auto.realTimeInventoryQuery_46536d') }} {{ flatRows.length }} {{ $t('wms.auto.details_651a20') }}</span>
+        <el-button @click="handleClose">{{ $t('common.action.close') }}</el-button>
+        <el-button v-if="canConfirmShortage" type="warning" @click="confirmShortagePrep">{{ $t('wms.allocation.confirmShortagePreparation') }}</el-button>
+        <el-button v-if="isRecommendMode && !readonly" type="primary" :disabled="!canConfirm" @click="confirmSelection">{{ $t('wms.common.confirmSelection') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -307,7 +307,7 @@ const props = withDefaults(defineProps<Props>(), {
   peerLocationPicks: () => [],
   allowShortageConfirm: false,
   readonly: false,
-  issueQtyLabel: '本次备料',
+  issueQtyLabel: translateMessage('wms.auto.materialPreparationForThis_abda87'),
   presentation: 'dialog'
 });
 
@@ -670,21 +670,21 @@ const confirmShortagePrep = () => {
 /** 校验并提交库位选择结果给父组件 */
 const confirmSelection = () => {
   if (!selectedLocations.value.length) {
-    ElMessage.warning(translateMessage('feedback.selectAtLeastOneStockLine'));
+    ElMessage.warning(translateMessage('wms.allocation.selectAtLeastOneStockLine'));
     return;
   }
   if (selectedPickQty.value <= 0) {
-    ElMessage.warning(translateMessage('feedback.totalAllocationMustBePositive'));
+    ElMessage.warning(translateMessage('wms.allocation.totalAllocationMustBePositive'));
     return;
   }
   if (isOverride.value && !overrideReason.value.trim()) {
-    ElMessage.warning(translateMessage('feedback.enterAReasonForManualWarehouseOrLocation'));
+    ElMessage.warning(translateMessage('wms.allocation.enterAReasonForManualWarehouseOrLocation'));
     return;
   }
   if (props.material && bomRequiresSalesOrderInventory(materialSoConstraint.value)) {
     const invalid = selectedLocations.value.filter((loc) => !isOperatableLocationForBom(materialSoConstraint.value, loc));
     if (invalid.length) {
-      ElMessage.warning(translateMessage('feedback.selectOnlyEStockMatchingTheSalesOrder'));
+      ElMessage.warning(translateMessage('wms.allocation.selectOnlyEStockMatchingTheSalesOrder'));
       return;
     }
   }

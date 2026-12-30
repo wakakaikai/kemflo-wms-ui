@@ -2,45 +2,45 @@
   <div v-loading="loading" class="router-edit p-2">
     <section class="router-section mb-2">
       <div class="router-section__header">
-        <span class="router-section__title">{{ $t('pageLabels.generalInformation') }}</span>
+        <span class="router-section__title">{{ $t('common.label.generalInformation') }}</span>
         <el-space class="router-actions">
-          <el-button plain icon="ArrowLeft" @click="goBack">{{ $t('common.back') }}</el-button>
-          <el-button type="primary" icon="Check" :loading="buttonLoading" @click="handleSave">{{ $t('common.save') }}</el-button>
+          <el-button plain icon="ArrowLeft" @click="goBack">{{ $t('common.action.back') }}</el-button>
+          <el-button type="primary" icon="Check" :loading="buttonLoading" @click="handleSave">{{ $t('common.action.save') }}</el-button>
         </el-space>
       </div>
       <el-form ref="routerFormRef" :model="form" :rules="rules" label-width="110px" class="router-base-form">
         <el-row :gutter="24">
           <el-col :span="6">
-            <el-form-item :label="$t('fields.routing')" prop="router">
-              <el-input v-model="form.router" :placeholder="$t('common.enter', { field: $t('fields.routing') })" :disabled="isEdit" />
+            <el-form-item :label="$t('common.fields.routing')" prop="router">
+              <el-input v-model="form.router" :placeholder="$t('common.message.enter', { field: $t('common.fields.routing') })" :disabled="isEdit" />
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item :label="$t('fields.version')" prop="revision">
-              <el-input v-model="form.revision" :placeholder="$t('common.enter', { field: $t('fields.version') })" :disabled="isEdit" />
+            <el-form-item :label="$t('common.fields.version')" prop="revision">
+              <el-input v-model="form.revision" :placeholder="$t('common.message.enter', { field: $t('common.fields.version') })" :disabled="isEdit" />
             </el-form-item>
           </el-col>
           <el-col :span="12" />
           <el-col :span="6">
-            <el-form-item :label="$t('fields.description')" prop="description">
-              <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" />
+            <el-form-item :label="$t('common.fields.description')" prop="description">
+              <el-input v-model="form.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" />
             </el-form-item>
           </el-col>
           <el-col :span="5">
-            <el-form-item :label="$t('fields.currentVersion')" prop="currentRevision">
+            <el-form-item :label="$t('common.fields.currentVersion')" prop="currentRevision">
               <el-switch v-model="form.currentRevision" active-value="true" inactive-value="false" />
             </el-form-item>
           </el-col>
           <el-col :span="7">
-            <el-form-item :label="$t('fields.routingType')" prop="routerType">
-              <el-select v-model="form.routerType" :placeholder="$t('common.choose', { field: $t('fields.routingType') })" clearable>
+            <el-form-item :label="$t('common.fields.routingType')" prop="routerType">
+              <el-select v-model="form.routerType" :placeholder="$t('common.message.choose', { field: $t('common.fields.routingType') })" clearable>
                 <el-option v-for="item in routerTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="6">
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable>
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="form.status" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })" clearable>
                 <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
@@ -51,7 +51,7 @@
 
     <section class="router-section designer-section mb-2">
       <div class="router-section__header">
-        <span class="router-section__title">{{ $t('fields.routing') }}</span>
+        <span class="router-section__title">{{ $t('common.fields.routing') }}</span>
       </div>
       <div v-loading="pageReady && !designerReady" class="designer-wrap">
         <RoutingDesigner v-if="pageReady" ref="routingRef" :definition="routingData" :processes="operations" />
@@ -59,18 +59,18 @@
     </section>
 
     <el-collapse v-if="extFields.length" v-model="extFieldsExpanded" class="ext-fields-collapse">
-      <el-collapse-item title="扩展字段数据" name="extFields">
+      <el-collapse-item :title="$t('mes.auto.extendedFieldData_d80b06')" name="extFields">
         <el-table :data="extFields" border size="small">
-          <el-table-column label="自定义字段" prop="attributeDesc" min-width="160">
+          <el-table-column :label="$t('mes.auto.customField_40516c')" prop="attributeDesc" min-width="160">
             <template #default="scope">
               <span class="required-mark">{{ scope.row.required === 'true' ? '*' : '' }}</span
               >{{ scope.row.attributeDesc || scope.row.description }}
             </template>
           </el-table-column>
-          <el-table-column :label="$t('fields.type')" prop="fieldTypeDesc" width="180" />
-          <el-table-column :label="$t('fields.value')" prop="value" min-width="220">
+          <el-table-column :label="$t('common.fields.type')" prop="fieldTypeDesc" width="180" />
+          <el-table-column :label="$t('common.fields.value')" prop="value" min-width="220">
             <template #default="scope">
-              <el-input v-model="scope.row.value" :placeholder="$t('common.enter', { field: $t('fields.value') })" />
+              <el-input v-model="scope.row.value" :placeholder="$t('common.message.enter', { field: $t('common.fields.value') })" />
             </template>
           </el-table-column>
         </el-table>
@@ -234,7 +234,7 @@ const handleSave = () => {
       } else {
         await addRouter(payload);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.saved'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.saved'));
       vueRouter.push('/mes/router');
     } finally {
       buttonLoading.value = false;

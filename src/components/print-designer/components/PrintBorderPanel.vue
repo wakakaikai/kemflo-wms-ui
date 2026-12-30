@@ -8,7 +8,7 @@
             type="button"
             class="pd-border-preset-btn"
             :class="{ active: borderPreset === preset }"
-            :title="t(`printDesigner.borderPanel.presets.${preset}`)"
+            :title="t(`wms.printDesigner.borderPanel.presets.${preset}`)"
             @click="borderPreset = preset"
           >
             <span class="pd-border-preset-icon" :class="`pd-border-preset-icon--${preset}`" />
@@ -123,9 +123,9 @@ const presetSlots = computed(() =>
 );
 
 const lineStyleOptions = computed(() => [
-  { value: 0, key: 'solid', label: t('printDesigner.canvas.lineStyleSolid') },
-  { value: 1, key: 'dash', label: t('printDesigner.canvas.lineStyleDash') },
-  { value: 2, key: 'dot', label: t('printDesigner.canvas.lineStyleDot') }
+  { value: 0, key: 'solid', label: t('wms.printDesigner.canvas.lineStyleSolid') },
+  { value: 1, key: 'dash', label: t('wms.printDesigner.canvas.lineStyleDash') },
+  { value: 2, key: 'dot', label: t('wms.printDesigner.canvas.lineStyleDot') }
 ]);
 
 const currentLineStyleOption = computed(

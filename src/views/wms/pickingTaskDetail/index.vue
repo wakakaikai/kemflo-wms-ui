@@ -4,61 +4,61 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.taskId')" prop="taskId">
-              <el-input v-model="queryParams.taskId" :placeholder="$t('common.enter', { field: $t('fields.taskId') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.taskId')" prop="taskId">
+              <el-input v-model="queryParams.taskId" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="任务编号" prop="taskNo">
-              <el-input v-model="queryParams.taskNo" placeholder="请输入任务编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.pickingTaskDetail.taskNumber')" prop="taskNo">
+              <el-input v-model="queryParams.taskNo" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.taskNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.planId')" prop="planId">
-              <el-input v-model="queryParams.planId" :placeholder="$t('common.enter', { field: $t('pages.planId') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.planId')" prop="planId">
+              <el-input v-model="queryParams.planId" :placeholder="$t('common.message.enter', { field: $t('wms.common.planId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="分配明细ID" prop="allocationDetailId">
-              <el-input v-model="queryParams.allocationDetailId" placeholder="请输入分配明细ID" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.pickingTaskDetail.allocationDetailId')" prop="allocationDetailId">
+              <el-input v-model="queryParams.allocationDetailId" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.allocationDetailId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.batchNumber')" prop="batchCode">
-              <el-input v-model="queryParams.batchCode" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.batchNumber')" prop="batchCode">
+              <el-input v-model="queryParams.batchCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.requiredQuantity')" prop="requiredQuantity">
-              <el-input v-model="queryParams.requiredQuantity" :placeholder="$t('common.enter', { field: $t('fields.requiredQuantity') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.requiredQuantity')" prop="requiredQuantity">
+              <el-input v-model="queryParams.requiredQuantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.requiredQuantity') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="已拣数量" prop="pickedQuantity">
-              <el-input v-model="queryParams.pickedQuantity" placeholder="请输入已拣数量" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.pickingTaskDetail.pickedQuantity')" prop="pickedQuantity">
+              <el-input v-model="queryParams.pickedQuantity" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.pickedQuantity') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.pickingSequence')" prop="pickSequence">
-              <el-input v-model="queryParams.pickSequence" :placeholder="$t('common.enter', { field: $t('pages.pickingSequence') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.pickingSequence')" prop="pickSequence">
+              <el-input v-model="queryParams.pickSequence" :placeholder="$t('common.message.enter', { field: $t('wms.common.pickingSequence') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="拣货员ID" prop="pickerId">
-              <el-input v-model="queryParams.pickerId" placeholder="请输入拣货员ID" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.pickingTaskDetail.pickerId')" prop="pickerId">
+              <el-input v-model="queryParams.pickerId" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.pickerId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="拣货时间" prop="pickTime">
+            <el-form-item :label="$t('wms.pickingTaskDetail.pickingTime')" prop="pickTime">
               <el-date-picker clearable
                 v-model="queryParams.pickTime"
                 type="date"
                 value-format="YYYY-MM-DD"
-                placeholder="请选择拣货时间"
+                :placeholder="$t('common.message.choose', { field: $t('wms.pickingTaskDetail.pickingTime') })"
               />
             </el-form-item>
-            <el-form-item label="确认时间" prop="confirmTime">
+            <el-form-item :label="$t('wms.common.confirmationTime')" prop="confirmTime">
               <el-date-picker clearable
                 v-model="queryParams.confirmTime"
                 type="date"
                 value-format="YYYY-MM-DD"
-                placeholder="请选择确认时间"
+                :placeholder="$t('common.message.choose', { field: $t('wms.common.confirmationTime') })"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -69,16 +69,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:pickingTaskDetail:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:pickingTaskDetail:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:pickingTaskDetail:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:pickingTaskDetail:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:pickingTaskDetail:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:pickingTaskDetail:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:pickingTaskDetail:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:pickingTaskDetail:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -86,37 +86,37 @@
 
       <el-table v-loading="loading" :data="pickingTaskDetailList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.uniqueId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.taskId')" align="center" prop="taskId" />
-        <el-table-column label="任务编号" align="center" prop="taskNo" />
-        <el-table-column :label="$t('pages.planId')" align="center" prop="planId" />
-        <el-table-column label="分配明细ID" align="center" prop="allocationDetailId" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
-        <el-table-column :label="$t('fields.materialCode')" align="center" prop="materialCode" />
-        <el-table-column :label="$t('fields.batchNumber')" align="center" prop="batchCode" />
-        <el-table-column :label="$t('fields.locationCode')" align="center" prop="locationCode" />
-        <el-table-column :label="$t('fields.requiredQuantity')" align="center" prop="requiredQuantity" />
-        <el-table-column label="已拣数量" align="center" prop="pickedQuantity" />
-        <el-table-column :label="$t('pages.pickingSequence')" align="center" prop="pickSequence" />
-        <el-table-column label="拣货状态(PENDING-待拣货, PICKING-拣货中, PICKED-已拣货, CONFIRMED-已确认)" align="center" prop="pickStatus" />
-        <el-table-column label="拣货员ID" align="center" prop="pickerId" />
-        <el-table-column label="拣货时间" align="center" prop="pickTime" width="180">
+        <el-table-column :label="$t('common.fields.uniqueId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('common.fields.taskId')" align="center" prop="taskId" />
+        <el-table-column :label="$t('wms.pickingTaskDetail.taskNumber')" align="center" prop="taskNo" />
+        <el-table-column :label="$t('wms.common.planId')" align="center" prop="planId" />
+        <el-table-column :label="$t('wms.pickingTaskDetail.allocationDetailId')" align="center" prop="allocationDetailId" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('common.fields.materialCode')" align="center" prop="materialCode" />
+        <el-table-column :label="$t('common.fields.batchNumber')" align="center" prop="batchCode" />
+        <el-table-column :label="$t('common.fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column :label="$t('common.fields.requiredQuantity')" align="center" prop="requiredQuantity" />
+        <el-table-column :label="$t('wms.pickingTaskDetail.pickedQuantity')" align="center" prop="pickedQuantity" />
+        <el-table-column :label="$t('wms.common.pickingSequence')" align="center" prop="pickSequence" />
+        <el-table-column :label="$t('wms.auto.pickingStatusPendingPending_1d7ee3')" align="center" prop="pickStatus" />
+        <el-table-column :label="$t('wms.pickingTaskDetail.pickerId')" align="center" prop="pickerId" />
+        <el-table-column :label="$t('wms.pickingTaskDetail.pickingTime')" align="center" prop="pickTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.pickTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="确认时间" align="center" prop="confirmTime" width="180">
+        <el-table-column :label="$t('wms.common.confirmationTime')" align="center" prop="confirmTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.confirmTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:pickingTaskDetail:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:pickingTaskDetail:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -128,66 +128,66 @@
     <!-- 添加或修改拣货任务明细对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="pickingTaskDetailFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.taskId')" prop="taskId">
-          <el-input v-model="form.taskId" :placeholder="$t('common.enter', { field: $t('fields.taskId') })" />
+        <el-form-item :label="$t('common.fields.taskId')" prop="taskId">
+          <el-input v-model="form.taskId" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskId') })" />
         </el-form-item>
-        <el-form-item label="任务编号" prop="taskNo">
-          <el-input v-model="form.taskNo" placeholder="请输入任务编号" />
+        <el-form-item :label="$t('wms.pickingTaskDetail.taskNumber')" prop="taskNo">
+          <el-input v-model="form.taskNo" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.taskNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.planId')" prop="planId">
-          <el-input v-model="form.planId" :placeholder="$t('common.enter', { field: $t('pages.planId') })" />
+        <el-form-item :label="$t('wms.common.planId')" prop="planId">
+          <el-input v-model="form.planId" :placeholder="$t('common.message.enter', { field: $t('wms.common.planId') })" />
         </el-form-item>
-        <el-form-item label="分配明细ID" prop="allocationDetailId">
-          <el-input v-model="form.allocationDetailId" placeholder="请输入分配明细ID" />
+        <el-form-item :label="$t('wms.pickingTaskDetail.allocationDetailId')" prop="allocationDetailId">
+          <el-input v-model="form.allocationDetailId" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.allocationDetailId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-          <el-input v-model="form.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+          <el-input v-model="form.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-          <el-input v-model="form.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" />
+        <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+          <el-input v-model="form.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.batchNumber')" prop="batchCode">
-          <el-input v-model="form.batchCode" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" />
+        <el-form-item :label="$t('common.fields.batchNumber')" prop="batchCode">
+          <el-input v-model="form.batchCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-          <el-input v-model="form.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" />
+        <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+          <el-input v-model="form.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.requiredQuantity')" prop="requiredQuantity">
-          <el-input v-model="form.requiredQuantity" :placeholder="$t('common.enter', { field: $t('fields.requiredQuantity') })" />
+        <el-form-item :label="$t('common.fields.requiredQuantity')" prop="requiredQuantity">
+          <el-input v-model="form.requiredQuantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.requiredQuantity') })" />
         </el-form-item>
-        <el-form-item label="已拣数量" prop="pickedQuantity">
-          <el-input v-model="form.pickedQuantity" placeholder="请输入已拣数量" />
+        <el-form-item :label="$t('wms.pickingTaskDetail.pickedQuantity')" prop="pickedQuantity">
+          <el-input v-model="form.pickedQuantity" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.pickedQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.pickingSequence')" prop="pickSequence">
-          <el-input v-model="form.pickSequence" :placeholder="$t('common.enter', { field: $t('pages.pickingSequence') })" />
+        <el-form-item :label="$t('wms.common.pickingSequence')" prop="pickSequence">
+          <el-input v-model="form.pickSequence" :placeholder="$t('common.message.enter', { field: $t('wms.common.pickingSequence') })" />
         </el-form-item>
-        <el-form-item label="拣货员ID" prop="pickerId">
-          <el-input v-model="form.pickerId" placeholder="请输入拣货员ID" />
+        <el-form-item :label="$t('wms.pickingTaskDetail.pickerId')" prop="pickerId">
+          <el-input v-model="form.pickerId" :placeholder="$t('common.message.enter', { field: $t('wms.pickingTaskDetail.pickerId') })" />
         </el-form-item>
-        <el-form-item label="拣货时间" prop="pickTime">
+        <el-form-item :label="$t('wms.pickingTaskDetail.pickingTime')" prop="pickTime">
           <el-date-picker clearable
             v-model="form.pickTime"
             type="datetime"
             value-format="YYYY-MM-DD HH:mm:ss"
-            placeholder="请选择拣货时间">
+            :placeholder="$t('common.message.choose', { field: $t('wms.pickingTaskDetail.pickingTime') })">
           </el-date-picker>
         </el-form-item>
-        <el-form-item label="确认时间" prop="confirmTime">
+        <el-form-item :label="$t('wms.common.confirmationTime')" prop="confirmTime">
           <el-date-picker clearable
             v-model="form.confirmTime"
             type="datetime"
             value-format="YYYY-MM-DD HH:mm:ss"
-            placeholder="请选择确认时间">
+            :placeholder="$t('common.message.choose', { field: $t('wms.common.confirmationTime') })">
           </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -268,13 +268,13 @@ const data = reactive<PageData<PickingTaskDetailForm, PickingTaskDetailQuery>>({
       { required: true, message: requiredFieldMessage('taskId'), trigger: "blur" }
     ],
     taskNo: [
-      { required: true, message: validationMessage('validation.taskNumberRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.taskNumberRequired'), trigger: "blur" }
     ],
     planId: [
-      { required: true, message: validationMessage('validation.planIdRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.planIdRequired'), trigger: "blur" }
     ],
     allocationDetailId: [
-      { required: true, message: validationMessage('validation.allocationLineIdRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.allocationLineIdRequired'), trigger: "blur" }
     ],
     workOrderNo: [
       { required: true, message: requiredFieldMessage('workOrderNumber'), trigger: "blur" }
@@ -292,22 +292,22 @@ const data = reactive<PageData<PickingTaskDetailForm, PickingTaskDetailQuery>>({
       { required: true, message: requiredFieldMessage('requiredQuantity'), trigger: "blur" }
     ],
     pickedQuantity: [
-      { required: true, message: validationMessage('validation.pickedQuantityRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.pickedQuantityRequired'), trigger: "blur" }
     ],
     pickSequence: [
-      { required: true, message: validationMessage('validation.pickingOrderRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.pickingOrderRequired'), trigger: "blur" }
     ],
     pickStatus: [
-      { required: true, message: validationMessage('validation.pickingStatusRequiredPendingPicking'), trigger: "change" }
+      { required: true, message: validationMessage('common.validation.pickingStatusRequiredPendingPicking'), trigger: "change" }
     ],
     pickerId: [
-      { required: true, message: validationMessage('validation.pickerIdRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.pickerIdRequired'), trigger: "blur" }
     ],
     pickTime: [
-      { required: true, message: validationMessage('validation.pickingTimeRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.pickingTimeRequired'), trigger: "blur" }
     ],
     confirmTime: [
-      { required: true, message: validationMessage('validation.confirmationTimeRequired'), trigger: "blur" }
+      { required: true, message: validationMessage('common.validation.confirmationTimeRequired'), trigger: "blur" }
     ],
     remark: [
       { required: true, message: requiredFieldMessage('remark'), trigger: "blur" }
@@ -384,7 +384,7 @@ const submitForm = () => {
       } else {
         await addPickingTaskDetail(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -396,7 +396,7 @@ const handleDelete = async (row?: PickingTaskDetailVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('pickingTaskLine', _ids)).finally(() => loading.value = false);
   await delPickingTaskDetail(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 }
 

@@ -4,9 +4,9 @@
       <el-card ref="reportCardRef" class="report-employee-card" :class="{ 'is-fullscreen': isFullscreen }" shadow="never">
         <template #header>
           <div class="flex items-center justify-between">
-            <span>报工成功员工报表统计</span>
+            <span>{{ $t('report.auto.statisticsOfEmployeeReports_6328f6') }}</span>
             <el-button :icon="isFullscreen ? 'Close' : 'FullScreen'" text @click="toggleFullscreen">
-              {{ isFullscreen ? '退出全屏' : '全屏' }}
+              {{ isFullscreen ? $t('report.auto.exitFullScreen_a170c5') : $t('layout.navbar.full') }}
             </el-button>
           </div>
         </template>
@@ -18,82 +18,82 @@
           <!--        <el-form-item label="班别" prop="shiftTimeRange">
           <el-input v-model="queryParams.shiftTimeRange" placeholder="08:00~20:30" clearable style="width: 160px" @keyup.enter="handleQuery" />
         </el-form-item>-->
-          <el-form-item :label="$t('fields.employeeNumber')" prop="employeeIdStr">
-            <el-input v-model="queryParams.employeeIdStr" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" clearable style="width: 220px" @keyup.enter="handleQuery">
+          <el-form-item :label="$t('common.fields.employeeNumber')" prop="employeeIdStr">
+            <el-input v-model="queryParams.employeeIdStr" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeNumber') })" clearable style="width: 220px" @keyup.enter="handleQuery">
               <template #append>
-                <el-button icon="CopyDocument" :title="$t('pageLabels.enterMultipleEmployeeIds')" @click="openBatchInputDialog" />
+                <el-button icon="CopyDocument" :title="$t('report.common.enterMultipleEmployeeIds')" @click="openBatchInputDialog" />
               </template>
             </el-input>
           </el-form-item>
-          <el-form-item label="报工时间" prop="reportTimeRange">
-            <el-date-picker v-model="queryParams.reportTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" :default-time="defaultReportTime" :shortcuts="shortcuts" :append-to="popperAppendTo" clearable />
+          <el-form-item :label="$t('report.common.reportingTime')" prop="reportTimeRange">
+            <el-date-picker v-model="queryParams.reportTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('common.label.to')" :start-placeholder="$t('common.fields.startTime')" :end-placeholder="$t('common.fields.endTime')" :default-time="defaultReportTime" :shortcuts="shortcuts" :append-to="popperAppendTo" clearable />
           </el-form-item>
-          <el-form-item :label="$t('fields.unit')">
+          <el-form-item :label="$t('common.fields.unit')">
             <el-radio-group v-model="displayUnit">
-              <el-radio-button label="hour">小时</el-radio-button>
-              <el-radio-button label="minute">{{ $t('pages.minutes') }}</el-radio-button>
+              <el-radio-button label="hour">{{ $t('report.workOrderData.hours') }}</el-radio-button>
+              <el-radio-button label="minute">{{ $t('common.label.minutes') }}</el-radio-button>
             </el-radio-group>
           </el-form-item>
           <el-form-item>
-            <el-button class="mr-2" icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
-            <el-button type="primary" icon="Search" :loading="chartLoading || summaryLoading || detailLoading || duplicateLoading" @click="handleQuery">查询统计</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button class="mr-2" icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
+            <el-button type="primary" icon="Search" :loading="chartLoading || summaryLoading || detailLoading || duplicateLoading" @click="handleQuery">{{ $t('report.mesReportData.viewStatistics') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
 
         <el-tabs v-model="activeTab">
-          <el-tab-pane label="图表分析" name="charts">
+          <el-tab-pane :label="$t('report.common.chartAnalysis')" name="charts">
             <employee-duration-charts ref="employeeDurationChartsRef" :chart-data="chartData" :employee-id="chartEmployeeId" :display-unit="displayUnit" :fill-height="isFullscreen" />
           </el-tab-pane>
-          <el-tab-pane label="员工每日汇总" name="summary">
+          <el-tab-pane :label="$t('report.auto.dailyEmployeeSummary_15186f')" name="summary">
             <div class="table-pane">
               <el-table v-loading="summaryLoading" :data="summaryDisplayList" border fit :height="tableHeight">
-                <el-table-column :label="$t('fields.date')" align="center" prop="reportDate" />
-                <el-table-column :label="$t('fields.employeeNumber')" align="center" prop="employeeId" />
-                <el-table-column :label="$t('fields.fullName')" align="center" prop="employeeName" />
-                <el-table-column :label="`总出勤时长(${unitLabel})`" align="right" prop="totalDuration" />
-                <el-table-column :label="`总操作时长(${unitLabel})`" align="right" prop="operationDuration" />
-                <el-table-column :label="`总有效时长(${unitLabel})`" align="right" prop="effectiveDuration" />
-                <el-table-column label="上线记录数" align="right" prop="onlineRecordCount" />
+                <el-table-column :label="$t('common.fields.date')" align="center" prop="reportDate" />
+                <el-table-column :label="$t('common.fields.employeeNumber')" align="center" prop="employeeId" />
+                <el-table-column :label="$t('common.fields.fullName')" align="center" prop="employeeName" />
+                <el-table-column :label="`${$t('report.auto.totalAttendanceDuration_b156cd')}${unitLabel})`" align="right" prop="totalDuration" />
+                <el-table-column :label="`${$t('report.auto.totalOperationTime_37671b')}${unitLabel})`" align="right" prop="operationDuration" />
+                <el-table-column :label="`${$t('report.auto.totalValidDuration_42c3c3')}${unitLabel})`" align="right" prop="effectiveDuration" />
+                <el-table-column :label="$t('report.auto.numberOfOnlineRecords_c480fb')" align="right" prop="onlineRecordCount" />
               </el-table>
             </div>
           </el-tab-pane>
-          <el-tab-pane label="员工每日明细" name="detail">
+          <el-tab-pane :label="$t('report.auto.dailyDetailsOfEmployees_bff3c7')" name="detail">
             <div class="table-pane is-detail">
               <el-table v-loading="detailLoading" :data="detailDisplayList" border fit :height="detailTableHeight">
-                <el-table-column :label="$t('fields.date')" align="center" prop="reportDate" />
-                <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-                <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-                <el-table-column :label="$t('fields.employeeNumber')" align="center" prop="employeeId" />
-                <el-table-column :label="$t('fields.fullName')" align="center" prop="employeeName" />
-                <el-table-column :label="$t('fields.clockInTime')" align="center" prop="onLineTime">
+                <el-table-column :label="$t('common.fields.date')" align="center" prop="reportDate" />
+                <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+                <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+                <el-table-column :label="$t('common.fields.employeeNumber')" align="center" prop="employeeId" />
+                <el-table-column :label="$t('common.fields.fullName')" align="center" prop="employeeName" />
+                <el-table-column :label="$t('common.fields.clockInTime')" align="center" prop="onLineTime">
                   <template #default="scope">{{ parseTime(scope.row.onLineTime) }}</template>
                 </el-table-column>
-                <el-table-column :label="$t('fields.clockOutTime')" align="center" prop="offLineTime">
+                <el-table-column :label="$t('common.fields.clockOutTime')" align="center" prop="offLineTime">
                   <template #default="scope">{{ parseTime(scope.row.offLineTime) }}</template>
                 </el-table-column>
-                <el-table-column :label="`出勤时长(${unitLabel})`" align="right" prop="duration" />
-                <el-table-column :label="`操作时长(${unitLabel})`" align="right" prop="operationDuration" />
-                <el-table-column :label="`有效时长(${unitLabel})`" align="right" prop="effectiveDuration" />
+                <el-table-column :label="`${$t('report.auto.attendanceDuration_a06906')}${unitLabel})`" align="right" prop="duration" />
+                <el-table-column :label="`${$t('report.auto.operationDuration_e3d562')}${unitLabel})`" align="right" prop="operationDuration" />
+                <el-table-column :label="`${$t('report.auto.validDuration_c79999')}${unitLabel})`" align="right" prop="effectiveDuration" />
               </el-table>
               <pagination v-show="detailTotal > 0" :total="detailTotal" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getDetail" />
             </div>
           </el-tab-pane>
-          <el-tab-pane label="重复上线统计" name="duplicate">
+          <el-tab-pane :label="$t('report.auto.duplicateLoginStatistics_3f94a7')" name="duplicate">
             <div class="table-pane">
               <el-table v-loading="duplicateLoading" :data="duplicateDisplayList" border fit :height="tableHeight">
-                <el-table-column :label="$t('fields.date')" align="center" prop="reportDate" />
-                <el-table-column :label="$t('fields.employeeNumber')" align="center" prop="employeeId" />
-                <el-table-column :label="$t('fields.fullName')" align="center" prop="employeeName" />
-                <el-table-column :label="`重复上线总时长(${unitLabel})`" align="right" prop="duplicateDuration" />
-                <el-table-column label="上线记录数" align="right" prop="onlineRecordCount" />
+                <el-table-column :label="$t('common.fields.date')" align="center" prop="reportDate" />
+                <el-table-column :label="$t('common.fields.employeeNumber')" align="center" prop="employeeId" />
+                <el-table-column :label="$t('common.fields.fullName')" align="center" prop="employeeName" />
+                <el-table-column :label="`${$t('report.auto.totalDurationOfRepeated_1324dc')}${unitLabel})`" align="right" prop="duplicateDuration" />
+                <el-table-column :label="$t('report.auto.numberOfOnlineRecords_c480fb')" align="right" prop="onlineRecordCount" />
               </el-table>
             </div>
           </el-tab-pane>
         </el-tabs>
       </el-card>
 
-      <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pageLabels.enterMultipleEmployeeIds')" placeholder="请输入工号，支持多行粘贴" :append-to-body="!isFullscreen" @confirm="handleBatchInputConfirm" />
+      <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('report.common.enterMultipleEmployeeIds')" :placeholder="$t('report.auto.pleaseEnterTheEmployee_9775e6')" :append-to-body="!isFullscreen" @confirm="handleBatchInputConfirm" />
     </div>
   </div>
 </template>
@@ -150,7 +150,7 @@ const convertDuration = (minute?: number) => {
 };
 const shortcuts = [
   {
-    text: '今天',
+    text: translateMessage('report.auto.today_17e83c'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -161,7 +161,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('report.auto.yesterday_59c4fc'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -173,7 +173,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近两天',
+    text: translateMessage('report.auto.lastTwoDays_25e5ce'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -184,7 +184,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三天',
+    text: translateMessage('report.auto.lastThreeDays_a21e40'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -195,7 +195,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一周',
+    text: translateMessage('report.auto.nearlyAWeek_23d551'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -206,7 +206,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一月',
+    text: translateMessage('report.auto.nearlyAMonth_468bc9'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -217,7 +217,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三月',
+    text: translateMessage('report.auto.lastThreeMonths_19244f'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -254,7 +254,7 @@ const duplicateDisplayList = computed(() =>
 );
 
 const rules = {
-  reportTimeRange: [{ required: true, message: validationMessage('validation.selectProductionReportingPeriod'), trigger: 'change' }]
+  reportTimeRange: [{ required: true, message: validationMessage('common.validation.selectProductionReportingPeriod'), trigger: 'change' }]
 };
 
 const queryParams = reactive<ShopOrderReportEmployeeDurationQuery & { reportTimeRange?: string[] }>({
@@ -321,7 +321,7 @@ const validateReportTimeRange = () => {
   if (hasReportTimeRange()) {
     return true;
   }
-  proxy?.$modal.msgWarning(translateMessage('feedback.selectAProductionReportingPeriod'));
+  proxy?.$modal.msgWarning(translateMessage('report.common.selectAProductionReportingPeriod'));
   queryFormRef.value?.validateField('reportTimeRange').catch(() => undefined);
   return false;
 };

@@ -11,15 +11,15 @@
     <div ref="captureRef" class="read-capture-root">
       <div v-if="rows.length" class="read-summary">
         <div class="summary-item total">
-          <span class="summary-label">点位总数</span>
+          <span class="summary-label">{{ $t('iot.auto.totalNumberOfPoints_d6e20b') }}</span>
           <span class="summary-value">{{ stats.total }}</span>
         </div>
         <div class="summary-item success">
-          <span class="summary-label">{{ $t('pages.success') }}</span>
+          <span class="summary-label">{{ $t('common.label.success') }}</span>
           <span class="summary-value">{{ stats.success }}</span>
         </div>
         <div class="summary-item fail">
-          <span class="summary-label">{{ $t('pages.failed') }}</span>
+          <span class="summary-label">{{ $t('common.label.failed') }}</span>
           <span class="summary-value">{{ stats.fail }}</span>
         </div>
       </div>
@@ -47,12 +47,12 @@
           class="read-result-table"
           table-layout="auto"
         >
-          <el-table-column :label="$t('fields.pointCode')" prop="pointCode" min-width="110" show-overflow-tooltip />
-          <el-table-column :label="$t('fields.name')" prop="pointName" min-width="90" show-overflow-tooltip />
-          <el-table-column label="实际地址" prop="normalizedAddress" min-width="160" show-overflow-tooltip />
-          <el-table-column label="原始寄存器" prop="rawRegisters" min-width="180" show-overflow-tooltip />
-          <el-table-column label="字节序" prop="byteOrderUsed" width="88" align="center" />
-          <el-table-column label="采集值" min-width="140" show-overflow-tooltip>
+          <el-table-column :label="$t('common.fields.pointCode')" prop="pointCode" min-width="110" show-overflow-tooltip />
+          <el-table-column :label="$t('common.fields.name')" prop="pointName" min-width="90" show-overflow-tooltip />
+          <el-table-column :label="$t('iot.auto.physicalAddress_e0d9a1')" prop="normalizedAddress" min-width="160" show-overflow-tooltip />
+          <el-table-column :label="$t('iot.auto.rawRegister_c0f8eb')" prop="rawRegisters" min-width="180" show-overflow-tooltip />
+          <el-table-column :label="$t('iot.auto.endianness_a15ac8')" prop="byteOrderUsed" width="88" align="center" />
+          <el-table-column :label="$t('iot.auto.collectValue_f219dd')" min-width="140" show-overflow-tooltip>
             <template #default="scope">
               <span v-if="scope.row.success" class="collect-value success">
                 {{ formatCellValue(scope.row) }}
@@ -60,22 +60,22 @@
               <span v-else class="collect-value fail">—</span>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('pages.result')" width="90" align="center">
+          <el-table-column :label="$t('common.label.result')" width="90" align="center">
             <template #default="scope">
               <span class="result-badge" :class="scope.row.success ? 'is-success' : 'is-fail'">
-                {{ scope.row.success ? '成功' : '失败' }}
+                {{ scope.row.success ? $t('common.label.success') : $t('common.label.failed') }}
               </span>
             </template>
           </el-table-column>
-          <el-table-column label="失败原因" prop="error" min-width="140" show-overflow-tooltip />
+          <el-table-column :label="$t('iot.auto.reasonForFailure_918468')" prop="error" min-width="140" show-overflow-tooltip />
         </el-table>
       </template>
     </div>
 
     <template #footer>
-      <el-button icon="Camera" :loading="capturing" :disabled="!rows.length" @click="onCapture">截图保存</el-button>
-      <el-button type="primary" icon="DataLine" :loading="refreshing" @click="emit('refresh')">重新采集</el-button>
-      <el-button @click="emit('update:visible', false)">{{ $t('common.close') }}</el-button>
+      <el-button icon="Camera" :loading="capturing" :disabled="!rows.length" @click="onCapture">{{ $t('iot.common.saveScreenshot') }}</el-button>
+      <el-button type="primary" icon="DataLine" :loading="refreshing" @click="emit('refresh')">{{ $t('iot.common.collectAgain') }}</el-button>
+      <el-button @click="emit('update:visible', false)">{{ $t('common.action.close') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -341,9 +341,9 @@ const props = withDefaults(
     emptyText?: string;
   }>(),
   {
-    title: '采集结果',
+    title: translateMessage('iot.auto.collectionResults_c356b6'),
     refreshing: false,
-    emptyText: '暂无点位数据，请先配置点位'
+    emptyText: translateMessage('iot.common.configureDataPointsFirst')
   }
 );
 
@@ -386,10 +386,10 @@ const onCapture = async () => {
       root: captureRef.value,
       fileName: buildReadResultFileName(props.title || '采集结果')
     });
-    ElMessage.success(translateMessage('feedback.screenshotSaved'));
+    ElMessage.success(translateMessage('common.message.screenshotSaved'));
   } catch (error) {
     console.error(error);
-    ElMessage.error(translateMessage('feedback.screenshotFailed'));
+    ElMessage.error(translateMessage('common.message.screenshotFailed'));
   } finally {
     capturing.value = false;
   }

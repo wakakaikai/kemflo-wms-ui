@@ -19,7 +19,7 @@
       />
     </template>
     <div class="var-picker">
-      <div class="var-picker-title">选择变量</div>
+      <div class="var-picker-title">{{ $t('automation.designer.selectVariable') }}</div>
       <button
         v-for="opt in options"
         :key="opt.value"
@@ -30,7 +30,7 @@
       >
         {{ opt.label }}
       </button>
-      <div v-if="options.length === 0" class="var-picker-empty">暂无可选上游变量</div>
+      <div v-if="options.length === 0" class="var-picker-empty">{{ $t('automation.auto.noOptionalUpstreamVariables_7ff13d') }}</div>
     </div>
   </el-popover>
 </template>

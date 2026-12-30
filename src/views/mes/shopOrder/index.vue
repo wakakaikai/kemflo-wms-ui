@@ -4,33 +4,33 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" label-width="auto" :inline="true">
-            <el-form-item :label="$t('fields.workOrder')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrder') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrder')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrder') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.plannedWorkCenter')" prop="plannedWorkCenterBo">
-              <el-input v-model="queryParams.plannedWorkCenterBo" :placeholder="$t('common.enter', { field: $t('fields.plannedWorkCenter') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.plannedWorkCenter')" prop="plannedWorkCenterBo">
+              <el-input v-model="queryParams.plannedWorkCenterBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedWorkCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.plannedMaterial')" prop="plannedItemBo">
-              <el-input v-model="queryParams.plannedItemBo" :placeholder="$t('common.enter', { field: $t('fields.plannedMaterial') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.plannedMaterial')" prop="plannedItemBo">
+              <el-input v-model="queryParams.plannedItemBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedMaterial') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.plannedRouting')" prop="plannedRouterBo">
-              <el-input v-model="queryParams.plannedRouterBo" :placeholder="$t('common.enter', { field: $t('fields.plannedRouting') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.plannedRouting')" prop="plannedRouterBo">
+              <el-input v-model="queryParams.plannedRouterBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedRouting') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.plannedStartTime')" prop="plannedStartDate">
-              <el-date-picker clearable v-model="queryParams.plannedStartDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedStartTime') })" />
+            <el-form-item :label="$t('common.fields.plannedStartTime')" prop="plannedStartDate">
+              <el-date-picker clearable v-model="queryParams.plannedStartDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.plannedStartTime') })" />
             </el-form-item>
-            <el-form-item :label="$t('fields.plannedCompletionTime')" prop="plannedCompDate">
-              <el-date-picker clearable v-model="queryParams.plannedCompDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedCompletionTime') })" />
+            <el-form-item :label="$t('common.fields.plannedCompletionTime')" prop="plannedCompDate">
+              <el-date-picker clearable v-model="queryParams.plannedCompDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.plannedCompletionTime') })" />
             </el-form-item>
-            <el-form-item :label="$t('pages.actualStartTime')" prop="actualStartDate">
-              <el-date-picker clearable v-model="queryParams.actualStartDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pages.actualStartTime') })" />
+            <el-form-item :label="$t('common.label.actualStartTime')" prop="actualStartDate">
+              <el-date-picker clearable v-model="queryParams.actualStartDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.label.actualStartTime') })" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.actualFinishTime')" prop="actualCompDate">
-              <el-date-picker clearable v-model="queryParams.actualCompDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pageLabels.actualFinishTime') })" />
+            <el-form-item :label="$t('common.label.actualFinishTime')" prop="actualCompDate">
+              <el-date-picker clearable v-model="queryParams.actualCompDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.label.actualFinishTime') })" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -41,19 +41,19 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrder:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrder:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrder:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrder:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Switch" :disabled="single" @click="handleChangeRouter()" v-hasPermi="['mes:shopOrder:edit']">{{ $t('pages.editRouting') }}</el-button>
+            <el-button type="primary" plain icon="Switch" :disabled="single" @click="handleChangeRouter()" v-hasPermi="['mes:shopOrder:edit']">{{ $t('mes.shopOrder.editRouting') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrder:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrder:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrder:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrder:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -61,38 +61,38 @@
 
       <el-table v-loading="loading" :data="shopOrderList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.workOrder')" align="center" prop="shopOrder" width="140" fixed />
-        <el-table-column :label="$t('common.status')" align="center" prop="statusDesc" />
-        <el-table-column :label="$t('fields.workOrderType')" align="center" prop="shopOrderTypeDesc" />
-        <el-table-column :label="$t('fields.plannedWorkCenter')" align="center" prop="plannedWorkCenter" width="180" />
-        <el-table-column :label="$t('fields.plannedMaterial')" align="center" prop="plannedItem" width="180" />
-        <el-table-column :label="$t('fields.plannedBom')" align="center" prop="plannedBom" width="180" />
-        <el-table-column :label="$t('fields.plannedRouting')" align="center" prop="plannedRouter" width="180" />
-        <el-table-column label="实际工艺路线" align="center" prop="router" width="180" />
-        <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="qtyToBuild" />
-        <el-table-column :label="$t('fields.releaseQuantity')" align="center" prop="qtyReleased" />
-        <el-table-column :label="$t('fields.plannedStartTime')" align="center" prop="plannedStartDate" width="180" />
-        <el-table-column :label="$t('fields.plannedCompletionTime')" align="center" prop="plannedCompDate" width="180" />
-        <el-table-column :label="$t('fields.completedQuantity')" align="center" prop="qtyDone" />
-        <el-table-column :label="$t('pages.actualStartTime')" align="center" prop="actualStartDate" width="180" />
-        <el-table-column :label="$t('pageLabels.actualFinishTime')" align="center" prop="actualCompDate" width="180" />
-        <el-table-column :label="$t('fields.customerNumber')" align="center" prop="customer" />
-        <el-table-column label="客户订单号" align="center" prop="customerOrder" />
-        <el-table-column label="超产比例" align="center" prop="overDeliveryTolerance" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180" />
-        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="180" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" fixed="right" width="240">
+        <el-table-column :label="$t('common.fields.workOrder')" align="center" prop="shopOrder" width="140" fixed />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="statusDesc" />
+        <el-table-column :label="$t('common.fields.workOrderType')" align="center" prop="shopOrderTypeDesc" />
+        <el-table-column :label="$t('common.fields.plannedWorkCenter')" align="center" prop="plannedWorkCenter" width="180" />
+        <el-table-column :label="$t('common.fields.plannedMaterial')" align="center" prop="plannedItem" width="180" />
+        <el-table-column :label="$t('common.fields.plannedBom')" align="center" prop="plannedBom" width="180" />
+        <el-table-column :label="$t('common.fields.plannedRouting')" align="center" prop="plannedRouter" width="180" />
+        <el-table-column :label="$t('common.label.actualRouting')" align="center" prop="router" width="180" />
+        <el-table-column :label="$t('common.fields.plannedQuantity')" align="center" prop="qtyToBuild" />
+        <el-table-column :label="$t('common.fields.releaseQuantity')" align="center" prop="qtyReleased" />
+        <el-table-column :label="$t('common.fields.plannedStartTime')" align="center" prop="plannedStartDate" width="180" />
+        <el-table-column :label="$t('common.fields.plannedCompletionTime')" align="center" prop="plannedCompDate" width="180" />
+        <el-table-column :label="$t('common.fields.completedQuantity')" align="center" prop="qtyDone" />
+        <el-table-column :label="$t('common.label.actualStartTime')" align="center" prop="actualStartDate" width="180" />
+        <el-table-column :label="$t('common.label.actualFinishTime')" align="center" prop="actualCompDate" width="180" />
+        <el-table-column :label="$t('common.fields.customerNumber')" align="center" prop="customer" />
+        <el-table-column :label="$t('common.label.customerOrderNumber')" align="center" prop="customerOrder" />
+        <el-table-column :label="$t('mes.auto.overproductionRatio_fe68bd')" align="center" prop="overDeliveryTolerance" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180" />
+        <el-table-column :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" width="180" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width" fixed="right" width="240">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:shopOrder:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:shopOrder:remove']"></el-button>
             </el-tooltip>
-            <el-button link type="primary" @click="handleChangeRouter(scope.row)" v-hasPermi="['mes:shopOrder:edit']">{{ $t('pages.editRouting') }}</el-button>
+            <el-button link type="primary" @click="handleChangeRouter(scope.row)" v-hasPermi="['mes:shopOrder:edit']">{{ $t('mes.shopOrder.editRouting') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -102,77 +102,77 @@
     <!-- 添加或修改工单档案对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.workOrder')" prop="shopOrder">
-          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrder') })" />
+        <el-form-item :label="$t('common.fields.workOrder')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrder') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workOrderPriority')" prop="priority">
-          <el-input v-model="form.priority" :placeholder="$t('common.enter', { field: $t('fields.workOrderPriority') })" />
+        <el-form-item :label="$t('common.fields.workOrderPriority')" prop="priority">
+          <el-input v-model="form.priority" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderPriority') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedWorkCenter')" prop="plannedWorkCenterBo">
-          <el-input v-model="form.plannedWorkCenterBo" :placeholder="$t('common.enter', { field: $t('fields.plannedWorkCenter') })" />
+        <el-form-item :label="$t('common.fields.plannedWorkCenter')" prop="plannedWorkCenterBo">
+          <el-input v-model="form.plannedWorkCenterBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedWorkCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedMaterial')" prop="plannedItemBo">
-          <el-input v-model="form.plannedItemBo" :placeholder="$t('common.enter', { field: $t('fields.plannedMaterial') })" />
+        <el-form-item :label="$t('common.fields.plannedMaterial')" prop="plannedItemBo">
+          <el-input v-model="form.plannedItemBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedMaterial') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedBom')" prop="plannedBomBo">
-          <el-input v-model="form.plannedBomBo" :placeholder="$t('common.enter', { field: $t('fields.plannedBom') })" />
+        <el-form-item :label="$t('common.fields.plannedBom')" prop="plannedBomBo">
+          <el-input v-model="form.plannedBomBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedBom') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedRouting')" prop="plannedRouterBo">
-          <el-input v-model="form.plannedRouterBo" :placeholder="$t('common.enter', { field: $t('fields.plannedRouting') })" />
+        <el-form-item :label="$t('common.fields.plannedRouting')" prop="plannedRouterBo">
+          <el-input v-model="form.plannedRouterBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedRouting') })" />
         </el-form-item>
-        <el-form-item label="实际物料" prop="itemBo">
-          <el-input v-model="form.itemBo" placeholder="请输入实际物料" />
+        <el-form-item :label="$t('mes.auto.actualMaterial_bd3b0c')" prop="itemBo">
+          <el-input v-model="form.itemBo" :placeholder="$t('mes.auto.pleaseEnterTheActual_abd808')" />
         </el-form-item>
-        <el-form-item label="实际BOM" prop="bomBo">
-          <el-input v-model="form.bomBo" placeholder="请输入实际BOM" />
+        <el-form-item :label="$t('mes.auto.actualBom_8b5cfa')" prop="bomBo">
+          <el-input v-model="form.bomBo" :placeholder="$t('mes.auto.pleaseEnterTheActual_e4d60b')" />
         </el-form-item>
-        <el-form-item label="实际工艺路线" prop="routerBo">
-          <el-input v-model="form.routerBo" placeholder="请输入实际工艺路线" />
+        <el-form-item :label="$t('common.label.actualRouting')" prop="routerBo">
+          <el-input v-model="form.routerBo" :placeholder="$t('common.message.enter', { field: $t('common.label.actualRouting') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedQuantity')" prop="qtyToBuild">
-          <el-input v-model="form.qtyToBuild" :placeholder="$t('common.enter', { field: $t('fields.plannedQuantity') })" />
+        <el-form-item :label="$t('common.fields.plannedQuantity')" prop="qtyToBuild">
+          <el-input v-model="form.qtyToBuild" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.releaseQuantity')" prop="qtyReleased">
-          <el-input v-model="form.qtyReleased" :placeholder="$t('common.enter', { field: $t('fields.releaseQuantity') })" />
+        <el-form-item :label="$t('common.fields.releaseQuantity')" prop="qtyReleased">
+          <el-input v-model="form.qtyReleased" :placeholder="$t('common.message.enter', { field: $t('common.fields.releaseQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedStartTime')" prop="plannedStartDate">
-          <el-date-picker clearable v-model="form.plannedStartDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedStartTime') })" />
+        <el-form-item :label="$t('common.fields.plannedStartTime')" prop="plannedStartDate">
+          <el-date-picker clearable v-model="form.plannedStartDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.plannedStartTime') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedCompletionTime')" prop="plannedCompDate">
-          <el-date-picker clearable v-model="form.plannedCompDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedCompletionTime') })" />
+        <el-form-item :label="$t('common.fields.plannedCompletionTime')" prop="plannedCompDate">
+          <el-date-picker clearable v-model="form.plannedCompDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.plannedCompletionTime') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.completedQuantity')" prop="qtyDone">
-          <el-input v-model="form.qtyDone" :placeholder="$t('common.enter', { field: $t('fields.completedQuantity') })" />
+        <el-form-item :label="$t('common.fields.completedQuantity')" prop="qtyDone">
+          <el-input v-model="form.qtyDone" :placeholder="$t('common.message.enter', { field: $t('common.fields.completedQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.scrapQuantity')" prop="qtyScrapped">
-          <el-input v-model="form.qtyScrapped" :placeholder="$t('common.enter', { field: $t('pageLabels.scrapQuantity') })" />
+        <el-form-item :label="$t('common.label.scrapQuantity')" prop="qtyScrapped">
+          <el-input v-model="form.qtyScrapped" :placeholder="$t('common.message.enter', { field: $t('common.label.scrapQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.actualStartTime')" prop="actualStartDate">
-          <el-date-picker clearable v-model="form.actualStartDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pages.actualStartTime') })"> </el-date-picker>
+        <el-form-item :label="$t('common.label.actualStartTime')" prop="actualStartDate">
+          <el-date-picker clearable v-model="form.actualStartDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.label.actualStartTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.actualFinishTime')" prop="actualCompDate">
-          <el-date-picker clearable v-model="form.actualCompDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pageLabels.actualFinishTime') })"> </el-date-picker>
+        <el-form-item :label="$t('common.label.actualFinishTime')" prop="actualCompDate">
+          <el-date-picker clearable v-model="form.actualCompDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.label.actualFinishTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.customerNumber')" prop="customer">
-          <el-input v-model="form.customer" :placeholder="$t('common.enter', { field: $t('fields.customerNumber') })" />
+        <el-form-item :label="$t('common.fields.customerNumber')" prop="customer">
+          <el-input v-model="form.customer" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerNumber') })" />
         </el-form-item>
-        <el-form-item label="客户订单号" prop="customerOrder">
-          <el-input v-model="form.customerOrder" placeholder="请输入客户订单号" />
+        <el-form-item :label="$t('common.label.customerOrderNumber')" prop="customerOrder">
+          <el-input v-model="form.customerOrder" :placeholder="$t('common.message.enter', { field: $t('common.label.customerOrderNumber') })" />
         </el-form-item>
-        <el-form-item label="超产比例" prop="overDeliveryTolerance">
-          <el-input v-model="form.overDeliveryTolerance" placeholder="请输入超产比例" />
+        <el-form-item :label="$t('mes.auto.overproductionRatio_fe68bd')" prop="overDeliveryTolerance">
+          <el-input v-model="form.overDeliveryTolerance" :placeholder="$t('mes.auto.pleaseEnterTheOverproduction_37d404')" />
         </el-form-item>
-        <el-form-item label="考虑报废数量" prop="considerScrap">
-          <el-input v-model="form.considerScrap" placeholder="请输入考虑报废数量" />
+        <el-form-item :label="$t('mes.auto.considerScrapQuantity_556111')" prop="considerScrap">
+          <el-input v-model="form.considerScrap" :placeholder="$t('mes.auto.pleaseEnterTheQuantity_cae614')" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -376,7 +376,7 @@ const submitForm = () => {
       } else {
         await addShopOrder(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -388,7 +388,7 @@ const handleDelete = async (row?: ShopOrderVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('workOrderRecord', _ids)).finally(() => (loading.value = false));
   await delShopOrder(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

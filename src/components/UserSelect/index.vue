@@ -5,7 +5,7 @@
         <!-- 部门树 -->
         <el-col :lg="4" :xs="24" style="">
           <el-card shadow="hover">
-            <el-input v-model="deptName" :placeholder="$t('common.enter', { field: $t('fields.departmentName') })" prefix-icon="Search" clearable />
+            <el-input v-model="deptName" :placeholder="$t('common.message.enter', { field: $t('common.fields.departmentName') })" prefix-icon="Search" clearable />
             <el-tree
               ref="deptTreeRef"
               class="mt-2"
@@ -25,15 +25,15 @@
             <div v-show="showSearch" class="mb-[10px]">
               <el-card shadow="hover">
                 <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-                  <el-form-item :label="$t('fields.accountAlt')" prop="userName">
-                    <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
+                  <el-form-item :label="$t('common.fields.accountAlt')" prop="userName">
+                    <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
                   </el-form-item>
-                  <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
-                    <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.enter', { field: $t('fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
+                  <el-form-item :label="$t('common.fields.mobilePhone')" prop="phonenumber">
+                    <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
                   </el-form-item>
                   <el-form-item>
-                    <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                    <el-button icon="Refresh" @click="() => resetQuery()">{{ $t('common.reset') }}</el-button>
+                    <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                    <el-button icon="Refresh" @click="() => resetQuery()">{{ $t('common.action.reset') }}</el-button>
                   </el-form-item>
                 </el-form>
               </el-card>
@@ -60,18 +60,18 @@
               @checkbox-change="handleCheckboxChange"
             >
               <vxe-column type="checkbox" width="50" align="center" />
-              <vxe-column key="userId" :title="$t('pageLabels.userId')" align="center" field="userId" />
-              <vxe-column key="userName" :title="$t('login.username')" align="center" field="userName" />
-              <vxe-column key="nickName" :title="$t('fields.fullName')" align="center" field="nickName" />
-              <vxe-column key="deptName" :title="$t('fields.department')" align="center" field="deptName" />
-              <vxe-column key="phonenumber" :title="$t('fields.mobilePhone')" align="center" field="phonenumber" width="120" />
-              <vxe-column key="status" :title="$t('common.status')" align="center">
+              <vxe-column key="userId" :title="$t('common.label.userId')" align="center" field="userId" />
+              <vxe-column key="userName" :title="$t('auth.login.username')" align="center" field="userName" />
+              <vxe-column key="nickName" :title="$t('common.fields.fullName')" align="center" field="nickName" />
+              <vxe-column key="deptName" :title="$t('common.fields.department')" align="center" field="deptName" />
+              <vxe-column key="phonenumber" :title="$t('common.fields.mobilePhone')" align="center" field="phonenumber" width="120" />
+              <vxe-column key="status" :title="$t('common.label.status')" align="center">
                 <template #default="scope">
                   <dict-tag :options="sys_normal_disable" :value="scope.row.status"></dict-tag>
                 </template>
               </vxe-column>
 
-              <vxe-column :title="$t('common.createdAt')" align="center" width="160">
+              <vxe-column :title="$t('common.label.createdAt')" align="center" width="160">
                 <template #default="scope">
                   <span>{{ scope.row.createTime }}</span>
                 </template>
@@ -90,14 +90,15 @@
       </el-row>
 
       <template #footer>
-        <el-button @click="close">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="confirm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="close">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="confirm">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import api from '@/api/system/user';
 import { UserQuery, UserVO } from '@/api/system/user/types';
 import { DeptTreeVO, DeptVO } from '@/api/system/dept/types';
@@ -135,7 +136,7 @@ const queryFormRef = ref<ElFormInstance>();
 const tableRef = ref<VxeTableInstance<UserVO>>();
 
 const userDialog = useDialog({
-  title: '用户选择'
+  title: translateMessage('common.auto.userSelection_6cfd23')
 });
 
 const queryParams = ref<UserQuery>({

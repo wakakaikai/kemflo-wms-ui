@@ -9,12 +9,12 @@
           </el-icon>
         </div>
         <div>
-          <h2 class="work-complete-title">{{ $t('pages.reportCompletion') }}</h2>
-          <p>核对生产数量、工时与人员信息后完成本次报工</p>
+          <h2 class="work-complete-title">{{ $t('mes.lineLeader.reportCompletion') }}</h2>
+          <p>{{ $t('mes.lineLeader.verifyQuantitiesHoursAndStaffBeforeCompletingTheReport') }}</p>
         </div>
       </div>
       <div class="report-badge">
-        <span>开工记录</span>
+        <span>{{ $t('mes.lineLeader.startRecord') }}</span>
         <strong>#{{ reportId || '-' }}</strong>
       </div>
     </div>
@@ -23,164 +23,164 @@
       <div v-loading="completePrepareLoading" class="complete-panel-shell is-page-layout">
         <div class="android-panel-dialog complete-panel-dialog">
           <aside class="android-panel-left">
-            <div class="info-section-title"><span>{{ $t('pageLabels.generalInformation') }}</span></div>
+            <div class="info-section-title"><span>{{ $t('common.label.generalInformation') }}</span></div>
             <div class="info-row info-row-split">
               <div class="info-split-item">
-                <span class="info-label">工单单号</span><strong class="info-value info-value-strong">{{ completePrepare.shopOrder || '-' }}</strong>
+                <span class="info-label">{{ $t('mes.lineLeader.workOrderNumber') }}</span><strong class="info-value info-value-strong">{{ completePrepare.shopOrder || '-' }}</strong>
               </div>
               <div class="info-split-item">
-                <span class="info-label">{{ $t('pages.productNumber') }}</span><span class="info-value">{{ completePrepare.item || '-' }}</span>
+                <span class="info-label">{{ $t('common.label.productNumber') }}</span><span class="info-value">{{ completePrepare.item || '-' }}</span>
               </div>
             </div>
             <div class="info-row">
-              <span class="info-label">{{ $t('fields.operationDescription') }}</span><span class="info-value">{{ completePrepare.operationDesc || '-' }}</span>
+              <span class="info-label">{{ $t('common.fields.operationDescription') }}</span><span class="info-value">{{ completePrepare.operationDesc || '-' }}</span>
             </div>
             <div class="info-row">
-              <span class="info-label">{{ $t('fields.productDescription') }}</span><span class="info-value info-value-multiline">{{ completePrepare.productDesc || '-' }}</span>
+              <span class="info-label">{{ $t('common.fields.productDescription') }}</span><span class="info-value info-value-multiline">{{ completePrepare.productDesc || '-' }}</span>
             </div>
-            <div class="info-section-title"><span>生产数据</span></div>
+            <div class="info-section-title"><span>{{ $t('common.label.productionData') }}</span></div>
             <div class="info-row info-row-split numeric-row">
               <div class="info-split-item">
-                <span class="info-label">{{ $t('fields.plannedQuantity') }}</span><span class="info-value">{{ formatIntegerValue(completePrepare.qtyToBuild) }}</span>
+                <span class="info-label">{{ $t('common.fields.plannedQuantity') }}</span><span class="info-value">{{ formatIntegerValue(completePrepare.qtyToBuild) }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">已报工数量</span><span class="info-value">{{ formatIntegerValue(completePrepare.qtyReported) }}</span>
+                <span class="info-label">{{ $t('mes.lineLeader.reportedQuantity') }}</span><span class="info-value">{{ formatIntegerValue(completePrepare.qtyReported) }}</span>
               </div>
             </div>
             <div class="info-row info-row-split numeric-row">
               <div class="info-split-item">
-                <span class="info-label">理论产量</span><span class="info-value">{{ formatCount(completePrepare.theoryOutput) }}</span>
+                <span class="info-label">{{ $t('mes.lineLeader.theoreticalOutput') }}</span><span class="info-value">{{ formatCount(completePrepare.theoryOutput) }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">良品数量</span>
+                <span class="info-label">{{ $t('mes.lineLeader.goodQuantity') }}</span>
                 <el-input-number v-if="!completePrepare.qtyReportReadOnly" :model-value="completePrepare.qtyReport" :min="0" :precision="0" :step="1" controls-position="right" class="qty-input" @update:model-value="handleCompleteFieldChange('qtyReport', Number($event || 0))" />
                 <span v-else class="info-value">{{ formatIntegerValue(completePrepare.qtyReport) }}</span>
               </div>
             </div>
             <div class="info-row info-row-split numeric-row">
               <div class="info-split-item">
-                <span class="info-label">不良数量</span>
+                <span class="info-label">{{ $t('common.label.defectQuantity') }}</span>
                 <el-input-number :model-value="completePrepare.qtyScrapped" :min="0" :precision="0" :step="1" controls-position="right" class="qty-input" @update:model-value="handleCompleteFieldChange('qtyScrapped', Number($event || 0))" />
               </div>
               <div class="info-split-item">
-                <span class="info-label">标准/实际人数</span><span class="info-value">{{ formatCount(completePrepare.standardPersonNumber) }} / {{ formatCount(completePrepare.actualPersonNumber) }}</span>
+                <span class="info-label">{{ $t('mes.lineLeader.standardActualHeadcount') }}</span><span class="info-value">{{ formatCount(completePrepare.standardPersonNumber) }} / {{ formatCount(completePrepare.actualPersonNumber) }}</span>
               </div>
             </div>
             <div class="info-row">
-              <span class="info-label">班别班次</span><span class="info-value shift-display">{{ completePrepare.shiftDisplay || completePrepare.productionShift || '-' }}</span>
+              <span class="info-label">{{ $t('mes.lineLeader.shift') }}</span><span class="info-value shift-display">{{ completePrepare.shiftDisplay || completePrepare.productionShift || '-' }}</span>
             </div>
             <div class="info-row info-row-split time-row">
               <div class="info-split-item">
-                <span class="info-label">{{ $t('fields.productionStartTime') }}</span><span class="info-value">{{ completePrepare.startDateTime || '-' }}</span>
+                <span class="info-label">{{ $t('common.fields.productionStartTime') }}</span><span class="info-value">{{ completePrepare.startDateTime || '-' }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">{{ $t('fields.completionTime') }}</span>
+                <span class="info-label">{{ $t('common.fields.completionTime') }}</span>
                 <el-date-picker :model-value="completePrepare.endDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" class="start-time-picker" :disabled-date="disabledEndDate" :disabled-hours="disabledEndHours" :disabled-minutes="disabledEndMinutes" :disabled-seconds="disabledEndSeconds" @update:model-value="handleCompleteFieldChange('endDateTime', $event)" style="margin-left: -30px" />
               </div>
             </div>
-            <div class="info-section-title"><span>工时统计</span></div>
+            <div class="info-section-title"><span>{{ $t('mes.lineLeader.timeSummary') }}</span></div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">{{ $t('fields.elapsedTime') }}</span><span class="info-value">{{ formatCount(completePrepare.totalDuration) }}</span>
+                <span class="info-label">{{ $t('common.fields.elapsedTime') }}</span><span class="info-value">{{ formatCount(completePrepare.totalDuration) }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">{{ $t('fields.breakDuration') }}</span><span class="info-value readonly-value">{{ formatCount(completePrepare.restDuration) }}</span>
+                <span class="info-label">{{ $t('common.fields.breakDuration') }}</span><span class="info-value readonly-value">{{ formatCount(completePrepare.restDuration) }}</span>
               </div>
             </div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">{{ $t('pages.actionTime') }}</span><span class="info-value">{{ formatCount(completePrepare.operationDuration) }}</span>
+                <span class="info-label">{{ $t('common.label.actionTime') }}</span><span class="info-value">{{ formatCount(completePrepare.operationDuration) }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">{{ $t('fields.exceptionTime') }}</span><span class="info-value metric-danger">{{ formatCount(completePrepare.abnormalDuration) }}</span>
+                <span class="info-label">{{ $t('common.fields.exceptionTime') }}</span><span class="info-value metric-danger">{{ formatCount(completePrepare.abnormalDuration) }}</span>
               </div>
             </div>
             <div class="info-row compact-row">
-              <span class="info-label">有效时间</span><span class="info-value">{{ formatCount(completePrepare.effectiveDuration) }}</span>
+              <span class="info-label">{{ $t('mes.lineLeader.effectiveTime') }}</span><span class="info-value">{{ formatCount(completePrepare.effectiveDuration) }}</span>
             </div>
-            <div class="info-section-title"><span>产能与人时</span></div>
+            <div class="info-section-title"><span>{{ $t('mes.lineLeader.capacityAndLaborHours') }}</span></div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">{{ $t('fields.standardCapacity') }}</span><strong class="info-value capacity-value">{{ formatCount(completePrepare.standardCapacity) }}</strong>
+                <span class="info-label">{{ $t('common.fields.standardCapacity') }}</span><strong class="info-value capacity-value">{{ formatCount(completePrepare.standardCapacity) }}</strong>
               </div>
               <div class="info-split-item">
-                <span class="info-label">实际产能</span><span class="info-value">{{ formatCount(actualCapacity) }}</span>
-              </div>
-            </div>
-            <div class="info-row info-row-split compact-row">
-              <div class="info-split-item">
-                <span class="info-label">理论时间</span><span class="info-value">{{ formatCount(theoryDuration) }}</span>
-              </div>
-              <div class="info-split-item">
-                <span class="info-label">实际时间</span><span class="info-value">{{ formatCount(completePrepare.effectiveDuration) }}</span>
+                <span class="info-label">{{ $t('common.label.actualCapacity') }}</span><span class="info-value">{{ formatCount(actualCapacity) }}</span>
               </div>
             </div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">员工出勤人时</span><strong class="info-value metric-emphasis">{{ formatCount(employeeAttendanceTime) }}</strong>
+                <span class="info-label">{{ $t('mes.lineLeader.theoreticalTime') }}</span><span class="info-value">{{ formatCount(theoryDuration) }}</span>
               </div>
               <div class="info-split-item">
-                <span class="info-label">员工操作人时</span><strong class="info-value metric-emphasis">{{ formatCount(employeeOperationTime) }}</strong>
+                <span class="info-label">{{ $t('common.label.actualTime') }}</span><span class="info-value">{{ formatCount(completePrepare.effectiveDuration) }}</span>
               </div>
             </div>
             <div class="info-row info-row-split compact-row">
               <div class="info-split-item">
-                <span class="info-label">实际有效人时</span><strong class="info-value metric-emphasis">{{ formatCount(completePrepare.personTime) }}</strong>
+                <span class="info-label">{{ $t('mes.lineLeader.attendanceHours') }}</span><strong class="info-value metric-emphasis">{{ formatCount(employeeAttendanceTime) }}</strong>
               </div>
               <div class="info-split-item">
-                <span class="info-label">理论人时</span><span class="info-value">{{ formatCount(theoryPersonTime) }}</span>
+                <span class="info-label">{{ $t('mes.lineLeader.operatorHours') }}</span><strong class="info-value metric-emphasis">{{ formatCount(employeeOperationTime) }}</strong>
+              </div>
+            </div>
+            <div class="info-row info-row-split compact-row">
+              <div class="info-split-item">
+                <span class="info-label">{{ $t('mes.lineLeader.effectiveLaborHours') }}</span><strong class="info-value metric-emphasis">{{ formatCount(completePrepare.personTime) }}</strong>
+              </div>
+              <div class="info-split-item">
+                <span class="info-label">{{ $t('mes.lineLeader.theoreticalLaborHours') }}</span><span class="info-value">{{ formatCount(theoryPersonTime) }}</span>
               </div>
             </div>
           </aside>
 
           <section class="android-panel-right">
             <el-tabs v-model="completePanelTab" class="employee-tabs">
-              <el-tab-pane label="待报工条码" name="barcode" />
-              <el-tab-pane label="例外时间明细" name="exception" />
-              <el-tab-pane :label="`员工打卡信息 (${completePrepare.reportEmployeeList?.length || 0})`" name="employee" />
+              <el-tab-pane :label="$t('mes.lineLeader.barcodesPendingReporting')" name="barcode" />
+              <el-tab-pane :label="$t('mes.lineLeader.exceptionTimeDetails')" name="exception" />
+              <el-tab-pane :label="`${$t('mes.lineLeader.staffTime')} (${completePrepare.reportEmployeeList?.length || 0})`" name="employee" />
             </el-tabs>
 
             <div v-if="completePanelTab === 'barcode'" class="complete-tab-panel">
-              <el-table :data="completePrepare.pendingBarcodeList || []" :height="completeTableHeight" empty-text="暂无待报工条码" :row-class-name="resolveBarcodeRowClass">
+              <el-table :data="completePrepare.pendingBarcodeList || []" :height="completeTableHeight" :empty-text="$t('mes.lineLeader.noBarcodesPendingReporting')" :row-class-name="resolveBarcodeRowClass">
                 <el-table-column label="" width="48">
                   <template #default="{ row }">
                     <el-checkbox :model-value="row.checked" :disabled="!row.selectable" @change="(value) => handleBarcodeToggle(row.type, Boolean(value))" />
                   </template>
                 </el-table-column>
-                <el-table-column label="项目" prop="item" min-width="120" />
-                <el-table-column label="起始时间" prop="startTime" min-width="150" />
-                <el-table-column label="截止时间" prop="endTime" min-width="150" />
-                <el-table-column :label="$t('fields.quantity')" prop="qty" width="90" align="right" :formatter="formatInteger" />
+                <el-table-column :label="$t('common.label.item')" prop="item" min-width="120" />
+                <el-table-column :label="$t('mes.lineLeader.startTime')" prop="startTime" min-width="150" />
+                <el-table-column :label="$t('mes.lineLeader.endTime')" prop="endTime" min-width="150" />
+                <el-table-column :label="$t('common.fields.quantity')" prop="qty" width="90" align="right" :formatter="formatInteger" />
               </el-table>
               <div class="barcode-legend">
-                <span class="legend-item legend-required">红色：必选项（报工起迄时间之间发生）</span>
-                <span class="legend-item legend-optional">橙色：可选项（报工开始时间之前发生）</span>
-                <span class="legend-item legend-disabled">灰色：不可选项（报工结束时间之后发生）</span>
+                <span class="legend-item legend-required">{{ $t('mes.lineLeader.redRequiredDuringTheReportingPeriod') }}</span>
+                <span class="legend-item legend-optional">{{ $t('mes.lineLeader.orangeOptionalBeforeTheReportingPeriod') }}</span>
+                <span class="legend-item legend-disabled">{{ $t('mes.lineLeader.grayUnavailableAfterTheReportingPeriod') }}</span>
               </div>
             </div>
 
             <div v-else-if="completePanelTab === 'exception'" class="complete-tab-panel">
-              <el-table :data="completePrepare.exceptionTimeList || []" :height="completeTableHeight" empty-text="暂无例外时间明细">
-                <el-table-column label="例外类型" min-width="120">
+              <el-table :data="completePrepare.exceptionTimeList || []" :height="completeTableHeight" :empty-text="$t('mes.lineLeader.noExceptionTimes')">
+                <el-table-column :label="$t('mes.lineLeader.exceptionType')" min-width="120">
                   <template #default="{ row }">
                     {{ row.typeDesc || row.type || '-' }}
                   </template>
                 </el-table-column>
-                <el-table-column :label="$t('fields.startTime')" prop="startTime" min-width="150" />
-                <el-table-column :label="$t('fields.endTime')" prop="endTime" min-width="150" />
-                <el-table-column label="时长(分钟)" prop="duration" width="110" />
+                <el-table-column :label="$t('common.fields.startTime')" prop="startTime" min-width="150" />
+                <el-table-column :label="$t('common.fields.endTime')" prop="endTime" min-width="150" />
+                <el-table-column :label="$t('mes.lineLeader.durationMin')" prop="duration" width="110" />
               </el-table>
             </div>
 
             <div v-else class="complete-tab-panel">
-              <el-table :data="completePrepare.reportEmployeeList || []" :height="completeTableHeight" empty-text="暂无员工打卡信息">
-                <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="110" fixed="left" />
-                <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" fixed="left" />
-                <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" min-width="180" class-name="datetime-column" />
-                <el-table-column :label="$t('fields.clockOutTime')" prop="offLineTime" min-width="180" class-name="datetime-column" />
-                <el-table-column label="出勤时长(分钟)" prop="duration" width="130" />
-                <el-table-column label="操作时长(分钟)" prop="operationDuration" width="130" />
-                <el-table-column label="有效时长(分钟)" prop="effectiveDuration" width="130" />
+              <el-table :data="completePrepare.reportEmployeeList || []" :height="completeTableHeight" :empty-text="$t('mes.lineLeader.noEmployeeTimeEntries')">
+                <el-table-column :label="$t('common.fields.employeeNumber')" prop="employeeId" width="110" fixed="left" />
+                <el-table-column :label="$t('common.fields.fullName')" prop="employeeName" width="100" fixed="left" />
+                <el-table-column :label="$t('common.fields.clockInTime')" prop="onLineTime" min-width="180" class-name="datetime-column" />
+                <el-table-column :label="$t('common.fields.clockOutTime')" prop="offLineTime" min-width="180" class-name="datetime-column" />
+                <el-table-column :label="$t('mes.lineLeader.attendanceMin')" prop="duration" width="130" />
+                <el-table-column :label="$t('mes.lineLeader.operatingTimeMin')" prop="operationDuration" width="130" />
+                <el-table-column :label="$t('mes.lineLeader.effectiveTimeMin')" prop="effectiveDuration" width="130" />
               </el-table>
             </div>
           </section>
@@ -190,19 +190,19 @@
           <div class="complete-kpi-area">
             <div class="complete-kpi-bar">
               <div class="kpi-item" :class="rateLevelClass(completePrepare.goodRate)">
-                <span>{{ $t('pages.qualityRate') }}</span>
+                <span>{{ $t('common.label.qualityRate') }}</span>
                 <strong>{{ formatPercent(completePrepare.goodRate) }}</strong>
               </div>
               <div class="kpi-item" :class="rateLevelClass(completePrepare.timeRate)">
-                <span>时间稼动率</span>
+                <span>{{ $t('mes.shopOrderReport.sprayReport.availability') }}</span>
                 <strong>{{ formatPercent(completePrepare.timeRate) }}</strong>
               </div>
               <div class="kpi-item" :class="rateLevelClass(completePrepare.speedRate)">
-                <span>{{ $t('pages.performance') }}</span>
+                <span>{{ $t('common.label.performance') }}</span>
                 <strong>{{ formatPercent(completePrepare.speedRate) }}</strong>
               </div>
               <div class="kpi-item" :class="rateLevelClass(completePrepare.oeeRate)">
-                <span>综合效率OEE</span>
+                <span>{{ $t('mes.lineLeader.overallOee') }}</span>
                 <strong>{{ formatPercent(completePrepare.oeeRate) }}</strong>
               </div>
             </div>
@@ -213,8 +213,8 @@
         </div>-->
           </div>
           <div class="work-complete-footer">
-            <el-button class="complete-action-button" size="large" @click="goBack">{{ $t('common.cancel') }}</el-button>
-            <el-button class="complete-action-button" type="primary" size="large" :loading="submitLoading" @click="handleWorkComplete">确认完工</el-button>
+            <el-button class="complete-action-button" size="large" @click="goBack">{{ $t('common.action.cancel') }}</el-button>
+            <el-button class="complete-action-button" type="primary" size="large" :loading="submitLoading" @click="handleWorkComplete">{{ $t('mes.lineLeader.confirmCompletion') }}</el-button>
           </div>
         </div>
       </div>
@@ -343,7 +343,7 @@ const handleCompleteFieldChange = (field: 'qtyReport' | 'qtyScrapped' | 'endDate
   if (field === 'endDateTime') {
     const endDateTime = String(value || '');
     if (!isEndTimeWithin24Hours(endDateTime)) {
-      ElMessage.warning(translateMessage('feedback.finishWithin24HoursOfStartingWork'));
+      ElMessage.warning(translateMessage('mes.lineLeader.finishWithin24HoursOfStartingWork'));
       return;
     }
     completeForm.endDateTime = endDateTime;
@@ -476,16 +476,16 @@ const goBack = () => {
 
 const handleWorkComplete = async () => {
   if (!reportId.value) {
-    ElMessage.warning(translateMessage('feedback.startRecordMissing'));
+    ElMessage.warning(translateMessage('mes.lineLeader.startRecordMissing'));
     return;
   }
   const endDateTime = completePrepare.value.endDateTime || completeForm.endDateTime;
   if (!endDateTime) {
-    ElMessage.warning(translateMessage('feedback.selectCompletionTimeFirst'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectCompletionTimeFirst'));
     return;
   }
   if (!isEndTimeWithin24Hours(endDateTime)) {
-    ElMessage.warning(translateMessage('feedback.finishWithin24HoursOfStartingWork'));
+    ElMessage.warning(translateMessage('mes.lineLeader.finishWithin24HoursOfStartingWork'));
     return;
   }
 
@@ -502,7 +502,7 @@ const handleWorkComplete = async () => {
       abnormalDuration: 0,
       sfcSelections: buildSfcSelections()
     });
-    ElMessage.success(translateMessage('feedback.completionReported'));
+    ElMessage.success(translateMessage('mes.lineLeader.completionReported'));
     goBack();
   } finally {
     submitLoading.value = false;
@@ -511,7 +511,7 @@ const handleWorkComplete = async () => {
 
 onMounted(async () => {
   if (!reportId.value) {
-    ElMessage.warning(translateMessage('feedback.cannotReportCompletionWithoutAStartRecord'));
+    ElMessage.warning(translateMessage('mes.lineLeader.cannotReportCompletionWithoutAStartRecord'));
     return;
   }
   completeForm.endDateTime = now();

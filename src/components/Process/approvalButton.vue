@@ -1,14 +1,14 @@
 <template>
   <div style="display: flex; justify-content: space-between">
     <div>
-      <el-button v-if="submitButtonShow" :loading="props.buttonLoading" type="info" @click="submitForm('draft', mode)">暂存</el-button>
-      <el-button v-if="submitButtonShow" :loading="props.buttonLoading" type="primary" @click="submitForm('submit', mode)">{{ $t('common.submit') }}</el-button>
-      <el-button v-if="approvalButtonShow" :loading="props.buttonLoading" type="primary" @click="approvalVerifyOpen">审批</el-button>
-      <el-button v-if="props.id && props.status !== 'draft'" type="primary" @click="handleApprovalRecord">流程进度</el-button>
+      <el-button v-if="submitButtonShow" :loading="props.buttonLoading" type="info" @click="submitForm('draft', mode)">{{ $t('common.label.saveDraft') }}</el-button>
+      <el-button v-if="submitButtonShow" :loading="props.buttonLoading" type="primary" @click="submitForm('submit', mode)">{{ $t('common.action.submit') }}</el-button>
+      <el-button v-if="approvalButtonShow" :loading="props.buttonLoading" type="primary" @click="approvalVerifyOpen">{{ $t('common.label.approval') }}</el-button>
+      <el-button v-if="props.id && props.status !== 'draft'" type="primary" @click="handleApprovalRecord">{{ $t('workflow.process.workflowProgress') }}</el-button>
       <slot />
     </div>
     <div>
-      <el-button style="float: right" @click="goBack()">{{ $t('common.back') }}</el-button>
+      <el-button style="float: right" @click="goBack()">{{ $t('common.action.back') }}</el-button>
     </div>
   </div>
 </template>

@@ -3,11 +3,11 @@
     <div class="dashboard-header">
       <div class="header-left">
         <img v-if="tenantId == '000001'" src="@/assets/logo/yakima-logo.png" alt="Logo" class="logo" @click="toggleFullscreen" />
-        <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" :title="'点击切换全屏'" @click.stop="toggleFullscreen" />
+        <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" :title="$t('scada.auto.tapToSwitchTo_f6ddfc')" @click.stop="toggleFullscreen" />
       </div>
-      <div class="header-center" :title="'点击打开看板配置'" @click="showSettings = true">
-        <h2 class="page-title">生产缺料监控看板</h2>
-        <el-tag v-if="lastRefreshTime" type="primary" effect="light" class="refresh-tag"> 数据更新 {{ lastRefreshTime }} </el-tag>
+      <div class="header-center" :title="$t('scada.auto.clickToOpenDashboard_c11062')" @click="showSettings = true">
+        <h2 class="page-title">{{ $t('scada.auto.productionMaterialShortageMonitoring_2a4e04') }}</h2>
+        <el-tag v-if="lastRefreshTime" type="primary" effect="light" class="refresh-tag"> {{ $t('scada.auto.dataUpdate_8292ac') }} {{ lastRefreshTime }} </el-tag>
       </div>
       <div class="header-right">
         <div class="time-wrap">
@@ -31,10 +31,10 @@
 
     <section class="main-stage">
       <aside class="col-left col-side">
-        <ShortagePanel title="缺料物料TOP5" tone="orange">
+        <ShortagePanel :title="$t('scada.auto.topMaterialsWithShortages_417e7e')" tone="orange">
           <ShortageMaterialBar :items="materialTop5" />
         </ShortagePanel>
-        <ShortagePanel title="缺料明细清单" tone="danger" flex class="detail-panel-wrap">
+        <ShortagePanel :title="$t('scada.auto.detailedListOfMaterial_13ba0d')" tone="danger" flex class="detail-panel-wrap">
           <template #title-extra>
             <div class="open-count-badge">
               <span class="badge-corner badge-corner-tl" />
@@ -42,11 +42,11 @@
               <span class="badge-corner badge-corner-bl" />
               <span class="badge-corner badge-corner-br" />
               <span class="badge-text">
-                {{ $t('pages.total') }}<em class="count-num">{{ openShortageLines.length }}</em> {{ $t('pages.records') }}
+                {{ $t('common.label.total') }}<em class="count-num">{{ openShortageLines.length }}</em> {{ $t('common.label.records') }}
               </span>
             </div>
           </template>
-          <ShortageScrollTable bigscreen :rows="detailScrollRows" :columns="detailColumns" :display-limit="settingsForm.displayLimit" :scroll-speed="settingsForm.scrollSpeed" :enable-scroll="settingsForm.enableScroll" empty-text="暂无待处理缺料单据" />
+          <ShortageScrollTable bigscreen :rows="detailScrollRows" :columns="detailColumns" :display-limit="settingsForm.displayLimit" :scroll-speed="settingsForm.scrollSpeed" :enable-scroll="settingsForm.enableScroll" :empty-text="$t('scada.auto.noPendingMaterialShortage_8b8c70')" />
         </ShortagePanel>
       </aside>
 
@@ -57,20 +57,20 @@
       </main>
 
       <aside class="col-right col-side">
-        <ShortagePanel title="指标水球图" tone="orange" class="liquid-panel-wrap">
+        <ShortagePanel :title="$t('scada.auto.indicatorBubbleChart_337dc1')" tone="orange" class="liquid-panel-wrap">
           <div class="liquid-row">
             <ShortageLiquidGauge
-              title="库存满足率"
+              :title="$t('scada.auto.inventoryFulfillmentRate_28133d')"
               :value="liquidInventoryFulfillmentRate"
               threshold-mode="inventory-fulfillment"
             />
-            <ShortageLiquidGauge title="需求满足率" :value="centerHubData.demandFulfillmentRate" color="cyan" />
+            <ShortageLiquidGauge :title="$t('scada.auto.demandFulfillmentRate_29601f')" :value="centerHubData.demandFulfillmentRate" color="cyan" />
           </div>
         </ShortagePanel>
-        <ShortagePanel title="库存满足分析">
+        <ShortagePanel :title="$t('scada.auto.inventoryFulfillmentAnalysis_25a772')">
           <ShortageFulfillmentPanel :summary="fulfillmentSummary" />
         </ShortagePanel>
-        <ShortagePanel :title="$t('pageLabels.availableStock')" flex class="stock-panel-wrap">
+        <ShortagePanel :title="$t('common.label.availableStock')" flex class="stock-panel-wrap">
           <template #title-extra>
             <div class="open-count-badge open-count-badge--stock">
               <span class="badge-corner badge-corner-tl" />
@@ -78,62 +78,62 @@
               <span class="badge-corner badge-corner-bl" />
               <span class="badge-corner badge-corner-br" />
               <span class="badge-text">
-                {{ $t('pages.total') }}<em class="count-num">{{ realtimeStockList.length }}</em> {{ $t('pages.records') }}
+                {{ $t('common.label.total') }}<em class="count-num">{{ realtimeStockList.length }}</em> {{ $t('common.label.records') }}
               </span>
             </div>
           </template>
-          <ShortageScrollTable bigscreen stock-mode :rows="stockScrollRows" :columns="stockColumns" :display-limit="settingsForm.stockDisplayLimit" :scroll-speed="settingsForm.stockScrollSpeed" :enable-scroll="settingsForm.enableScroll" empty-text="暂无实时库存数据" />
+          <ShortageScrollTable bigscreen stock-mode :rows="stockScrollRows" :columns="stockColumns" :display-limit="settingsForm.stockDisplayLimit" :scroll-speed="settingsForm.stockScrollSpeed" :enable-scroll="settingsForm.enableScroll" :empty-text="$t('scada.auto.noRealTimeInventory_a43b84')" />
         </ShortagePanel>
       </aside>
     </section>
 
     <div class="board-bottom">
       <div class="board-bottom-text">
-        <h5><span class="bottom-top">缺料监控数据</span></h5>
+        <h5><span class="bottom-top">{{ $t('scada.auto.materialShortageMonitoringData_8189f1') }}</span></h5>
         <p>Shortage Monitoring Data</p>
       </div>
     </div>
 
-    <el-dialog v-model="showSettings" :title="'看板参数配置'" width="700px" append-to-body class="config-dialog" modal-class="shortage-board-dialog-modal">
+    <el-dialog v-model="showSettings" :title="$t('scada.auto.dashboardParameterConfiguration_6222c9')" width="700px" append-to-body class="config-dialog" modal-class="shortage-board-dialog-modal">
       <el-form :model="settingsForm" label-width="130px" size="large">
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item :label="'明细展示行数'">
+            <el-form-item :label="$t('scada.auto.numberOfRowsDisplayed_8c22b0')">
               <el-slider v-model="settingsForm.displayLimit" :min="5" :max="100" :step="1" show-input />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="'明细滚动速度'">
+            <el-form-item :label="$t('scada.auto.detailsScrollingSpeed_a77a27')">
               <el-slider v-model="settingsForm.scrollSpeed" :min="0.2" :max="2" :step="0.1" show-input />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="'可用库存展示行数'">
+            <el-form-item :label="$t('scada.auto.numberOfRowsTo_d2f881')">
               <el-slider v-model="settingsForm.stockDisplayLimit" :min="5" :max="100" :step="1" show-input />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="'可用库存滚动速度'">
+            <el-form-item :label="$t('scada.auto.availableInventoryScrollingSpeed_091528')">
               <el-slider v-model="settingsForm.stockScrollSpeed" :min="0.2" :max="2" :step="0.1" show-input />
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item :label="'自动刷新'">
+            <el-form-item :label="$t('scada.auto.autoRefresh_297a7e')">
               <el-switch v-model="settingsForm.autoRefresh"  />
             </el-form-item>
           </el-col>
           <el-col :span="24" v-if="settingsForm.autoRefresh">
-            <el-form-item :label="'刷新间隔'">
+            <el-form-item :label="$t('scada.common.refreshInterval')">
               <el-input-number v-model="settingsForm.refreshInterval" :min="15" :max="300" :step="5">
-                <template #suffix>{{ $t('pages.sec') }}</template>
+                <template #suffix>{{ $t('common.label.sec') }}</template>
               </el-input-number>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
-        <el-button size="large" @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" size="large" @click="saveSettings">{{ $t('pages.saveSettings') }}</el-button>
+        <el-button size="large" @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" size="large" @click="saveSettings">{{ $t('common.label.saveSettings') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -265,45 +265,45 @@ const detailScrollRows = computed(() => openShortageLines.value.slice(0, MAX_SCR
 const statCards = computed(() => [
   {
     key: 'openLineCount',
-    title: '缺料明细数',
+    title: translateMessage('scada.auto.numberOfMaterialShortage_9b9079'),
     value: openShortageLines.value.length,
-    subLabel: '待处理单据',
+    subLabel: translateMessage('scada.auto.documentsPendingProcessing_495b8a'),
     subValue: '',
     themeClass: 'card-danger',
     iconClass: 'shortageMaterial'
   },
   {
     key: 'inventorySatisfied',
-    title: '满足需求',
+    title: translateMessage('scada.auto.meetDemand_66aec9'),
     value: fulfillmentSummary.value?.fullLineCount ?? 0,
-    subLabel: '库存可满足单据',
+    subLabel: translateMessage('scada.auto.inventoryCanFulfillThe_63b269'),
     subValue: '',
     themeClass: 'card-blue',
     iconClass: 'issue'
   },
   {
     key: 'workOrderCount',
-    title: '缺料工单数',
+    title: translateMessage('scada.auto.numberOfWorkOrders_acd9e5'),
     value: uniqueShortageWorkOrderCount.value,
-    subLabel: '涉及工单',
+    subLabel: translateMessage('scada.auto.workOrdersInvolved_6c5673'),
     subValue: '',
     themeClass: 'card-yellow',
     iconClass: 'task'
   },
   {
     key: 'materialCount',
-    title: '缺料种数',
+    title: translateMessage('scada.auto.numberOfMissingMaterial_7a7d73'),
     value: uniqueShortageMaterialCount.value,
-    subLabel: '物料种类',
+    subLabel: translateMessage('scada.auto.materialType_b1d84e'),
     subValue: '',
     themeClass: 'card-orange',
     iconClass: 'barcode'
   },
   {
     key: 'closureDemand',
-    title: '满足结案需求数',
+    title: translateMessage('scada.auto.numberOfCaseClosure_9eae8b'),
     value: fulfillmentSummary.value?.fullCount ?? 0,
-    subLabel: '历史结案需求',
+    subLabel: translateMessage('scada.auto.historicalClosureRequirements_6fd544'),
     subValue: '',
     themeClass: 'card-green',
     iconClass: 'material-supermarket'
@@ -389,10 +389,10 @@ const stockScrollRows = computed(() => realtimeStockList.value.slice(0, MAX_SCRO
 const materialTop5 = computed(() => aggregateShortageMaterialRank(shortageDetailLines.value, 5));
 
 const detailColumns: ScrollColumn[] = [
-  { key: 'workOrderNo', label: '工单号', flex: 0.85, minWidth: '72px', render: (row) => row.workOrderNo || '-' },
+  { key: 'workOrderNo', label: translateMessage('common.fields.workOrderNumber'), flex: 0.85, minWidth: '72px', render: (row) => row.workOrderNo || '-' },
   {
     key: 'materialCode',
-    label: '物料编码',
+    label: translateMessage('common.fields.materialCode'),
     flex: 1.2,
     minWidth: '96px',
     headerAlign: 'center',
@@ -400,10 +400,10 @@ const detailColumns: ScrollColumn[] = [
     className: 'cell-material-code',
     render: (row) => row.materialCode || '-'
   },
-  { key: 'materialName', label: '物料名称', flex: 1.2, headerAlign: 'center', align: 'left', render: (row) => row.materialName || '-' },
+  { key: 'materialName', label: translateMessage('common.fields.materialName'), flex: 1.2, headerAlign: 'center', align: 'left', render: (row) => row.materialName || '-' },
   {
     key: 'shortageQty',
-    label: '缺料数量',
+    label: translateMessage('wms.common.shortageQuantity'),
     flex: 0.75,
     minWidth: '64px',
     headerAlign: 'center',
@@ -414,11 +414,11 @@ const detailColumns: ScrollColumn[] = [
 ];
 
 const stockColumns: ScrollColumn[] = [
-  { key: 'materialCode', label: '物料编码', flex: 1, render: (row) => String(row.materialCode || '-') },
-  { key: 'materialName', label: '物料名称', flex: 1.35, align: 'left', render: (row) => String(row.materialName || '-') },
+  { key: 'materialCode', label: translateMessage('common.fields.materialCode'), flex: 1, render: (row) => String(row.materialCode || '-') },
+  { key: 'materialName', label: translateMessage('common.fields.materialName'), flex: 1.35, align: 'left', render: (row) => String(row.materialName || '-') },
   {
     key: 'qty',
-    label: '数量',
+    label: translateMessage('common.fields.quantity'),
     flex: 0.75,
     headerAlign: 'right',
     align: 'right',
@@ -497,7 +497,7 @@ function updateDateTime() {
 
 function toggleFullscreen() {
   if (!document.fullscreenEnabled) {
-    proxy?.$modal?.msgWarning(translateMessage('feedback.fullScreenUnavailableInThisBrowser'));
+    proxy?.$modal?.msgWarning(translateMessage('scada.shortageTask.fullScreenUnavailableInThisBrowser'));
     return;
   }
   if (!isFullscreen.value) {
@@ -538,7 +538,7 @@ function syncChromeVisibility() {
 
 function saveSettings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...settingsForm }));
-  proxy?.$modal?.msgSuccess(translateMessage('feedback.dashboardConfigurationSaved'));
+  proxy?.$modal?.msgSuccess(translateMessage('scada.shortageTask.dashboardConfigurationSaved'));
   showSettings.value = false;
 }
 

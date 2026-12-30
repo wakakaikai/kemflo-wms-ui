@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="消息主题" prop="messageTitle">
-              <el-input v-model="queryParams.messageTitle" :placeholder="$t('common.enter', { field: $t('fields.linkedMessageSubject') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('mes.auto.messageTopic_a30df9')" prop="messageTitle">
+              <el-input v-model="queryParams.messageTitle" :placeholder="$t('common.message.enter', { field: $t('common.fields.linkedMessageSubject') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="接收者" prop="recipientUserName">
-              <el-input v-model="queryParams.recipientUserName" placeholder="请输入接收者姓名" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('mes.auto.receiver_c17966')" prop="recipientUserName">
+              <el-input v-model="queryParams.recipientUserName" :placeholder="$t('mes.auto.pleaseEnterRecipientName_53c4c5')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:messageTitleRecipient:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:messageTitleRecipient:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:messageTitleRecipient:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:messageTitleRecipient:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:messageTitleRecipient:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:messageTitleRecipient:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:messageTitleRecipient:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:messageTitleRecipient:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -41,15 +41,15 @@
       <el-table v-loading="loading" :data="messageTitleRecipientList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column label="消息主题" align="center" prop="messageTitle" />
-        <el-table-column label="接收者" align="center" prop="recipientUserName" />
+        <el-table-column :label="$t('mes.auto.messageTopic_a30df9')" align="center" prop="messageTitle" />
+        <el-table-column :label="$t('mes.auto.receiver_c17966')" align="center" prop="recipientUserName" />
         <!--        <el-table-column label="备注" align="center" prop="remark" />-->
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:messageTitleRecipient:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:messageTitleRecipient:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -64,7 +64,7 @@
         <!--        <el-form-item label="关联的消息主题" prop="messageTitle">
           <el-input v-model="form.messageTitle" placeholder="请输入关联的消息主题" />
         </el-form-item>-->
-        <el-form-item label="接收呼叫消息">
+        <el-form-item :label="$t('mes.auto.receiveCallMessages_6f1afe')">
           <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
             <el-checkbox v-for="messageTitle in messageTitles" :key="messageTitle" :label="messageTitle" :value="messageTitle">
               {{ messageTitle }}
@@ -80,8 +80,8 @@
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -214,7 +214,7 @@ const submitForm = () => {
       } else {
         await addMessageTitleRecipient(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -226,7 +226,7 @@ const handleDelete = async (row?: MessageTitleRecipientVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('messageTopicRecipient', _ids)).finally(() => (loading.value = false));
   await delMessageTitleRecipient(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

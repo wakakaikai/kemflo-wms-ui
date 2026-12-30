@@ -4,32 +4,32 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" inline label-width="auto">
-            <el-form-item label="流程单号" prop="flowNumber">
-              <el-input v-model="queryParams.flowNumber" clearable placeholder="请输入流程单号" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('qms.materialException.processDocumentNumber')" prop="flowNumber">
+              <el-input v-model="queryParams.flowNumber" clearable :placeholder="$t('common.message.enter', { field: $t('qms.materialException.processDocumentNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.inspectionOrderNumber')" prop="inspectionNumber">
-              <el-input v-model="queryParams.inspectionNumber" clearable :placeholder="$t('common.enter', { field: $t('fields.inspectionOrderNumber') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.inspectionOrderNumber')" prop="inspectionNumber">
+              <el-input v-model="queryParams.inspectionNumber" clearable :placeholder="$t('common.message.enter', { field: $t('common.fields.inspectionOrderNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.purchaseOrderNumber')" prop="purchaseOrder">
-              <el-input v-model="queryParams.purchaseOrder" clearable :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.purchaseOrderNumber')" prop="purchaseOrder">
+              <el-input v-model="queryParams.purchaseOrder" clearable :placeholder="$t('common.message.enter', { field: $t('common.fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.supplier')" prop="supplierName">
-              <el-input v-model="queryParams.supplierName" clearable placeholder="名称或关键字" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.supplier')" prop="supplierName">
+              <el-input v-model="queryParams.supplierName" clearable :placeholder="$t('qms.auto.nameOrKeyword_4a5869')" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.material')" prop="materialNumber">
-              <el-input v-model="queryParams.materialNumber" clearable :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.material')" prop="materialNumber">
+              <el-input v-model="queryParams.materialNumber" clearable :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="发生日期">
-              <el-date-picker v-model="occurrenceDateRange" type="daterange" value-format="YYYY-MM-DD" range-separator="-" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" />
+            <el-form-item :label="$t('qms.materialException.occurrenceDate')">
+              <el-date-picker v-model="occurrenceDateRange" type="daterange" value-format="YYYY-MM-DD" range-separator="-" :start-placeholder="$t('common.label.startDate')" :end-placeholder="$t('common.label.endDate')" />
             </el-form-item>
-            <el-form-item :label="$t('pages.pushStatus')" prop="pushStatus">
-              <el-select v-model="queryParams.pushStatus" clearable :placeholder="$t('fields.all')" style="width: 130px">
+            <el-form-item :label="$t('qms.common.pushStatus')" prop="pushStatus">
+              <el-select v-model="queryParams.pushStatus" clearable :placeholder="$t('common.fields.all')" style="width: 130px">
                 <el-option v-for="item in pushStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -44,48 +44,48 @@
       </template>
 
       <el-table v-loading="loading" :data="materialExceptionList" border stripe>
-        <el-table-column label="流程单号" prop="flowNumber" fixed="left" min-width="185" show-overflow-tooltip>
+        <el-table-column :label="$t('qms.materialException.processDocumentNumber')" prop="flowNumber" fixed="left" min-width="185" show-overflow-tooltip>
           <template #default="{ row }">
             <el-button v-hasPermi="['qms:materialException:query']" link type="primary" @click="handleDetail(row)">
               {{ display(row.flowNumber) }}
             </el-button>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.inspectionOrderNumber')" prop="inspectionNumber" min-width="155" show-overflow-tooltip />
-        <el-table-column label="发生地点" prop="occurrenceLocation" width="115" show-overflow-tooltip />
-        <el-table-column :label="$t('pageLabels.systemPlant')" prop="factoryName" min-width="140" show-overflow-tooltip />
-        <el-table-column label="OEM工厂代码" prop="oemFactoryCode" width="125" show-overflow-tooltip />
-        <el-table-column label="OEM工厂名称" prop="oemFactoryName" min-width="170" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.purchaseOrderNumber')" prop="purchaseOrder" min-width="145" show-overflow-tooltip />
-        <el-table-column label="批号" prop="batchNumber" width="125" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.supplierName')" prop="supplierName" min-width="150" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.supplierCode')" prop="supplierCode" width="115" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.materialCode')" prop="materialNumber" width="120" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.materialName')" prop="materialName" min-width="145" show-overflow-tooltip />
-        <el-table-column label="规格型号" prop="specModel" min-width="130" show-overflow-tooltip />
-        <el-table-column label="发生日期" prop="occurrenceDate" width="115" sortable />
-        <el-table-column label="抽检数量" prop="sampleQty" width="100" align="right" />
-        <el-table-column label="不合格数量" prop="unqualifiedQty" width="110" align="right" />
-        <el-table-column label="不合格率" prop="unqualifiedRate" width="100" align="right">
+        <el-table-column :label="$t('common.fields.inspectionOrderNumber')" prop="inspectionNumber" min-width="155" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.locationOfIncident_6a0f11')" prop="occurrenceLocation" width="115" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.common.systemPlant')" prop="factoryName" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.oemPlantCode_efd2cc')" prop="oemFactoryCode" width="125" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.oemFactoryName_8018c8')" prop="oemFactoryName" min-width="170" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.purchaseOrderNumber')" prop="purchaseOrder" min-width="145" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.batchNo_c4b051')" prop="batchNumber" width="125" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.supplierName')" prop="supplierName" min-width="150" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.supplierCode')" prop="supplierCode" width="115" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.materialCode')" prop="materialNumber" width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.materialName')" prop="materialName" min-width="145" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.specificationAndModel')" prop="specModel" min-width="130" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.materialException.occurrenceDate')" prop="occurrenceDate" width="115" sortable />
+        <el-table-column :label="$t('qms.auto.samplingQuantity_ab2ef4')" prop="sampleQty" width="100" align="right" />
+        <el-table-column :label="$t('qms.common.rejectedQuantity')" prop="unqualifiedQty" width="110" align="right" />
+        <el-table-column :label="$t('qms.auto.nonConformanceRate_49589b')" prop="unqualifiedRate" width="100" align="right">
           <template #default="{ row }">{{ formatRate(row.unqualifiedRate) }}</template>
         </el-table-column>
-        <el-table-column label="缺陷类别" prop="defectCategory" width="110" show-overflow-tooltip />
-        <el-table-column label="不良现象" prop="failPhenomenon" min-width="170" show-overflow-tooltip />
-        <el-table-column label="8D报告" width="90" align="center">
+        <el-table-column :label="$t('qms.auto.defectCategory_4e866c')" prop="defectCategory" width="110" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.defect_e5176c')" prop="failPhenomenon" min-width="170" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.t8dReport_d9232d')" width="90" align="center">
           <template #default="{ row }">
-            <el-tag v-if="row.eightDReportId" type="success" effect="plain">{{ $t('feedback.archived') }}</el-tag>
+            <el-tag v-if="row.eightDReportId" type="success" effect="plain">{{ $t('common.message.archived') }}</el-tag>
             <span v-else>—</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.pushStatus')" prop="pushStatus" width="100" align="center">
+        <el-table-column :label="$t('qms.common.pushStatus')" prop="pushStatus" width="100" align="center">
           <template #default="{ row }">
             <el-tag :type="pushStatusMeta(row.pushStatus).type">{{ pushStatusMeta(row.pushStatus).label }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.endTime')" prop="endTime" width="170" />
-        <el-table-column :label="$t('common.operations')" fixed="right" width="90" align="center">
+        <el-table-column :label="$t('common.fields.endTime')" prop="endTime" width="170" />
+        <el-table-column :label="$t('common.label.operations')" fixed="right" width="90" align="center">
           <template #default="{ row }">
-            <el-button v-hasPermi="['qms:materialException:query']" link type="primary" @click="handleDetail(row)">{{ $t('fields.details') }}</el-button>
+            <el-button v-hasPermi="['qms:materialException:query']" link type="primary" @click="handleDetail(row)">{{ $t('common.fields.details') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -93,77 +93,77 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-    <el-drawer v-model="detailVisible" title="物料异常详情" size="88%" destroy-on-close class="material-detail-drawer">
+    <el-drawer v-model="detailVisible" :title="$t('qms.auto.materialAnomalyDetails_b7a175')" size="88%" destroy-on-close class="material-detail-drawer">
       <div v-loading="detailLoading" class="detail-content">
         <template v-if="detail.id">
           <section class="detail-section">
-            <div class="section-title">{{ $t('pageLabels.generalInformation') }}</div>
+            <div class="section-title">{{ $t('common.label.generalInformation') }}</div>
             <el-descriptions :column="3" border>
-              <el-descriptions-item label="流程单号">{{ display(detail.flowNumber) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.inspectionOrderNumber')">{{ display(detail.inspectionNumber) }}</el-descriptions-item>
-              <el-descriptions-item label="发生地点">{{ display(detail.occurrenceLocation) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('pageLabels.systemPlant')">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
-              <el-descriptions-item label="OEM工厂">{{ joinCodeName(detail.oemFactoryCode, detail.oemFactoryName) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.purchaseOrderNumber')">{{ display(detail.purchaseOrder) }}</el-descriptions-item>
-              <el-descriptions-item label="批号">{{ display(detail.batchNumber) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.supplier')">{{ joinCodeName(detail.supplierCode, detail.supplierName) }}</el-descriptions-item>
-              <el-descriptions-item label="发生日期">{{ display(detail.occurrenceDate) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.material')">{{ joinCodeName(detail.materialNumber, detail.materialName) }}</el-descriptions-item>
-              <el-descriptions-item label="规格型号">{{ display(detail.specModel) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.endTime')">{{ display(detail.endTime) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.materialException.processDocumentNumber')">{{ display(detail.flowNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.inspectionOrderNumber')">{{ display(detail.inspectionNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.locationOfIncident_6a0f11')">{{ display(detail.occurrenceLocation) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.common.systemPlant')">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.common.oemPlant')">{{ joinCodeName(detail.oemFactoryCode, detail.oemFactoryName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.purchaseOrderNumber')">{{ display(detail.purchaseOrder) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.batchNo_c4b051')">{{ display(detail.batchNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.supplier')">{{ joinCodeName(detail.supplierCode, detail.supplierName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.materialException.occurrenceDate')">{{ display(detail.occurrenceDate) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.material')">{{ joinCodeName(detail.materialNumber, detail.materialName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.label.specificationAndModel')">{{ display(detail.specModel) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.endTime')">{{ display(detail.endTime) }}</el-descriptions-item>
             </el-descriptions>
           </section>
 
           <section class="detail-section">
-            <div class="section-title">异常信息</div>
+            <div class="section-title">{{ $t('qms.auto.exceptionInformation_b1eec7') }}</div>
             <el-descriptions :column="3" border>
-              <el-descriptions-item label="抽检数量">{{ display(detail.sampleQty) }}</el-descriptions-item>
-              <el-descriptions-item label="不合格数量">{{ display(detail.unqualifiedQty) }}</el-descriptions-item>
-              <el-descriptions-item label="不合格率">{{ formatRate(detail.unqualifiedRate) }}</el-descriptions-item>
-              <el-descriptions-item label="缺陷类别">{{ display(detail.defectCategory) }}</el-descriptions-item>
-              <el-descriptions-item label="不良现象" :span="2">{{ display(detail.failPhenomenon) }}</el-descriptions-item>
-              <el-descriptions-item label="验证说明" :span="3">{{ display(detail.verificationRemarks) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('common.remark')" :span="3">{{ display(detail.remark) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.samplingQuantity_ab2ef4')">{{ display(detail.sampleQty) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.common.rejectedQuantity')">{{ display(detail.unqualifiedQty) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.nonConformanceRate_49589b')">{{ formatRate(detail.unqualifiedRate) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.defectCategory_4e866c')">{{ display(detail.defectCategory) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.defect_e5176c')" :span="2">{{ display(detail.failPhenomenon) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.verificationInstructions_788e3d')" :span="3">{{ display(detail.verificationRemarks) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.label.remark')" :span="3">{{ display(detail.remark) }}</el-descriptions-item>
             </el-descriptions>
           </section>
 
           <section class="detail-section">
-            <div class="section-title">附件与供应商回复 8D</div>
+            <div class="section-title">{{ $t('qms.auto.attachmentsAndSupplierResponse_722b93') }}</div>
             <div class="file-block">
-              <span class="file-label">异常附件</span>
+              <span class="file-label">{{ $t('qms.auto.abnormalAttachment_6afd24') }}</span>
               <div v-if="detail.attachments?.length" class="file-list">
                 <div v-for="file in detail.attachments" :key="file.ossId" class="file-item">
                   <QmsFileTypeIcon :file-name="file.originalName || file.fileName" />
                   <el-link type="primary" :underline="false" @click="previewFile(file)">{{ file.originalName || file.fileName }}</el-link>
-                  <el-button link type="primary" icon="Download" @click="downloadFile(file)">{{ $t('fields.download') }}</el-button>
+                  <el-button link type="primary" icon="Download" @click="downloadFile(file)">{{ $t('common.fields.download') }}</el-button>
                 </div>
               </div>
-              <span v-else class="empty-text">暂无附件</span>
+              <span v-else class="empty-text">{{ $t('qms.auto.noAttachmentsYet_3fcf0c') }}</span>
             </div>
             <div class="file-block">
-              <span class="file-label">8D报告</span>
+              <span class="file-label">{{ $t('qms.auto.t8dReport_d9232d') }}</span>
               <div v-if="detail.eightDReport" class="file-list">
                 <div class="file-item">
                   <QmsFileTypeIcon :file-name="detail.eightDReport.originalName || detail.eightDReport.fileName" />
                   <el-link type="primary" :underline="false" @click="previewFile(detail.eightDReport)">
                     {{ detail.eightDReport.originalName || detail.eightDReport.fileName }}
                   </el-link>
-                  <el-button link type="primary" icon="Download" @click="downloadFile(detail.eightDReport)">{{ $t('fields.download') }}</el-button>
+                  <el-button link type="primary" icon="Download" @click="downloadFile(detail.eightDReport)">{{ $t('common.fields.download') }}</el-button>
                 </div>
               </div>
-              <span v-else class="empty-text">暂无8D报告</span>
+              <span v-else class="empty-text">{{ $t('qms.auto.no8dReportAvailable_db33e5') }}</span>
             </div>
           </section>
 
           <section class="detail-section">
-            <div class="section-title">归档推送</div>
+            <div class="section-title">{{ $t('qms.auto.archivePushNotification_73359c') }}</div>
             <el-descriptions :column="3" border>
-              <el-descriptions-item :label="$t('pages.pushStatus')">
+              <el-descriptions-item :label="$t('qms.common.pushStatus')">
                 <el-tag :type="pushStatusMeta(detail.pushStatus).type">{{ pushStatusMeta(detail.pushStatus).label }}</el-tag>
               </el-descriptions-item>
-              <el-descriptions-item label="推送时间">{{ display(detail.pushTime) }}</el-descriptions-item>
-              <el-descriptions-item label="归档时间">{{ display(detail.createTime) }}</el-descriptions-item>
-              <el-descriptions-item label="推送响应" :span="3">
+              <el-descriptions-item :label="$t('qms.auto.pushTime_e79af7')">{{ display(detail.pushTime) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.archivingTime_7ac470')">{{ display(detail.createTime) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.pushResponse_58ea20')" :span="3">
                 <pre class="push-message">{{ display(detail.pushMessage) }}</pre>
               </el-descriptions-item>
             </el-descriptions>
@@ -186,9 +186,9 @@ import type { QmsMaterialExceptionFile, QmsMaterialExceptionQuery, QmsMaterialEx
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const pushStatusOptions = [
-  { value: '0', label: '待推送', type: 'info' },
-  { value: '1', label: '成功', type: 'success' },
-  { value: '2', label: '失败', type: 'danger' }
+  { value: '0', label: translateMessage('qms.auto.pendingPush_f7efc0'), type: 'info' },
+  { value: '1', label: translateMessage('common.label.success'), type: 'success' },
+  { value: '2', label: translateMessage('common.label.failed'), type: 'danger' }
 ] as const;
 
 const loading = ref(false);
@@ -229,7 +229,7 @@ const formatRate = (value?: number) => {
 
 const pushStatusMeta = (value?: string) => {
   const item = pushStatusOptions.find((option) => option.value === value);
-  return item || { label: '未知', type: 'warning' as const };
+  return item || { label: translateMessage('qms.auto.unknown_d9c32a'), type: 'warning' as const };
 };
 
 const getList = async () => {
@@ -269,7 +269,7 @@ const handleDetail = async (row: QmsMaterialExceptionVO) => {
 
 const previewFile = (file: QmsMaterialExceptionFile) => {
   if (!file.ossId) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.fileUnavailable'));
+    proxy?.$modal.msgWarning(translateMessage('common.message.fileUnavailable'));
     return;
   }
   ossPreviewRef.value?.open(file, detail.value.attachments);

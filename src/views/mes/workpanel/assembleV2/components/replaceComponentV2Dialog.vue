@@ -3,51 +3,51 @@
     <el-form v-loading="loading" ref="queryFormRef" :model="form" :rules="rules" label-width="120px" class="optimized-form">
       <el-row :gutter="20">
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="工序：">
+          <el-form-item :label="$t('mes.auto.process_0056eb')">
             <el-text class="form-text">{{ podConfig.operation }}</el-text>
           </el-form-item>
         </el-col>
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="资源：">
+          <el-form-item :label="$t('mes.auto.resources_14d9ea')">
             <el-text class="form-text">{{ podConfig.resource }}</el-text>
           </el-form-item>
         </el-col>
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="物料：">
+          <el-form-item :label="$t('mes.auto.materials_39112c')">
             <el-text class="form-text">{{ form.bomItem }}</el-text>
           </el-form-item>
         </el-col>
 
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="描述：">
+          <el-form-item :label="$t('mes.auto.description_8390a0')">
             <el-text class="form-text">{{ form.bomItemDesc }}</el-text>
           </el-form-item>
         </el-col>
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="产品条码：">
+          <el-form-item :label="$t('mes.auto.productBarcode_d4b626')">
             <el-text class="form-text">{{ form.sfc }}</el-text>
           </el-form-item>
         </el-col>
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="原组件条码：" class="form-item-content deleting-notice">
+          <el-form-item :label="$t('mes.auto.originalComponentBarcode_ee0e84')" class="form-item-content deleting-notice">
             <el-text class="form-text deleting-notice">{{ form.bomItemSfc }}</el-text>
           </el-form-item>
         </el-col>
         <el-col :lg="12" :md="12" :xs="24" v-if="form.fixedSfc"> </el-col>
         <el-col :lg="12" :md="12" :xs="24" v-if="form.fixedSfc">
-          <el-form-item label="固定条码：" class="form-item-content deleting-notice">
+          <el-form-item :label="$t('mes.auto.fixedBarcode_172699')" class="form-item-content deleting-notice">
             <el-text class="form-text deleting-notice">{{ form.fixedSfc }}</el-text>
           </el-form-item>
         </el-col>
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="物料正则：" class="form-item-content deleting-notice">
+          <el-form-item :label="$t('mes.auto.materialRegex_cb1c48')" class="form-item-content deleting-notice">
             <el-text class="form-text deleting-notice">{{ form.sfcItemRule }}</el-text>
           </el-form-item>
         </el-col>
 
         <el-col :lg="12" :md="12" :xs="24">
-          <el-form-item label="替换组件条码：" prop="newBomItemSfc" :class="['dynamic-error-item', { 'has-error': !!validateResult.validateMsg }]">
-            <el-input ref="newBomItemSfcRef" v-model="form.newBomItemSfc" placeholder="请输入替换组件条码" @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab" clearable />
+          <el-form-item :label="$t('mes.auto.replacementComponentBarcode_25d719')" prop="newBomItemSfc" :class="['dynamic-error-item', { 'has-error': !!validateResult.validateMsg }]">
+            <el-input ref="newBomItemSfcRef" v-model="form.newBomItemSfc" :placeholder="$t('mes.auto.pleaseEnterTheBarcode_c95be9')" @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab" clearable />
             <div v-if="validateResult.validateMsg" class="custom-error-msg">
               {{ validateResult.validateMsg }}
             </div>
@@ -56,8 +56,8 @@
       </el-row>
     </el-form>
     <template #footer>
-      <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-      <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+      <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+      <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -89,7 +89,7 @@ const warnVoice = () => audioPlayer.playWarning();
 const successVoice = () => audioPlayer.playSuccess();
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '替换关键件'
+  title: translateMessage('mes.auto.replaceKeyComponent_e708c2')
 });
 
 const loading = ref(false);
@@ -232,7 +232,7 @@ const submitForm = () => {
       const res: any = await services.replaceSfcBomComponent(params).finally(() => (loading.value = false));
       if (res.success) {
         successVoice();
-        proxy?.$modal.msgSuccess(translateMessage('feedback.keyComponentReplaced'));
+        proxy?.$modal.msgSuccess(translateMessage('mes.common.keyComponentReplaced'));
         proxy.$emit('replaceComponentCallBack', null);
 
         form.value.newBomItemSfc = '';

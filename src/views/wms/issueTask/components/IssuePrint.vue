@@ -6,15 +6,15 @@
           <header class="sheet-header">
             <div class="slip-header-main">
               <div class="slip-header-line slip-header-inline">
-                <span class="slip-label">作业人员</span>
+                <span class="slip-label">{{ $t('wms.auto.operator_0c0211') }}</span>
                 <span class="slip-operator-name">{{ operatorLabel }}</span>
-                <span class="slip-label">源仓别</span>
+                <span class="slip-label">{{ $t('wms.auto.sourceWarehouse_719f4f') }}</span>
                 <span class="slip-header-value slip-header-target">{{ normalSourceWarehouseLabel }}</span>
               </div>
               <div class="slip-header-line slip-header-inline">
-                <span class="slip-label">{{ $t('pageLabels.requester') }}</span>
+                <span class="slip-label">{{ $t('wms.common.requester') }}</span>
                 <span class="slip-header-value">{{ normalMaterialUserLabel }}</span>
-                <span class="slip-label">{{ $t('fields.destinationLocation') }}</span>
+                <span class="slip-label">{{ $t('common.fields.destinationLocation') }}</span>
                 <span class="slip-header-value slip-header-target">{{ normalTargetLocationLabel }}</span>
               </div>
             </div>
@@ -22,22 +22,22 @@
           <section v-for="(row, index) in normalPrintRows" :key="row.id || index" class="issue-slip-preview" :class="{ 'has-divider': index > 0 }">
             <div class="slip-body">
               <div class="slip-row">
-                <span class="slip-label">{{ $t('fields.workOrderNumber') }}</span>
+                <span class="slip-label">{{ $t('common.fields.workOrderNumber') }}</span>
                 <span class="slip-value">{{ row.workOrderNo || '-' }}</span>
               </div>
               <div class="slip-row slip-row-split">
-                <span class="slip-label">品号|数量</span>
+                <span class="slip-label">{{ $t('wms.auto.itemNumberQuantity_a46d5d') }}</span>
                 <span class="slip-material-code slip-strong">{{ row.materialCode || '-' }}</span>
                 <span class="slip-qty">{{ resolvePrintQtyNumber(row) }}</span>
               </div>
               <div class="slip-material-desc">{{ row.materialName || '-' }}</div>
               <div v-if="isNormalSpecialInventory(row)" class="slip-special-row">
-                <span><span class="slip-label">{{ $t('fields.specialStock') }}</span>{{ row.specialInventoryFlag || '-' }}</span>
+                <span><span class="slip-label">{{ $t('common.fields.specialStock') }}</span>{{ row.specialInventoryFlag || '-' }}</span>
                 <span><span class="slip-label"></span>{{ row.businessCode || '-' }}</span>
               </div>
               <div class="slip-row slip-row-dates">
-                <span class="slip-date-item"><span class="slip-label">出库日期</span>{{ parseTime(row.issueTime, '{y}-{m}-{d}') }}</span>
-                <span class="slip-date-item"><span class="slip-label">{{ $t('fields.productionDate') }}</span>{{ parseTime(row.receiveTime, '{y}-{m}-{d}') }}</span>
+                <span class="slip-date-item"><span class="slip-label">{{ $t('wms.auto.outboundDate_b198d4') }}</span>{{ parseTime(row.issueTime, '{y}-{m}-{d}') }}</span>
+                <span class="slip-date-item"><span class="slip-label">{{ $t('common.fields.productionDate') }}</span>{{ parseTime(row.receiveTime, '{y}-{m}-{d}') }}</span>
               </div>
             </div>
           </section>
@@ -46,30 +46,29 @@
         <section v-for="(sheet, sheetIndex) in consignmentPrintSheets" :key="`consignment-${sheet.key}-${sheetIndex}`" class="consignment-sheet">
           <div class="consignment-head">
             <div class="consignment-company">{{ consignmentCompanyName }}</div>
-            <div class="consignment-title">托售物料专用领料单</div>
+            <div class="consignment-title">{{ $t('wms.auto.materialRequisitionFormFor_3d0b62') }}</div>
           </div>
           <div class="consignment-meta">
             <div class="consignment-supplier">
-              <div>供应商名称：{{ sheet.supplierName || '-' }}</div>
-              <div>供应商代码：{{ sheet.supplierCode || '-' }}</div>
+              <div>{{ $t('wms.auto.supplierName_5e6f91') }}{{ sheet.supplierName || '-' }}</div>
+              <div>{{ $t('wms.auto.supplierCode_2ee50d') }}{{ sheet.supplierCode || '-' }}</div>
             </div>
             <div class="consignment-order">
-              <div>
-                单号 <span>{{ }}</span>
+              <div> {{ $t('wms.auto.orderNo_ab266c') }} <span>{{ }}</span>
               </div>
-              <div>填表日期：{{ fillDateParts.year }} 年 {{ fillDateParts.month }} 月 {{ fillDateParts.day }} 日</div>
+              <div>{{ $t('wms.auto.dateOfCompletion_cf5915') }}{{ fillDateParts.year }} {{ $t('report.workOrderData.year') }} {{ fillDateParts.month }} {{ $t('report.workOrderData.month') }} {{ fillDateParts.day }} {{ $t('wms.auto.day_15917f') }}</div>
             </div>
           </div>
           <table class="consignment-table">
             <thead>
               <tr>
-                <th>项目</th>
-                <th>{{ $t('fields.workOrderNumber') }}</th>
-                <th>{{ $t('fields.itemNumber') }}</th>
-                <th>品名规格</th>
-                <th>{{ $t('fields.unit') }}</th>
-                <th>{{ $t('fields.quantity') }}</th>
-                <th>{{ $t('common.remark') }}</th>
+                <th>{{ $t('common.label.item') }}</th>
+                <th>{{ $t('common.fields.workOrderNumber') }}</th>
+                <th>{{ $t('common.fields.itemNumber') }}</th>
+                <th>{{ $t('wms.auto.productNameAndSpecifications_a859cd') }}</th>
+                <th>{{ $t('common.fields.unit') }}</th>
+                <th>{{ $t('common.fields.quantity') }}</th>
+                <th>{{ $t('common.label.remark') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -84,12 +83,12 @@
               </tr>
             </tbody>
           </table>
-          <div class="consignment-copy">第一联：财务 记账&nbsp;&nbsp;&nbsp;第二联：相关部门&nbsp;&nbsp;&nbsp;第三联：生产部</div>
+          <div class="consignment-copy">{{ $t('wms.auto.copyFinanceAccountingCopy_aad718') }}</div>
           <div class="consignment-sign">
-            <span>制表人(领料人)：{{ operatorLabel }}</span>
-            <span>主管：</span>
-            <span>接受部门：</span>
-            <span>仓库主管：</span>
+            <span>{{ $t('wms.auto.preparedByMaterialCollector_07206d') }}{{ operatorLabel }}</span>
+            <span>{{ $t('wms.auto.supervisor_c7c0b2') }}</span>
+            <span>{{ $t('wms.auto.receivingDepartment_6b5ed9') }}</span>
+            <span>{{ $t('wms.auto.warehouseSupervisor_63d0e5') }}</span>
           </div>
         </section>
       </div>

@@ -8,7 +8,7 @@
             <el-icon class="text-xl">
               <Service />
             </el-icon>
-            <span class="text-sm mt-1">联系我们</span>
+            <span class="text-sm mt-1">{{ $t('mes.auto.contactUs_152d3d') }}</span>
           </div>
         </el-button>
       </template>
@@ -21,7 +21,7 @@
             <el-icon class="mr-1">
               <Box />
             </el-icon>
-            {{ $t('fields.material') }}
+            {{ $t('common.fields.material') }}
             <div class="indicator-bar"></div>
           </el-button>
 
@@ -30,7 +30,7 @@
             <el-icon class="mr-1">
               <Setting />
             </el-icon>
-            {{ $t('fields.device') }}
+            {{ $t('common.fields.device') }}
             <div class="indicator-bar"></div>
           </el-button>
 
@@ -38,9 +38,7 @@
           <el-button type="danger" class="call-btn quality-call relative" @click="handleQualityCall">
             <el-icon class="mr-1">
               <Medal />
-            </el-icon>
-            品质
-            <div class="indicator-bar"></div>
+            </el-icon> {{ $t('mes.auto.quality_8c6c3f') }} <div class="indicator-bar"></div>
           </el-button>
 
           <!-- 其他呼叫 (紫色) -->
@@ -48,7 +46,7 @@
             <el-icon class="mr-1">
               <MoreFilled />
             </el-icon>
-            {{ $t('pageLabels.other') }}
+            {{ $t('common.label.other') }}
             <div class="indicator-bar"></div>
           </el-button>
 
@@ -57,7 +55,7 @@
             <el-icon class="mr-1">
               <Close />
             </el-icon>
-            {{ $t('common.cancel') }}
+            {{ $t('common.action.cancel') }}
             <div class="indicator-bar"></div>
           </el-button>
         </div>
@@ -67,6 +65,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { Box, Setting, Medal, MoreFilled, Service, Close } from '@element-plus/icons-vue';
 import * as services from '@/api/mes/workpanel';
 
@@ -77,8 +76,8 @@ const handleMaterialCall = () => {
   services.sendMesWebSocket({
     userIds: [1, '1831986097686552578'],
     message: JSON.stringify({
-      'title': '物料呼叫',
-      'content': 'SA0082生产线需要物料补给',
+      'title': translateMessage('mes.auto.materialCall_3537a1'),
+      'content': translateMessage('mes.auto.sa0082ProductionLineRequires_2f6dac'),
       'category': 'alert',
       'priority': 3,
       'line': 'SA0082',

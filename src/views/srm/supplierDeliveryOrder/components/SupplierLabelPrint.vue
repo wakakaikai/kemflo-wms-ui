@@ -1,25 +1,25 @@
 <template>
   <div :id="printId" class="print-host">
     <section v-for="line in printableLines" :key="line.labelCode" class="supplier-label">
-      <header>科勒公司供应商物料标签</header>
+      <header>{{ $t('srm.auto.kohlerSupplierMaterialLabel_dcb85f') }}</header>
       <div class="label-body">
         <div class="fields">
-          <p><b>物料名称：</b>{{ line.materialDesc || '-' }}</p>
-          <p><b>物料料号：</b>{{ line.materialCode }}</p>
-          <p><b>物料批次号：</b>{{ line.batchCode }}</p>
-          <p><b>生产日期：</b>{{ line.productionDate || '-' }}</p>
-          <p><b>{{ $t('pageLabels.quantity') }}</b>{{ line.quantity }} {{ line.unit || '' }}</p>
-          <p><b>采购订单编号：</b>{{ line.poNumber }}</p>
+          <p><b>{{ $t('srm.auto.materialName_c5b943') }}</b>{{ line.materialDesc || '-' }}</p>
+          <p><b>{{ $t('srm.auto.materialPartNumber_ce06b2') }}</b>{{ line.materialCode }}</p>
+          <p><b>{{ $t('srm.auto.materialBatchNumber_1577b6') }}</b>{{ line.batchCode }}</p>
+          <p><b>{{ $t('srm.auto.productionDate_43784b') }}</b>{{ line.productionDate || '-' }}</p>
+          <p><b>{{ $t('common.label.quantity') }}</b>{{ line.quantity }} {{ line.unit || '' }}</p>
+          <p><b>{{ $t('srm.auto.purchaseOrderNumber_1c31cd') }}</b>{{ line.poNumber }}</p>
         </div>
-        <img class="qr" :src="line.qrCode" alt="包装标签二维码" />
+        <img class="qr" :src="line.qrCode" :alt="$t('srm.auto.packagingLabelQrCode_dd8b33')" />
       </div>
       <div class="meta-grid">
-        <span><b>规格：</b>{{ line.specification || '-' }}</span>
-        <span><b>包装方式：</b>{{ line.packageMethod || '-' }}</span>
-        <span><b>箱号：</b>{{ line.packageNo }}/{{ line.packageCount }}</span>
-        <span><b>版本号：</b>V01</span>
+        <span><b>{{ $t('srm.auto.specifications_42599b') }}</b>{{ line.specification || '-' }}</span>
+        <span><b>{{ $t('srm.auto.packagingMethod_f36ba3') }}</b>{{ line.packageMethod || '-' }}</span>
+        <span><b>{{ $t('srm.auto.boxNo_7172f8') }}</b>{{ line.packageNo }}/{{ line.packageCount }}</span>
+        <span><b>{{ $t('srm.auto.versionNo_ba357d') }}</b>V01</span>
       </div>
-      <footer><b>供应商名称：</b>{{ order?.supplierName || order?.supplierCode }}</footer>
+      <footer><b>{{ $t('srm.auto.supplierName_5e6f91') }}</b>{{ order?.supplierName || order?.supplierCode }}</footer>
     </section>
   </div>
 </template>

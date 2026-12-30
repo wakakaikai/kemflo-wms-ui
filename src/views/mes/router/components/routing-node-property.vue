@@ -57,33 +57,33 @@ const handleSave = () => {
 <template>
   <div class="routing-node-property">
     <div class="routing-node-property__header">
-      <span class="routing-node-title">{{ form.description || '工序属性' }}</span>
+      <span class="routing-node-title">{{ form.description || $t('mes.auto.processAttributes_638a78') }}</span>
     </div>
     <div v-if="!routingNode" class="routing-node-property__empty">
-      <el-empty description="请选择画布中的工序节点" :image-size="72" />
+      <el-empty :description="$t('mes.auto.pleaseSelectTheProcess_3160e1')" :image-size="72" />
     </div>
     <el-form v-else :model="form" label-width="72px" size="default" class="routing-node-property__form">
-      <el-form-item :label="$t('pages.sequence')" prop="sequence">
+      <el-form-item :label="$t('mes.common.sequence')" prop="sequence">
         <el-input-number v-model="form.sequence" :min="1" controls-position="right" class="w-full" @change="handleSave" />
       </el-form-item>
-      <el-form-item label="开始工序" prop="startStep">
+      <el-form-item :label="$t('mes.auto.startOperation_745515')" prop="startStep">
         <el-switch v-model="form.startStep" @change="handleSave" />
       </el-form-item>
-      <el-form-item label="结束工序" prop="endStep">
+      <el-form-item :label="$t('mes.auto.endOperation_f3e84b')" prop="endStep">
         <el-switch v-model="form.endStep" @change="handleSave" />
       </el-form-item>
-      <el-form-item label="报工工序" prop="isReportingStep">
+      <el-form-item :label="$t('mes.auto.laborReportingOperation_91a937')" prop="isReportingStep">
         <el-switch v-model="form.isReportingStep" @change="handleSave" />
       </el-form-item>
-      <el-form-item :label="$t('fields.type')" prop="stepType">
+      <el-form-item :label="$t('common.fields.type')" prop="stepType">
         <el-select v-model="form.stepType" clearable class="w-full" @change="handleSave">
           <el-option v-for="item in stepTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
         </el-select>
       </el-form-item>
-      <el-form-item label="ERP工序" prop="reportingStep">
+      <el-form-item :label="$t('mes.auto.erpOperation_90dd8d')" prop="reportingStep">
         <el-input v-model="form.reportingStep" @change="handleSave" />
       </el-form-item>
-      <el-form-item :label="$t('fields.erpWorkCenter')" prop="reportingCenterRef">
+      <el-form-item :label="$t('common.fields.erpWorkCenter')" prop="reportingCenterRef">
         <el-input v-model="form.reportingCenterRef" @change="handleSave" />
       </el-form-item>
     </el-form>

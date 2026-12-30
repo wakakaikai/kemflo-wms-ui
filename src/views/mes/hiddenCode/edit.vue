@@ -1,34 +1,34 @@
 <template>
   <div v-loading="loading" class="hidden-code-editor">
     <div class="action-bar">
-      <el-button icon="ArrowLeft" @click="goBack">{{ $t('common.back') }}</el-button>
-      <el-button type="primary" icon="Check" @click="handleSave">{{ $t('common.save') }}</el-button>
+      <el-button icon="ArrowLeft" @click="goBack">{{ $t('common.action.back') }}</el-button>
+      <el-button type="primary" icon="Check" @click="handleSave">{{ $t('common.action.save') }}</el-button>
     </div>
 
     <el-card shadow="never" class="section-card">
-      <template #header><div class="section-title">{{ $t('pageLabels.generalInformation') }}</div></template>
+      <template #header><div class="section-title">{{ $t('common.label.generalInformation') }}</div></template>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="96px">
         <el-row :gutter="28">
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item :label="$t('fields.type')" prop="groupType">
-              <el-select v-model="form.groupType" :placeholder="$t('common.choose', { field: $t('fields.type') })" class="w-full">
+            <el-form-item :label="$t('common.fields.type')" prop="groupType">
+              <el-select v-model="form.groupType" :placeholder="$t('common.message.choose', { field: $t('common.fields.type') })" class="w-full">
                 <el-option v-for="item in typeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item :label="$t('fields.hiddenCodeVariable')" prop="hiddenCodeGroup">
-              <el-input v-model="form.hiddenCodeGroup" :disabled="isEdit" :placeholder="$t('common.enter', { field: $t('fields.hiddenCodeVariable') })" maxlength="100" />
+            <el-form-item :label="$t('common.fields.hiddenCodeVariable')" prop="hiddenCodeGroup">
+              <el-input v-model="form.hiddenCodeGroup" :disabled="isEdit" :placeholder="$t('common.message.enter', { field: $t('common.fields.hiddenCodeVariable') })" maxlength="100" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item :label="$t('fields.description')" prop="description">
-              <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" maxlength="200" clearable />
+            <el-form-item :label="$t('common.fields.description')" prop="description">
+              <el-input v-model="form.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" maxlength="200" clearable />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :lg="6">
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" class="w-full">
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="form.status" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })" class="w-full">
                 <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
@@ -38,30 +38,30 @@
     </el-card>
 
     <el-card shadow="never" class="section-card detail-card">
-      <template #header><div class="section-title">详细信息</div></template>
+      <template #header><div class="section-title">{{ $t('mes.auto.details_b6e664') }}</div></template>
       <div class="detail-toolbar">
-        <el-button icon="Plus" @click="handleAddDetail">{{ $t('common.add') }}</el-button>
-        <el-button icon="Delete" :disabled="selectedDetails.length === 0" @click="handleDeleteDetail">{{ $t('common.delete') }}</el-button>
+        <el-button icon="Plus" @click="handleAddDetail">{{ $t('common.action.add') }}</el-button>
+        <el-button icon="Delete" :disabled="selectedDetails.length === 0" @click="handleDeleteDetail">{{ $t('common.action.delete') }}</el-button>
       </div>
       <el-table :data="detailList" border @selection-change="handleDetailSelectionChange">
         <el-table-column type="selection" width="54" align="center" />
-        <el-table-column :label="$t('pages.sequence')" min-width="180" align="center">
+        <el-table-column :label="$t('mes.common.sequence')" min-width="180" align="center">
           <template #default="scope">
             <el-input-number v-model="scope.row.sequence" :min="1" :max="999999" :controls="false" class="cell-input" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.actualValue')" min-width="260" align="center">
+        <el-table-column :label="$t('common.fields.actualValue')" min-width="260" align="center">
           <template #default="scope">
-            <el-input v-model="scope.row.plainCode" :placeholder="$t('common.enter', { field: $t('fields.actualValue') })" maxlength="100" />
+            <el-input v-model="scope.row.plainCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.actualValue') })" maxlength="100" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.hiddenCodeValue')" min-width="260" align="center">
+        <el-table-column :label="$t('mes.common.hiddenCodeValue')" min-width="260" align="center">
           <template #default="scope">
-            <el-input v-model="scope.row.hiddenCode" :placeholder="$t('common.enter', { field: $t('pageLabels.hiddenCodeValue') })" maxlength="100" />
+            <el-input v-model="scope.row.hiddenCode" :placeholder="$t('common.message.enter', { field: $t('mes.common.hiddenCodeValue') })" maxlength="100" />
           </template>
         </el-table-column>
       </el-table>
-      <div class="detail-footer">{{ $t('pages.total') }}{{ detailList.length }}条记录</div>
+      <div class="detail-footer">{{ $t('common.label.total') }}{{ detailList.length }}{{ $t('mes.auto.records_69d28a') }}</div>
     </el-card>
   </div>
 </template>
@@ -87,14 +87,14 @@ const deletedDetailIds = ref<Array<number | string>>([]);
 const isEdit = computed(() => Boolean(route.params.id));
 
 const typeOptions = [
-  { label: '隐码年', value: 'YEAR' },
-  { label: '隐码月', value: 'MONTH' },
-  { label: '隐码日', value: 'DAY' }
+  { label: translateMessage('mes.auto.yearOfHiddenCode_9c7362'), value: 'YEAR' },
+  { label: translateMessage('mes.auto.hiddenCodeMonth_1d9984'), value: 'MONTH' },
+  { label: translateMessage('mes.auto.hiddenCodeDay_b94954'), value: 'DAY' }
 ];
 
 const statusOptions = [
-  { label: '已启用', value: 'ENABLED' },
-  { label: '已禁用', value: 'DISABLED' }
+  { label: translateMessage('automation.definition.enabled'), value: 'ENABLED' },
+  { label: translateMessage('mes.auto.disabled_0fe5a9'), value: 'DISABLED' }
 ];
 
 const form = reactive<HiddenCodeForm>({
@@ -161,7 +161,7 @@ const handleDeleteDetail = () => {
 
 const validateDetails = () => {
   if (detailList.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.addAtLeastOneDetailLine'));
+    proxy?.$modal.msgWarning(translateMessage('mes.hiddenCode.addAtLeastOneDetailLine'));
     return false;
   }
   const invalidIndex = detailList.value.findIndex((item) => !item.sequence || item.plainCode === undefined || item.plainCode === '' || item.hiddenCode === undefined || item.hiddenCode === '');
@@ -175,7 +175,7 @@ const validateDetails = () => {
 const resolveCreatedMaster = async () => {
   const res = await listHiddenCode({ pageNum: 1, pageSize: 10, hiddenCodeGroup: form.hiddenCodeGroup });
   const master = res.rows.find((item) => item.hiddenCodeGroup === form.hiddenCodeGroup);
-  if (!master) throw new Error('未获取到新建的隐码变量');
+  if (!master) throw new Error(translateMessage('mes.auto.theNewlyCreatedImplicit_4f4463'));
   form.id = master.id;
   form.handle = master.handle;
 };
@@ -211,7 +211,7 @@ const handleSave = async () => {
       await resolveCreatedMaster();
     }
     await saveDetails();
-    proxy?.$modal.msgSuccess(translateMessage('common.saved'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.saved'));
     goBack();
   } finally {
     loading.value = false;

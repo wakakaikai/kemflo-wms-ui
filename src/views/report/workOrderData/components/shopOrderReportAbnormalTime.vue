@@ -4,24 +4,24 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="shopOrderReportAbnormalTimeList" >
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column :label="$t('pages.downtimeStart')" align="center" prop="shutdownStartTime" width="180" />
-        <el-table-column :label="$t('pages.downtimeEnd')" align="center" prop="shutdownEndTime" width="180" />
-        <el-table-column :label="$t('pages.downtimeReason')" align="center" prop="shutdownReason">
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('common.label.downtimeStart')" align="center" prop="shutdownStartTime" width="180" />
+        <el-table-column :label="$t('common.label.downtimeEnd')" align="center" prop="shutdownEndTime" width="180" />
+        <el-table-column :label="$t('common.label.downtimeReason')" align="center" prop="shutdownReason">
           <template #default="scope">
             <dict-tag :options="mes_shutdown_reason" :value="scope.row.shutdownReason" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.downtime')" align="center" prop="shutdownDuration" />
-        <el-table-column :label="$t('pageLabels.netDowntime')" align="center" prop="effectiveShutdownDuration" />
+        <el-table-column :label="$t('common.label.downtime')" align="center" prop="shutdownDuration" />
+        <el-table-column :label="$t('common.label.netDowntime')" align="center" prop="effectiveShutdownDuration" />
       </el-table>
 
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />

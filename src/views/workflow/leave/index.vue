@@ -3,16 +3,16 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="search">
         <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-          <el-form-item :label="$t('fields.leaveDays')" prop="startLeaveDays">
-            <el-input v-model="queryParams.startLeaveDays" :placeholder="$t('common.enter', { field: $t('fields.leaveDays') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.leaveDays')" prop="startLeaveDays">
+            <el-input v-model="queryParams.startLeaveDays" :placeholder="$t('common.message.enter', { field: $t('common.fields.leaveDays') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item prop="endLeaveDays"> {{ $t('pages.to') }} </el-form-item>
+          <el-form-item prop="endLeaveDays"> {{ $t('common.label.to') }} </el-form-item>
           <el-form-item prop="endLeaveDays">
-            <el-input v-model="queryParams.endLeaveDays" :placeholder="$t('common.enter', { field: $t('fields.leaveDays') })" clearable @keyup.enter="handleQuery" />
+            <el-input v-model="queryParams.endLeaveDays" :placeholder="$t('common.message.enter', { field: $t('common.fields.leaveDays') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -22,10 +22,10 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['workflow:leave:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['workflow:leave:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['workflow:leave:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['workflow:leave:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -33,49 +33,49 @@
 
       <el-table v-loading="loading" border :data="leaveList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="false" :label="$t('fields.primaryKey')" align="center" prop="id" />
-        <el-table-column :label="$t('fields.leaveType')" align="center">
+        <el-table-column v-if="false" :label="$t('common.fields.primaryKey')" align="center" prop="id" />
+        <el-table-column :label="$t('common.fields.leaveType')" align="center">
           <template #default="scope">
             <el-tag>{{ options.find((e) => e.value === scope.row.leaveType)?.label }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.startTime')" align="center" prop="startDate">
+        <el-table-column :label="$t('common.fields.startTime')" align="center" prop="startDate">
           <template #default="scope">
             <span>{{ proxy.parseTime(scope.row.startDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.endTime')" align="center" prop="endDate">
+        <el-table-column :label="$t('common.fields.endTime')" align="center" prop="endDate">
           <template #default="scope">
             <span>{{ proxy.parseTime(scope.row.endDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.leaveDays')" align="center" prop="leaveDays" />
-        <el-table-column label="请假原因" align="center" prop="remark" />
-        <el-table-column align="center" :label="$t('pages.workflowStatus')" min-width="70">
+        <el-table-column :label="$t('common.fields.leaveDays')" align="center" prop="leaveDays" />
+        <el-table-column :label="$t('workflow.auto.reasonForLeave_669364')" align="center" prop="remark" />
+        <el-table-column align="center" :label="$t('workflow.common.workflowStatus')" min-width="70">
           <template #default="scope">
             <dict-tag :options="wf_business_status" :value="scope.row.status"></dict-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" width="162">
+        <el-table-column :label="$t('common.label.operations')" align="center" width="162">
           <template #default="scope">
             <el-row :gutter="10" class="mb8">
               <el-col :span="1.5" v-if="scope.row.status === 'draft' || scope.row.status === 'cancel' || scope.row.status === 'back'">
                 <el-button v-hasPermi="['workflow:leave:edit']" size="small" type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-                  >{{ $t('common.edit') }}</el-button
+                  >{{ $t('common.action.edit') }}</el-button
                 >
               </el-col>
               <el-col :span="1.5" v-if="scope.row.status === 'draft' || scope.row.status === 'cancel' || scope.row.status === 'back'">
                 <el-button v-hasPermi="['workflow:leave:remove']" size="small" type="primary" icon="Delete" @click="handleDelete(scope.row)"
-                  >{{ $t('common.delete') }}</el-button
+                  >{{ $t('common.action.delete') }}</el-button
                 >
               </el-col>
             </el-row>
             <el-row :gutter="10" class="mb8">
               <el-col :span="1.5">
-                <el-button type="primary" size="small" icon="View" @click="handleView(scope.row)">{{ $t('fields.view') }}</el-button>
+                <el-button type="primary" size="small" icon="View" @click="handleView(scope.row)">{{ $t('common.fields.view') }}</el-button>
               </el-col>
               <el-col :span="1.5" v-if="scope.row.status === 'waiting'">
-                <el-button size="small" type="primary" icon="Notification" @click="handleCancelProcessApply(scope.row.id)">撤销</el-button>
+                <el-button size="small" type="primary" icon="Notification" @click="handleCancelProcessApply(scope.row.id)">{{ $t('common.label.undo') }}</el-button>
               </el-col>
             </el-row>
           </template>
@@ -105,19 +105,19 @@ const total = ref(0);
 const options = [
   {
     value: '1',
-    label: '事假'
+    label: translateMessage('workflow.auto.personalLeave_48c9f5')
   },
   {
     value: '2',
-    label: '调休'
+    label: translateMessage('workflow.auto.compensatoryTimeOff_67a92a')
   },
   {
     value: '3',
-    label: '病假'
+    label: translateMessage('workflow.auto.sickLeave_b3456d')
   },
   {
     value: '4',
-    label: '婚假'
+    label: translateMessage('workflow.auto.marriageLeave_519f6e')
   }
 ];
 
@@ -204,7 +204,7 @@ const handleDelete = async (row?: LeaveVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('leaveRequest', _ids)).finally(() => (loading.value = false));
   await delLeave(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
@@ -221,7 +221,7 @@ const handleExport = () => {
 
 /** 撤销按钮操作 */
 const handleCancelProcessApply = async (id: string) => {
-  await proxy?.$modal.confirm(translateMessage('feedback.withdrawThisDocument'));
+  await proxy?.$modal.confirm(translateMessage('workflow.common.withdrawThisDocument'));
   loading.value = true;
   const data = {
     businessId: id,
@@ -229,7 +229,7 @@ const handleCancelProcessApply = async (id: string) => {
   };
   await cancelProcessApply(data).finally(() => (loading.value = false));
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('feedback.withdrawn'));
+  proxy?.$modal.msgSuccess(translateMessage('workflow.common.withdrawn'));
 };
 onMounted(() => {
   getList();

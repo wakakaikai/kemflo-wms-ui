@@ -13,12 +13,12 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[40px]">
                     <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon>
-                    {{ $t('pages.operation') }}
+                    {{ $t('mes.common.operation') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
                   <el-button @click="openOperationDialog" class="dashed-blue-btn min-w-[120px]" size="small">
-                    {{ podConfig.operation || '点击选择工序' }}
+                    {{ podConfig.operation || $t('mes.auto.tapToSelectThe_d4a226') }}
                   </el-button>
                   <el-button v-if="podConfig.operation" @click="clearSelection('operation')" text size="small" class="!text-gray-400 hover:!text-red-500">
                     <el-icon>
@@ -34,12 +34,12 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center">
                     <el-icon class="mr-1.5 text-blue-500"><Cpu /></el-icon>
-                    {{ $t('pages.resource') }}
+                    {{ $t('mes.common.resource') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
                   <el-button @click="openResourceDialog" class="dashed-blue-btn min-w-[120px]" size="small">
-                    {{ podConfig.resource || '点击选择资源' }}
+                    {{ podConfig.resource || $t('mes.auto.clickToSelectResources_0e2f05') }}
                   </el-button>
                   <el-button v-if="podConfig.resource" @click="clearSelection('resource')" text size="small" class="!text-gray-400 hover:!text-red-500">
                     <el-icon>
@@ -57,14 +57,14 @@
                 <el-icon class="mr-1 text-white">
                   <User />
                 </el-icon>
-                <span class="truncate">测试记录</span>
+                <span class="truncate">{{ $t('mes.auto.testRecord_69b0f7') }}</span>
               </el-button>
 
               <el-button color="#ef4444" class="min-w-[100px] text-white flex-1">
                 <el-icon class="mr-1 text-white">
                   <UserFilled />
                 </el-icon>
-                <span class="truncate">不合格记录选择</span>
+                <span class="truncate">{{ $t('mes.auto.selectionOfNonconformingRecords_d910d1') }}</span>
               </el-button>
             </div>
           </div>
@@ -83,6 +83,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { Close, Cpu, Operation, User, UserFilled } from '@element-plus/icons-vue';
 import { useRouter } from 'vue-router';
 
@@ -242,13 +243,13 @@ onMounted(() => {
     if (lastSegment === 'TEST-FUNC') {
       saveOperationToLocalStorage({
         operation: 'TEST-FUNC',
-        operationDesc: '功能测试'
+        operationDesc: translateMessage('mes.auto.functionalTesting_a8a8f0')
       });
     }
     if (lastSegment === 'TEST-SAFETY') {
       saveOperationToLocalStorage({
         operation: 'TEST-SAFETY',
-        operationDesc: '安规测试'
+        operationDesc: translateMessage('mes.auto.safetyRegulationTest_8c2cab')
       });
     }
   }

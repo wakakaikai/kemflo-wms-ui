@@ -1,8 +1,8 @@
 <template>
   <div class="input-mapping">
     <div v-if="showHeader" class="mapping-head">
-      <span>{{ $t('pageLabels.variableName') }}</span>
-      <span>变量值</span>
+      <span>{{ $t('automation.designer.variableName') }}</span>
+      <span>{{ $t('common.label.variableValue') }}</span>
       <span />
     </div>
     <div v-for="(row, index) in rows" :key="index" class="mapping-row">
@@ -18,7 +18,7 @@
         allow-create
         default-first-option
         clearable
-        placeholder="选择变量"
+        :placeholder="$t('automation.designer.selectVariable')"
         size="default"
         class="mapping-source"
         @change="emitChange"
@@ -36,7 +36,7 @@
         type="button"
         class="mapping-remove"
         :disabled="rows.length <= 1"
-        :title="$t('common.delete')"
+        :title="$t('common.action.delete')"
         @click="removeRow(index)"
       >
         <el-icon :size="14"><Delete /></el-icon>
@@ -47,6 +47,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref, watch } from 'vue';
 import { Delete } from '@element-plus/icons-vue';
 import type { Node } from '@antv/x6';
@@ -66,7 +67,7 @@ const props = withDefaults(defineProps<{
 }>(), {
   modelValue: () => ({}),
   showHeader: true,
-  addLabel: '+ 添加变量',
+  addLabel: translateMessage('automation.designer.addVariable'),
 });
 
 const emit = defineEmits<{

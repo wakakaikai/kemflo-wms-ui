@@ -4,25 +4,25 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="等待类型" prop="waitType">
-              <el-select v-model="queryParams.waitType" placeholder="等待类型" clearable style="width: 160px">
-                <el-option label="审批" value="APPROVAL" />
-                <el-option label="设备响应" value="DEVICE_RESPONSE" />
-                <el-option :label="$t('navbar.message')" value="MESSAGE" />
-                <el-option label="定时" value="SCHEDULE" />
+            <el-form-item :label="$t('automation.waitEvent.waitType')" prop="waitType">
+              <el-select v-model="queryParams.waitType" :placeholder="$t('automation.waitEvent.waitType')" clearable style="width: 160px">
+                <el-option :label="$t('common.label.approval')" value="APPROVAL" />
+                <el-option :label="$t('automation.waitEvent.deviceResponse')" value="DEVICE_RESPONSE" />
+                <el-option :label="$t('layout.navbar.message')" value="MESSAGE" />
+                <el-option :label="$t('automation.waitEvent.scheduled')" value="SCHEDULE" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="queryParams.status" placeholder="等待状态" clearable style="width: 140px">
-                <el-option label="等待中" value="WAITING" />
-                <el-option label="已恢复" value="RESUMED" />
-                <el-option label="已超时" value="TIMEOUT" />
-                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('automation.auto.waitingState_aa0360')" clearable style="width: 140px">
+                <el-option :label="$t('automation.common.waiting')" value="WAITING" />
+                <el-option :label="$t('automation.waitEvent.resumed')" value="RESUMED" />
+                <el-option :label="$t('automation.waitEvent.timedOut')" value="TIMEOUT" />
+                <el-option :label="$t('common.message.cancelled')" value="CANCELLED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -35,36 +35,36 @@
       </template>
 
       <el-table v-loading="loading" :data="waitEventList" border>
-        <el-table-column :label="$t('fields.instanceId')" prop="instanceId" min-width="100" />
-        <el-table-column label="等待类型" align="center" width="120" prop="waitType" />
-        <el-table-column label="等待键" prop="waitKey" min-width="180" show-overflow-tooltip />
-        <el-table-column :label="$t('common.status')" align="center" width="100">
+        <el-table-column :label="$t('common.fields.instanceId')" prop="instanceId" min-width="100" />
+        <el-table-column :label="$t('automation.waitEvent.waitType')" align="center" width="120" prop="waitType" />
+        <el-table-column :label="$t('automation.auto.waitKey_acb154')" prop="waitKey" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="waitStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.expirationTime')" align="center" width="170" prop="expireTime">
+        <el-table-column :label="$t('common.label.expirationTime')" align="center" width="170" prop="expireTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.expireTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('common.label.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="180">
+        <el-table-column fixed="right" align="center" :label="$t('common.label.operations')" width="180">
           <template #default="scope">
             <el-button
               v-if="scope.row.status === 'WAITING'"
               link type="success" icon="CircleCheck"
               @click="handleComplete(scope.row)"
-            >{{ $t('fields.finish') }}</el-button>
+            >{{ $t('common.fields.finish') }}</el-button>
             <el-button
               v-if="scope.row.status === 'WAITING'"
               link type="danger" icon="CircleClose"
               @click="handleCancel(scope.row)"
-            >{{ $t('common.cancel') }}</el-button>
+            >{{ $t('common.action.cancel') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -136,17 +136,17 @@ const resetQuery = () => {
 
 /** 完成 */
 const handleComplete = async (row: AutoWaitEventVo) => {
-  await proxy?.$modal.confirm(translateMessage('feedback.completeThisWaitingEvent'));
+  await proxy?.$modal.confirm(translateMessage('automation.waitEvent.completeThisWaitingEvent'));
   await completeWaitEvent(row.id);
-  proxy?.$modal.msgSuccess(translateMessage('feedback.completed'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.completed'));
   await getList();
 };
 
 /** 取消 */
 const handleCancel = async (row: AutoWaitEventVo) => {
-  await proxy?.$modal.confirm(translateMessage('feedback.cancelThisWaitingEvent'));
+  await proxy?.$modal.confirm(translateMessage('automation.waitEvent.cancelThisWaitingEvent'));
   await cancelWaitEvent(row.id);
-  proxy?.$modal.msgSuccess(translateMessage('feedback.cancelled'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.cancelled'));
   await getList();
 };
 

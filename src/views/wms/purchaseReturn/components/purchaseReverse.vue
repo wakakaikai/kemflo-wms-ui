@@ -7,7 +7,7 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">采购入库历史</span>
+            <span class="history-header-title">{{ $t('wms.auto.purchaseInboundHistory_5c8d2d') }}</span>
           </div>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList" />
         </div>
@@ -15,18 +15,18 @@
 
       <div v-show="historyExpanded" class="history-card-body">
         <el-form v-show="showSearch" :inline="true" label-width="auto">
-          <el-form-item :label="$t('fields.movementType')">
-            <HistoryInput v-model="searchMoveType" :config="moveTypeConfig" :placeholder="$t('common.enter', { field: $t('fields.movementType') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.movementType')">
+            <HistoryInput v-model="searchMoveType" :config="moveTypeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.movementType') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.materialDocumentNumber')">
-            <HistoryInput v-model="searchSapMaterialOrderNo" :config="sapMaterialOrderNoConfig" :placeholder="$t('common.enter', { field: $t('fields.materialDocumentNumber') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.materialDocumentNumber')">
+            <HistoryInput v-model="searchSapMaterialOrderNo" :config="sapMaterialOrderNoConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDocumentNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.purchaseOrderNumber')">
-            <HistoryInput v-model="searchSourceDocCode" :config="sourceDocCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.purchaseOrderNumber')">
+            <HistoryInput v-model="searchSourceDocCode" :config="sourceDocCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
 
@@ -50,10 +50,10 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': transferExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="header-title">采购冲销列表</span>
+            <span class="header-title">{{ $t('wms.auto.purchaseWriteOffList_20916e') }}</span>
           </div>
           <div class="header-actions" @click.stop>
-            <el-button type="danger" @click="clearReverseList" :disabled="reverseList.length === 0">{{ $t('pages.clearList') }}</el-button>
+            <el-button type="danger" @click="clearReverseList" :disabled="reverseList.length === 0">{{ $t('wms.common.clearList') }}</el-button>
             <right-toolbar :search="false" :columns="columns" />
           </div>
         </div>
@@ -64,13 +64,13 @@
           <el-form :model="cancelForm" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.headerText')">
-                  <HistoryInput v-model="cancelForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
+                <el-form-item :label="$t('common.fields.headerText')">
+                  <HistoryInput v-model="cancelForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.postingDate')">
-                  <el-date-picker v-model="cancelForm.postingDate" clearable type="date" value-format="YYYY-MM-DD" :disabled-date="disabledFutureDate" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" style="width: 100%" />
+                <el-form-item :label="$t('common.fields.postingDate')">
+                  <el-date-picker v-model="cancelForm.postingDate" clearable type="date" value-format="YYYY-MM-DD" :disabled-date="disabledFutureDate" :placeholder="$t('common.message.choose', { field: $t('common.fields.postingDate') })" style="width: 100%" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -87,7 +87,7 @@
 
         <ReverseMovementTreeTable :groups="reverseList" layout="purchase" mode="reverse" :columns="columns" max-height="520">
           <template #trailing>
-            <el-table-column :label="$t('common.operations')" v-bind="REVERSE_DATA_COLUMN.action">
+            <el-table-column :label="$t('common.label.operations')" v-bind="REVERSE_DATA_COLUMN.action">
               <template #default="scope">
                 <el-button v-if="scope.row.isGroupHead" type="danger" link icon="Delete" @click.stop="removeFromReverseList(scope.row.groupKey)"></el-button>
               </template>
@@ -96,7 +96,7 @@
         </ReverseMovementTreeTable>
 
         <div style="text-align: center">
-          <el-button :loading="buttonLoading" type="primary" @click="submitCancel" :disabled="reverseList.length === 0">提交冲销</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitCancel" :disabled="reverseList.length === 0">{{ $t('wms.common.submitReversal') }}</el-button>
         </div>
       </div>
     </el-card>

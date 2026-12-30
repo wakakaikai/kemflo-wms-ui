@@ -3,12 +3,12 @@
     <el-card shadow="hover">
       <template #header>
         <div class="card-header">
-          <span>TCP 客户端调试工具</span>
+          <span>{{ $t('mes.auto.tcpClientDebuggingTool_0b4271') }}</span>
           <el-tag :type="isConnected ? 'success' : 'info'" size="small">
-            {{ isConnected ? `已连接: ${form.host}:${form.port}` : '未连接' }}
+            {{ isConnected ? `${$t('mes.auto.connected_058a6b')} ${form.host}:${form.port}` : $t('mes.auto.notConnected_f2f3e9') }}
           </el-tag>
           <el-button type="primary" size="small" @click="handleConnect" :loading="connecting">
-            {{ isConnected ? '断开连接' : '连接服务器' }}
+            {{ isConnected ? $t('mes.auto.disconnect_eb7246') : $t('mes.auto.connectToServer_65c838') }}
           </el-button>
         </div>
       </template>
@@ -16,19 +16,19 @@
       <el-form :model="form" label-width="100px">
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="服务器地址">
-              <el-input v-model="form.host" placeholder="例如：127.0.0.1" :disabled="isConnected" />
+            <el-form-item :label="$t('mes.auto.serverAddress_2eb291')">
+              <el-input v-model="form.host" :placeholder="$t('mes.auto.forExample_e8e3f7')" :disabled="isConnected" />
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="端口号">
+            <el-form-item :label="$t('mes.auto.portNumber_ff2047')">
               <el-input-number v-model="form.port" :min="1" :max="65535" controls-position="right" :disabled="isConnected" />
             </el-form-item>
           </el-col>
         </el-row>
 
-        <el-form-item label="自动重连">
+        <el-form-item :label="$t('mes.auto.autoReconnect_f4c208')">
           <el-switch v-model="form.autoReconnect" :disabled="isConnected" />
         </el-form-item>
       </el-form>
@@ -40,17 +40,17 @@
           <el-card shadow="never">
             <template #header>
               <div class="card-header">
-                <span>发送数据</span>
-                <el-button type="primary" size="small" @click="sendData" :disabled="!isConnected"> 发送 </el-button>
+                <span>{{ $t('mes.common.sendData') }}</span>
+                <el-button type="primary" size="small" @click="sendData" :disabled="!isConnected"> {{ $t('mes.common.send') }} </el-button>
               </div>
             </template>
 
-            <el-input v-model="sendText" type="textarea" :rows="5" :placeholder="$t('feedback.enterDataToSend')" resize="none" />
+            <el-input v-model="sendText" type="textarea" :rows="5" :placeholder="$t('mes.common.enterDataToSend')" resize="none" />
 
             <div class="send-options">
-              <el-checkbox v-model="sendOptions.autoClear">发送后自动清空</el-checkbox>
-              <el-checkbox v-model="sendOptions.hexMode">十六进制发送</el-checkbox>
-              <el-checkbox v-model="sendOptions.addNewline">自动添加换行</el-checkbox>
+              <el-checkbox v-model="sendOptions.autoClear">{{ $t('mes.common.clearAfterSending') }}</el-checkbox>
+              <el-checkbox v-model="sendOptions.hexMode">{{ $t('mes.common.sendAsHexadecimal') }}</el-checkbox>
+              <el-checkbox v-model="sendOptions.addNewline">{{ $t('mes.common.appendNewline') }}</el-checkbox>
             </div>
           </el-card>
         </el-col>
@@ -59,10 +59,10 @@
           <el-card shadow="never">
             <template #header>
               <div class="card-header">
-                <span>接收数据</span>
+                <span>{{ $t('mes.common.receiveData') }}</span>
                 <div>
-                  <el-button type="info" size="small" @click="clearReceivedData">{{ $t('fields.clear') }}</el-button>
-                  <el-button type="success" size="small" @click="saveReceivedData">{{ $t('common.save') }}</el-button>
+                  <el-button type="info" size="small" @click="clearReceivedData">{{ $t('common.fields.clear') }}</el-button>
+                  <el-button type="success" size="small" @click="saveReceivedData">{{ $t('common.action.save') }}</el-button>
                 </div>
               </div>
             </template>
@@ -70,9 +70,9 @@
             <el-input v-model="receivedText" type="textarea" :rows="5" readonly resize="none" class="received-data" />
 
             <div class="receive-info">
-              <span>已接收: {{ receivedBytes }} 字节</span>
-              <el-checkbox v-model="receiveOptions.autoScroll">{{ $t('pageLabels.autoScroll') }}</el-checkbox>
-              <el-checkbox v-model="receiveOptions.showTimestamp">显示时间戳</el-checkbox>
+              <span>{{ $t('mes.common.received') }} {{ receivedBytes }} {{ $t('mes.common.bytes') }}</span>
+              <el-checkbox v-model="receiveOptions.autoScroll">{{ $t('common.label.autoScroll') }}</el-checkbox>
+              <el-checkbox v-model="receiveOptions.showTimestamp">{{ $t('mes.auto.showTimestamp_91f807') }}</el-checkbox>
             </div>
           </el-card>
         </el-col>
@@ -124,7 +124,7 @@ const initTcpClient = () => {
       isConnected.value = true;
       connecting.value = false;
       addSystemMessage('TCP连接已建立');
-      ElMessage.success(translateMessage('feedback.connected'));
+      ElMessage.success(translateMessage('common.message.connected'));
     },
     onMessage: (data) => {
       addReceivedMessage(data);
@@ -133,12 +133,12 @@ const initTcpClient = () => {
       isConnected.value = false;
       addSystemMessage('TCP连接已关闭');
       if (form.value.autoReconnect) {
-        ElMessage.warning(translateMessage('feedback.connectionLostReconnecting'));
+        ElMessage.warning(translateMessage('mes.tcpClient.connectionLostReconnecting'));
       }
     },
     onError: (error) => {
       connecting.value = false;
-      ElMessage.error(`连接错误: ${error.message}`);
+      ElMessage.error(`${translateMessage('mes.auto.connectionError_f344a8')} ${error.message}`);
     }
   });
 };
@@ -151,7 +151,7 @@ const handleConnect = async () => {
   }
 
   if (!form.value.host || !form.value.port) {
-    ElMessage.warning(translateMessage('feedback.enterServerAddressAndPort'));
+    ElMessage.warning(translateMessage('mes.tcpClient.enterServerAddressAndPort'));
     return;
   }
 
@@ -162,7 +162,7 @@ const handleConnect = async () => {
     await tcpClient.value?.connect();
   } catch (error) {
     connecting.value = false;
-    ElMessage.error(`连接失败: ${error instanceof Error ? error.message : String(error)}`);
+    ElMessage.error(`${translateMessage('mes.auto.connectionFailed_97223c')} ${error instanceof Error ? error.message : String(error)}`);
   }
 };
 
@@ -172,9 +172,9 @@ const disconnect = async () => {
     await tcpClient.value?.disconnect();
     tcpClient.value = null;
     isConnected.value = false;
-    ElMessage.info(translateMessage('feedback.disconnected'));
+    ElMessage.info(translateMessage('mes.tcpClient.disconnected'));
   } catch (error) {
-    ElMessage.error(translateMessage('feedback.disconnectFailed'));
+    ElMessage.error(translateMessage('mes.tcpClient.disconnectFailed'));
   } finally {
     connecting.value = false;
   }
@@ -183,7 +183,7 @@ const disconnect = async () => {
 // 发送数据
 const sendData = async () => {
   if (!sendText.value.trim()) {
-    ElMessage.warning(translateMessage('feedback.enterDataToSend'));
+    ElMessage.warning(translateMessage('mes.common.enterDataToSend'));
     return;
   }
 
@@ -208,7 +208,7 @@ const sendData = async () => {
       sendText.value = '';
     }
   } catch (error) {
-    ElMessage.error(`发送失败: ${error instanceof Error ? error.message : String(error)}`);
+    ElMessage.error(`${translateMessage('mes.auto.sendingFailed_051c58')} ${error instanceof Error ? error.message : String(error)}`);
   }
 };
 
@@ -253,7 +253,7 @@ const clearReceivedData = () => {
 // 保存接收数据到文件
 const saveReceivedData = () => {
   if (!receivedText.value) {
-    ElMessage.warning(translateMessage('feedback.nothingToSave'));
+    ElMessage.warning(translateMessage('mes.common.nothingToSave'));
     return;
   }
 
@@ -267,7 +267,7 @@ const saveReceivedData = () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  ElMessage.success(translateMessage('feedback.dataSaved'));
+  ElMessage.success(translateMessage('mes.common.dataSaved'));
 };
 
 // 十六进制编码（示例）

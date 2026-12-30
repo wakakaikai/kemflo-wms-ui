@@ -6,18 +6,12 @@
       </el-icon>
     </el-upload>
     <!-- 上传提示 -->
-    <div v-if="showTip && !disabled" class="el-upload__tip">
-      请上传
-      <template v-if="fileSize">
-        大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>
+    <div v-if="showTip && !disabled" class="el-upload__tip"> {{ $t('common.auto.pleaseUpload_fcf322') }} <template v-if="fileSize"> {{ $t('common.auto.sizeDoesNotExceed_74bb41') }} <b style="color: #f56c6c">{{ fileSize }}MB</b>
       </template>
-      <template v-if="fileType">
-        格式为 <b style="color: #f56c6c">{{ fileType.join('/') }}</b>
-      </template>
-      的文件
-    </div>
+      <template v-if="fileType"> {{ $t('common.auto.theFormatIs_062c11') }} <b style="color: #f56c6c">{{ fileType.join('/') }}</b>
+      </template> {{ $t('common.auto.files_7aad5c') }} </div>
 
-    <el-dialog v-model="dialogVisible" :title="$t('pageLabels.preview')" width="800px" append-to-body>
+    <el-dialog v-model="dialogVisible" :title="$t('common.label.preview')" width="800px" append-to-body>
       <img :src="dialogImageUrl" style="display: block; max-width: 100%; margin: 0 auto" />
     </el-dialog>
   </div>
@@ -130,7 +124,7 @@ const handleBeforeUpload = (file: any) => {
     return false;
   }
   if (file.name.includes(',')) {
-    proxy?.$modal.msgError(translateMessage('feedback.filenameCannotContainCommas'));
+    proxy?.$modal.msgError(translateMessage('common.message.filenameCannotContainCommas'));
     return false;
   }
   if (props.fileSize) {
@@ -197,7 +191,7 @@ const uploadedSuccessfully = () => {
 
 // 上传失败
 const handleUploadError = () => {
-  proxy?.$modal.msgError(translateMessage('feedback.imageUploadFailed'));
+  proxy?.$modal.msgError(translateMessage('common.components.imageUpload.imageUploadFailed'));
   proxy?.$modal.closeLoading();
 };
 

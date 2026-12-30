@@ -10,7 +10,7 @@
     </div>
     <div v-else class="empty-thumb">
       <el-icon><Document /></el-icon>
-      <span>空白模板</span>
+      <span>{{ $t('wms.auto.blankTemplate_ffbd8a') }}</span>
     </div>
   </div>
 </template>

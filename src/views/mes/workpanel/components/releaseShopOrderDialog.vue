@@ -2,7 +2,7 @@
   <div class="release-shop-order-root">
     <el-dialog
       v-model="visible"
-      :title="$t('orderRelease.title')"
+      :title="$t('mes.orderRelease.title')"
       width="70%"
       append-to-body
       destroy-on-close
@@ -14,8 +14,8 @@
       <el-form ref="queryFormRef" :disabled="loading" :model="queryParams" :rules="rules" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="10" :md="10" :sm="24" :offset="5">
-            <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
-              <el-input ref="workOrderInputRef" v-model.trim="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })">
+            <el-form-item :label="$t('common.fields.workOrderNumberField')" prop="shopOrder">
+              <el-input ref="workOrderInputRef" v-model.trim="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumberField') })">
                 <template #append>
                   <el-button icon="Search" @click="openShopOrderDialog" />
                 </template>
@@ -23,10 +23,10 @@
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24" :offset="5">
-            <el-form-item :label="$t('fields.pendingReleaseQuantity')" prop="releaseQty">
+            <el-form-item :label="$t('common.fields.pendingReleaseQuantity')" prop="releaseQty">
               <el-input-number
                 v-model="queryParams.releaseQty"
-                :placeholder="$t('common.enter', { field: $t('fields.pendingReleaseQuantity') })"
+                :placeholder="$t('common.message.enter', { field: $t('common.fields.pendingReleaseQuantity') })"
                 clearable
                 controls-position="right"
                 style="width: 100%"
@@ -36,52 +36,52 @@
           </el-col>
 
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item :label="$t('common.status')" prop="statusDesc">
+            <el-form-item :label="$t('common.label.status')" prop="statusDesc">
               <span>{{ queryParams.statusDesc }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item :label="$t('fields.plannedRouting')" prop="plannedRouter">
+            <el-form-item :label="$t('common.fields.plannedRouting')" prop="plannedRouter">
               <div class="big-content">{{ queryParams.plannedRouter }}/{{ queryParams.plannedRouterVersion }}</div>
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item :label="$t('fields.plannedQuantity')" prop="qtyToBuild">
+            <el-form-item :label="$t('common.fields.plannedQuantity')" prop="qtyToBuild">
               <span>{{ queryParams.qtyToBuild ?? '' }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="14" :md="14" :sm="24">
-            <el-form-item :label="$t('orderRelease.available')" prop="qtyCanBeRelease">
+            <el-form-item :label="$t('mes.orderRelease.available')" prop="qtyCanBeRelease">
               <div class="big-content" :class="[queryParams.canReleaseQty == 0 ? 'special-tip-color' : 'normal-color']">
                 {{ queryParams.canReleaseQty ?? '' }}
               </div>
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item :label="$t('fields.plannedMaterial')" prop="plannedItem">
+            <el-form-item :label="$t('common.fields.plannedMaterial')" prop="plannedItem">
               <span>{{ queryParams.plannedItem }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="14" :md="14" :sm="24">
-            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
+            <el-form-item :label="$t('common.fields.materialDescription')" prop="itemDesc">
               <span>{{ queryParams.itemDesc }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="10" :md="10" :sm="24">
-            <el-form-item :label="$t('fields.plannedStartTime')" prop="plannedStartDate">
+            <el-form-item :label="$t('common.fields.plannedStartTime')" prop="plannedStartDate">
               <span>{{ queryParams.plannedStartDate }}</span>
             </el-form-item>
           </el-col>
           <el-col :lg="14" :md="14" :sm="24">
-            <el-form-item :label="$t('fields.plannedCompletionTime')" prop="plannedCompDate">
+            <el-form-item :label="$t('common.fields.plannedCompletionTime')" prop="plannedCompDate">
               <span>{{ queryParams.plannedCompDate }}</span>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
-        <el-button :disabled="loading" @click="closeDialog">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="loading" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button :disabled="loading" @click="closeDialog">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :loading="loading" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
 
@@ -125,7 +125,7 @@ const rules = computed<FormRules<ReleaseForm>>(() => ({
   shopOrder: [{ required: true, whitespace: true, message: requiredFieldMessage('workOrderNumberField'), trigger: 'blur' }],
   releaseQty: [
     { required: true, message: requiredFieldMessage('pendingReleaseQuantity'), trigger: 'blur' },
-    { type: 'number', validator: (_rule, value, done) => Number(value) > 0 ? done() : done(new Error(translateMessage('orderRelease.positive'))), trigger: 'blur' }
+    { type: 'number', validator: (_rule, value, done) => Number(value) > 0 ? done() : done(new Error(translateMessage('mes.orderRelease.positive'))), trigger: 'blur' }
   ]
 }));
 
@@ -141,7 +141,7 @@ const emit = defineEmits<{
   shopOrderCallBack: [row: Record<string, any>];
   closed: [];
 }>();
-const { visible, openDialog, closeDialog } = useDialog({ title: translateMessage('orderRelease.title') });
+const { visible, openDialog, closeDialog } = useDialog({ title: translateMessage('mes.orderRelease.title') });
 
 const submitForm = async () => {
   if (loading.value || !queryFormRef.value) return;

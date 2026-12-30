@@ -6,21 +6,21 @@
           <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true">
             <el-form-item>
               <el-badge :value="userSelectCount" :max="10" class="item">
-                <el-button type="primary" @click="openUserSelect">选择申请人</el-button>
+                <el-button type="primary" @click="openUserSelect">{{ $t('workflow.common.selectApplicant') }}</el-button>
               </el-badge>
             </el-form-item>
-            <el-form-item :label="$t('fields.taskName')" prop="nodeName">
-              <el-input v-model="queryParams.nodeName" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.taskName')" prop="nodeName">
+              <el-input v-model="queryParams.nodeName" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskName') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workflowDefinitionName')" label-width="100" prop="flowName">
-              <el-input v-model="queryParams.flowName" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionName') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workflowDefinitionName')" label-width="100" prop="flowName">
+              <el-input v-model="queryParams.flowName" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowDefinitionName') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workflowDefinitionCode')" label-width="100" prop="flowCode">
-              <el-input v-model="queryParams.flowCode" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionCode') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workflowDefinitionCode')" label-width="100" prop="flowCode">
+              <el-input v-model="queryParams.flowCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowDefinitionCode') })" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -35,15 +35,15 @@
 
       <el-table v-loading="loading" border :data="taskList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column align="center" type="index" :label="$t('fields.sequenceNumber')" width="60"></el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" :label="$t('pages.businessCode')"></el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" :label="$t('pageLabels.businessTitle')"></el-table-column>
-        <el-table-column :show-overflow-tooltip="true" prop="flowName" align="center" :label="$t('fields.workflowDefinitionName')"></el-table-column>
-        <el-table-column align="center" prop="flowCode" :label="$t('fields.workflowDefinitionCode')"></el-table-column>
-        <el-table-column align="center" prop="categoryName" :label="$t('pages.workflowCategories')"></el-table-column>
-        <el-table-column align="center" prop="nodeName" :label="$t('fields.taskName')"></el-table-column>
-        <el-table-column align="center" prop="createByName" label="申请人"></el-table-column>
-        <el-table-column align="center" :label="$t('pages.assignee')">
+        <el-table-column align="center" type="index" :label="$t('common.fields.sequenceNumber')" width="60"></el-table-column>
+        <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" :label="$t('common.label.businessCode')"></el-table-column>
+        <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" :label="$t('workflow.common.businessTitle')"></el-table-column>
+        <el-table-column :show-overflow-tooltip="true" prop="flowName" align="center" :label="$t('common.fields.workflowDefinitionName')"></el-table-column>
+        <el-table-column align="center" prop="flowCode" :label="$t('common.fields.workflowDefinitionCode')"></el-table-column>
+        <el-table-column align="center" prop="categoryName" :label="$t('workflow.common.workflowCategories')"></el-table-column>
+        <el-table-column align="center" prop="nodeName" :label="$t('common.fields.taskName')"></el-table-column>
+        <el-table-column align="center" prop="createByName" :label="$t('workflow.common.applicant')"></el-table-column>
+        <el-table-column align="center" :label="$t('workflow.common.assignee')">
           <template #default="scope">
             <template v-if="scope.row.assigneeNames">
               <el-tag v-for="(name, index) in scope.row.assigneeNames.split(',')" :key="index" type="success">
@@ -51,19 +51,19 @@
               </el-tag>
             </template>
             <template v-else>
-              <el-tag type="success"> 无</el-tag>
+              <el-tag type="success"> {{ $t('workflow.common.none') }}</el-tag>
             </template>
           </template>
         </el-table-column>
-        <el-table-column align="center" :label="$t('pages.workflowStatus')" prop="flowStatusName" min-width="70">
+        <el-table-column align="center" :label="$t('workflow.common.workflowStatus')" prop="flowStatusName" min-width="70">
           <template #default="scope">
             <dict-tag :options="wf_business_status" :value="scope.row.flowStatus"></dict-tag>
           </template>
         </el-table-column>
-        <el-table-column align="center" prop="createTime" :label="$t('common.createdAt')" width="160"></el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" width="200">
+        <el-table-column align="center" prop="createTime" :label="$t('common.label.createdAt')" width="160"></el-table-column>
+        <el-table-column :label="$t('common.label.operations')" align="center" width="200">
           <template #default="scope">
-            <el-button type="primary" size="small" icon="Edit" @click="handleOpen(scope.row)">办理</el-button>
+            <el-button type="primary" size="small" icon="Edit" @click="handleOpen(scope.row)">{{ $t('workflow.task.process') }}</el-button>
           </template>
         </el-table-column>
       </el-table>

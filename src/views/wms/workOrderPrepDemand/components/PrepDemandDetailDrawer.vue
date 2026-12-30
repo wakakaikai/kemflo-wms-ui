@@ -8,42 +8,41 @@
               <h3>{{ demand.demandNo }}</h3>
               <dict-tag :options="wms_prepare_demand_type" :value="demand.demandType" />
               <dict-tag :options="wms_prepare_demand_status" :value="demand.demandStatus" />
-              <el-tag v-if="demand.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag>
+              <el-tag v-if="demand.isEmergency" type="danger" size="small" effect="dark">{{ $t('wms.common.urgent') }}</el-tag>
             </div>
-            <p class="hero-meta">
-              创建于 {{ demand.createTime || '-' }}
+            <p class="hero-meta"> {{ $t('wms.auto.createdOn_f3b01f') }} {{ demand.createTime || '-' }}
               <span v-if="demand.remark"> · {{ demand.remark }}</span>
             </p>
           </div>
 
           <div class="hero-kit">
             <el-progress type="circle" :percentage="kitRatePercent" :color="kitRateColor(displayKitRate)" :width="70" />
-            <span class="kit-caption">{{ $t('pages.kitCompletionRate') }}</span>
+            <span class="kit-caption">{{ $t('wms.common.kitCompletionRate') }}</span>
           </div>
         </div>
 
         <el-row :gutter="12" class="kpi-row">
           <el-col :xs="12" :sm="6">
             <div class="kpi-card">
-              <div class="kpi-label">{{ $t('pageLabels.orderCount') }}</div>
+              <div class="kpi-label">{{ $t('wms.common.orderCount') }}</div>
               <div class="kpi-value">{{ demand.workOrderCount ?? 0 }}</div>
             </div>
           </el-col>
           <el-col :xs="12" :sm="6">
             <div class="kpi-card">
-              <div class="kpi-label">总待发</div>
+              <div class="kpi-label">{{ $t('wms.auto.totalPendingShipment_2a8582') }}</div>
               <div class="kpi-value">{{ formatQty(demand.totalRequired) ?? '-' }}</div>
             </div>
           </el-col>
           <el-col :xs="12" :sm="6">
             <div class="kpi-card">
-              <div class="kpi-label">已发货</div>
+              <div class="kpi-label">{{ $t('wms.auto.shipped_434095') }}</div>
               <div class="kpi-value">{{ formatQty(demand.totalIssuedQty) ?? '-' }}</div>
             </div>
           </el-col>
           <el-col :xs="12" :sm="6">
             <div class="kpi-card" :class="{ danger: hasShortage }">
-              <div class="kpi-label">缺料量</div>
+              <div class="kpi-label">{{ $t('wms.auto.materialShortageQuantity_3928ef') }}</div>
               <div class="kpi-value">{{ formatQty(demand.totalShortage ?? 0) }}</div>
             </div>
           </el-col>
@@ -51,7 +50,7 @@
 
         <prep-demand-plan-view :demand="demand" @refresh="loadDetail" @go-issue="$emit('go-issue', demand.issueId!)" />
       </template>
-      <el-empty v-else-if="!loading" description="未找到备料需求" />
+      <el-empty v-else-if="!loading" :description="$t('wms.auto.noMaterialPreparationRequest_7bed0c')" />
     </div>
   </el-drawer>
 </template>
@@ -160,7 +159,7 @@ const loadDetail = async () => {
     const res = await getPrepDemand(props.demandId);
     demand.value = res.data ?? null;
   } catch {
-    ElMessage.error(translateMessage('feedback.cannotLoadPreparationDemandDetails'));
+    ElMessage.error(translateMessage('wms.workOrderPrepDemand.cannotLoadPreparationDemandDetails'));
     demand.value = null;
   } finally {
     loading.value = false;

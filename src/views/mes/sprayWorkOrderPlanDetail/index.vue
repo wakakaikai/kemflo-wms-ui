@@ -4,19 +4,19 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item label="工单号" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.message.enterWorkOrderNumber')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="物料号" prop="materialCode">
-              <el-input v-model="queryParams.materialCode" placeholder="请输入物料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialNumber')" prop="materialCode">
+              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="旧料号" prop="oldMaterialCode">
-              <el-input v-model="queryParams.oldMaterialCode" placeholder="请输入旧料号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.previousItemNumber')" prop="oldMaterialCode">
+              <el-input v-model="queryParams.oldMaterialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
-              <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -27,16 +27,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sprayWorkOrderPlanDetail:add']">新增</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sprayWorkOrderPlanDetail:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sprayWorkOrderPlanDetail:edit']">修改</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sprayWorkOrderPlanDetail:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sprayWorkOrderPlanDetail:remove']">删除</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sprayWorkOrderPlanDetail:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sprayWorkOrderPlanDetail:export']">导出</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sprayWorkOrderPlanDetail:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -44,25 +44,25 @@
 
       <el-table v-loading="loading" border :data="sprayWorkOrderPlanDetailList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="任务ID" align="center" prop="taskId" />
+        <el-table-column :label="$t('common.fields.taskId')" align="center" prop="taskId" />
         <!--        <el-table-column label="排程序号" align="center" prop="seq" />-->
-        <el-table-column label="原始顺序" align="center" prop="originSeq" />
-        <el-table-column label="计划日期" align="center" prop="planDate" />
-        <el-table-column label="线别" align="center" prop="line" />
-        <el-table-column label="班别" align="center" prop="shift" />
-        <el-table-column label="工单号" align="center" prop="workOrderNo" />
-        <el-table-column label="物料号" align="center" prop="materialCode" />
-        <el-table-column label="旧料号" align="center" prop="oldMaterialCode" />
-        <el-table-column label="物料描述" align="center" prop="materialName" />
-        <el-table-column label="计划数量" align="center" prop="planQty" />
-        <el-table-column label="标准产能" align="center" prop="standardCapacity" />
-        <el-table-column label="理论工时" align="center" prop="theoryTime" />
-        <el-table-column label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('mes.sprayWorkOrderPlanDetail.originalOrder')" align="center" prop="originSeq" />
+        <el-table-column :label="$t('mes.common.plannedDate')" align="center" prop="planDate" />
+        <el-table-column :label="$t('mes.common.line')" align="center" prop="line" />
+        <el-table-column :label="$t('mes.common.shift')" align="center" prop="shift" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('common.fields.materialNumber')" align="center" prop="materialCode" />
+        <el-table-column :label="$t('common.fields.previousItemNumber')" align="center" prop="oldMaterialCode" />
+        <el-table-column :label="$t('common.fields.materialDescription')" align="center" prop="materialName" />
+        <el-table-column :label="$t('common.fields.plannedQuantity')" align="center" prop="planQty" />
+        <el-table-column :label="$t('common.fields.standardCapacity')" align="center" prop="standardCapacity" />
+        <el-table-column :label="$t('mes.common.theoreticalTime')" align="center" prop="theoryTime" />
+        <el-table-column :label="$t('common.label.operations')" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:sprayWorkOrderPlanDetail:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip content="删除" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:sprayWorkOrderPlanDetail:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -72,55 +72,55 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
     <!-- 添加或修改涂装工单计划明细对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="sprayWorkOrderPlanDetailFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="任务ID" prop="taskId">
-          <el-input v-model="form.taskId" placeholder="请输入任务ID" />
+        <el-form-item :label="$t('common.fields.taskId')" prop="taskId">
+          <el-input v-model="form.taskId" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskId') })" />
         </el-form-item>
-        <el-form-item label="排程序号" prop="seq">
-          <el-input v-model="form.seq" placeholder="请输入排程序号" />
+        <el-form-item :label="$t('mes.sprayWorkOrderPlanDetail.scheduleSequence')" prop="seq">
+          <el-input v-model="form.seq" :placeholder="$t('common.message.enter', { field: $t('mes.sprayWorkOrderPlanDetail.scheduleSequence') })" />
         </el-form-item>
-        <el-form-item label="原始顺序" prop="originSeq">
-          <el-input v-model="form.originSeq" placeholder="请输入原始顺序" />
+        <el-form-item :label="$t('mes.sprayWorkOrderPlanDetail.originalOrder')" prop="originSeq">
+          <el-input v-model="form.originSeq" :placeholder="$t('common.message.enter', { field: $t('mes.sprayWorkOrderPlanDetail.originalOrder') })" />
         </el-form-item>
-        <el-form-item label="计划日期" prop="planDate">
-          <el-input v-model="form.planDate" placeholder="请输入计划日期" />
+        <el-form-item :label="$t('mes.common.plannedDate')" prop="planDate">
+          <el-input v-model="form.planDate" :placeholder="$t('common.message.enter', { field: $t('mes.common.plannedDate') })" />
         </el-form-item>
-        <el-form-item label="线别" prop="line">
-          <el-input v-model="form.line" placeholder="请输入线别" />
+        <el-form-item :label="$t('mes.common.line')" prop="line">
+          <el-input v-model="form.line" :placeholder="$t('common.message.enter', { field: $t('mes.common.line') })" />
         </el-form-item>
-        <el-form-item label="班别" prop="shift">
-          <el-input v-model="form.shift" placeholder="请输入班别" />
+        <el-form-item :label="$t('mes.common.shift')" prop="shift">
+          <el-input v-model="form.shift" :placeholder="$t('common.message.enter', { field: $t('mes.common.shift') })" />
         </el-form-item>
-        <el-form-item label="工单号" prop="workOrderNo">
-          <el-input v-model="form.workOrderNo" placeholder="请输入工单号" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+          <el-input v-model="form.workOrderNo" :placeholder="$t('common.message.enterWorkOrderNumber')" />
         </el-form-item>
-        <el-form-item label="物料号" prop="materialCode">
-          <el-input v-model="form.materialCode" placeholder="请输入物料号" />
+        <el-form-item :label="$t('common.fields.materialNumber')" prop="materialCode">
+          <el-input v-model="form.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialNumber') })" />
         </el-form-item>
-        <el-form-item label="旧料号" prop="oldMaterialCode">
-          <el-input v-model="form.oldMaterialCode" placeholder="请输入旧料号" />
+        <el-form-item :label="$t('common.fields.previousItemNumber')" prop="oldMaterialCode">
+          <el-input v-model="form.oldMaterialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.previousItemNumber') })" />
         </el-form-item>
-        <el-form-item label="物料描述" prop="materialName">
-          <el-input v-model="form.materialName" placeholder="请输入物料描述" />
+        <el-form-item :label="$t('common.fields.materialDescription')" prop="materialName">
+          <el-input v-model="form.materialName" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDescription') })" />
         </el-form-item>
-        <el-form-item label="计划数量" prop="planQty">
-          <el-input v-model="form.planQty" placeholder="请输入计划数量" />
+        <el-form-item :label="$t('common.fields.plannedQuantity')" prop="planQty">
+          <el-input v-model="form.planQty" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedQuantity') })" />
         </el-form-item>
-        <el-form-item label="标准产能" prop="standardCapacity">
-          <el-input v-model="form.standardCapacity" placeholder="请输入标准产能" />
+        <el-form-item :label="$t('common.fields.standardCapacity')" prop="standardCapacity">
+          <el-input v-model="form.standardCapacity" :placeholder="$t('common.message.enter', { field: $t('common.fields.standardCapacity') })" />
         </el-form-item>
-        <el-form-item label="理论工时" prop="theoryTime">
-          <el-input v-model="form.theoryTime" placeholder="请输入理论工时" />
+        <el-form-item :label="$t('mes.common.theoreticalTime')" prop="theoryTime">
+          <el-input v-model="form.theoryTime" :placeholder="$t('common.message.enter', { field: $t('mes.common.theoreticalTime') })" />
         </el-form-item>
-        <el-form-item label="实际工时" prop="actualTime">
-          <el-input v-model="form.actualTime" placeholder="请输入实际工时" />
+        <el-form-item :label="$t('mes.sprayWorkOrderPlanDetail.actualHours')" prop="actualTime">
+          <el-input v-model="form.actualTime" :placeholder="$t('common.message.enter', { field: $t('mes.sprayWorkOrderPlanDetail.actualHours') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">确 定</el-button>
-          <el-button @click="cancel">取 消</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -128,6 +128,7 @@
 </template>
 
 <script setup name="SprayWorkOrderPlanDetail" lang="ts">
+import { requiredFieldMessage, translateDialogTitle, translateMessage, translateRouteTitle } from '@/utils/i18n';
 import { useRoute } from 'vue-router';
 import { addSprayWorkOrderPlanDetail, delSprayWorkOrderPlanDetail, getSprayWorkOrderPlanDetail, listSprayWorkOrderPlanDetail, updateSprayWorkOrderPlanDetail } from '@/api/mes/sprayWorkOrderPlanDetail';
 import { SprayWorkOrderPlanDetailForm, SprayWorkOrderPlanDetailQuery, SprayWorkOrderPlanDetailVO } from '@/api/mes/sprayWorkOrderPlanDetail/types';
@@ -210,8 +211,8 @@ const data = reactive<PageData<SprayWorkOrderPlanDetailForm, SprayWorkOrderPlanD
     params: {}
   },
   rules: {
-    id: [{ required: true, message: '主键不能为空', trigger: 'blur' }],
-    taskId: [{ required: true, message: '任务ID不能为空', trigger: 'blur' }]
+    id: [{ required: true, message: requiredFieldMessage('primaryKey'), trigger: 'blur' }],
+    taskId: [{ required: true, message: requiredFieldMessage('taskId'), trigger: 'blur' }]
   }
 });
 
@@ -285,7 +286,7 @@ const submitForm = () => {
       } else {
         await addSprayWorkOrderPlanDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess('操作成功');
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -295,9 +296,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: SprayWorkOrderPlanDetailVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm('是否确认删除涂装工单计划明细编号为"' + _ids + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDelete', { entity: translateRouteTitle('涂装工单计划明细'), ids: String(_ids) })).finally(() => (loading.value = false));
   await delSprayWorkOrderPlanDetail(_ids);
-  proxy?.$modal.msgSuccess('删除成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

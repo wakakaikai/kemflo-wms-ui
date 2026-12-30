@@ -4,8 +4,8 @@
       <!-- 左侧物料栏（默认收起） -->
       <aside v-if="!readonly && showStencilPanel" class="stencil-panel">
         <div class="stencil-header">
-          <span class="stencil-title">节点物料</span>
-          <button class="stencil-close" title="收起" @click="showStencilPanel = false">
+          <span class="stencil-title">{{ $t('automation.auto.nodeMaterial_b4b3bc') }}</span>
+          <button class="stencil-close" :title="$t('automation.auto.close_5d5815')" @click="showStencilPanel = false">
             <el-icon :size="14"><Close /></el-icon>
           </button>
         </div>
@@ -21,33 +21,28 @@
           :class="{ active: showStencilPanel }"
           @click="showStencilPanel = !showStencilPanel"
         >
-          <el-icon><Grid /></el-icon>
-          节点
-        </button>
+          <el-icon><Grid /></el-icon> {{ $t('automation.auto.node_e840cd') }} </button>
         <div v-if="!externalToolbar" class="toolbar">
           <div v-if="!readonly" class="toolbar-group">
             <el-button size="small" type="primary" plain @click="aiComposeDialogVisible = true">
-              <el-icon><MagicStick /></el-icon>AI编排
-            </el-button>
+              <el-icon><MagicStick /></el-icon>{{ $t('automation.auto.aiOrchestration_b7cf88') }} </el-button>
             <el-button size="small" type="primary" @click="handleSave">
-              <el-icon><Check /></el-icon>{{ $t('common.save') }}
+              <el-icon><Check /></el-icon>{{ $t('common.action.save') }}
             </el-button>
             <el-button size="small" @click="handleValidate">
-              <el-icon><Select /></el-icon>校验
-            </el-button>
+              <el-icon><Select /></el-icon>{{ $t('automation.auto.verification_20feec') }} </el-button>
             <el-button size="small" type="success" @click="handlePublish">
-              <el-icon><Upload /></el-icon>{{ $t('common.publish') }}
+              <el-icon><Upload /></el-icon>{{ $t('common.action.publish') }}
             </el-button>
             <el-button size="small" type="warning" :loading="running" @click="handleRun">
-              <el-icon><VideoPlay /></el-icon>执行
-            </el-button>
+              <el-icon><VideoPlay /></el-icon>{{ $t('automation.auto.execute_28febb') }} </el-button>
           </div>
           <div v-else class="toolbar-group">
-            <el-tag type="warning" effect="plain" size="small">历史版本预览（只读）</el-tag>
+            <el-tag type="warning" effect="plain" size="small">{{ $t('automation.auto.historicalVersionPreviewRead_b2b149') }}</el-tag>
           </div>
           <div class="toolbar-divider" />
           <div class="toolbar-group">
-            <el-tooltip content="节点物料" placement="bottom">
+            <el-tooltip :content="$t('automation.auto.nodeMaterial_b4b3bc')" placement="bottom">
               <button class="tool-icon-btn" :class="{ active: showStencilPanel }" @click="showStencilPanel = !showStencilPanel">
                 <el-icon><Grid /></el-icon>
               </button>
@@ -55,19 +50,19 @@
           </div>
           <div class="toolbar-divider" />
           <div class="toolbar-group">
-            <el-tooltip content="导出 JSON" placement="bottom">
+            <el-tooltip :content="$t('automation.auto.exportJson_3b9ec1')" placement="bottom">
               <button class="tool-icon-btn" @click="handleExport">
                 <el-icon><Download /></el-icon>
               </button>
             </el-tooltip>
             <el-upload v-if="!readonly" accept=".json" :show-file-list="false" :before-upload="handleImport">
-              <el-tooltip content="导入 JSON" placement="bottom">
+              <el-tooltip :content="$t('automation.auto.importJson_d2045d')" placement="bottom">
                 <button class="tool-icon-btn">
                   <el-icon><Upload /></el-icon>
                 </button>
               </el-tooltip>
             </el-upload>
-            <el-tooltip :content="showLogs ? '收起日志' : '展开日志'" placement="bottom">
+            <el-tooltip :content="showLogs ? $t('automation.auto.closeLog_0d8fd3') : $t('automation.auto.expandLog_a59a6c')" placement="bottom">
               <button class="tool-icon-btn" :class="{ active: showLogs }" @click="showLogs = !showLogs">
                 <el-icon><Document /></el-icon>
               </button>
@@ -92,23 +87,23 @@
                 <line x1="8" y1="12" x2="16" y2="12" />
               </svg>
             </div>
-            <p class="empty-title">{{ readonly ? '该版本暂无流程设计数据' : '点击节点右侧 + 添加下一步' }}</p>
-            <p v-if="!readonly" class="empty-desc">横向编排 · 平滑曲线连线 · 左下角可缩放与撤销</p>
+            <p class="empty-title">{{ readonly ? $t('automation.auto.thereIsCurrentlyNo_4cb5ab') : $t('automation.auto.clickOnTheRight_d9fe49') }}</p>
+            <p v-if="!readonly" class="empty-desc">{{ $t('automation.auto.horizontalArrangementSmoothCurve_6124f1') }}</p>
           </div>
 
           <!-- 左下角画布控制条（Jeecg 风格） -->
           <div class="canvas-controls-bar">
-            <el-tooltip content="缩小" placement="top">
+            <el-tooltip :content="$t('common.label.zoomOut')" placement="top">
               <button type="button" class="canvas-ctrl-btn" @click="handleZoomOut">
                 <el-icon :size="16"><ZoomOut /></el-icon>
               </button>
             </el-tooltip>
-            <el-tooltip content="放大" placement="top">
+            <el-tooltip :content="$t('common.label.zoomIn')" placement="top">
               <button type="button" class="canvas-ctrl-btn" @click="handleZoomIn">
                 <el-icon :size="16"><ZoomIn /></el-icon>
               </button>
             </el-tooltip>
-            <el-tooltip content="适应画布" placement="top">
+            <el-tooltip :content="$t('automation.auto.adaptToCanvas_3bc70c')" placement="top">
               <button type="button" class="canvas-ctrl-btn" @click="handleZoomToFit">
                 <svg class="ctrl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2">
                   <path d="M2.5 5.5V2.5H5.5" />
@@ -121,12 +116,12 @@
             </el-tooltip>
             <div v-if="!readonly" class="canvas-ctrl-divider" />
             <template v-if="!readonly">
-              <el-tooltip content="撤销 (Ctrl+Z)" placement="top">
+              <el-tooltip :content="$t('automation.auto.undoCtrlZ_a9ad21')" placement="top">
                 <button type="button" class="canvas-ctrl-btn" :disabled="!canUndo" @click="handleUndo">
                   <el-icon :size="16"><RefreshLeft /></el-icon>
                 </button>
               </el-tooltip>
-              <el-tooltip content="重做 (Ctrl+Shift+Z)" placement="top">
+              <el-tooltip :content="$t('automation.auto.redoCtrlShiftZ_61123d')" placement="top">
                 <button type="button" class="canvas-ctrl-btn" :disabled="!canRedo" @click="handleRedo">
                   <el-icon :size="16"><RefreshRight /></el-icon>
                 </button>
@@ -164,28 +159,28 @@
       @update-config="handleUpdateConfig"
     />
 
-    <el-dialog v-model="runDialogVisible" title="执行流程" width="520px" destroy-on-close append-to-body>
+    <el-dialog v-model="runDialogVisible" :title="$t('automation.auto.executionProcess_05c981')" width="520px" destroy-on-close append-to-body>
       <el-form label-width="90px">
-        <el-form-item :label="$t('pageLabels.inputVariables')">
+        <el-form-item :label="$t('automation.designer.inputVariables')">
           <el-input
             v-model="runVariablesText"
             type="textarea"
             :rows="8"
-            placeholder='JSON 对象，例如: {"orderId":"SO-1","amount":15000}'
+            :placeholder="$t('automation.auto.jsonObjectForExample_a717c6')"
           />
         </el-form-item>
-        <el-form-item v-if="runningInstanceId" :label="$t('fields.instanceId')">
+        <el-form-item v-if="runningInstanceId" :label="$t('common.fields.instanceId')">
           <span>{{ runningInstanceId }}</span>
           <el-tag class="ml-2" size="small">{{ runningInstanceStatus }}</el-tag>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="runDialogVisible = false">{{ $t('common.close') }}</el-button>
-        <el-button type="primary" :loading="running" @click="confirmRun">开始执行</el-button>
+        <el-button @click="runDialogVisible = false">{{ $t('common.action.close') }}</el-button>
+        <el-button type="primary" :loading="running" @click="confirmRun">{{ $t('automation.designer.startExecution') }}</el-button>
       </template>
     </el-dialog>
 
-    <el-dialog v-model="aiComposeDialogVisible" :title="$t('common.aiWorkflow')" width="640px" destroy-on-close append-to-body>
+    <el-dialog v-model="aiComposeDialogVisible" :title="$t('common.label.aiWorkflow')" width="640px" destroy-on-close append-to-body>
       <div class="ai-compose">
         <div class="ai-template-row">
           <button
@@ -204,12 +199,12 @@
           :rows="7"
           maxlength="500"
           show-word-limit
-          placeholder="例如：客户提问先检索知识库，再调用大模型生成答案，必要时调用MCP工单工具，最后返回回复"
+          :placeholder="$t('automation.auto.forExampleWhenA_c62575')"
         />
       </div>
       <template #footer>
-        <el-button @click="aiComposeDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="aiComposing" @click="handleAiCompose">生成草稿</el-button>
+        <el-button @click="aiComposeDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :loading="aiComposing" @click="handleAiCompose">{{ $t('automation.designer.generateDraft') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -290,15 +285,15 @@ const aiComposing = ref(false);
 const aiComposePrompt = ref('');
 const aiComposeTemplates = [
   {
-    title: '智能客服',
+    title: translateMessage('automation.auto.intelligentCustomerService_ad6b3a'),
     prompt: '客户提问先检索知识库，再调用大模型生成答案，必要时调用MCP工单工具，最后返回回复',
   },
   {
-    title: '设备异常',
+    title: translateMessage('automation.auto.equipmentAbnormality_475fa9'),
     prompt: '设备属性触发后判断温度阈值，调用大模型分析异常原因，发送HTTP告警并输出处理建议',
   },
   {
-    title: '订单审核',
+    title: translateMessage('automation.auto.orderReview_ebfe59'),
     prompt: 'Webhook接收订单数据，知识库检索业务规则，大模型判断风险，风险高时发起审批，否则直接回复结果',
   },
 ];
@@ -410,8 +405,8 @@ onMounted(async () => {
   graph.on('cell:added', ({ cell }) => {
     markDirty();
     showEmptyHint.value = false;
-    if (cell.isNode()) addLog('info', `添加节点: ${(cell.getData() as any)?.label || cell.id}`);
-    else if (cell.isEdge()) addLog('info', '添加连线');
+    if (cell.isNode()) addLog('info', `${translateMessage('automation.auto.addNode_fba815')} ${(cell.getData() as any)?.label || cell.id}`);
+    else if (cell.isEdge()) addLog('info', translateMessage('automation.auto.addConnection_3b70c8'));
   });
   graph.on('cell:removed', () => {
     markDirty();
@@ -423,7 +418,7 @@ onMounted(async () => {
       const cells = graph?.getSelectedCells();
       if (cells && cells.length > 0) {
         cells.forEach(cell => cell.remove());
-        addLog('info', `删除 ${cells.length} 个元素`);
+        addLog('info', `${translateMessage('common.action.delete')} ${cells.length} ${translateMessage('automation.auto.elements_b8a768')}`);
       }
     });
 
@@ -443,16 +438,16 @@ onMounted(async () => {
       const nd = data.node.getData() || {};
       const current = nd.label || '';
       try {
-        const { value } = await ElMessageBox.prompt('请输入节点名称', '修改名称', {
-          confirmButtonText: translateMessage('common.confirm'),
-          cancelButtonText: translateMessage('common.cancel'),
+        const { value } = await ElMessageBox.prompt(translateMessage('automation.auto.pleaseEnterTheNode_e5ed35'), translateMessage('automation.auto.modifyName_29e63a'), {
+          confirmButtonText: translateMessage('common.action.confirm'),
+          cancelButtonText: translateMessage('common.action.cancel'),
           inputValue: current,
-          inputValidator: (v) => (!!v?.trim() ? true : '名称不能为空'),
+          inputValidator: (v) => (!!v?.trim() ? true : translateMessage('automation.auto.nameCannotBeEmpty_ca8984')),
         });
         if (!value?.trim()) return;
         data.node.setData({ ...nd, label: value.trim() });
         markDirty();
-        addLog('info', `已重命名: ${value.trim()}`);
+        addLog('info', `${translateMessage('automation.auto.renamed_d29475')} ${value.trim()}`);
       } catch {
         /* cancelled */
       }
@@ -462,12 +457,12 @@ onMounted(async () => {
       if (!graph || !data.node) return;
       graph.select(data.node);
       openSettingsDrawer(data.node);
-      addLog('info', `编辑节点: ${(data.node.getData() as any)?.label || data.node.id}`);
+      addLog('info', `${translateMessage('automation.auto.editNode_1b2080')} ${(data.node.getData() as any)?.label || data.node.id}`);
     }));
 
     eventDisposers.push(eventOn('node:delete', (data: { node: Node }) => {
       data.node?.remove();
-      addLog('info', '删除节点');
+      addLog('info', translateMessage('automation.auto.deleteNode_ff37dc'));
     }));
 
     eventDisposers.push(eventOn('node:copy', (data: { node: Node }) => {
@@ -477,7 +472,7 @@ onMounted(async () => {
       const type = nodeData.nodeType;
       if (!type) return;
       addNodeToGraph(graph, type, pos.x + 40, pos.y + 40);
-      addLog('info', '复制节点');
+      addLog('info', translateMessage('automation.auto.copyNode_26ac0c'));
     }));
   }
 
@@ -533,7 +528,7 @@ onMounted(async () => {
     });
   });
 
-  addLog('success', '画布初始化完成');
+  addLog('success', translateMessage('automation.auto.canvasInitializationCompleted_d091e9'));
 
   const versionId = resolveVersionId();
   if (versionId) {
@@ -582,12 +577,12 @@ function resolveVersionId() {
 function applyDesignJson(designJson?: string | null) {
   hydrating = true;
   if (!designJson) {
-    addLog('info', '暂无已保存的流程设计');
+    addLog('info', translateMessage('automation.auto.thereAreNoSaved_fac70c'));
     if (graph && !readonly.value) {
       const canvasHeight = canvasAreaRef.value?.clientHeight || 600;
       addNodeToGraph(graph, 'MANUAL_TRIGGER', 120, Math.max(120, canvasHeight / 2 - CARD_HEIGHT / 2));
       showEmptyHint.value = false;
-      addLog('success', '已创建开始节点，请点击节点右侧 + 继续编排');
+      addLog('success', translateMessage('automation.auto.theStartNodeHas_877978'));
     }
     graph?.cleanHistory();
     hydrating = false;
@@ -608,7 +603,7 @@ function applyDesignJson(designJson?: string | null) {
       if (graph) emit('issues', collectFlowIssues(graph));
     });
   }
-  addLog('success', '已加载流程设计');
+  addLog('success', translateMessage('automation.auto.processDesignLoaded_6971ea'));
 }
 
 async function loadDefinition(id: string) {
@@ -617,7 +612,7 @@ async function loadDefinition(id: string) {
     designLoadedForId = id;
     applyDesignJson(res.data?.designJson);
   } catch {
-    addLog('error', '加载流程设计失败');
+    addLog('error', translateMessage('automation.auto.loadingProcessDesignFailed_8a21ec'));
   }
 }
 
@@ -627,7 +622,7 @@ async function loadVersionDesign(id: string) {
     designLoadedForId = `v:${id}`;
     applyDesignJson(res.data?.designJson);
   } catch {
-    addLog('error', '加载历史版本设计失败');
+    addLog('error', translateMessage('automation.auto.failedToLoadHistorical_6562c2'));
   }
 }
 
@@ -650,9 +645,9 @@ function handleAddNode(type: string, x: number, y: number) {
   if (!graph) return;
   try {
     addNodeToGraph(graph, type, x, y);
-    addLog('success', `添加节点: ${getNodeConfig(type)?.label || type}`);
+    addLog('success', `${translateMessage('automation.auto.addNode_fba815')} ${getNodeConfig(type)?.label || type}`);
   } catch (e: any) {
-    addLog('error', `添加节点失败: ${e.message}`);
+    addLog('error', `${translateMessage('automation.auto.failedToAddNode_37ca47')} ${e.message}`);
   }
 }
 
@@ -665,7 +660,7 @@ function handleDrop(e: DragEvent) {
   const type = e.dataTransfer?.getData('application/x6-node-type') || e.dataTransfer?.getData('text/plain');
   if (!type) return;
   if (!getNodeConfig(type)) {
-    addLog('error', `不支持的节点类型: ${type}`);
+    addLog('error', `${translateMessage('automation.auto.unsupportedNodeTypes_31e4d3')} ${type}`);
     return;
   }
   // clientToLocal 会同时处理画布平移和缩放；限制坐标避免节点落在可视区域之外。
@@ -710,7 +705,7 @@ function handlePickerSelect(type: string) {
       });
       applyFlowEdgeStyle(e2);
     }
-    addLog('success', '在连线中插入节点');
+    addLog('success', translateMessage('automation.auto.insertNodeIntoWire_f2af63'));
   } else if (src.sourceNode) {
     const sourceNode = src.sourceNode;
     const sourceType = sourceNode.getData()?.nodeType || '';
@@ -732,7 +727,7 @@ function handlePickerSelect(type: string) {
       shape: 'automation-edge',
     });
     applyFlowEdgeStyle(e);
-    addLog('success', `添加节点: ${getNodeConfig(type)?.label || type}`);
+    addLog('success', `${translateMessage('automation.auto.addNode_fba815')} ${getNodeConfig(type)?.label || type}`);
   } else {
     handleAddNode(type, rawX - CARD_WIDTH / 2, rawY - CARD_HEIGHT / 2);
   }
@@ -749,7 +744,7 @@ async function handleSave() {
   if (!graph) return;
   const id = resolveDefinitionId();
   if (!id) {
-    ElMessage.warning(translateMessage('feedback.saveBasicWorkflowSettingsFirst'));
+    ElMessage.warning(translateMessage('automation.designer.saveBasicWorkflowSettingsFirst'));
     return;
   }
   const designData = exportDesignJson(graph);
@@ -759,10 +754,10 @@ async function handleSave() {
     graph.cleanHistory();
     setDirty(false);
     emit('saved', designData);
-    addLog('success', '设计已保存');
-    ElMessage.success(translateMessage('feedback.designSaved'));
+    addLog('success', translateMessage('automation.designer.designSaved'));
+    ElMessage.success(translateMessage('automation.designer.designSaved'));
   } catch {
-    addLog('error', '设计保存失败');
+    addLog('error', translateMessage('automation.auto.designSaveFailed_125a7f'));
   }
 }
 
@@ -776,12 +771,12 @@ async function handleValidate(): Promise<FlowDesignIssue[]> {
   if (blockingIssues.length > 0) {
     showLogs.value = true;
     blockingIssues.forEach((issue) => addLog('error', issue.title));
-    ElMessage.warning(`发现 ${issues.length} 个流程问题`);
+    ElMessage.warning(`${translateMessage('automation.auto.discover_523e40')} ${issues.length} ${translateMessage('automation.auto.processProblem_2f1a93')}`);
     return issues;
   }
   if (!id) {
-    addLog('success', '前端校验通过（未绑定定义，跳过后端校验）');
-    ElMessage.success(translateMessage('feedback.validationPassed'));
+    addLog('success', translateMessage('automation.auto.theFrontEndVerification_7dfbe8'));
+    ElMessage.success(translateMessage('automation.designer.validationPassed'));
     return issues;
   }
   try {
@@ -792,12 +787,12 @@ async function handleValidate(): Promise<FlowDesignIssue[]> {
     if (!response.data.valid) {
       showLogs.value = true;
       serverIssues.filter((issue) => issue.level === 'error').forEach((issue) => addLog('error', issue.title));
-      ElMessage.warning(`服务端发现 ${response.data.errors.length} 个错误`);
+      ElMessage.warning(`${translateMessage('automation.auto.serverDiscovery_c5ce3a')} ${response.data.errors.length} ${translateMessage('automation.auto.errors_b39ad2')}`);
       return mergedIssues;
     }
     serverIssues.filter((issue) => issue.level === 'warning').forEach((issue) => addLog('info', issue.title));
-    addLog('success', '服务端编译校验通过');
-    ElMessage.success(mergedIssues.length ? `校验通过，存在 ${mergedIssues.length} 条提示` : '校验通过');
+    addLog('success', translateMessage('automation.auto.serverSideCompilationAnd_ac5d96'));
+    ElMessage.success(mergedIssues.length ? `${translateMessage('automation.auto.verificationPassedExists_602f10')} ${mergedIssues.length} ${translateMessage('automation.auto.tips_a6fab6')}` : translateMessage('automation.designer.validationPassed'));
     return mergedIssues;
   } catch (e: any) {
     showLogs.value = true;
@@ -806,11 +801,11 @@ async function handleValidate(): Promise<FlowDesignIssue[]> {
     issues.push({
       id: 'server-validation',
       level: 'error',
-      title: '服务端编译校验未通过',
+      title: translateMessage('automation.auto.serverSideCompilationVerification_f4a804'),
       description: msg,
     });
     emit('issues', issues);
-    ElMessage.warning(translateMessage('feedback.validationFailedSeeLogs'));
+    ElMessage.warning(translateMessage('automation.designer.validationFailedSeeLogs'));
   }
   return issues;
 }
@@ -825,16 +820,16 @@ async function reloadDesign() {
 async function handlePublish() {
   const id = resolveDefinitionId();
   if (!id) {
-    ElMessage.warning(translateMessage('feedback.saveWorkflowDefinitionFirst'));
+    ElMessage.warning(translateMessage('automation.designer.saveWorkflowDefinitionFirst'));
     return;
   }
   if (!graph) return;
   try {
     const issues = await handleValidate();
     if (issues.some((issue) => issue.level === 'error')) return;
-    await ElMessageBox.confirm(translateMessage('feedback.publishingCreatesAnExecutableVersionContinue'), translateMessage('common.publishFlow'), {
-      confirmButtonText: translateMessage('common.publish'),
-      cancelButtonText: translateMessage('common.cancel'),
+    await ElMessageBox.confirm(translateMessage('automation.designer.publishingCreatesAnExecutableVersionContinue'), translateMessage('common.action.publishFlow'), {
+      confirmButtonText: translateMessage('common.action.publish'),
+      cancelButtonText: translateMessage('common.action.cancel'),
       type: 'warning',
     });
     const designData = exportDesignJson(graph);
@@ -843,19 +838,19 @@ async function handlePublish() {
     designLoadedForId = id;
     graph.cleanHistory();
     setDirty(false);
-    addLog('success', '流程已发布（已生成 LiteFlow EL）');
-    ElMessage.success(translateMessage('feedback.published'));
+    addLog('success', translateMessage('automation.auto.processPublishedLiteflowEl_d7bb6e'));
+    ElMessage.success(translateMessage('common.message.published'));
     emit('published');
   } catch (e: any) {
     if (e === 'cancel' || e === 'close') return;
-    addLog('error', e?.message || e?.msg || '发布失败');
+    addLog('error', e?.message || e?.msg || translateMessage('automation.auto.publishingFailed_7e7f5d'));
   }
 }
 
 function handleRun() {
   const id = resolveDefinitionId();
   if (!id) {
-    ElMessage.warning(translateMessage('feedback.saveWorkflowDefinitionFirst'));
+    ElMessage.warning(translateMessage('automation.designer.saveWorkflowDefinitionFirst'));
     return;
   }
   runDialogVisible.value = true;
@@ -891,88 +886,88 @@ function buildAiComposeSteps(prompt: string): AiComposeStep[] {
   const trigger: AiComposeStep = hasDevice
     ? {
       type: 'DEVICE_PROPERTY_TRIGGER',
-      label: '设备事件触发',
+      label: translateMessage('automation.auto.deviceEventTrigger_a17034'),
       config: { productCode: '${productCode}', pointCode: '${pointCode}', operator: '>', threshold: 0 },
     }
     : hasCron
       ? {
         type: 'CRON_TRIGGER',
-        label: '定时触发',
+        label: translateMessage('automation.common.scheduledTrigger'),
         config: { cronExpression: '0 0/5 * * * ?', timeZone: 'Asia/Shanghai' },
       }
       : hasWebhook
         ? {
           type: 'WEBHOOK_TRIGGER',
-          label: 'Webhook触发',
+          label: translateMessage('automation.auto.webhookTrigger_fdc39e'),
           config: { path: '/webhook/ai-flow' },
         }
         : hasData
           ? {
             type: 'DATA_TRIGGER',
-            label: '数据触发',
+            label: translateMessage('automation.instance.dataTrigger'),
             config: { worksheetId: '${worksheetId}', eventType: 'INSERT' },
           }
           : {
             type: 'MANUAL_TRIGGER',
-            label: '手工触发',
-            config: { description: '手动启动AI流程' },
+            label: translateMessage('automation.instance.manualTrigger'),
+            config: { description: translateMessage('automation.auto.manuallyStartTheAi_91f528') },
           };
   steps.push(trigger);
 
   if (hasCondition) {
     steps.push({
       type: 'CONDITION',
-      label: hasDevice ? '阈值判断' : '条件判断',
-      config: { expression: hasDevice ? '${value} > ${threshold}' : '${riskLevel} == "HIGH"', alias: '', description: '满足条件后继续执行' },
+      label: hasDevice ? translateMessage('automation.auto.thresholdJudgment_af8d1a') : translateMessage('automation.nodeExecution.condition'),
+      config: { expression: hasDevice ? '${value} > ${threshold}' : '${riskLevel} == "HIGH"', alias: '', description: translateMessage('automation.auto.continueExecutionAfterConditions_6be69d') },
     });
   }
   if (hasKnowledge) {
     steps.push({
       type: 'AI_KNOWLEDGE_RETRIEVE',
-      label: '检索知识库',
+      label: translateMessage('automation.auto.searchKnowledgeBase_888fe8'),
       config: { knowledgeIds: [], queryExpression: '${input}', topK: 4, similarity: 0.76, outputVar: 'knowledgeContext' },
     });
   }
   steps.push({
     type: 'AI_PROMPT_TEMPLATE',
-    label: '组织提示词',
+    label: translateMessage('automation.auto.organizationPromptWords_8b3375'),
     config: {
       systemPrompt: '你是企业流程自动化助手，请基于业务上下文输出结构化结果。',
       userPrompt: hasKnowledge
         ? '业务输入：${input}\n知识库上下文：${knowledgeContext}\n请给出处理结论。'
         : '业务输入：${input}\n请给出处理结论。',
-      variables: [{ field: 'input', description: '流程输入', required: true }],
+      variables: [{ field: 'input', description: translateMessage('automation.auto.processInput_eab5a8'), required: true }],
       outputVar: 'prompt',
     },
   });
   steps.push({
     type: 'AI_LLM_CHAT',
-    label: '大模型生成',
+    label: translateMessage('automation.auto.largeModelGeneration_648e92'),
     config: { modelId: '', modelName: '', promptVar: 'prompt', temperature: 0.7, maxTokens: 2048, stream: false, outputVar: 'aiResponse' },
   });
   if (hasMcp) {
     steps.push({
       type: 'AI_MCP_TOOL',
-      label: '调用MCP工具',
+      label: translateMessage('automation.auto.callMcpTool_1355e1'),
       config: { mcpId: '', toolName: '', arguments: { input: '${aiResponse.content}' }, outputVar: 'toolResult' },
     });
   }
   if (hasApproval) {
     steps.push({
       type: 'APPROVAL_START',
-      label: '发起人工审批',
+      label: translateMessage('automation.auto.initiateManualApproval_0839e5'),
       config: { flowCode: '', businessKey: '${businessKey}', variables: { aiResult: '${aiResponse.content}' } },
     });
     steps.push({
       type: 'APPROVAL_WAIT',
-      label: '等待审批结果',
+      label: translateMessage('automation.auto.waitingForApprovalResult_c69003'),
       config: { approvalInstanceId: '${approvalInstanceId}', timeout: 604800 },
     });
   }
   if (hasHttp) {
     steps.push({
       type: 'HTTP_CALL',
-      label: hasDevice ? '发送异常告警' : '发送结果通知',
+      label: hasDevice ? translateMessage('automation.auto.sendAbnormalAlarm_4fe188') : translateMessage('automation.auto.sendResultNotification_bdd392'),
       config: {
         method: 'POST',
         url: '',
@@ -991,16 +986,16 @@ function buildAiComposeSteps(prompt: string): AiComposeStep[] {
   if (hasMemory) {
     steps.push({
       type: 'AI_MEMORY',
-      label: '写入上下文',
+      label: translateMessage('automation.auto.writeContext_bbdec7'),
       config: { memoryKey: '${sessionId}', writeMode: 'APPEND', contentExpression: '${aiResponse.content}', outputVar: 'memory' },
     });
   }
   steps.push({
     type: 'AI_RESPONSE',
-    label: '返回AI结果',
+    label: translateMessage('automation.auto.returnAiResults_85e9fd'),
     config: { responseTemplate: '${aiResponse.content}', includeSources: hasKnowledge, outputVar: 'response' },
   });
-  steps.push({ type: 'END', label: '流程结束', config: {} });
+  steps.push({ type: 'END', label: translateMessage('automation.auto.endOfProcess_f34562'), config: {} });
   return steps;
 }
 
@@ -1008,14 +1003,14 @@ async function handleAiCompose() {
   if (!graph) return;
   const prompt = aiComposePrompt.value.trim();
   if (!prompt) {
-    ElMessage.warning(translateMessage('feedback.describeWorkflowRequirements'));
+    ElMessage.warning(translateMessage('automation.designer.describeWorkflowRequirements'));
     return;
   }
   if (graph.getCells().length > 0) {
     try {
-      await ElMessageBox.confirm(translateMessage('feedback.generatingADraftReplacesTheCurrentCanvasContinue'), translateMessage('common.aiWorkflow'), {
-        confirmButtonText: translateMessage('common.continueAction'),
-        cancelButtonText: translateMessage('common.cancel'),
+      await ElMessageBox.confirm(translateMessage('automation.designer.generatingADraftReplacesTheCurrentCanvasContinue'), translateMessage('common.label.aiWorkflow'), {
+        confirmButtonText: translateMessage('common.action.continueAction'),
+        cancelButtonText: translateMessage('common.action.cancel'),
         type: 'warning',
       });
     } catch {
@@ -1057,8 +1052,8 @@ async function handleAiCompose() {
     updateZoomLabel();
     showEmptyHint.value = false;
     aiComposeDialogVisible.value = false;
-    addLog('success', `AI流程草稿已生成：${steps.length} 个节点`);
-    ElMessage.success(translateMessage('feedback.aiWorkflowDraftGenerated'));
+    addLog('success', `${translateMessage('automation.auto.aiProcessDraftHas_958803')}${steps.length} ${translateMessage('automation.auto.nodes_df2dd9')}`);
+    ElMessage.success(translateMessage('automation.designer.aiWorkflowDraftGenerated'));
   } finally {
     aiComposing.value = false;
   }
@@ -1071,7 +1066,7 @@ async function confirmRun() {
   try {
     variables = runVariablesText.value?.trim() ? JSON.parse(runVariablesText.value) : {};
   } catch {
-    ElMessage.error(translateMessage('feedback.inputVariablesMustFormAValidJsonObject'));
+    ElMessage.error(translateMessage('automation.designer.inputVariablesMustFormAValidJsonObject'));
     return;
   }
   running.value = true;
@@ -1089,12 +1084,12 @@ async function confirmRun() {
     const instanceId = (res as any).data ?? res;
     runningInstanceId.value = instanceId;
     runningInstanceStatus.value = 'RUNNING';
-    addLog('success', `已启动实例 ${instanceId}`);
-    ElMessage.success(translateMessage('feedback.executionStarted'));
+    addLog('success', `${translateMessage('automation.auto.instanceLaunched_5238fc')} ${instanceId}`);
+    ElMessage.success(translateMessage('automation.designer.executionStarted'));
     startPoll(instanceId);
   } catch (e: any) {
-    addLog('error', e?.message || e?.msg || '执行失败');
-    ElMessage.error(translateMessage('feedback.executionFailed'));
+    addLog('error', e?.message || e?.msg || translateMessage('automation.designer.executionFailed'));
+    ElMessage.error(translateMessage('automation.designer.executionFailed'));
   } finally {
     running.value = false;
   }
@@ -1114,7 +1109,7 @@ function startPoll(instanceId: string | number) {
       });
       if (trace?.status && !['CREATED', 'RUNNING', 'WAITING'].includes(trace.status)) {
         stopPoll();
-        addLog(trace.status === 'SUCCESS' ? 'success' : 'error', `实例结束: ${trace.status}`);
+        addLog(trace.status === 'SUCCESS' ? 'success' : 'error', `${translateMessage('automation.auto.endOfInstance_76fead')} ${trace.status}`);
         if (trace.errorMessage) addLog('error', trace.errorMessage);
       }
     } catch {
@@ -1153,7 +1148,7 @@ function handleExport() {
   a.download = `flow-design-${Date.now()}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  addLog('success', '设计已导出');
+  addLog('success', translateMessage('automation.auto.designExported_bda889'));
 }
 
 function handleImport(file: File): boolean {
@@ -1163,9 +1158,9 @@ function handleImport(file: File): boolean {
     try {
       importDesignJson(graph!, JSON.parse(e.target?.result as string));
       showEmptyHint.value = false;
-      addLog('success', '设计已导入');
+      addLog('success', translateMessage('automation.auto.designImported_1644e2'));
     } catch {
-      addLog('error', '导入文件格式错误');
+      addLog('error', translateMessage('automation.auto.importFileFormatError_c62d46'));
     }
   };
   reader.readAsText(file);
@@ -1181,7 +1176,7 @@ function handleUpdateConfig(config: Record<string, any>) {
   node.setData(data);
   syncBranchPorts(node);
   markDirty();
-  addLog('info', `更新节点配置: ${data.label || node.id}`);
+  addLog('info', `${translateMessage('automation.auto.updateNodeConfiguration_3e1a99')} ${data.label || node.id}`);
 }
 
 function focusNode(nodeId: string) {

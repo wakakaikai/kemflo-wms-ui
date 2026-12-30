@@ -1,21 +1,21 @@
 <template>
   <div class="node-settings-panel end-settings">
     <section class="settings-section">
-      <div class="section-title">输出格式</div>
+      <div class="section-title">{{ $t('automation.auto.outputFormat_b01540') }}</div>
       <el-select v-model="form.outputType" class="full-width" @change="emitChange">
         <el-option label="JSON" value="default" />
-        <el-option label="文本" value="text" />
+        <el-option :label="$t('automation.designer.text')" value="text" />
       </el-select>
     </section>
 
     <section v-if="form.outputType === 'text'" class="settings-section">
-      <div class="section-title">文本内容</div>
-      <VariableAwareInput v-model="form.outputContent" type="textarea" :rows="6" placeholder="请输入结束节点的输出文本，输入 / 可选择上游变量" :options="upstreamOptions" @change="emitChange" />
+      <div class="section-title">{{ $t('automation.auto.textContent_1ed334') }}</div>
+      <VariableAwareInput v-model="form.outputContent" type="textarea" :rows="6" :placeholder="$t('automation.auto.pleaseEnterTheOutput_baa049')" :options="upstreamOptions" @change="emitChange" />
     </section>
 
     <section v-else class="settings-section">
-      <div class="section-title">默认输出</div>
-      <p class="section-desc">结束节点将把流程执行结果按 JSON 格式返回。</p>
+      <div class="section-title">{{ $t('automation.auto.defaultOutput_93ce9a') }}</div>
+      <p class="section-desc">{{ $t('automation.auto.theEndNodeWill_f809d4') }}</p>
     </section>
   </div>
 </template>

@@ -1,83 +1,103 @@
 <template>
   <div class="spray-report-tab">
     <div class="card report-condition-card">
-      <div class="filter-grid">
-        <div class="form-row">
-          <label><i>*</i>{{ $t('fields.resource') }}</label>
-          <div class="batch-picker">
-            <el-input :model-value="selectedResource?.resrce || ''" readonly :placeholder="$t('common.choose', { field: $t('fields.resource') })" @click="openResourceDialog">
-              <template #append>
-                <el-button :icon="Search" :aria-label="$t('pages.selectResource')" @click="openResourceDialog" />
-              </template>
-            </el-input>
+      <div class="report-filters">
+        <div class="filter-grid">
+          <div class="form-row">
+            <label><i>*</i>{{ $t('common.fields.resource') }}</label>
+            <div class="batch-picker">
+              <el-input :model-value="selectedResource?.resrce || ''" readonly :placeholder="$t('common.message.choose', { field: $t('common.fields.resource') })" @click="openResourceDialog">
+                <template #append>
+                  <el-button :icon="Search" :aria-label="$t('mes.shopOrderReport.selectResource')" @click="openResourceDialog" />
+                </template>
+              </el-input>
+            </div>
+          </div>
+          <div class="form-row">
+            <label><i>*</i>{{ $t('mes.shopOrderReport.productionPlan') }}</label>
+            <div class="batch-picker">
+              <el-input :model-value="selectedBatchLabel" readonly :placeholder="$t('mes.common.selectWorkOrderPlan')" @click="openPlanDialog">
+                <template #append>
+                  <el-button :icon="Search" :aria-label="$t('mes.shopOrderReport.selectProductionPlan')" @click="openPlanDialog" />
+                </template>
+              </el-input>
+            </div>
+          </div>
+          <div class="form-row">
+            <label><i>*</i>{{ $t('mes.common.shift') }}</label>
+            <el-select v-model="filterForm.shift" clearable :placeholder="$t('common.message.choose', { field: $t('mes.common.shift') })">
+              <el-option v-for="item in shiftOptions" :key="item" :label="item" :value="item" />
+            </el-select>
           </div>
         </div>
-        <div class="form-row">
-          <label><i>*</i>{{ $t('pages.productionPlan') }}</label>
-          <div class="batch-picker">
-            <el-input :model-value="selectedBatchLabel" readonly :placeholder="$t('feedback.selectWorkOrderPlan')" @click="openPlanDialog">
-              <template #append>
-                <el-button :icon="Search" :aria-label="$t('pages.selectProductionPlan')" @click="openPlanDialog" />
-              </template>
-            </el-input>
+        <div class="filter-grid schedule-options">
+          <div class="form-row">
+            <label><i>*</i>{{ $t('mes.shopOrderReport.firstOrderStart') }}</label>
+            <el-date-picker v-model="startTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" format="YYYY-MM-DD HH:mm:ss" :shortcuts="workPanelDateTimeShortcuts" :placeholder="$t('mes.shopOrderReport.selectTime')" />
           </div>
-        </div>
-        <div class="form-row">
-          <label><i>*</i>{{ $t('pages.shift') }}</label>
-          <el-select v-model="filterForm.shift" clearable :placeholder="$t('common.choose', { field: $t('pages.shift') })">
-            <el-option v-for="item in shiftOptions" :key="item" :label="item" :value="item" />
-          </el-select>
-        </div>
-        <div class="form-row">
-          <label><i>*</i>{{ $t('pages.firstOrderStart') }}</label>
-          <el-date-picker v-model="startTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" format="YYYY-MM-DD HH:mm:ss" :shortcuts="workPanelDateTimeShortcuts" :placeholder="$t('pages.selectTime')" />
-        </div>
-        <div class="form-row">
-          <label><i>*</i>{{ $t('pages.lastOrderEnd') }}</label>
-          <el-date-picker v-model="endTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" format="YYYY-MM-DD HH:mm:ss" :shortcuts="workPanelDateTimeShortcuts" :placeholder="$t('pages.selectTime')" />
-        </div>
-        <div class="form-row">
-          <label>{{ $t('pages.includeDefectsInReportedTime') }}</label>
-          <el-switch v-model="defectIncluded" active-value="1" inactive-value="0" active-text="计入" inactive-text="不计入" inline-prompt />
-        </div>
-        <div class="form-row">
-          <label>{{ $t('pages.timeAllocationMethod') }}</label>
-          <el-select v-model="allocMode">
-            <el-option value="weight" :label="$t('pages.mode2AllocateTotalTimeByWeight')" />
-            <el-option value="standard" :label="$t('pages.mode1UseStandardTime')" />
-          </el-select>
+          <div class="form-row">
+            <label><i>*</i>{{ $t('mes.shopOrderReport.lastOrderEnd') }}</label>
+            <el-date-picker v-model="endTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" format="YYYY-MM-DD HH:mm:ss" :shortcuts="workPanelDateTimeShortcuts" :placeholder="$t('mes.shopOrderReport.selectTime')" />
+          </div>
+          <div class="form-row">
+            <label>{{ $t('mes.shopOrderReport.includeDefectsInReportedTime') }}</label>
+            <el-switch
+              v-model="defectIncluded"
+              class="defect-switch"
+              :aria-label="$t('mes.shopOrderReport.includeDefectsInReportedTime')"
+              active-value="1"
+              inactive-value="0"
+              :active-text="$t('mes.shopOrderReport.defectIncludedText')"
+              :inactive-text="$t('mes.shopOrderReport.defectExcludedText')"
+              inline-prompt
+            />
+          </div>
+          <div class="form-row">
+            <label>{{ $t('mes.shopOrderReport.timeAllocationMethod') }}</label>
+            <el-segmented
+              v-model="allocMode"
+              class="allocation-mode"
+              block
+              :aria-label="$t('mes.shopOrderReport.timeAllocationMethod')"
+              :options="[
+                { value: 'weight', label: $t('mes.shopOrderReport.mode2AllocateTotalTimeByWeight') },
+                { value: 'standard', label: $t('mes.shopOrderReport.mode1UseStandardTime') }
+              ]"
+            />
+          </div>
         </div>
       </div>
       <div class="card-title title-row" style="margin-top: 18px">
         <span
-          >{{ $t('pages.reportByWorkOrder') }} <span class="muted">{{ orderCountLabel }}</span></span
+          >{{ $t('mes.shopOrderReport.reportByWorkOrder') }} <span class="muted">{{ orderCountLabel }}</span></span
         >
         <span class="mini-actions">
-          <span class="muted tip">{{ $t('pages.onlySelectedOrdersAreReportedDoubleClickTheAvailableQuantityToFillItIn') }}</span>
-          <el-button size="small" type="success" plain @click="qtyAllPlan">{{ $t('pages.fillAllByPlannedQuantity') }}</el-button>
-          <el-button size="small" type="primary" @click="openShopOrderDialog">{{ $t('pages.addWorkOrder') }}</el-button>
-          <el-button size="small" type="warning" @click="addChangeover">{{ $t('pages.addPowderChange') }}</el-button>
+          <span class="muted tip">{{ $t('mes.shopOrderReport.onlySelectedOrdersAreReportedDoubleClickTheAvailableQuantityToFillItIn') }}</span>
+          <el-button size="small" type="success" plain @click="qtyAllPlan">{{ $t('mes.shopOrderReport.fillAllByPlannedQuantity') }}</el-button>
+          <el-button size="small" type="primary" @click="openShopOrderDialog">{{ $t('mes.shopOrderReport.addWorkOrder') }}</el-button>
+          <el-button size="small" type="primary" plain @click="addPreparation">{{ $t('mes.shopOrderReport.addPreparation') }}</el-button>
+          <el-button size="small" type="warning" @click="addChangeover">{{ $t('mes.shopOrderReport.addPowderChange') }}</el-button>
         </span>
       </div>
       <div class="table-scroll">
         <table class="report-table">
           <thead>
             <tr>
-              <th class="select-column" :title="$t('pages.selectAllClearSelection')">
-                <el-checkbox :model-value="allRowsDone" :indeterminate="someRowsDone && !allRowsDone" :disabled="!selectableRows.length" :aria-label="$t('pages.toggleAll')" @change="toggleAllDone(Boolean($event))" />
+              <th class="select-column" :title="$t('mes.shopOrderReport.selectAllClearSelection')">
+                <el-checkbox :model-value="allRowsDone" :indeterminate="someRowsDone && !allRowsDone" :disabled="!selectableRows.length" :aria-label="$t('mes.shopOrderReport.toggleAll')" @change="toggleAllDone(Boolean($event))" />
               </th>
-              <th>{{ $t('pages.noLabel') }}</th>
-              <th>{{ $t('fields.workOrderNumber') }}</th>
-              <th>{{ $t('fields.materialDescription') }}</th>
-              <th>{{ $t('pages.plannedProductionQuantity') }}</th>
-              <th>{{ $t('fields.plannedQuantity') }}</th>
-              <th>{{ $t('pages.reportableQuantity') }}</th>
-              <th>{{ $t('fields.standardCapacity') }}</th>
-              <th>{{ $t('pages.actualGoodUnits') }}</th>
-              <th>{{ $t('pages.defects') }}</th>
-              <th>{{ $t('pages.theoreticalMinutes') }}</th>
-              <th>{{ $t('pages.theoreticalShare') }}</th>
-              <th>{{ $t('common.operations') }}</th>
+              <th>{{ $t('mes.shopOrderReport.noLabel') }}</th>
+              <th>{{ $t('common.fields.workOrderNumber') }}</th>
+              <th>{{ $t('common.fields.materialDescription') }}</th>
+              <th>{{ $t('mes.shopOrderReport.plannedProductionQuantity') }}</th>
+              <th>{{ $t('common.fields.plannedQuantity') }}</th>
+              <th>{{ $t('mes.shopOrderReport.reportableQuantity') }}</th>
+              <th>{{ $t('common.fields.standardCapacity') }}</th>
+              <th>{{ $t('mes.shopOrderReport.actualGoodUnits') }}</th>
+              <th>{{ $t('common.label.defects') }}</th>
+              <th>{{ $t('mes.shopOrderReport.theoreticalMinutes') }}</th>
+              <th>{{ $t('mes.shopOrderReport.theoreticalShare') }}</th>
+              <th>{{ $t('common.label.operations') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -92,9 +112,9 @@
                   <b>{{ row.ref.workOrderNo }}</b>
                 </td>
                 <td class="product-cell" :title="`${row.ref.materialName} | ${row.ref.materialCode}`">{{ row.ref.materialName || row.ref.materialCode }}</td>
-                <td class="plan-qty-cell" :title="$t('pages.doubleClickToFillPlannedQuantity')" @dblclick.stop="fillGoodFromProduction(row)">{{ productionQtyOf(row) }}</td>
+                <td class="plan-qty-cell" :title="$t('mes.shopOrderReport.doubleClickToFillPlannedQuantity')" @dblclick.stop="fillGoodFromProduction(row)">{{ productionQtyOf(row) }}</td>
                 <td>{{ planQtyOf(row) }}</td>
-                <td class="plan-qty-cell" :title="$t('pages.doubleClickToFillGoodQuantity')" @dblclick.stop="fillGoodFromPlan(row)">{{ reportableQtyOf(row) }}</td>
+                <td class="plan-qty-cell" :title="$t('mes.shopOrderReport.doubleClickToFillGoodQuantity')" @dblclick.stop="fillGoodFromPlan(row)">{{ reportableQtyOf(row) }}</td>
                 <td>{{ capacityOf(row) }}</td>
                 <td>
                   <el-input-number v-model="draftOf(row.ref.id).good_qty" :min="0" :max="reportableQtyOf(row)" :precision="0" :step="1" controls-position="right" size="small" class="good-qty" :class="{ 'user-input': isDone(row) }" />
@@ -105,7 +125,7 @@
                 <td>{{ previewOf(row)?.theoryMinutes ?? '—' }}</td>
                 <td>{{ previewOf(row)?.weight ?? '—' }}</td>
                 <td>
-                  <span class="drag-handle" :title="$t('pages.dragToReorder')">⠿</span>
+                  <span class="drag-handle" :title="$t('mes.shopOrderReport.dragToReorder')">⠿</span>
                 </td>
               </template>
 
@@ -116,14 +136,14 @@
                 </td>
                 <td>{{ i + 1 }}</td>
                 <td>
-                  <el-input v-model="manualOf(row.key).order_no" size="small" class="new-order-input" :placeholder="$t('fields.workOrderNumber')" />
+                  <el-input v-model="manualOf(row.key).order_no" size="small" class="new-order-input" :placeholder="$t('common.fields.workOrderNumber')" />
                 </td>
                 <td class="product-cell">
-                  <el-input v-model="manualOf(row.key).product_name" size="small" class="new-order-input" :placeholder="$t('pages.productName')" />
+                  <el-input v-model="manualOf(row.key).product_name" size="small" class="new-order-input" :placeholder="$t('mes.shopOrderReport.productName')" />
                 </td>
-                <td class="plan-qty-cell" :title="$t('pages.doubleClickToFillPlannedQuantity')" @dblclick.stop="fillGoodFromProduction(row)">{{ productionQtyOf(row) }}</td>
+                <td class="plan-qty-cell" :title="$t('mes.shopOrderReport.doubleClickToFillPlannedQuantity')" @dblclick.stop="fillGoodFromProduction(row)">{{ productionQtyOf(row) }}</td>
                 <td>{{ planQtyOf(row) }}</td>
-                <td class="plan-qty-cell" :title="$t('pages.doubleClickToFillGoodQuantity')" @dblclick.stop="fillGoodFromPlan(row)">
+                <td class="plan-qty-cell" :title="$t('mes.shopOrderReport.doubleClickToFillGoodQuantity')" @dblclick.stop="fillGoodFromPlan(row)">
                   {{ reportableQtyOf(row) }}
                 </td>
                 <td>
@@ -138,8 +158,8 @@
                 <td>{{ previewOf(row)?.theoryMinutes ?? '—' }}</td>
                 <td>{{ previewOf(row)?.weight ?? '—' }}</td>
                 <td>
-                  <span class="drag-handle" :title="$t('pages.dragToReorder')">⠿</span>
-                  <button class="del-order" :title="$t('pages.removeWorkOrder')" @click="removeRow(row.key)">×</button>
+                  <span class="drag-handle" :title="$t('mes.shopOrderReport.dragToReorder')">⠿</span>
+                  <button class="del-order" :title="$t('mes.shopOrderReport.removeWorkOrder')" @click="removeRow(row.key)">×</button>
                 </td>
               </template>
 
@@ -148,26 +168,26 @@
                 <td></td>
                 <td>{{ i + 1 }}</td>
                 <td>
-                  <span class="tag tag-change">{{ $t('pages.powderChange') }}</span>
+                  <span class="tag tag-change">{{ $t(row.ref.preparation ? 'mes.shopOrderReport.preparation' : 'mes.shopOrderReport.powderChange') }}</span>
                 </td>
                 <td class="product-cell change-note-cell">
-                  <el-input v-model="row.ref.note" size="small" class="new-order-input change-note-input" :placeholder="$t('pages.powderChangeNoteOptional')" />
+                  <el-input v-model="row.ref.note" size="small" class="new-order-input change-note-input" :placeholder="$t(row.ref.preparation ? 'mes.shopOrderReport.preparationNote' : 'mes.shopOrderReport.powderChangeNoteOptional')" />
                 </td>
                 <td colspan="4" class="change-time-cell">
-                  {{ $t('pages.powderChangeTime') }}
+                  {{ $t(row.ref.preparation ? 'mes.shopOrderReport.preparationTime' : 'mes.shopOrderReport.powderChangeTime') }}
                   <el-input-number v-model="row.ref.minutes" :min="0" :controls="false" size="small" class="c-minutes" />
-                  {{ $t('pages.minutes') }}
+                  {{ $t('common.label.minutes') }}
                 </td>
                 <!-- 补齐至表格总列数 13，保证操作列与普通行对齐。 -->
                 <td colspan="4"></td>
                 <td>
-                  <span class="drag-handle" :title="$t('pages.dragToReorder')">⠿</span>
-                  <button class="del-order" :title="$t('pages.removePowderChange')" @click="removeRow(row.key)">×</button>
+                  <span class="drag-handle" :title="$t('mes.shopOrderReport.dragToReorder')">⠿</span>
+                  <button class="del-order" :title="$t(row.ref.preparation ? 'mes.shopOrderReport.removePreparation' : 'mes.shopOrderReport.removePowderChange')" @click="removeRow(row.key)">×</button>
                 </td>
               </template>
             </tr>
             <tr v-if="!rowOrder.length">
-              <td colspan="13" class="empty">{{ $t('pages.noMatchingOrdersAddAWorkOrderOrPowderChange') }}</td>
+              <td colspan="13" class="empty">{{ $t('mes.shopOrderReport.noMatchingOrdersAddAWorkOrderOrPowderChange') }}</td>
             </tr>
           </tbody>
         </table>
@@ -176,26 +196,26 @@
         <div class="foot-stats" v-html="footStatsHtml"></div>
         <div class="footer-actions">
           <span class="muted draft-status">{{ draftStatus }}</span>
-          <el-button v-if="hasLocalDraft" type="warning" plain @click="loadCachedDraft">{{ $t('pages.loadDraft') }}</el-button>
-          <el-button type="primary" :loading="calculating" @click="calculate">{{ $t('pages.calculateSchedule') }}</el-button>
+          <el-button v-if="hasLocalDraft" type="warning" plain @click="loadCachedDraft">{{ $t('mes.shopOrderReport.loadDraft') }}</el-button>
+          <el-button type="primary" :loading="calculating" @click="calculate">{{ $t('mes.shopOrderReport.calculateSchedule') }}</el-button>
         </div>
       </div>
     </div>
     <div class="card task-record-card">
       <div class="condition-head">
         <div>
-          <div class="condition-title">{{ $t('pages.productionEntries') }}</div>
+          <div class="condition-title">{{ $t('mes.shopOrderReport.productionEntries') }}</div>
         </div>
         <div class="record-head-actions">
-          <el-button size="small" :disabled="!reportBatch" :loading="recordsLoading" @click="loadTaskRecords">{{ $t('common.refresh') }}</el-button>
+          <el-button size="small" :disabled="!reportBatch" :loading="recordsLoading" @click="loadTaskRecords()">{{ $t('common.action.refresh') }}</el-button>
         </div>
       </div>
       <div v-if="submittedReportGroups.length" class="report-status-toolbar report-status-toolbar-main">
         <div class="report-status-filters">
-          <el-check-tag :checked="reportStatusFilter === 'all'" @click="selectReportStatusFilter('all')">{{ $t('fields.all') }} {{ submittedReports.length }}</el-check-tag>
+          <el-check-tag :checked="reportStatusFilter === 'all'" @click="selectReportStatusFilter('all')">{{ $t('common.fields.all') }} {{ submittedReports.length }}</el-check-tag>
           <el-check-tag v-for="group in submittedReportGroups" :key="group.status" :checked="reportStatusFilter === group.status" @click="selectReportStatusFilter(group.status)"> {{ formatReportStatus(group.status) }} {{ group.rows.length }}</el-check-tag>
         </div>
-        <span class="muted">{{ selectedReportCount ? `已选 ${selectedReportCount} 条` : '勾选相同状态的报工后操作' }}</span>
+        <span class="muted">{{ selectedReportCount ? `${$t('common.label.selected')} ${selectedReportCount} ${$t('common.label.records')}` : $t('mes.auto.actionsAfterSelectingLabor_b60e8f') }}</span>
         <div class="report-status-group-actions">
           <el-button v-if="selectedReportActionRow && playActionLabel(selectedReportActionRow)" size="small" type="primary" :disabled="reportActionLoading || !selectedReportCount" @click="batchPlayShopOrderReport(selectedReportActionStatus)">
             {{ playActionLabel(selectedReportActionRow) }}
@@ -211,8 +231,8 @@
             <div class="report-status-group-title">
               <el-checkbox v-if="group.rows.some((row) => canSelectReport(row))" :model-value="isReportGroupAllSelected(group)" :indeterminate="isReportGroupIndeterminate(group)" :disabled="reportActionLoading" @change="toggleReportGroupSelect(group, Boolean($event))" />
               <span>{{ formatReportStatus(group.status) }}</span>
-              <span class="muted">{{ group.rows.length }} {{ $t('pages.records') }}</span>
-              <span v-if="selectedReportsOf(group.status).length" class="muted">{{ $t('pages.selected') }} {{ selectedReportsOf(group.status).length }}</span>
+              <span class="muted">{{ group.rows.length }} {{ $t('common.label.records') }}</span>
+              <span v-if="selectedReportsOf(group.status).length" class="muted">{{ $t('common.label.selected') }} {{ selectedReportsOf(group.status).length }}</span>
             </div>
           </div>
           <el-table :data="group.rows" border fit>
@@ -221,39 +241,39 @@
                 <el-checkbox :model-value="isReportSelected(scope.row)" :disabled="reportActionLoading || !canSelectReport(scope.row)" @change="toggleReportSelect(scope.row, Boolean($event))" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('common.status')" min-width="180">
+            <el-table-column :label="$t('common.label.status')" min-width="180">
               <template #default="scope">{{ formatReportStatus(scope.row.status) }}</template>
             </el-table-column>
-            <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" min-width="165" />
-            <el-table-column :label="$t('fields.workCenter')" prop="workCenter" min-width="100" />
-            <el-table-column :label="$t('fields.productionStartTime')" prop="startDateTime" min-width="170">
+            <el-table-column :label="$t('common.fields.workOrderNumber')" prop="shopOrder" min-width="165" />
+            <el-table-column :label="$t('common.fields.workCenter')" prop="workCenter" min-width="100" />
+            <el-table-column :label="$t('common.fields.productionStartTime')" prop="startDateTime" min-width="170">
               <template #default="scope">{{ formatRecordTime(scope.row.startDateTime) }}</template>
             </el-table-column>
-            <el-table-column :label="$t('fields.completionTime')" prop="endDateTime" min-width="170">
+            <el-table-column :label="$t('common.fields.completionTime')" prop="endDateTime" min-width="170">
               <template #default="scope">{{ formatRecordTime(scope.row.endDateTime) }}</template>
             </el-table-column>
-            <el-table-column :label="$t('fields.goodQuantity')" prop="qtyReport" width="90" />
-            <el-table-column :label="$t('pages.defectQuantity')" prop="qtyScrapped" width="90" />
-            <el-table-column :label="$t('fields.elapsedTime')" prop="totalDuration" min-width="100" />
-            <el-table-column :label="$t('fields.breakDuration')" prop="restDuration" min-width="100" />
-            <el-table-column :label="$t('fields.operationDuration')" prop="loadDuration" min-width="100" />
-            <el-table-column :label="$t('fields.loadTime')" prop="effectiveDuration" min-width="100" />
-            <el-table-column :label="$t('fields.validityPeriod')" prop="effectiveDuration" min-width="100" />
+            <el-table-column :label="$t('common.fields.goodQuantity')" prop="qtyReport" width="90" />
+            <el-table-column :label="$t('mes.shopOrderReport.defectQuantity')" prop="qtyScrapped" width="90" />
+            <el-table-column :label="$t('common.fields.elapsedTime')" prop="totalDuration" min-width="100" />
+            <el-table-column :label="$t('common.fields.breakDuration')" prop="restDuration" min-width="100" />
+            <el-table-column :label="$t('common.fields.operationDuration')" prop="loadDuration" min-width="100" />
+            <el-table-column :label="$t('common.fields.loadTime')" prop="effectiveDuration" min-width="100" />
+            <el-table-column :label="$t('common.fields.validityPeriod')" prop="effectiveDuration" min-width="100" />
           </el-table>
         </div>
-        <el-empty v-if="!visibleReportGroups.length" :description="$t('pages.noProductionEntries')" />
+        <el-empty v-if="!visibleReportGroups.length" :description="$t('mes.shopOrderReport.noProductionEntries')" />
       </div>
     </div>
     <div class="card task-record-card">
       <div class="condition-head">
         <div>
-          <div class="condition-title">{{ $t('pages.downtimeRecords') }}</div>
+          <div class="condition-title">{{ $t('mes.shopOrderReport.downtimeRecords') }}</div>
         </div>
         <div class="record-head-actions">
-          <el-button size="small" type="danger" plain :disabled="abnormalActionLoading || !selectedAbnormalCount" @click="deleteSelectedAbnormalRecords">{{ $t('common.delete') }}</el-button>
+          <el-button size="small" type="danger" plain :disabled="abnormalActionLoading || !selectedAbnormalCount" @click="deleteSelectedAbnormalRecords">{{ $t('common.action.delete') }}</el-button>
         </div>
       </div>
-      <el-table v-loading="recordsLoading" :data="abnormalRecords" border fit :empty-text="$t('pages.noDowntimeRecords')">
+      <el-table v-loading="recordsLoading" :data="abnormalRecords" border fit :empty-text="$t('mes.shopOrderReport.noDowntimeRecords')">
         <el-table-column width="48" align="center">
           <template #header>
             <el-checkbox :model-value="isAllAbnormalSelected" :indeterminate="isAbnormalIndeterminate" :disabled="abnormalActionLoading || !abnormalRecords.length" @change="toggleAllAbnormalSelect(Boolean($event))" />
@@ -262,40 +282,40 @@
             <el-checkbox :model-value="isAbnormalSelected(scope.row)" :disabled="abnormalActionLoading" @change="toggleAbnormalSelect(scope.row, Boolean($event))" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.workCenter')" min-width="140">
+        <el-table-column :label="$t('common.fields.workCenter')" min-width="140">
           <template #default="scope">{{ displayBoValue(scope.row.workCenterBo) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.workOrderNumber')" min-width="160">
+        <el-table-column :label="$t('common.fields.workOrderNumber')" min-width="160">
           <template #default="scope">{{ displayBoValue(scope.row.shopOrderBo) }}</template>
         </el-table-column>
 
-        <el-table-column :label="$t('pages.downtimeStart')" min-width="170">
+        <el-table-column :label="$t('common.label.downtimeStart')" min-width="170">
           <template #default="scope">{{ formatRecordTime(scope.row.shutdownStartTime) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('pages.downtimeEnd')" min-width="170">
+        <el-table-column :label="$t('common.label.downtimeEnd')" min-width="170">
           <template #default="scope">{{ formatRecordTime(scope.row.shutdownEndTime) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('pages.downtimeCategory')" min-width="140">
+        <el-table-column :label="$t('mes.common.downtimeCategory')" min-width="140">
           <template #default="scope">
             <dict-tag :options="mes_abnormal_class" :value="scope.row.abnormalClass" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.downtimeType')" min-width="120">
+        <el-table-column :label="$t('mes.common.downtimeType')" min-width="120">
           <template #default="scope">
             <dict-tag :options="mes_abnormal_type" :value="scope.row.abnormalType" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.downtimeReason')" min-width="140">
+        <el-table-column :label="$t('common.label.downtimeReason')" min-width="140">
           <template #default="scope">
             <dict-tag :options="mes_shutdown_reason" :value="scope.row.shutdownReason" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.remark')" prop="remark" min-width="100" />
+        <el-table-column :label="$t('common.label.remark')" prop="remark" min-width="100" />
       </el-table>
     </div>
     <SprayWorkOrderPlanDialog ref="planDialogRef" @plan-select-call-back="planSelectCallBack" />
-    <ShopOrderDialog ref="shopOrderDialogRef" :pod-config="outPodConfig" @shop-order-call-back="shopOrderCallBack" />
-    <ResourceDialog ref="resourceDialogRef" @resource-call-back="resourceCallBack" />
+    <ShopOrderDialog inline-feedback ref="shopOrderDialogRef" :pod-config="outPodConfig" @shop-order-call-back="shopOrderCallBack" />
+    <ResourceDialog inline-feedback ref="resourceDialogRef" @resource-call-back="resourceCallBack" />
   </div>
 </template>
 
@@ -306,7 +326,6 @@ import { SPRAY_SCHEDULE_CONTEXT } from './sprayScheduleContext';
 import SprayWorkOrderPlanDialog from '@/views/mes/sprayWorkOrderPlan/components/sprayWorkOrderPlanDialog.vue';
 import ShopOrderDialog from '@/views/mes/workpanel/components/shopOrderDialog.vue';
 import ResourceDialog from '@/views/mes/workpanel/components/resourceDialog.vue';
-import { ElMessage } from 'element-plus';
 import { Search } from '@element-plus/icons-vue';
 import { workPanelDateTimeShortcuts } from '@/views/mes/workpanel/utils/workPanelDateTimeShortcuts';
 
@@ -316,6 +335,7 @@ const { mes_abnormal_class, mes_abnormal_type, mes_shutdown_reason } = toRefs<an
 const state = inject(SPRAY_SCHEDULE_CONTEXT);
 if (!state) throw new Error('spray schedule context is not provided');
 const {
+  feedback,
   selectedBatchLabel,
   selectedResource,
   filterForm,
@@ -345,6 +365,7 @@ const {
   previewCalc,
   removeRow,
   addManualOrder,
+  addPreparation,
   addChangeover,
   qtyAllPlan,
   draftStatus,
@@ -438,7 +459,7 @@ const resourceCallBack = (data: any) => {
 const shopOrderCallBack = (data: any) => {
   const orderNo = String(data?.shopOrder || '').trim();
   if (!orderNo) {
-    ElMessage.warning(translateMessage('feedback.selectWorkOrderNumber'));
+    feedback.warning(translateMessage('mes.shopOrderReport.selectWorkOrderNumber'));
     return;
   }
   const duplicated = rowOrder.value.some((row: any) => {
@@ -446,7 +467,7 @@ const shopOrderCallBack = (data: any) => {
     return String(current || '').trim() === orderNo;
   });
   if (duplicated) {
-    ElMessage.warning(`工单 ${orderNo} 已在报工明细中`);
+    feedback.warning(`${translateMessage('common.fields.workOrder')} ${orderNo} ${translateMessage('mes.auto.alreadyInTheLabor_d81871')}`);
     return;
   }
   addManualOrder({
@@ -462,7 +483,7 @@ const shopOrderCallBack = (data: any) => {
     user_input: 1,
     note: ''
   });
-  ElMessage.success(`已加入工单 ${orderNo}`);
+  feedback.success(`${translateMessage('mes.auto.addedToWorkOrder_7f56fa')} ${orderNo}`);
 };
 
 const previewOf = (row: any) => previewCalc.value.get(row.key);

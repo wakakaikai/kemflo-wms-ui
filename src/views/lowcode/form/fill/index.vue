@@ -4,33 +4,33 @@
       <template #header>
         <div class="fill-header">
           <div>
-            <h1>{{ formMeta.formName || '表单填报' }}</h1>
+            <h1>{{ formMeta.formName || $t('lowcode.auto.formFilling_1ea6fd') }}</h1>
             <el-tag v-if="formMeta.formCode" size="small" type="info">{{ formMeta.formCode }}</el-tag>
           </div>
-          <el-button icon="Back" @click="goBack">{{ $t('common.back') }}</el-button>
+          <el-button icon="Back" @click="goBack">{{ $t('common.action.back') }}</el-button>
         </div>
       </template>
 
-      <el-result v-if="submitted" icon="success" title="提交成功" sub-title="表单数据已保存">
+      <el-result v-if="submitted" icon="success" :title="$t('lowcode.auto.submissionSuccessful_09b44d')" :sub-title="$t('lowcode.auto.formDataSaved_adeea3')">
         <template #extra>
-          <el-button type="primary" @click="fillAgain">继续填报</el-button>
-          <el-button @click="goBack">{{ $t('common.back') }}</el-button>
+          <el-button type="primary" @click="fillAgain">{{ $t('lowcode.form.continueReporting') }}</el-button>
+          <el-button @click="goBack">{{ $t('common.action.back') }}</el-button>
         </template>
       </el-result>
 
-      <el-result v-else-if="notFound" icon="warning" title="表单不存在" :sub-title="`未找到编码为 ${formCode} 的表单`">
+      <el-result v-else-if="notFound" icon="warning" :title="$t('lowcode.auto.formDoesNotExist_e6c1d6')" :sub-title="`${$t('lowcode.auto.codeNotFound_4526a4')} ${formCode} ${$t('lowcode.auto.form_272de8')}`">
         <template #extra>
-          <el-button @click="goBack">{{ $t('common.back') }}</el-button>
+          <el-button @click="goBack">{{ $t('common.action.back') }}</el-button>
         </template>
       </el-result>
 
       <template v-else>
         <FormRenderer v-if="schema.widgets.length" ref="rendererRef" v-model="formModel" :schema="schema" />
-        <el-empty v-else description="该表单还没有设计字段" />
+        <el-empty v-else :description="$t('lowcode.auto.theFormHasNo_9bba51')" />
 
         <div class="fill-actions">
-          <el-button @click="resetForm">{{ $t('common.reset') }}</el-button>
-          <el-button type="primary" :loading="submitting" :disabled="!schema.widgets.length" @click="submitForm">{{ $t('common.submit') }}</el-button>
+          <el-button @click="resetForm">{{ $t('common.action.reset') }}</el-button>
+          <el-button type="primary" :loading="submitting" :disabled="!schema.widgets.length" @click="submitForm">{{ $t('common.action.submit') }}</el-button>
         </div>
       </template>
     </el-card>
@@ -84,7 +84,7 @@ async function loadForm() {
 
 async function submitForm() {
   if (!formMeta.value.worksheetId) {
-    ElMessage.error(translateMessage('feedback.linkAWorksheetBeforeSubmitting'));
+    ElMessage.error(translateMessage('lowcode.form.linkAWorksheetBeforeSubmitting'));
     return;
   }
 

@@ -9,43 +9,43 @@
             </el-icon>
           </div>
           <div>
-            <div class="setting-title">{{ $t('warehousePicker.label') }}</div>
-            <div class="setting-subtitle">{{ $t('warehousePicker.hint') }}</div>
+            <div class="setting-title">{{ $t('wms.warehousePicker.label') }}</div>
+            <div class="setting-subtitle">{{ $t('wms.warehousePicker.hint') }}</div>
           </div>
         </div>
         <div class="setting-badges">
           <el-tag effect="plain">97 × 84 mm</el-tag>
-          <el-tag type="success" effect="plain">{{ $t('warehousePicker.paper') }}</el-tag>
+          <el-tag type="success" effect="plain">{{ $t('wms.warehousePicker.paper') }}</el-tag>
         </div>
       </div>
 
       <div class="warehouse-toolbar">
         <div class="warehouse-selector">
           <div class="warehouse-input-group">
-            <el-input :model-value="translateDictLabel(selectedWarehouseName)" class="warehouse-input" size="large" :placeholder="$t('feedback.selectDestinationWarehouse')" readonly @click="openWarehouseDialog">
+            <el-input :model-value="translateDictLabel(selectedWarehouseName)" class="warehouse-input" size="large" :placeholder="$t('wms.common.selectDestinationWarehouse')" readonly @click="openWarehouseDialog">
               <template #prefix>
                 <el-icon>
                   <OfficeBuilding />
                 </el-icon>
               </template>
             </el-input>
-            <el-button type="primary" size="large" icon="Search" class="warehouse-picker-button" @click="openWarehouseDialog">{{ $t('warehousePicker.select') }}</el-button>
+            <el-button type="primary" size="large" icon="Search" class="warehouse-picker-button" @click="openWarehouseDialog">{{ $t('wms.warehousePicker.select') }}</el-button>
           </div>
-          <div v-if="selectedWarehouseCode" class="field-hint">{{ $t('fields.warehouseCode') }} · {{ selectedWarehouseCode }}</div>
+          <div v-if="selectedWarehouseCode" class="field-hint">{{ $t('common.fields.warehouseCode') }} · {{ selectedWarehouseCode }}</div>
         </div>
-        <el-button class="print-button" type="primary" size="large" icon="Printer" :disabled="!canPrint" @click="print()">{{ $t('warehousePicker.print') }}</el-button>
+        <el-button class="print-button" type="primary" size="large" icon="Printer" :disabled="!canPrint" @click="print()">{{ $t('wms.warehousePicker.print') }}</el-button>
       </div>
     </section>
 
     <section class="preview-card">
       <div class="preview-header">
         <div>
-          <div class="preview-title">{{ $t('pageLabels.labelPreview') }} (97 × 84 mm)</div>
-          <div class="preview-subtitle">{{ $t('warehousePicker.previewHint') }}</div>
+          <div class="preview-title">{{ $t('wms.common.labelPreview') }} (97 × 84 mm)</div>
+          <div class="preview-subtitle">{{ $t('wms.warehousePicker.previewHint') }}</div>
         </div>
         <div class="preview-status">
           <el-tag :type="selectedWarehouseName ? 'success' : 'warning'" effect="light">
-            {{ selectedWarehouseName ? $t('warehousePicker.selected') : $t('feedback.selectDestinationWarehouse') }}
+            {{ selectedWarehouseName ? $t('wms.warehousePicker.selected') : $t('wms.common.selectDestinationWarehouse') }}
           </el-tag>
           <el-tag type="info" effect="plain">QR · {{ selectedWarehouseCode || '—' }}</el-tag>
         </div>
@@ -57,32 +57,32 @@
             <img :src="miLogo" alt="MI" />
           </div>
 
-          <canvas ref="qrCodeCanvasRef" class="label-qr-code" :aria-label="$t('warehousePicker.qr')"></canvas>
+          <canvas ref="qrCodeCanvasRef" class="label-qr-code" :aria-label="$t('wms.warehousePicker.qr')"></canvas>
 
           <div class="warehouse-content">
-            <div class="warehouse-label-title">{{ $t('pageLabels.destinationWarehouseLabel') }}</div>
+            <div class="warehouse-label-title">{{ $t('wms.common.destinationWarehouseLabel') }}</div>
             <div class="warehouse-name">{{ translateDictLabel(selectedWarehouseName) }}</div>
           </div>
         </div>
       </div>
     </section>
 
-    <el-dialog v-model="warehouseDialogVisible" :title="$t('warehousePicker.select')" width="60%" append-to-body destroy-on-close>
-      <el-input v-model="warehouseKeyword" :placeholder="$t('warehousePicker.search')" clearable class="warehouse-search" />
-      <el-table v-loading="warehouseLoading" :data="filteredWarehouseOptions" border stripe highlight-current-row max-height="420" :empty-text="$t('warehousePicker.empty')" :row-class-name="warehouseRowClassName" @row-click="selectWarehouseRow">
+    <el-dialog v-model="warehouseDialogVisible" :title="$t('wms.warehousePicker.select')" width="60%" append-to-body destroy-on-close>
+      <el-input v-model="warehouseKeyword" :placeholder="$t('wms.warehousePicker.search')" clearable class="warehouse-search" />
+      <el-table v-loading="warehouseLoading" :data="filteredWarehouseOptions" border stripe highlight-current-row max-height="420" :empty-text="$t('wms.warehousePicker.empty')" :row-class-name="warehouseRowClassName" @row-click="selectWarehouseRow">
         <el-table-column width="56" align="center">
           <template #default="scope">
             <el-radio v-model="pendingWarehouseCode" :value="String(scope.row.dictValue || '')" @click.stop />
           </template>
         </el-table-column>
-        <el-table-column prop="dictLabel" :label="$t('warehousePicker.name')" min-width="220" show-overflow-tooltip>
+        <el-table-column prop="dictLabel" :label="$t('wms.warehousePicker.name')" min-width="220" show-overflow-tooltip>
           <template #default="{ row }">{{ translateDictLabel(row.dictLabel) }}</template>
         </el-table-column>
-        <el-table-column prop="dictValue" :label="$t('fields.warehouseCode')" min-width="150" show-overflow-tooltip />
+        <el-table-column prop="dictValue" :label="$t('common.fields.warehouseCode')" min-width="150" show-overflow-tooltip />
       </el-table>
       <template #footer>
-        <el-button @click="warehouseDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :disabled="!pendingWarehouseCode" @click="confirmWarehouseSelection">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="warehouseDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :disabled="!pendingWarehouseCode" @click="confirmWarehouseSelection">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -167,7 +167,7 @@ const renderQrCode = async () => {
       color: { dark: '#000000', light: '#ffffff' }
     });
   } catch {
-    ElMessage.error(translateMessage('feedback.qrContentTooLongForDestinationLabel'));
+    ElMessage.error(translateMessage('wms.print.qrContentTooLongForDestinationLabel'));
   }
 };
 
@@ -188,7 +188,7 @@ const loadWarehouseOptions = async () => {
     warehouseOptions.value = ((res as any).data ?? []).slice().sort((left: DictDataVO, right: DictDataVO) => Number(left.dictSort ?? 0) - Number(right.dictSort ?? 0));
   } catch {
     warehouseOptions.value = [];
-    ElMessage.error(`目的仓字典加载失败：${props.warehouseDictType}`);
+    ElMessage.error(`${translateMessage('wms.auto.failedToLoadDestination_cd6b50')}${props.warehouseDictType}`);
   } finally {
     warehouseLoading.value = false;
   }
@@ -210,7 +210,7 @@ const warehouseRowClassName = ({ row }: { row: DictDataVO }) => (String(row.dict
 const confirmWarehouseSelection = () => {
   const warehouse = warehouseOptions.value.find((item) => String(item.dictValue || '').trim() === pendingWarehouseCode.value);
   if (!warehouse) {
-    ElMessage.warning(translateMessage('feedback.selectDestinationWarehouse'));
+    ElMessage.warning(translateMessage('wms.common.selectDestinationWarehouse'));
     return;
   }
   selectedWarehouseCode.value = String(warehouse.dictValue || '').trim();
@@ -261,23 +261,23 @@ const collectPrintStyleResources = () =>
 
 const print = (options: PrintOptions = {}) => {
   if (!selectedWarehouseName.value.trim()) {
-    ElMessage.warning(translateMessage('feedback.selectDestinationFirst'));
+    ElMessage.warning(translateMessage('wms.print.selectDestinationFirst'));
     return;
   }
   if (!selectedWarehouseCode.value.trim()) {
-    ElMessage.warning(translateMessage('feedback.destinationWarehouseCodeRequired'));
+    ElMessage.warning(translateMessage('wms.print.destinationWarehouseCodeRequired'));
     return;
   }
   const labelHtml = serializeLabelContent();
   if (!labelHtml) {
-    ElMessage.error(translateMessage('feedback.labelContentHasNotBeenGenerated'));
+    ElMessage.error(translateMessage('wms.print.labelContentHasNotBeenGenerated'));
     return;
   }
 
   const taskName = options.taskName || `出货目的仓标签-${selectedWarehouseName.value}`;
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    ElMessage.error(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
+    ElMessage.error(translateMessage('wms.common.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
   const pageCount = Math.max(1, Math.trunc(props.copies));

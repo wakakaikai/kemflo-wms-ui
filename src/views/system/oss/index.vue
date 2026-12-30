@@ -4,24 +4,24 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="文件名" prop="fileName">
-              <el-input v-model="queryParams.fileName" placeholder="请输入文件名" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('system.oss.fileName')" prop="fileName">
+              <el-input v-model="queryParams.fileName" :placeholder="$t('common.message.enter', { field: $t('system.oss.fileName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="原名" prop="originalName">
-              <el-input v-model="queryParams.originalName" placeholder="请输入原名" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('system.auto.originalName_3837a0')" prop="originalName">
+              <el-input v-model="queryParams.originalName" :placeholder="$t('system.auto.pleaseEnterTheOriginal_1e2c63')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="文件后缀" prop="fileSuffix">
-              <el-input v-model="queryParams.fileSuffix" placeholder="请输入文件后缀" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('system.auto.fileExtension_631a66')" prop="fileSuffix">
+              <el-input v-model="queryParams.fileSuffix" :placeholder="$t('system.auto.pleaseEnterTheFile_c1c654')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('common.createdAt')" style="width: 308px">
-              <el-date-picker v-model="dateRangeCreateTime" value-format="YYYY-MM-DD HH:mm:ss" type="daterange" range-separator="-" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"></el-date-picker>
+            <el-form-item :label="$t('common.label.createdAt')" style="width: 308px">
+              <el-date-picker v-model="dateRangeCreateTime" value-format="YYYY-MM-DD HH:mm:ss" type="daterange" range-separator="-" :start-placeholder="$t('common.label.startDate')" :end-placeholder="$t('common.label.endDate')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"></el-date-picker>
             </el-form-item>
-            <el-form-item label="服务商" prop="service">
-              <el-input v-model="queryParams.service" placeholder="请输入服务商" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('system.auto.serviceProvider_c08681')" prop="service">
+              <el-input v-model="queryParams.service" :placeholder="$t('system.auto.pleaseEnterTheService_90aa3a')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -32,19 +32,19 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:oss:upload']" type="primary" plain icon="Upload" @click="handleFile">上传文件</el-button>
+            <el-button v-hasPermi="['system:oss:upload']" type="primary" plain icon="Upload" @click="handleFile">{{ $t('system.oss.uploadFile') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:oss:upload']" type="primary" plain icon="Upload" @click="handleImage">上传图片</el-button>
+            <el-button v-hasPermi="['system:oss:upload']" type="primary" plain icon="Upload" @click="handleImage">{{ $t('system.oss.uploadImage') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:oss:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"> {{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['system:oss:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"> {{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:oss:edit']" :type="previewListResource ? 'danger' : 'warning'" plain @click="handlePreviewListResource(!previewListResource)">预览开关 : {{ previewListResource ? '禁用' : '启用' }}</el-button>
+            <el-button v-hasPermi="['system:oss:edit']" :type="previewListResource ? 'danger' : 'warning'" plain @click="handlePreviewListResource(!previewListResource)">{{ $t('system.auto.previewSwitch_bbaa23') }} {{ previewListResource ? $t('system.auto.disable_be70be') : $t('common.label.enable') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:ossConfig:list']" type="info" plain icon="Operation" @click="handleOssConfig">{{ $t('pages.configuration') }}</el-button>
+            <el-button v-hasPermi="['system:ossConfig:list']" type="info" plain icon="Operation" @click="handleOssConfig">{{ $t('system.oss.configuration') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -52,11 +52,11 @@
 
       <el-table v-if="showTable" v-loading="loading" :data="ossList" border :header-cell-class-name="handleHeaderClass" @selection-change="handleSelectionChange" @header-click="handleHeaderCLick">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="false" label="对象存储主键" align="center" prop="ossId" />
-        <el-table-column label="文件名" align="center" prop="fileName" />
-        <el-table-column label="原名" align="center" prop="originalName" />
-        <el-table-column label="文件后缀" align="center" prop="fileSuffix" />
-        <el-table-column label="文件展示" align="center" prop="url" min-width="200">
+        <el-table-column v-if="false" :label="$t('system.auto.objectStoragePrimaryKey_d07008')" align="center" prop="ossId" />
+        <el-table-column :label="$t('system.oss.fileName')" align="center" prop="fileName" />
+        <el-table-column :label="$t('system.auto.originalName_3837a0')" align="center" prop="originalName" />
+        <el-table-column :label="$t('system.auto.fileExtension_631a66')" align="center" prop="fileSuffix" />
+        <el-table-column :label="$t('system.auto.fileDisplay_1ce5d1')" align="center" prop="url" min-width="200">
           <template #default="scope">
             <div v-if="previewListResource" class="oss-file-display">
               <QmsFileTypeIcon :file-name="displayFileName(scope.row)" />
@@ -67,22 +67,22 @@
             <span v-else class="oss-url-text">{{ scope.row.url }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180" sortable="custom">
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180" sortable="custom">
           <template #default="scope">
             <span>{{ proxy.parseTime(scope.row.createTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="上传人" align="center" prop="createByName" />
-        <el-table-column label="服务商" align="center" prop="service" sortable="custom" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('system.auto.uploadedBy_135298')" align="center" prop="createByName" />
+        <el-table-column :label="$t('system.auto.serviceProvider_c08681')" align="center" prop="service" sortable="custom" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('pageLabels.preview')" placement="top">
+            <el-tooltip :content="$t('common.label.preview')" placement="top">
               <el-button v-hasPermi="['system:oss:download']" link type="primary" icon="View" @click="handlePreview(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('fields.download')" placement="top">
+            <el-tooltip :content="$t('common.fields.download')" placement="top">
               <el-button v-hasPermi="['system:oss:download']" link type="primary" icon="Download" @click="handleDownload(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['system:oss:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -94,15 +94,15 @@
     <!-- 添加或修改OSS对象存储对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="ossFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="文件名">
+        <el-form-item :label="$t('system.oss.fileName')">
           <fileUpload v-if="type === 0" v-model="form.file" />
           <imageUpload v-if="type === 1" v-model="form.file" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -318,7 +318,7 @@ const handleDelete = async (row?: OssVO) => {
   loading.value = true;
   await delOss(ossIds).finally(() => (loading.value = false));
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 
 onMounted(() => {

@@ -3,15 +3,15 @@
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
       <div v-show="showSearch" class="search">
         <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-          <el-form-item :label="$t('fields.accountAlt')" prop="userName">
-            <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.accountAlt')" prop="userName">
+            <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
-            <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.enter', { field: $t('fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.mobilePhone')" prop="phonenumber">
+            <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </div>
@@ -20,38 +20,38 @@
       <template #header>
         <el-row :gutter="10">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:role:add']" type="primary" plain icon="Plus" @click="openSelectUser">{{ $t('pages.addUser') }}</el-button>
+            <el-button v-hasPermi="['system:role:add']" type="primary" plain icon="Plus" @click="openSelectUser">{{ $t('system.role.addUser') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:role:remove']" type="danger" plain icon="CircleClose" :disabled="multiple" @click="cancelAuthUserAll">
-              {{ $t('pages.revokeSelectedPermissions') }}
+              {{ $t('system.role.revokeSelectedPermissions') }}
             </el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Close" @click="handleClose">{{ $t('common.close') }}</el-button>
+            <el-button type="warning" plain icon="Close" @click="handleClose">{{ $t('common.action.close') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" :search="true" @query-table="getList"></right-toolbar>
         </el-row>
       </template>
       <el-table v-loading="loading" border :data="userList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.accountAlt')" prop="userName" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('fields.fullName')" prop="nickName" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('fields.email')" prop="email" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('pages.mobile')" prop="phonenumber" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status">
+        <el-table-column :label="$t('common.fields.accountAlt')" prop="userName" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.fields.fullName')" prop="nickName" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.fields.email')" prop="email" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.label.mobile')" prop="phonenumber" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status">
           <template #default="scope">
             <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180">
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180">
           <template #default="scope">
             <span>{{ scope.row.createTime }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('pages.revokeAccess')" placement="top">
+            <el-tooltip :content="$t('system.role.revokeAccess')" placement="top">
               <el-button v-hasPermi="['system:role:remove']" link type="primary" icon="CircleClose" @click="cancelAuthUser(scope.row)"> </el-button>
             </el-tooltip>
           </template>
@@ -138,19 +138,19 @@ const openSelectUser = () => {
 };
 /** 取消授权按钮操作 */
 const cancelAuthUser = async (row: UserVO) => {
-  await proxy?.$modal.confirm(translateMessage('adminText.revokeRole', { name: row.userName }));
+  await proxy?.$modal.confirm(translateMessage('system.role.revokeRole', { name: row.userName }));
   await authUserCancel({ userId: row.userId, roleId: queryParams.roleId });
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('feedback.authorizationRevoked'));
+  proxy?.$modal.msgSuccess(translateMessage('system.role.authorizationRevoked'));
 };
 /** 批量取消授权按钮操作 */
 const cancelAuthUserAll = async () => {
   const roleId = queryParams.roleId;
   const uIds = userIds.value.join(',');
-  await proxy?.$modal.confirm(translateMessage('feedback.revokeAuthorizationForSelectedUsers'));
+  await proxy?.$modal.confirm(translateMessage('system.role.revokeAuthorizationForSelectedUsers'));
   await authUserCancelAll({ roleId: roleId, userIds: uIds });
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('feedback.authorizationRevoked'));
+  proxy?.$modal.msgSuccess(translateMessage('system.role.authorizationRevoked'));
 };
 
 onMounted(() => {

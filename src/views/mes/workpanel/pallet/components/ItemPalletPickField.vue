@@ -1,12 +1,12 @@
 <template>
   <div class="item-pallet-pick-field">
-    <el-input class="pick-input" readonly :model-value="displayLabel" placeholder="点击右侧搜索图标选择产品" @click="openPick">
+    <el-input class="pick-input" readonly :model-value="displayLabel" :placeholder="$t('mes.auto.clickTheSearchIcon_b63dec')" @click="openPick">
       <template #suffix>
         <div class="suffix-icons">
           <el-icon v-if="modelValue" class="clear-icon" @click.stop="clearPick">
             <CircleClose />
           </el-icon>
-          <el-icon class="search-icon" :title="$t('pageLabels.selectProduct')" @click.stop="openPick">
+          <el-icon class="search-icon" :title="$t('mes.pallet.selectProduct')" @click.stop="openPick">
             <Search />
           </el-icon>
         </div>

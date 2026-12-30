@@ -4,29 +4,29 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('pageLabels.numberType')" prop="nextNumberType">
-              <el-select v-model="queryParams.nextNumberType" :placeholder="$t('common.choose', { field: $t('pageLabels.numberType') })" clearable filterable @change="handleQuery">
+            <el-form-item :label="$t('mes.number.numberType')" prop="nextNumberType">
+              <el-select v-model="queryParams.nextNumberType" :placeholder="$t('common.message.choose', { field: $t('mes.number.numberType') })" clearable filterable @change="handleQuery">
                 <el-option v-for="item in nextNumberTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.definitionMethod')" prop="definedBy">
-              <el-select v-model="queryParams.definedBy" :placeholder="$t('common.choose', { field: $t('pageLabels.definitionMethod') })" clearable filterable @change="handleQueryDefinedByChange">
+            <el-form-item :label="$t('mes.number.definitionMethod')" prop="definedBy">
+              <el-select v-model="queryParams.definedBy" :placeholder="$t('common.message.choose', { field: $t('mes.number.definitionMethod') })" clearable filterable @change="handleQueryDefinedByChange">
                 <el-option v-for="item in definedByOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="编号对象" prop="contextBo">
+            <el-form-item :label="$t('mes.auto.numberingObject_de9e77')" prop="contextBo">
               <el-input v-model="queryContextObject" :placeholder="queryObjectPlaceholder" readonly clearable @clear="handleQueryObjectClear">
                 <template #append>
                   <el-button icon="Search" :disabled="!queryParams.definedBy" @click="openObjectDialog('query')"></el-button>
                 </template>
               </el-input>
             </el-form-item>
-            <el-form-item :label="$t('fields.description')" prop="description">
-              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.description')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -37,16 +37,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:number:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['mes:number:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:number:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('fields.edit') }}</el-button>
+            <el-button v-hasPermi="['mes:number:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.fields.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:number:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['mes:number:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:number:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['mes:number:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" />
         </el-row>
@@ -54,35 +54,35 @@
 
       <el-table v-loading="loading" :data="numberList" border row-key="id" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column :label="$t('fields.sequenceNumber')" type="index" width="70" align="center" />
-        <el-table-column :label="$t('pageLabels.numberType')" align="center" prop="nextNumberType" min-width="130">
+        <el-table-column :label="$t('common.fields.sequenceNumber')" type="index" width="70" align="center" />
+        <el-table-column :label="$t('mes.number.numberType')" align="center" prop="nextNumberType" min-width="130">
           <template #default="{ row }">{{ getOptionLabel(nextNumberTypeOptions, row.nextNumberType) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.definitionMethod')" align="center" prop="definedBy" min-width="110">
+        <el-table-column :label="$t('mes.number.definitionMethod')" align="center" prop="definedBy" min-width="110">
           <template #default="{ row }">{{ getOptionLabel(definedByOptions, row.definedBy) }}</template>
         </el-table-column>
-        <el-table-column label="编号对象" align="center" prop="contextBo" min-width="180">
+        <el-table-column :label="$t('mes.auto.numberingObject_de9e77')" align="center" prop="contextBo" min-width="180">
           <template #default="{ row }">{{ formatContextBo(row) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.version')" align="center" min-width="90">
+        <el-table-column :label="$t('common.fields.version')" align="center" min-width="90">
           <template #default="{ row }">{{ getContextRevision(row.contextBo) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('fields.description')" align="center" prop="description" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.description')" align="center" prop="description" min-width="180" show-overflow-tooltip />
 <!--        <el-table-column label="示例" align="center" prop="example" min-width="220" show-overflow-tooltip />-->
-        <el-table-column :label="$t('fields.createdByAlt')" align="center" prop="creator" min-width="100" />
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="170">
+        <el-table-column :label="$t('common.fields.createdByAlt')" align="center" prop="creator" min-width="100" />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="170">
           <template #default="{ row }">{{ parseTime(row.createTime) }}</template>
         </el-table-column>
-        <el-table-column label="最终修改人" align="center" prop="updater" min-width="110" />
-        <el-table-column label="最终修改时间" align="center" prop="modifyTime" width="170">
+        <el-table-column :label="$t('mes.auto.lastModifiedBy_38c5ee')" align="center" prop="updater" min-width="110" />
+        <el-table-column :label="$t('mes.auto.lastModificationTime_122ff8')" align="center" prop="modifyTime" width="170">
           <template #default="{ row }">{{ parseTime(row.modifyTime) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" fixed="right" width="110">
+        <el-table-column :label="$t('common.label.operations')" align="center" fixed="right" width="110">
           <template #default="{ row }">
-            <el-tooltip :content="$t('fields.edit')" placement="top">
+            <el-tooltip :content="$t('common.fields.edit')" placement="top">
               <el-button v-hasPermi="['mes:number:edit']" link type="primary" icon="Edit" @click="handleUpdate(row)" />
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['mes:number:remove']" link type="danger" icon="Delete" @click="handleDelete(row)" />
             </el-tooltip>
           </template>
@@ -97,19 +97,19 @@
         <el-form ref="numberFormRef" :model="form" :rules="rules" label-width="130px" class="number-form">
           <el-card shadow="never" class="mb-[10px]">
             <template #header>
-              <span class="section-title">{{ $t('pages.basicInformation') }}</span>
+              <span class="section-title">{{ $t('common.label.basicInformation') }}</span>
             </template>
             <el-row :gutter="16">
               <el-col :span="8">
-                <el-form-item :label="$t('pageLabels.numberType')" prop="nextNumberType">
-                  <el-select v-model="form.nextNumberType" :placeholder="$t('common.choose', { field: $t('pageLabels.numberType') })" filterable :disabled="isEdit" @change="handleTypeChange">
+                <el-form-item :label="$t('mes.number.numberType')" prop="nextNumberType">
+                  <el-select v-model="form.nextNumberType" :placeholder="$t('common.message.choose', { field: $t('mes.number.numberType') })" filterable :disabled="isEdit" @change="handleTypeChange">
                     <el-option v-for="item in nextNumberTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item :label="$t('pageLabels.definitionMethod')" prop="definedBy">
-                  <el-select v-model="form.definedBy" :placeholder="$t('common.choose', { field: $t('pageLabels.definitionMethod') })" filterable clearable :disabled="definedByDisabled || isEdit" @change="handleDefinedByChange">
+                <el-form-item :label="$t('mes.number.definitionMethod')" prop="definedBy">
+                  <el-select v-model="form.definedBy" :placeholder="$t('common.message.choose', { field: $t('mes.number.definitionMethod') })" filterable clearable :disabled="definedByDisabled || isEdit" @change="handleDefinedByChange">
                     <el-option v-for="item in definedByOptions" :key="item.value" :label="item.label" :value="item.value" />
                   </el-select>
                 </el-form-item>
@@ -118,29 +118,30 @@
                 <el-form-item :label="objectLabel" prop="contextObject">
                   <el-input v-model="form.contextObject" :placeholder="objectPlaceholder" readonly clearable :disabled="objectDisabled || isEdit" @clear="handleObjectClear">
                     <template #append>
-                      <el-button icon="Search" :disabled="objectDisabled || isEdit" @click="openObjectDialog('form')">{{ $t('fields.select') }}</el-button>
+                      <el-button icon="Search" :disabled="objectDisabled || isEdit" @click="openObjectDialog('form')">{{ $t('common.fields.select') }}</el-button>
                     </template>
                   </el-input>
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item :label="$t('fields.version')">
-                  <el-input v-model="form.contextRevision" :placeholder="$t('fields.version')" disabled />
+                <el-form-item :label="$t('common.fields.version')">
+                  <el-input v-model="form.contextRevision" :placeholder="$t('common.fields.version')" disabled />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item :label="$t('fields.description')" prop="description">
-                  <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable />
+                <el-form-item :label="$t('common.fields.description')" prop="description">
+                  <el-input v-model="form.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable />
                 </el-form-item>
               </el-col>
               <el-col :span="8">
-                <el-form-item label="立即提交更改">
+                <el-form-item :label="$t('mes.auto.submitChangesNow_aabfb1')">
                   <el-switch v-model="commitImmediately" />
                 </el-form-item>
               </el-col>
               <el-col :span="16">
-                <el-form-item :label="$t('pages.example')">
-                  <el-input :model-value="sample" disabled />
+                <el-form-item :label="$t('mes.number.example')">
+                  <el-input v-if="!missing" :model-value="pending ? '…' : sample" disabled />
+                  <el-text v-if="missing" type="warning">{{ $t('mes.number.numberPreviewMissing') }}</el-text>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -150,49 +151,49 @@
             <template #header>
               <el-row :gutter="10" align="middle">
                 <el-col :span="1.5">
-                  <span class="section-title">编码信息</span>
+                  <span class="section-title">{{ $t('mes.auto.encodedInformation_732a24') }}</span>
                 </el-col>
                 <el-col :span="1.5">
-                  <el-button type="primary" plain icon="Plus" @click="addRuleLine">{{ $t('common.add') }}</el-button>
+                  <el-button type="primary" plain icon="Plus" @click="addRuleLine">{{ $t('common.action.add') }}</el-button>
                 </el-col>
                 <el-col :span="1.5">
-                  <el-button type="danger" plain icon="Delete" :disabled="!selectedRuleRows.length" @click="removeRuleLine">{{ $t('common.delete') }}</el-button>
+                  <el-button type="danger" plain icon="Delete" :disabled="!selectedRuleRows.length" @click="removeRuleLine">{{ $t('common.action.delete') }}</el-button>
                 </el-col>
                 <el-col :span="1.5">
-                  <el-button type="warning" plain icon="Setting" :disabled="!canEditSequence" @click="openSequenceDialog">序列编辑</el-button>
+                  <el-button type="warning" plain icon="Setting" :disabled="!canEditSequence" @click="openSequenceDialog">{{ $t('mes.number.editSequence') }}</el-button>
                 </el-col>
               </el-row>
             </template>
             <el-table :data="ruleLines" border row-key="rowKey" max-height="420" @selection-change="handleRuleSelectionChange">
               <el-table-column type="selection" width="48" align="center" />
-              <el-table-column :label="$t('pages.sequence')" width="110" align="center">
+              <el-table-column :label="$t('mes.common.sequence')" width="110" align="center">
                 <template #default="{ row }">
                   <el-input-number v-model="row.sequence" :min="1" :step="10" controls-position="right" @change="refreshLine(row)" />
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.type')" min-width="150" align="center">
+              <el-table-column :label="$t('common.fields.type')" min-width="150" align="center">
                 <template #default="{ row }">
-                  <el-select v-model="row.partType" :placeholder="$t('common.select')" @change="handlePartTypeChange(row)">
+                  <el-select v-model="row.partType" :placeholder="$t('common.label.select')" @change="handlePartTypeChange(row)">
                     <el-option v-for="item in partTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
                   </el-select>
                 </template>
               </el-table-column>
-              <el-table-column label="变量类型" min-width="190" align="center">
+              <el-table-column :label="$t('common.label.variableType')" min-width="190" align="center">
                 <template #default="{ row }">
-                  <el-select v-if="row.partType === 'VARIABLE'" v-model="row.variableType" placeholder="请选择变量类型" filterable @change="refreshLine(row)">
+                  <el-select v-if="row.partType === 'VARIABLE'" v-model="row.variableType" :placeholder="$t('common.validation.selectVariableType')" filterable @change="refreshLine(row)">
                     <el-option v-for="item in variableTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
                   </el-select>
-                  <el-select v-else-if="row.partType === 'RANDOM_DIGIT'" v-model="row.variableType" placeholder="请选择随机数类型" filterable @change="refreshLine(row)">
+                  <el-select v-else-if="row.partType === 'RANDOM_DIGIT'" v-model="row.variableType" :placeholder="$t('mes.auto.pleaseSelectRandomNumber_dacb3d')" filterable @change="refreshLine(row)">
                     <el-option v-for="item in randomTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
                   </el-select>
-                  <el-select v-else-if="row.partType === 'CRYPTIC_VARIABLE'" v-model="row.variableType" :placeholder="$t('common.choose', { field: $t('fields.hiddenCodeVariable') })" filterable @change="refreshLine(row)">
+                  <el-select v-else-if="row.partType === 'CRYPTIC_VARIABLE'" v-model="row.variableType" :placeholder="$t('common.message.choose', { field: $t('common.fields.hiddenCodeVariable') })" filterable @change="refreshLine(row)">
                     <el-option v-for="item in hiddenCodeOptions" :key="item.value" :label="item.label" :value="item.value" />
                   </el-select>
                   <span v-else>/</span>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('pages.example')" min-width="130" align="center" prop="example1" />
-              <el-table-column label="固定值/随机数位数" min-width="180" align="center">
+              <el-table-column :label="$t('mes.number.example')" min-width="130" align="center" prop="example1" />
+              <el-table-column :label="$t('mes.auto.fixedValueNumberOf_dc6311')" min-width="180" align="center">
                 <template #default="{ row }">
                   <el-input-number v-if="row.partType === 'RANDOM_DIGIT'" v-model="row.fixedValue" :min="1" :max="64" controls-position="right" @change="refreshLine(row)" />
                   <el-input v-else v-model="row.fixedValue" :disabled="row.partType !== 'FIXED'" clearable @input="refreshLine(row)" />
@@ -210,32 +211,32 @@
         </el-form>
       </el-scrollbar>
       <template #footer>
-        <el-button @click="drawer.visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.save') }}</el-button>
+        <el-button @click="drawer.visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-drawer>
 
     <el-dialog v-model="objectDialog.visible" :title="objectDialog.title" width="920px" append-to-body destroy-on-close>
       <el-form :model="objectQuery" :inline="true">
         <template v-if="currentObjectDefinedBy === 'ITEM_GROUP'">
-          <el-form-item :label="$t('fields.materialGroup')">
-            <el-input v-model="objectQuery.itemGroup" :placeholder="$t('common.enter', { field: $t('fields.materialGroup') })" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('common.fields.materialGroup')">
+            <el-input v-model="objectQuery.itemGroup" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialGroup') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.description')">
-            <el-input v-model="objectQuery.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('common.fields.description')">
+            <el-input v-model="objectQuery.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
         </template>
         <template v-else>
-          <el-form-item :label="$t('fields.material')">
-            <el-input v-model="objectQuery.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('common.fields.material')">
+            <el-input v-model="objectQuery.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.description')">
-            <el-input v-model="objectQuery.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleObjectQuery" />
+          <el-form-item :label="$t('common.fields.description')">
+            <el-input v-model="objectQuery.itemDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable @keyup.enter="handleObjectQuery" />
           </el-form-item>
         </template>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleObjectQuery">{{ $t('fields.search') }}</el-button>
-          <el-button icon="Refresh" @click="resetObjectQuery">{{ $t('common.reset') }}</el-button>
+          <el-button type="primary" icon="Search" @click="handleObjectQuery">{{ $t('common.fields.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetObjectQuery">{{ $t('common.action.reset') }}</el-button>
         </el-form-item>
       </el-form>
       <el-table v-loading="objectDialog.loading" :data="objectList" border max-height="430" @row-dblclick="selectObject">
@@ -245,49 +246,49 @@
           </template>
         </el-table-column>
         <template v-if="currentObjectDefinedBy === 'ITEM_GROUP'">
-          <el-table-column :label="$t('fields.materialGroup')" prop="itemGroup" min-width="160" show-overflow-tooltip />
-          <el-table-column :label="$t('fields.description')" prop="description" min-width="220" show-overflow-tooltip />
+          <el-table-column :label="$t('common.fields.materialGroup')" prop="itemGroup" min-width="160" show-overflow-tooltip />
+          <el-table-column :label="$t('common.fields.description')" prop="description" min-width="220" show-overflow-tooltip />
         </template>
         <template v-else>
-          <el-table-column :label="$t('fields.material')" prop="item" min-width="160" show-overflow-tooltip />
-          <el-table-column :label="$t('fields.description')" min-width="220" show-overflow-tooltip>
+          <el-table-column :label="$t('common.fields.material')" prop="item" min-width="160" show-overflow-tooltip />
+          <el-table-column :label="$t('common.fields.description')" min-width="220" show-overflow-tooltip>
             <template #default="{ row }">{{ row.itemDesc || row.description }}</template>
           </el-table-column>
-          <el-table-column :label="$t('fields.version')" prop="revision" width="100" align="center" />
+          <el-table-column :label="$t('common.fields.version')" prop="revision" width="100" align="center" />
         </template>
       </el-table>
       <pagination v-show="objectTotal > 0" v-model:page="objectQuery.pageNum" v-model:limit="objectQuery.pageSize" :total="objectTotal" @pagination="getObjectList" />
     </el-dialog>
 
-    <el-dialog v-model="sequenceDialog.visible" title="序列规则" width="520px" append-to-body>
+    <el-dialog v-model="sequenceDialog.visible" :title="$t('mes.auto.sequenceRule_63dde6')" width="520px" append-to-body>
       <el-form ref="sequenceFormRef" :model="sequenceForm" :rules="sequenceRules" label-width="110px">
-        <el-form-item label="序列长度" prop="sequenceLength">
+        <el-form-item :label="$t('mes.auto.sequenceLength_3e9e59')" prop="sequenceLength">
           <el-input-number v-model="sequenceForm.sequenceLength" :min="1" :max="32" controls-position="right" />
         </el-form-item>
-        <el-form-item label="最小序列" prop="minSequence">
+        <el-form-item :label="$t('mes.auto.minimumSequence_3b9dec')" prop="minSequence">
           <el-input-number v-model="sequenceForm.minSequence" :min="0" controls-position="right" />
         </el-form-item>
-        <el-form-item label="最大序列" prop="maxSequence">
+        <el-form-item :label="$t('mes.auto.maximumSequence_be0b0c')" prop="maxSequence">
           <el-input-number v-model="sequenceForm.maxSequence" :min="0" controls-position="right" />
         </el-form-item>
-        <el-form-item label="当前序列">
+        <el-form-item :label="$t('mes.auto.currentSequence_b5c33a')">
           <el-input-number v-model="sequenceForm.currentSequence" :min="0" controls-position="right" />
         </el-form-item>
-        <el-form-item label="阈值警告">
+        <el-form-item :label="$t('mes.auto.thresholdWarning_c6edc2')">
           <el-input-number v-model="sequenceForm.warningThreshold" :min="0" controls-position="right" />
         </el-form-item>
-        <el-form-item label="重置规则" prop="resetRule">
-          <el-select v-model="sequenceForm.resetRule" placeholder="请选择重置规则">
+        <el-form-item :label="$t('mes.auto.resetRules_7214da')" prop="resetRule">
+          <el-select v-model="sequenceForm.resetRule" :placeholder="$t('common.validation.selectResetRule')">
             <el-option v-for="item in resetRuleOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('pages.example')">
+        <el-form-item :label="$t('mes.number.example')">
           <el-input :model-value="buildSequenceSample(sequenceForm)" disabled />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="sequenceDialog.visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSequenceDialog">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="sequenceDialog.visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSequenceDialog">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -296,6 +297,7 @@
 <script setup name="Number" lang="ts">
 import { requiredFieldMessage, translateMessage, validationMessage } from '@/utils/i18n';
 import { listHiddenCode } from '@/api/mes/hiddenCode';
+import { isDynamicPart, useNumberPreview } from './useNumberPreview';
 import { listNumber, addNumberDetail, updateNumberDetail, delNumber, listNumberItem, listNumberItemGroup } from '@/api/mes/number';
 import { NumberDetailForm, NumberQuery, NumberRuleLineVO, NumberVO } from '@/api/mes/number/types';
 
@@ -315,60 +317,60 @@ const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const vueRouter = useRouter();
 
 const nextNumberTypeOptions: Option[] = [
-  { label: '物料条码', value: 'ITEM' },
-  { label: '产品条码', value: 'PRODUCT' },
-  { label: '客户条码', value: 'CUSTOMER_BARCODE' },
-  { label: '载具编号', value: 'VEHICLE' },
-  { label: '容器编号', value: 'CONTAINER' },
-  { label: '工具编号', value: 'TOOL' },
-  { label: '栈板编号', value: 'PALLET' }
+  { label: translateMessage('mes.auto.materialBarcode_553ab6'), value: 'ITEM' },
+  { label: translateMessage('common.entity.productBarcode'), value: 'PRODUCT' },
+  { label: translateMessage('mes.auto.customerBarcode_143a6c'), value: 'CUSTOMER_BARCODE' },
+  { label: translateMessage('mes.auto.carrierNumber_22c0ce'), value: 'VEHICLE' },
+  { label: translateMessage('mes.auto.containerNumber_7ebbcf'), value: 'CONTAINER' },
+  { label: translateMessage('mes.auto.toolNumber_b0e741'), value: 'TOOL' },
+  { label: translateMessage('common.fields.palletNumber'), value: 'PALLET' }
 ];
 
 const definedByOptions: Option[] = [
-  { label: '物料', value: 'ITEM' },
-  { label: '物料组', value: 'ITEM_GROUP' }
+  { label: translateMessage('common.entity.material'), value: 'ITEM' },
+  { label: translateMessage('common.fields.materialGroup'), value: 'ITEM_GROUP' }
 ];
 
 const partTypeOptions: Option[] = [
-  { label: '固定值', value: 'FIXED' },
-  { label: '变量', value: 'VARIABLE' },
-  { label: '序列', value: 'SEQUENCE' },
-  { label: '随机数', value: 'RANDOM_DIGIT' },
-  { label: '隐码变量', value: 'CRYPTIC_VARIABLE' }
+  { label: translateMessage('common.fields.fixedValue'), value: 'FIXED' },
+  { label: translateMessage('workflow.processInstance.variable'), value: 'VARIABLE' },
+  { label: translateMessage('mes.auto.sequence_6e39d9'), value: 'SEQUENCE' },
+  { label: translateMessage('mes.auto.randomNumber_dc56b3'), value: 'RANDOM_DIGIT' },
+  { label: translateMessage('common.fields.hiddenCodeVariable'), value: 'CRYPTIC_VARIABLE' }
 ];
 
 const variableTypeOptions: Option[] = [
-  { label: '物料', value: 'I' },
-  { label: '工单', value: 'SO' },
-  { label: '工作中心', value: 'WC' },
-  { label: '仓库', value: 'SL' },
-  { label: '两位年', value: 'YY' },
-  { label: '四位年', value: 'YYYY' },
-  { label: '月', value: 'MM' },
-  { label: '日', value: 'DD' },
-  { label: '线别/批次/班别', value: 'SHIFT' },
-  { label: '客户料号', value: 'CUSTOMER_ITEM' },
-  { label: '年度第几天', value: 'DAY_OF_YEAR' },
-  { label: '星期几(星期天)', value: 'SUN_DAY_OF_WEEK' },
-  { label: '年度周数(星期天)', value: 'SUN_WEEK_OF_YEAR' },
-  { label: '星期几(星期一)', value: 'MON_DAY_OF_WEEK' },
-  { label: '年度周数(星期一)', value: 'MON_WEEK_OF_YEAR' },
-  { label: '一位年', value: 'ONE_BIT_YEAR' },
-  { label: '订单号', value: 'ORDER' }
+  { label: translateMessage('common.entity.material'), value: 'I' },
+  { label: translateMessage('common.fields.workOrder'), value: 'SO' },
+  { label: translateMessage('common.entity.workCenter'), value: 'WC' },
+  { label: translateMessage('common.entity.warehouse'), value: 'SL' },
+  { label: translateMessage('mes.auto.twoDigitYear_12bf03'), value: 'YY' },
+  { label: translateMessage('mes.auto.fourDigitYear_aeafed'), value: 'YYYY' },
+  { label: translateMessage('report.workOrderData.month'), value: 'MM' },
+  { label: translateMessage('mes.auto.day_15917f'), value: 'DD' },
+  { label: translateMessage('mes.auto.lineBatchShift_1af0dd'), value: 'SHIFT' },
+  { label: translateMessage('mes.auto.customerPartNumber_217ecf'), value: 'CUSTOMER_ITEM' },
+  { label: translateMessage('mes.auto.dayOfTheYear_d2c829'), value: 'DAY_OF_YEAR' },
+  { label: translateMessage('mes.auto.dayOfTheWeek_5ef83e'), value: 'SUN_DAY_OF_WEEK' },
+  { label: translateMessage('mes.auto.weekNumberOfThe_fe6f78'), value: 'SUN_WEEK_OF_YEAR' },
+  { label: translateMessage('mes.auto.dayOfTheWeek_a67c14'), value: 'MON_DAY_OF_WEEK' },
+  { label: translateMessage('mes.auto.weekNumberOfThe_638b34'), value: 'MON_WEEK_OF_YEAR' },
+  { label: translateMessage('mes.auto.oneDigitYear_b97902'), value: 'ONE_BIT_YEAR' },
+  { label: translateMessage('common.fields.orderNumber'), value: 'ORDER' }
 ];
 
 const randomTypeOptions: Option[] = [
-  { label: '随机数-混合', value: 'RANDOM_ALL' },
-  { label: '随机数-字母', value: 'RANDOM_LETTER' },
-  { label: '随机数-数字', value: 'RANDOM_NUMBER' }
+  { label: translateMessage('mes.auto.randomNumberMixed_84582c'), value: 'RANDOM_ALL' },
+  { label: translateMessage('mes.auto.randomNumberLetters_73bd8f'), value: 'RANDOM_LETTER' },
+  { label: translateMessage('mes.auto.randomNumberNumeric_c50a7f'), value: 'RANDOM_NUMBER' }
 ];
 
 const resetRuleOptions: Option[] = [
-  { label: '从不', value: 'NEVER' },
-  { label: '每天', value: 'DAY' },
-  { label: '每周', value: 'WEEK' },
-  { label: '每月', value: 'MONTH' },
-  { label: '每年', value: 'YEAR' }
+  { label: translateMessage('mes.auto.never_1089ce'), value: 'NEVER' },
+  { label: translateMessage('automation.designer.daily'), value: 'DAY' },
+  { label: translateMessage('mes.auto.weekly_a93b55'), value: 'WEEK' },
+  { label: translateMessage('mes.auto.monthly_24aedc'), value: 'MONTH' },
+  { label: translateMessage('mes.auto.annually_4a9ee5'), value: 'YEAR' }
 ];
 
 const variableSamples: Record<string, string> = {
@@ -424,7 +426,7 @@ const drawer = reactive<DialogOption>({
 
 const sequenceDialog = reactive<DialogOption>({
   visible: false,
-  title: '序列规则'
+  title: translateMessage('mes.auto.sequenceRule_63dde6')
 });
 
 const objectDialog = reactive<DialogOption & { loading: boolean }>({
@@ -469,13 +471,14 @@ const data = reactive<PageData<NumberDetailForm, NumberQuery>>({
     params: {}
   },
   rules: {
-    nextNumberType: [{ required: true, message: validationMessage('validation.selectNumberingType'), trigger: 'change' }],
+    nextNumberType: [{ required: true, message: validationMessage('common.validation.selectNumberingType'), trigger: 'change' }],
     description: [{ required: true, message: requiredFieldMessage('description', 'enter'), trigger: 'blur' }]
   }
 });
 
 const { queryParams, form, rules } = toRefs(data);
 const ruleLines = ref<RuleLine[]>([]);
+const { pending, missing, waitForPreview } = useNumberPreview(ruleLines);
 const sequenceForm = reactive<NumberRuleLineVO>({
   sequenceLength: 6,
   minSequence: 1,
@@ -486,9 +489,9 @@ const sequenceForm = reactive<NumberRuleLineVO>({
 });
 
 const sequenceRules = {
-  sequenceLength: [{ required: true, message: validationMessage('validation.enterSequenceLength'), trigger: 'blur' }],
-  minSequence: [{ required: true, message: validationMessage('validation.enterMinimumSequence'), trigger: 'blur' }],
-  resetRule: [{ required: true, message: validationMessage('validation.selectResetRule'), trigger: 'change' }]
+  sequenceLength: [{ required: true, message: validationMessage('common.validation.enterSequenceLength'), trigger: 'blur' }],
+  minSequence: [{ required: true, message: validationMessage('common.validation.enterMinimumSequence'), trigger: 'blur' }],
+  resetRule: [{ required: true, message: validationMessage('common.validation.selectResetRule'), trigger: 'change' }]
 };
 
 const commitImmediately = computed({
@@ -574,18 +577,19 @@ const submitForm = () => {
       return;
     }
     if (!ruleLines.value.length) {
-      proxy?.$modal.msgWarning(translateMessage('feedback.configureAtLeastOneNumberingEntry'));
+      proxy?.$modal.msgWarning(translateMessage('mes.number.configureAtLeastOneNumberingEntry'));
       return;
     }
     const invalidLine = ruleLines.value.find((line) => !line.partType || line.sequence === undefined || line.sequence === null);
     if (invalidLine) {
-      proxy?.$modal.msgWarning(translateMessage('feedback.completeNumberingSequenceAndType'));
+      proxy?.$modal.msgWarning(translateMessage('mes.number.completeNumberingSequenceAndType'));
       return;
     }
     buttonLoading.value = true;
+    await waitForPreview();
     const payload: NumberDetailForm = {
       ...form.value,
-      example: sample.value,
+      example: missing.value ? '' : sample.value,
       nextNumberRuleSaveVOList: ruleLines.value
         .slice()
         .sort((a, b) => Number(a.sequence || 0) - Number(b.sequence || 0))
@@ -597,7 +601,7 @@ const submitForm = () => {
       } else {
         await addNumberDetail(payload);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.saved'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.saved'));
       drawer.visible = false;
       await getList();
     } finally {
@@ -610,7 +614,7 @@ const handleDelete = async (row?: NumberVO) => {
   const deleteIds = row?.id || ids.value;
   await proxy?.$modal.confirm(`是否确认删除编号规则 ${deleteIds} 的数据项？`);
   await delNumber(deleteIds);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
@@ -652,7 +656,7 @@ const handleObjectQuery = () => {
 const openObjectDialog = (target: ObjectDialogTarget) => {
   objectDialogTarget.value = target;
   if (!currentObjectDefinedBy.value) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectDefinitionMethodFirst'));
+    proxy?.$modal.msgWarning(translateMessage('mes.number.selectDefinitionMethodFirst'));
     return;
   }
   selectedObjectHandle.value = objectDialogTarget.value === 'query' ? queryParams.value.contextBo || '' : form.value.contextBo || '';
@@ -699,7 +703,7 @@ const handleObjectClear = () => {
 
 const selectObject = (row: ObjectRow) => {
   if (!row?.handle) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectedDataMissingHandleField'));
+    proxy?.$modal.msgWarning(translateMessage('mes.number.selectedDataMissingHandleField'));
     return;
   }
   const objectCode = getObjectCode(row) || row.handle;
@@ -763,7 +767,7 @@ const handlePartTypeChange = (row: RuleLine) => {
 };
 
 const refreshLine = (row: NumberRuleLineVO) => {
-  row.example1 = buildLineSample(row);
+  if (!isDynamicPart(row)) row.example1 = buildLineSample(row);
 };
 
 const openSequenceDialog = () => {
@@ -845,13 +849,6 @@ function buildLineSample(line: NumberRuleLineVO) {
   }
   if (line.partType === 'SEQUENCE') {
     return buildSequenceSample(line);
-  }
-  if (line.partType === 'RANDOM_DIGIT') {
-    const length = Number(line.fixedValue || 0);
-    return length > 0 ? 'X'.repeat(Math.min(length, 32)) : '';
-  }
-  if (line.partType === 'CRYPTIC_VARIABLE') {
-    return getOptionLabel(hiddenCodeOptions.value, line.variableType) || '';
   }
   return '';
 }

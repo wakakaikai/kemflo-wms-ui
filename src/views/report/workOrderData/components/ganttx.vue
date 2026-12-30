@@ -12,7 +12,7 @@
       </div>
       <!-- 树节点展开/折叠控制 -->
       <div class="tree-control">
-        <el-switch v-model="allExpanded" @change="handleTreeExpandChange" inline-prompt active-text="展开" inactive-text="折叠" style="--el-switch-on-color: #409eff; --el-switch-off-color: #dcdfe6" />
+        <el-switch v-model="allExpanded" @change="handleTreeExpandChange" inline-prompt :active-text="$t('report.workOrderData.expand')" :inactive-text="$t('report.workOrderData.collapse')" style="--el-switch-on-color: #409eff; --el-switch-off-color: #dcdfe6" />
       </div>
 
       <!-- 右侧网格显示切换 -->
@@ -21,8 +21,8 @@
           v-model="showGridLines"
           @change="handleGridLineChange"
           inline-prompt
-          active-text="网格"
-          inactive-text="非网格"
+          :active-text="$t('report.workOrderData.grid')"
+          :inactive-text="$t('report.workOrderData.noGrid')"
           style="--el-switch-on-color: #409eff; --el-switch-off-color: #dcdfe6"
         />
       </div>
@@ -30,23 +30,23 @@
       <!-- 视图切换按钮组（6个预定义视图级别） -->
       <div class="view-switcher">
         <el-button-group>
-          <el-tooltip content="小时级详细视图" placement="top">
-            <el-button :type="currentView === 'hours' ? 'primary' : ''" @click="switchView('hours')"> 小时 </el-button>
+          <el-tooltip :content="$t('report.workOrderData.hoursView')" placement="top">
+            <el-button :type="currentView === 'hours' ? 'primary' : ''" @click="switchView('hours')">{{ $t('report.workOrderData.hours') }}</el-button>
           </el-tooltip>
-          <el-tooltip content="天级视图" placement="top">
-            <el-button :type="currentView === 'days' ? 'primary' : ''" @click="switchView('days')"> 天 </el-button>
+          <el-tooltip :content="$t('report.workOrderData.daysView')" placement="top">
+            <el-button :type="currentView === 'days' ? 'primary' : ''" @click="switchView('days')">{{ $t('report.workOrderData.days') }}</el-button>
           </el-tooltip>
-          <el-tooltip content="周级视图（默认）" placement="top">
-            <el-button :type="currentView === 'weeks' ? 'primary' : ''" @click="switchView('weeks')"> 周 </el-button>
+          <el-tooltip :content="$t('report.workOrderData.weekView')" placement="top">
+            <el-button :type="currentView === 'weeks' ? 'primary' : ''" @click="switchView('weeks')">{{ $t('report.workOrderData.week') }}</el-button>
           </el-tooltip>
-          <el-tooltip content="月级视图" placement="top">
-            <el-button :type="currentView === 'months' ? 'primary' : ''" @click="switchView('months')"> 月 </el-button>
+          <el-tooltip :content="$t('report.workOrderData.monthView')" placement="top">
+            <el-button :type="currentView === 'months' ? 'primary' : ''" @click="switchView('months')">{{ $t('report.workOrderData.month') }}</el-button>
           </el-tooltip>
-          <el-tooltip content="季度视图" placement="top">
-            <el-button :type="currentView === 'quarters' ? 'primary' : ''" @click="switchView('quarters')"> 季度 </el-button>
+          <el-tooltip :content="$t('report.workOrderData.quarterView')" placement="top">
+            <el-button :type="currentView === 'quarters' ? 'primary' : ''" @click="switchView('quarters')">{{ $t('report.workOrderData.quarter') }}</el-button>
           </el-tooltip>
-          <el-tooltip content="年级宏观视图" placement="top">
-            <el-button :type="currentView === 'years' ? 'primary' : ''" @click="switchView('years')"> 年 </el-button>
+          <el-tooltip :content="$t('report.workOrderData.yearView')" placement="top">
+            <el-button :type="currentView === 'years' ? 'primary' : ''" @click="switchView('years')">{{ $t('report.workOrderData.year') }}</el-button>
           </el-tooltip>
         </el-button-group>
       </div>
@@ -54,17 +54,17 @@
       <!-- 缩放控制按钮组 -->
       <div class="zoom-controls">
         <el-button-group>
-          <el-tooltip content="缩小" placement="top">
+          <el-tooltip :content="$t('common.label.zoomOut')" placement="top">
             <el-button @click="zoomOut">
               <el-icon><ZoomOut /></el-icon>
             </el-button>
           </el-tooltip>
-          <el-tooltip content="放大" placement="top">
+          <el-tooltip :content="$t('common.label.zoomIn')" placement="top">
             <el-button @click="zoomIn">
               <el-icon><ZoomIn /></el-icon>
             </el-button>
           </el-tooltip>
-          <el-tooltip content="重置缩放" placement="top">
+          <el-tooltip :content="$t('report.auto.resetZoom_2e0f80')" placement="top">
             <el-button @click="resetZoom">
               <el-icon><Refresh /></el-icon>
             </el-button>
@@ -78,7 +78,7 @@
       </div>
       <!-- 全屏模式切换 -->
       <div class="fullscreen-control">
-        <el-tooltip :content="isFullscreen ? '退出全屏' : '全屏模式'" placement="top">
+        <el-tooltip :content="isFullscreen ? $t('report.auto.exitFullScreen_a170c5') : $t('report.auto.fullScreenMode_fc7414')" placement="top">
           <el-button @click="toggleFullscreen">
             <el-icon><FullScreen /></el-icon>
           </el-button>
@@ -129,10 +129,10 @@ const props = defineProps({
     type: Array,
     default: () => [
       // 左侧表格列配置
-      { name: 'id', label: '工单号', tree: true, width: '260', resize: true },
+      { name: 'id', label: translateMessage('common.fields.workOrderNumber'), tree: true, width: '260', resize: true },
       {
         name: 'salesOrderNo',
-        label: '销售订单',
+        label: translateMessage('common.entity.salesOrder'),
         align: 'center',
         resize: true,
         width: 160,
@@ -144,10 +144,10 @@ const props = defineProps({
           }
         }
       },
-      { name: 'text', label: '产品描述', align: 'left', width: 120, resize: true },
-      { name: 'workCenter', label: '工作中心', align: 'center', width: 80, resize: true },
-      { name: 'start_date', label: '计划开始时间', align: 'center', width: 120, resize: true },
-      { name: 'end_date', label: '计划结束时间', align: 'center', width: 120, resize: true }
+      { name: 'text', label: translateMessage('common.fields.productDescription'), align: 'left', width: 120, resize: true },
+      { name: 'workCenter', label: translateMessage('common.entity.workCenter'), align: 'center', width: 80, resize: true },
+      { name: 'start_date', label: translateMessage('common.fields.plannedStartTime'), align: 'center', width: 120, resize: true },
+      { name: 'end_date', label: translateMessage('report.auto.plannedEndTime_a5436c'), align: 'center', width: 120, resize: true }
     ]
   }
 });
@@ -320,12 +320,12 @@ const zoomConfig = {
 
 // 视图映射（用于按钮显示和快速切换）
 const viewMapping = {
-  hours: { label: '小时视图', level: 0 },
-  days: { label: '天视图', level: 1 },
-  weeks: { label: '周视图', level: 2 },
-  months: { label: '月视图', level: 3 },
-  quarters: { label: '季度视图', level: 4 },
-  years: { label: '年视图', level: 5 }
+  hours: { label: translateMessage('report.auto.hourlyView_1fe280'), level: 0 },
+  days: { label: translateMessage('report.auto.dayView_47c645'), level: 1 },
+  weeks: { label: translateMessage('report.auto.weekView_ba7139'), level: 2 },
+  months: { label: translateMessage('report.auto.monthlyView_3b1345'), level: 3 },
+  quarters: { label: translateMessage('report.workOrderData.quarterView'), level: 4 },
+  years: { label: translateMessage('report.auto.yearView_82c3b3'), level: 5 }
 };
 
 // ==================== 视图切换功能 ====================
@@ -523,7 +523,7 @@ const expandAllTasks = () => {
 
 const collapseAllTasks = () => {
   if (!isInitialized || !gantt) {
-    ElMessage.warning(translateMessage('feedback.ganttChartNotInitialized'));
+    ElMessage.warning(translateMessage('report.workOrderData.ganttChartNotInitialized'));
     return;
   }
 
@@ -554,7 +554,7 @@ const handleTreeExpandChange = (value: boolean) => {
 // 切换全屏模式
 const toggleFullscreen = () => {
   if (!isInitialized) {
-    ElMessage.warning(translateMessage('feedback.ganttChartNotInitialized'));
+    ElMessage.warning(translateMessage('report.workOrderData.ganttChartNotInitialized'));
     return;
   }
 
@@ -919,8 +919,8 @@ const addTodayLine = () => {
       id: 'today-line',
       start_date: today,
       css: 'today',
-      text: '今天',
-      title: '今天: ' + date_to_str(today)
+      text: translateMessage('report.auto.today_17e83c'),
+      title: translateMessage('report.auto.today_25e625') + date_to_str(today)
     });
   } catch (error) {
     console.warn('添加今天标记线失败:', error);

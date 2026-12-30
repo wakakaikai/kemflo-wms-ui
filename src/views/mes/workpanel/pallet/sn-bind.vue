@@ -8,8 +8,8 @@
               ><el-icon><Setting /></el-icon
             ></span>
             <div>
-              <h3 class="heading-title">自动栈板SN绑定</h3>
-              <p class="heading-desc">选择产品、确认装托数量并连续扫描产品SN</p>
+              <h3 class="heading-title">{{ $t('mes.auto.automaticPalletSnBinding_a92ce3') }}</h3>
+              <p class="heading-desc">{{ $t('mes.auto.selectTheProductConfirm_41d91d') }}</p>
             </div>
           </div>
         </div>
@@ -18,25 +18,25 @@
         <el-row :gutter="18" align="bottom">
           <el-col :xs="24" :sm="24" :md="12">
             <div class="form-field">
-              <el-form-item :label="$t('pageLabels.selectProduct')">
+              <el-form-item :label="$t('mes.pallet.selectProduct')">
                 <ItemPalletPickField v-model="searchForm.item" @pick="handleItemPick" />
               </el-form-item>
             </div>
           </el-col>
           <el-col :xs="24" :sm="16" :md="8">
             <div class="form-field">
-              <el-form-item label="栈板每板数量">
+              <el-form-item :label="$t('mes.auto.quantityPerPallet_76436a')">
                 <div class="flex items-center gap-2 w-full">
                   <span v-if="!editPalletNumDisabled" class="pallet-num-text">{{ searchForm.palletNum }}</span>
                   <el-input-number v-else v-model="searchForm.palletNum" :min="0" controls-position="right" />
-                  <el-button type="primary" plain class="ml-auto" @click="updatePalletNum">{{ editPalletNumDisabled ? '完成' : '修改' }}</el-button>
+                  <el-button type="primary" plain class="ml-auto" @click="updatePalletNum">{{ editPalletNumDisabled ? $t('common.fields.finish') : $t('common.action.edit') }}</el-button>
                 </div>
               </el-form-item>
             </div>
           </el-col>
           <el-col :xs="24" :sm="8" :md="4">
             <div class="form-field">
-              <el-form-item label="已扫描SN">
+              <el-form-item :label="$t('mes.auto.snScanned_768ce5')">
                 <div class="flex items-center w-full pallet-metric-line">
                   <span class="pallet-num-text">{{ dataSource.length }}</span>
                 </div>
@@ -50,23 +50,23 @@
           <el-icon>
             <Aim />
           </el-icon>
-          <span>扫描产品SN</span>
+          <span>{{ $t('mes.auto.scanProductSn_a0bdb9') }}</span>
         </div>
-        <span class="compact-section-desc">达到每板数量后自动生成栈板并完成绑定</span>
+        <span class="compact-section-desc">{{ $t('mes.auto.automaticallyGenerateAPallet_b50302') }}</span>
       </div>
       <el-row :gutter="18" align="middle">
         <el-col :xs="24" :sm="24" :md="15">
           <div class="scan-field">
             <el-form label-width="58px" class="work-form" @submit.prevent>
               <el-form-item label="SN">
-                <el-input ref="snInputRef" v-model="scanSn" placeholder="请扫描SN" clearable @keydown.tab.prevent="handleSnScan" @keydown.enter.prevent="handleSnScan" />
+                <el-input ref="snInputRef" v-model="scanSn" :placeholder="$t('mes.pallet.scanSn')" clearable @keydown.tab.prevent="handleSnScan" @keydown.enter.prevent="handleSnScan" />
               </el-form-item>
             </el-form>
           </div>
         </el-col>
         <el-col :xs="24" :sm="24" :md="9">
           <div class="action-bar">
-            <el-button v-if="dataSource.length > 0 && dataSource.length === searchForm.palletNum" type="primary" class="primary-action" @click="bindPalletSn"> {{ $t('pageLabels.bindPallet') }}</el-button>
+            <el-button v-if="dataSource.length > 0 && dataSource.length === searchForm.palletNum" type="primary" class="primary-action" @click="bindPalletSn"> {{ $t('common.label.bindPallet') }}</el-button>
           </div>
         </el-col>
         <el-col v-if="resultMessage" :span="24">
@@ -81,12 +81,12 @@
         <el-col :span="24">
           <div class="table-shell">
             <el-table :data="pagedDataSource" stripe row-key="sfc">
-              <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="80" align="center" sortable />
+              <el-table-column prop="sequence" :label="$t('common.fields.sequenceNumber')" width="80" align="center" sortable />
               <el-table-column prop="sfc" label="SN" min-width="200" align="center" show-overflow-tooltip />
-              <el-table-column prop="snProductTime" label="生产时间" min-width="180" align="center" />
-              <el-table-column :label="$t('common.operations')" width="100" align="center" fixed="right">
+              <el-table-column prop="snProductTime" :label="$t('common.label.productionTime')" min-width="180" align="center" />
+              <el-table-column :label="$t('common.label.operations')" width="100" align="center" fixed="right">
                 <template #default="{ row, $index }">
-                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row, $index)">{{ $t('common.delete') }}</el-button>
+                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row, $index)">{{ $t('common.action.delete') }}</el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -96,12 +96,11 @@
       </el-row>
     </el-card>
 
-    <el-dialog v-model="printVisible" title="绑定成功" width="420px" :close-on-click-modal="false" @close="onPrintDialogClose">
-      <div class="confirm-content">
-        栈板号：<strong>{{ result.palletNo }}</strong>
+    <el-dialog v-model="printVisible" :title="$t('mes.auto.bindingSuccessful_758d54')" width="420px" :close-on-click-modal="false" @close="onPrintDialogClose">
+      <div class="confirm-content"> {{ $t('mes.auto.palletNumber_9f1f4a') }}<strong>{{ result.palletNo }}</strong>
       </div>
       <template #footer>
-        <el-button type="primary" @click="printVisible = false">{{ $t('common.confirm') }}</el-button>
+        <el-button type="primary" @click="printVisible = false">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

@@ -6,25 +6,25 @@
         <div class="menu-section">
           <el-form label-position="top" :model="queryParams" :rules="rules" ref="settingFormRef">
             <!-- 打印机选择 -->
-            <el-form-item label="选择打印机">
-              <el-select v-model="selectedPrinter" placeholder="请选择打印机" style="width: 100%" filterable @change="onPrinterChange">
+            <el-form-item :label="$t('wms.print.selectPrinter')">
+              <el-select v-model="selectedPrinter" :placeholder="$t('common.message.choose', { field: $t('wms.print.printer') })" style="width: 100%" filterable @change="onPrinterChange">
                 <template #prefix>
-                  <el-button icon="Refresh" text @click="refreshPrinterList" title="刷新打印机"></el-button>
+                  <el-button icon="Refresh" text @click="refreshPrinterList" :title="$t('wms.auto.refreshPrinter_7ef4ff')"></el-button>
                 </template>
                 <el-option v-for="printer in printerList" :key="printer.name" :label="printer.name" :value="printer.name">
                   <div class="printer-option">
                     <span>{{ printer.name }}</span>
-                    <span v-if="printer.isDefault" class="printer-default">{{ $t('pageLabels.default') }}</span>
+                    <span v-if="printer.isDefault" class="printer-default">{{ $t('common.label.default') }}</span>
                   </div>
                 </el-option>
               </el-select>
             </el-form-item>
 
             <!-- 纸张选择 -->
-            <el-form-item label="选择纸张">
-              <el-select v-model="selectedPaper" :placeholder="$t('feedback.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
+            <el-form-item :label="$t('wms.print.selectPaper')">
+              <el-select v-model="selectedPaper" :placeholder="$t('wms.print.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
                 <template #prefix>
-                  <el-button icon="Refresh" text @click="refreshPapers" title="刷新纸张"></el-button>
+                  <el-button icon="Refresh" text @click="refreshPapers" :title="$t('wms.auto.refreshPaper_d1e8cb')"></el-button>
                 </template>
                 <el-option v-for="paper in paperList" :key="paper.value" :label="paper.label" :value="paper.value">
                   <div class="paper-option">
@@ -35,15 +35,15 @@
             </el-form-item>
 
             <!-- 工单号码 -->
-            <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })" @keyup.enter="handleSearch" readonly>
+            <el-form-item :label="$t('common.fields.workOrderNumberField')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumberField') })" @keyup.enter="handleSearch" readonly>
                 <template #append>
                   <el-button icon="Search" @click="showShopOrderDialog" />
                 </template>
               </el-input>
             </el-form-item>
-            <el-form-item :label="$t('fields.barcode')">
-              <el-input v-model="querySfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleSearch" />
+            <el-form-item :label="$t('common.fields.barcode')">
+              <el-input v-model="querySfc" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcode') })" clearable @keyup.enter="handleSearch" />
             </el-form-item>
             <!--              <HistoryInput v-model="queryParams.shopOrder" :config="shopOrderConfig" placeholder="请输入工单号码" @keyup.enter="getShopOrderList">
                 <template #append>
@@ -55,14 +55,14 @@
 
         <div class="action-buttons">
           <el-button v-hasPermi="['mes:shopOrderSfc:list']" type="primary" icon="Search" @click="handleSearch">
-            {{ $t('common.search') }}
-            <el-tooltip content="搜索工单条码" placement="top">
+            {{ $t('common.action.search') }}
+            <el-tooltip :content="$t('wms.auto.searchWorkOrderBarcode_46d2b8')" placement="top">
               <el-icon class="ml-1">
                 <QuestionFilled />
               </el-icon>
             </el-tooltip>
           </el-button>
-          <el-button :loading="printLoading" v-hasPermi="['mes:print:miSn']" color="#626aef" icon="Printer" @click="handlePrint"> {{ $t('fields.print') }}</el-button>
+          <el-button :loading="printLoading" v-hasPermi="['mes:print:miSn']" color="#626aef" icon="Printer" @click="handlePrint"> {{ $t('common.fields.print') }}</el-button>
         </div>
         <!--        <div class="action-buttons">
           <el-button :loading="printLoading" v-hasPermi="['mes:print:miSn']" color="#626aef" icon="Printer" @click="handleExportImage"> 导出 </el-button>
@@ -75,25 +75,25 @@
         <!-- 标签区域 -->
         <div class="preview-container">
           <div class="preview-header">
-            <h4>MI标签预览(35mm*12mm)</h4>
+            <h4>{{ $t('wms.auto.miLabelPreview35mm_faf50e') }}</h4>
           </div>
           <div class="preview-content">
             <!-- MI标签模板 -->
             <div class="preview-content-sn">
-              <img v-if="previewImage" class="mi-print-sn-preview" :src="previewImage" alt="MI标签预览" />
+              <img v-if="previewImage" class="mi-print-sn-preview" :src="previewImage" :alt="$t('wms.auto.miLabelPreview_d10cdf')" />
             </div>
             <!-- 预览信息 -->
             <div class="preview-info">
               <el-descriptions :column="2" size="small" border class="compact-descriptions">
-                <el-descriptions-item label="标签尺寸">35mm × 12mm</el-descriptions-item>
-                <el-descriptions-item label="打印份数">{{ copies }} 份</el-descriptions-item>
-                <el-descriptions-item label="当前缩放">300%</el-descriptions-item>
-                <el-descriptions-item label="打印机" :span="2" class="printer-item">{{ selectedPrinter || '未选择' }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.workOrderNumberField')" class="text-overflow-item">{{ form.shopOrder }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.itemNumber')" class="text-overflow-item">{{ form.plannedItem }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.plannedQuantity')">{{ form.qtyToBuild }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.releaseQuantity')">{{ form.qtyReleased }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.productDescription')" :span="2" class="product-desc-item">
+                <el-descriptions-item :label="$t('wms.auto.labelSize_a2c9e5')">35mm × 12mm</el-descriptions-item>
+                <el-descriptions-item :label="$t('wms.auto.numberOfCopiesTo_779444')">{{ copies }} {{ $t('wms.auto.copies_aa9f1a') }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('wms.auto.currentZoom_d962d9')">300%</el-descriptions-item>
+                <el-descriptions-item :label="$t('wms.print.printer')" :span="2" class="printer-item">{{ selectedPrinter || $t('wms.auto.notSelected_53e2db') }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.workOrderNumberField')" class="text-overflow-item">{{ form.shopOrder }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.itemNumber')" class="text-overflow-item">{{ form.plannedItem }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.plannedQuantity')">{{ form.qtyToBuild }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.releaseQuantity')">{{ form.qtyReleased }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.productDescription')" :span="2" class="product-desc-item">
                   {{ form.itemDesc }}
                 </el-descriptions-item>
               </el-descriptions>
@@ -104,21 +104,21 @@
           <div class="shop-order-container">
             <div class="content">
               <div class="btn">
-                <el-button type="success" size="small" @click="selectAll" class="ml10">全选</el-button>
-                <el-button type="warning" size="small" @click="cancelAll">{{ $t('fields.clear') }}</el-button>
-                <el-checkbox v-model="enableNormalPrint" class="ml10" @change="handleSearch">可打印</el-checkbox>
+                <el-button type="success" size="small" @click="selectAll" class="ml10">{{ $t('mes.lineLeader.clockIn.selectAllOnline') }}</el-button>
+                <el-button type="warning" size="small" @click="cancelAll">{{ $t('common.fields.clear') }}</el-button>
+                <el-checkbox v-model="enableNormalPrint" class="ml10" @change="handleSearch">{{ $t('wms.auto.printable_8b4a44') }}</el-checkbox>
                 <div class="btn-span">
-                  <span class="ml10">{{ $t('pages.selected') }}{{ ids.length }}{{ $t('pages.records') }}</span>
-                  <span class="ml10">总记录{{ total }}{{ $t('pages.records') }}</span>
+                  <span class="ml10">{{ $t('common.label.selected') }}{{ ids.length }}{{ $t('common.label.records') }}</span>
+                  <span class="ml10">{{ $t('wms.auto.totalRecords_7cc271') }}{{ total }}{{ $t('common.label.records') }}</span>
                 </div>
               </div>
             </div>
             <div class="shop-order-list">
               <el-table ref="multipleTableRef" v-loading="loading" :data="shopOrderSfcList" @selection-change="handleSelectionChange" row-key="id" height="260" border stripe fixed-header fit>
                 <el-table-column type="selection" width="55" align="center" :reserve-selection="true" />
-                <el-table-column :label="$t('fields.workOrder')" align="center" prop="shopOrder" />
-                <el-table-column :label="$t('fields.barcode')" align="center" prop="sfc" />
-                <el-table-column label="标签可打印次数" align="center" prop="normalPrintQuantity" />
+                <el-table-column :label="$t('common.fields.workOrder')" align="center" prop="shopOrder" />
+                <el-table-column :label="$t('common.fields.barcode')" align="center" prop="sfc" />
+                <el-table-column :label="$t('wms.auto.numberOfTimesThe_35224e')" align="center" prop="normalPrintQuantity" />
               </el-table>
 
               <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getShopOrderSfcList" />
@@ -258,7 +258,7 @@ const getShopOrderSfcList = async () => {
   } catch (error) {
     shopOrderSfcList.value = [];
     total.value = 0;
-    proxy.$modal.msgError('查询工单条码失败: ' + (error as Error).message);
+    proxy.$modal.msgError(translateMessage('wms.auto.failedToQueryWork_0cce8e') + (error as Error).message);
   } finally {
     loading.value = false;
   }
@@ -304,7 +304,7 @@ const cancelAll = () => {
 const getPrintersFromLodop = (): Array<{ name: string; isDefault: boolean }> => {
   const LODOP = getLodop();
   if (!LODOP) {
-    proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
+    proxy.$modal.msgError(translateMessage('wms.print.lodopPrintServiceMissingInstallTheLodopPlugin'));
     return [];
   }
 
@@ -387,7 +387,7 @@ const getPaperList = (printerName: string) => {
 // 刷新纸张列表
 const refreshPapers = async () => {
   if (!selectedPrinter.value) {
-    proxy.$modal.msgError(translateMessage('feedback.selectAPrinterFirst'));
+    proxy.$modal.msgError(translateMessage('wms.print.selectAPrinterFirst'));
     return;
   }
 
@@ -486,7 +486,7 @@ const renderMiSnLabel = async (sfc: string, productDate: string, sku: string) =>
   canvas.width = Math.round(mmToPx(LABEL_WIDTH_MM));
   canvas.height = Math.round((canvas.width * LABEL_HEIGHT_MM) / LABEL_WIDTH_MM);
   const ctx = canvas.getContext('2d', { alpha: false });
-  if (!ctx) throw new Error('无法创建标签图像');
+  if (!ctx) throw new Error(translateMessage('wms.auto.unableToCreateLabel_391063'));
 
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -546,18 +546,18 @@ watch([() => queryParams.value.sfc, () => workOrderInfo.value.sku, displayProduc
 const handlePrint = async () => {
   const LODOP = getLodop();
   if (!LODOP) {
-    proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
+    proxy.$modal.msgError(translateMessage('wms.print.lodopPrintServiceMissingInstallTheLodopPlugin'));
     return;
   }
 
   if (!workOrderInfo.value.sku) {
-    proxy.$modal.msgWarning(translateMessage('feedback.checkTheWorkOrderMaterialSkuFirst'));
+    proxy.$modal.msgWarning(translateMessage('wms.print.checkTheWorkOrderMaterialSkuFirst'));
     return;
   }
 
   const labels = selectedShopOrderSfcList.value.slice();
   if (labels.length === 0) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectWorkOrderBarcodeFirst'));
+    proxy.$modal.msgWarning(translateMessage('wms.print.selectWorkOrderBarcodeFirst'));
     return;
   }
 
@@ -609,10 +609,10 @@ const handlePrint = async () => {
     LODOP.PRINT();
 
     printLoading.value = false;
-    proxy.$modal.msgSuccess(translateMessage('feedback.printJobSent'));
+    proxy.$modal.msgSuccess(translateMessage('wms.print.printJobSent'));
   } catch (error) {
     console.error('打印失败:', error);
-    proxy.$modal.msgError('打印失败: ' + (error as Error).message);
+    proxy.$modal.msgError(translateMessage('wms.auto.printFailed_46f652') + (error as Error).message);
     printLoading.value = false;
   }
 };
@@ -642,12 +642,12 @@ const getShopOrderList = async () => {
     queryParams.value.shopOrder = shopOrder;
     const res = await listShopOrder(queryParams.value);
     if (res.total == 0) {
-      proxy.$modal.msgError('工单号' + queryParams.value.shopOrder + '资料不存在');
+      proxy.$modal.msgError(translateMessage('common.fields.workOrderNumber') + queryParams.value.shopOrder + translateMessage('wms.auto.dataDoesNotExist_f7fdb7'));
       clearPrintInfo();
       return;
     }
     if (res.total > 1) {
-      proxy.$modal.msgError('工单号' + queryParams.value.shopOrder + '存在多笔资料');
+      proxy.$modal.msgError(translateMessage('common.fields.workOrderNumber') + queryParams.value.shopOrder + translateMessage('wms.auto.multipleRecordsExist_5f0d86'));
       clearPrintInfo();
       return;
     }
@@ -665,7 +665,7 @@ const getShopOrderList = async () => {
 
     await getShopOrderSfcList();
   } catch (error) {
-    proxy.$modal.msgError('查询工单数据失败: ' + (error as Error).message);
+    proxy.$modal.msgError(translateMessage('wms.auto.failedToQueryWork_5b940e') + (error as Error).message);
   }
 };
 

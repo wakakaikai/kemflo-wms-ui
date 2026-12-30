@@ -5,16 +5,16 @@
         <div v-show="showSearch" class="mb-[10px]">
           <el-card shadow="hover">
             <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-              <el-form-item :label="$t('fields.roleName')" prop="roleName">
-                <el-input v-model="queryParams.roleName" :placeholder="$t('common.enter', { field: $t('fields.roleName') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.roleName')" prop="roleName">
+                <el-input v-model="queryParams.roleName" :placeholder="$t('common.message.enter', { field: $t('common.fields.roleName') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
-              <el-form-item :label="$t('fields.permissionString')" prop="roleKey">
-                <el-input v-model="queryParams.roleKey" :placeholder="$t('common.enter', { field: $t('fields.permissionString') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.permissionString')" prop="roleKey">
+                <el-input v-model="queryParams.roleKey" :placeholder="$t('common.message.enter', { field: $t('common.fields.permissionString') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
 
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
               </el-form-item>
             </el-form>
           </el-card>
@@ -42,16 +42,16 @@
           @checkbox-change="handleCheckboxChange"
         >
           <vxe-column type="checkbox" width="50" align="center" />
-          <vxe-column v-if="false" key="roleId" :label="$t('pages.roleId')" />
-          <vxe-column field="roleName" :title="$t('fields.roleName')" />
-          <vxe-column field="roleKey" :title="$t('fields.permissionString')" />
-          <vxe-column field="roleSort" :title="$t('fields.displayOrder')" width="100" />
-          <vxe-column :title="$t('common.status')" align="center" width="100">
+          <vxe-column v-if="false" key="roleId" :label="$t('common.label.roleId')" />
+          <vxe-column field="roleName" :title="$t('common.fields.roleName')" />
+          <vxe-column field="roleKey" :title="$t('common.fields.permissionString')" />
+          <vxe-column field="roleSort" :title="$t('common.fields.displayOrder')" width="100" />
+          <vxe-column :title="$t('common.label.status')" align="center" width="100">
             <template #default="scope">
               <dict-tag :options="sys_normal_disable" :value="scope.row.status"></dict-tag>
             </template>
           </vxe-column>
-          <vxe-column field="createTime" :title="$t('common.createdAt')" align="center">
+          <vxe-column field="createTime" :title="$t('common.label.createdAt')" align="center">
             <template #default="scope">
               <span>{{ proxy.parseTime(scope.row.createTime) }}</span>
             </template>
@@ -67,14 +67,15 @@
         />
       </el-card>
       <template #footer>
-        <el-button @click="close">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="confirm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="close">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="confirm">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { RoleVO, RoleQuery } from '@/api/system/role/types';
 import { VxeTableInstance } from 'vxe-table';
 import useDialog from '@/hooks/useDialog';
@@ -103,7 +104,7 @@ const dateRange = ref<[DateModelType, DateModelType]>(['', '']);
 const selectRoleList = ref<RoleVO[]>([]);
 
 const roleDialog = useDialog({
-  title: '角色选择'
+  title: translateMessage('common.auto.characterSelection_bf183a')
 });
 
 const queryFormRef = ref<ElFormInstance>();

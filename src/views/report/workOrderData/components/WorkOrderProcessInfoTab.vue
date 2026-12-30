@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="入库标识卡号" prop="workOrderSn">
-              <el-input v-model="queryParams.workOrderSn" placeholder="请输入入库标识卡号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('report.auto.inboundIdentificationCardNumber_fd61e7')" prop="workOrderSn">
+              <el-input v-model="queryParams.workOrderSn" :placeholder="$t('report.auto.pleaseEnterTheWarehouse_8c4508')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,7 +23,7 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -31,7 +31,7 @@
 
       <el-table v-loading="loading" :data="workOrderProcessList" @selection-change="handleSelectionChange" :height="tableHeight" border stripe fixed-header>
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('common.status')" align="left" min-width="200" fixed="left">
+        <el-table-column :label="$t('common.label.status')" align="left" min-width="200" fixed="left">
           <template #default="scope">
             <div class="status-with-detail">
               <div class="status-indicator-inline">
@@ -49,101 +49,101 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" fixed="left" />
-        <el-table-column :label="$t('fields.operation')" align="center" prop="process" fixed="left" />
-        <el-table-column :label="$t('fields.operationDescription')" align="center" prop="processShortDesc" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('fields.productItemNumber')" align="center" prop="item" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.productDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
-        <el-table-column :label="$t('pageLabels.customerOrder')" align="center" prop="salesOrderNo" />
-        <el-table-column label="订单项次" align="center" prop="salesOrderItem" />
-        <el-table-column label="客户交期" align="center" prop="soDeliveryDate" width="180">
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" fixed="left" />
+        <el-table-column :label="$t('common.fields.operation')" align="center" prop="process" fixed="left" />
+        <el-table-column :label="$t('common.fields.operationDescription')" align="center" prop="processShortDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.fields.productItemNumber')" align="center" prop="item" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.productDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.customerOrder')" align="center" prop="salesOrderNo" />
+        <el-table-column :label="$t('common.label.orderLine')" align="center" prop="salesOrderItem" />
+        <el-table-column :label="$t('report.auto.customerDeliveryDate_723b67')" align="center" prop="soDeliveryDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.soDeliveryDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.orderQuantity')" align="center" prop="plannedQty">
+        <el-table-column :label="$t('common.label.orderQuantity')" align="center" prop="plannedQty">
           <template #default="scope">
             <span>
               {{ scope.row.plannedQty ? parseFloat(scope.row.plannedQty) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="报工数量" align="center" prop="mesReportQty">
+        <el-table-column :label="$t('report.workOrderData.reportedQuantityAlt')" align="center" prop="mesReportQty">
           <template #default="scope">
             <span>
               {{ scope.row.mesReportQty ? parseFloat(scope.row.mesReportQty) : '--' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="WMS入库数量" align="center" prop="wmsDeliveredQty">
+        <el-table-column :label="$t('report.auto.wmsInboundQuantity_d89fe6')" align="center" prop="wmsDeliveredQty">
           <template #default="scope">
             <span>
               {{ scope.row.wmsDeliveredQty ? parseFloat(scope.row.wmsDeliveredQty) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="SAP入库数量" align="center" prop="sapDeliveredQty">
+        <el-table-column :label="$t('report.auto.sapInboundQuantity_2a03c1')" align="center" prop="sapDeliveredQty">
           <template #default="scope">
             <span>
               {{ scope.row.sapDeliveredQty ? parseFloat(scope.row.sapDeliveredQty) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.standardHeadcount')" align="center" prop="standardPersonNumber">
+        <el-table-column :label="$t('common.label.standardHeadcount')" align="center" prop="standardPersonNumber">
           <template #default="scope">
             <span>
               {{ scope.row.standardPersonNumber ? parseFloat(scope.row.standardPersonNumber) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.standardCapacity')" align="center" prop="standardPersonCapacity" />
-        <el-table-column :label="$t('pages.plannedStart')" align="center" prop="plannedStartDate" />
-        <el-table-column :label="$t('pageLabels.plannedFinish')" align="center" prop="plannedEndDate" />
-        <el-table-column label="预计生产时长" align="center" prop="plannedDurationDesc" />
-        <el-table-column label="预计DTD生产时长" align="center" prop="plannedD2DDurationDesc" />
-        <el-table-column :label="$t('pages.actualStart')" align="center" prop="actualStartDate" min-width="100" />
-        <el-table-column :label="$t('pages.actualFinish')" align="center" prop="actualEndDate" min-width="100" >
+        <el-table-column :label="$t('common.fields.standardCapacity')" align="center" prop="standardPersonCapacity" />
+        <el-table-column :label="$t('common.label.plannedStart')" align="center" prop="plannedStartDate" />
+        <el-table-column :label="$t('common.label.plannedFinish')" align="center" prop="plannedEndDate" />
+        <el-table-column :label="$t('report.auto.estimatedProductionTime_58c0a7')" align="center" prop="plannedDurationDesc" />
+        <el-table-column :label="$t('report.auto.estimatedDtdProductionTime_9c6544')" align="center" prop="plannedD2DDurationDesc" />
+        <el-table-column :label="$t('common.label.actualStart')" align="center" prop="actualStartDate" min-width="100" />
+        <el-table-column :label="$t('common.label.actualFinish')" align="center" prop="actualEndDate" min-width="100" >
           <template #default="scope">
             <span>
               {{ scope.row.mesReportQty >= scope.row.plannedQty ? scope.row.actualEndDate : '' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="实际生产时长" align="center" prop="actualDurationDesc" />
-        <el-table-column label="实际DTD生产时长" align="center" prop="actualD2DDurationDesc" />
-        <el-table-column label="下制程工单号" align="center" prop="nextWorkOrderNo" />
-        <el-table-column label="下制程工序" align="center" prop="nextProcessNo" />
-        <el-table-column label="下制程工作中心" align="center" prop="nextWorkCenter" />
-        <el-table-column label="下制程预计开工时间" align="center" prop="nextPlannedStartDate" min-width="100" />
-        <el-table-column label="下制程实际开工时间" align="center" prop="nextActualStartDate" min-width="100" />
-        <el-table-column label="前制程工单号" align="center" prop="previousWorkOrderNo" />
-        <el-table-column label="前制程工序" align="center" prop="previousProcessNo" />
-        <el-table-column label="前制程工作中心" align="center" prop="previousWorkCenter" />
-        <el-table-column label="前制程已报工数量" align="center" prop="previousReportQty">
+        <el-table-column :label="$t('report.auto.actualProductionTime_037fa0')" align="center" prop="actualDurationDesc" />
+        <el-table-column :label="$t('report.auto.actualDtdProductionTime_684a6d')" align="center" prop="actualD2DDurationDesc" />
+        <el-table-column :label="$t('report.auto.nextProcessWorkOrder_0d1ed7')" align="center" prop="nextWorkOrderNo" />
+        <el-table-column :label="$t('report.auto.downstreamProcessOperation_3e4d8d')" align="center" prop="nextProcessNo" />
+        <el-table-column :label="$t('report.auto.downstreamProcessWorkCenter_76eaf6')" align="center" prop="nextWorkCenter" />
+        <el-table-column :label="$t('report.auto.estimatedStartTimeOf_a67537')" align="center" prop="nextPlannedStartDate" min-width="100" />
+        <el-table-column :label="$t('report.auto.actualStartTimeOf_da7fe4')" align="center" prop="nextActualStartDate" min-width="100" />
+        <el-table-column :label="$t('report.auto.preProcessWorkOrder_ce314f')" align="center" prop="previousWorkOrderNo" />
+        <el-table-column :label="$t('report.auto.preProcessOperation_5c7394')" align="center" prop="previousProcessNo" />
+        <el-table-column :label="$t('report.auto.preProcessWorkCenter_e26a5e')" align="center" prop="previousWorkCenter" />
+        <el-table-column :label="$t('report.auto.reportedQuantityForPre_e70202')" align="center" prop="previousReportQty">
           <template #default="scope">
             <span>
               {{ scope.row.previousReportQty ? parseFloat(scope.row.previousReportQty) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="前制程WMS入库数量" align="center" prop="previousDeliveredQty">
+        <el-table-column :label="$t('report.auto.wmsInboundQuantityFor_23280d')" align="center" prop="previousDeliveredQty">
           <template #default="scope">
             <span>
               {{ scope.row.previousDeliveredQty ? parseFloat(scope.row.previousDeliveredQty) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="前制程SAP入库数量" align="center" prop="previousSapDeliveredQty">
+        <el-table-column :label="$t('report.auto.sapInboundQuantityIn_3c2d50')" align="center" prop="previousSapDeliveredQty">
           <template #default="scope">
             <span>
               {{ scope.row.previousSapDeliveredQty ? parseFloat(scope.row.previousSapDeliveredQty) : '-' }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="前制程预计完工时间" align="center" prop="previousPlannedEndDate" min-width="100" />
-        <el-table-column label="前制程实际完工时间" align="center" prop="previousActualEndDate" min-width="100" />
-        <el-table-column label="前制程入库完成时间" align="center" prop="previousActualDeliveredDate" min-width="100" />
+        <el-table-column :label="$t('report.auto.estimatedCompletionTimeFor_2e91e6')" align="center" prop="previousPlannedEndDate" min-width="100" />
+        <el-table-column :label="$t('report.auto.actualCompletionTimeOf_0bff94')" align="center" prop="previousActualEndDate" min-width="100" />
+        <el-table-column :label="$t('report.auto.preProcessWarehousingCompletion_3bb7a3')" align="center" prop="previousActualDeliveredDate" min-width="100" />
       </el-table>
 
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />

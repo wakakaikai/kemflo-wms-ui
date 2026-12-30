@@ -1,7 +1,5 @@
-import type { ShopOrderReportVO } from '@/api/mes/shopOrderReport/types';
-import type { ShopOrderReportEmployeeVO } from '@/api/mes/shopOrderReportEmployee/types';
-
 export interface WorkCenterEmployeeBindingVO {
+  cancellable?: boolean;
   id: string | number;
   workCenter: string;
   employeeId: string;
@@ -13,17 +11,6 @@ export interface WorkCenterEmployeeBindingVO {
   resrce?: string;
   reportId?: string | number;
   remark?: string;
-}
-
-export interface WorkPanelDataVO {
-  workCenter?: string;
-  reportList: ShopOrderReportVO[];
-  onlineEmployeeList: WorkCenterEmployeeBindingVO[];
-  reportEmployeeList: ShopOrderReportEmployeeVO[];
-  /** 已报工数：mes_erp_integration_message.counted = true 的 qty 累加 */
-  qtyReportedCounted?: number;
-  /** 已报工待上传数：mes_shop_order_report status 非 3 且非 -1 的 qtyReport 累加 */
-  qtyPendingUpload?: number;
 }
 
 export interface WorkPanelRouterStepVO {
@@ -120,11 +107,6 @@ export interface WorkPanelEmployeeOnlineStatusVO {
 export interface WorkPanelProductionShiftBreakVO {
   breakStart?: string;
   breakEnd?: string;
-}
-
-export interface WorkPanelStartTimeLimitVO {
-  minStartDateTime?: string;
-  maxStartDateTime?: string;
 }
 
 export interface WorkPanelProductionShiftVO {

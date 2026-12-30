@@ -3,15 +3,15 @@
     <el-card>
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item :label="$t('fields.costCenter')" prop="costCenter">
-            <HistoryInput v-model="queryParams.costCenter" :config="costCenterCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.costCenter') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.costCenter')" prop="costCenter">
+            <HistoryInput v-model="queryParams.costCenter" :config="costCenterCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.costCenter') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('pages.costCenterName')" prop="costCenterName">
-            <el-input v-model="queryParams.costCenterName" :placeholder="$t('common.enter', { field: $t('pages.costCenterName') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('wms.common.costCenterName')" prop="costCenterName">
+            <el-input v-model="queryParams.costCenterName" :placeholder="$t('common.message.enter', { field: $t('wms.common.costCenterName') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -23,23 +23,24 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.costCenter')" align="left" prop="costCenter" />
-        <el-table-column :label="$t('pages.costCenterName')" align="left" prop="costCenterName" show-overflow-tooltip />
-        <el-table-column :label="$t('common.remark')" align="left" prop="remark" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.costCenter')" align="left" prop="costCenter" />
+        <el-table-column :label="$t('wms.common.costCenterName')" align="left" prop="costCenterName" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.remark')" align="left" prop="remark" show-overflow-tooltip />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="CostCenterDialog" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listCostCenter } from '@/api/wms/costCenter';
 import { CostCenterVO, CostCenterQuery, CostCenterForm } from '@/api/wms/costCenter/types';
 import useDialog from '@/hooks/useDialog';
@@ -75,7 +76,7 @@ const data = reactive<PageData<CostCenterForm, CostCenterQuery>>({
 const { queryParams, form } = toRefs(data);
 const emit = defineEmits(['costCenterSelectCallBack']);
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择成本中心'
+  title: translateMessage('wms.auto.selectCostCenter_850cde')
 });
 
 /** 成本中心搜索历史缓存 */

@@ -9,33 +9,33 @@
                             <el-option v-for="item in siteOption" :key="item.value" :label="item.label" :value="item.value" />
                           </el-select>
                         </el-form-item>-->
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery">
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery">
                 <template #append>
                   <el-button icon="Search" @click="openShopOrderDialog" />
                 </template>
               </el-input>
             </el-form-item>
-            <el-form-item :label="$t('fields.material')" prop="item">
-              <el-input v-model="queryParams.item" placeholder="请选择或输入物料" clearable @keyup.enter="handleQuery">
+            <el-form-item :label="$t('common.fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('report.auto.pleaseSelectOrEnter_c48539')" clearable @keyup.enter="handleQuery">
                 <template #append>
                   <el-button icon="Search" @click="openItemDialog" />
                 </template>
               </el-input>
             </el-form-item>
-            <el-form-item :label="$t('fields.productBarcode')" prop="sfcStr">
-              <el-input v-model="queryParams.sfcStr" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" clearable @keyup.enter="handleQuery">
+            <el-form-item :label="$t('common.fields.productBarcode')" prop="sfcStr">
+              <el-input v-model="queryParams.sfcStr" :placeholder="$t('common.message.enter', { field: $t('common.fields.productBarcode') })" clearable @keyup.enter="handleQuery">
                 <template #append>
                   <el-button icon="Search" @click="getSfcList" />
                 </template>
               </el-input>
             </el-form-item>
-            <el-form-item label="栈板码" prop="palletNo">
-              <el-input v-model="queryParams.palletNo" placeholder="MES 栈板号" clearable style="width: 220px" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('report.auto.palletCode_c924e7')" prop="palletNo">
+              <el-input v-model="queryParams.palletNo" :placeholder="$t('report.auto.mesPalletNumber_f507cf')" clearable style="width: 220px" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.destination')" prop="destWarehouseCode">
+            <el-form-item :label="$t('common.label.destination')" prop="destWarehouseCode">
               <div class="dest-warehouse-field">
-                <el-input v-model="queryParams.destWarehouseCode" class="dest-warehouse-input" :placeholder="$t('warehousePicker.qr')" clearable @keyup.enter="handleQuery" @clear="clearDestWarehouse" @blur="syncDestWarehouseNameFromCode">
+                <el-input v-model="queryParams.destWarehouseCode" class="dest-warehouse-input" :placeholder="$t('wms.warehousePicker.qr')" clearable @keyup.enter="handleQuery" @clear="clearDestWarehouse" @blur="syncDestWarehouseNameFromCode">
                   <template #append>
                     <el-button icon="Search" @click="openDestWarehouseDialog" />
                   </template>
@@ -43,13 +43,13 @@
                 <!--                <span v-if="destWarehouseName" class="dest-warehouse-hint">{{ destWarehouseName }}</span>-->
               </div>
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.scanTime')" prop="dateTimeRange">
-              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
+            <el-form-item :label="$t('common.label.scanTime')" prop="dateTimeRange">
+              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" :start-placeholder="$t('common.fields.startTime')" :end-placeholder="$t('common.fields.endTime')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -60,12 +60,12 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
       </template>
-      <el-empty v-if="mesProductDataList.length == 0" v-loading="loading" :description="$t('pages.noData')" />
+      <el-empty v-if="mesProductDataList.length == 0" v-loading="loading" :description="$t('common.label.noData')" />
       <el-tabs v-else v-model="activeName" :tab-position="'top'" @tab-click="handleTabClick">
         <el-tab-pane v-for="(tableItem, tableIndex) in mesProductDataList" :key="tableIndex" :label="tableItem.tabName" :name="tableItem.tabName">
           <template #label>
@@ -94,25 +94,25 @@
     <!-- 添加产品条码搜索对话框 -->
     <el-dialog v-model="dialog.visible" :title="dialog.title" width="35%" append-to-body>
       <el-form ref="sfcFormRef" :model="form" :inline="true" label-width="auto">
-        <el-form-item label="条码输入框" prop="sfcStr">
-          <el-input v-model="form.sfcStr" type="textarea" :rows="2" clearable placeholder="支持Excel批量粘贴" @paste="pasteContent" @keyup.enter.prevent="handleAddSfc" />
+        <el-form-item :label="$t('report.auto.barcodeInputBox_726cfd')" prop="sfcStr">
+          <el-input v-model="form.sfcStr" type="textarea" :rows="2" clearable :placeholder="$t('report.auto.supportsBatchPastingFrom_c4ee02')" @paste="pasteContent" @keyup.enter.prevent="handleAddSfc" />
         </el-form-item>
         <el-form-item>
-          <el-button icon="Plus" type="primary" @click="addSfc">{{ $t('common.add') }}</el-button>
-          <el-button icon="Refresh" type="danger" @click="resetSfc">{{ $t('common.reset') }}</el-button>
+          <el-button icon="Plus" type="primary" @click="addSfc">{{ $t('common.action.add') }}</el-button>
+          <el-button icon="Refresh" type="danger" @click="resetSfc">{{ $t('common.action.reset') }}</el-button>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm()">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm()">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
       <el-table :data="sfcTableData">
-        <el-table-column :label="$t('fields.barcode')" width="260" align="left" prop="sfc" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.barcode')" width="260" align="left" prop="sfc" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row, scope.$index)"></el-button>
             </el-tooltip>
           </template>
@@ -122,22 +122,22 @@
     <ShopOrderDialog ref="shopOrderDialogRef" :pod-config="podConfig" @shop-order-call-back="shopOrderCallBack" />
     <ItemDialog ref="itemDialogRef" @item-select-call-back="itemSelectCallBack" />
 
-    <el-dialog v-model="destWarehouseDialogVisible" :title="$t('warehousePicker.select')" width="60%" append-to-body destroy-on-close>
-      <el-input v-model="destWarehouseKeyword" :placeholder="$t('warehousePicker.search')" clearable class="mb-3" />
-      <el-table v-loading="destWarehouseLoading" :data="filteredDestWarehouseOptions" border stripe highlight-current-row max-height="420" :empty-text="$t('warehousePicker.empty')" @row-click="selectDestWarehouseRow">
+    <el-dialog v-model="destWarehouseDialogVisible" :title="$t('wms.warehousePicker.select')" width="60%" append-to-body destroy-on-close>
+      <el-input v-model="destWarehouseKeyword" :placeholder="$t('wms.warehousePicker.search')" clearable class="mb-3" />
+      <el-table v-loading="destWarehouseLoading" :data="filteredDestWarehouseOptions" border stripe highlight-current-row max-height="420" :empty-text="$t('wms.warehousePicker.empty')" @row-click="selectDestWarehouseRow">
         <el-table-column width="56" align="center">
           <template #default="scope">
             <el-radio v-model="pendingDestWarehouseCode" :value="String(scope.row.dictValue || '')" @click.stop />
           </template>
         </el-table-column>
-        <el-table-column prop="dictLabel" :label="$t('warehousePicker.name')" min-width="220" show-overflow-tooltip>
+        <el-table-column prop="dictLabel" :label="$t('wms.warehousePicker.name')" min-width="220" show-overflow-tooltip>
           <template #default="{ row }">{{ translateDictLabel(row.dictLabel) }}</template>
         </el-table-column>
-        <el-table-column prop="dictValue" :label="$t('fields.warehouseCode')" min-width="150" show-overflow-tooltip />
+        <el-table-column prop="dictValue" :label="$t('common.fields.warehouseCode')" min-width="150" show-overflow-tooltip />
       </el-table>
       <template #footer>
-        <el-button @click="destWarehouseDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :disabled="!pendingDestWarehouseCode" @click="confirmDestWarehouseSelection">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="destWarehouseDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :disabled="!pendingDestWarehouseCode" @click="confirmDestWarehouseSelection">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -189,16 +189,16 @@ const dialog = reactive<DialogOption>({
 const siteOption = [
   {
     value: 'CN00',
-    label: '环保'
+    label: translateMessage('report.auto.environmentallyFriendly_b34aca')
   },
   {
     value: 'CN10',
-    label: '精密'
+    label: translateMessage('report.auto.precision_8154da')
   }
 ];
 const shortcuts = [
   {
-    text: '今天',
+    text: translateMessage('report.auto.today_17e83c'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -209,7 +209,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('report.auto.yesterday_59c4fc'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -221,7 +221,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近两天',
+    text: translateMessage('report.auto.lastTwoDays_25e5ce'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -232,7 +232,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三天',
+    text: translateMessage('report.auto.lastThreeDays_a21e40'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -243,7 +243,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一周',
+    text: translateMessage('report.auto.nearlyAWeek_23d551'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -254,7 +254,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一月',
+    text: translateMessage('report.auto.nearlyAMonth_468bc9'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -265,7 +265,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近90天',
+    text: translateMessage('report.auto.lastDays_bf9258'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -367,16 +367,16 @@ const validateItemOnlyScanTimeRange = (): boolean => {
   }
   const range = queryParams.value.dateTimeRange;
   if (!range || range.length !== 2 || !range[0] || !range[1]) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.forMaterialOnlyQueriesSelectUpTo90'));
+    proxy?.$modal.msgWarning(translateMessage('report.mesProductData.forMaterialOnlyQueriesSelectUpTo90'));
     return false;
   }
   const days = scanTimeRangeDays(range[0], range[1]);
   if (days < 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.invalidScanPeriod'));
+    proxy?.$modal.msgWarning(translateMessage('report.mesProductData.invalidScanPeriod'));
     return false;
   }
   if (days > ITEM_ONLY_MAX_DAYS) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.materialOnlyQueriesAllowAtMost90Scan'));
+    proxy?.$modal.msgWarning(translateMessage('report.mesProductData.materialOnlyQueriesAllowAtMost90Scan'));
     return false;
   }
   return true;
@@ -411,16 +411,16 @@ const data = reactive<PageData<MesProductDataForm, MesProductDataQuery>>({
             return;
           }
           if (!value || value.length !== 2 || !value[0] || !value[1]) {
-            callback(new Error('仅按物料查询时，请选择扫码时间范围（最多90天）'));
+            callback(new Error(translateMessage('report.mesProductData.forMaterialOnlyQueriesSelectUpTo90')));
             return;
           }
           const days = scanTimeRangeDays(value[0], value[1]);
           if (days < 0) {
-            callback(new Error('扫码时间范围无效'));
+            callback(new Error(translateMessage('report.mesProductData.invalidScanPeriod')));
             return;
           }
           if (days > ITEM_ONLY_MAX_DAYS) {
-            callback(new Error('扫码时间范围不能超过90天'));
+            callback(new Error(translateMessage('report.auto.theScanTimeRange_e36618')));
             return;
           }
           callback();

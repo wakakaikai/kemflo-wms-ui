@@ -7,20 +7,20 @@
             <!--            <el-form-item label="追踪ID" prop="traceId">
               <el-input v-model="queryParams.traceId" placeholder="请输入追踪ID" clearable @keyup.enter="handleQuery" />
             </el-form-item>-->
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.barcode')" prop="sfc">
-              <el-input v-model="queryParams.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.barcode')" prop="sfc">
+              <el-input v-model="queryParams.sfc" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.printType')" prop="type">
-              <el-select v-model="queryParams.type" :placeholder="$t('common.choose', { field: $t('fields.printType') })" clearable>
+            <el-form-item :label="$t('common.fields.printType')" prop="type">
+              <el-select v-model="queryParams.type" :placeholder="$t('common.message.choose', { field: $t('common.fields.printType') })" clearable>
                 <el-option v-for="dict in mes_shop_order_sfc_print_type" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -40,7 +40,7 @@
                       <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderSfcPrintHistory:remove']">删除</el-button>
                     </el-col>-->
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderSfcPrintHistory:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderSfcPrintHistory:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -49,18 +49,18 @@
       <el-table v-loading="loading" :data="shopOrderSfcPrintHistoryList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="追踪ID" align="center" prop="traceId" />-->
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.barcode')" align="center" prop="sfc" />
-        <el-table-column v-if="columns[2].visible" :label="$t('fields.printType')" align="center" prop="type">
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.barcode')" align="center" prop="sfc" />
+        <el-table-column v-if="columns[2].visible" :label="$t('common.fields.printType')" align="center" prop="type">
           <template #default="scope">
             <dict-tag :options="mes_shop_order_sfc_print_type" :value="scope.row.type" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[3].visible" :label="$t('fields.printTime')" align="center" prop="dateTime" />
-        <el-table-column v-if="columns[4].visible" :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column v-if="columns[5].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column v-if="columns[7].visible" :label="$t('common.updatedAt')" align="center" prop="modifyTime" />
+        <el-table-column v-if="columns[3].visible" :label="$t('common.fields.printTime')" align="center" prop="dateTime" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column v-if="columns[5].visible" :label="$t('common.label.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" />
         <!--               <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
                  <template #default="scope">
                    <el-tooltip content="修改" placement="top">
@@ -78,41 +78,41 @@
     <!-- 添加或修改工单条码打印历史对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderSfcPrintHistoryFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="追踪ID" prop="traceId">
-          <el-input v-model="form.traceId" placeholder="请输入追踪ID" />
+        <el-form-item :label="$t('mes.auto.trackingId_0c6051')" prop="traceId">
+          <el-input v-model="form.traceId" :placeholder="$t('mes.auto.pleaseEnterTheTracking_96b5df')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.barcode')" prop="sfc">
-          <el-input v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" />
+        <el-form-item :label="$t('common.fields.barcode')" prop="sfc">
+          <el-input v-model="form.sfc" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.printTime')" prop="dateTime">
-          <el-date-picker clearable v-model="form.dateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.printTime') })"></el-date-picker>
+        <el-form-item :label="$t('common.fields.printTime')" prop="dateTime">
+          <el-date-picker clearable v-model="form.dateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.printTime') })"></el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.createdBy')" prop="creator">
-          <el-input v-model="form.creator" :placeholder="$t('common.enter', { field: $t('fields.createdBy') })" />
+        <el-form-item :label="$t('common.fields.createdBy')" prop="creator">
+          <el-input v-model="form.creator" :placeholder="$t('common.message.enter', { field: $t('common.fields.createdBy') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.updatedBy')" prop="updater">
-          <el-input v-model="form.updater" :placeholder="$t('common.enter', { field: $t('fields.updatedBy') })" />
+        <el-form-item :label="$t('common.fields.updatedBy')" prop="updater">
+          <el-input v-model="form.updater" :placeholder="$t('common.message.enter', { field: $t('common.fields.updatedBy') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.updatedAt')" prop="modifyTime">
-          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('common.updatedAt') })"></el-date-picker>
+        <el-form-item :label="$t('common.label.updatedAt')" prop="modifyTime">
+          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.label.updatedAt') })"></el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.tenantOrganizationId')" prop="tenantOrgId">
-          <el-input v-model="form.tenantOrgId" :placeholder="$t('common.enter', { field: $t('fields.tenantOrganizationId') })" />
+        <el-form-item :label="$t('common.fields.tenantOrganizationId')" prop="tenantOrgId">
+          <el-input v-model="form.tenantOrgId" :placeholder="$t('common.message.enter', { field: $t('common.fields.tenantOrganizationId') })" />
         </el-form-item>
-        <el-form-item label="组织ID" prop="belongOrgId">
-          <el-input v-model="form.belongOrgId" placeholder="请输入组织ID" />
+        <el-form-item :label="$t('mes.auto.organizationId_faab67')" prop="belongOrgId">
+          <el-input v-model="form.belongOrgId" :placeholder="$t('mes.auto.pleaseEnterTheOrganization_af886d')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.deletionFlag')" prop="deleteFlag">
-          <el-input v-model="form.deleteFlag" :placeholder="$t('common.enter', { field: $t('fields.deletionFlag') })" />
+        <el-form-item :label="$t('common.fields.deletionFlag')" prop="deleteFlag">
+          <el-input v-model="form.deleteFlag" :placeholder="$t('common.message.enter', { field: $t('common.fields.deletionFlag') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -191,14 +191,14 @@ const data = reactive<PageData<ShopOrderSfcPrintHistoryForm, ShopOrderSfcPrintHi
 const { queryParams, form, rules } = toRefs(data);
 
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `工单号`, visible: true, children: [] },
-  { key: 1, label: `条码`, visible: true, children: [] },
-  { key: 2, label: `打印类型`, visible: true, children: [] },
-  { key: 3, label: `打印时间`, visible: true, children: [] },
-  { key: 4, label: `创建时间`, visible: false, children: [] },
-  { key: 5, label: `创建者`, visible: false, children: [] },
-  { key: 6, label: `更新时间`, visible: false, children: [] },
-  { key: 7, label: `更新者`, visible: false, children: [] }
+  { key: 0, label: translateMessage('common.fields.workOrderNumber'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.barcode'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.printType'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.printTime'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.label.createdAt'), visible: false, children: [] },
+  { key: 5, label: translateMessage('common.fields.createdBy'), visible: false, children: [] },
+  { key: 6, label: translateMessage('common.label.updatedAt'), visible: false, children: [] },
+  { key: 7, label: translateMessage('common.fields.updatedBy'), visible: false, children: [] }
 ]);
 
 /** 查询工单条码打印历史列表 */
@@ -268,7 +268,7 @@ const submitForm = () => {
       } else {
         await addShopOrderSfcPrintHistory(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -280,7 +280,7 @@ const handleDelete = async (row?: ShopOrderSfcPrintHistoryVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('workOrderBarcodePrintHistory', _ids)).finally(() => (loading.value = false));
   await delShopOrderSfcPrintHistory(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

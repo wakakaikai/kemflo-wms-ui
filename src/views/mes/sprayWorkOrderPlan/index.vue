@@ -4,21 +4,21 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.taskName')" prop="name">
-              <el-input v-model="queryParams.name" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.taskName')" prop="name">
+              <el-input v-model="queryParams.name" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.line')" prop="line">
-              <el-input v-model="queryParams.line" :placeholder="$t('common.enter', { field: $t('pageLabels.line') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('mes.common.line')" prop="line">
+              <el-input v-model="queryParams.line" :placeholder="$t('common.message.enter', { field: $t('mes.common.line') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.shift')" prop="shift">
-              <el-input v-model="queryParams.shift" :placeholder="$t('common.enter', { field: $t('pages.shift') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('mes.common.shift')" prop="shift">
+              <el-input v-model="queryParams.shift" :placeholder="$t('common.message.enter', { field: $t('mes.common.shift') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.plannedDate')" prop="planDate">
-              <el-date-picker clearable v-model="queryParams.planDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('pageLabels.plannedDate') })" />
+            <el-form-item :label="$t('mes.common.plannedDate')" prop="planDate">
+              <el-date-picker clearable v-model="queryParams.planDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('mes.common.plannedDate') })" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,17 +29,17 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sprayWorkOrderPlan:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:sprayWorkOrderPlan:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sprayWorkOrderPlan:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:sprayWorkOrderPlan:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sprayWorkOrderPlan:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sprayWorkOrderPlan:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Upload" @click="openImportDialog" v-hasPermi="['mes:sprayWorkOrderPlan:add']">导入Excel</el-button>
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sprayWorkOrderPlan:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="primary" plain icon="Upload" @click="openImportDialog" v-hasPermi="['mes:sprayWorkOrderPlan:add']">{{ $t('mes.sprayWorkOrderPlan.importExcel') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sprayWorkOrderPlan:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -47,25 +47,25 @@
 
       <el-table v-loading="loading" border :data="sprayWorkOrderPlanList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.taskId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.taskName')" align="center" prop="name">
+        <el-table-column :label="$t('common.fields.taskId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('common.fields.taskName')" align="center" prop="name">
           <template #default="scope">
             <el-link type="primary" :underline="false" @click="openTaskDetail(scope.row)">{{ scope.row.name }}</el-link>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.line')" align="center" prop="line" />
-        <el-table-column :label="$t('pages.shift')" align="center" prop="shift" />
-        <el-table-column :label="$t('pageLabels.plannedDate')" align="center" prop="planDate" width="180">
+        <el-table-column :label="$t('mes.common.line')" align="center" prop="line" />
+        <el-table-column :label="$t('mes.common.shift')" align="center" prop="shift" />
+        <el-table-column :label="$t('mes.common.plannedDate')" align="center" prop="planDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.planDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" fixed="right" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.operations')" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:sprayWorkOrderPlan:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:sprayWorkOrderPlan:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -77,42 +77,42 @@
     <!-- 添加或修改涂装工单计划任务对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="sprayWorkOrderPlanFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.taskName')" prop="name">
-          <el-input v-model="form.name" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" />
+        <el-form-item :label="$t('common.fields.taskName')" prop="name">
+          <el-input v-model="form.name" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskName') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.line')" prop="line">
-          <el-input v-model="form.line" :placeholder="$t('common.enter', { field: $t('pageLabels.line') })" />
+        <el-form-item :label="$t('mes.common.line')" prop="line">
+          <el-input v-model="form.line" :placeholder="$t('common.message.enter', { field: $t('mes.common.line') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.shift')" prop="shift">
-          <el-input v-model="form.shift" :placeholder="$t('common.enter', { field: $t('pages.shift') })" />
+        <el-form-item :label="$t('mes.common.shift')" prop="shift">
+          <el-input v-model="form.shift" :placeholder="$t('common.message.enter', { field: $t('mes.common.shift') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.plannedDate')" prop="planDate">
-          <el-date-picker clearable v-model="form.planDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pageLabels.plannedDate') })"> </el-date-picker>
+        <el-form-item :label="$t('mes.common.plannedDate')" prop="planDate">
+          <el-date-picker clearable v-model="form.planDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('mes.common.plannedDate') })"> </el-date-picker>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
 
     <!-- Excel 导入 -->
-    <el-dialog title="导入涂装工单计划" v-model="importDialog.visible" width="560px" append-to-body destroy-on-close>
-      <el-alert v-if="importDialog.errorMessage" :title="$t('common.failed')" :description="importDialog.errorMessage" type="error" show-icon :closable="false" class="mb-[12px]" />
+    <el-dialog :title="$t('mes.sprayWorkOrderPlan.importCoatingWorkOrderPlan')" v-model="importDialog.visible" width="560px" append-to-body destroy-on-close>
+      <el-alert v-if="importDialog.errorMessage" :title="$t('common.message.failed')" :description="importDialog.errorMessage" type="error" show-icon :closable="false" class="mb-[12px]" />
       <el-upload ref="importUploadRef" drag :auto-upload="false" :limit="1" :show-file-list="true" accept=".xlsx,.xls" :on-change="handleImportFileChange" :on-remove="handleImportFileRemove" :on-exceed="handleImportFileExceed">
         <el-icon class="el-icon--upload">
           <UploadFilled />
         </el-icon>
-        <div class="el-upload__text">点击选择 Excel 文件或拖拽到此处</div>
+        <div class="el-upload__text">{{ $t('mes.sprayWorkOrderPlan.clickToSelectAnExcelFileOrDragItHere') }}</div>
         <template #tip>
-          <div class="el-upload__tip">按原表第一张工作表解析，日期、组别、工单明细不能为空。可删除已选文件后重新选择</div>
+          <div class="el-upload__tip">{{ $t('mes.sprayWorkOrderPlan.theFirstSheetIsUsedDateTeamAndWorkOrderDetailsAreRequiredRemoveTheSelectedFileToChooseAnother') }}</div>
         </template>
       </el-upload>
       <template #footer>
-        <el-button @click="closeImportDialog">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="importDialog.loading" :disabled="!importDialog.file" @click="submitImport">确认导入</el-button>
+        <el-button @click="closeImportDialog">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :loading="importDialog.loading" :disabled="!importDialog.file" @click="submitImport">{{ $t('mes.sprayWorkOrderPlan.confirmImport') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -255,7 +255,7 @@ const submitForm = () => {
       } else {
         await addSprayWorkOrderPlan(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -267,7 +267,7 @@ const handleDelete = async (row?: SprayWorkOrderPlanVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('coatingPlanTask', _ids)).finally(() => (loading.value = false));
   await delSprayWorkOrderPlan(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
@@ -325,16 +325,16 @@ const submitImport = async () => {
   try {
     const res: any = await importSprayWorkOrderPlanExcel(importDialog.file, true);
     if (res?.code !== undefined && Number(res.code) !== 200) {
-      importDialog.errorMessage = formatApiErrorMessage(res?.msg) || translateMessage('common.failed');
+      importDialog.errorMessage = formatApiErrorMessage(res?.msg) || translateMessage('common.message.failed');
       return;
     }
     const data = res?.data || res;
-    proxy?.$modal.msgSuccess(`导入成功：${data?.order_count || 0} 条工单`);
+    proxy?.$modal.msgSuccess(translateMessage('mes.sprayWorkOrderPlan.importedOrders', { count: data?.order_count || 0 }));
     closeImportDialog();
     queryParams.value.pageNum = 1;
     await getList();
   } catch (error: any) {
-    importDialog.errorMessage = formatApiErrorMessage(error?.response?.data?.msg || error?.msg || error?.message) || translateMessage('common.failed');
+    importDialog.errorMessage = formatApiErrorMessage(error?.response?.data?.msg || error?.msg || error?.message) || translateMessage('common.message.failed');
   } finally {
     importDialog.loading = false;
   }

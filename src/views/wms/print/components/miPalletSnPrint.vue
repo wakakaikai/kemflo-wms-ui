@@ -7,25 +7,25 @@
             ><el-icon><Box /></el-icon
           ></span>
           <div>
-            <h3>小米栈板标签打印</h3>
-            <p>输入栈板号或栈板内任一产品SN，查询后生成A4栈板标签</p>
+            <h3>{{ $t('wms.auto.xiaomiPalletLabelPrinting_03f3e1') }}</h3>
+            <p>{{ $t('wms.auto.enterThePalletNumber_aed517') }}</p>
           </div>
         </div>
         <div class="heading-tags">
-          <el-tag effect="plain">整板SN</el-tag>
+          <el-tag effect="plain">{{ $t('wms.auto.fullPalletSn_59d18a') }}</el-tag>
         </div>
       </div>
 
       <el-form :model="query" label-position="top" class="query-form" @submit.prevent>
         <el-row :gutter="16" align="bottom">
           <el-col :xs="24" :sm="9" :md="6" :lg="6" :xl="6">
-            <el-form-item :label="$t('fields.palletNumberAlt')">
-              <el-input v-model="query.palletNo" clearable placeholder="请输入或扫描栈板号" @keyup.enter="search" />
+            <el-form-item :label="$t('common.fields.palletNumberAlt')">
+              <el-input v-model="query.palletNo" clearable :placeholder="$t('wms.auto.pleaseEnterOrScan_c36ad3')" @keyup.enter="search" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="9" :md="6" :lg="6" :xl="6">
-            <el-form-item label="产品SN">
-              <el-input ref="sfcInputRef" v-model="query.sfc" clearable placeholder="可输入栈板内任一产品SN" @keyup.enter="search" />
+            <el-form-item :label="$t('wms.auto.productSn_cada3c')">
+              <el-input ref="sfcInputRef" v-model="query.sfc" clearable :placeholder="$t('wms.auto.anyProductSnWithin_fee066')" @keyup.enter="search" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="24" :md="12" :lg="12" :xl="12">
@@ -34,19 +34,19 @@
                 <el-icon>
                   <Search />
                 </el-icon>
-                {{ $t('fields.search') }}
+                {{ $t('common.fields.search') }}
               </el-button>
               <el-button class="form-action-btn" @click="resetQuery">
                 <el-icon>
                   <RefreshLeft />
                 </el-icon>
-                {{ $t('common.reset') }}
+                {{ $t('common.action.reset') }}
               </el-button>
               <el-button type="success" :disabled="!printData" class="form-action-btn" @click="printLabel">
                 <el-icon>
                   <Printer />
                 </el-icon>
-                网页打印
+                {{ $t('wms.warehousePicker.print') }}
               </el-button>
             </div>
           </el-col>
@@ -69,64 +69,64 @@
                   </div>
                 </td>
                 <th>
-                  <b class="label-cn">{{ $t('fields.purchaseOrderNumberAlt') }}</b>
+                  <b class="label-cn">{{ $t('common.fields.purchaseOrderNumberAlt') }}</b>
                   <span class="label-en">P.O.</span>
                 </th>
                 <td class="value-cell po-value-cell">{{ printData.customerPo || '' }}</td>
                 <th class="sku-label">
-                  <b class="label-cn">产品SKU</b>
+                  <b class="label-cn">{{ $t('wms.auto.productSku_5f7474') }}</b>
                   <span class="label-en">Product SKU</span>
                 </th>
                 <td class="value-cell sku-value-cell">{{ printData.sku || '' }}</td>
               </tr>
               <tr>
                 <th>
-                  <b class="label-cn">产品ID</b>
+                  <b class="label-cn">{{ $t('wms.auto.productId_047b85') }}</b>
                   <span class="label-en">Product ID</span>
                 </th>
                 <td class="barcode-cell">
-                  <img v-if="productIdBarcode" :src="productIdBarcode" alt="" />
+                  <svg v-if="printData.productId" v-barcode="printData.productId" aria-hidden="true"></svg>
                   <strong>{{ printData.productId || '' }}</strong>
                 </td>
                 <th>
-                  <b class="label-cn">{{ $t('fields.productionDate') }}</b>
+                  <b class="label-cn">{{ $t('common.fields.productionDate') }}</b>
                   <span class="label-en">Production Date</span>
                 </th>
                 <td class="barcode-cell">
-                  <img v-if="dateBarcode" :src="dateBarcode" alt="" />
+                  <svg v-if="productDate" v-barcode="productDate" aria-hidden="true"></svg>
                   <strong>{{ productDate }}</strong>
                 </td>
               </tr>
               <tr>
                 <th>
-                  <b class="label-cn">产品名称</b>
+                  <b class="label-cn">{{ $t('wms.auto.productName_abc0ac') }}</b>
                   <span class="label-en">Product Name</span>
                 </th>
                 <td class="product-name" colspan="2">{{ printData.productName || '' }}</td>
                 <th class="packing-label">
-                  <b class="label-cn">装托数量</b>
+                  <b class="label-cn">{{ $t('common.label.palletizedQuantity') }}</b>
                   <span class="label-en">Packing Specifications</span>
                 </th>
-                <td class="value-cell">{{ printData.total }}PCS/托盘</td>
+                <td class="value-cell">{{ printData.total }}{{ $t('wms.auto.pcsPallet_19d1fd') }}</td>
               </tr>
               <tr>
                 <th class="weight-label">
-                  <b class="label-cn">托盘毛重（Kg）</b>
+                  <b class="label-cn">{{ $t('wms.auto.palletGrossWeightKg_d73808') }}</b>
                   <span class="label-en">PLT Gross Weight</span>
                 </th>
                 <td class="value-cell">{{ weightText }}</td>
                 <th>
-                  <b class="label-cn">托盘号</b>
+                  <b class="label-cn">{{ $t('wms.auto.palletNumber_68b61d') }}</b>
                   <span class="label-en">Pallet Number</span>
                 </th>
                 <td class="pallet-barcode-cell" colspan="2">
-                  <img v-if="palletBarcode" :src="palletBarcode" alt="" class="spec-no" />
+                  <svg v-if="printData.palletNo" v-barcode="printData.palletNo" aria-hidden="true"></svg>
                   <div class="pallet-no">{{ printData.palletNo }}</div>
                 </td>
               </tr>
               <tr class="note-row">
                 <td class="note-label pd-style">
-                  <span class="label-cn">{{ $t('common.remark') }}</span>
+                  <span class="label-cn">{{ $t('common.label.remark') }}</span>
                   <span class="label-en">Note</span>
                 </td>
                 <td class="spec-td" colspan="4">
@@ -147,6 +147,7 @@
 
 <script setup name="MiPalletSnPrint" lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue';
+import type { ObjectDirective } from 'vue';
 import { useRoute } from 'vue-router';
 import type { ElInput } from 'element-plus';
 import JsBarcode from 'jsbarcode';
@@ -193,10 +194,10 @@ const LABEL_TABLE_CSS = `
   .mi-pallet-label .sku-label b.label-cn { font-size: 9.5pt; }
   .mi-pallet-label .sku-label span.label-en { font-size: 9pt; }
   .mi-pallet-label .sku-value-cell { font-size: 9.5pt; }
-  .mi-pallet-label .barcode-cell img { display: block; width: 88%; height: 10mm; margin: 0 auto .8mm; object-fit: fill; }
+  .mi-pallet-label .barcode-cell svg { display: block; width: 100%; height: 10mm; margin: 0 auto .8mm; }
   .mi-pallet-label .barcode-cell strong { display: block; font-size: 10pt; line-height: 1; font-weight: 700; }
   .mi-pallet-label .pallet-barcode-cell { text-align: center; vertical-align: middle; }
-  .mi-pallet-label .pallet-barcode-cell .spec-no { display: block; width: 86mm; max-width: 94%; height: 12mm; margin: 0 auto 1mm; object-fit: fill; }
+  .mi-pallet-label .pallet-barcode-cell svg { display: block; width: 100%; height: 12mm; margin: 0 auto 1mm; }
   .mi-pallet-label .pallet-no { font-size: 10pt; text-align: center; width: 100%; margin: 0; font-weight: 700; white-space: nowrap; line-height: 1; }
   .mi-pallet-label .note-label.pd-style { font-weight: 700; vertical-align: middle; }
   .mi-pallet-label .label-table td.spec-td { padding: 8mm 4mm 8mm; text-align: left; vertical-align: top; }
@@ -218,17 +219,28 @@ const MI_PALLET_LABEL_PRINT_STYLE = `
 const LABEL_TABLE_COLS = ['20.5%', '13.1%', '20.5%', '22.0%', '23.9%'] as const;
 const labelTableCols = LABEL_TABLE_COLS;
 
-const createBarcode = (value?: string, height = 50, barWidth = 1.6) => {
-  if (!value) return '';
-  const canvas = document.createElement('canvas');
-  JsBarcode(canvas, value, {
+// 内嵌 SVG 随标签 outerHTML 一起打印，左右各保留 10 个窄条宽度的静区。
+const drawBarcode = (svg: SVGSVGElement, value: string) => {
+  JsBarcode(svg, value, {
     format: 'CODE128',
     displayValue: false,
     margin: 0,
-    width: barWidth,
-    height
+    marginLeft: 10,
+    marginRight: 10,
+    width: 1,
+    height: 50
   });
-  return canvas.toDataURL('image/png');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('shape-rendering', 'crispEdges');
+};
+
+const vBarcode: ObjectDirective<SVGSVGElement, string> = {
+  mounted(svg, { value }) {
+    drawBarcode(svg, value);
+  },
+  updated(svg, { value, oldValue }) {
+    if (value !== oldValue) drawBarcode(svg, value);
+  }
 };
 
 const formatProductDate = (value?: string) => (value ? value.slice(0, 10).replaceAll('-', '') : '');
@@ -257,9 +269,6 @@ const sfcInputRef = ref<InstanceType<typeof ElInput>>();
 
 const productDate = computed(() => formatProductDate(printData.value?.productTime));
 const weightText = computed(() => formatWeight(printData.value?.palletGrossWeight));
-const productIdBarcode = computed(() => createBarcode(printData.value?.productId, 28, 1.3));
-const dateBarcode = computed(() => createBarcode(productDate.value, 28, 1.3));
-const palletBarcode = computed(() => createBarcode(printData.value?.palletNo, 44, 2.1));
 
 const getErrorMessage = (error: any) => error?.msg || error?.response?.data?.msg || '小米栈板标签数据查询失败';
 

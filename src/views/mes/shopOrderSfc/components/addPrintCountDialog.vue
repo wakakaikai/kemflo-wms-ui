@@ -2,28 +2,28 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="500px" append-to-body @opened="handleOpenDialog">
       <el-form ref="printCountFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('pages.basicInformation')">
+        <el-form-item :label="$t('common.label.basicInformation')">
           <el-descriptions :column="2" border>
-            <el-descriptions-item :label="$t('fields.workOrderNumber')">{{ form.shopOrder }}</el-descriptions-item>
-            <el-descriptions-item label="条码个数">{{ props.selectedShopOrderSfcList.length }}</el-descriptions-item>
+            <el-descriptions-item :label="$t('common.fields.workOrderNumber')">{{ form.shopOrder }}</el-descriptions-item>
+            <el-descriptions-item :label="$t('mes.auto.numberOfBarcodes_1e4877')">{{ props.selectedShopOrderSfcList.length }}</el-descriptions-item>
           </el-descriptions>
         </el-form-item>
-        <el-form-item :label="$t('fields.printType')" prop="printType">
-          <el-select v-model="form.printType" filterable :placeholder="$t('common.choose', { field: $t('fields.printType') })" style="width: 100%">
+        <el-form-item :label="$t('common.fields.printType')" prop="printType">
+          <el-select v-model="form.printType" filterable :placeholder="$t('common.message.choose', { field: $t('common.fields.printType') })" style="width: 100%">
             <el-option v-for="item in printTypeList" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.additionalCount')" prop="reprintQuantity">
-          <el-input-number v-model="form.reprintQuantity" :min="1" :max="999" placeholder="请输入要增加的打印次数" style="width: 100%" />
+        <el-form-item :label="$t('common.fields.additionalCount')" prop="reprintQuantity">
+          <el-input-number v-model="form.reprintQuantity" :min="1" :max="999" :placeholder="$t('mes.auto.pleaseEnterTheNumber_40d5c7')" style="width: 100%" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.notes') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.message.enter', { field: $t('common.fields.notes') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-          <el-button type="primary" @click="submitForm" :loading="buttonLoading">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+          <el-button type="primary" @click="submitForm" :loading="buttonLoading">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -48,12 +48,12 @@ const props = defineProps({
 });
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '打印授权'
+  title: translateMessage('mes.auto.printAuthorization_5a0321')
 });
 
 const printTypeList = ref<any[]>([
-  { value: 1, label: '普通标签' },
-  { value: 2, label: '即扫即打标签' }
+  { value: 1, label: translateMessage('mes.auto.standardLabel_c15d13') },
+  { value: 2, label: translateMessage('mes.auto.scanAndPrintLabels_38ab1a') }
 ]);
 
 const emit = defineEmits(['confirm']);
@@ -123,7 +123,7 @@ const submitForm = async () => {
       buttonLoading.value = true;
       await addPrintCount(form.value).finally(() => (buttonLoading.value = false));
       emit('confirm', { ...form });
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       closeDialog();
     }
   });

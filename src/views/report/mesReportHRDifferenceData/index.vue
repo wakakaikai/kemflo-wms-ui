@@ -4,11 +4,11 @@
       <el-card ref="reportCardRef" class="attendance-report-card" :class="{ 'is-fullscreen': isFullscreen }" shadow="never">
         <template #header>
           <div class="flex items-center justify-between">
-            <span>{{ $t('pages.attendanceVsReportedHours') }}</span>
+            <span>{{ $t('report.mesReportHRDifferenceData.attendanceVsReportedHours') }}</span>
             <div class="flex items-center gap-2">
-              <el-tag type="info">平日=排班-请假+平日加班；假日/节日=假日/节日加班-请假</el-tag>
+              <el-tag type="info">{{ $t('report.mesReportHRDifferenceData.weekdaysScheduledHoursLeaveOvertimeHolidaysHolidayOvertimeLeave') }}</el-tag>
               <el-button :icon="isFullscreen ? 'Close' : 'FullScreen'" text @click="toggleFullscreen">
-                {{ isFullscreen ? '退出全屏' : '全屏' }}
+                {{ isFullscreen ? $t('report.auto.exitFullScreen_a170c5') : $t('layout.navbar.full') }}
               </el-button>
             </div>
           </div>
@@ -16,10 +16,10 @@
 
         <!-- 查询区域：支持跨日时间范围和批量工号。 -->
         <el-form ref="queryFormRef" :model="queryParams" :rules="rules" :inline="true" label-width="auto">
-          <el-form-item label="考勤日期" prop="dateRange">
-            <el-date-picker v-model="queryParams.dateRange" type="daterange" value-format="YYYY-MM-DD" :range-separator="$t('pages.to')" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :shortcuts="shortcuts" :append-to="popperAppendTo" clearable />
+          <el-form-item :label="$t('report.mesReportHRDifferenceData.attendanceDate')" prop="dateRange">
+            <el-date-picker v-model="queryParams.dateRange" type="daterange" value-format="YYYY-MM-DD" :range-separator="$t('common.label.to')" :start-placeholder="$t('common.label.startDate')" :end-placeholder="$t('common.label.endDate')" :shortcuts="shortcuts" :append-to="popperAppendTo" clearable />
           </el-form-item>
-          <el-form-item :label="$t('fields.costCenter')" prop="costCenterCodes">
+          <el-form-item :label="$t('common.fields.costCenter')" prop="costCenterCodes">
             <el-select
               v-model="queryParams.costCenterCodes"
               multiple
@@ -29,7 +29,7 @@
               collapse-tags-tooltip
               :max-collapse-tags="1"
               :loading="costCenterLoading"
-              :placeholder="$t('common.choose', { field: $t('fields.costCenter') })"
+              :placeholder="$t('common.message.choose', { field: $t('common.fields.costCenter') })"
               style="width: 280px"
             >
               <el-option
@@ -40,24 +40,24 @@
               />
             </el-select>
           </el-form-item>
-          <el-form-item :label="$t('fields.employeeNumber')" prop="employeeIdStr">
-            <el-input v-model="queryParams.employeeIdStr" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" clearable style="width: 220px" @keyup.enter="handleQuery">
+          <el-form-item :label="$t('common.fields.employeeNumber')" prop="employeeIdStr">
+            <el-input v-model="queryParams.employeeIdStr" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeNumber') })" clearable style="width: 220px" @keyup.enter="handleQuery">
               <template #append>
-                <el-button icon="CopyDocument" :title="$t('pageLabels.enterMultipleEmployeeIds')" @click="batchInputVisible = true" />
+                <el-button icon="CopyDocument" :title="$t('report.common.enterMultipleEmployeeIds')" @click="batchInputVisible = true" />
               </template>
             </el-input>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading || chartLoading" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
-            <el-button icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button type="primary" icon="Search" :loading="loading || chartLoading" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
+            <el-button icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-form-item>
         </el-form>
 
         <!-- 报表内容分为HR图表分析和逐条差异明细，移除原表格上方的本页统计卡片。 -->
         <!-- Tab切换统一放在内容顶部；全屏时通过样式固定，滚动图表不会隐藏。 -->
         <el-tabs v-model="activeTab" tab-position="top">
-          <el-tab-pane label="图表分析" name="charts">
+          <el-tab-pane :label="$t('report.common.chartAnalysis')" name="charts">
             <attendance-difference-charts
               ref="chartsRef"
               v-loading="chartLoading"
@@ -76,78 +76,78 @@
               :fill-height="isFullscreen"
             />
           </el-tab-pane>
-          <el-tab-pane label="稽核异常明细" name="detail">
+          <el-tab-pane :label="$t('report.mesReportHRDifferenceData.auditExceptions')" name="detail">
             <!-- 明细区域：展示员工组织信息及考勤、报工各项小时数。 -->
             <div class="detail-pane">
               <div class="audit-toolbar">
                 <el-radio-group v-model="auditTypeFilter">
-                  <el-radio-button label="all">{{ $t('fields.all') }}</el-radio-button>
-                  <el-radio-button label="shortage">报工不足</el-radio-button>
-                  <el-radio-button label="excess">报工超出</el-radio-button>
-                  <el-radio-button label="hrWithoutMes">HR有考勤无MES报工</el-radio-button>
-                  <el-radio-button label="noSchedule">MES报工无排班</el-radio-button>
-                  <el-radio-button label="timeRange">上下线时段差异</el-radio-button>
+                  <el-radio-button label="all">{{ $t('common.fields.all') }}</el-radio-button>
+                  <el-radio-button label="shortage">{{ $t('report.auto.insufficientLaborReporting_ed334f') }}</el-radio-button>
+                  <el-radio-button label="excess">{{ $t('report.auto.laborReportingExceeded_a55c90') }}</el-radio-button>
+                  <el-radio-button label="hrWithoutMes">{{ $t('report.auto.hrHasAttendanceRecords_fdd543') }}</el-radio-button>
+                  <el-radio-button label="noSchedule">{{ $t('report.auto.mesLaborReportingWithout_b96b13') }}</el-radio-button>
+                  <el-radio-button label="timeRange">{{ $t('report.auto.differenceInClockIn_e64e9c') }}</el-radio-button>
                 </el-radio-group>
                 <div class="audit-toolbar__summary">
-                  <el-select v-model="auditRiskFilter" clearable placeholder="全部风险" style="width: 120px">
-                    <el-option label="高风险" value="high" />
-                    <el-option label="中风险" value="medium" />
-                    <el-option label="低风险" value="low" />
+                  <el-select v-model="auditRiskFilter" clearable :placeholder="$t('report.mesReportHRDifferenceData.allRisks')" style="width: 120px">
+                    <el-option :label="$t('report.mesReportHRDifferenceData.highrisk')" value="high" />
+                    <el-option :label="$t('report.mesReportHRDifferenceData.mediumRisk')" value="medium" />
+                    <el-option :label="$t('report.mesReportHRDifferenceData.lowRisk')" value="low" />
                   </el-select>
-                  <el-tag type="info">当前 {{ total }} / 全部 {{ auditRows.length }} {{ $t('pages.records') }}</el-tag>
+                  <el-tag type="info">{{ $t('report.mesReportHRDifferenceData.current') }} {{ total }} {{ $t('report.mesReportHRDifferenceData.all') }} {{ auditRows.length }} {{ $t('common.label.records') }}</el-tag>
                 </div>
               </div>
               <el-table v-loading="loading" :data="rows" border fit :height="tableHeight" row-key="rowKey">
-                <el-table-column :label="$t('fields.date')" prop="attendanceDate" width="110" fixed />
-                <el-table-column label="星期" prop="weekDay" width="90" />
-                <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="105" fixed />
-                <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" fixed />
-                <el-table-column label="风险" prop="auditRisk" width="85" fixed>
+                <el-table-column :label="$t('common.fields.date')" prop="attendanceDate" width="110" fixed />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.dayOfWeek')" prop="weekDay" width="90" />
+                <el-table-column :label="$t('common.fields.employeeNumber')" prop="employeeId" width="105" fixed />
+                <el-table-column :label="$t('common.fields.fullName')" prop="employeeName" width="100" fixed />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.risk')" prop="auditRisk" width="85" fixed>
                   <template #default="scope"><el-tag :type="auditRiskTagType(scope.row.auditRisk)">{{ auditRiskText(scope.row.auditRisk) }}</el-tag></template>
                 </el-table-column>
-                <el-table-column label="稽核问题" prop="auditIssueText" min-width="220" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.auditFindings')" prop="auditIssueText" min-width="220" show-overflow-tooltip />
                 <!--                <el-table-column label="公司" prop="corporationName" min-width="180" show-overflow-tooltip />-->
-                <el-table-column :label="$t('fields.department')" prop="departmentName" min-width="150" show-overflow-tooltip />
-                <el-table-column label="职位" prop="jobName" min-width="110" show-overflow-tooltip />
-                <el-table-column label="成本中心编码" prop="costCenterCode" width="130" show-overflow-tooltip />
-                <el-table-column label="成本中心描述" prop="costCenterName" min-width="170" show-overflow-tooltip />
-                <el-table-column :label="$t('fields.shift')" prop="rankName" min-width="100" />
-                <el-table-column label="班次开始" prop="workBeginTime" width="100" align="center">
+                <el-table-column :label="$t('common.fields.department')" prop="departmentName" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.position')" prop="jobName" min-width="110" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.costCenterCode')" prop="costCenterCode" width="130" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.costCenterDescription')" prop="costCenterName" min-width="170" show-overflow-tooltip />
+                <el-table-column :label="$t('common.fields.shift')" prop="rankName" min-width="100" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.shiftStart')" prop="workBeginTime" width="100" align="center">
                   <template #default="scope">{{ formatShiftTime(scope.row.workBeginTime) }}</template>
                 </el-table-column>
-                <el-table-column label="班次结束" prop="workEndTime" width="100" align="center">
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.shiftEnd')" prop="workEndTime" width="100" align="center">
                   <template #default="scope">{{ formatShiftTime(scope.row.workEndTime) }}</template>
                 </el-table-column>
-                <el-table-column label="排班(h)" prop="scheduleHours" width="95" align="right" />
-                <el-table-column label="请假(h)" prop="leaveHours" width="95" align="right">
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.scheduledH')" prop="scheduleHours" width="95" align="right" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.leaveH')" prop="leaveHours" width="95" align="right">
                   <template #default="scope">
-                    <el-tooltip :content="scope.row.leaveTypes || '无'" placement="top"
+                    <el-tooltip :content="scope.row.leaveTypes || $t('workflow.common.none')" placement="top"
                       ><span>{{ formatHours(scope.row.leaveHours) }}</span></el-tooltip
                     >
                   </template>
                 </el-table-column>
-                <el-table-column label="加班(h)" prop="overtimeHours" width="95" align="right">
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.overtimeH')" prop="overtimeHours" width="95" align="right">
                   <template #default="scope">
                     <span>{{ formatHours(scope.row.overtimeHours) }}</span>
                   </template>
                 </el-table-column>
-                <el-table-column label="节假日类型编码" prop="overtimeTypeIds" width="125" show-overflow-tooltip />
-                <el-table-column label="节假日类型描述" prop="overtimeTypes" width="130" show-overflow-tooltip />
-                <el-table-column label="HR应计(h)" prop="attendanceHours" width="110" align="right" />
-                <el-table-column label="MES报工(h)" prop="reportHours" width="115" align="right" />
-                <el-table-column label="HR开始" prop="hrBeginTime" width="165" />
-                <el-table-column label="HR结束" prop="hrEndTime" width="165" />
-                <el-table-column label="MES最早上线" prop="mesBeginTime" width="165" />
-                <el-table-column label="MES最晚下线" prop="mesEndTime" width="165" />
-                <el-table-column label="开始差(h)" prop="beginDifferenceHours" width="105" align="right" />
-                <el-table-column label="结束差(h)" prop="endDifferenceHours" width="105" align="right" />
-                <el-table-column label="时段状态" prop="timeRangeStatus" width="165" show-overflow-tooltip />
-                <el-table-column label="差异(h)" prop="differenceHours" width="100" align="right">
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.holidayTypeCode')" prop="overtimeTypeIds" width="125" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.holidayTypeDescription')" prop="overtimeTypes" width="130" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.hrExpectedH')" prop="attendanceHours" width="110" align="right" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.mesReportedH')" prop="reportHours" width="115" align="right" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.hrStart')" prop="hrBeginTime" width="165" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.hrEnd')" prop="hrEndTime" width="165" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.firstMesClockIn')" prop="mesBeginTime" width="165" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.lastMesClockOut')" prop="mesEndTime" width="165" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.startDifferenceH')" prop="beginDifferenceHours" width="105" align="right" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.endDifferenceH')" prop="endDifferenceHours" width="105" align="right" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.timeIntervalStatus')" prop="timeRangeStatus" width="165" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.differenceH')" prop="differenceHours" width="100" align="right">
                   <template #default="scope">
                     <span :class="differenceClass(scope.row.differenceHours)">{{ signed(scope.row.differenceHours) }}</span>
                   </template>
                 </el-table-column>
-                <el-table-column :label="$t('common.status')" prop="differenceStatus" width="100" fixed="right">
+                <el-table-column :label="$t('common.label.status')" prop="differenceStatus" width="100" fixed="right">
                   <template #default="scope">
                     <el-tag :type="statusType(scope.row.differenceStatus)">{{ scope.row.differenceStatus }}</el-tag>
                   </template>
@@ -156,61 +156,61 @@
               <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" />
             </div>
           </el-tab-pane>
-          <el-tab-pane label="工单报工明细" name="reportDetail">
+          <el-tab-pane :label="$t('report.mesReportHRDifferenceData.workOrderReportingDetails')" name="reportDetail">
             <div class="detail-pane">
               <div class="audit-toolbar">
                 <el-radio-group v-model="reportDetailType">
-                  <el-radio-button label="online">员工在线明细</el-radio-button>
-                  <el-radio-button label="abnormal">异常时间明细</el-radio-button>
+                  <el-radio-button label="online">{{ $t('report.auto.employeeOnlineDetails_c2b572') }}</el-radio-button>
+                  <el-radio-button label="abnormal">{{ $t('report.auto.detailsOfAbnormalTime_f82abb') }}</el-radio-button>
                 </el-radio-group>
                 <div v-if="reportDetailType === 'online'" class="audit-toolbar__summary">
                   <el-radio-group v-model="employeeOnlineTypeFilter">
-                    <el-radio-button label="all">{{ $t('fields.all') }}</el-radio-button>
-                    <el-radio-button label="ZhiJian_001">直接</el-radio-button>
-                    <el-radio-button label="ZhiJian_002">间接</el-radio-button>
-                    <el-radio-button label="ZhiJian_003">办公室</el-radio-button>
+                    <el-radio-button label="all">{{ $t('common.fields.all') }}</el-radio-button>
+                    <el-radio-button label="ZhiJian_001">{{ $t('report.auto.direct_74aea8') }}</el-radio-button>
+                    <el-radio-button label="ZhiJian_002">{{ $t('report.auto.indirect_9eb975') }}</el-radio-button>
+                    <el-radio-button label="ZhiJian_003">{{ $t('report.auto.office_728fef') }}</el-radio-button>
                   </el-radio-group>
-                  <el-tag type="info">非直接人数 {{ nonDirectMesReportEmployeeCount }}</el-tag>
-                  <el-tag type="success">非直接 {{ formatHours(nonDirectMesReportHours) }}h</el-tag>
+                  <el-tag type="info">{{ $t('report.mesReportHRDifferenceData.indirectStaffCount') }} {{ nonDirectMesReportEmployeeCount }}</el-tag>
+                  <el-tag type="success">{{ $t('report.mesReportHRDifferenceData.indirect') }} {{ formatHours(nonDirectMesReportHours) }}h</el-tag>
                 </div>
-                <el-tag v-else type="danger">有效异常 {{ formatHours(effectiveShutdownDuration) }}h</el-tag>
+                <el-tag v-else type="danger">{{ $t('report.mesReportHRDifferenceData.effectiveExceptions') }} {{ formatHours(effectiveShutdownDuration) }}h</el-tag>
               </div>
               <el-table v-show="reportDetailType === 'online'" v-loading="chartLoading" :data="employeeOnlinePageRows" border fit :height="tableHeight" row-key="rowKey">
-                <el-table-column :label="$t('fields.date')" prop="reportDate" width="110" fixed />
-                <el-table-column :label="$t('fields.productionReportId')" prop="reportId" width="150" />
-                <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="125" />
-                <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" min-width="150" show-overflow-tooltip />
-                <el-table-column :label="$t('common.remark')" prop="employeeTypeName" width="95" />
-                <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="105" fixed />
-                <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" fixed />
-                <el-table-column :label="$t('fields.department')" prop="departmentName" min-width="150" show-overflow-tooltip />
-                <el-table-column label="员工成本中心编码" prop="costCenterCode" width="145" />
-                <el-table-column label="员工成本中心描述" prop="costCenterName" min-width="180" show-overflow-tooltip />
-                <el-table-column :label="$t('fields.clockInTime')" prop="mesBeginTime" width="165" />
-                <el-table-column :label="$t('fields.clockOutTime')" prop="mesEndTime" width="165" />
-                <el-table-column label="报工工时(h)" prop="reportHours" width="115" align="right">
+                <el-table-column :label="$t('common.fields.date')" prop="reportDate" width="110" fixed />
+                <el-table-column :label="$t('common.fields.productionReportId')" prop="reportId" width="150" />
+                <el-table-column :label="$t('common.fields.workCenter')" prop="workCenter" width="125" />
+                <el-table-column :label="$t('common.fields.workOrderNumber')" prop="shopOrder" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('common.label.remark')" prop="employeeTypeName" width="95" />
+                <el-table-column :label="$t('common.fields.employeeNumber')" prop="employeeId" width="105" fixed />
+                <el-table-column :label="$t('common.fields.fullName')" prop="employeeName" width="100" fixed />
+                <el-table-column :label="$t('common.fields.department')" prop="departmentName" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.employeeCostCenterCode')" prop="costCenterCode" width="145" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.employeeCostCenterDescription')" prop="costCenterName" min-width="180" show-overflow-tooltip />
+                <el-table-column :label="$t('common.fields.clockInTime')" prop="mesBeginTime" width="165" />
+                <el-table-column :label="$t('common.fields.clockOutTime')" prop="mesEndTime" width="165" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.reportedHoursH')" prop="reportHours" width="115" align="right">
                   <template #default="scope">{{ formatHours(scope.row.reportHours) }}</template>
                 </el-table-column>
               </el-table>
               <pagination v-show="reportDetailType === 'online' && filteredEmployeeOnlineRows.length > 0" v-model:page="employeeOnlinePageNum" v-model:limit="employeeOnlinePageSize" :total="filteredEmployeeOnlineRows.length" />
               <el-table v-show="reportDetailType === 'abnormal'" v-loading="chartLoading" :data="abnormalTimePageRows" border fit :height="tableHeight" row-key="rowKey">
-                <el-table-column :label="$t('fields.date')" prop="reportDate" width="110" fixed />
-                <el-table-column :label="$t('fields.productionReportId')" prop="reportId" width="150" />
-                <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="125" />
-                <el-table-column label="工单工作中心" prop="shopOrderWorkCenter" width="130" />
-                <el-table-column label="工单成本中心" prop="shopOrderCostCenter" width="130" />
-                <el-table-column label="工单成本中心描述" prop="shopOrderCostCenterName" min-width="170" show-overflow-tooltip />
-                <el-table-column :label="$t('fields.personInCharge')" prop="shopOrderManager" width="110" />
-                <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" min-width="150" show-overflow-tooltip />
-                <el-table-column label="停机开始" prop="shutdownStartTime" width="165" />
-                <el-table-column label="停机结束" prop="shutdownEndTime" width="165" />
-                <el-table-column :label="$t('pages.downtimeReason')" prop="shutdownReason" min-width="140">
-                  <template #default="scope">{{ scope.row.shutdownReasonName || scope.row.shutdownReason || '未维护原因' }}</template>
+                <el-table-column :label="$t('common.fields.date')" prop="reportDate" width="110" fixed />
+                <el-table-column :label="$t('common.fields.productionReportId')" prop="reportId" width="150" />
+                <el-table-column :label="$t('common.fields.workCenter')" prop="workCenter" width="125" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.orderWorkCenter')" prop="shopOrderWorkCenter" width="130" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.orderCostCenter')" prop="shopOrderCostCenter" width="130" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.orderCostCenterDescription')" prop="shopOrderCostCenterName" min-width="170" show-overflow-tooltip />
+                <el-table-column :label="$t('common.fields.personInCharge')" prop="shopOrderManager" width="110" />
+                <el-table-column :label="$t('common.fields.workOrderNumber')" prop="shopOrder" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('report.common.downtimeStart')" prop="shutdownStartTime" width="165" />
+                <el-table-column :label="$t('report.common.downtimeEnd')" prop="shutdownEndTime" width="165" />
+                <el-table-column :label="$t('common.label.downtimeReason')" prop="shutdownReason" min-width="140">
+                  <template #default="scope">{{ scope.row.shutdownReasonName || scope.row.shutdownReason || $t('report.auto.reasonForLackOf_57a58c') }}</template>
                 </el-table-column>
-                <el-table-column label="停机时长(h)" prop="shutdownHours" width="125" align="right" />
-                <el-table-column label="有效异常(h)" prop="effectiveShutdownHours" width="125" align="right" />
-                <el-table-column label="员工成本中心编码" prop="costCenterCode" width="145" />
-                <el-table-column label="员工成本中心描述" prop="costCenterName" min-width="180" show-overflow-tooltip />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.downtimeH')" prop="shutdownHours" width="125" align="right" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.effectiveExceptionTimeH')" prop="effectiveShutdownHours" width="125" align="right" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.employeeCostCenterCode')" prop="costCenterCode" width="145" />
+                <el-table-column :label="$t('report.mesReportHRDifferenceData.employeeCostCenterDescription')" prop="costCenterName" min-width="180" show-overflow-tooltip />
               </el-table>
               <pagination v-show="reportDetailType === 'abnormal' && abnormalTimeRows.length > 0" v-model:page="abnormalTimePageNum" v-model:limit="abnormalTimePageSize" :total="abnormalTimeRows.length" />
             </div>
@@ -219,7 +219,7 @@
       </el-card>
 
       <!-- 批量工号录入弹窗，支持从Excel或文本中多行粘贴。 -->
-      <BatchInputDialog v-model="batchInputVisible" :title="$t('pageLabels.enterMultipleEmployeeIds')" placeholder="请输入工号，支持多行粘贴" :append-to-body="!isFullscreen" @confirm="handleBatchConfirm" />
+      <BatchInputDialog v-model="batchInputVisible" :title="$t('report.common.enterMultipleEmployeeIds')" :placeholder="$t('report.auto.pleaseEnterTheEmployee_9775e6')" :append-to-body="!isFullscreen" @confirm="handleBatchConfirm" />
     </div>
   </div>
 </template>
@@ -390,13 +390,13 @@ const queryParams = reactive<MesReportHRDifferenceDataQuery & { dateRange: strin
 
 /** 考勤日期必填校验规则；页面首次进入时保持为空且不执行查询。 */
 const rules = {
-  dateRange: [{ required: true, message: validationMessage('validation.selectAttendanceDates'), trigger: 'change' }]
+  dateRange: [{ required: true, message: validationMessage('common.validation.selectAttendanceDates'), trigger: 'change' }]
 };
 
 /** 时间范围快捷选项，与报工成功员工报表保持一致。 */
 const shortcuts = [
   {
-    text: '今天',
+    text: translateMessage('report.auto.today_17e83c'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -406,7 +406,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('report.auto.yesterday_59c4fc'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -418,7 +418,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近两天',
+    text: translateMessage('report.auto.lastTwoDays_25e5ce'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -429,7 +429,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三天',
+    text: translateMessage('report.auto.lastThreeDays_a21e40'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -440,7 +440,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一周',
+    text: translateMessage('report.auto.nearlyAWeek_23d551'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -451,7 +451,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一月',
+    text: translateMessage('report.auto.nearlyAMonth_468bc9'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -462,7 +462,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三月',
+    text: translateMessage('report.auto.lastThreeMonths_19244f'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -522,7 +522,7 @@ const getCostCenters = async () => {
 /** 校验用户是否选择了完整且有效的开始、结束日期。 */
 const validateDate = () => {
   if (queryParams.dateRange?.length === 2 && queryParams.dateRange[1] >= queryParams.dateRange[0]) return true;
-  proxy?.$modal.msgWarning(translateMessage('feedback.selectAValidAttendancePeriod'));
+  proxy?.$modal.msgWarning(translateMessage('report.mesReportHRDifferenceData.selectAValidAttendancePeriod'));
   queryFormRef.value?.validateField('dateRange').catch(() => undefined);
   return false;
 };

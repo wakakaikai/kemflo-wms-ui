@@ -8,11 +8,11 @@
             <el-tag :type="statusTag(detail.issue.issueStatus)" effect="dark" size="small">
               {{ statusLabel(detail.issue.issueStatus) }}
             </el-tag>
-            <el-tag v-if="detail.issue.issueType === 'EMERGENCY'" type="danger" size="small">{{ $t('pages.urgent') }}</el-tag>
+            <el-tag v-if="detail.issue.issueType === 'EMERGENCY'" type="danger" size="small">{{ $t('wms.common.urgent') }}</el-tag>
           </div>
           <div class="summary-meta">
-            <span>工单：{{ detail.issue.workOrderNo }}</span>
-            <span v-if="detail.progress">进度：{{ detail.progress.issuedLines }} / {{ detail.progress.totalLines }} {{ $t('pages.rows') }}</span>
+            <span>{{ $t('common.label.workOrder') }}{{ detail.issue.workOrderNo }}</span>
+            <span v-if="detail.progress">{{ $t('wms.auto.progress_960bcb') }}{{ detail.progress.issuedLines }} / {{ detail.progress.totalLines }} {{ $t('common.label.rows') }}</span>
           </div>
           <el-progress
             v-if="detail.progress && detail.progress.totalLines > 0"
@@ -24,9 +24,9 @@
         </div>
 
         <el-steps :active="currentStep" finish-status="success" align-center class="issue-steps">
-          <el-step title="登记领料人" />
-          <el-step title="确认发料" />
-          <el-step :title="$t('fields.finish')" />
+          <el-step :title="$t('wms.auto.registerMaterialCollector_459c1c')" />
+          <el-step :title="$t('wms.auto.confirmMaterialIssuance_d4a3fa')" />
+          <el-step :title="$t('common.fields.finish')" />
         </el-steps>
 
         <div v-show="currentStep === 0" class="step-panel">
@@ -35,24 +35,23 @@
             type="info"
             :closable="false"
             show-icon
-            title="请先登记领料人，再开始发料作业"
+            :title="$t('wms.auto.pleaseRegisterTheMaterial_c5459c')"
             class="mb-3"
           />
           <el-form :model="receiverForm" label-width="88px" class="receiver-form">
-            <el-form-item :label="$t('pageLabels.materialRecipient')" required>
-              <el-input v-model="receiverForm.receiverName" placeholder="领料人姓名" />
+            <el-form-item :label="$t('wms.common.materialRecipient')" required>
+              <el-input v-model="receiverForm.receiverName" :placeholder="$t('wms.auto.nameOfTheMaterial_308410')" />
             </el-form-item>
-            <el-form-item label="领料部门">
-              <el-input v-model="receiverForm.receiverDept" placeholder="部门（选填）" />
+            <el-form-item :label="$t('wms.auto.materialCollectionDepartment_a1be75')">
+              <el-input v-model="receiverForm.receiverDept" :placeholder="$t('wms.auto.departmentOptional_e8d25d')" />
             </el-form-item>
           </el-form>
         </div>
 
         <div v-show="currentStep === 1" class="step-panel">
           <div class="toolbar">
-            <el-button type="primary" size="small" :disabled="!canOperate" @click="fillAllQty">按需求数量填充</el-button>
-            <el-button type="success" size="small" :disabled="pendingCount === 0 || !canOperate" @click="confirmAllPending">
-              确认全部待发 ({{ pendingCount }})
+            <el-button type="primary" size="small" :disabled="!canOperate" @click="fillAllQty">{{ $t('wms.materialIssue.fillRequiredQuantities') }}</el-button>
+            <el-button type="success" size="small" :disabled="pendingCount === 0 || !canOperate" @click="confirmAllPending"> {{ $t('wms.auto.confirmAllPendingShipments_3f67d4') }}{{ pendingCount }})
             </el-button>
           </div>
           <el-table
@@ -63,13 +62,13 @@
             @selection-change="onSelectionChange"
           >
             <el-table-column type="selection" width="42" :selectable="rowSelectable" />
-            <el-table-column prop="materialCode" :label="$t('fields.material')" min-width="120" show-overflow-tooltip />
-            <el-table-column prop="batchCode" :label="$t('entity.batch')" width="110" />
-            <el-table-column prop="locationCode" :label="$t('fields.location')" width="90" />
-            <el-table-column label="需求" width="90" align="right">
+            <el-table-column prop="materialCode" :label="$t('common.fields.material')" min-width="120" show-overflow-tooltip />
+            <el-table-column prop="batchCode" :label="$t('common.entity.batch')" width="110" />
+            <el-table-column prop="locationCode" :label="$t('common.fields.location')" width="90" />
+            <el-table-column :label="$t('wms.auto.demand_2869f4')" width="90" align="right">
               <template #default="{ row }">{{ formatQty(row.requiredQuantity) }}</template>
             </el-table-column>
-            <el-table-column label="实发" width="120" align="center">
+            <el-table-column :label="$t('wms.auto.actuallyShipped_c5c073')" width="120" align="center">
               <template #default="{ row }">
                 <el-input-number
                   v-if="row.issueStatus === 'PENDING' && canOperate"
@@ -84,10 +83,10 @@
                 <span v-else class="issued-qty">{{ formatQty(row.issuedQuantity) }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('common.status')" width="72" align="center">
+            <el-table-column :label="$t('common.label.status')" width="72" align="center">
               <template #default="{ row }">
                 <el-tag :type="row.issueStatus === 'ISSUED' ? 'success' : 'info'" size="small">
-                  {{ row.issueStatus === 'ISSUED' ? '已发' : '待发' }}
+                  {{ row.issueStatus === 'ISSUED' ? $t('wms.common.issued') : $t('wms.common.pendingIssue') }}
                 </el-tag>
               </template>
             </el-table-column>
@@ -98,48 +97,45 @@
           <el-result
             v-if="detail.issue.issueStatus === 'COMPLETED'"
             icon="success"
-            :title="$t('feedback.materialIssueComplete')"
-            :sub-title="`发料单 ${detail.issue.issueNo} 已结案`"
+            :title="$t('wms.materialIssue.materialIssueComplete')"
+            :sub-title="`${$t('wms.auto.materialIssueSlip_f46e35')} ${detail.issue.issueNo} ${$t('wms.auto.closed_0b37d1')}`"
           />
           <el-result
             v-else-if="canComplete"
             icon="warning"
-            title="确认完成发料"
-            sub-title="所有明细已确认后，点击完成将回写 BOM 并记录库存移动"
+            :title="$t('wms.auto.confirmCompletionOfMaterial_8d7968')"
+            :sub-title="$t('wms.auto.afterAllDetailsHave_eb5ad3')"
           >
             <template #extra>
-              <el-checkbox v-model="allowShortIssue">允许短装完成</el-checkbox>
+              <el-checkbox v-model="allowShortIssue">{{ $t('wms.auto.allowShortShipmentCompletion_e3ff83') }}</el-checkbox>
             </template>
           </el-result>
-          <el-result v-else icon="info" title="请先完成发料明细确认" />
+          <el-result v-else icon="info" :title="$t('wms.auto.pleaseCompleteTheMaterial_61bc0f')" />
         </div>
       </template>
 
-      <el-empty v-else-if="!loading" description="未加载发料单数据" />
+      <el-empty v-else-if="!loading" :description="$t('wms.auto.materialIssueListData_90d315')" />
     </div>
 
     <template #footer>
       <div class="drawer-footer">
-        <el-button @click="handleClose">{{ $t('common.close') }}</el-button>
+        <el-button @click="handleClose">{{ $t('common.action.close') }}</el-button>
         <template v-if="detail && !isTerminal">
-          <el-button v-if="currentStep > 0" @click="currentStep--">{{ $t('pageLabels.previousStep') }}</el-button>
-          <el-button v-if="currentStep === 0" type="primary" :loading="saving" @click="saveAndNext">保存并继续</el-button>
+          <el-button v-if="currentStep > 0" @click="currentStep--">{{ $t('wms.common.previousStep') }}</el-button>
+          <el-button v-if="currentStep === 0" type="primary" :loading="saving" @click="saveAndNext">{{ $t('wms.materialIssue.saveAndContinue') }}</el-button>
           <el-button
             v-else-if="currentStep === 1"
             type="primary"
             :disabled="selectedRows.length === 0"
             :loading="confirming"
             @click="confirmSelected"
-          >
-            确认选中 ({{ selectedRows.length }})
+          > {{ $t('wms.auto.confirmSelection_66fdea') }}{{ selectedRows.length }})
           </el-button>
-          <el-button v-if="currentStep === 1 && allIssued" type="primary" @click="currentStep = 2">{{ $t('fields.next') }}</el-button>
-          <el-button v-if="currentStep === 2 && canComplete" type="warning" :loading="completing" @click="doComplete">
-            完成发料
-          </el-button>
-          <el-button v-if="canCancel" type="danger" plain @click="handleCancel">取消发料单</el-button>
+          <el-button v-if="currentStep === 1 && allIssued" type="primary" @click="currentStep = 2">{{ $t('common.fields.next') }}</el-button>
+          <el-button v-if="currentStep === 2 && canComplete" type="warning" :loading="completing" @click="doComplete"> {{ $t('wms.auto.completeDispatch_d15182') }} </el-button>
+          <el-button v-if="canCancel" type="danger" plain @click="handleCancel">{{ $t('wms.materialIssue.cancelMaterialIssue') }}</el-button>
         </template>
-        <el-button v-if="isCompleted" type="primary" @click="handleSyncSap">同步 SAP</el-button>
+        <el-button v-if="isCompleted" type="primary" @click="handleSyncSap">{{ $t('wms.materialIssue.syncSap') }}</el-button>
       </div>
     </template>
   </el-drawer>
@@ -279,7 +275,7 @@ const loadDetail = async () => {
 
 const saveAndNext = async () => {
   if (!props.issueId || !receiverForm.receiverName?.trim()) {
-    ElMessage.warning(translateMessage('feedback.enterRecipientName'));
+    ElMessage.warning(translateMessage('wms.materialIssue.enterRecipientName'));
     return;
   }
   saving.value = true;
@@ -292,7 +288,7 @@ const saveAndNext = async () => {
     if (detail.value?.issue.issueStatus === 'PENDING') {
       await startMaterialIssue(props.issueId);
     }
-    ElMessage.success(translateMessage('feedback.saved'));
+    ElMessage.success(translateMessage('wms.materialIssue.saved'));
     await loadDetail();
     currentStep.value = 1;
   } finally {
@@ -321,7 +317,7 @@ const confirmSelected = async () => {
   confirming.value = true;
   try {
     await confirmMaterialIssueDetails(props.issueId, buildPayload(selectedRows.value));
-    ElMessage.success(translateMessage('feedback.confirmed'));
+    ElMessage.success(translateMessage('wms.materialIssue.confirmed'));
     await loadDetail();
     emit('success');
     if (pendingCount.value === 0) currentStep.value = 2;
@@ -337,7 +333,7 @@ const confirmAllPending = async () => {
   confirming.value = true;
   try {
     await confirmMaterialIssueDetails(props.issueId, buildPayload(pending));
-    ElMessage.success(translateMessage('feedback.allConfirmed'));
+    ElMessage.success(translateMessage('wms.materialIssue.allConfirmed'));
     await loadDetail();
     emit('success');
     currentStep.value = 2;
@@ -349,14 +345,14 @@ const confirmAllPending = async () => {
 const doComplete = async () => {
   if (!props.issueId) return;
   await ElMessageBox.confirm(
-    allowShortIssue.value ? '确认短装完成发料？' : '确认完成发料？完成后将回写 BOM。',
-    '完成发料',
+    allowShortIssue.value ? translateMessage('wms.auto.confirmShortShipmentAnd_83f6ec') : translateMessage('wms.auto.confirmMaterialIssuanceCompletion_9e557f'),
+    translateMessage('wms.auto.completeDispatch_d15182'),
     { type: 'warning' }
   );
   completing.value = true;
   try {
     await completeMaterialIssue(props.issueId, allowShortIssue.value);
-    ElMessage.success(translateMessage('feedback.materialIssueComplete'));
+    ElMessage.success(translateMessage('wms.materialIssue.materialIssueComplete'));
     await loadDetail();
     emit('success');
   } finally {
@@ -367,12 +363,12 @@ const doComplete = async () => {
 const handleCancel = async () => {
   if (!props.issueId) return;
   try {
-    const { value } = await ElMessageBox.prompt('请输入取消原因', '取消发料单', {
-      confirmButtonText: translateMessage('common.confirm'),
-      cancelButtonText: translateMessage('common.cancel')
+    const { value } = await ElMessageBox.prompt(translateMessage('wms.auto.pleaseEnterTheReason_d878c2'), translateMessage('wms.materialIssue.cancelMaterialIssue'), {
+      confirmButtonText: translateMessage('common.action.confirm'),
+      cancelButtonText: translateMessage('common.action.cancel')
     });
     await cancelMaterialIssue(props.issueId, { reason: value });
-    ElMessage.success(translateMessage('feedback.cancelled'));
+    ElMessage.success(translateMessage('common.message.cancelled'));
     await loadDetail();
     emit('success');
   } catch {
@@ -383,7 +379,7 @@ const handleCancel = async () => {
 const handleSyncSap = async () => {
   if (!props.issueId) return;
   const res = await syncMaterialIssueSap(props.issueId);
-  ElMessage.success(res.data?.message || '已提交 SAP 同步');
+  ElMessage.success(res.data?.message || translateMessage('wms.auto.submittedForSapSynchronization_be8ff7'));
 };
 
 const handleClose = () => {

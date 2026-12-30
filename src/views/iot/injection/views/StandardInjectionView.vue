@@ -4,10 +4,10 @@
       <section class="device-card">
         <div class="device-status">
           <span class="signal" :class="{ on: isOnline(device) }"></span>
-          <span>{{ isOnline(device) ? '在线' : '未刷新' }}</span>
+          <span>{{ isOnline(device) ? $t('common.label.onlineSessions') : $t('iot.auto.notRefreshed_cbfc59') }}</span>
         </div>
         <strong>{{ device?.deviceCode || '--' }}</strong>
-        <p>{{ device?.deviceName || '请选择射出设备' }}</p>
+        <p>{{ device?.deviceName || $t('iot.auto.pleaseSelectInjectionEquipment_fea2eb') }}</p>
       </section>
 
       <section class="mode-tabs">
@@ -17,7 +17,7 @@
       </section>
 
       <section class="category-panel">
-        <div class="panel-title">参数类别</div>
+        <div class="panel-title">{{ $t('iot.auto.parameterCategory_900b07') }}</div>
         <button v-for="item in visibleCategories" :key="item" type="button" :class="{ active: activeCategory === item }" @click="activeCategory = item">
           <span>{{ item }}</span>
           <b>{{ categoryCount(item) }}</b>
@@ -28,20 +28,20 @@
     <section class="content">
       <div class="content-head">
         <div>
-          <span class="breadcrumb">{{ device?.deviceCode || '设备' }} / {{ activeModeLabel }}</span>
-          <h2>{{ activeCategory }}{{ $t('entity.parameter') }}</h2>
+          <span class="breadcrumb">{{ device?.deviceCode || $t('common.fields.device') }} / {{ activeModeLabel }}</span>
+          <h2>{{ activeCategory }}{{ $t('common.entity.parameter') }}</h2>
         </div>
         <div class="summary">
           <div>
-            <span>参数总数</span>
+            <span>{{ $t('iot.auto.totalNumberOfParameters_4fd353') }}</span>
             <strong>{{ modeCardCount }}</strong>
           </div>
           <div>
-            <span>当前类别</span>
+            <span>{{ $t('iot.auto.currentCategory_ef83c8') }}</span>
             <strong>{{ displayCards.length }}</strong>
           </div>
           <div class="warn">
-            <span>异常/报警</span>
+            <span>{{ $t('iot.auto.abnormalAlarm_462f6b') }}</span>
             <strong>{{ warnCount }}</strong>
           </div>
         </div>
@@ -49,13 +49,13 @@
 
       <div v-if="!deviceId" class="empty-state">
         <el-icon><Monitor /></el-icon>
-        <span>请选择射出设备</span>
+        <span>{{ $t('iot.auto.pleaseSelectInjectionEquipment_fea2eb') }}</span>
       </div>
 
       <div v-else-if="displayCards.length" class="metric-grid">
         <article v-for="card in displayCards" :key="card.id" class="metric-card" :class="{ alarm: card.warn, active: card.active && card.kind === 'indicator' }">
           <div class="metric-card__head">
-            <span>{{ card.kind === 'indicator' ? '状态信号' : '采集值' }}</span>
+            <span>{{ card.kind === 'indicator' ? $t('iot.auto.statusSignal_d79978') : $t('iot.auto.collectValue_f219dd') }}</span>
           </div>
 
           <div v-if="card.kind === 'indicator'" class="indicator-value">
@@ -73,7 +73,7 @@
 
       <div v-else class="empty-state">
         <el-icon><WarningFilled /></el-icon>
-        <span>当前类别暂无参数</span>
+        <span>{{ $t('iot.auto.theCurrentCategoryHas_b75263') }}</span>
       </div>
     </section>
   </main>

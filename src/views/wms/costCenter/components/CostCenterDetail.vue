@@ -1,7 +1,7 @@
 <template>
   <div class="cost-center-detail">
     <el-tabs v-model="activeTab" class="cost-center-tabs">
-      <el-tab-pane label="移动类型管理" name="moveType">
+      <el-tab-pane :label="$t('wms.auto.movementTypeManagement_1717c7')" name="moveType">
         <div v-loading="loading">
           <cost-center-move-type v-if="!loading" :cost-center="costCenter" :cost-center-name="costCenterName" />
         </div>

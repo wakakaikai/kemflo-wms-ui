@@ -61,7 +61,7 @@
       <div v-if="runtimeHint" class="runtime-line" :class="runtimeHintClass">{{ runtimeHint }}</div>
     </div>
 
-    <button v-show="!readonly && showTailPlus" type="button" class="tail-plus" title="添加下一节点" @click.stop="handlePlusClick">
+    <button v-show="!readonly && showTailPlus" type="button" class="tail-plus" :title="$t('automation.auto.addNextNode_00438a')" @click.stop="handlePlusClick">
       +
     </button>
     </div>
@@ -69,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, inject, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { getNodeConfig } from '../types';
 import { emit } from '../events';
@@ -247,9 +248,9 @@ const bodyLines = computed<NodeLine[]>(() => {
   const c = cfg.value;
   if (isEnd.value) {
     const format = endOutputFormat.value;
-    const lines: NodeLine[] = [{ label: '输出格式', value: format }];
+    const lines: NodeLine[] = [{ label: translateMessage('automation.auto.outputFormat_b01540'), value: format }];
     if (format === '文本') {
-      lines.push({ label: '文本内容', value: endText.value, empty: endText.value === '尚未输入' });
+      lines.push({ label: translateMessage('automation.auto.textContent_1ed334'), value: endText.value, empty: endText.value === '尚未输入' });
     }
     return lines;
   }
@@ -260,9 +261,9 @@ const bodyLines = computed<NodeLine[]>(() => {
       fieldText = fields.map((item: any) => item.displayName || item.description || item.name || item.field).filter(Boolean).join(', ');
     }
     if (!fieldText) fieldText = '用户问题, 对话历史, 图片';
-    const lines: NodeLine[] = [{ label: '输入字段', value: fieldText }];
+    const lines: NodeLine[] = [{ label: translateMessage('automation.auto.inputField_f4cbd6'), value: fieldText }];
     if (type !== 'MANUAL_TRIGGER') {
-      lines.push({ label: '触发方式', value: startText(type) });
+      lines.push({ label: translateMessage('automation.auto.triggerMode_f67f18'), value: startText(type) });
     }
     return lines;
   }
@@ -274,21 +275,21 @@ const bodyLines = computed<NodeLine[]>(() => {
     const bodyType = bodyTypeText(c);
     const body = toDisplayTemplate(typeof c.body === 'string' ? c.body : '');
     return visibleLines([
-      inputKeys ? { label: '输入变量', value: inputKeys } : null,
+      inputKeys ? { label: translateMessage('automation.designer.inputVariables'), value: inputKeys } : null,
       { label: 'API', value: url ? `[${c.method || 'GET'}] ${url}` : '尚未填写', empty: !url },
-      params ? { label: '请求参数', value: params } : null,
-      headers ? { label: '请求头', value: headers } : null,
-      bodyType ? { label: '请求体类型', value: bodyType } : null,
-      body && bodyType ? { label: '请求体内容', value: truncate(body, 48) } : null,
-      { label: '输出变量', value: outputText(c) },
+      params ? { label: translateMessage('automation.auto.requestParameters_1f9ac5'), value: params } : null,
+      headers ? { label: translateMessage('automation.auto.requestHeader_7cabf2'), value: headers } : null,
+      bodyType ? { label: translateMessage('automation.auto.requestBodyType_c9dc6a'), value: bodyType } : null,
+      body && bodyType ? { label: translateMessage('automation.auto.requestBodyContent_3745d1'), value: truncate(body, 48) } : null,
+      { label: translateMessage('automation.designer.outputVariables'), value: outputText(c) },
     ]);
   }
   if (type === 'JDBC_CALL') {
     return [
-      { label: '输入变量', value: inputMappingText(c.inputMapping) || '-', empty: !inputMappingText(c.inputMapping) },
-      { label: '数据源', value: c.dataSourceName || c.connectionId || '尚未填写', empty: !c.dataSourceName && !c.connectionId },
-      { label: '自定义SQL', value: truncate(c.sql, 48) || '尚未填写', empty: !c.sql },
-      { label: '输出变量', value: c.outputVar || 'sqlResult' },
+      { label: translateMessage('automation.designer.inputVariables'), value: inputMappingText(c.inputMapping) || '-', empty: !inputMappingText(c.inputMapping) },
+      { label: translateMessage('common.label.dataSource'), value: c.dataSourceName || c.connectionId || '尚未填写', empty: !c.dataSourceName && !c.connectionId },
+      { label: translateMessage('automation.auto.customSql_5fe7c1'), value: truncate(c.sql, 48) || '尚未填写', empty: !c.sql },
+      { label: translateMessage('automation.designer.outputVariables'), value: c.outputVar || 'sqlResult' },
     ];
   }
   if (type === 'LOOP') {
@@ -300,37 +301,37 @@ const bodyLines = computed<NodeLine[]>(() => {
         : '无限循环';
     const varCount = Array.isArray(c.loopParams) ? c.loopParams.length : 0;
     return [
-      { label: '输入变量', value: inputMappingText(c.inputMapping) || '-', empty: !inputMappingText(c.inputMapping) },
-      { label: '循环模式', value: loopMode },
-      { label: '循环变量', value: `${varCount} 个`, empty: varCount === 0 },
-      { label: '输出变量', value: c.outputVar || '-' },
+      { label: translateMessage('automation.designer.inputVariables'), value: inputMappingText(c.inputMapping) || '-', empty: !inputMappingText(c.inputMapping) },
+      { label: translateMessage('automation.auto.cycleMode_665ea6'), value: loopMode },
+      { label: translateMessage('automation.auto.loopVariable_55dc63'), value: `${varCount} 个`, empty: varCount === 0 },
+      { label: translateMessage('automation.designer.outputVariables'), value: c.outputVar || '-' },
     ];
   }
   if (type === 'CHAT_VAR_GET') {
     const names = chatVarNames(c.variables);
-    return [{ label: '读取变量', value: names || '尚未配置', empty: !names }];
+    return [{ label: translateMessage('automation.auto.readVariables_f8e533'), value: names || '尚未配置', empty: !names }];
   }
   if (type === 'CHAT_VAR_SET') {
     const names = chatVarNames(c.variables);
-    return [{ label: '赋值变量', value: names || '尚未配置', empty: !names }];
+    return [{ label: translateMessage('automation.auto.assignVariable_5933df'), value: names || '尚未配置', empty: !names }];
   }
   if (type.startsWith('DEVICE_')) {
     return [
-      { label: '设备', value: c.deviceCode || c.productCode || '-' },
-      { label: '点位', value: c.pointCode || keyList(c.pointCodes) || '-' },
-      { label: '输出变量', value: c.outputVar || 'deviceResult' },
+      { label: translateMessage('common.fields.device'), value: c.deviceCode || c.productCode || '-' },
+      { label: translateMessage('iot.common.dataPoints'), value: c.pointCode || keyList(c.pointCodes) || '-' },
+      { label: translateMessage('automation.designer.outputVariables'), value: c.outputVar || 'deviceResult' },
     ];
   }
   if (type.startsWith('AI_')) {
     return [
-      { label: '输入变量', value: c.promptVar || inputMappingText(c.inputMapping) || 'question,doc' },
-      { label: '模型', value: c.modelName || c.modelId || 'OpenAI' },
-      { label: '输出变量', value: c.outputVar || '回复内容' },
+      { label: translateMessage('automation.designer.inputVariables'), value: c.promptVar || inputMappingText(c.inputMapping) || 'question,doc' },
+      { label: translateMessage('automation.auto.model_98fd0c'), value: c.modelName || c.modelId || 'OpenAI' },
+      { label: translateMessage('automation.designer.outputVariables'), value: c.outputVar || '回复内容' },
     ];
   }
   return [
-    { label: '配置', value: c.description || c.alias || nodeConfig.value?.label || type },
-    { label: '输出变量', value: c.outputVar || '-' },
+    { label: translateMessage('automation.auto.configuration_d7d7ce'), value: c.description || c.alias || nodeConfig.value?.label || type },
+    { label: translateMessage('automation.designer.outputVariables'), value: c.outputVar || '-' },
   ];
 });
 

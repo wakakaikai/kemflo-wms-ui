@@ -32,7 +32,7 @@
         type="button"
         class="kv-remove"
         :disabled="rows.length <= minRows"
-        :title="$t('common.delete')"
+        :title="$t('common.action.delete')"
         @click="removeRow(index)"
       >
         <el-icon :size="14"><Delete /></el-icon>
@@ -43,6 +43,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, watch } from 'vue';
 import { Delete } from '@element-plus/icons-vue';
 import type { KeyValueRow } from './keyValueUtils';
@@ -63,11 +64,11 @@ const props = withDefaults(defineProps<{
 }>(), {
   modelValue: () => [{ key: '', value: '' }],
   keyPlaceholder: 'key',
-  valuePlaceholder: '值',
+  valuePlaceholder: translateMessage('common.fields.value'),
   addLabel: '+ header',
   showHeader: false,
-  keyColumnLabel: '名称',
-  valueColumnLabel: '值',
+  keyColumnLabel: translateMessage('common.fields.name'),
+  valueColumnLabel: translateMessage('common.fields.value'),
   enableVariablePicker: false,
   variableOptions: () => [],
   minRows: 1,

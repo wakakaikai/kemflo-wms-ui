@@ -4,21 +4,21 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.storageAreaCode')" prop="areaCode">
-              <el-input v-model="queryParams.areaCode" :placeholder="$t('common.enter', { field: $t('fields.storageAreaCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.storageAreaCode')" prop="areaCode">
+              <el-input v-model="queryParams.areaCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.storageAreaCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.locationName')" prop="locationName">
-              <el-input v-model="queryParams.locationName" :placeholder="$t('common.enter', { field: $t('fields.locationName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.locationName')" prop="locationName">
+              <el-input v-model="queryParams.locationName" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,16 +29,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:storageLocation:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:storageLocation:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:storageLocation:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:storageLocation:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:storageLocation:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:storageLocation:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:storageLocation:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:storageLocation:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -46,25 +46,25 @@
 
       <el-table v-loading="loading" :data="storageLocationList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.warehouseCode')" prop="warehouseCode" />
-        <el-table-column :label="$t('fields.storageAreaCode')" prop="areaCode" />
-        <el-table-column :label="$t('fields.locationCode')" prop="locationCode" />
-        <el-table-column :label="$t('fields.locationName')" prop="locationName" />
-        <el-table-column label="库位位置X" align="center" prop="positionX" />
-        <el-table-column label="库位位置Y" align="center" prop="positionY" />
-        <el-table-column label="库位位置Z" align="center" prop="positionZ" />
-        <el-table-column :label="$t('fields.enabled')" align="center" prop="enableFlag">
+        <el-table-column :label="$t('common.fields.warehouseCode')" prop="warehouseCode" />
+        <el-table-column :label="$t('common.fields.storageAreaCode')" prop="areaCode" />
+        <el-table-column :label="$t('common.fields.locationCode')" prop="locationCode" />
+        <el-table-column :label="$t('common.fields.locationName')" prop="locationName" />
+        <el-table-column :label="$t('wms.common.binPositionX')" align="center" prop="positionX" />
+        <el-table-column :label="$t('wms.common.binPositionY')" align="center" prop="positionY" />
+        <el-table-column :label="$t('wms.common.binPositionZ')" align="center" prop="positionZ" />
+        <el-table-column :label="$t('common.fields.enabled')" align="center" prop="enableFlag">
           <template #default="scope">
             <dict-tag :options="sys_yes_no" :value="scope.row.enableFlag" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:storageLocation:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:storageLocation:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -76,32 +76,32 @@
     <!-- 添加或修改库位对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="storageLocationFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-          <el-input v-model="form.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" />
+        <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+          <el-input v-model="form.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.locationName')" prop="locationName">
-          <el-input v-model="form.locationName" :placeholder="$t('common.enter', { field: $t('fields.locationName') })" />
+        <el-form-item :label="$t('common.fields.locationName')" prop="locationName">
+          <el-input v-model="form.locationName" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationName') })" />
         </el-form-item>
-        <el-form-item label="库位位置X" prop="positionX">
-          <el-input v-model="form.positionX" placeholder="请输入库位位置X" />
+        <el-form-item :label="$t('wms.common.binPositionX')" prop="positionX">
+          <el-input v-model="form.positionX" :placeholder="$t('common.message.enter', { field: $t('wms.common.binPositionX') })" />
         </el-form-item>
-        <el-form-item label="库位位置Y" prop="positionY">
-          <el-input v-model="form.positionY" placeholder="请输入库位位置Y" />
+        <el-form-item :label="$t('wms.common.binPositionY')" prop="positionY">
+          <el-input v-model="form.positionY" :placeholder="$t('common.message.enter', { field: $t('wms.common.binPositionY') })" />
         </el-form-item>
-        <el-form-item label="库位位置Z" prop="positionZ">
-          <el-input v-model="form.positionZ" placeholder="请输入库位位置Z" />
+        <el-form-item :label="$t('wms.common.binPositionZ')" prop="positionZ">
+          <el-input v-model="form.positionZ" :placeholder="$t('common.message.enter', { field: $t('wms.common.binPositionZ') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.enabled')" prop="enableFlagBoolean">
+        <el-form-item :label="$t('common.fields.enabled')" prop="enableFlagBoolean">
           <el-switch v-model="form.enableFlagBoolean" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -243,7 +243,7 @@ const submitForm = () => {
       } else {
         await addStorageLocation(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -255,7 +255,7 @@ const handleDelete = async (row?: StorageLocationVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('storageLocation', _ids)).finally(() => (loading.value = false));
   await delStorageLocation(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

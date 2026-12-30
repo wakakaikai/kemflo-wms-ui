@@ -450,6 +450,8 @@ export interface ShopOrderForm extends BaseEntity {
 }
 
 export interface ShopOrderQuery extends PageQuery {
+  resource?: string;
+  plannedItem?: string;
   /**
    * 数据行索引
    */

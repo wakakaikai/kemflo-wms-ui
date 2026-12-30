@@ -1,9 +1,9 @@
 <template>
   <div class="widget-actions">
-    <el-tooltip :content="$t('fields.copy')" placement="top">
+    <el-tooltip :content="$t('common.fields.copy')" placement="top">
       <el-button circle type="primary" plain icon="CopyDocument" @click.stop="emit('copy')" />
     </el-tooltip>
-    <el-tooltip :content="$t('common.delete')" placement="top">
+    <el-tooltip :content="$t('common.action.delete')" placement="top">
       <el-button circle type="danger" plain icon="Delete" @click.stop="emit('remove')" />
     </el-tooltip>
   </div>

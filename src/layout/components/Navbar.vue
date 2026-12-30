@@ -18,7 +18,7 @@
           clearable
           filterable
           reserve-keyword
-          :placeholder="proxy.$t('navbar.selectTenant')"
+          :placeholder="proxy.$t('layout.navbar.selectTenant')"
           @change="dynamicTenantEvent"
           @clear="dynamicClearEvent"
         >
@@ -27,13 +27,13 @@
         </el-select>
 
         <search-menu ref="searchMenuRef" />
-        <el-tooltip :content="proxy.$t('common.search')" effect="dark" placement="bottom">
+        <el-tooltip :content="proxy.$t('common.action.search')" effect="dark" placement="bottom">
           <div class="right-menu-item hover-effect" @click="openSearchMenu">
             <svg-icon class-name="search-icon" icon-class="search" />
           </div>
         </el-tooltip>
         <!-- 消息 -->
-        <el-tooltip :content="proxy.$t('navbar.message')" effect="dark" placement="bottom">
+        <el-tooltip :content="proxy.$t('layout.navbar.message')" effect="dark" placement="bottom">
           <div style="display:flex;align-items:center">
             <el-popover placement="bottom" trigger="click" transition="el-zoom-in-top" :width="300" :persistent="false">
               <template #reference>
@@ -51,19 +51,19 @@
         <!--          <ruo-yi-git id="ruoyi-git" class="right-menu-item hover-effect" />-->
         <!--        </el-tooltip>-->
 
-        <!--        <el-tooltip :content="proxy.$t('navbar.document')" effect="dark" placement="bottom">-->
+        <!--        <el-tooltip :content="proxy.$t('layout.navbar.document')" effect="dark" placement="bottom">-->
         <!--          <ruo-yi-doc id="ruoyi-doc" class="right-menu-item hover-effect" />-->
         <!--        </el-tooltip>-->
 
-        <el-tooltip :content="proxy.$t('navbar.full')" effect="dark" placement="bottom">
+        <el-tooltip :content="proxy.$t('layout.navbar.full')" effect="dark" placement="bottom">
           <screenfull id="screenfull" class="right-menu-item hover-effect" />
         </el-tooltip>
 
-        <el-tooltip :content="proxy.$t('navbar.layoutSize')" effect="dark" placement="bottom">
+        <el-tooltip :content="proxy.$t('layout.navbar.layoutSize')" effect="dark" placement="bottom">
           <size-select id="size-select" class="right-menu-item hover-effect" />
         </el-tooltip>
       </template>
-      <el-tooltip :content="proxy.$t('navbar.language')" effect="dark" placement="bottom">
+      <el-tooltip :content="proxy.$t('layout.navbar.language')" effect="dark" placement="bottom">
         <lang-select id="lang-select" class="right-menu-item hover-effect" />
       </el-tooltip>
       <div class="avatar-container">
@@ -76,13 +76,13 @@
           <template #dropdown>
             <el-dropdown-menu>
               <router-link v-if="!dynamic" to="/user/profile">
-                <el-dropdown-item>{{ proxy.$t('navbar.personalCenter') }}</el-dropdown-item>
+                <el-dropdown-item>{{ proxy.$t('layout.navbar.personalCenter') }}</el-dropdown-item>
               </router-link>
               <el-dropdown-item v-if="settingsStore.showSettings" command="setLayout">
-                <span>{{ proxy.$t('navbar.layoutSetting') }}</span>
+                <span>{{ proxy.$t('layout.navbar.layoutSetting') }}</span>
               </el-dropdown-item>
               <el-dropdown-item divided command="logout">
-                <span>{{ proxy.$t('navbar.logout') }}</span>
+                <span>{{ proxy.$t('layout.navbar.logout') }}</span>
               </el-dropdown-item>
             </el-dropdown-menu>
           </template>
@@ -172,9 +172,9 @@ const toggleSideBar = () => {
 };
 
 const logout = async () => {
-  await ElMessageBox.confirm(proxy.$t('navbar.logoutConfirm'), proxy.$t('common.prompt'), {
-    confirmButtonText: proxy.$t('common.confirm'),
-    cancelButtonText: proxy.$t('common.cancel'),
+  await ElMessageBox.confirm(proxy.$t('layout.navbar.logoutConfirm'), proxy.$t('common.message.prompt'), {
+    confirmButtonText: proxy.$t('common.action.confirm'),
+    cancelButtonText: proxy.$t('common.action.cancel'),
     type: 'warning'
   } as ElMessageBoxOptions);
   userStore.logout().then(() => {

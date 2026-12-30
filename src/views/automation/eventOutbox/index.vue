@@ -4,23 +4,23 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="事件类型" prop="eventType">
-              <el-input v-model="queryParams.eventType" placeholder="请输入事件类型" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('automation.auto.eventType_5b2d75')" prop="eventType">
+              <el-input v-model="queryParams.eventType" :placeholder="$t('automation.auto.pleaseEnterEventType_1be945')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="业务类型" prop="businessType">
-              <el-input v-model="queryParams.businessType" placeholder="请输入业务类型" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('automation.auto.businessType_2268f2')" prop="businessType">
+              <el-input v-model="queryParams.businessType" :placeholder="$t('automation.auto.pleaseEnterBusinessType_50b4f3')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="queryParams.status" placeholder="消费状态" clearable style="width: 140px">
-                <el-option label="待消费" value="PENDING" />
-                <el-option label="消费中" value="CONSUMING" />
-                <el-option label="已消费" value="CONSUMED" />
-                <el-option :label="$t('pages.failed')" value="FAILED" />
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('automation.auto.consumptionStatus_54168e')" clearable style="width: 140px">
+                <el-option :label="$t('automation.eventOutbox.pendingConsumption')" value="PENDING" />
+                <el-option :label="$t('automation.eventOutbox.consuming')" value="CONSUMING" />
+                <el-option :label="$t('automation.eventOutbox.consumed')" value="CONSUMED" />
+                <el-option :label="$t('common.label.failed')" value="FAILED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -31,7 +31,7 @@
       <template #header>
         <el-row :gutter="10">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Refresh" @click="handleBatchRedeliver">批量重新投递</el-button>
+            <el-button type="primary" plain icon="Refresh" @click="handleBatchRedeliver">{{ $t('automation.eventOutbox.resendSelected') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
@@ -39,38 +39,38 @@
 
       <el-table v-loading="loading" :data="eventOutboxList" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column :label="$t('fields.eventId')" prop="eventId" min-width="160" />
-        <el-table-column label="事件类型" prop="eventType" min-width="140" />
-        <el-table-column label="业务类型" align="center" width="120" prop="businessType" />
-        <el-table-column :label="$t('fields.businessId')" prop="businessId" min-width="140" show-overflow-tooltip />
-        <el-table-column :label="$t('common.status')" align="center" width="100">
+        <el-table-column :label="$t('common.fields.eventId')" prop="eventId" min-width="160" />
+        <el-table-column :label="$t('automation.auto.eventType_5b2d75')" prop="eventType" min-width="140" />
+        <el-table-column :label="$t('automation.auto.businessType_2268f2')" align="center" width="120" prop="businessType" />
+        <el-table-column :label="$t('common.fields.businessId')" prop="businessId" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="outboxStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.retryCount')" align="center" width="80" prop="retryCount" />
-        <el-table-column label="下次重试" align="center" width="170" prop="nextRetryTime">
+        <el-table-column :label="$t('automation.common.retryCount')" align="center" width="80" prop="retryCount" />
+        <el-table-column :label="$t('automation.auto.tryAgainNextTime_9084d1')" align="center" width="170" prop="nextRetryTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.nextRetryTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="消费时间" align="center" width="170" prop="consumeTime">
+        <el-table-column :label="$t('automation.auto.consumptionTime_528726')" align="center" width="170" prop="consumeTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.consumeTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('common.label.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="120">
+        <el-table-column fixed="right" align="center" :label="$t('common.label.operations')" width="120">
           <template #default="scope">
             <el-button
               v-if="scope.row.status === 'FAILED' || scope.row.status === 'PENDING'"
               link type="primary" icon="Refresh"
               @click="handleRedeliver(scope.row)"
-            >重新投递</el-button>
+            >{{ $t('automation.eventOutbox.resend') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -149,23 +149,23 @@ const handleSelectionChange = (selection: AutoEventOutboxVo[]) => {
 
 /** 重新投递 */
 const handleRedeliver = async (row: AutoEventOutboxVo) => {
-  await proxy?.$modal.confirm(translateMessage('feedback.redeliverThisEvent'));
+  await proxy?.$modal.confirm(translateMessage('automation.eventOutbox.redeliverThisEvent'));
   await redeliverEventOutbox(row.id);
-  proxy?.$modal.msgSuccess(translateMessage('feedback.redeliveryTriggered'));
+  proxy?.$modal.msgSuccess(translateMessage('automation.eventOutbox.redeliveryTriggered'));
   await getList();
 };
 
 /** 批量重新投递 */
 const handleBatchRedeliver = async () => {
   if (selectedIds.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectEventsToRedeliver'));
+    proxy?.$modal.msgWarning(translateMessage('automation.eventOutbox.selectEventsToRedeliver'));
     return;
   }
   await proxy?.$modal.confirm('确认重新投递选中的 ' + selectedIds.value.length + ' 个事件?');
   for (const id of selectedIds.value) {
     await redeliverEventOutbox(id);
   }
-  proxy?.$modal.msgSuccess(translateMessage('feedback.batchRedeliverySuccessful'));
+  proxy?.$modal.msgSuccess(translateMessage('automation.eventOutbox.batchReDeliverySuccessful'));
   await getList();
 };
 

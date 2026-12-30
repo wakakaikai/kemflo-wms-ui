@@ -2,30 +2,30 @@
   <div class="form-designer-page">
     <header class="designer-header">
       <div class="header-left">
-        <h1>{{ formMeta.formName || '表单设计器' }}</h1>
+        <h1>{{ formMeta.formName || $t('lowcode.auto.formDesigner_5424a3') }}</h1>
       </div>
       <el-tabs v-model="activeMode" class="designer-mode">
-        <el-tab-pane label="设计表单" name="design" />
-        <el-tab-pane label="表单设置" name="settings" />
+        <el-tab-pane :label="$t('lowcode.form.designForm')" name="design" />
+        <el-tab-pane :label="$t('lowcode.auto.formSettings_4498f2')" name="settings" />
       </el-tabs>
       <div class="header-actions">
-        <el-button link type="primary" icon="Clock">历史</el-button>
-        <el-button link type="primary" icon="MagicStick">AI字段建议</el-button>
-        <el-button link type="primary" icon="Operation" @click="quickLayoutVisible = true">快速布局</el-button>
-        <el-button link type="primary" icon="View" @click="previewVisible = true">{{ $t('pageLabels.preview') }}</el-button>
-        <el-button link type="primary" icon="DocumentChecked" :loading="saving" @click="handleSave">{{ $t('common.save') }}</el-button>
-        <el-button link type="danger" icon="Close" @click="goBack">{{ $t('common.close') }}</el-button>
+        <el-button link type="primary" icon="Clock">{{ $t('lowcode.form.history') }}</el-button>
+        <el-button link type="primary" icon="MagicStick">{{ $t('lowcode.auto.aiFieldSuggestions_b6bd1d') }}</el-button>
+        <el-button link type="primary" icon="Operation" @click="quickLayoutVisible = true">{{ $t('lowcode.common.quickLayout') }}</el-button>
+        <el-button link type="primary" icon="View" @click="previewVisible = true">{{ $t('common.label.preview') }}</el-button>
+        <el-button link type="primary" icon="DocumentChecked" :loading="saving" @click="handleSave">{{ $t('common.action.save') }}</el-button>
+        <el-button link type="danger" icon="Close" @click="goBack">{{ $t('common.action.close') }}</el-button>
       </div>
     </header>
 
     <main class="designer-main">
       <FormDesigner v-show="activeMode === 'design'" ref="designerRef" v-model="schemaJson" />
       <div v-show="activeMode === 'settings'" class="setting-placeholder">
-        <el-empty description="表单设置请在右侧表单属性中配置" />
+        <el-empty :description="$t('lowcode.auto.pleaseConfigureTheForm_8504f3')" />
       </div>
     </main>
 
-    <el-dialog v-model="previewVisible" title="表单预览" width="720px" append-to-body destroy-on-close>
+    <el-dialog v-model="previewVisible" :title="$t('lowcode.auto.formPreview_dbf923')" width="720px" append-to-body destroy-on-close>
       <div :class="['preview-wrap', previewDeviceClass]">
         <FormRenderer :schema="previewSchema" />
       </div>
@@ -65,7 +65,7 @@ const previewDeviceClass = computed(() => {
 
 async function loadForm() {
   if (!formId.value) {
-    ElMessage.error(translateMessage('feedback.missingFormId'));
+    ElMessage.error(translateMessage('lowcode.form.missingFormId'));
     return;
   }
   try {
@@ -74,7 +74,7 @@ async function loadForm() {
     schemaJson.value = res.data.formConfigJson || '';
     designerRef.value?.resetSchema(schemaJson.value);
   } catch {
-    ElMessage.error(translateMessage('feedback.cannotLoadFormCheckPermissionsOrServer'));
+    ElMessage.error(translateMessage('lowcode.form.cannotLoadFormCheckPermissionsOrServer'));
   }
 }
 
@@ -83,7 +83,7 @@ async function handleSave() {
   saving.value = true;
   try {
     await saveFormDesign({ id: formId.value, formConfigJson: schemaJson.value || JSON.stringify(parseSchema()) });
-    ElMessage.success(translateMessage('common.saved'));
+    ElMessage.success(translateMessage('common.message.saved'));
   } finally {
     saving.value = false;
   }
@@ -91,7 +91,7 @@ async function handleSave() {
 
 function handleQuickLayout(spans: number[]) {
   designerRef.value?.applyQuickLayout(spans);
-  ElMessage.success(translateMessage('feedback.quickLayoutApplied'));
+  ElMessage.success(translateMessage('lowcode.form.quickLayoutApplied'));
 }
 
 function goBack() {

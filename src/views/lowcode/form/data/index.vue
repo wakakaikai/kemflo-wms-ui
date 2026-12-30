@@ -4,12 +4,12 @@
       <template #header>
         <div class="card-head">
           <div>
-            <span class="title">{{ formMeta.formName || '表单数据' }}</span>
+            <span class="title">{{ formMeta.formName || $t('lowcode.form.formData') }}</span>
             <el-tag size="small" type="info">{{ formMeta.formCode }}</el-tag>
           </div>
           <div class="actions">
-            <el-button type="primary" plain icon="Plus" @click="openEditor()">新增数据</el-button>
-            <el-button icon="Back" @click="goBack">{{ $t('common.back') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="openEditor()">{{ $t('lowcode.form.newData') }}</el-button>
+            <el-button icon="Back" @click="goBack">{{ $t('common.action.back') }}</el-button>
           </div>
         </div>
       </template>
@@ -19,13 +19,13 @@
         <el-table-column v-for="col in displayColumns" :key="col.field" :label="col.label" :prop="col.field" min-width="120" show-overflow-tooltip>
           <template #default="scope">{{ formatCell(scope.row, col.field) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('common.createdAt')" prop="createTime" width="170" align="center">
+        <el-table-column :label="$t('common.label.createdAt')" prop="createTime" width="170" align="center">
           <template #default="scope">{{ proxy?.parseTime(scope.row.createTime) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" width="160" align="center" fixed="right">
+        <el-table-column :label="$t('common.label.operations')" width="160" align="center" fixed="right">
           <template #default="scope">
-            <el-button link type="primary" icon="Edit" @click="openEditor(scope.row)">{{ $t('fields.edit') }}</el-button>
-            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.delete') }}</el-button>
+            <el-button link type="primary" icon="Edit" @click="openEditor(scope.row)">{{ $t('common.fields.edit') }}</el-button>
+            <el-button link type="danger" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.action.delete') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -35,10 +35,10 @@
 
     <el-dialog v-model="editorVisible" :title="editorTitle" width="760px" append-to-body destroy-on-close>
       <FormRenderer v-if="schema.widgets.length" ref="rendererRef" v-model="editorModel" :schema="schema" />
-      <el-empty v-else description="请先在设计器中添加字段" />
+      <el-empty v-else :description="$t('lowcode.auto.pleaseAddFieldsIn_08244a')" />
       <template #footer>
-        <el-button @click="editorVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="submitting" @click="submitRecord">{{ $t('common.save') }}</el-button>
+        <el-button @click="editorVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :loading="submitting" @click="submitRecord">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -153,7 +153,7 @@ async function submitRecord() {
     } else {
       await addRecord(payload);
     }
-    ElMessage.success(translateMessage('common.saved'));
+    ElMessage.success(translateMessage('common.message.saved'));
     editorVisible.value = false;
     getList();
   } finally {
@@ -162,9 +162,9 @@ async function submitRecord() {
 }
 
 async function handleDelete(row: RecordVO) {
-  await ElMessageBox.confirm(translateMessage('feedback.deleteThisEntry'), translateMessage('common.prompt'), { type: 'warning' });
+  await ElMessageBox.confirm(translateMessage('lowcode.form.deleteThisEntry'), translateMessage('common.message.prompt'), { type: 'warning' });
   await delRecord(row.id!);
-  ElMessage.success(translateMessage('common.deleted'));
+  ElMessage.success(translateMessage('common.message.deleted'));
   getList();
 }
 

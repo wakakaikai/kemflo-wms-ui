@@ -1,33 +1,33 @@
 <template>
   <div class="node-settings-panel chat-var-settings">
     <section class="settings-section">
-      <div class="section-title">{{ isGet ? '读取变量' : '赋值变量' }}</div>
+      <div class="section-title">{{ isGet ? $t('automation.auto.readVariables_f8e533') : $t('automation.auto.assignVariable_5933df') }}</div>
       <p class="section-desc">
-        {{ isGet ? '从 AI 应用变量中读取指定值，供下游节点使用。' : '将值写入 AI 应用变量，供后续轮次或其他流程读取。' }}
+        {{ isGet ? $t('automation.auto.readsTheSpecifiedValue_27797e') : $t('automation.auto.writesValuesToAi_33f9c2') }}
       </p>
 
       <div v-if="isGet" class="var-list">
         <div v-for="(row, index) in getRows" :key="index" class="var-row">
-          <el-input v-model="row.name" :placeholder="$t('pageLabels.variableName')" @change="emitChange" />
+          <el-input v-model="row.name" :placeholder="$t('automation.designer.variableName')" @change="emitChange" />
           <button type="button" class="var-remove" :disabled="getRows.length <= 1" @click="removeGetRow(index)">
             <el-icon :size="14"><Delete /></el-icon>
           </button>
         </div>
-        <button type="button" class="var-add" @click="addGetRow">+ 添加变量</button>
+        <button type="button" class="var-add" @click="addGetRow">{{ $t('automation.designer.addVariable') }}</button>
       </div>
 
       <div v-else class="var-list">
         <div class="set-head">
-          <span>{{ $t('pageLabels.variableName') }}</span>
-          <span>变量值</span>
+          <span>{{ $t('automation.designer.variableName') }}</span>
+          <span>{{ $t('common.label.variableValue') }}</span>
           <span />
         </div>
         <div v-for="(row, index) in setRows" :key="index" class="set-row">
-          <el-input v-model="row.name" :placeholder="$t('pageLabels.variableName')" @change="emitChange" />
+          <el-input v-model="row.name" :placeholder="$t('automation.designer.variableName')" @change="emitChange" />
           <div class="set-value-cell">
             <el-select v-model="row.mode" class="set-mode" @change="emitChange">
-              <el-option label="引用变量" value="ref" />
-              <el-option label="自定义值" value="custom" />
+              <el-option :label="$t('automation.designer.variableReference')" value="ref" />
+              <el-option :label="$t('automation.designer.customValue')" value="custom" />
             </el-select>
             <el-select
               v-if="row.mode === 'ref'"
@@ -35,24 +35,24 @@
               filterable
               allow-create
               clearable
-              placeholder="选择上游 string 变量"
+              :placeholder="$t('automation.auto.selectUpstreamStringVariable_4d3c09')"
               @change="emitChange"
             >
               <el-option v-for="opt in upstreamOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
             </el-select>
-            <el-input v-else v-model="row.customValue" placeholder="固定文本值" @change="emitChange" />
+            <el-input v-else v-model="row.customValue" :placeholder="$t('automation.auto.fixedTextValue_7b2396')" @change="emitChange" />
           </div>
           <button type="button" class="var-remove" :disabled="setRows.length <= 1" @click="removeSetRow(index)">
             <el-icon :size="14"><Delete /></el-icon>
           </button>
         </div>
-        <button type="button" class="var-add" @click="addSetRow">+ 添加变量</button>
+        <button type="button" class="var-add" @click="addSetRow">{{ $t('automation.designer.addVariable') }}</button>
       </div>
     </section>
 
     <section v-if="isGet" class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
-      <p class="section-desc">每个已配置的变量名将自动生成同名 string 输出字段。</p>
+      <div class="section-title">{{ $t('automation.designer.outputVariables') }}</div>
+      <p class="section-desc">{{ $t('automation.auto.eachConfiguredVariableName_9f7588') }}</p>
     </section>
   </div>
 </template>

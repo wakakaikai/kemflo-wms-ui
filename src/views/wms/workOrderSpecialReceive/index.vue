@@ -4,8 +4,8 @@
       <template #header>
         <div class="page-header">
           <div>
-            <h2 class="page-title">{{ $t('pages.specialOrderReceipts') }}</h2>
-            <p class="page-subtitle">按工单类型匹配移动规则，添加入库物料并确认目标库位</p>
+            <h2 class="page-title">{{ $t('wms.workOrderSpecialReceive.specialOrderReceipts') }}</h2>
+            <p class="page-subtitle">{{ $t('wms.auto.matchMovementRulesBy_f0a7ad') }}</p>
           </div>
           <el-tag v-if="workOrder" type="primary" effect="light">{{ currentReceiveRule.moveType }} · {{ currentReceiveRule.moveTypeName }}</el-tag>
         </div>
@@ -25,104 +25,102 @@
               ><el-icon><Tickets /></el-icon
             ></span>
             <div>
-              <div class="workflow-action-title">选择特殊工单</div>
+              <div class="workflow-action-title">{{ $t('wms.auto.selectSpecialWorkOrder_0223ca') }}</div>
               <div class="workflow-action-desc">
-                <template v-if="workOrder">当前工单 {{ workOrder.workOrderNo }}，可继续添加本次入库物料</template>
-                <template v-else>请选择一个特殊工单，系统将自动匹配入库移动规则</template>
+                <template v-if="workOrder">{{ $t('common.label.currentWorkOrder') }} {{ workOrder.workOrderNo }}{{ $t('wms.auto.youCanContinueTo_507b00') }}</template>
+                <template v-else>{{ $t('wms.auto.pleaseSelectASpecial_d570ca') }}</template>
               </div>
             </div>
           </div>
           <el-button type="primary" class="primary-workflow-button" @click="showOrderDialog = true">
             <el-icon><Plus /></el-icon>
-            {{ workOrder ? '更换工单' : '选择工单' }}
+            {{ workOrder ? $t('wms.auto.replaceWorkOrder_df7129') : $t('wms.auto.selectWorkOrder_7a8fe2') }}
           </el-button>
         </div>
 
         <div v-if="workOrder" class="work-order-meta">
           <span class="meta-item"
-            ><span>{{ $t('fields.workOrderNumber') }}</span><strong>{{ workOrder.workOrderNo }}</strong></span
+            ><span>{{ $t('common.fields.workOrderNumber') }}</span><strong>{{ workOrder.workOrderNo }}</strong></span
           >
           <span class="meta-item"
-            ><span>{{ $t('fields.workOrderType') }}</span><strong>{{ workOrder.workOrderType || '-' }}</strong></span
+            ><span>{{ $t('common.fields.workOrderType') }}</span><strong>{{ workOrder.workOrderType || '-' }}</strong></span
           >
           <span class="meta-item"
-            ><span>{{ $t('fields.movementType') }}</span><strong>{{ currentReceiveRule.moveType }} {{ currentReceiveRule.moveTypeName }}</strong></span
+            ><span>{{ $t('common.fields.movementType') }}</span><strong>{{ currentReceiveRule.moveType }} {{ currentReceiveRule.moveTypeName }}</strong></span
           >
           <span class="meta-item"
-            ><span>{{ $t('fields.productItemNumber') }}</span><strong>{{ workOrder.item || '-' }}</strong></span
+            ><span>{{ $t('common.fields.productItemNumber') }}</span><strong>{{ workOrder.item || '-' }}</strong></span
           >
           <span class="meta-item meta-item-wide"
-            ><span>{{ $t('fields.productDescription') }}</span><strong>{{ workOrder.itemDesc || '-' }}</strong></span
+            ><span>{{ $t('common.fields.productDescription') }}</span><strong>{{ workOrder.itemDesc || '-' }}</strong></span
           >
         </div>
 
         <!-- 添加物料行 -->
         <div v-if="workOrder" class="material-entry-panel">
           <div class="material-entry-title">
-            <el-icon><Box /></el-icon><span>添加入库物料</span>
+            <el-icon><Box /></el-icon><span>{{ $t('wms.auto.addInboundMaterials_736cc5') }}</span>
           </div>
           <div class="material-add-row">
             <el-radio-group v-model="materialSource" class="material-source-radio" @change="onMaterialSourceChange">
               <el-radio-button v-for="option in materialSourceOptions" :key="option.value" :value="option.value">{{ option.label }}</el-radio-button>
             </el-radio-group>
-            <el-input v-if="materialSource === 'workOrder'" :model-value="workOrderItemDisplay" readonly :placeholder="$t('feedback.workOrderHasNoProductNumber')" class="material-input" />
-            <el-input v-else-if="materialSource === 'bom'" v-model="selectedBomDisplay" readonly :placeholder="$t('feedback.selectBomMaterial')" class="material-input">
+            <el-input v-if="materialSource === 'workOrder'" :model-value="workOrderItemDisplay" readonly :placeholder="$t('wms.common.workOrderHasNoProductNumber')" class="material-input" />
+            <el-input v-else-if="materialSource === 'bom'" v-model="selectedBomDisplay" readonly :placeholder="$t('wms.common.selectBomMaterial')" class="material-input">
               <template #append>
                 <el-button icon="Search" @click="openBomDialog" />
               </template>
             </el-input>
-            <HistoryInput v-else v-model="manualMaterialCode" :config="materialCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" class="manual-material-input" @keydown.enter.prevent="handleAddMaterial">
+            <HistoryInput v-else v-model="manualMaterialCode" :config="materialCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" class="manual-material-input" @keydown.enter.prevent="handleAddMaterial">
               <template #append>
                 <el-button icon="Search" @click="showItemDialog" />
               </template>
             </HistoryInput>
-            <el-input-number v-model="addQty" :min="0" :precision="3" :step="1" controls-position="right" :placeholder="$t('fields.quantity')" class="quantity-input" />
-            <el-button type="primary" :loading="loadingAdd" :disabled="!canAdd" @click="handleAddMaterial">{{ $t('pageLabels.addToList') }}</el-button>
+            <el-input-number v-model="addQty" :min="0" :precision="3" :step="1" controls-position="right" :placeholder="$t('common.fields.quantity')" class="quantity-input" />
+            <el-button type="primary" :loading="loadingAdd" :disabled="!canAdd" @click="handleAddMaterial">{{ $t('wms.common.addToList') }}</el-button>
           </div>
         </div>
 
         <!-- 入库清单 -->
         <div class="list-toolbar">
           <div class="list-heading">
-            <span class="list-title">入库清单</span>
-            <el-tag type="info" effect="plain">{{ receiveLines.length }} {{ $t('pages.records') }}</el-tag>
+            <span class="list-title">{{ $t('wms.auto.inboundList_e37c72') }}</span>
+            <el-tag type="info" effect="plain">{{ receiveLines.length }} {{ $t('common.label.records') }}</el-tag>
           </div>
           <div class="list-actions">
-            <el-button type="danger" plain :disabled="!receiveLines.length" @click="receiveLines = []">{{ $t('fields.clear') }}</el-button>
+            <el-button type="danger" plain :disabled="!receiveLines.length" @click="receiveLines = []">{{ $t('common.fields.clear') }}</el-button>
             <el-button type="primary" class="submit-button" :loading="submitting" :disabled="!receiveLines.length" @click="handleSubmit">
-              <el-icon><UploadFilled /></el-icon>
-              提交入库
-            </el-button>
+              <el-icon><UploadFilled /></el-icon> {{ $t('wms.auto.submitForWarehousing_648bd9') }} </el-button>
           </div>
         </div>
 
-        <el-table :data="receiveLines" border stripe height="100%" class="receive-table" empty-text="请选择工单后添加入库物料">
-          <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="56" align="center" />
-          <el-table-column prop="moveType" :label="$t('fields.movementType')" width="100" align="center">
+        <el-table :data="receiveLines" border stripe height="100%" class="receive-table" :empty-text="$t('wms.auto.pleaseSelectAWork_d0c4c8')">
+          <el-table-column type="index" :label="$t('common.fields.sequenceNumber')" width="56" align="center" />
+          <el-table-column prop="moveType" :label="$t('common.fields.movementType')" width="100" align="center">
             <template #default="{ row }">
               <el-tag>{{ row.moveType }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="120" />
-          <el-table-column prop="materialName" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
-          <el-table-column prop="unit" :label="$t('fields.unit')" width="70" align="center" />
-          <el-table-column :label="$t('fields.inboundQuantity')" min-width="130">
+          <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="120" />
+          <el-table-column prop="materialName" :label="$t('common.fields.materialDescription')" min-width="150" show-overflow-tooltip />
+          <el-table-column prop="unit" :label="$t('common.fields.unit')" width="70" align="center" />
+          <el-table-column :label="$t('common.fields.inboundQuantity')" min-width="130">
             <template #default="{ row }">
               <el-input-number v-model="row.quantity" :min="0.001" :precision="3" :step="1" controls-position="right" size="small" style="width: 100%" />
             </template>
           </el-table-column>
-          <el-table-column :label="$t('fields.locationCode')" min-width="180">
+          <el-table-column :label="$t('common.fields.locationCode')" min-width="180">
             <template #default="{ row, $index }">
-              <TableHistoryInput v-model="row.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" @keydown.tab.prevent="locationCodeKeyDownTab(row)" @keydown.enter.prevent="locationCodeKeyDownTab(row)">
+              <TableHistoryInput v-model="row.locationCode" :config="locationCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" @keydown.tab.prevent="locationCodeKeyDownTab(row)" @keydown.enter.prevent="locationCodeKeyDownTab(row)">
                 <template #append>
                   <el-button icon="Search" @click="showStorageLocationDialog($index)" />
                 </template>
               </TableHistoryInput>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('common.operations')" width="70" align="center" fixed="right">
+          <el-table-column :label="$t('common.label.operations')" width="70" align="center" fixed="right">
             <template #default="{ $index }">
-              <el-button type="danger" link @click="receiveLines.splice($index, 1)">{{ $t('pages.remove') }}</el-button>
+              <el-button type="danger" link @click="receiveLines.splice($index, 1)">{{ $t('common.label.remove') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -134,8 +132,8 @@
         <ItemDialog ref="itemDialogRef" @item-select-call-back="itemSelectCallBack" />
 
         <!-- BOM料号选择弹窗 -->
-        <el-dialog v-model="bomDialogVisible" :title="`选择BOM物料 - ${workOrder?.workOrderNo || ''}`" width="860px" destroy-on-close append-to-body>
-          <el-input v-model="bomKeyword" placeholder="按物料编码/描述过滤" clearable class="bom-filter" />
+        <el-dialog v-model="bomDialogVisible" :title="`${$t('wms.auto.selectBomItem_c770d4')} ${workOrder?.workOrderNo || ''}`" width="860px" destroy-on-close append-to-body>
+          <el-input v-model="bomKeyword" :placeholder="$t('wms.common.filterByMaterialCodeOrDescription')" clearable class="bom-filter" />
           <el-table v-loading="bomLoading" :data="filteredBomList" border stripe max-height="420" highlight-current-row @current-change="onBomRowChange" @row-dblclick="confirmBomSelect">
             <el-table-column width="55" align="center">
               <template #default="scope">
@@ -144,15 +142,15 @@
                 </el-radio>
               </template>
             </el-table-column>
-            <el-table-column prop="componentMaterial" :label="$t('fields.materialCode')" min-width="130" />
-            <el-table-column prop="componentDesc" :label="$t('fields.materialDescription')" min-width="160" show-overflow-tooltip />
-            <el-table-column prop="componentQty" label="BOM数量" width="100" align="right" />
-            <el-table-column prop="issuedQty" :label="$t('pageLabels.materialsIssued')" width="90" align="right" />
-            <el-table-column prop="unit" :label="$t('fields.unit')" width="70" align="center" />
+            <el-table-column prop="componentMaterial" :label="$t('common.fields.materialCode')" min-width="130" />
+            <el-table-column prop="componentDesc" :label="$t('common.fields.materialDescription')" min-width="160" show-overflow-tooltip />
+            <el-table-column prop="componentQty" :label="$t('wms.common.bomQuantity')" width="100" align="right" />
+            <el-table-column prop="issuedQty" :label="$t('wms.common.materialsIssued')" width="90" align="right" />
+            <el-table-column prop="unit" :label="$t('common.fields.unit')" width="70" align="center" />
           </el-table>
           <template #footer>
-            <el-button @click="bomDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-            <el-button type="primary" :disabled="!bomDialogSelectedCode" @click="confirmBomSelect">{{ $t('common.confirm') }}</el-button>
+            <el-button @click="bomDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+            <el-button type="primary" :disabled="!bomDialogSelectedCode" @click="confirmBomSelect">{{ $t('common.action.confirm') }}</el-button>
           </template>
         </el-dialog>
 
@@ -380,7 +378,7 @@ function appendReceiveLine(matCode: string, matName: string, matUnit: string, qt
     receiveLines.value[existing].quantity = qty;
     receiveLines.value[existing].materialName = matName || receiveLines.value[existing].materialName;
     receiveLines.value[existing].unit = matUnit || receiveLines.value[existing].unit;
-    ElMessage.success(translateMessage('feedback.quantityUpdated'));
+    ElMessage.success(translateMessage('wms.workOrderSpecialReceive.quantityUpdated'));
     return;
   }
   receiveLines.value.push({
@@ -395,7 +393,7 @@ function appendReceiveLine(matCode: string, matName: string, matUnit: string, qt
     batchCode: '',
     remark: ''
   });
-  ElMessage.success(translateMessage('feedback.addedToReceiptList'));
+  ElMessage.success(translateMessage('wms.workOrderSpecialReceive.addedToReceiptList'));
 }
 
 const canAdd = computed(() => {
@@ -471,7 +469,7 @@ const handleOrderSelection = async (orders: WorkOrderVO[]) => {
 
 const openBomDialog = async () => {
   if (!workOrder.value) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
+    ElMessage.warning(translateMessage('wms.common.selectAWorkOrderFirst'));
     return;
   }
   bomKeyword.value = '';
@@ -497,12 +495,12 @@ const onBomRowChange = (row: WorkOrderBomVO | null) => {
 const confirmBomSelect = () => {
   const code = bomDialogSelectedCode.value;
   if (!code) {
-    ElMessage.warning(translateMessage('feedback.selectBomMaterial'));
+    ElMessage.warning(translateMessage('wms.common.selectBomMaterial'));
     return;
   }
   const bom = bomList.value.find((b) => b.componentMaterial === code);
   if (!bom) {
-    ElMessage.warning(translateMessage('feedback.selectedBomMaterialNotFound'));
+    ElMessage.warning(translateMessage('wms.common.selectedBomMaterialNotFound'));
     return;
   }
   selectedBomMaterial.value = bom.componentMaterial;
@@ -541,7 +539,7 @@ function isBomMaterialCode(code: string) {
 
 async function ensureBomListLoaded() {
   if (!workOrder.value?.workOrderNo) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
+    ElMessage.warning(translateMessage('wms.common.selectAWorkOrderFirst'));
     return false;
   }
   if (bomList.value.length) {
@@ -561,16 +559,16 @@ async function ensureBomListLoaded() {
 
 const handleAddMaterial = async () => {
   if (!workOrder.value) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
+    ElMessage.warning(translateMessage('wms.common.selectAWorkOrderFirst'));
     return;
   }
   const qty = Number(addQty.value) || 0;
   if (qty <= 0) {
-    ElMessage.warning(translateMessage('feedback.enterReceiptQuantity'));
+    ElMessage.warning(translateMessage('wms.workOrderSpecialReceive.enterReceiptQuantity'));
     return;
   }
   if (!currentReceiveRule.value.sources.includes(materialSource.value)) {
-    ElMessage.warning(translateMessage('feedback.materialSourceUnsupportedForThisWorkOrderType'));
+    ElMessage.warning(translateMessage('wms.workOrderSpecialReceive.materialSourceUnsupportedForThisWorkOrderType'));
     return;
   }
 
@@ -592,7 +590,7 @@ const handleAddMaterial = async () => {
   }
 
   if (!matCode) {
-    ElMessage.warning(materialSource.value === 'workOrder' ? '当前工单无产品料号' : '请选择或输入物料编码');
+    ElMessage.warning(materialSource.value === 'workOrder' ? translateMessage('wms.common.workOrderHasNoProductNumber') : translateMessage('wms.auto.pleaseSelectOrEnter_b2ecab'));
     return;
   }
 
@@ -600,7 +598,7 @@ const handleAddMaterial = async () => {
     const ready = await ensureBomListLoaded();
     if (!ready) return;
     if (isBomMaterialCode(matCode)) {
-      ElMessage.warning(`物料 ${matCode} 属于当前工单 BOM，请勿在「所有料号」中选择`);
+      ElMessage.warning(`${translateMessage('common.entity.material')} ${matCode} ${translateMessage('wms.auto.belongsToTheCurrent_686200')}`);
       return;
     }
   }
@@ -610,7 +608,7 @@ const handleAddMaterial = async () => {
     try {
       const item = await resolveMaterial(matCode);
       if (!item) {
-        ElMessage.error(`物料 ${matCode} 不存在`);
+        ElMessage.error(`${translateMessage('common.entity.material')} ${matCode} ${translateMessage('wms.auto.doesNotExist_0d864b')}`);
         return;
       }
       matName = item.itemDesc || matName;
@@ -636,17 +634,17 @@ const handleSubmit = async () => {
   if (!workOrder.value) return;
   const lines = receiveLines.value.filter((r) => r.quantity > 0);
   if (!lines.length) {
-    ElMessage.warning(translateMessage('feedback.addInboundMaterial'));
+    ElMessage.warning(translateMessage('wms.workOrderSpecialReceive.addInboundMaterial'));
     return;
   }
   const missingLocation = lines.find((r) => !r.locationCode?.trim());
   if (missingLocation) {
-    ElMessage.warning(`物料 ${missingLocation.materialCode} 未填写库位编码`);
+    ElMessage.warning(`${translateMessage('common.entity.material')} ${missingLocation.materialCode} ${translateMessage('wms.auto.storageLocationCodeNot_8640e7')}`);
     return;
   }
 
   try {
-    await ElMessageBox.confirm(`将对 ${lines.length} 条物料执行入库，是否确认？`, '确认入库', { type: 'warning' });
+    await ElMessageBox.confirm(`${translateMessage('wms.auto.willExecute_5f5b32')} ${lines.length} ${translateMessage('wms.auto.confirmTheWarehousingOf_1f9263')}`, translateMessage('wms.productPacking.confirmReceipt'), { type: 'warning' });
   } catch {
     return;
   }
@@ -693,7 +691,7 @@ const showItemDialog = async () => {
 const itemSelectCallBack = (record: any) => {
   const code = record.item || '';
   if (shouldExcludeBomFromAll.value && isBomMaterialCode(code)) {
-    ElMessage.warning(`物料 ${code} 属于当前工单 BOM，请勿在「所有料号」中选择`);
+    ElMessage.warning(`${translateMessage('common.entity.material')} ${code} ${translateMessage('wms.auto.belongsToTheCurrent_686200')}`);
     return;
   }
   manualMaterialCode.value = code;
@@ -714,7 +712,7 @@ const locationCodeKeyDownTab = async (row: ReceiveLine) => {
   if (!matched) {
     row.warehouseCode = '';
     row.areaCode = '';
-    ElMessage.warning(`库位${locationCode}不存在`);
+    ElMessage.warning(`${translateMessage('common.entity.storageLocation')}${locationCode}${translateMessage('wms.auto.doesNotExist_0d864b')}`);
     return;
   }
   applyLocationToLine(row, matched);

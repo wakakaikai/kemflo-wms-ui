@@ -3,40 +3,40 @@
     <div ref="captureRef" class="tcp-collect-root">
       <div class="tcp-collect-summary">
         <div class="summary-item total">
-          <span class="summary-label">映射点位</span>
+          <span class="summary-label">{{ $t('iot.auto.mappingPoint_b8d0b9') }}</span>
           <span class="summary-value">{{ stats.total }}</span>
         </div>
         <div class="summary-item success">
-          <span class="summary-label">{{ $t('pages.success') }}</span>
+          <span class="summary-label">{{ $t('common.label.success') }}</span>
           <span class="summary-value">{{ stats.success }}</span>
         </div>
         <div class="summary-item fail">
-          <span class="summary-label">{{ $t('pages.failed') }}</span>
+          <span class="summary-label">{{ $t('common.label.failed') }}</span>
           <span class="summary-value">{{ stats.fail }}</span>
         </div>
       </div>
 
       <el-row :gutter="16">
         <el-col :span="10">
-          <div class="panel-title">实时报文</div>
+          <div class="panel-title">{{ $t('iot.auto.realTimeMessage_7e78ed') }}</div>
           <pre ref="realtimeLogRef" class="raw-json realtime-log">{{ realtimeText }}</pre>
         </el-col>
         <el-col :span="14">
-          <div class="panel-title">数据解析结果</div>
-          <el-empty v-if="!points.length" description="请先配置映射点位，数据地址请填写 V.GetData(...) " />
+          <div class="panel-title">{{ $t('iot.auto.dataAnalysisResults_e2b636') }}</div>
+          <el-empty v-if="!points.length" :description="$t('iot.auto.pleaseConfigureTheMapping_81350f')" />
           <el-table v-else :data="points" border stripe max-height="480" class="map-table" table-layout="auto">
-            <el-table-column :label="$t('fields.code')" prop="pointCode" min-width="100" show-overflow-tooltip>
+            <el-table-column :label="$t('common.fields.code')" prop="pointCode" min-width="100" show-overflow-tooltip>
               <template #default="scope">
                 <code>{{ scope.row.pointCode }}</code>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('fields.name')" prop="pointName" min-width="110" show-overflow-tooltip />
-            <el-table-column :label="$t('pageLabels.dataAddress')" prop="tagAddress" min-width="160" show-overflow-tooltip>
+            <el-table-column :label="$t('common.fields.name')" prop="pointName" min-width="110" show-overflow-tooltip />
+            <el-table-column :label="$t('common.label.dataAddress')" prop="tagAddress" min-width="160" show-overflow-tooltip>
               <template #default="scope">
                 <code>{{ scope.row.tagAddress || '—' }}</code>
               </template>
             </el-table-column>
-            <el-table-column label="采集值" min-width="140" show-overflow-tooltip>
+            <el-table-column :label="$t('iot.auto.collectValue_f219dd')" min-width="140" show-overflow-tooltip>
               <template #default="scope">
                 <span v-if="scope.row.success" class="val success">{{ formatValue(scope.row.value) }}</span>
                 <span v-else class="val fail">—</span>
@@ -48,9 +48,9 @@
     </div>
 
     <template #footer>
-      <el-button icon="Camera" :loading="capturing" :disabled="!hasContent" @click="onCapture">截图保存</el-button>
-      <el-button type="primary" icon="DataLine" :loading="refreshing" @click="emit('refresh')">重新采集</el-button>
-      <el-button @click="emit('update:visible', false)">{{ $t('common.close') }}</el-button>
+      <el-button icon="Camera" :loading="capturing" :disabled="!hasContent" @click="onCapture">{{ $t('iot.common.saveScreenshot') }}</el-button>
+      <el-button type="primary" icon="DataLine" :loading="refreshing" @click="emit('refresh')">{{ $t('iot.common.collectAgain') }}</el-button>
+      <el-button @click="emit('update:visible', false)">{{ $t('common.action.close') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -73,7 +73,7 @@ const props = withDefaults(
     refreshing?: boolean;
   }>(),
   {
-    title: 'TCP 采集结果',
+    title: translateMessage('iot.auto.tcpCollectionResults_56124e'),
     messages: () => [],
     points: () => [],
     refreshing: false
@@ -196,7 +196,7 @@ async function captureScreenshot(root: HTMLElement, fileName: string) {
     await new Promise<void>((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (!blob) {
-          reject(new Error('截图生成失败'));
+          reject(new Error(translateMessage('iot.auto.screenshotGenerationFailed_d2f01e')));
           return;
         }
         FileSaver.saveAs(blob, fileName);
@@ -216,10 +216,10 @@ const onCapture = async () => {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
     const safeTitle = (props.title || 'TCP采集').replace(/[\\/:*?"<>|]/g, '_');
     await captureScreenshot(captureRef.value, `${safeTitle}_${stamp}.png`);
-    ElMessage.success(translateMessage('feedback.screenshotSaved'));
+    ElMessage.success(translateMessage('common.message.screenshotSaved'));
   } catch (e) {
     console.error(e);
-    ElMessage.error(translateMessage('feedback.screenshotFailed'));
+    ElMessage.error(translateMessage('common.message.screenshotFailed'));
   } finally {
     capturing.value = false;
   }

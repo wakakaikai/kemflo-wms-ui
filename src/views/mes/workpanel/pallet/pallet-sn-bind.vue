@@ -8,8 +8,8 @@
               ><el-icon><Setting /></el-icon
             ></span>
             <div>
-              <h3 class="heading-title">指定栈板SN绑定</h3>
-              <p class="heading-desc">选择产品后依次扫描栈板号与产品SN</p>
+              <h3 class="heading-title">{{ $t('mes.auto.specifyPalletSnBinding_f19d0b') }}</h3>
+              <p class="heading-desc">{{ $t('mes.auto.afterSelectingTheProduct_a7c893') }}</p>
             </div>
           </div>
         </div>
@@ -18,25 +18,25 @@
         <el-row :gutter="18" align="bottom">
           <el-col :xs="24" :sm="24" :md="12">
             <div class="form-field">
-              <el-form-item :label="$t('pageLabels.selectProduct')">
+              <el-form-item :label="$t('mes.pallet.selectProduct')">
                 <ItemPalletPickField v-model="searchForm.item" @pick="handleItemPick" />
               </el-form-item>
             </div>
           </el-col>
           <el-col :xs="24" :sm="16" :md="8">
             <div class="form-field">
-              <el-form-item label="栈板每板数量">
+              <el-form-item :label="$t('mes.auto.quantityPerPallet_76436a')">
                 <div class="flex items-center gap-2 w-full">
                   <span v-if="!editPalletNumDisabled" class="pallet-num-text">{{ searchForm.palletNum }}</span>
                   <el-input-number v-else v-model="searchForm.palletNum" :min="0" controls-position="right" />
-                  <el-button type="primary" plain class="ml-auto" @click="updatePalletNum">{{ editPalletNumDisabled ? '完成' : '修改' }}</el-button>
+                  <el-button type="primary" plain class="ml-auto" @click="updatePalletNum">{{ editPalletNumDisabled ? $t('common.fields.finish') : $t('common.action.edit') }}</el-button>
                 </div>
               </el-form-item>
             </div>
           </el-col>
           <el-col :xs="24" :sm="8" :md="4">
             <div class="form-field">
-              <el-form-item label="已扫描SN">
+              <el-form-item :label="$t('mes.auto.snScanned_768ce5')">
                 <div class="flex items-center w-full pallet-metric-line">
                   <span class="pallet-num-text">{{ dataSource.length }}</span>
                 </div>
@@ -48,16 +48,16 @@
       <div class="compact-section-header">
         <div class="compact-section-title">
           <el-icon><Aim /></el-icon>
-          <span>扫描栈板号与产品SN</span>
+          <span>{{ $t('mes.auto.scanPalletNumberAnd_c4d834') }}</span>
         </div>
-        <span class="compact-section-desc">先校验栈板号，再连续扫描需要绑定的产品SN</span>
+        <span class="compact-section-desc">{{ $t('mes.auto.firstVerifyThePallet_7e06e6') }}</span>
       </div>
       <el-row :gutter="18" align="middle">
         <el-col :xs="24" :sm="24" :md="10">
           <div class="scan-field">
             <el-form label-width="70px" class="work-form" @submit.prevent>
-              <el-form-item :label="$t('fields.palletNumberAlt')">
-                <el-input ref="palletNoInputRef" v-model="palletNo" placeholder="请扫描栈板号" clearable @keydown.tab.prevent="handlePalletNoScan" @keydown.enter.prevent="handlePalletNoScan" />
+              <el-form-item :label="$t('common.fields.palletNumberAlt')">
+                <el-input ref="palletNoInputRef" v-model="palletNo" :placeholder="$t('mes.auto.pleaseScanThePallet_7a3a76')" clearable @keydown.tab.prevent="handlePalletNoScan" @keydown.enter.prevent="handlePalletNoScan" />
               </el-form-item>
             </el-form>
           </div>
@@ -66,14 +66,14 @@
           <div class="scan-field">
             <el-form label-width="48px" class="work-form" @submit.prevent>
               <el-form-item label="SN">
-                <el-input ref="snInputRef" v-model="scanSn" placeholder="请扫描SN" clearable @keydown.tab.prevent="handleSnScan" @keydown.enter.prevent="handleSnScan" />
+                <el-input ref="snInputRef" v-model="scanSn" :placeholder="$t('mes.pallet.scanSn')" clearable @keydown.tab.prevent="handleSnScan" @keydown.enter.prevent="handleSnScan" />
               </el-form-item>
             </el-form>
           </div>
         </el-col>
         <el-col :xs="24" :sm="24" :md="4">
           <div class="action-bar">
-            <el-button v-if="dataSource.length > 0 && searchForm.palletNum > 0 && dataSource.length === searchForm.palletNum" type="primary" class="primary-action" @click="bindPalletSn"> {{ $t('pageLabels.bindPallet') }}</el-button>
+            <el-button v-if="dataSource.length > 0 && searchForm.palletNum > 0 && dataSource.length === searchForm.palletNum" type="primary" class="primary-action" @click="bindPalletSn"> {{ $t('common.label.bindPallet') }}</el-button>
           </div>
         </el-col>
         <el-col v-if="resultMessage" :span="24">
@@ -88,12 +88,12 @@
         <el-col :span="24">
           <div class="table-shell">
             <el-table :data="pagedDataSource" stripe row-key="sfc">
-              <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="80" align="center" sortable />
+              <el-table-column prop="sequence" :label="$t('common.fields.sequenceNumber')" width="80" align="center" sortable />
               <el-table-column prop="sfc" label="SN" min-width="200" align="center" show-overflow-tooltip />
-              <el-table-column prop="snProductTime" label="生产时间" min-width="180" align="center" />
-              <el-table-column :label="$t('common.operations')" width="100" align="center" fixed="right">
+              <el-table-column prop="snProductTime" :label="$t('common.label.productionTime')" min-width="180" align="center" />
+              <el-table-column :label="$t('common.label.operations')" width="100" align="center" fixed="right">
                 <template #default="{ row, $index }">
-                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row, $index)">{{ $t('common.delete') }}</el-button>
+                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row, $index)">{{ $t('common.action.delete') }}</el-button>
                 </template>
               </el-table-column>
             </el-table>

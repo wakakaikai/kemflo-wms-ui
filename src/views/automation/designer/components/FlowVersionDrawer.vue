@@ -1,9 +1,9 @@
 <template>
-  <el-drawer :model-value="visible" title="版本记录" size="430px" append-to-body @close="$emit('close')">
+  <el-drawer :model-value="visible" :title="$t('automation.auto.versionRecord_7c9253')" size="430px" append-to-body @close="$emit('close')">
     <div class="version-toolbar">
       <div>
-        <strong>{{ $t('pages.workflowVersions') }}</strong>
-        <p>预览历史设计，或恢复为当前草稿。</p>
+        <strong>{{ $t('automation.designer.workflowVersions') }}</strong>
+        <p>{{ $t('automation.auto.previewHistoricalDesignsOr_63695b') }}</p>
       </div>
       <el-button text :loading="loading" @click="$emit('refresh')">
         <el-icon><Refresh /></el-icon>
@@ -16,19 +16,19 @@
           <div class="version-heading">
             <strong>v{{ item.version }}</strong>
             <el-tag :type="item.publishStatus === 'PUBLISHED' ? 'success' : 'info'" size="small" effect="light">
-              {{ item.publishStatus === 'PUBLISHED' ? '已发布' : '草稿' }}
+              {{ item.publishStatus === 'PUBLISHED' ? $t('common.label.published') : $t('automation.auto.draft_0f4368') }}
             </el-tag>
-            <span v-if="item.version === currentVersion" class="current-mark">当前发布</span>
+            <span v-if="item.version === currentVersion" class="current-mark">{{ $t('automation.auto.currentReleases_3076cb') }}</span>
           </div>
           <p>{{ formatDate(item.publishTime || item.createTime) }}</p>
-          <small v-if="item.checksum">校验和 {{ item.checksum.slice(0, 10) }}</small>
+          <small v-if="item.checksum">{{ $t('automation.auto.checksum_9ef8ee') }} {{ item.checksum.slice(0, 10) }}</small>
         </div>
         <div class="version-actions">
-          <el-button link type="primary" @click="$emit('preview', item)">{{ $t('pageLabels.preview') }}</el-button>
-          <el-button link type="warning" @click="$emit('restore', item)">恢复</el-button>
+          <el-button link type="primary" @click="$emit('preview', item)">{{ $t('common.label.preview') }}</el-button>
+          <el-button link type="warning" @click="$emit('restore', item)">{{ $t('common.label.restore') }}</el-button>
         </div>
       </article>
-      <el-empty v-if="!loading && !versions.length" description="暂无版本记录" :image-size="80" />
+      <el-empty v-if="!loading && !versions.length" :description="$t('automation.auto.noVersionRecordYet_e65efc')" :image-size="80" />
     </div>
 
     <el-pagination

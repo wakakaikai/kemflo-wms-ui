@@ -4,51 +4,51 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.productBarcode')" prop="productSn">
-              <el-input v-model="queryParams.productSn" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.productBarcode')" prop="productSn">
+              <el-input v-model="queryParams.productSn" :placeholder="$t('common.message.enter', { field: $t('common.fields.productBarcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
-              <el-input v-model="queryParams.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialCode')" prop="itemCode">
+              <el-input v-model="queryParams.itemCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.batchNumber')" prop="batchNo">
-              <el-input v-model="queryParams.batchNo" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.batchNumber')" prop="batchNo">
+              <el-input v-model="queryParams.batchNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.stockDirection')" prop="inventoryDirection">
-              <el-input v-model="queryParams.inventoryDirection" :placeholder="$t('common.enter', { field: $t('fields.stockDirection') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.stockDirection')" prop="inventoryDirection">
+              <el-input v-model="queryParams.inventoryDirection" :placeholder="$t('common.message.enter', { field: $t('common.fields.stockDirection') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.documentNumber')" prop="sourceDocCode">
-              <el-input v-model="queryParams.sourceDocCode" :placeholder="$t('common.enter', { field: $t('fields.documentNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.documentNumber')" prop="sourceDocCode">
+              <el-input v-model="queryParams.sourceDocCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.documentNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.storageAreaCode')" prop="areaCode">
-              <el-input v-model="queryParams.areaCode" :placeholder="$t('common.enter', { field: $t('fields.storageAreaCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.storageAreaCode')" prop="areaCode">
+              <el-input v-model="queryParams.areaCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.storageAreaCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
-              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.palletNumber')" prop="palletCode">
+              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.specialStockIndicator')" prop="specialInventoryFlag">
-              <el-input v-model="queryParams.specialInventoryFlag" :placeholder="$t('common.enter', { field: $t('fields.specialStockIndicator') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.specialStockIndicator')" prop="specialInventoryFlag">
+              <el-input v-model="queryParams.specialInventoryFlag" :placeholder="$t('common.message.enter', { field: $t('common.fields.specialStockIndicator') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.movementTime')" prop="moveDate">
-              <el-date-picker clearable v-model="queryParams.moveDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.movementTime') })" />
+            <el-form-item :label="$t('common.fields.movementTime')" prop="moveDate">
+              <el-date-picker clearable v-model="queryParams.moveDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.fields.movementTime') })" />
             </el-form-item>
-            <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
-              <el-input v-model="queryParams.businessCode" :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.businessPartner')" prop="businessCode">
+              <el-input v-model="queryParams.businessCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.businessPartner') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.sapDocumentYear')" prop="sapMaterialDocYear">
-              <el-input v-model="queryParams.sapMaterialDocYear" :placeholder="$t('common.enter', { field: $t('fields.sapDocumentYear') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.sapDocumentYear')" prop="sapMaterialDocYear">
+              <el-input v-model="queryParams.sapMaterialDocYear" :placeholder="$t('common.message.enter', { field: $t('common.fields.sapDocumentYear') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.sapMaterialDocumentNumber')" prop="sapMaterialOrderNo">
-              <el-input v-model="queryParams.sapMaterialOrderNo" :placeholder="$t('common.enter', { field: $t('fields.sapMaterialDocumentNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.sapMaterialDocumentNumber')" prop="sapMaterialOrderNo">
+              <el-input v-model="queryParams.sapMaterialOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.sapMaterialDocumentNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -59,16 +59,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventorySnMovement:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventorySnMovement:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventorySnMovement:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventorySnMovement:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventorySnMovement:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventorySnMovement:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventorySnMovement:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventorySnMovement:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -76,44 +76,44 @@
 
       <el-table v-loading="loading" :data="palletInventorySnMovementList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.movementRecordId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.movementType')" align="center" prop="moveType" />
-        <el-table-column :label="$t('fields.productBarcode')" align="center" prop="productSn" />
-        <el-table-column :label="$t('fields.materialCode')" align="center" prop="itemCode" />
-        <el-table-column :label="$t('fields.materialName')" align="center" prop="itemName" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.batchNumber')" align="center" prop="batchNo" />
-        <el-table-column :label="$t('fields.stockDirection')" align="center" prop="inventoryDirection" />
-        <el-table-column :label="$t('fields.relatedMovementId')" align="center" prop="relatedMoveId" />
-        <el-table-column :label="$t('fields.quantity')" align="center" prop="quantity" />
-        <el-table-column :label="$t('fields.baseUnit')" align="center" prop="unit" />
-        <el-table-column :label="$t('fields.documentTypeField')" align="center" prop="sourceDocType" />
-        <el-table-column :label="$t('fields.documentNumber')" align="center" prop="sourceDocCode" />
-        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
-        <el-table-column :label="$t('fields.warehouseName')" align="center" prop="warehouseName" />
-        <el-table-column :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
-        <el-table-column :label="$t('fields.storageAreaName')" align="center" prop="areaName" />
-        <el-table-column :label="$t('fields.locationCode')" align="center" prop="locationCode" />
-        <el-table-column :label="$t('fields.locationName')" align="center" prop="locationName" />
-        <el-table-column :label="$t('fields.palletNumber')" align="center" prop="palletCode" />
-        <el-table-column :label="$t('fields.packingNumber')" align="center" prop="packingCode" />
-        <el-table-column :label="$t('fields.specialStockIndicator')" align="center" prop="specialInventoryFlag" />
-        <el-table-column :label="$t('fields.movementTime')" align="center" prop="moveDate" width="180">
+        <el-table-column :label="$t('common.fields.movementRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('common.fields.movementType')" align="center" prop="moveType" />
+        <el-table-column :label="$t('common.fields.productBarcode')" align="center" prop="productSn" />
+        <el-table-column :label="$t('common.fields.materialCode')" align="center" prop="itemCode" />
+        <el-table-column :label="$t('common.fields.materialName')" align="center" prop="itemName" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.batchNumber')" align="center" prop="batchNo" />
+        <el-table-column :label="$t('common.fields.stockDirection')" align="center" prop="inventoryDirection" />
+        <el-table-column :label="$t('common.fields.relatedMovementId')" align="center" prop="relatedMoveId" />
+        <el-table-column :label="$t('common.fields.quantity')" align="center" prop="quantity" />
+        <el-table-column :label="$t('common.fields.baseUnit')" align="center" prop="unit" />
+        <el-table-column :label="$t('common.fields.documentTypeField')" align="center" prop="sourceDocType" />
+        <el-table-column :label="$t('common.fields.documentNumber')" align="center" prop="sourceDocCode" />
+        <el-table-column :label="$t('common.fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column :label="$t('common.fields.warehouseName')" align="center" prop="warehouseName" />
+        <el-table-column :label="$t('common.fields.storageAreaCode')" align="center" prop="areaCode" />
+        <el-table-column :label="$t('common.fields.storageAreaName')" align="center" prop="areaName" />
+        <el-table-column :label="$t('common.fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column :label="$t('common.fields.locationName')" align="center" prop="locationName" />
+        <el-table-column :label="$t('common.fields.palletNumber')" align="center" prop="palletCode" />
+        <el-table-column :label="$t('common.fields.packingNumber')" align="center" prop="packingCode" />
+        <el-table-column :label="$t('common.fields.specialStockIndicator')" align="center" prop="specialInventoryFlag" />
+        <el-table-column :label="$t('common.fields.movementTime')" align="center" prop="moveDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.moveDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.businessPartner')" align="center" prop="businessCode" />
-        <el-table-column :label="$t('fields.partnerName')" align="center" prop="businessName" />
-        <el-table-column :label="$t('fields.sapDocumentYear')" align="center" prop="sapMaterialDocYear" />
-        <el-table-column :label="$t('fields.sapMaterialDocumentNumber')" align="center" prop="sapMaterialOrderNo" />
-        <el-table-column :label="$t('fields.sapMaterialDocumentItem')" align="center" prop="sapMaterialItem" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.businessPartner')" align="center" prop="businessCode" />
+        <el-table-column :label="$t('common.fields.partnerName')" align="center" prop="businessName" />
+        <el-table-column :label="$t('common.fields.sapDocumentYear')" align="center" prop="sapMaterialDocYear" />
+        <el-table-column :label="$t('common.fields.sapMaterialDocumentNumber')" align="center" prop="sapMaterialOrderNo" />
+        <el-table-column :label="$t('common.fields.sapMaterialDocumentItem')" align="center" prop="sapMaterialItem" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:palletInventorySnMovement:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:palletInventorySnMovement:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -125,86 +125,86 @@
     <!-- 添加或修改栈板SN库存移动记录对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="palletInventorySnMovementFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.productBarcode')" prop="productSn">
-          <el-input v-model="form.productSn" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" />
+        <el-form-item :label="$t('common.fields.productBarcode')" prop="productSn">
+          <el-input v-model="form.productSn" :placeholder="$t('common.message.enter', { field: $t('common.fields.productBarcode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
-          <el-input v-model="form.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" />
+        <el-form-item :label="$t('common.fields.materialCode')" prop="itemCode">
+          <el-input v-model="form.itemCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialName')" prop="itemName">
-          <el-input v-model="form.itemName" :placeholder="$t('common.enter', { field: $t('fields.materialName') })" />
+        <el-form-item :label="$t('common.fields.materialName')" prop="itemName">
+          <el-input v-model="form.itemName" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.batchNumber')" prop="batchNo">
-          <el-input v-model="form.batchNo" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" />
+        <el-form-item :label="$t('common.fields.batchNumber')" prop="batchNo">
+          <el-input v-model="form.batchNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.stockDirection')" prop="inventoryDirection">
-          <el-input v-model="form.inventoryDirection" :placeholder="$t('common.enter', { field: $t('fields.stockDirection') })" />
+        <el-form-item :label="$t('common.fields.stockDirection')" prop="inventoryDirection">
+          <el-input v-model="form.inventoryDirection" :placeholder="$t('common.message.enter', { field: $t('common.fields.stockDirection') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.relatedMovementId')" prop="relatedMoveId">
-          <el-input v-model="form.relatedMoveId" :placeholder="$t('common.enter', { field: $t('fields.relatedMovementId') })" />
+        <el-form-item :label="$t('common.fields.relatedMovementId')" prop="relatedMoveId">
+          <el-input v-model="form.relatedMoveId" :placeholder="$t('common.message.enter', { field: $t('common.fields.relatedMovementId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.quantity')" prop="quantity">
-          <el-input v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
+        <el-form-item :label="$t('common.fields.quantity')" prop="quantity">
+          <el-input v-model="form.quantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.quantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.baseUnit')" prop="unit">
-          <el-input v-model="form.unit" :placeholder="$t('common.enter', { field: $t('fields.baseUnit') })" />
+        <el-form-item :label="$t('common.fields.baseUnit')" prop="unit">
+          <el-input v-model="form.unit" :placeholder="$t('common.message.enter', { field: $t('common.fields.baseUnit') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.documentNumber')" prop="sourceDocCode">
-          <el-input v-model="form.sourceDocCode" :placeholder="$t('common.enter', { field: $t('fields.documentNumber') })" />
+        <el-form-item :label="$t('common.fields.documentNumber')" prop="sourceDocCode">
+          <el-input v-model="form.sourceDocCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.documentNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-          <el-input v-model="form.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" />
+        <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+          <el-input v-model="form.warehouseCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.warehouseName')" prop="warehouseName">
-          <el-input v-model="form.warehouseName" :placeholder="$t('common.enter', { field: $t('fields.warehouseName') })" />
+        <el-form-item :label="$t('common.fields.warehouseName')" prop="warehouseName">
+          <el-input v-model="form.warehouseName" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.storageAreaCode')" prop="areaCode">
-          <el-input v-model="form.areaCode" :placeholder="$t('common.enter', { field: $t('fields.storageAreaCode') })" />
+        <el-form-item :label="$t('common.fields.storageAreaCode')" prop="areaCode">
+          <el-input v-model="form.areaCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.storageAreaCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.storageAreaName')" prop="areaName">
-          <el-input v-model="form.areaName" :placeholder="$t('common.enter', { field: $t('fields.storageAreaName') })" />
+        <el-form-item :label="$t('common.fields.storageAreaName')" prop="areaName">
+          <el-input v-model="form.areaName" :placeholder="$t('common.message.enter', { field: $t('common.fields.storageAreaName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-          <el-input v-model="form.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" />
+        <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+          <el-input v-model="form.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.locationName')" prop="locationName">
-          <el-input v-model="form.locationName" :placeholder="$t('common.enter', { field: $t('fields.locationName') })" />
+        <el-form-item :label="$t('common.fields.locationName')" prop="locationName">
+          <el-input v-model="form.locationName" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
-          <el-input v-model="form.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" />
+        <el-form-item :label="$t('common.fields.palletNumber')" prop="palletCode">
+          <el-input v-model="form.palletCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.palletNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.packingNumber')" prop="packingCode">
-          <el-input v-model="form.packingCode" :placeholder="$t('common.enter', { field: $t('fields.packingNumber') })" />
+        <el-form-item :label="$t('common.fields.packingNumber')" prop="packingCode">
+          <el-input v-model="form.packingCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.packingNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.specialStockIndicator')" prop="specialInventoryFlag">
-          <el-input v-model="form.specialInventoryFlag" :placeholder="$t('common.enter', { field: $t('fields.specialStockIndicator') })" />
+        <el-form-item :label="$t('common.fields.specialStockIndicator')" prop="specialInventoryFlag">
+          <el-input v-model="form.specialInventoryFlag" :placeholder="$t('common.message.enter', { field: $t('common.fields.specialStockIndicator') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.movementTime')" prop="moveDate">
-          <el-date-picker clearable v-model="form.moveDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.movementTime') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.movementTime')" prop="moveDate">
+          <el-date-picker clearable v-model="form.moveDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.movementTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
-          <el-input v-model="form.businessCode" :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })" />
+        <el-form-item :label="$t('common.fields.businessPartner')" prop="businessCode">
+          <el-input v-model="form.businessCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.businessPartner') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.partnerName')" prop="businessName">
-          <el-input v-model="form.businessName" :placeholder="$t('common.enter', { field: $t('fields.partnerName') })" />
+        <el-form-item :label="$t('common.fields.partnerName')" prop="businessName">
+          <el-input v-model="form.businessName" :placeholder="$t('common.message.enter', { field: $t('common.fields.partnerName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.sapDocumentYear')" prop="sapMaterialDocYear">
-          <el-input v-model="form.sapMaterialDocYear" :placeholder="$t('common.enter', { field: $t('fields.sapDocumentYear') })" />
+        <el-form-item :label="$t('common.fields.sapDocumentYear')" prop="sapMaterialDocYear">
+          <el-input v-model="form.sapMaterialDocYear" :placeholder="$t('common.message.enter', { field: $t('common.fields.sapDocumentYear') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.sapMaterialDocumentNumber')" prop="sapMaterialOrderNo">
-          <el-input v-model="form.sapMaterialOrderNo" :placeholder="$t('common.enter', { field: $t('fields.sapMaterialDocumentNumber') })" />
+        <el-form-item :label="$t('common.fields.sapMaterialDocumentNumber')" prop="sapMaterialOrderNo">
+          <el-input v-model="form.sapMaterialOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.sapMaterialDocumentNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.sapMaterialDocumentItem')" prop="sapMaterialItem">
-          <el-input v-model="form.sapMaterialItem" :placeholder="$t('common.enter', { field: $t('fields.sapMaterialDocumentItem') })" />
+        <el-form-item :label="$t('common.fields.sapMaterialDocumentItem')" prop="sapMaterialItem">
+          <el-input v-model="form.sapMaterialItem" :placeholder="$t('common.message.enter', { field: $t('common.fields.sapMaterialDocumentItem') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -409,7 +409,7 @@ const submitForm = () => {
       } else {
         await addPalletInventorySnMovement(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -421,7 +421,7 @@ const handleDelete = async (row?: PalletInventorySnMovementVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('palletSnMovement', _ids)).finally(() => (loading.value = false));
   await delPalletInventorySnMovement(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

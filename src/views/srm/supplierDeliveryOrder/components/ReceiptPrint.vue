@@ -3,31 +3,31 @@
     <article v-if="printOrder" class="receipt-sheet">
       <div class="title-row">
         <div>
-          <h1>采购入库单</h1>
-          <p>入库单号：{{ printOrder.receiptNo || '-' }}</p>
-          <p>送货单号：{{ printOrder.deliveryOrderNo }}</p>
+          <h1>{{ $t('srm.auto.purchaseInboundOrder_19c5dd') }}</h1>
+          <p>{{ $t('srm.auto.inboundOrderNumber_b3a242') }}{{ printOrder.receiptNo || '-' }}</p>
+          <p>{{ $t('srm.auto.deliveryNoteNumber_7544a9') }}{{ printOrder.deliveryOrderNo }}</p>
         </div>
-        <img :src="qrCode" class="receipt-qr" alt="入库单明细二维码" />
+        <img :src="qrCode" class="receipt-qr" :alt="$t('srm.auto.qrCodeForInbound_89e879')" />
       </div>
       <div class="summary">
-        <span>供应商：{{ printOrder.supplierCode }} {{ printOrder.supplierName }}</span>
-        <span>发货日期：{{ printOrder.shippingDate || '-' }}</span>
-        <span>入库时间：{{ printOrder.receivedTime || printTime }}</span>
-        <span>物流单号：{{ printOrder.trackingNo || '-' }}</span>
+        <span>{{ $t('srm.auto.supplier_c8536b') }}{{ printOrder.supplierCode }} {{ printOrder.supplierName }}</span>
+        <span>{{ $t('srm.auto.shipmentDate_058020') }}{{ printOrder.shippingDate || '-' }}</span>
+        <span>{{ $t('srm.auto.inboundTime_2b1e87') }}{{ printOrder.receivedTime || printTime }}</span>
+        <span>{{ $t('srm.auto.shippingNumber_7d0235') }}{{ printOrder.trackingNo || '-' }}</span>
       </div>
       <table>
-        <thead><tr><th>{{ $t('fields.sequenceNumber') }}</th><th>采购订单/行</th><th>{{ $t('fields.material') }}</th><th>{{ $t('entity.batch') }}</th><th>{{ $t('fields.deliveryQuantity') }}</th><th>实收数量</th><th>{{ $t('fields.location') }}</th><th>{{ $t('common.status') }}</th></tr></thead>
+        <thead><tr><th>{{ $t('common.fields.sequenceNumber') }}</th><th>{{ $t('srm.auto.purchaseOrderLine_f7d189') }}</th><th>{{ $t('common.fields.material') }}</th><th>{{ $t('common.entity.batch') }}</th><th>{{ $t('common.fields.deliveryQuantity') }}</th><th>{{ $t('srm.auto.actualQuantityReceived_db9e3f') }}</th><th>{{ $t('common.fields.location') }}</th><th>{{ $t('common.label.status') }}</th></tr></thead>
         <tbody>
           <tr v-for="(line, index) in printOrder.details" :key="line.id">
             <td>{{ index + 1 }}</td><td>{{ line.poNumber }}/{{ line.itemNumber }}</td>
             <td>{{ line.materialCode }}<br />{{ line.materialDesc }}</td><td>{{ line.batchCode }}</td>
             <td>{{ line.quantity }} {{ line.unit }}</td><td>{{ line.receivedQuantity || 0 }} {{ line.unit }}</td>
-            <td>{{ line.locationCode || '-' }}</td><td>{{ line.status === 2 ? '已入库' : '待入库' }}</td>
+            <td>{{ line.locationCode || '-' }}</td><td>{{ line.status === 2 ? $t('srm.auto.inbound_bc7282') : $t('srm.auto.pendingWarehousing_bf7447') }}</td>
           </tr>
         </tbody>
       </table>
-      <div class="signatures"><span>送货人：</span><span>收货人：</span><span>复核人：</span><span>日期：</span></div>
-      <p class="hint">扫描右上角二维码可在 WMS 中带出本单完整明细。</p>
+      <div class="signatures"><span>{{ $t('srm.auto.consignor_b9bba6') }}</span><span>{{ $t('srm.auto.consignee_581801') }}</span><span>{{ $t('srm.auto.reviewedBy_bee066') }}</span><span>{{ $t('srm.auto.date_b2778a') }}</span></div>
+      <p class="hint">{{ $t('srm.auto.scanTheQrCode_b996e7') }}</p>
     </article>
   </div>
 </template>

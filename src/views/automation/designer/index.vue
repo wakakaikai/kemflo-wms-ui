@@ -1,7 +1,7 @@
 <template>
   <div class="flow-editor-page">
     <FlowEditorHeader
-      :title="form.automationName || '未命名流程'"
+      :title="form.automationName || $t('automation.auto.unnamedProcess_db1eb2')"
       :issue-count="issueCount"
       :saving="saving"
       :publishing="publishing"
@@ -21,18 +21,18 @@
     <div class="flow-context-bar">
       <span class="context-code">{{ form.automationCode || 'FLOW' }}</span>
       <span class="context-separator" />
-      <span>拖入节点或点击节点右侧 + 编排流程</span>
-      <span class="context-shortcut">Ctrl / ⌘ + S 保存</span>
+      <span>{{ $t('automation.auto.dragInTheNode_cb6cb1') }}</span>
+      <span class="context-shortcut">{{ $t('automation.auto.ctrlSSave_845f81') }}</span>
     </div>
 
     <main class="flow-editor-canvas">
       <AutomationDesigner ref="designerRef" :key="definitionId || 'new'" :definition-id="definitionId" :automation-name="form.automationName" external-toolbar @saved="handleSaved" @published="handlePublished" @issues="handleIssues" @dirty-change="handleDirtyChange" />
     </main>
 
-    <el-drawer v-model="issuesVisible" title="流程问题" size="380px" append-to-body>
+    <el-drawer v-model="issuesVisible" :title="$t('automation.auto.processIssues_b14e26')" size="380px" append-to-body>
       <div class="issue-summary" :class="{ passed: !issues.length }">
         <el-icon><CircleCheck v-if="!issues.length" /><WarningFilled v-else /></el-icon>
-        <span>{{ issues.length ? `发现 ${issues.length} 个需要关注的问题` : '编辑器与服务端校验均已通过' }}</span>
+        <span>{{ issues.length ? `${$t('automation.auto.discover_523e40')} ${issues.length} ${$t('automation.auto.issuesThatRequireAttention_2121a2')}` : $t('automation.auto.bothEditorAndServer_cae8b7') }}</span>
       </div>
       <div v-if="issues.length" class="issue-list">
         <button v-for="issue in issues" :key="issue.id" type="button" class="issue-item" :class="`is-${issue.level}`" @click="locateIssue(issue.nodeId)">
@@ -42,12 +42,12 @@
           <span class="issue-content">
             <strong>{{ issue.title }}</strong>
             <small>{{ issue.description }}</small>
-            <em>{{ issue.source === 'server' ? '服务端校验' : '编辑器校验' }}</em>
+            <em>{{ issue.source === 'server' ? $t('automation.auto.serverSideVerification_432942') : $t('automation.auto.editorVerification_4a2d22') }}</em>
           </span>
           <el-icon v-if="issue.nodeId" class="issue-locate"><Location /></el-icon>
         </button>
       </div>
-      <el-empty v-else description="未发现流程问题" :image-size="96" />
+      <el-empty v-else :description="$t('automation.auto.noProcessIssuesFound_b905e8')" :image-size="96" />
     </el-drawer>
 
     <FlowVersionDrawer
@@ -68,7 +68,7 @@
     <el-dialog
       v-model="previewVisible"
       class="version-preview-dialog"
-      :title="`版本预览 · v${previewVersion?.version || ''}`"
+      :title="`${$t('automation.auto.versionPreviewV_0e11a0')}${previewVersion?.version || ''}`"
       width="92vw"
       top="4vh"
       append-to-body

@@ -3,7 +3,7 @@
     <div class="toolbox-search">
       <el-input
         v-model="searchText"
-        placeholder="搜索节点..."
+        :placeholder="$t('automation.auto.searchForNodes_33b85f')"
         size="small"
         clearable
         prefix-icon="Search"
@@ -38,9 +38,7 @@
           </div>
         </div>
       </div>
-      <div v-if="filteredGroups.every(g => g.nodes.length === 0)" class="search-empty">
-        未找到匹配的节点
-      </div>
+      <div v-if="filteredGroups.every(g => g.nodes.length === 0)" class="search-empty"> {{ $t('automation.auto.noMatchingNodeFound_05b9e4') }} </div>
     </div>
   </div>
 </template>

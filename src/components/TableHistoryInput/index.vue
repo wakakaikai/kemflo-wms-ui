@@ -37,12 +37,10 @@
       <div v-if="loading" class="loading-history">
         <el-icon class="loading-icon">
           <Loading />
-        </el-icon>
-        加载中...
-      </div>
+        </el-icon> {{ $t('common.auto.loading_514c33') }} </div>
 
       <div v-else-if="filteredHistory.length === 0" class="empty-history">
-        {{ config.component?.emptyText || '暂无历史记录' }}
+        {{ config.component?.emptyText || $t('common.auto.noHistoryYet_77cf86') }}
       </div>
 
       <template v-else>
@@ -69,14 +67,15 @@
       </template>
 
       <div v-if="filteredHistory.length > 0" class="history-footer">
-        <span class="history-count"> {{ $t('pages.total') }} {{ filteredHistory.length }} {{ $t('pages.records') }} </span>
-        <el-button text size="small" @click="clearAll"> {{ $t('pages.clearHistory') }} </el-button>
+        <span class="history-count"> {{ $t('common.label.total') }} {{ filteredHistory.length }} {{ $t('common.label.records') }} </span>
+        <el-button text size="small" @click="clearAll"> {{ $t('common.label.clearHistory') }} </el-button>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { Clock, Loading, Close } from '@element-plus/icons-vue';
 import { useInputHistory } from '@/hooks/useInputHistory';
@@ -90,7 +89,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  placeholder: '请输入内容',
+  placeholder: translateMessage('common.label.enterText'),
   immediateLoad: true
 });
 

@@ -5,26 +5,26 @@
         <template #header>
           <div class="issue-card-header">
             <div>
-              <div class="header-title">物料 + 供应商发料</div>
-              <div class="header-subtitle">先确定目标供应商，再从一般库存选择物料进行 541 转包发料</div>
+              <div class="header-title">{{ $t('wms.auto.materialsSupplierIssuance_ea5c95') }}</div>
+              <div class="header-subtitle">{{ $t('wms.auto.firstIdentifyTheTarget_b98d9f') }}</div>
             </div>
-            <el-button type="danger" plain @click="clearIssueList" :disabled="!hasPageData">{{ $t('fields.clear') }}</el-button>
+            <el-button type="danger" plain @click="clearIssueList" :disabled="!hasPageData">{{ $t('common.fields.clear') }}</el-button>
           </div>
         </template>
 
         <section class="supplier-panel" :class="{ 'is-selected': hasSelectedSupplier }">
           <div class="step-badge">1</div>
           <div class="supplier-panel-content">
-            <div class="section-title">选择发料供应商</div>
-            <div class="section-tip">本次发料只能转入同一个供应商的转包库存</div>
+            <div class="section-title">{{ $t('wms.auto.selectTheIssuingSupplier_c55994') }}</div>
+            <div class="section-tip">{{ $t('wms.auto.thisMaterialIssueCan_7cbc01') }}</div>
             <div v-if="hasSelectedSupplier" class="supplier-value">
               <el-tag type="primary" effect="dark">{{ selectedSupplier.supplierCode }}</el-tag>
               <span>{{ selectedSupplier.supplierName }}</span>
             </div>
-            <div v-else class="supplier-empty">尚未选择供应商</div>
+            <div v-else class="supplier-empty">{{ $t('wms.auto.supplierNotYetSelected_f923db') }}</div>
           </div>
           <el-button type="primary" @click="openSupplierDialog">
-            {{ hasSelectedSupplier ? '更换供应商' : '选择供应商' }}
+            {{ hasSelectedSupplier ? $t('wms.auto.changeSupplier_a14c8c') : $t('wms.auto.selectSupplier_df922f') }}
           </el-button>
         </section>
 
@@ -32,25 +32,25 @@
           <div class="section-heading">
             <span class="step-badge">2</span>
             <div>
-              <div class="section-title">填写凭证信息</div>
-              <div class="section-tip">以下信息将应用于本次全部发料明细</div>
+              <div class="section-title">{{ $t('wms.auto.fillInVoucherInformation_5c302b') }}</div>
+              <div class="section-tip">{{ $t('wms.auto.theFollowingInformationWill_9be7e2') }}</div>
             </div>
           </div>
           <el-form :model="fixedIssueForm" label-width="auto">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('pages.materialDocument')" prop="mtsnr">
-                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.enter', { field: $t('pages.materialDocument') })" />
+                <el-form-item :label="$t('wms.common.materialDocument')" prop="mtsnr">
+                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.message.enter', { field: $t('wms.common.materialDocument') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
-                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
+                <el-form-item :label="$t('common.fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" />
+                <el-form-item :label="$t('common.fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.fields.postingDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -70,40 +70,40 @@
             <div class="section-heading">
               <span class="step-badge">3</span>
               <div>
-                <div class="section-title">选择物料与库存</div>
-                <div class="section-tip">库存来源固定查询一般库存，不按供应商过滤</div>
+                <div class="section-title">{{ $t('wms.auto.selectMaterialsAndInventory_bdf050') }}</div>
+                <div class="section-tip">{{ $t('wms.auto.theInventorySourceIs_80913b') }}</div>
               </div>
             </div>
             <div class="toolbar-actions">
-              <span class="row-count">{{ $t('pages.total') }} {{ issueList.length }} {{ $t('pages.rows') }}</span>
-              <el-button type="primary" icon="Plus" :disabled="!hasSelectedSupplier" @click="addManualIssueRow">添加物料</el-button>
+              <span class="row-count">{{ $t('common.label.total') }} {{ issueList.length }} {{ $t('common.label.rows') }}</span>
+              <el-button type="primary" icon="Plus" :disabled="!hasSelectedSupplier" @click="addManualIssueRow">{{ $t('wms.purchaseOrderSubcontractIssue.addMaterial') }}</el-button>
             </div>
           </div>
 
-          <el-empty v-if="issueList.length === 0" :image-size="72" description="请先选择供应商，再添加发料物料" />
+          <el-empty v-if="issueList.length === 0" :image-size="72" :description="$t('wms.auto.pleaseSelectASupplier_babbb4')" />
           <el-table v-else :data="issueList" border stripe style="width: 100%" max-height="420">
             <el-table-column type="index" width="50" align="center" />
-            <el-table-column :label="$t('fields.materialCode')" min-width="135">
+            <el-table-column :label="$t('common.fields.materialCode')" min-width="135">
               <template #default="scope">
                 <el-link type="primary" :underline="false" @click="openItemDialog(scope.row)">
-                  {{ scope.row.materialCode || '选择物料' }}
+                  {{ scope.row.materialCode || $t('wms.auto.selectMaterials_384f68') }}
                 </el-link>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" show-overflow-tooltip min-width="160" />
-            <el-table-column label="库存来源" min-width="250">
+            <el-table-column :label="$t('common.fields.materialDescription')" prop="materialDesc" show-overflow-tooltip min-width="160" />
+            <el-table-column :label="$t('wms.auto.inventorySource_500358')" min-width="250">
               <template #default="scope">
                 <div class="inventory-source-cell">
                   <div v-if="scope.row.locationCode">
-                    <span>库位：{{ scope.row.locationCode || '-' }}</span>
-                    <span class="inventory-batch">批次：{{ scope.row.batchCode || '-' }}</span>
+                    <span>{{ $t('wms.auto.storageLocation_a064b5') }}{{ scope.row.locationCode || '-' }}</span>
+                    <span class="inventory-batch">{{ $t('wms.auto.batch_eae85d') }}{{ scope.row.batchCode || '-' }}</span>
                   </div>
-                  <el-tag v-else type="warning" size="small">未选择库存</el-tag>
+                  <el-tag v-else type="warning" size="small">{{ $t('wms.auto.noInventorySelected_eab6dc') }}</el-tag>
                   <el-button type="primary" link icon="Search" @click="openInventoryDialog(scope.$index, scope.row)"></el-button>
                 </div>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('fields.issueQuantity')" align="center" min-width="200">
+            <el-table-column :label="$t('common.fields.issueQuantity')" align="center" min-width="200">
               <template #default="scope">
                 <div class="issue-qty-cell">
                   <el-input-number v-model="scope.row.issueQuantity" :min="0" :max="resolveIssueQuantityMax(scope.row)" :precision="3" size="small" controls-position="right" @change="handleIssueQuantityChange(scope.row)" />
@@ -111,7 +111,7 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('common.operations')" width="80" align="center">
+            <el-table-column :label="$t('common.label.operations')" width="80" align="center">
               <template #default="scope">
                 <el-button type="danger" link icon="Delete" @click="removeFromIssueList(scope.$index)"></el-button>
               </template>
@@ -121,10 +121,10 @@
 
         <div class="submit-area">
           <div class="submit-summary">
-            <span>供应商：{{ selectedSupplier.supplierCode || '未选择' }}</span>
-            <span>明细：{{ issueList.length }} {{ $t('pages.rows') }}</span>
+            <span>{{ $t('wms.auto.supplier_c8536b') }}{{ selectedSupplier.supplierCode || $t('wms.auto.notSelected_53e2db') }}</span>
+            <span>{{ $t('wms.auto.details_14df30') }}{{ issueList.length }} {{ $t('common.label.rows') }}</span>
           </div>
-          <el-button :loading="buttonLoading" type="primary" size="large" @click="submitForm" :disabled="!hasSelectedSupplier || issueList.length === 0" v-hasPermi="['wms:purchaseOrder:subcontractIssue']"> 541 发料 </el-button>
+          <el-button :loading="buttonLoading" type="primary" size="large" @click="submitForm" :disabled="!hasSelectedSupplier || issueList.length === 0" v-hasPermi="['wms:purchaseOrder:subcontractIssue']"> {{ $t('wms.auto.materialIssue_703ae0') }} </el-button>
         </div>
       </el-card>
     </el-col>
@@ -220,7 +220,7 @@ const createEmptyIssueRow = () => ({
 
 const addManualIssueRow = () => {
   if (!hasSelectedSupplier.value) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectTheMaterialSupplierFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseOrderSubcontractIssue.selectTheMaterialSupplierFirst'));
     return;
   }
   issueList.value.push(createEmptyIssueRow());
@@ -228,7 +228,7 @@ const addManualIssueRow = () => {
 
 const openItemDialog = (row: any) => {
   if (!hasSelectedSupplier.value) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectTheMaterialSupplierFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseOrderSubcontractIssue.selectTheMaterialSupplierFirst'));
     return;
   }
   currentItemRow.value = row;
@@ -282,7 +282,7 @@ const supplierSelectCallBack = (record: any) => {
   const nextSupplierCode = String(record.supplierCode || '').trim();
   const nextSupplierName = String(record.supplierName || '').trim();
   if (!nextSupplierCode) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.supplierCodeRequired'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.supplierCodeRequired'));
     return;
   }
 
@@ -312,11 +312,11 @@ const resolveIssueQuantityMax = (row: any) => {
 
 const openInventoryDialog = (index: number, row: any) => {
   if (!hasSelectedSupplier.value) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectTheMaterialSupplierFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseOrderSubcontractIssue.selectTheMaterialSupplierFirst'));
     return;
   }
   if (!String(row.materialCode || '').trim()) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectMaterialFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.selectMaterialFirst'));
     return;
   }
   inventoryDialogIndex.value = index;

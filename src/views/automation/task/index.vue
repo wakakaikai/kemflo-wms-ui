@@ -4,26 +4,26 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="任务类型" prop="taskType">
-              <el-select v-model="queryParams.taskType" placeholder="任务类型" clearable style="width: 160px">
-                <el-option label="节点执行" value="NODE_EXECUTION" />
-                <el-option label="集成调用" value="INTEGRATION" />
-                <el-option label="设备命令" value="DEVICE_COMMAND" />
-                <el-option label="定时触发" value="SCHEDULED" />
+            <el-form-item :label="$t('automation.task.taskType')" prop="taskType">
+              <el-select v-model="queryParams.taskType" :placeholder="$t('automation.task.taskType')" clearable style="width: 160px">
+                <el-option :label="$t('automation.task.nodeExecution')" value="NODE_EXECUTION" />
+                <el-option :label="$t('automation.task.integrationCall')" value="INTEGRATION" />
+                <el-option :label="$t('automation.task.deviceCommand')" value="DEVICE_COMMAND" />
+                <el-option :label="$t('automation.common.scheduledTrigger')" value="SCHEDULED" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="queryParams.status" placeholder="任务状态" clearable style="width: 140px">
-                <el-option :label="$t('pages.pendingExecution')" value="PENDING" />
-                <el-option :label="$t('pageLabels.running')" value="RUNNING" />
-                <el-option :label="$t('pages.success')" value="SUCCESS" />
-                <el-option :label="$t('pages.failed')" value="FAILED" />
-                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.label.taskStatus')" clearable style="width: 140px">
+                <el-option :label="$t('common.label.pendingExecution')" value="PENDING" />
+                <el-option :label="$t('common.label.running')" value="RUNNING" />
+                <el-option :label="$t('common.label.success')" value="SUCCESS" />
+                <el-option :label="$t('common.label.failed')" value="FAILED" />
+                <el-option :label="$t('common.message.cancelled')" value="CANCELLED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -34,7 +34,7 @@
       <template #header>
         <el-row :gutter="10">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Refresh" @click="handleBatchRetry">批量重试</el-button>
+            <el-button type="primary" plain icon="Refresh" @click="handleBatchRetry">{{ $t('automation.task.retrySelected') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
@@ -42,32 +42,32 @@
 
       <el-table v-loading="loading" :data="taskList" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column :label="$t('fields.instanceId')" prop="instanceId" min-width="100" />
-        <el-table-column label="任务类型" align="center" width="120" prop="taskType" />
-        <el-table-column :label="$t('common.status')" align="center" width="100">
+        <el-table-column :label="$t('common.fields.instanceId')" prop="instanceId" min-width="100" />
+        <el-table-column :label="$t('automation.task.taskType')" align="center" width="120" prop="taskType" />
+        <el-table-column :label="$t('common.label.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="taskStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.priority')" align="center" width="70" prop="priority" />
-        <el-table-column :label="$t('pageLabels.retryCount')" align="center" width="100">
+        <el-table-column :label="$t('common.fields.priority')" align="center" width="70" prop="priority" />
+        <el-table-column :label="$t('automation.common.retryCount')" align="center" width="100">
           <template #default="scope">
             <span>{{ scope.row.retryCount || 0 }} / {{ scope.row.maxRetryCount || 3 }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="最后错误" prop="lastError" min-width="200" show-overflow-tooltip />
-        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('automation.auto.finalError_03af10')" prop="lastError" min-width="200" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="120">
+        <el-table-column fixed="right" align="center" :label="$t('common.label.operations')" width="120">
           <template #default="scope">
             <el-button
               v-if="scope.row.status === 'FAILED'"
               link type="primary" icon="Refresh"
               @click="handleRetry(scope.row)"
-            >{{ $t('pageLabels.retry') }}</el-button>
+            >{{ $t('common.label.retry') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -145,23 +145,23 @@ const handleSelectionChange = (selection: AutoTaskVo[]) => {
 
 /** 重试 */
 const handleRetry = async (row: AutoTaskVo) => {
-  await proxy?.$modal.confirm(translateMessage('feedback.retryThisTask'));
+  await proxy?.$modal.confirm(translateMessage('automation.task.retryThisTask'));
   await retryTask(row.id);
-  proxy?.$modal.msgSuccess(translateMessage('feedback.retryTriggered'));
+  proxy?.$modal.msgSuccess(translateMessage('automation.common.retryTriggered'));
   await getList();
 };
 
 /** 批量重试 */
 const handleBatchRetry = async () => {
   if (selectedIds.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectTasksToRetry'));
+    proxy?.$modal.msgWarning(translateMessage('automation.task.selectTasksToRetry'));
     return;
   }
   await proxy?.$modal.confirm('确认重试选中的 ' + selectedIds.value.length + ' 个任务?');
   for (const id of selectedIds.value) {
     await retryTask(id);
   }
-  proxy?.$modal.msgSuccess(translateMessage('feedback.batchRetrySuccessful'));
+  proxy?.$modal.msgSuccess(translateMessage('automation.task.batchRetrySuccessful'));
   await getList();
 };
 

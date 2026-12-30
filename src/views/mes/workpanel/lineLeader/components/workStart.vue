@@ -7,12 +7,12 @@
           <el-icon><VideoPlay /></el-icon>
         </div>
         <div>
-          <h2 class="work-start-title">{{ $t('pages.startProduction') }}</h2>
-          <p>确认班别与开工人员，创建本次生产开工记录</p>
+          <h2 class="work-start-title">{{ $t('mes.lineLeader.startProduction') }}</h2>
+          <p>{{ $t('mes.lineLeader.confirmTheShiftAndStaffToStartProduction') }}</p>
         </div>
       </div>
       <div class="shop-order-badge">
-        <span>当前工单</span>
+        <span>{{ $t('common.label.currentWorkOrder') }}</span>
         <strong>{{ podConfig.shopOrder || '-' }}</strong>
       </div>
     </div>
@@ -56,28 +56,28 @@
       />
 
       <div class="work-start-footer">
-        <span class="footer-tip">待上线员工将在确认开工后统一上线</span>
-        <el-button class="work-start-action-button" size="large" @click="goBack">{{ $t('common.cancel') }}</el-button>
-        <el-button class="work-start-action-button" type="primary" size="large" :loading="submitLoading" @click="handleWorkStart">确认开工</el-button>
+        <span class="footer-tip">{{ $t('mes.lineLeader.pendingStaffWillClockInWhenYouConfirmTheStart') }}</span>
+        <el-button class="work-start-action-button" size="large" @click="goBack">{{ $t('common.action.cancel') }}</el-button>
+        <el-button class="work-start-action-button" type="primary" size="large" :loading="submitLoading" @click="handleWorkStart">{{ $t('mes.lineLeader.confirmStart') }}</el-button>
       </div>
     </el-card>
 
-    <el-dialog v-model="employeeConflictDialog.visible" title="员工已在线，请选择需要下线的条目" width="760px" append-to-body :close-on-click-modal="false" @closed="showNextEmployeeConflict">
-      <el-alert type="warning" :closable="false" show-icon class="mb-[12px]" :title="employeeConflictDialog.status?.message || '员工已在其他位置上线，下线所选记录后可在当前工单重新上线'" />
+    <el-dialog v-model="employeeConflictDialog.visible" :title="$t('mes.lineLeader.employeeAlreadyClockedInSelectEntriesToClockOut')" width="760px" append-to-body :close-on-click-modal="false" @closed="showNextEmployeeConflict">
+      <el-alert type="warning" :closable="false" show-icon class="mb-[12px]" :title="employeeConflictDialog.status?.message || $t('mes.lineLeader.clockIn.conflictHint')" />
       <el-table ref="employeeConflictTableRef" :data="employeeConflictDialog.status?.onlineBindingList || []" max-height="320" @selection-change="handleConflictSelectionChange">
         <el-table-column type="selection" width="48" />
-        <el-table-column label="上线说明" min-width="420">
+        <el-table-column :label="$t('mes.lineLeader.clockIn.details')" min-width="420">
           <template #default="{ row }">
             {{ formatOnlineBindingDesc(row) }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="120" />
-        <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" width="140" />
-        <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" min-width="170" />
+        <el-table-column :label="$t('common.fields.workCenter')" prop="workCenter" width="120" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" prop="shopOrder" width="140" />
+        <el-table-column :label="$t('common.fields.clockInTime')" prop="onLineTime" min-width="170" />
       </el-table>
       <template #footer>
-        <el-button @click="employeeConflictDialog.visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="confirmEmployeeConflict">加入待上线列表</el-button>
+        <el-button @click="employeeConflictDialog.visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="confirmEmployeeConflict">{{ $t('mes.lineLeader.addToClockInQueue') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -91,13 +91,13 @@ import { useRoute, useRouter } from 'vue-router';
 import {
   checkEmployeeOnlineStatus,
   getProductionShiftList,
-  getWorkPanelData,
-  getWorkPanelStartTimeLimit,
   listEmployeeFavorite,
+  listWorkPanelOnlineBindings,
   saveEmployeeFavorite,
   startWork
 } from '@/api/mes/workpanel';
-import type { WorkCenterEmployeeBindingVO, WorkPanelEmployeeFavoriteVO, WorkPanelProductionShiftVO, WorkPanelStartTimeLimitVO } from '@/api/mes/workpanel/types';
+import { getCurrentSapAccountingPeriod } from '@/api/mes/sapAccountingPeriod';
+import type { WorkCenterEmployeeBindingVO, WorkPanelEmployeeFavoriteVO, WorkPanelProductionShiftVO } from '@/api/mes/workpanel/types';
 import type { WorkPanelEmployeeForm, WorkPanelEmployeeOnlineStatusVO } from '@/api/mes/workpanel/types';
 import { listShopOrder } from '@/api/mes/shopOrder';
 import WorkStartPanel from './WorkStartPanel.vue';
@@ -134,7 +134,6 @@ const podConfig = ref<Record<string, any>>({});
 const productionShiftList = ref<WorkPanelProductionShiftVO[]>([]);
 const productionShiftLoading = ref(false);
 const submitLoading = ref(false);
-const onlineEmployeeList = ref<WorkCenterEmployeeBindingVO[]>([]);
 const workCenterOnlineEmployeeList = ref<WorkCenterEmployeeBindingVO[]>([]);
 const employeeFavoriteList = ref<EmployeeFavorite[]>([]);
 const pendingEmployeeList = ref<WorkPanelEmployeeForm[]>([]);
@@ -163,7 +162,7 @@ const quickForm = reactive({
   startDateTime: ''
 });
 
-const startTimeLimit = reactive<WorkPanelStartTimeLimitVO>({
+const startTimeLimit = reactive({
   minStartDateTime: '',
   maxStartDateTime: ''
 });
@@ -225,11 +224,11 @@ const ensurePlannedItem = async () => {
 
 const requirePanelSelection = () => {
   if (!podConfig.value.resource) {
-    ElMessage.warning(translateMessage('feedback.selectAResourceFirst'));
+    ElMessage.warning(translateMessage('mes.common.selectAResourceFirst'));
     return false;
   }
   if (!podConfig.value.shopOrder) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderNumberFirst'));
+    ElMessage.warning(translateMessage('common.message.selectAWorkOrderNumberFirst'));
     return false;
   }
   return true;
@@ -237,7 +236,7 @@ const requirePanelSelection = () => {
 
 const shopOrderOnlineEmployeeList = computed(() => {
   const shopOrder = podConfig.value.shopOrder;
-  const onlineList = shopOrder ? onlineEmployeeList.value.filter((item) => item.shopOrder === shopOrder) : onlineEmployeeList.value;
+  const onlineList = workCenterOnlineEmployeeList.value.filter((item) => item.shopOrder === shopOrder);
   const onlineEmployeeIds = new Set(onlineList.map((item) => item.employeeId));
   const pendingList: WorkCenterEmployeeBindingVO[] = pendingEmployeeList.value
     .filter((item) => !onlineEmployeeIds.has(item.employeeId))
@@ -265,30 +264,16 @@ const workStartStandardPerson = computed(() => podConfig.value.standardPersonNum
 
 const selectedProductionShift = computed(() => productionShiftList.value.find((item) => item.shiftId === quickForm.productionShift));
 
-const loadOnlineEmployees = async () => {
-  if (!podConfig.value.shopOrder && !podConfig.value.resource) {
-    onlineEmployeeList.value = [];
-    workCenterOnlineEmployeeList.value = [];
-    return;
-  }
-  const res = await getWorkPanelData({
-    workCenter: podConfig.value.workCenter,
-    resrce: podConfig.value.resource,
-    shopOrder: podConfig.value.shopOrder
-  });
-  onlineEmployeeList.value = res.data?.onlineEmployeeList || [];
-};
-
 const loadWorkCenterOnlineEmployees = async () => {
   if (!podConfig.value.workCenter && !podConfig.value.resource) {
     workCenterOnlineEmployeeList.value = [];
     return;
   }
-  const res = await getWorkPanelData({
+  const res = await listWorkPanelOnlineBindings({
     workCenter: podConfig.value.workCenter,
     resrce: podConfig.value.resource
   });
-  workCenterOnlineEmployeeList.value = res.data?.onlineEmployeeList || [];
+  workCenterOnlineEmployeeList.value = res.data || [];
 };
 
 const loadEmployeeFavorites = async () => {
@@ -330,9 +315,9 @@ const handleProductionShiftChange = (shiftId: string) => {
 };
 
 const loadStartTimeLimit = async () => {
-  const { data } = await getWorkPanelStartTimeLimit();
-  startTimeLimit.minStartDateTime = data?.minStartDateTime || '';
-  startTimeLimit.maxStartDateTime = data?.maxStartDateTime || '';
+  const { data } = await getCurrentSapAccountingPeriod();
+  startTimeLimit.minStartDateTime = String(data?.period || '').replace('T', ' ');
+  startTimeLimit.maxStartDateTime = '';
 };
 
 const validateStartTimeLimit = () => {
@@ -348,12 +333,12 @@ const validateStartTimeLimit = () => {
 const validateStartShiftTime = () => {
   const shift = selectedProductionShift.value;
   if (!shift) {
-    ElMessage.warning(translateMessage('feedback.selectAShiftFirst'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectAShiftFirst'));
     return false;
   }
   const startDateTime = quickForm.startDateTime || now();
   if (!isDateTimeWithinShift(startDateTime, shift.startTime, shift.endTime)) {
-    ElMessage.warning(`开工时间不在班别时间(${shift.startTime || '-'}~${shift.endTime || '-'})之内`);
+    ElMessage.warning(translateMessage('mes.lineLeader.outsideShift', { start: shift.startTime || '-', end: shift.endTime || '-' }));
     return false;
   }
   return true;
@@ -391,7 +376,7 @@ const validateAndAddWorkStartEmployee = async (employee: EmployeeFavorite) => {
   const employeeId = employee.employeeId.trim().toUpperCase();
   if (!employeeId) return;
   if (pendingEmployeeList.value.some((item) => item.employeeId === employeeId)) {
-    ElMessage.warning(`${employeeId} 已在待上线列表中`);
+    ElMessage.warning(translateMessage('mes.lineLeader.queued', { id: employeeId }));
     return;
   }
 
@@ -406,7 +391,7 @@ const validateAndAddWorkStartEmployee = async (employee: EmployeeFavorite) => {
     return;
   }
   if (status.onlineStatus === 1 || status.onlineStatus === 2) {
-    ElMessage.warning(status.message || `${employeeId} 已在线`);
+    ElMessage.warning(status.message || translateMessage('mes.lineLeader.clockIn.already', { id: employeeId }));
     return;
   }
 
@@ -431,7 +416,7 @@ const handleConflictSelectionChange = (rows: WorkCenterEmployeeBindingVO[]) => {
 const confirmEmployeeConflict = () => {
   if (!employeeConflictDialog.employee) return;
   if (!selectedConflictBindingIds.value.length) {
-    ElMessage.warning(translateMessage('feedback.selectRecordsToClockOut'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectRecordsToClockOut'));
     return;
   }
   addPendingEmployee(employeeConflictDialog.employee, [...selectedConflictBindingIds.value]);
@@ -441,9 +426,9 @@ const confirmEmployeeConflict = () => {
 const formatOnlineBindingDesc = (binding: WorkCenterEmployeeBindingVO) => {
   const employeeId = binding.employeeId || employeeConflictDialog.employee?.employeeId || '';
   if (binding.shopOrder) {
-    return `${employeeId} 于 ${binding.onLineTime || '-'} 在工作中心 ${binding.workCenter || '-'} 的工单 ${binding.shopOrder} 上线`;
+    return translateMessage('mes.lineLeader.clockIn.onOrder', { id: employeeId, time: binding.onLineTime || '-', center: binding.workCenter || '-', order: binding.shopOrder });
   }
-  return `${employeeId} 于 ${binding.onLineTime || '-'} 在工作中心 ${binding.workCenter || '-'} 上线`;
+  return translateMessage('mes.lineLeader.clockIn.onCenter', { id: employeeId, time: binding.onLineTime || '-', center: binding.workCenter || '-' });
 };
 
 const addWorkStartEmployeeFromInput = async () => {
@@ -472,7 +457,7 @@ const addWorkStartEmployeesFromFavorites = async (rows: EmployeeFavorite[]) => {
     addedCount = pendingEmployeeList.value.length - beforeCount;
     showNextEmployeeConflict();
     if (addedCount > 0) {
-      ElMessage.success(`已加入 ${addedCount} 名待上线员工`);
+      ElMessage.success(translateMessage('mes.lineLeader.added', { count: addedCount }));
     }
   } finally {
     employeeAdding.value = false;
@@ -493,12 +478,12 @@ const addFavorite = async (employee: EmployeeFavorite) => {
 const addFavoriteFromWorkStartInput = async () => {
   const employeeId = workStartCardInput.value.trim();
   if (!employeeId) {
-    ElMessage.warning(translateMessage('feedback.enterEmployeeNumberFirst'));
+    ElMessage.warning(translateMessage('mes.lineLeader.enterEmployeeNumberFirst'));
     return;
   }
   try {
     await addFavorite({ employeeId, employeeName: '' });
-    ElMessage.success(translateMessage('feedback.addedToFavorites'));
+    ElMessage.success(translateMessage('mes.lineLeader.addedToFavorites'));
   } catch {
     /* request 拦截器已提示 */
   }
@@ -516,7 +501,7 @@ const goBack = () => {
 const handleWorkStart = async () => {
   if (!requirePanelSelection()) return;
   if (!quickForm.productionShift) {
-    ElMessage.warning(translateMessage('feedback.selectAShiftFirst'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectAShiftFirst'));
     return;
   }
   if (!validateStartTimeLimit()) {
@@ -533,13 +518,13 @@ const handleWorkStart = async () => {
       shopOrder: podConfig.value.shopOrder,
       productionShift: quickForm.productionShift,
       startDateTime: quickForm.startDateTime || now(),
-      personNumber: onlineEmployeeList.value.length,
+      personNumber: workStartActualPersonNumber.value,
       machineNumber: 1,
       moduleNumber: 1,
       businessType: 1,
       employeeList: pendingEmployeeList.value.map((item) => ({ ...item }))
     });
-    ElMessage.success(translateMessage('feedback.productionStartRegistered'));
+    ElMessage.success(translateMessage('mes.lineLeader.productionStartRegistered'));
     goBack();
   } finally {
     submitLoading.value = false;
@@ -558,7 +543,6 @@ onMounted(async () => {
   await Promise.all([
     loadStartTimeLimit(),
     loadProductionShiftList(quickForm.startDateTime),
-    loadOnlineEmployees(),
     loadWorkCenterOnlineEmployees(),
     loadEmployeeFavorites()
   ]);

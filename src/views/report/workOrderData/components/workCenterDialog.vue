@@ -2,15 +2,15 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="70%" append-to-body>
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item :label="$t('fields.description')" prop="description">
-          <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.description')" prop="description">
+          <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
         </el-form-item>
       </el-form>
 
@@ -23,21 +23,22 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('fields.description')" align="center" prop="description" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status" />
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.fields.description')" align="center" prop="description" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status" />
       </el-table>
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
 
       <template #footer>
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listWorkCenter, getWorkCenter, delWorkCenter, addWorkCenter, updateWorkCenter } from '@/api/mes/workCenter';
 import { WorkCenterVO, WorkCenterQuery, WorkCenterForm } from '@/api/mes/workCenter/types';
 import useDialog from '@/hooks/useDialog';
@@ -106,7 +107,7 @@ const data = reactive<PageData<WorkCenterForm, WorkCenterQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择工作中心'
+  title: translateMessage('report.auto.selectWorkCenter_1b4f09')
 });
 
 /** 查询工作中心列表 */

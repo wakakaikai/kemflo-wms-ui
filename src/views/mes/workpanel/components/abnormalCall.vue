@@ -6,7 +6,7 @@
         <el-icon class="mr-1">
           <Box />
         </el-icon>
-        {{ $t('fields.material') }}
+        {{ $t('common.fields.material') }}
         <div class="indicator-bar"></div>
       </el-button>
 
@@ -15,7 +15,7 @@
         <el-icon class="mr-1">
           <Setting />
         </el-icon>
-        {{ $t('fields.device') }}
+        {{ $t('common.fields.device') }}
         <div class="indicator-bar"></div>
       </el-button>
 
@@ -23,9 +23,7 @@
       <el-button type="danger" class="call-btn quality-call relative" @click="handleQualityCall">
         <el-icon class="mr-1">
           <Medal />
-        </el-icon>
-        品质
-        <div class="indicator-bar"></div>
+        </el-icon> {{ $t('mes.auto.quality_8c6c3f') }} <div class="indicator-bar"></div>
       </el-button>
 
       <!-- 其他呼叫 (紫色) -->
@@ -33,7 +31,7 @@
         <el-icon class="mr-1">
           <MoreFilled />
         </el-icon>
-        {{ $t('pageLabels.other') }}
+        {{ $t('common.label.other') }}
         <div class="indicator-bar"></div>
       </el-button>
 
@@ -50,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { Box, Setting, Medal, MoreFilled, Close } from '@element-plus/icons-vue';
 import * as services from '@/api/mes/workpanel';
 const emit = defineEmits(['material-call', 'equipment-call', 'quality-call', 'other-call', 'cancel']);
@@ -58,8 +57,8 @@ const handleMaterialCall = () => {
   services.sendMesWebSocket({
     sessionKeys: [1, '1831986097686552578'],
     message: JSON.stringify({
-      'title': '物料呼叫',
-      'content': 'SA0081生产线需要物料补给',
+      'title': translateMessage('mes.auto.materialCall_3537a1'),
+      'content': translateMessage('mes.auto.sa0081ProductionLineRequires_ba9d47'),
       'category': 'alert',
       'priority': 3,
       'line': 'SA0081',
@@ -73,8 +72,8 @@ const handleEquipmentCall = () => {
   services.sendMesWebSocket({
     sessionKeys: [1, '1831986097686552578'],
     message: JSON.stringify({
-      'title': '设备呼叫',
-      'content': 'SA0081安规设备故障',
+      'title': translateMessage('mes.auto.deviceCall_0bf121'),
+      'content': translateMessage('mes.auto.sa0081SafetyEquipmentFailure_7e26c3'),
       'category': 'alert',
       'priority': 3,
       'line': 'SA0081',

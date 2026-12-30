@@ -3,11 +3,11 @@
     <div class="detail-header">
       <el-button class="detail-back-btn" text @click="goBack">
         <el-icon><ArrowLeftBold /></el-icon>
-        <span>{{ $t('common.back') }}</span>
+        <span>{{ $t('common.action.back') }}</span>
       </el-button>
       <el-divider direction="vertical" class="detail-header-divider" />
       <div class="detail-header-content">
-        <span class="detail-title">{{ demandNo || '发料任务明细' }}</span>
+        <span class="detail-title">{{ demandNo || $t('wms.auto.materialIssuanceTaskDetails_5fc393') }}</span>
         <dict-tag v-if="summary?.demandType" :options="wms_prepare_demand_type" :value="summary.demandType" class="detail-header-tag" />
         <dict-tag v-if="summary?.demandStatus" :options="wms_prepare_demand_status" :value="summary.demandStatus" class="detail-header-tag" />
       </div>
@@ -17,9 +17,9 @@
       <issue-task-line-card-list :rows="lineList" :loading="loading" :total="total" v-model:page-num="queryParams.pageNum" v-model:page-size="queryParams.pageSize" :selected-line-ids="selectedLineIds" :selected-total-count="selectedLineIds.size" :issueable-count="selectedIssueableRows.length" :consignment-print-count="selectedConsignmentPrintRows.length" :result-message="resultMessage" :result-status="resultStatus" @pagination="handlePagination" @toggle-select-all="toggleSelectAllCards" @toggle-select="toggleLineSelect" @actual-issue-change="updateLineActualIssueQty" @print="printSingleLine" @issue="openLineIssueAction" @print-selected="printSelectedLines" @print-consignment-selected="printSelectedConsignmentLines" @issue-selected="issueSelectedLines">
         <template #summary>
           <div class="detail-summary-bar">
-            <span class="detail-summary-item">领料人：{{ formatMaterialUser(summary) }}</span>
-            <span class="detail-summary-item">当前仓别：{{ currentWarehouseLabel }}</span>
-            <span class="detail-summary-item">目标库位：{{ targetWarehouseLabel }}</span>
+            <span class="detail-summary-item">{{ $t('wms.auto.materialCollector_c137cd') }}{{ formatMaterialUser(summary) }}</span>
+            <span class="detail-summary-item">{{ $t('wms.auto.currentWarehouse_8c6c62') }}{{ currentWarehouseLabel }}</span>
+            <span class="detail-summary-item">{{ $t('wms.auto.targetStorageLocation_820e36') }}{{ targetWarehouseLabel }}</span>
           </div>
         </template>
       </issue-task-line-card-list>
@@ -133,17 +133,17 @@ const syncSelectedRowsFromList = (rows: IssueTaskLineVO[]) => {
 
 const printLines = async (rows: IssueTaskLineVO[], printMode: 'normal' | 'consignment') => {
   if (!rows.length) {
-    ElMessage.warning(printMode === 'consignment' ? '请选择特殊库存标识为 K 的托售物料' : '请选择要打印的备料明细');
+    ElMessage.warning(printMode === 'consignment' ? translateMessage('wms.auto.pleaseSelectConsignmentMaterials_2ff30d') : translateMessage('wms.auto.pleaseSelectTheMaterial_b9f423'));
     return;
   }
   try {
     await issuePrintRef.value?.print(rows, { ...buildPrintContext(), printMode });
   } catch (error) {
     if (error instanceof Error && error.message === 'PRINT_WINDOW_BLOCKED') {
-      ElMessage.warning(translateMessage('feedback.browserBlockedPrintingAllowPopUpsAndRetry'));
+      ElMessage.warning(translateMessage('wms.common.browserBlockedPrintingAllowPopUpsAndRetry'));
       return;
     }
-    ElMessage.error(translateMessage('feedback.printingFailedRetry'));
+    ElMessage.error(translateMessage('wms.common.printingFailedRetry'));
   }
 };
 
@@ -162,7 +162,7 @@ const printSelectedConsignmentLines = () => {
 const issueSelectedLines = () => {
   const rows = selectedIssueableRows.value;
   if (!rows.length) {
-    ElMessage.warning(translateMessage('feedback.selectEligibleMaterialIssueLines'));
+    ElMessage.warning(translateMessage('wms.issueTask.selectEligibleMaterialIssueLines'));
     return;
   }
   batchIssueRows.value = rows;
@@ -274,7 +274,7 @@ const loadPage = async (resetSelection = false) => {
 
 const openLineIssueAction = (row: IssueTaskLineVO) => {
   if (!canExecuteIssueTaskLine261(row) || row.demandId == null) {
-    proxy?.$modal?.msgWarning(translateMessage('feedback.cannotIssueWithoutDemandOrLocationInformation'));
+    proxy?.$modal?.msgWarning(translateMessage('wms.issueTask.cannotIssueWithoutDemandOrLocationInformation'));
     return;
   }
   resultMessage.value = '';

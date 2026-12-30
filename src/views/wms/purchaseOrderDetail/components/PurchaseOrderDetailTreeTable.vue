@@ -17,6 +17,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref } from 'vue';
 import { PurchaseOrderDetailVO } from '@/api/wms/purchaseOrderDetail/types';
 import PurchaseOrderDetailHistoryColumns from './PurchaseOrderDetailHistoryColumns.vue';
@@ -41,7 +42,7 @@ const props = withDefaults(
   {
     mode: 'history',
     columns: () => [],
-    receivedQuantityLabel: '已收数量',
+    receivedQuantityLabel: translateMessage('wms.common.receivedQuantity'),
     showMoveType: true,
     selectable: true,
     loading: false,

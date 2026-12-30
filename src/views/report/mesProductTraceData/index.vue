@@ -3,44 +3,44 @@
     <div ref="captureRef" class="p-2 mes-product-trace" :class="{ 'is-capturing': capturing }">
       <el-card shadow="hover">
         <el-form ref="queryFormRef" :model="queryParams" :rules="queryRules" :inline="true" label-width="auto" class="trace-query-form" @submit.prevent>
-          <el-form-item label="追溯条码" prop="sfc" class="trace-query-sfc">
-            <HistoryInput v-model.trim="queryParams.sfc" :config="traceSfcConfig" placeholder="产品条码/关键件条码" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('report.auto.traceabilityBarcode_0e2394')" prop="sfc" class="trace-query-sfc">
+            <HistoryInput v-model.trim="queryParams.sfc" :config="traceSfcConfig" :placeholder="$t('report.auto.productBarcodeCriticalPart_a07968')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
 
         <div
           v-loading="loading"
-          element-loading-text="数据加载中..."
+          :element-loading-text="$t('report.auto.loadingData_de357c')"
           class="trace-result-area"
           :class="{ 'is-loading': loading }"
         >
           <template v-if="hasTraceData">
             <div v-for="(item, index) in resultData" :key="index" class="trace-result-block">
-              <el-divider content-position="left">{{ $t('pages.basicInformation') }}</el-divider>
+              <el-divider content-position="left">{{ $t('common.label.basicInformation') }}</el-divider>
               <el-descriptions :column="3" border class="trace-descriptions">
-                <el-descriptions-item :label="$t('fields.productBarcode')">{{ item.transferSfc }}</el-descriptions-item>
-                <el-descriptions-item label="追溯码">{{ item.oldSfc }}</el-descriptions-item>
-                <el-descriptions-item label="栈板码/外箱">{{ item.palletSnVo?.palletNo || '' }}</el-descriptions-item>
-                <el-descriptions-item label="条码状态">{{ item.sfcStatusDesc || item.sfcStatus || '' }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('pages.destination')">{{ formatTraceDestWarehouse(item) }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.workOrderNumber')">{{ item.shopOrderVo?.shopOrder }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.itemNumber')">{{ item.shopOrderVo?.itemBo }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.description')">{{ item.itemDesc }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.plannedRouting')">{{ item.shopOrderVo?.plannedRouterBo }}</el-descriptions-item>
-                <el-descriptions-item label="实际工艺路线">{{ item.shopOrderVo?.routerBo }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.workCenter')">{{ item.shopOrderVo?.plannedWorkCenterBo }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('pageLabels.barcodeCount')">{{ formatTraceQty(item.qty) }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.plannedQuantity')">{{ formatTraceQty(item.shopOrderVo?.qtyToBuild) }}</el-descriptions-item>
-                <el-descriptions-item :label="$t('fields.completedQuantity')">{{ formatTraceQty(item.shopOrderVo?.qtyDone) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.productBarcode')">{{ item.transferSfc }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('report.auto.traceabilityCode_68df7c')">{{ item.oldSfc }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('report.auto.palletCodeOuterBox_edff41')">{{ item.palletSnVo?.palletNo || '' }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('report.auto.barcodeStatus_376350')">{{ item.sfcStatusDesc || item.sfcStatus || '' }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.label.destination')">{{ formatTraceDestWarehouse(item) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.workOrderNumber')">{{ item.shopOrderVo?.shopOrder }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.itemNumber')">{{ item.shopOrderVo?.itemBo }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.description')">{{ item.itemDesc }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.plannedRouting')">{{ item.shopOrderVo?.plannedRouterBo }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.label.actualRouting')">{{ item.shopOrderVo?.routerBo }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.workCenter')">{{ item.shopOrderVo?.plannedWorkCenterBo }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.label.barcodeCount')">{{ formatTraceQty(item.qty) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.plannedQuantity')">{{ formatTraceQty(item.shopOrderVo?.qtyToBuild) }}</el-descriptions-item>
+                <el-descriptions-item :label="$t('common.fields.completedQuantity')">{{ formatTraceQty(item.shopOrderVo?.qtyDone) }}</el-descriptions-item>
                 <el-descriptions-item label="FQC">{{ item.fqcSfc || '' }}</el-descriptions-item>
               </el-descriptions>
 
               <template v-if="item.palletOutboundVoList?.length">
-                <el-divider content-position="left">出货信息</el-divider>
+                <el-divider content-position="left">{{ $t('report.auto.shipmentInformation_29f527') }}</el-divider>
                 <trace-table :columns="palletOutboundColumns" :data="item.palletOutboundVoList">
                   <template #outboundStatus="{ row }">
                     <el-tag :type="getOutboundBindStatusMeta(row.status).type" size="small">
@@ -50,45 +50,45 @@
                 </trace-table>
               </template>
 
-              <el-divider content-position="left">{{ $t('fields.routing') }}</el-divider>
+              <el-divider content-position="left">{{ $t('common.fields.routing') }}</el-divider>
               <el-steps :active="item.sfcStep ?? 0" finish-status="success" size="small" class="trace-steps">
                 <el-step v-for="(step, stepIdx) in item.sfcStepVoList || []" :key="stepIdx" :title="step.operation" :description="step.operationDescription" hollow="true" />
               </el-steps>
 
               <template v-if="item.bomComponentVoList?.length">
-                <el-divider content-position="left">{{ $t('entity.workOrderBom') }}</el-divider>
+                <el-divider content-position="left">{{ $t('common.entity.workOrderBom') }}</el-divider>
                 <trace-table :columns="bomColumns" :data="item.bomComponentVoList" />
               </template>
 
               <template v-if="(item.shopOrderVoList?.length ?? 0) > 1">
-                <el-divider content-position="left">工单流转历史</el-divider>
+                <el-divider content-position="left">{{ $t('report.auto.workOrderCirculationHistory_bdf7e0') }}</el-divider>
                 <div class="trace-toolbar">
-                  <el-button plain size="small" @click="shopOrderReverse = !shopOrderReverse">{{ $t('pages.sortOrder') }}</el-button>
+                  <el-button plain size="small" @click="shopOrderReverse = !shopOrderReverse">{{ $t('common.label.sortOrder') }}</el-button>
                 </div>
                 <el-timeline class="trace-timeline">
                   <el-timeline-item v-for="(shopOrderItem, shopOrderIdx) in getShopOrderHistory(item.shopOrderVoList)" :key="shopOrderIdx" hollow>
-                    <span class="trace-meta-text">工单号：{{ shopOrderItem.shopOrder }}</span>
-                    <span class="trace-meta-text trace-meta-text--gap">条码创建时间：{{ shopOrderItem.createTime }}</span>
+                    <span class="trace-meta-text">{{ $t('report.auto.workOrderNo_5ec49d') }}{{ shopOrderItem.shopOrder }}</span>
+                    <span class="trace-meta-text trace-meta-text--gap">{{ $t('report.auto.barcodeCreationTime_3d7b58') }}{{ shopOrderItem.createTime }}</span>
                   </el-timeline-item>
                 </el-timeline>
               </template>
 
-              <el-divider content-position="left">追溯记录</el-divider>
+              <el-divider content-position="left">{{ $t('report.auto.traceabilityRecord_8e2e4b') }}</el-divider>
               <div class="trace-toolbar">
-                <el-button type="primary" size="small" @click="openComponentModal(index)">关键件</el-button>
-                <el-button type="primary" size="small" @click="openNcDataModal(index)">不良记录</el-button>
-                <el-button type="primary" size="small" @click="openActivityLogModal(index)">作业履历</el-button>
-                <el-button plain size="small" @click="traceReverse = !traceReverse">{{ $t('pages.sortOrder') }}</el-button>
+                <el-button type="primary" size="small" @click="openComponentModal(index)">{{ $t('report.mesProductTraceData.keyComponents') }}</el-button>
+                <el-button type="primary" size="small" @click="openNcDataModal(index)">{{ $t('report.mesProductTraceData.defectRecords') }}</el-button>
+                <el-button type="primary" size="small" @click="openActivityLogModal(index)">{{ $t('report.mesProductTraceData.operationHistory') }}</el-button>
+                <el-button plain size="small" @click="traceReverse = !traceReverse">{{ $t('common.label.sortOrder') }}</el-button>
               </div>
 
               <el-timeline class="trace-timeline trace-operation-timeline">
                 <el-timeline-item v-for="(operActivityLogItem, operIdx) in getOperationActivityLogs(item.operationActivityLogVoList)" :key="operIdx" hollow>
                   <div class="trace-operation-block">
                     <div class="trace-operation-title">{{ formatOperationTitle(operActivityLogItem[0]) }}</div>
-                    <el-divider content-position="left">操作记录</el-divider>
+                    <el-divider content-position="left">{{ $t('report.auto.operationLog_6fcdba') }}</el-divider>
                     <trace-table :columns="activityLogColumns" :data="operActivityLogItem" :bordered="false" />
                     <template v-if="getOperAssyList(item, operActivityLogItem).length">
-                      <el-divider content-position="left">关键件记录</el-divider>
+                      <el-divider content-position="left">{{ $t('report.mesProductTraceData.keyComponentRecords') }}</el-divider>
                       <trace-table :columns="componentColumns" :data="getOperAssyList(item, operActivityLogItem)" :bordered="false">
                         <template #removed="{ row }">
                           <el-icon v-if="row.removed === 'true'" color="#f56c6c"><CircleCloseFilled /></el-icon>
@@ -97,10 +97,8 @@
                       </trace-table>
                     </template>
                     <template v-for="(operTestDataItem, testIdx) in getOperTestDataList(item, operActivityLogItem)" :key="testIdx">
-                      <el-divider content-position="left">测试记录</el-divider>
-                      <div class="trace-test-status" :class="getTotalTestStatus(operTestDataItem) === 'PASS' ? 'is-pass' : 'is-fail'">
-                        总测试结果：
-                        <trace-status-tag :status="getTotalTestStatus(operTestDataItem)" :label="getTotalTestStatus(operTestDataItem) === 'PASS' ? '通过' : '失败'" />
+                      <el-divider content-position="left">{{ $t('report.auto.testRecord_69b0f7') }}</el-divider>
+                      <div class="trace-test-status" :class="getTotalTestStatus(operTestDataItem) === 'PASS' ? 'is-pass' : 'is-fail'"> {{ $t('report.auto.overallTestResults_32e89c') }} <trace-status-tag :status="getTotalTestStatus(operTestDataItem)" :label="getTotalTestStatus(operTestDataItem) === 'PASS' ? $t('report.auto.pass_dcc423') : $t('common.label.failed')" />
                       </div>
                       <trace-table :columns="testDataColumns" :data="operTestDataItem" :bordered="false">
                         <template #measureStatus="{ row }">
@@ -124,7 +122,7 @@
           </template>
 
           <template v-else-if="hasComponentOnlyData">
-            <el-divider content-position="left">关键件记录</el-divider>
+            <el-divider content-position="left">{{ $t('report.mesProductTraceData.keyComponentRecords') }}</el-divider>
             <trace-table v-for="(item, idx) in resultData" :key="idx" :columns="componentColumns" :data="item.sfcAssyVoList || []">
               <template #removed="{ row }">
                 <el-icon v-if="row.removed === 'true'" color="#f56c6c"><CircleCloseFilled /></el-icon>
@@ -133,15 +131,15 @@
             </trace-table>
           </template>
 
-          <el-empty v-else-if="!loading" description="暂无追溯数据" class="trace-empty" />
+          <el-empty v-else-if="!loading" :description="$t('report.auto.noHistoricalDataAvailable_fea5f4')" class="trace-empty" />
         </div>
       </el-card>
 
-      <el-dialog v-model="activityLogVisible" title="操作记录" width="92%" destroy-on-close append-to-body>
+      <el-dialog v-model="activityLogVisible" :title="$t('report.auto.operationLog_6fcdba')" width="92%" destroy-on-close append-to-body>
         <trace-table :columns="activityLogColumns" :data="currentItem?.activityLogVoList || []" bordered />
       </el-dialog>
 
-      <el-dialog v-model="componentVisible" title="关键件记录" width="92%" destroy-on-close append-to-body>
+      <el-dialog v-model="componentVisible" :title="$t('report.mesProductTraceData.keyComponentRecords')" width="92%" destroy-on-close append-to-body>
         <trace-table :columns="componentColumns" :data="currentItem?.sfcAssyVoList || []" bordered>
           <template #removed="{ row }">
             <el-icon v-if="row.removed === 'true'" color="#f56c6c"><CircleCloseFilled /></el-icon>
@@ -150,14 +148,14 @@
         </trace-table>
       </el-dialog>
 
-      <el-dialog v-model="ncDataVisible" title="不良记录" width="92%" destroy-on-close append-to-body>
+      <el-dialog v-model="ncDataVisible" :title="$t('report.mesProductTraceData.defectRecords')" width="92%" destroy-on-close append-to-body>
         <trace-table :columns="ncDataColumns" :data="currentItem?.ncDataVoList || []" bordered />
       </el-dialog>
 
       <OssFilePreview ref="ossPreviewRef" />
     </div>
 
-    <el-tooltip content="长截图保存" placement="left">
+    <el-tooltip :content="$t('report.auto.saveLongScreenshot_32c790')" placement="left">
       <el-button class="trace-capture-btn" type="primary" circle icon="Camera" :loading="capturing" :disabled="!canCapture" @click="handleCapture" />
     </el-tooltip>
   </div>
@@ -292,77 +290,77 @@ const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const ossPreviewRef = ref<InstanceType<typeof OssFilePreview>>();
 
 const activityLogColumns = [
-  { label: '操作时间', prop: 'dateTime', width: 160 },
-  { label: '作业代码', prop: 'actionCode', width: 120 },
-  { label: '作业描述', prop: 'actionDetail', width: 160 },
-  { label: '物料', prop: 'item', width: 140 },
-  { label: '工序', prop: 'operation', width: 120 },
-  { label: '工序描述', prop: 'operationDesc', width: 140 },
-  { label: '资源', prop: 'resrce', width: 120 },
-  { label: '工作中心', prop: 'workCenter', width: 120 },
-  { label: '工单', prop: 'shopOrderBo', width: 140 },
-  { label: '作业人员', prop: 'userId', width: 100 }
+  { label: translateMessage('common.label.actionTime'), prop: 'dateTime', width: 160 },
+  { label: translateMessage('report.auto.taskCode_4f72d5'), prop: 'actionCode', width: 120 },
+  { label: translateMessage('report.auto.taskDescription_463404'), prop: 'actionDetail', width: 160 },
+  { label: translateMessage('common.entity.material'), prop: 'item', width: 140 },
+  { label: translateMessage('common.entity.operation'), prop: 'operation', width: 120 },
+  { label: translateMessage('common.fields.operationDescription'), prop: 'operationDesc', width: 140 },
+  { label: translateMessage('common.entity.resource'), prop: 'resrce', width: 120 },
+  { label: translateMessage('common.entity.workCenter'), prop: 'workCenter', width: 120 },
+  { label: translateMessage('common.fields.workOrder'), prop: 'shopOrderBo', width: 140 },
+  { label: translateMessage('report.auto.operator_0c0211'), prop: 'userId', width: 100 }
 ];
 
 const componentColumns = [
-  { label: '组件/版本', prop: 'componentBo', width: 140 },
-  { label: '描述', prop: 'componentDesc', minWidth: 200 },
-  { label: '组件条码', prop: 'inventoryBo', width: 160 },
-  { label: '已装配数量', prop: 'qty', width: 100 },
-  { label: '装配工序', prop: 'operationBo', width: 100 },
-  { label: '绑定状态', prop: 'removed', width: 90, slot: 'removed' }
+  { label: translateMessage('report.auto.componentVersion_c77e5a'), prop: 'componentBo', width: 140 },
+  { label: translateMessage('common.fields.description'), prop: 'componentDesc', minWidth: 200 },
+  { label: translateMessage('report.auto.componentBarcode_15aa30'), prop: 'inventoryBo', width: 160 },
+  { label: translateMessage('report.auto.quantityAssembled_71c76a'), prop: 'qty', width: 100 },
+  { label: translateMessage('report.auto.assemblyProcess_33ca8c'), prop: 'operationBo', width: 100 },
+  { label: translateMessage('report.auto.bindingStatus_5fb216'), prop: 'removed', width: 90, slot: 'removed' }
 ];
 
 const ncDataColumns = [
-  { label: '产品条码', prop: 'sfc', width: 160 },
-  { label: '工序', prop: 'operation', width: 100 },
-  { label: '不合格记录时间', prop: 'dateTime', width: 160 },
-  { label: '不合格代码', prop: 'ncCode', width: 120 },
-  { label: '不合格代码描述', prop: 'ncCodeDescription', minWidth: 160 },
-  { label: '作业人员', prop: 'userId', width: 100 },
-  { label: '备注', prop: 'remark', minWidth: 160 }
+  { label: translateMessage('common.entity.productBarcode'), prop: 'sfc', width: 160 },
+  { label: translateMessage('common.entity.operation'), prop: 'operation', width: 100 },
+  { label: translateMessage('report.auto.nonconformityRecordTime_3ef5d9'), prop: 'dateTime', width: 160 },
+  { label: translateMessage('common.label.nonconformanceCodes'), prop: 'ncCode', width: 120 },
+  { label: translateMessage('report.auto.nonconformityCodeDescription_c1ce34'), prop: 'ncCodeDescription', minWidth: 160 },
+  { label: translateMessage('report.auto.operator_0c0211'), prop: 'userId', width: 100 },
+  { label: translateMessage('common.fields.remark'), prop: 'remark', minWidth: 160 }
 ];
 
 const testDataColumns = [
-  { label: '检测结果', prop: 'measureStatus', width: 90, slot: 'measureStatus' },
-  { label: '检测时间', prop: 'testDateTime', width: 160 },
-  { label: '检测人员', prop: 'userId', width: 100 },
-  { label: '参数编码', prop: 'measureName', width: 120 },
-  { label: '参数描述', prop: 'measureNameDesc', width: 140 },
-  { label: '上限', prop: 'highLimit', width: 100 },
-  { label: '下限', prop: 'lowLimit', width: 100 },
-  { label: '检测值', prop: 'actual', width: 160, slot: 'actual' }
+  { label: translateMessage('report.auto.testResults_1554a8'), prop: 'measureStatus', width: 90, slot: 'measureStatus' },
+  { label: translateMessage('report.auto.inspectionTime_711a46'), prop: 'testDateTime', width: 160 },
+  { label: translateMessage('report.auto.testingPersonnel_ee9d17'), prop: 'userId', width: 100 },
+  { label: translateMessage('report.auto.parameterCode_a29ad2'), prop: 'measureName', width: 120 },
+  { label: translateMessage('common.fields.parameterDescription'), prop: 'measureNameDesc', width: 140 },
+  { label: translateMessage('common.label.upperLimit'), prop: 'highLimit', width: 100 },
+  { label: translateMessage('common.label.lowerLimit'), prop: 'lowLimit', width: 100 },
+  { label: translateMessage('report.auto.testValue_7e467b'), prop: 'actual', width: 160, slot: 'actual' }
 ];
 
 const bomColumns = [
-  { label: '顺序', prop: 'sequence', width: 70 },
-  { label: '组件/版本', prop: 'componentGbo', width: 140 },
-  { label: '描述', prop: 'componentDesc', minWidth: 200 },
-  { label: '工序', prop: 'assemblyOperationBo', width: 100 },
-  { label: '工序描述', prop: 'operationDesc', width: 140 },
-  { label: '装配数量', prop: 'qty', width: 90 }
+  { label: translateMessage('mes.common.sequence'), prop: 'sequence', width: 70 },
+  { label: translateMessage('report.auto.componentVersion_c77e5a'), prop: 'componentGbo', width: 140 },
+  { label: translateMessage('common.fields.description'), prop: 'componentDesc', minWidth: 200 },
+  { label: translateMessage('common.entity.operation'), prop: 'assemblyOperationBo', width: 100 },
+  { label: translateMessage('common.fields.operationDescription'), prop: 'operationDesc', width: 140 },
+  { label: translateMessage('report.auto.assemblyQuantity_9095e5'), prop: 'qty', width: 90 }
 ];
 
 const palletOutboundColumns = [
-  { label: '出货号', prop: 'shippingNo', width: 160 },
-  { label: '栈板号', prop: 'palletNo', width: 180 },
-  { label: '目的地', prop: 'destWarehouseName', minWidth: 160 },
-  { label: '目的仓编码', prop: 'destWarehouseCode', width: 120 },
-  { label: '状态', prop: 'status', width: 100, slot: 'outboundStatus' },
-  { label: '确认时间', prop: 'confirmTime', width: 170 }
+  { label: translateMessage('wms.palletOutboundBind.shipmentNumber'), prop: 'shippingNo', width: 160 },
+  { label: translateMessage('common.fields.palletNumberAlt'), prop: 'palletNo', width: 180 },
+  { label: translateMessage('common.label.destination'), prop: 'destWarehouseName', minWidth: 160 },
+  { label: translateMessage('report.auto.destinationWarehouseCode_32f977'), prop: 'destWarehouseCode', width: 120 },
+  { label: translateMessage('common.fields.status'), prop: 'status', width: 100, slot: 'outboundStatus' },
+  { label: translateMessage('wms.common.confirmationTime'), prop: 'confirmTime', width: 170 }
 ];
 
 const getOutboundBindStatusMeta = (status?: number) => {
   const map: Record<number, { label: string; type: 'info' | 'primary' | 'success' | 'danger' }> = {
-    0: { label: '草稿', type: 'info' },
-    1: { label: '绑定中', type: 'primary' },
-    2: { label: '已确认', type: 'success' },
-    3: { label: '已取消', type: 'danger' }
+    0: { label: translateMessage('report.auto.draft_0f4368'), type: 'info' },
+    1: { label: translateMessage('report.auto.binding_87d39f'), type: 'primary' },
+    2: { label: translateMessage('home.confirmedTag'), type: 'success' },
+    3: { label: translateMessage('common.message.cancelled'), type: 'danger' }
   };
   if (status == null) {
     return { label: '-', type: 'info' as const };
   }
-  return map[status] || { label: '未知', type: 'info' as const };
+  return map[status] || { label: translateMessage('report.auto.unknown_d9c32a'), type: 'info' as const };
 };
 
 /** 基本信息「目的地」：优先已确认出货单，否则取最新一条 */
@@ -419,7 +417,7 @@ const traceSfcConfig: HistoryConfig = {
 };
 
 const queryRules = {
-  sfc: [{ required: true, message: validationMessage('validation.enterTraceabilityBarcode'), trigger: 'blur' }]
+  sfc: [{ required: true, message: validationMessage('common.validation.enterTraceabilityBarcode'), trigger: 'blur' }]
 };
 
 const hasTraceData = computed(() => resultData.value.length > 0 && !!resultData.value[0].transferSfc);
@@ -630,7 +628,7 @@ async function captureTraceScreenshot(root: HTMLElement, sfc?: string) {
 
 const handleCapture = async () => {
   if (!captureRef.value || !canCapture.value) {
-    ElMessage.warning(translateMessage('feedback.noDataToCapture'));
+    ElMessage.warning(translateMessage('report.mesProductTraceData.noDataToCapture'));
     return;
   }
 
@@ -638,10 +636,10 @@ const handleCapture = async () => {
   try {
     await new Promise((resolve) => setTimeout(resolve, 80));
     await captureTraceScreenshot(captureRef.value, queryParams.sfc.trim());
-    ElMessage.success(translateMessage('feedback.screenshotSaved'));
+    ElMessage.success(translateMessage('common.message.screenshotSaved'));
   } catch (error) {
     console.error(error);
-    ElMessage.error(translateMessage('feedback.screenshotFailed'));
+    ElMessage.error(translateMessage('common.message.screenshotFailed'));
   } finally {
     capturing.value = false;
   }

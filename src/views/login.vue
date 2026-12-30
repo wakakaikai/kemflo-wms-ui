@@ -2,9 +2,9 @@
   <div class="login">
     <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
       <div class="auth-language"><lang-select /></div>
-      <h3 class="title">{{ $t('login.title') }}</h3>
+      <h3 class="title">{{ $t('auth.login.title') }}</h3>
       <el-form-item v-if="tenantEnabled" prop="tenantId">
-        <el-select v-model="loginForm.tenantId" filterable :placeholder="$t('login.selectPlaceholder')" style="width: 100%">
+        <el-select v-model="loginForm.tenantId" filterable :placeholder="$t('auth.login.selectPlaceholder')" style="width: 100%">
           <el-option v-for="item in tenantList" :key="item.tenantId" :label="translateTenantName(item.companyName)" :value="item.tenantId"></el-option>
           <template #prefix>
             <svg-icon icon-class="company" class="el-input__icon input-icon" />
@@ -12,14 +12,14 @@
         </el-select>
       </el-form-item>
       <el-form-item prop="username">
-        <el-input v-model="loginForm.username" text size="large" auto-complete="off" :placeholder="$t('login.username')">
+        <el-input v-model="loginForm.username" text size="large" auto-complete="off" :placeholder="$t('auth.login.username')">
           <template #prefix>
             <svg-icon icon-class="user" class="el-input__icon input-icon" />
           </template>
         </el-input>
       </el-form-item>
       <el-form-item prop="password">
-        <el-input v-model="loginForm.password" type="password" size="large" auto-complete="off" :placeholder="$t('login.password')" @keyup.enter="handleLogin" show-password>
+        <el-input v-model="loginForm.password" type="password" size="large" auto-complete="off" :placeholder="$t('auth.login.password')" @keyup.enter="handleLogin" show-password>
           <template #prefix>
             <svg-icon icon-class="password" class="el-input__icon input-icon" />
           </template>
@@ -33,7 +33,7 @@
       <!--          <img :src="codeUrl" class="login-code-img" @click="getCode" />-->
       <!--        </div>-->
       <!--      </el-form-item>-->
-      <el-checkbox v-model="loginForm.rememberMe" style="margin: 0 0 25px 0">{{ $t('login.rememberPassword') }}</el-checkbox>
+      <el-checkbox v-model="loginForm.rememberMe" style="margin: 0 0 25px 0">{{ $t('auth.login.rememberPassword') }}</el-checkbox>
       <!--      <el-form-item style="float: right">
         <el-button circle title="微信登录" @click="doSocialLogin('wechat')">
           <svg-icon icon-class="wechat" />
@@ -53,11 +53,11 @@
       </el-form-item>-->
       <el-form-item style="width: 100%">
         <el-button :loading="loading" size="large" type="primary" style="width: 100%" @click.prevent="handleLogin">
-          <span v-if="!loading">{{ $t('login.login') }}</span>
-          <span v-else>{{ $t('login.logging') }}</span>
+          <span v-if="!loading">{{ $t('auth.login.login') }}</span>
+          <span v-else>{{ $t('auth.login.logging') }}</span>
         </el-button>
         <div v-if="register" style="float: right">
-          <router-link class="link-type" :to="'/register'">{{ $t('login.switchRegisterPage') }}</router-link>
+          <router-link class="link-type" :to="'/register'">{{ $t('auth.login.switchregisterPage') }}</router-link>
         </div>
       </el-form-item>
     </el-form>
@@ -94,10 +94,10 @@ const loginForm = ref<LoginData>({
 } as LoginData);
 
 const loginRules = computed<ElFormRules>(() => ({
-  tenantId: [{ required: true, trigger: 'blur', message: t('login.rule.tenantId.required') }],
-  username: [{ required: true, trigger: 'blur', message: t('login.rule.username.required') }],
-  password: [{ required: true, trigger: 'blur', message: t('login.rule.password.required') }],
-  code: [{ required: true, trigger: 'change', message: t('login.rule.code.required') }]
+  tenantId: [{ required: true, trigger: 'blur', message: t('auth.login.rule.tenantId.required') }],
+  username: [{ required: true, trigger: 'blur', message: t('auth.login.rule.username.required') }],
+  password: [{ required: true, trigger: 'blur', message: t('auth.login.rule.password.required') }],
+  code: [{ required: true, trigger: 'change', message: t('auth.login.rule.code.required') }]
 }));
 
 const codeUrl = ref('');

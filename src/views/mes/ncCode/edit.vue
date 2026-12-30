@@ -1,22 +1,22 @@
 <template>
   <div v-loading="loading" class="nc-code-editor">
     <div class="action-bar">
-      <el-button icon="ArrowLeft" @click="goBack">{{ $t('common.back') }}</el-button>
-      <el-button type="primary" icon="Check" :loading="saving" :disabled="loading || groupsLoading" @click="handleSave">{{ $t('common.save') }}</el-button>
+      <el-button icon="ArrowLeft" @click="goBack">{{ $t('common.action.back') }}</el-button>
+      <el-button type="primary" icon="Check" :loading="saving" :disabled="loading || groupsLoading" @click="handleSave">{{ $t('common.action.save') }}</el-button>
     </div>
 
     <el-card shadow="never" class="info-card">
-      <template #header><div class="section-title">不合格代码信息</div></template>
+      <template #header><div class="section-title">{{ $t('mes.auto.unqualifiedCodeInformation_59d6a4') }}</div></template>
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
         <el-row :gutter="80">
           <el-col :span="12">
-            <el-form-item :label="$t('pages.nonconformanceCodes')" prop="ncCode">
-              <el-input v-model="form.ncCode" :disabled="isEdit" :placeholder="$t('common.enter', { field: $t('pages.nonconformanceCodes') })" maxlength="100" />
+            <el-form-item :label="$t('common.label.nonconformanceCodes')" prop="ncCode">
+              <el-input v-model="form.ncCode" :disabled="isEdit" :placeholder="$t('common.message.enter', { field: $t('common.label.nonconformanceCodes') })" maxlength="100" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.description')" prop="description">
-              <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" maxlength="200" clearable />
+            <el-form-item :label="$t('common.fields.description')" prop="description">
+              <el-input v-model="form.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" maxlength="200" clearable />
             </el-form-item>
           </el-col>
         </el-row>
@@ -24,66 +24,66 @@
     </el-card>
 
     <el-tabs v-model="activeTab" class="maintenance-tabs">
-      <el-tab-pane label="主要" name="main">
+      <el-tab-pane :label="$t('common.label.primary')" name="main">
         <el-form :model="form" label-width="190px" class="main-form">
           <el-row :gutter="42">
             <el-col :xs="24" :lg="12">
-              <el-form-item :label="$t('common.status')">
-                <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" class="w-full">
+              <el-form-item :label="$t('common.label.status')">
+                <el-select v-model="form.status" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })" class="w-full">
                   <el-option v-for="dict in mes_status" :key="dict.value" :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item>
-              <el-form-item :label="$t('pages.category')">
-                <el-select v-model="form.ncCategory" :placeholder="$t('common.choose', { field: $t('pages.category') })" class="w-full">
+              <el-form-item :label="$t('common.label.category')">
+                <el-select v-model="form.ncCategory" :placeholder="$t('common.message.choose', { field: $t('common.label.category') })" class="w-full">
                   <el-option v-for="dict in mes_nc_category" :key="dict.value" :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item>
-              <el-form-item label="类别">
-                <el-select v-model="form.ncType" placeholder="请选择类别" class="w-full">
+              <el-form-item :label="$t('mes.ncCode.category')">
+                <el-select v-model="form.ncType" :placeholder="$t('common.message.choose', { field: $t('mes.ncCode.category') })" class="w-full">
                   <el-option v-for="dict in mes_nc_type" :key="dict.value" :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item>
-              <el-form-item :label="$t('pageLabels.dataType')">
-                <el-input v-model="form.ncDataTypeBo" :placeholder="$t('common.enter', { field: $t('pageLabels.dataType') })" />
+              <el-form-item :label="$t('common.label.dataType')">
+                <el-input v-model="form.ncDataTypeBo" :placeholder="$t('common.message.enter', { field: $t('common.label.dataType') })" />
               </el-form-item>
-              <el-form-item label="最大不合格限制">
+              <el-form-item :label="$t('mes.auto.maximumDisqualificationLimit_7bed10')">
                 <el-input-number v-model="form.maxNcLimit" :min="0" :controls="false" class="w-full" />
               </el-form-item>
-              <el-form-item label="严重程度">
+              <el-form-item :label="$t('mes.auto.severity_d918e4')">
                 <el-input-number v-model="form.ncSeverityThreshold" :min="0" :controls="false" class="w-full" />
               </el-form-item>
-              <el-form-item :label="$t('fields.priority')">
+              <el-form-item :label="$t('common.fields.priority')">
                 <el-input-number v-model="form.priority" :min="0" :controls="false" class="w-full" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :lg="12">
-              <el-form-item label="可以是主要不合格代码">
+              <el-form-item :label="$t('mes.auto.canBeAMajor_215876')">
                 <el-switch v-model="form.canBePrimaryCode" active-value="true" inactive-value="false" />
               </el-form-item>
-              <el-form-item label="需要关闭">
+              <el-form-item :label="$t('mes.auto.needToClose_a884ea')">
                 <el-switch v-model="form.closureRequired" active-value="true" inactive-value="false" />
               </el-form-item>
-              <el-form-item label="自动关闭主要不合格代码">
+              <el-form-item :label="$t('mes.auto.automaticallyCloseMajorNonconforming_5f8075')">
                 <el-switch v-model="form.autoClosePrimary" active-value="true" inactive-value="false" />
               </el-form-item>
-              <el-form-item label="需要次级代码才能关闭">
+              <el-form-item :label="$t('mes.auto.requiresSecondaryCodeTo_f799d8')">
                 <el-switch v-model="form.secondaryReqdForClose" active-value="true" inactive-value="false" />
               </el-form-item>
-              <el-form-item :label="$t('common.remark')">
-                <el-input v-model="form.remark" type="textarea" :rows="4" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+              <el-form-item :label="$t('common.label.remark')">
+                <el-input v-model="form.remark" type="textarea" :rows="4" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
               </el-form-item>
             </el-col>
           </el-row>
         </el-form>
       </el-tab-pane>
 
-      <el-tab-pane :label="$t('fields.nonconformanceGroup')" name="groups">
+      <el-tab-pane :label="$t('common.fields.nonconformanceGroup')" name="groups">
         <div v-loading="groupsLoading" class="relation-panel">
           <el-alert v-if="groupsLoadError" type="error" show-icon :closable="false">
-            <template #title>不合格组加载失败，不会修改已有组关联</template>
-            <el-button type="primary" link :disabled="groupsLoading || saving" @click="loadGroups">重新加载</el-button>
+            <template #title>{{ $t('mes.auto.unqualifiedGroupsFailedTo_b190fe') }}</template>
+            <el-button type="primary" link :disabled="groupsLoading || saving" @click="loadGroups">{{ $t('mes.common.reload') }}</el-button>
           </el-alert>
-          <el-transfer v-else v-model="selectedGroupHandles" class="group-transfer" :data="groupTransferData" :titles="['可用不合格组', '已分配不合格组']" filterable filter-placeholder="搜索不合格组或描述" target-order="push">
+          <el-transfer v-else v-model="selectedGroupHandles" class="group-transfer" :data="groupTransferData" :titles="['可用不合格组', '已分配不合格组']" filterable :filter-placeholder="$t('mes.auto.searchForAnIneligibility_7771b7')" target-order="push">
             <template #default="{ option }"
               ><span :title="option.label">{{ option.label }}</span></template
             >
@@ -91,30 +91,30 @@
         </div>
       </el-tab-pane>
 
-      <el-tab-pane label="次要项" name="secondary">
+      <el-tab-pane :label="$t('mes.auto.minorItem_1debfb')" name="secondary">
         <div class="tab-toolbar">
-          <el-button icon="Plus" disabled>{{ $t('common.add') }}</el-button>
-          <el-button icon="Delete" disabled>{{ $t('common.delete') }}</el-button>
+          <el-button icon="Plus" disabled>{{ $t('common.action.add') }}</el-button>
+          <el-button icon="Delete" disabled>{{ $t('common.action.delete') }}</el-button>
         </div>
         <el-table :data="[]" border height="260">
           <el-table-column type="selection" width="60" align="center" />
-          <el-table-column :label="$t('fields.sequenceNumber')" width="220" align="center" />
-          <el-table-column :label="$t('pages.nonconformanceCodes')" align="center" />
-          <el-table-column :label="$t('fields.description')" align="center" />
+          <el-table-column :label="$t('common.fields.sequenceNumber')" width="220" align="center" />
+          <el-table-column :label="$t('common.label.nonconformanceCodes')" align="center" />
+          <el-table-column :label="$t('common.fields.description')" align="center" />
         </el-table>
       </el-tab-pane>
 
-      <el-tab-pane label="扩展字段数据" name="extFields">
+      <el-tab-pane :label="$t('mes.auto.extendedFieldData_d80b06')" name="extFields">
         <el-table :data="extFields" border min-height="240">
-          <el-table-column label="扩展字段" prop="attributeDesc" min-width="220">
+          <el-table-column :label="$t('mes.auto.extensionFields_1537dc')" prop="attributeDesc" min-width="220">
             <template #default="scope"
               ><span class="required-mark">{{ scope.row.required === 'true' ? '*' : '' }}</span
               >{{ scope.row.attributeDesc || scope.row.attribute }}</template
             >
           </el-table-column>
-          <el-table-column :label="$t('fields.fieldType')" prop="fieldTypeDesc" min-width="220" />
-          <el-table-column :label="$t('fields.value')" min-width="500">
-            <template #default="scope"><el-input v-model="scope.row.value" :placeholder="$t('common.enter', { field: $t('fields.value') })" /></template>
+          <el-table-column :label="$t('common.fields.fieldType')" prop="fieldTypeDesc" min-width="220" />
+          <el-table-column :label="$t('common.fields.value')" min-width="500">
+            <template #default="scope"><el-input v-model="scope.row.value" :placeholder="$t('common.message.enter', { field: $t('common.fields.value') })" /></template>
           </el-table-column>
         </el-table>
       </el-tab-pane>
@@ -181,7 +181,7 @@ const form = reactive<NcCodeForm>({
 });
 
 const rules: ElFormRules = {
-  ncCode: [{ required: true, message: validationMessage('validation.enterNonconformanceCode'), trigger: 'blur' }],
+  ncCode: [{ required: true, message: validationMessage('common.validation.enterNonconformanceCode'), trigger: 'blur' }],
   description: [{ required: true, message: requiredFieldMessage('description', 'enter'), trigger: 'blur' }]
 };
 
@@ -211,7 +211,7 @@ const loadGroups = async () => {
   groupsLoadError.value = false;
   try {
     // 组成员通过 NC_CODE.handle 关联，不能使用不合格代码的数字 id。
-    if (isEdit.value && !form.handle) throw new Error('不合格代码缺少关联行号');
+    if (isEdit.value && !form.handle) throw new Error(translateMessage('mes.auto.theUnqualifiedCodeLacks_f579e1'));
     const [groupsRes, membersRes] = await Promise.all([listNcGroup(), form.handle ? listNcGroupMember({ ncCodeBo: form.handle }) : Promise.resolve({ rows: [] as NcGroupMemberVO[] })]);
     const members = membersRes.rows || [];
     const options = new Map<string, { key: string; label: string }>();
@@ -225,7 +225,7 @@ const loadGroups = async () => {
     // 主数据已删除或缺失时，仍回显已有成员，避免保存时无意丢失关联。
     members.forEach((member) => {
       if (member.ncGroupBo && !options.has(member.ncGroupBo)) {
-        options.set(member.ncGroupBo, { key: member.ncGroupBo, label: `${member.ncGroupBo}（组信息缺失）` });
+        options.set(member.ncGroupBo, { key: member.ncGroupBo, label: `${member.ncGroupBo}${translateMessage('mes.auto.groupInformationMissing_15ea25')}` });
       }
     });
     groupOptions.value = [...options.values()];
@@ -255,7 +255,7 @@ const loadData = async () => {
 const resolveCreatedCode = async () => {
   const res = await listNcCode({ pageNum: 1, pageSize: 10, ncCode: form.ncCode });
   const created = res.rows.find((item) => item.ncCode === form.ncCode);
-  if (!created) throw new Error('未获取到新建的不合格代码');
+  if (!created) throw new Error(translateMessage('mes.auto.theNewlyCreatedUnqualified_752d34'));
   form.id = created.id;
   form.handle = created.handle;
 };
@@ -273,7 +273,7 @@ const validateMainInfo = () => {
     return true;
   }
   activeTab.value = 'main';
-  proxy?.$modal.msgWarning(translateMessage('feedback.enterStatusClassificationCategoryAndSeverity'));
+  proxy?.$modal.msgWarning(translateMessage('mes.ncCode.enterStatusClassificationCategoryAndSeverity'));
   return false;
 };
 
@@ -292,7 +292,7 @@ const saveExtFields = async () => {
 const saveGroups = async () => {
   // 加载失败时不触碰组关系；其余主信息仍可正常保存。
   if (!groupsLoaded.value) return;
-  if (!form.handle) throw new Error('未获取到不合格代码关联行号');
+  if (!form.handle) throw new Error(translateMessage('mes.auto.theLineNumberAssociated_9f5964'));
   const originalHandles = new Set(originalGroupHandles.value);
   const selectedHandles = new Set(selectedGroupHandles.value);
   const removedHandles = new Set([...originalHandles].filter((handle) => !selectedHandles.has(handle)));
@@ -329,7 +329,7 @@ const handleSave = async () => {
     }
     await saveGroups();
     await saveExtFields();
-    proxy?.$modal.msgSuccess(translateMessage('common.saved'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.saved'));
     goBack();
   } finally {
     saving.value = false;

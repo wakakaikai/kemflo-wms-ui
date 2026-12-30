@@ -31,15 +31,15 @@ const filteredProcesses = computed(() => {
 <template>
   <aside class="routing-sidebar">
     <div class="routing-sidebar__search">
-      <el-input v-model="keyword" clearable placeholder="搜索工序" :prefix-icon="Search" size="small" />
+      <el-input v-model="keyword" clearable :placeholder="$t('mes.auto.searchOperation_c27b50')" :prefix-icon="Search" size="small" />
     </div>
     <div class="routing-sidebar__list">
-      <el-empty v-if="!filteredProcesses.length" description="暂无可用工序" :image-size="56" />
+      <el-empty v-if="!filteredProcesses.length" :description="$t('mes.auto.noAvailableProcesses_dfb97a')" :image-size="56" />
       <div v-for="item in filteredProcesses" :key="item.id || item.handle" draggable="true" class="routing-process" @dragstart="(e) => emit('dragStart', e, item)">
         <el-icon class="routing-process-icon"><Tools /></el-icon>
         <div class="routing-process-text">
           <div class="routing-process-code">{{ item.operation }}</div>
-          <div class="routing-process-desc">{{ item.description || '暂无描述' }}</div>
+          <div class="routing-process-desc">{{ item.description || $t('mes.auto.noDescriptionYet_4b64e7') }}</div>
         </div>
       </div>
     </div>

@@ -2,15 +2,15 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="70%" append-to-body>
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item :label="$t('fields.operationCode')" prop="operation">
-          <el-input v-model="queryParams.operation" :placeholder="$t('common.enter', { field: $t('fields.operationCode') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.operationCode')" prop="operation">
+          <el-input v-model="queryParams.operation" :placeholder="$t('common.message.enter', { field: $t('common.fields.operationCode') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item :label="$t('fields.description')" prop="description">
-          <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.description')" prop="description">
+          <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
         </el-form-item>
       </el-form>
 
@@ -23,22 +23,23 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.operationCode')" align="center" prop="operation" />
-        <el-table-column :label="$t('fields.description')" align="center" prop="description" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status" />
-        <el-table-column :label="$t('fields.operationType')" align="center" prop="type" />
+        <el-table-column :label="$t('common.fields.operationCode')" align="center" prop="operation" />
+        <el-table-column :label="$t('common.fields.description')" align="center" prop="description" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status" />
+        <el-table-column :label="$t('common.fields.operationType')" align="center" prop="type" />
       </el-table>
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
 
       <template #footer>
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listOperation } from '@/api/mes/operation';
 import { OperationVO, OperationQuery, OperationForm } from '@/api/mes/operation/types';
 import useDialog from '@/hooks/useDialog';
@@ -90,7 +91,7 @@ const data = reactive<PageData<OperationForm, OperationQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择工序'
+  title: translateMessage('mes.auto.selectOperation_57881d')
 });
 
 /** 查询工序列表 */

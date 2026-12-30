@@ -14,36 +14,36 @@
 
     <div class="card-metrics">
       <div class="metric-item">
-        <span class="metric-label">{{ $t('fields.workOrderNumber') }}</span>
+        <span class="metric-label">{{ $t('common.fields.workOrderNumber') }}</span>
         <span class="metric-value">{{ row.workOrderNo || '-' }}</span>
       </div>
       <div class="metric-item shortage">
-        <span class="metric-label">{{ $t('pageLabels.shortageQuantity') }}</span>
+        <span class="metric-label">{{ $t('wms.common.shortageQuantity') }}</span>
         <span class="metric-value">{{ formatQty(row.shortageQty) }}</span>
       </div>
       <div class="metric-item">
-        <span class="metric-label">{{ $t('pages.pendingIssue') }}</span>
+        <span class="metric-label">{{ $t('wms.common.pendingIssue') }}</span>
         <span class="metric-value">{{ formatQty(row.pendingQty) }}</span>
       </div>
       <div class="metric-item">
-        <span class="metric-label">可用</span>
+        <span class="metric-label">{{ $t('wms.auto.available_e91365') }}</span>
         <span class="metric-value">{{ formatQty(row.availableQty) }}</span>
       </div>
       <div class="metric-item">
-        <span class="metric-label">{{ $t('fields.unit') }}</span>
+        <span class="metric-label">{{ $t('common.fields.unit') }}</span>
         <span class="metric-value">{{ row.unit || '-' }}</span>
       </div>
       <div class="metric-item inventory">
-        <span class="metric-label">{{ $t('fields.stockType') }}</span>
+        <span class="metric-label">{{ $t('common.fields.stockType') }}</span>
         <dict-tag :options="wms_inventory_special_flag" :value="inventoryFlag" />
       </div>
       <template v-if="showSalesOrderInfo">
         <div class="metric-item span-2">
-          <span class="metric-label">{{ $t('pageLabels.salesOrderNo') }}</span>
+          <span class="metric-label">{{ $t('wms.common.salesOrderNo') }}</span>
           <span class="metric-value">{{ businessPartner.businessCode || row.salesOrderNo || '-' }}</span>
         </div>
         <div class="metric-item">
-          <span class="metric-label">{{ $t('fields.lineItem') }}</span>
+          <span class="metric-label">{{ $t('common.fields.lineItem') }}</span>
           <span class="metric-value">{{ businessPartner.businessName || row.salesOrderItem || '-' }}</span>
         </div>
       </template>
@@ -56,9 +56,7 @@
         size="small"
         @click="$emit('demand', row.demandId!)"
         v-hasPermi="['wms:workOrderPrepDemand:query']"
-      >
-        需求
-      </el-button>
+      > {{ $t('wms.auto.demand_2869f4') }} </el-button>
     </div>
   </div>
 </template>

@@ -4,31 +4,31 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="登录地址" prop="ipaddr">
-              <el-input v-model="queryParams.ipaddr" placeholder="请输入登录地址" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('monitor.auto.loginAddress_84dd1c')" prop="ipaddr">
+              <el-input v-model="queryParams.ipaddr" :placeholder="$t('monitor.auto.pleaseEnterTheLogin_f21e69')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.accountAlt')" prop="userName">
-              <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.accountAlt')" prop="userName">
+              <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="queryParams.status" placeholder="登录状态" clearable>
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('monitor.auto.loginStatus_854597')" clearable>
                 <el-option v-for="dict in sys_common_status" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="登录时间" style="width: 308px">
+            <el-form-item :label="$t('common.label.loginTime')" style="width: 308px">
               <el-date-picker
                 v-model="dateRange"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 type="daterange"
                 range-separator="-"
-                :start-placeholder="$t('pages.startDate')"
-                :end-placeholder="$t('pages.endDate')"
+                :start-placeholder="$t('common.label.startDate')"
+                :end-placeholder="$t('common.label.endDate')"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               ></el-date-picker>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -40,19 +40,17 @@
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
             <el-button v-hasPermi="['monitor:logininfor:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              {{ $t('common.delete') }}
+              {{ $t('common.action.delete') }}
             </el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['monitor:logininfor:remove']" type="danger" plain icon="Delete" @click="handleClean">{{ $t('fields.clear') }}</el-button>
+            <el-button v-hasPermi="['monitor:logininfor:remove']" type="danger" plain icon="Delete" @click="handleClean">{{ $t('common.fields.clear') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['monitor:logininfor:unlock']" type="primary" plain icon="Unlock" :disabled="single" @click="handleUnlock">
-              解锁
-            </el-button>
+            <el-button v-hasPermi="['monitor:logininfor:unlock']" type="primary" plain icon="Unlock" :disabled="single" @click="handleUnlock"> {{ $t('monitor.auto.unlock_eb7cf7') }} </el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['monitor:logininfor:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['monitor:logininfor:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -68,32 +66,32 @@
         @sort-change="handleSortChange"
       >
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="访问编号" align="center" prop="infoId" />
+        <el-table-column :label="$t('monitor.auto.accessNumber_d45c36')" align="center" prop="infoId" />
         <el-table-column
-          :label="$t('fields.accountAlt')"
+          :label="$t('common.fields.accountAlt')"
           align="center"
           prop="userName"
           :show-overflow-tooltip="true"
           sortable="custom"
           :sort-orders="['descending', 'ascending']"
         />
-        <el-table-column label="客户端" align="center" prop="clientKey" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('fields.deviceType')" align="center">
+        <el-table-column :label="$t('monitor.auto.client_09afbb')" align="center" prop="clientKey" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.fields.deviceType')" align="center">
           <template #default="scope">
             <dict-tag :options="sys_device_type" :value="scope.row.deviceType" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.address')" align="center" prop="ipaddr" :show-overflow-tooltip="true" />
-        <el-table-column label="登录地点" align="center" prop="loginLocation" :show-overflow-tooltip="true" />
-        <el-table-column label="操作系统" align="center" prop="os" :show-overflow-tooltip="true" />
-        <el-table-column label="浏览器" align="center" prop="browser" :show-overflow-tooltip="true" />
-        <el-table-column label="登录状态" align="center" prop="status">
+        <el-table-column :label="$t('common.fields.address')" align="center" prop="ipaddr" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.label.loginLocation')" align="center" prop="loginLocation" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.label.operatingSystem')" align="center" prop="os" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.label.browser')" align="center" prop="browser" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('monitor.auto.loginStatus_854597')" align="center" prop="status">
           <template #default="scope">
             <dict-tag :options="sys_common_status" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.description')" align="center" prop="msg" :show-overflow-tooltip="true" />
-        <el-table-column label="访问时间" align="center" prop="loginTime" sortable="custom" :sort-orders="['descending', 'ascending']" width="180">
+        <el-table-column :label="$t('common.fields.description')" align="center" prop="msg" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('monitor.auto.accessTime_219b76')" align="center" prop="loginTime" sortable="custom" :sort-orders="['descending', 'ascending']" width="180">
           <template #default="scope">
             <span>{{ proxy.parseTime(scope.row.loginTime) }}</span>
           </template>
@@ -177,14 +175,14 @@ const handleDelete = async (row?: LoginInfoVO) => {
   await proxy?.$modal.confirm(confirmDeleteMessage('accessRecord', infoIds));
   await delLoginInfo(infoIds);
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 /** 清空按钮操作 */
 const handleClean = async () => {
-  await proxy?.$modal.confirm(translateMessage('feedback.clearAllLoginLogs'));
+  await proxy?.$modal.confirm(translateMessage('monitor.logininfor.clearAllLoginLogs'));
   await cleanLoginInfo();
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('feedback.cleared'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.cleared'));
 };
 /** 解锁按钮操作 */
 const handleUnlock = async () => {

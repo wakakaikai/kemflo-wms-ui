@@ -3,15 +3,15 @@
     <div v-if="payload" class="tcp-result-main">
       <div class="tcp-result-left">
         <div class="barcode-row">
-          <span class="barcode-label">{{ $t('fields.barcode') }}</span>
+          <span class="barcode-label">{{ $t('common.fields.barcode') }}</span>
           <el-input :model-value="payload.barcode || '—'" readonly class="barcode-input" />
         </div>
 
         <div class="detail-with-status">
-          <el-table :data="payload.details" border stripe size="small" class="detail-table" max-height="280" empty-text="无测试明细">
-            <el-table-column :label="$t('entity.parameter')" prop="testItem" min-width="90" show-overflow-tooltip />
-            <el-table-column :label="$t('fields.value')" prop="testValue" min-width="120" show-overflow-tooltip />
-            <el-table-column :label="$t('pages.result')" prop="testStatus" width="90" align="center">
+          <el-table :data="payload.details" border stripe size="small" class="detail-table" max-height="280" :empty-text="$t('iot.auto.noTestDetails_f8130c')">
+            <el-table-column :label="$t('common.entity.parameter')" prop="testItem" min-width="90" show-overflow-tooltip />
+            <el-table-column :label="$t('common.fields.value')" prop="testValue" min-width="120" show-overflow-tooltip />
+            <el-table-column :label="$t('common.label.result')" prop="testStatus" width="90" align="center">
               <template #default="scope">
                 <span class="detail-status" :class="isPassStatus(scope.row.testStatus) ? 'is-pass' : 'is-ng'">
                   {{ scope.row.testStatus || '—' }}
@@ -26,17 +26,17 @@
         </div>
 
         <div class="meta-row">
-          <span v-if="payload.datetimeCreated">{{ $t('fields.time') }} {{ payload.datetimeCreated }}</span>
-          <span v-if="payload.workcenterCode">{{ $t('fields.workstationField') }} {{ payload.workcenterCode }}</span>
-          <span v-if="payload.groupCode">组别 {{ payload.groupCode }}</span>
-          <span v-if="pointName">{{ $t('pages.dataPoints') }} {{ pointName }}</span>
+          <span v-if="payload.datetimeCreated">{{ $t('common.fields.time') }} {{ payload.datetimeCreated }}</span>
+          <span v-if="payload.workcenterCode">{{ $t('common.fields.workstationField') }} {{ payload.workcenterCode }}</span>
+          <span v-if="payload.groupCode">{{ $t('iot.auto.group_0c52f7') }} {{ payload.groupCode }}</span>
+          <span v-if="pointName">{{ $t('iot.common.dataPoints') }} {{ pointName }}</span>
         </div>
 
         <div class="raw-console">
           <div class="raw-console__title">
-            <span>原始报文</span>
+            <span>{{ $t('iot.auto.originalMessage_d7ff79') }}</span>
             <el-tag size="small" :type="overallPass ? 'success' : 'danger'" effect="dark">
-              {{ overallPass ? '0 - 请求成功' : '采集完成' }}
+              {{ overallPass ? $t('iot.auto.requestSuccessful_a26385') : $t('iot.auto.collectionCompleted_0fe610') }}
             </el-tag>
           </div>
           <pre class="raw-console__body">{{ payload.rawText }}</pre>
@@ -45,7 +45,7 @@
     </div>
 
     <div v-else class="tcp-result-fallback">
-      <div class="fallback-title">{{ pointName || '采集值' }}</div>
+      <div class="fallback-title">{{ pointName || $t('iot.auto.collectValue_f219dd') }}</div>
       <pre class="raw-console__body plain">{{ formatCollectValue(value) || '—' }}</pre>
     </div>
   </div>

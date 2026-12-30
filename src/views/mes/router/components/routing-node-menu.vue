@@ -67,13 +67,13 @@ onBeforeUnmount(() => {
 <template>
   <div v-if="props.visible" :style="{ left: `${props.left}px`, top: `${props.top}px` }" class="routing-menu" @click.stop>
     <div v-if="cell" class="routing-menu-actions">
-      <el-button @click="handleNodeDelete">{{ $t('common.delete') }}</el-button>
+      <el-button @click="handleNodeDelete">{{ $t('common.action.delete') }}</el-button>
     </div>
     <div v-if="edge" class="routing-menu-actions">
-      <el-button v-if="props.labelValue !== 'Y'" @click="handleSetLabel('Y')">设置值【Y】</el-button>
-      <el-button v-if="props.labelValue !== 'N'" @click="handleSetLabel('N')">设置值【N】</el-button>
-      <el-button v-if="props.labelValue !== ''" @click="handleSetLabel('')">取消设置值</el-button>
-      <el-button @click="handleEdgeDelete">{{ $t('common.delete') }}</el-button>
+      <el-button v-if="props.labelValue !== 'Y'" @click="handleSetLabel('Y')">{{ $t('mes.router.setValueY') }}</el-button>
+      <el-button v-if="props.labelValue !== 'N'" @click="handleSetLabel('N')">{{ $t('mes.router.setValueN') }}</el-button>
+      <el-button v-if="props.labelValue !== ''" @click="handleSetLabel('')">{{ $t('mes.router.unsetValue') }}</el-button>
+      <el-button @click="handleEdgeDelete">{{ $t('common.action.delete') }}</el-button>
     </div>
   </div>
 </template>

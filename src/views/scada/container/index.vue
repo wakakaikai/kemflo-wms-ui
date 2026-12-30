@@ -4,12 +4,12 @@
       <div class="dashboard-canvas" :style="canvasStyle">
       <header class="dashboard-header">
         <div class="header-left">
-          <img v-if="tenantId === '000001'" src="@/assets/logo/yakima-logo.png" alt="Logo" class="logo" title="点击切换全屏" @click="toggleFullscreen" />
-          <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" title="点击切换全屏" @click="toggleFullscreen" />
+          <img v-if="tenantId === '000001'" src="@/assets/logo/yakima-logo.png" alt="Logo" class="logo" :title="$t('scada.auto.tapToSwitchTo_f6ddfc')" @click="toggleFullscreen" />
+          <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" :title="$t('scada.auto.tapToSwitchTo_f6ddfc')" @click="toggleFullscreen" />
         </div>
 
         <button class="header-title" type="button" @click="showSettings = true">
-          <strong>{{ $t('pages.containerDashboard') }}</strong>
+          <strong>{{ $t('scada.container.containerDashboard') }}</strong>
           <span>CONTAINER MANAGEMENT DASHBOARD</span>
         </button>
 
@@ -35,7 +35,7 @@
       </section>
 
       <section class="middle-grid">
-        <DashboardPanel title="出入库趋势" class="trend-panel">
+        <DashboardPanel :title="$t('scada.auto.inboundAndOutboundTrends_4686ce')" class="trend-panel">
           <template #extra>
             <div class="range-tabs">
               <button v-for="option in rangeOptions" :key="option.days" :class="{ active: activeRangeDays === option.days }" type="button" :aria-pressed="activeRangeDays === option.days" @click="setRangeDays(option.days)">
@@ -46,27 +46,27 @@
           <div ref="flowChartRef" class="chart trend-chart"></div>
         </DashboardPanel>
 
-        <DashboardPanel title="容器类型库存" class="type-panel">
+        <DashboardPanel :title="$t('scada.auto.containerTypeInventory_14b6c5')" class="type-panel">
           <div class="container-list compact">
             <article v-for="item in inventoryCards" :key="item.key" class="container-card">
               <div class="product-wrap"><img :class="item.productClass" :src="item.product" :alt="item.name" /></div>
               <strong :title="item.name">{{ item.name }}</strong>
               <b>{{ formatNumber(item.value) }}</b>
             </article>
-            <div v-if="inventoryCards.length === 0" class="empty-state">暂无库存数据</div>
+            <div v-if="inventoryCards.length === 0" class="empty-state">{{ $t('scada.auto.noInventoryDataAvailable_b1589d') }}</div>
           </div>
         </DashboardPanel>
       </section>
 
       <section class="partner-section">
-        <DashboardPanel title="容器流转明细" class="partner-panel">
+        <DashboardPanel :title="$t('scada.auto.containerCirculationDetails_b59448')" class="partner-panel">
           <div class="partner-table-wrap">
             <div class="partner-head partner-row">
-              <span>{{ $t('fields.sequenceNumber') }}</span>
-              <span>业务伙伴编码</span>
-              <span>{{ $t('fields.businessPartnerName') }}</span>
+              <span>{{ $t('common.fields.sequenceNumber') }}</span>
+              <span>{{ $t('scada.auto.businessPartnerCode_127226') }}</span>
+              <span>{{ $t('common.fields.businessPartnerName') }}</span>
               <span v-for="column in containerColumns" :key="column.key">{{ column.name }}</span>
-              <span>{{ $t('common.status') }}</span>
+              <span>{{ $t('common.label.status') }}</span>
             </div>
             <div ref="partnerBodyRef" class="partner-body" :class="{ 'is-seamless': shouldUsePartnerScroll }">
               <Vue3SeamlessScroll
@@ -97,7 +97,7 @@
                   <span v-for="column in containerColumns" :key="column.key" :class="getDiffClass(row.quantities[column.key])">{{ formatDiff(row.quantities[column.key]) }}</span>
                   <span><i :class="['status-dot', statusMeta(row.status).class]"></i>{{ statusMeta(row.status).label }}</span>
                 </div>
-                <div v-if="partnerTableRows.length === 0" class="empty-state compact">暂无流转数据</div>
+                <div v-if="partnerTableRows.length === 0" class="empty-state compact">{{ $t('scada.auto.noCirculationDataAvailable_0328d2') }}</div>
               </template>
             </div>
           </div>
@@ -110,32 +110,33 @@
           <span>{{ item.label }}</span>
           <strong>{{ item.value }}</strong>
         </div>
-        <p>KEMFLO&nbsp;&nbsp;|&nbsp;&nbsp;智能制造&nbsp;&nbsp;数字物流</p>
+        <p>{{ $t('scada.auto.kemfloSmartManufacturingDigital_f6b2f7') }}</p>
         </footer>
       </div>
     </div>
 
-    <el-dialog v-model="showSettings" title="看板设置" width="620px" append-to-body :append-to="settingsDialogAppendTo">
+    <el-dialog v-model="showSettings" :title="$t('scada.common.dashboardSettings')" width="620px" append-to-body :append-to="settingsDialogAppendTo">
       <el-form ref="queryFormRef" :model="queryParams" label-width="110px">
-        <el-form-item label="显示数量"><el-slider v-model="settingsForm.displayLimit" :min="5" :max="30" show-input /></el-form-item>
-        <el-form-item :label="$t('pageLabels.scrollSpeed')"><el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input /></el-form-item>
-        <el-form-item label="刷新间隔"><el-input-number v-model="settingsForm.refreshInterval" :min="10" :max="300" :step="5" /> {{ $t('pages.sec') }}</el-form-item>
-        <el-form-item :label="$t('pageLabels.autoScroll')"><el-switch v-model="settingsForm.enableScroll" /></el-form-item>
-        <el-form-item label="报废客户">
-          <el-select v-model="settingsForm.scrapBusinessCodes" multiple filterable allow-create default-first-option clearable collapse-tags collapse-tags-tooltip placeholder="输入业务伙伴编码后回车，可配置多个" style="width: 100%">
+        <el-form-item :label="$t('scada.common.displayCount')"><el-slider v-model="settingsForm.displayLimit" :min="5" :max="30" show-input /></el-form-item>
+        <el-form-item :label="$t('scada.common.scrollSpeed')"><el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input /></el-form-item>
+        <el-form-item :label="$t('scada.common.refreshInterval')"><el-input-number v-model="settingsForm.refreshInterval" :min="10" :max="300" :step="5" /> {{ $t('common.label.sec') }}</el-form-item>
+        <el-form-item :label="$t('common.label.autoScroll')"><el-switch v-model="settingsForm.enableScroll" /></el-form-item>
+        <el-form-item :label="$t('scada.auto.scrappedCustomer_510fce')">
+          <el-select v-model="settingsForm.scrapBusinessCodes" multiple filterable allow-create default-first-option clearable collapse-tags collapse-tags-tooltip :placeholder="$t('scada.auto.enterTheBusinessPartner_76e5a0')" style="width: 100%">
             <el-option v-for="code in settingsForm.scrapBusinessCodes" :key="code" :label="code" :value="code" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.movementTime')" prop="dateTimeRange">
-          <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :teleported="!isFullscreen" style="width: 100%" />
+        <el-form-item :label="$t('common.fields.movementTime')" prop="dateTimeRange">
+          <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('common.label.to')" :start-placeholder="$t('common.label.startDate')" :end-placeholder="$t('common.label.endDate')" :teleported="!isFullscreen" style="width: 100%" />
         </el-form-item>
       </el-form>
-      <template #footer><el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button><el-button @click="resetQuery">{{ $t('common.reset') }}</el-button><el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button></template>
+      <template #footer><el-button @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button><el-button @click="resetQuery">{{ $t('common.action.reset') }}</el-button><el-button type="primary" @click="saveSettings">{{ $t('common.action.save') }}</el-button></template>
     </el-dialog>
   </main>
 </template>
 
 <script setup name="ScadaContainerBoard" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { Clock } from '@element-plus/icons-vue';
 import { computed, defineComponent, h, nextTick, onBeforeUnmount, onMounted, reactive, ref, toRefs, watch } from 'vue';
 import * as echarts from 'echarts';
@@ -179,9 +180,9 @@ const designWidth = 1680;
 const designHeight = 945;
 const partnerRowHeight = 27;
 const rangeOptions = [
-  { label: '近7天', days: 7 },
-  { label: '近30天', days: 30 },
-  { label: '近90天', days: 90 }
+  { label: translateMessage('scada.auto.lastDays_42cb91'), days: 7 },
+  { label: translateMessage('scada.auto.lastDays_f544cf'), days: 30 },
+  { label: translateMessage('scada.auto.lastDays_bf9258'), days: 90 }
 ];
 const appStore = useAppStore();
 const defaultInventoryTypes = [
@@ -322,9 +323,9 @@ function formatContainerName(name?: string) {
 }
 
 function statusMeta(status?: string) {
-  if (status === 'high') return { label: '异常', class: 'status-high' };
-  if (status === 'recovery') return { label: '异常', class: 'status-high' };
-  return { label: '正常', class: 'status-normal' };
+  if (status === 'high') return { label: translateMessage('common.label.exception'), class: 'status-high' };
+  if (status === 'recovery') return { label: translateMessage('common.label.exception'), class: 'status-high' };
+  return { label: translateMessage('common.label.normal'), class: 'status-normal' };
 }
 
 function getDiffClass(value: number | string | undefined) {
@@ -337,11 +338,11 @@ function getDiffClass(value: number | string | undefined) {
 const metrics = computed(() => {
   const o = overview.value;
   return [
-    { title: '当前库存', value: formatNumber(o.inventoryTotal), icon: 'inventory' as IconName, tone: 'blue', compareLabel: '较昨日', rate: formatRate(o.inventoryChangeRate), down: Number(o.inventoryChangeRate) < 0 },
-    { title: '今日入库', value: formatNumber(o.inboundTotal), icon: 'inbound' as IconName, tone: 'green', compareLabel: '较昨日', rate: formatRate(o.inboundChangeRate), down: Number(o.inboundChangeRate) < 0 },
-    { title: '今日出库', value: formatNumber(o.outboundTotal), icon: 'outbound' as IconName, tone: 'amber', compareLabel: '较昨日', rate: formatRate(o.outboundChangeRate), down: Number(o.outboundChangeRate) < 0 },
-    { title: '当前差异', value: formatDiff(o.diffTotal), icon: 'warning' as IconName, tone: 'red', compareLabel: '较昨日', rate: formatRate(o.diffChangeRate), down: Number(o.diffChangeRate) < 0 },
-    { title: '报废数量', value: formatNumber(o.scrapTotal), icon: 'scrap' as IconName, tone: 'violet', compareLabel: '较昨日', rate: formatRate(o.scrapChangeRate), down: Number(o.scrapChangeRate) < 0 }
+    { title: translateMessage('scada.auto.currentInventory_684dca'), value: formatNumber(o.inventoryTotal), icon: 'inventory' as IconName, tone: 'blue', compareLabel: translateMessage('scada.auto.comparedToYesterday_b80f77'), rate: formatRate(o.inventoryChangeRate), down: Number(o.inventoryChangeRate) < 0 },
+    { title: translateMessage('scada.auto.inboundToday_d1db28'), value: formatNumber(o.inboundTotal), icon: 'inbound' as IconName, tone: 'green', compareLabel: translateMessage('scada.auto.comparedToYesterday_b80f77'), rate: formatRate(o.inboundChangeRate), down: Number(o.inboundChangeRate) < 0 },
+    { title: translateMessage('scada.auto.outboundToday_842a95'), value: formatNumber(o.outboundTotal), icon: 'outbound' as IconName, tone: 'amber', compareLabel: translateMessage('scada.auto.comparedToYesterday_b80f77'), rate: formatRate(o.outboundChangeRate), down: Number(o.outboundChangeRate) < 0 },
+    { title: translateMessage('scada.auto.currentDiscrepancy_949519'), value: formatDiff(o.diffTotal), icon: 'warning' as IconName, tone: 'red', compareLabel: translateMessage('scada.auto.comparedToYesterday_b80f77'), rate: formatRate(o.diffChangeRate), down: Number(o.diffChangeRate) < 0 },
+    { title: translateMessage('common.label.scrapQuantity'), value: formatNumber(o.scrapTotal), icon: 'scrap' as IconName, tone: 'violet', compareLabel: translateMessage('scada.auto.comparedToYesterday_b80f77'), rate: formatRate(o.scrapChangeRate), down: Number(o.scrapChangeRate) < 0 }
   ];
 });
 
@@ -398,10 +399,10 @@ const shouldUsePartnerScroll = computed(
 
 const footerStats = computed(() => {
   return [
-    { label: '客户总数', value: `${formatNumber(footer.value.customerTotal)} 家`, icon: 'customer' as IconName },
-    { label: '厂内容器', value: formatNumber(footer.value.insideQuantity), icon: 'insideFactory' as IconName },
-    { label: '厂外容器', value: formatNumber(footer.value.outsideQuantity), icon: 'outsideFactory' as IconName },
-    { label: '差异数', value: formatDiff(overview.value.diffTotal), icon: 'warning' as IconName }
+    { label: translateMessage('scada.auto.totalNumberOfCustomers_6efc54'), value: `${formatNumber(footer.value.customerTotal)} 家`, icon: 'customer' as IconName },
+    { label: translateMessage('scada.auto.onSiteContainers_9ca4ad'), value: formatNumber(footer.value.insideQuantity), icon: 'insideFactory' as IconName },
+    { label: translateMessage('scada.auto.offSiteContainers_3b9c94'), value: formatNumber(footer.value.outsideQuantity), icon: 'outsideFactory' as IconName },
+    { label: translateMessage('scada.auto.difference_7e151f'), value: formatDiff(overview.value.diffTotal), icon: 'warning' as IconName }
   ];
 });
 
@@ -532,7 +533,7 @@ function renderFlowChart() {
       },
       yAxis: {
         type: 'value',
-        name: '数量',
+        name: translateMessage('common.fields.quantity'),
         min: 0,
         max: yAxisMax,
         interval: yAxisInterval,
@@ -543,7 +544,7 @@ function renderFlowChart() {
       },
       series: [
         {
-          name: '入库数量',
+          name: translateMessage('common.fields.inboundQuantity'),
           type: 'line',
           smooth: true,
           symbol: 'circle',
@@ -559,7 +560,7 @@ function renderFlowChart() {
           data: rows.map((item) => item.inbound)
         },
         {
-          name: '出库数量',
+          name: translateMessage('common.fields.outboundQuantity'),
           type: 'line',
           smooth: true,
           symbol: 'circle',

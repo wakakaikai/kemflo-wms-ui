@@ -16,33 +16,33 @@
     </el-card>
     <el-card shadow="never" style="height: 78vh; overflow-y: auto">
       <el-form ref="leaveFormRef" v-loading="loading" :disabled="routeParams.type === 'view'" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('pages.workflowDefinitions')" v-if="routeParams.type === 'add'">
-          <el-select v-model="flowCode" placeholder="选择流程定义" style="width: 100%">
+        <el-form-item :label="$t('common.label.workflowDefinitions')" v-if="routeParams.type === 'add'">
+          <el-select v-model="flowCode" :placeholder="$t('workflow.auto.selectProcessDefinition_2296e8')" style="width: 100%">
             <el-option v-for="item in flowCodeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.leaveType')" prop="leaveType">
-          <el-select v-model="form.leaveType" :placeholder="$t('common.choose', { field: $t('fields.leaveType') })" style="width: 100%">
+        <el-form-item :label="$t('common.fields.leaveType')" prop="leaveType">
+          <el-select v-model="form.leaveType" :placeholder="$t('common.message.choose', { field: $t('common.fields.leaveType') })" style="width: 100%">
             <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.leaveTime')" required>
+        <el-form-item :label="$t('common.fields.leaveTime')" required>
           <el-date-picker
             v-model="leaveTime"
             value-format="YYYY-MM-DD HH:mm:ss"
             type="daterange"
             range-separator="To"
-            :start-placeholder="$t('fields.startTime')"
-            :end-placeholder="$t('fields.endTime')"
+            :start-placeholder="$t('common.fields.startTime')"
+            :end-placeholder="$t('common.fields.endTime')"
             :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
             @change="changeLeaveTime()"
           />
         </el-form-item>
-        <el-form-item :label="$t('fields.leaveDays')" prop="leaveDays">
-          <el-input v-model="form.leaveDays" disabled type="number" :placeholder="$t('common.enter', { field: $t('fields.leaveDays') })" />
+        <el-form-item :label="$t('common.fields.leaveDays')" prop="leaveDays">
+          <el-input v-model="form.leaveDays" disabled type="number" :placeholder="$t('common.message.enter', { field: $t('common.fields.leaveDays') })" />
         </el-form-item>
-        <el-form-item label="请假原因" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :rows="3" placeholder="请输入请假原因" />
+        <el-form-item :label="$t('workflow.auto.reasonForLeave_669364')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :rows="3" :placeholder="$t('workflow.auto.pleaseEnterTheReason_d18522')" />
         </el-form-item>
       </el-form>
     </el-card>
@@ -73,45 +73,45 @@ const routeParams = ref<Record<string, any>>({});
 const options = [
   {
     value: '1',
-    label: '事假'
+    label: translateMessage('workflow.auto.personalLeave_48c9f5')
   },
   {
     value: '2',
-    label: '调休'
+    label: translateMessage('workflow.auto.compensatoryTimeOff_67a92a')
   },
   {
     value: '3',
-    label: '病假'
+    label: translateMessage('workflow.auto.sickLeave_b3456d')
   },
   {
     value: '4',
-    label: '婚假'
+    label: translateMessage('workflow.auto.marriageLeave_519f6e')
   }
 ];
 const flowCodeOptions = [
   {
     value: 'leave1',
-    label: '请假申请-普通'
+    label: translateMessage('workflow.auto.leaveRequestStandard_5e623b')
   },
   {
     value: 'leave2',
-    label: '请假申请-排他网关'
+    label: translateMessage('workflow.auto.leaveRequestExclusiveGateway_1954d0')
   },
   {
     value: 'leave3',
-    label: '请假申请-并行网关'
+    label: translateMessage('workflow.auto.leaveRequestParallelGateway_2fa849')
   },
   {
     value: 'leave4',
-    label: '请假申请-会签'
+    label: translateMessage('workflow.auto.leaveApplicationCountersignature_1d5e5c')
   },
   {
     value: 'leave5',
-    label: '请假申请-并行会签网关'
+    label: translateMessage('workflow.auto.leaveApplicationParallelCountersignature_5e4f5e')
   },
   {
     value: 'leave6',
-    label: '请假申请-排他并行会签'
+    label: translateMessage('workflow.auto.leaveApplicationExclusiveParallel_56d240')
   }
 ];
 // 自定义流程可不选择 直接填写flowCode 例如 'leave1'
@@ -191,7 +191,7 @@ const getInfo = () => {
 /** 提交按钮 */
 const submitForm = (status: string, mode: boolean) => {
   if (leaveTime.value.length === 0) {
-    proxy?.$modal.msgError(translateMessage('feedback.leaveTimeRequired'));
+    proxy?.$modal.msgError(translateMessage('workflow.leave.leaveTimeRequired'));
     return;
   }
   try {
@@ -205,7 +205,7 @@ const submitForm = (status: string, mode: boolean) => {
           const res = await submitAndFlowStart(form.value).finally(() => (buttonLoading.value = false));
           form.value = res.data;
           buttonLoading.value = false;
-          proxy?.$modal.msgSuccess(translateMessage('common.success'));
+          proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
           proxy.$tab.closePage(proxy.$route);
           proxy.$router.go(-1);
         } else {
@@ -218,7 +218,7 @@ const submitForm = (status: string, mode: boolean) => {
           form.value = res.data;
           if (status === 'draft') {
             buttonLoading.value = false;
-            proxy?.$modal.msgSuccess(translateMessage('feedback.draftSaved'));
+            proxy?.$modal.msgSuccess(translateMessage('common.message.draftSaved'));
             proxy.$tab.closePage(proxy.$route);
             proxy.$router.go(-1);
           } else {
@@ -246,7 +246,7 @@ const handleStartWorkFlow = async (data: LeaveForm) => {
     };
     //流程实例业务扩展字段
     bizExt.value = {
-      businessTitle: '请假申请',
+      businessTitle: translateMessage('workflow.auto.leaveRequest_ee5701'),
       businessCode: data.applyCode
     };
     submitFormData.value.variables = taskVariables.value;

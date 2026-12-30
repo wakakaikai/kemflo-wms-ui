@@ -4,17 +4,17 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.menuName')" prop="menuName">
-              <el-input v-model="queryParams.menuName" :placeholder="$t('common.enter', { field: $t('fields.menuName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.menuName')" prop="menuName">
+              <el-input v-model="queryParams.menuName" :placeholder="$t('common.message.enter', { field: $t('common.fields.menuName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="queryParams.status" :placeholder="$t('pages.menuStatus')" clearable>
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('system.menu.menuStatus')" clearable>
                 <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -25,10 +25,10 @@
       <template #header>
         <el-row :gutter="10">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:menu:add']" type="primary" plain icon="Plus" @click="handleAdd()">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['system:menu:add']" type="primary" plain icon="Plus" @click="handleAdd()">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:menu:remove']" type="danger" plain icon="Delete" @click="handleCascadeDelete" :loading="deleteLoading">{{ $t('pages.deleteWithChildren') }}</el-button>
+            <el-button v-hasPermi="['system:menu:remove']" type="danger" plain icon="Delete" @click="handleCascadeDelete" :loading="deleteLoading">{{ $t('system.menu.deleteWithChildren') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -46,35 +46,35 @@
         :load="getChildrenList"
         :expand-change="expandMenuHandle"
       >
-        <el-table-column prop="menuName" :label="$t('fields.menuName')" :show-overflow-tooltip="true" width="160">
+        <el-table-column prop="menuName" :label="$t('common.fields.menuName')" :show-overflow-tooltip="true" width="160">
           <template #default="{ row }">{{ menuTreeLabel(row) }}</template>
         </el-table-column>
-        <el-table-column prop="icon" :label="$t('pages.icon')" align="center" width="100">
+        <el-table-column prop="icon" :label="$t('system.menu.icon')" align="center" width="100">
           <template #default="scope">
             <svg-icon :icon-class="scope.row.icon" />
           </template>
         </el-table-column>
-        <el-table-column prop="orderNum" :label="$t('pages.sortOrder')" width="60"></el-table-column>
-        <el-table-column prop="perms" :label="$t('pages.permissionKey')" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="component" :label="$t('pages.componentPath')" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="status" :label="$t('common.status')" width="80">
+        <el-table-column prop="orderNum" :label="$t('common.label.sortOrder')" width="60"></el-table-column>
+        <el-table-column prop="perms" :label="$t('system.menu.permissionKey')" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="component" :label="$t('system.menu.componentPath')" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="status" :label="$t('common.label.status')" width="80">
           <template #default="scope">
             <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.createdByAlt')" prop="createByName" align="center" />
-        <el-table-column :label="$t('common.createdAt')" prop="createTime" align="center" />
-        <el-table-column :label="$t('pages.updatedBy')" prop="updateByName" align="center" />
-        <el-table-column :label="$t('pages.updatedAt')" prop="updateTime" align="center" />
-        <el-table-column fixed="right" :label="$t('common.operations')" width="180">
+        <el-table-column :label="$t('common.fields.createdByAlt')" prop="createByName" align="center" />
+        <el-table-column :label="$t('common.label.createdAt')" prop="createTime" align="center" />
+        <el-table-column :label="$t('common.label.updatedBy')" prop="updateByName" align="center" />
+        <el-table-column :label="$t('common.label.modifiedAt')" prop="updateTime" align="center" />
+        <el-table-column fixed="right" :label="$t('common.label.operations')" width="180">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button v-hasPermi="['system:menu:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" />
             </el-tooltip>
-            <el-tooltip :content="$t('common.add')" placement="top">
+            <el-tooltip :content="$t('common.action.add')" placement="top">
               <el-button v-hasPermi="['system:menu:add']" link type="primary" icon="Plus" @click="handleAdd(scope.row)" />
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['system:menu:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)" />
             </el-tooltip>
           </template>
@@ -86,39 +86,39 @@
       <el-form ref="menuFormRef" :model="form" :rules="rules" label-width="100px">
         <el-row>
           <el-col :span="24">
-            <el-form-item :label="$t('pages.parentMenu')">
+            <el-form-item :label="$t('common.label.parentMenu')">
               <el-tree-select
                 v-model="form.parentId"
                 :data="menuOptions"
                 :props="{ value: 'menuId', label: menuTreeLabel, children: 'children' } as any"
                 value-key="menuId"
-                :placeholder="$t('pages.selectParentMenu')"
+                :placeholder="$t('common.label.selectParentMenu')"
                 check-strictly
               />
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item :label="$t('fields.menuType')" prop="menuType">
+            <el-form-item :label="$t('common.fields.menuType')" prop="menuType">
               <el-radio-group v-model="form.menuType">
-                <el-radio value="M">{{ $t('pages.directory') }}</el-radio>
-                <el-radio value="C">{{ $t('pages.menus') }}</el-radio>
-                <el-radio value="F">{{ $t('pages.button') }}</el-radio>
+                <el-radio value="M">{{ $t('system.menu.directory') }}</el-radio>
+                <el-radio value="C">{{ $t('system.menu.menus') }}</el-radio>
+                <el-radio value="F">{{ $t('system.menu.button') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col v-if="form.menuType !== 'F'" :span="24">
-            <el-form-item :label="$t('pages.menuIcon')" prop="icon">
+            <el-form-item :label="$t('system.menu.menuIcon')" prop="icon">
               <!-- 图标选择器 -->
               <icon-select v-model="form.icon" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.menuName')" prop="menuName">
-              <el-input v-model="form.menuName" :placeholder="$t('common.enter', { field: $t('fields.menuName') })" />
+            <el-form-item :label="$t('common.fields.menuName')" prop="menuName">
+              <el-input v-model="form.menuName" :placeholder="$t('common.message.enter', { field: $t('common.fields.menuName') })" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.displayOrderField')" prop="orderNum">
+            <el-form-item :label="$t('common.fields.displayOrderField')" prop="orderNum">
               <el-input-number v-model="form.orderNum" controls-position="right" :min="0" />
             </el-form-item>
           </el-col>
@@ -126,16 +126,16 @@
             <el-form-item>
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.externalLinksMustStartWithHttpOrHttps')" placement="top">
+                  <el-tooltip :content="$t('system.menu.externalLinksMustStartWithHttpOrHttps')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon> </el-tooltip
-                  >{{ $t('pages.externalLink') }}
+                  >{{ $t('system.menu.externalLink') }}
                 </span>
               </template>
               <el-radio-group v-model="form.isFrame">
-                <el-radio value="0">{{ $t('pages.yes') }}</el-radio>
-                <el-radio value="1">{{ $t('pages.no') }}</el-radio>
+                <el-radio value="0">{{ $t('common.label.yes') }}</el-radio>
+                <el-radio value="1">{{ $t('common.label.no') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -143,58 +143,58 @@
             <el-form-item prop="path">
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.enterARouteSuchAsUserOrAFullHttpOrHttpsUrlForEmbeddedSites')" placement="top">
+                  <el-tooltip :content="$t('system.menu.enterARouteSuchAsUserOrAFullHttpOrHttpsUrlForEmbeddedSites')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('fields.routeAddress') }}
+                  {{ $t('common.fields.routeAddress') }}
                 </span>
               </template>
-              <el-input v-model="form.path" :placeholder="$t('common.enter', { field: $t('fields.routeAddress') })" />
+              <el-input v-model="form.path" :placeholder="$t('common.message.enter', { field: $t('common.fields.routeAddress') })" />
             </el-form-item>
           </el-col>
           <el-col v-if="form.menuType === 'C'" :span="12">
             <el-form-item prop="component">
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.pathRelativeToViewsEGSystemUserIndex')" placement="top">
+                  <el-tooltip :content="$t('system.menu.pathrelativeToViewsEgSystemUserIndex')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('pages.componentPath') }}
+                  {{ $t('system.menu.componentPath') }}
                 </span>
               </template>
-              <el-input v-model="form.component" :placeholder="$t('common.enter', { field: $t('pages.componentPath') })" />
+              <el-input v-model="form.component" :placeholder="$t('common.message.enter', { field: $t('system.menu.componentPath') })" />
             </el-form-item>
           </el-col>
           <el-col v-if="form.menuType !== 'M'" :span="12">
             <el-form-item>
-              <el-input v-model="form.perms" :placeholder="$t('common.enter', { field: $t('pages.permissionKey') })" maxlength="100" />
+              <el-input v-model="form.perms" :placeholder="$t('common.message.enter', { field: $t('system.menu.permissionKey') })" maxlength="100" />
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.controllerPermissionEGSystemUserList')" placement="top">
+                  <el-tooltip :content="$t('system.menu.controllerPermissionEgSystemUserList')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('fields.permissionString') }}
+                  {{ $t('common.fields.permissionString') }}
                 </span>
               </template>
             </el-form-item>
           </el-col>
           <el-col v-if="form.menuType === 'C'" :span="12">
             <el-form-item>
-              <el-input v-model="form.queryParam" :placeholder="$t('common.enter', { field: $t('pages.routeParameters') })" maxlength="255" />
+              <el-input v-model="form.queryParam" :placeholder="$t('common.message.enter', { field: $t('system.menu.routeParameters') })" maxlength="255" />
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.defaultRouteParametersInJsonFormat')" placement="top">
+                  <el-tooltip :content="$t('system.menu.defaultRouteParametersInJsonFormat')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('pages.routeParameters') }}
+                  {{ $t('system.menu.routeParameters') }}
                 </span>
               </template>
             </el-form-item>
@@ -203,17 +203,17 @@
             <el-form-item>
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.toCacheThePageWithKeepAliveMatchTheComponentNameToItsRoute')" placement="top">
+                  <el-tooltip :content="$t('system.menu.toCacheThePageWithKeepAliveMatchTheComponentNameToItsRoute')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('pages.enableCaching') }}
+                  {{ $t('system.menu.enableCaching') }}
                 </span>
               </template>
               <el-radio-group v-model="form.isCache">
-                <el-radio value="0">{{ $t('pages.cache') }}</el-radio>
-                <el-radio value="1">{{ $t('pages.doNotCache') }}</el-radio>
+                <el-radio value="0">{{ $t('system.menu.cache') }}</el-radio>
+                <el-radio value="1">{{ $t('system.menu.doNotCache') }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -221,12 +221,12 @@
             <el-form-item>
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.hiddenRoutesRemainAccessibleOutsideTheSidebar')" placement="top">
+                  <el-tooltip :content="$t('system.menu.hiddenRoutesRemainAccessibleOutsideTheSidebar')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('pages.visibility') }}
+                  {{ $t('system.menu.visibility') }}
                 </span>
               </template>
               <el-radio-group v-model="form.visible">
@@ -238,12 +238,12 @@
             <el-form-item>
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.disabledRoutesAreHiddenAndInaccessible')" placement="top">
+                  <el-tooltip :content="$t('system.menu.disabledRoutesAreHiddenAndInaccessible')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('pages.menuStatus') }}
+                  {{ $t('system.menu.menuStatus') }}
                 </span>
               </template>
               <el-radio-group v-model="form.status">
@@ -254,26 +254,26 @@
             </el-form-item>
           </el-col>
           <el-col v-if="form.visible !== '0'" :span="12">
-            <el-form-item :label="$t('pages.activePath')" prop="form.remark">
+            <el-form-item :label="$t('system.menu.activePath')" prop="form.remark">
               <template #label>
                 <span>
-                  <el-tooltip :content="$t('pages.forHiddenMenusEnterTheActiveParentRouteEGSystemUser')" placement="top">
+                  <el-tooltip :content="$t('system.menu.forHiddenMenusEnterTheActiveParentRouteEgSystemUser')" placement="top">
                     <el-icon>
                       <question-filled />
                     </el-icon>
                   </el-tooltip>
-                  {{ $t('pages.activeRoute') }}
+                  {{ $t('system.menu.activeRoute') }}
                 </span>
               </template>
-              <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('pages.activePath') })" />
+              <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('system.menu.activePath') })" />
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -286,14 +286,14 @@
         show-checkbox
         node-key="menuId"
         :check-strictly="false"
-        :empty-text="$t('pages.loadingPleaseWait')"
+        :empty-text="$t('system.common.loadingPleaseWait')"
         :default-expanded-keys="[0]"
         :props="{ value: 'menuId', label: menuTreeLabel, children: 'children' } as any"
       />
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitDeleteForm" :loading="deleteLoading">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancelCascade">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitDeleteForm" :loading="deleteLoading">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancelCascade">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -478,14 +478,13 @@ const handleUpdate = async (row: MenuVO) => {
 const submitForm = () => {
   menuFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
-      // 页面展示可能经过多语言转换，提交时必须还原数据库中的原始菜单名称。
+      // 编辑框绑定的是原始菜单名，反查译名只适用于列表搜索。
       const payload: MenuForm = {
         ...form.value,
-        menuName: originalDisplayName(form.value.menuName, 'menu'),
         parentId: form.value.parentId == null || form.value.parentId === '' ? 0 : form.value.parentId
       };
       payload.menuId ? await updateMenu(payload) : await addMenu(payload);
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -493,10 +492,10 @@ const submitForm = () => {
 };
 /** 删除按钮操作 */
 const handleDelete = async (row: MenuVO) => {
-  await proxy?.$modal.confirm(translateMessage('adminText.removeMenu', { name: menuTreeLabel(row) }));
+  await proxy?.$modal.confirm(translateMessage('system.menu.removeMenu', { name: menuTreeLabel(row) }));
   await delMenu(row.menuId);
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 
 const deleteLoading = ref<boolean>(false);
@@ -504,7 +503,7 @@ const menuTreeRef = ref<ElTreeInstance>();
 
 const deleteDialog = reactive<DialogOption>({
   visible: false,
-  title: '级联删除菜单'
+  title: translateMessage('system.auto.cascadeDeleteMenu_29aeda')
 });
 
 /** 级联删除按钮操作 */
@@ -524,14 +523,14 @@ const cancelCascade = () => {
 const submitDeleteForm = async () => {
   const menuIds = menuTreeRef.value?.getCheckedKeys();
   if (menuIds.length < 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectMenusToDelete'));
+    proxy?.$modal.msgWarning(translateMessage('system.menu.selectMenusToDelete'));
     return;
   }
 
   deleteLoading.value = true;
   await cascadeDelMenu(menuIds).finally(() => (deleteLoading.value = false));
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   deleteDialog.visible = false;
 };
 

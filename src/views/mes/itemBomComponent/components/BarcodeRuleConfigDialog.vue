@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     v-model="dialogVisible"
-    title="SN一致性校验配置"
+    :title="$t('mes.auto.snConsistencyCheckConfiguration_a13458')"
     width="760px"
     append-to-body
     destroy-on-close
@@ -11,7 +11,7 @@
   >
     <div class="barcode-rule-dialog-body">
       <el-alert
-        title="各标签扫码值必须与当前产品条码完全一致；扫描顺序按序号从小到大执行，可拖拽左侧手柄调整顺序。"
+        :title="$t('mes.auto.theScanCodeValue_cabb3b')"
         type="info"
         :closable="false"
       />
@@ -24,10 +24,10 @@
       >
         <el-table-column width="44" align="center" class-name="barcode-drag-column">
           <template #default>
-            <span class="barcode-row-drag-handle" :title="$t('pageLabels.dragToSort')" :aria-label="$t('pageLabels.dragToSort')">⠿</span>
+            <span class="barcode-row-drag-handle" :title="$t('mes.itemBomComponent.dragToSort')" :aria-label="$t('mes.itemBomComponent.dragToSort')">⠿</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.sequence')" min-width="108" align="center">
+        <el-table-column :label="$t('mes.common.sequence')" min-width="108" align="center">
           <template #default="scope">
             <el-input-number
               v-model="scope.row.sequence"
@@ -38,11 +38,11 @@
             />
           </template>
         </el-table-column>
-        <el-table-column label="标签类型" min-width="200">
+        <el-table-column :label="$t('mes.auto.tagType_f86271')" min-width="200">
           <template #default="scope">
             <el-select
               v-model="scope.row.checkType"
-              placeholder="请选择标签类型"
+              :placeholder="$t('mes.auto.pleaseSelectLabelType_9c8b49')"
               clearable
               class="barcode-rule-select"
               @change="handleRuleTypeChange(scope.row)"
@@ -56,32 +56,32 @@
             </el-select>
           </template>
         </el-table-column>
-        <el-table-column label="必扫" width="88" align="center">
+        <el-table-column :label="$t('mes.auto.mustScan_beacff')" width="88" align="center">
           <template #default="scope">
             <el-switch v-model="scope.row.requiredFlag" :active-value="1" :inactive-value="0" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.enable')" width="88" align="center">
+        <el-table-column :label="$t('common.label.enable')" width="88" align="center">
           <template #default="scope">
             <el-switch v-model="scope.row.enabledFlag" :active-value="1" :inactive-value="0" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" width="72" align="center">
+        <el-table-column :label="$t('common.label.operations')" width="72" align="center">
           <template #default="scope">
             <el-button link type="danger" icon="Delete" @click="removeBarcodeRule(scope.$index)" />
           </template>
         </el-table-column>
       </el-table>
       <div class="table-add-strip table-add-strip--dialog">
-        <el-tooltip content="新增校验项" placement="top">
+        <el-tooltip :content="$t('mes.auto.addANewCheck_822351')" placement="top">
           <el-button class="table-add-icon-btn" type="primary" circle icon="Plus" @click="addBarcodeRule" />
         </el-tooltip>
       </div>
     </div>
     <template #footer>
       <div class="barcode-rule-footer">
-        <el-button @click="dialogVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="confirmBarcodeRules">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="dialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="confirmBarcodeRules">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -202,20 +202,20 @@ const handleRuleTypeChange = (rule: BarcodeCheckRule) => {
 
 const confirmBarcodeRules = () => {
   if (!barcodeRuleList.value.length) {
-    proxy?.$modal.msgError(translateMessage('feedback.configureAtLeastOneSerialNumberCheck'));
+    proxy?.$modal.msgError(translateMessage('mes.itemBomComponent.configureAtLeastOneSerialNumberCheck'));
     return;
   }
   if (barcodeRuleList.value.some((rule) => !rule.checkType || !rule.checkName || !rule.sequence)) {
-    proxy?.$modal.msgError(translateMessage('feedback.labelTypeNameAndOrderRequired'));
+    proxy?.$modal.msgError(translateMessage('mes.itemBomComponent.labelTypeNameAndOrderRequired'));
     return;
   }
   if (barcodeRuleList.value.some((rule) => rule.sequence < 10 || rule.sequence % 10 !== 0)) {
-    proxy?.$modal.msgError(translateMessage('feedback.increaseSequenceBy10ForExample1020'));
+    proxy?.$modal.msgError(translateMessage('mes.itemBomComponent.increaseSequenceBy10ForExample1020'));
     return;
   }
   const duplicate = new Set(barcodeRuleList.value.map((rule) => `${rule.checkType}#${rule.sequence}`));
   if (duplicate.size !== barcodeRuleList.value.length) {
-    proxy?.$modal.msgError(translateMessage('feedback.labelTypeAndOrderCannotRepeat'));
+    proxy?.$modal.msgError(translateMessage('mes.itemBomComponent.labelTypeAndOrderCannotRepeat'));
     return;
   }
   if (props.row) {

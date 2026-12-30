@@ -3,44 +3,38 @@
     <header class="studio-header">
       <div class="studio-identity">
         <el-button text class="back-button" @click="goBack">
-          <el-icon><ArrowLeft /></el-icon>
-          模板库
-        </el-button>
+          <el-icon><ArrowLeft /></el-icon> {{ $t('wms.auto.templateLibrary_fe9e92') }} </el-button>
         <span class="header-divider" />
         <div class="title-block">
           <div class="title-line">
-            <h1>{{ templateName || '未命名模板' }}</h1>
+            <h1>{{ templateName || $t('wms.auto.unnamedTemplate_2d9320') }}</h1>
             <span class="template-code">{{ templateCode || 'NO CODE' }}</span>
-            <span v-if="migratedLegacy" class="migration-badge">外部格式已转换</span>
+            <span v-if="migratedLegacy" class="migration-badge">{{ $t('wms.auto.externalFormatConverted_ce3cd4') }}</span>
           </div>
           <p>{{ saveStateText }}</p>
         </div>
       </div>
 
       <div class="studio-actions">
-        <el-tooltip content="刷新业务字段与样例数据" placement="bottom">
+        <el-tooltip :content="$t('wms.auto.refreshBusinessFieldsAnd_4faeb5')" placement="bottom">
           <el-button :loading="dataLoading" @click="reloadBackendData">
-            <el-icon><Refresh /></el-icon>
-            刷新数据
-          </el-button>
+            <el-icon><Refresh /></el-icon> {{ $t('wms.auto.refreshData_048f76') }} </el-button>
         </el-tooltip>
         <el-button @click="dataDrawerVisible = true">
           <el-icon><DataAnalysis /></el-icon>
-          {{ $t('pageLabels.dataSource') }}
+          {{ $t('common.label.dataSource') }}
           <span class="count-badge">{{ businessFields.length }}</span>
         </el-button>
         <el-button @click="exportTemplate">
           <el-icon><Download /></el-icon>
-          {{ $t('common.export') }}
+          {{ $t('common.action.export') }}
         </el-button>
         <el-button @click="importInputRef?.click()">
           <el-icon><Upload /></el-icon>
-          {{ $t('common.import') }}
+          {{ $t('common.action.import') }}
         </el-button>
         <el-button type="primary" :loading="saving" @click="saveCurrent">
-          <el-icon><DocumentChecked /></el-icon>
-          保存模板
-        </el-button>
+          <el-icon><DocumentChecked /></el-icon> {{ $t('wms.printDesigner.apiConfig.save') }} </el-button>
       </div>
       <input ref="importInputRef" class="file-input" type="file" accept="application/json,.json" @change="importTemplate" />
     </header>
@@ -53,52 +47,50 @@
       <PrintDesigner v-if="designerReady" ref="designerRef" v-model="templateData" :widget-options="widgetOptions" :print-data="sampleRows" @preview="openPreview" @save="persist" />
     </main>
 
-    <el-drawer v-model="dataDrawerVisible" title="打印数据源" size="min(640px, 94vw)" append-to-body>
+    <el-drawer v-model="dataDrawerVisible" :title="$t('wms.auto.printDataSource_8dcc4a')" size="min(640px, 94vw)" append-to-body>
       <div class="drawer-summary">
         <div class="summary-card">
-          <span>业务字段</span>
+          <span>{{ $t('wms.auto.businessFields_0d5768') }}</span>
           <strong>{{ businessFields.length }}</strong>
         </div>
         <div class="summary-card">
-          <span>样例记录</span>
+          <span>{{ $t('wms.auto.sampleRecord_969927') }}</span>
           <strong>{{ sampleRows.length }}</strong>
         </div>
       </div>
 
       <el-tabs>
-        <el-tab-pane label="字段字典">
+        <el-tab-pane :label="$t('wms.auto.fieldDictionary_0452bc')">
           <el-table :data="businessFields" border size="small" max-height="calc(100vh - 260px)">
-            <el-table-column prop="fieldLabel" :label="$t('fields.displayName')" min-width="140" />
-            <el-table-column prop="fieldKey" label="字段路径" min-width="210" show-overflow-tooltip>
+            <el-table-column prop="fieldLabel" :label="$t('common.fields.displayName')" min-width="140" />
+            <el-table-column prop="fieldKey" :label="$t('wms.auto.fieldPath_a53410')" min-width="210" show-overflow-tooltip>
               <template #default="{ row }"
                 ><code>{{ row.fieldKey }}</code></template
               >
             </el-table-column>
-            <el-table-column prop="fieldType" :label="$t('fields.type')" width="92" align="center" />
+            <el-table-column prop="fieldType" :label="$t('common.fields.type')" width="92" align="center" />
           </el-table>
-          <el-empty v-if="!businessFields.length" description="暂无字段，请在后台配置业务字段或样例数据" />
+          <el-empty v-if="!businessFields.length" :description="$t('wms.auto.noFieldsAvailablePlease_2248da')" />
         </el-tab-pane>
-        <el-tab-pane label="样例数据">
+        <el-tab-pane :label="$t('wms.auto.sampleData_891c35')">
           <pre class="json-viewer">{{ formattedSampleData }}</pre>
         </el-tab-pane>
       </el-tabs>
     </el-drawer>
 
-    <el-dialog v-model="previewVisible" title="打印预览" width="min(1180px, 96vw)" top="3vh" append-to-body destroy-on-close class="worm-preview-dialog">
+    <el-dialog v-model="previewVisible" :title="$t('wms.printTemplate.printPreview')" width="min(1180px, 96vw)" top="3vh" append-to-body destroy-on-close class="worm-preview-dialog">
       <div class="preview-meta">
         <span>{{ templateName }}</span>
-        <span>{{ previewPages }} 页</span>
-        <span>{{ sampleRows.length ? '使用后台样例数据' : '暂无样例数据' }}</span>
+        <span>{{ previewPages }} {{ $t('wms.auto.page_734221') }}</span>
+        <span>{{ sampleRows.length ? $t('wms.auto.useBackendSampleData_adefa0') : $t('wms.auto.noSampleDataAvailable_f56d07') }}</span>
       </div>
       <div class="preview-stage">
         <PrintTemplatePreview v-if="previewTemplate" ref="previewRef" :template="previewTemplate" :print-data="sampleRows" @rendered="previewPages = $event" />
       </div>
       <template #footer>
-        <el-button @click="previewVisible = false">{{ $t('common.close') }}</el-button>
+        <el-button @click="previewVisible = false">{{ $t('common.action.close') }}</el-button>
         <el-button type="primary" @click="previewRef?.print()">
-          <el-icon><Printer /></el-icon>
-          浏览器打印
-        </el-button>
+          <el-icon><Printer /></el-icon> {{ $t('wms.auto.browserPrint_5210bd') }} </el-button>
       </template>
     </el-dialog>
   </div>
@@ -210,7 +202,7 @@ async function loadBackendData(showMessage = false) {
       businessFields.value = fields;
       widgetOptions.value = ensureShapePaletteWidgets([...defaultWidgetOptions, ...(mappedOptions.length ? mappedOptions : fieldsToWidgetOptions(fields))]);
     }
-    if (showMessage) ElMessage.success(`已加载 ${businessFields.value.length} 个字段、${sampleRows.value.length} 条样例数据`);
+    if (showMessage) ElMessage.success(`${translateMessage('wms.auto.loaded_b19bae')} ${businessFields.value.length} ${translateMessage('wms.auto.fields_d9ca66')}${sampleRows.value.length} ${translateMessage('wms.auto.sampleDataEntries_90e4f4')}`);
   } finally {
     dataLoading.value = false;
   }
@@ -241,9 +233,9 @@ async function loadPage() {
   try {
     if (!creating) {
       const result = await getPrintTemplate(code);
-      if (result.code !== HttpStatus.SUCCESS || result.data == null) throw new Error(result.msg || '模板详情加载失败');
+      if (result.code !== HttpStatus.SUCCESS || result.data == null) throw new Error(result.msg || translateMessage('wms.printTemplate.detailFailed'));
       const mapped = printTemplateAdapter.mapDetailPayload(result.data);
-      if (!mapped) throw new Error('模板详情格式不正确');
+      if (!mapped) throw new Error(translateMessage('wms.auto.incorrectFormatOfTemplate_b3e89a'));
       applyDetail(mapped as PrintTemplateVo);
     }
     await loadBackendData();
@@ -261,7 +253,7 @@ async function reloadBackendData() {
 
 function validateCurrent() {
   if (templateData.value.pageWidth <= 0 || templateData.value.pageHeight <= 0) {
-    ElMessage.warning(translateMessage('feedback.paperDimensionsMustBePositive'));
+    ElMessage.warning(translateMessage('wms.printTemplate.paperDimensionsMustBePositive'));
     return false;
   }
   return true;
@@ -269,7 +261,7 @@ function validateCurrent() {
 
 async function persist(content: PrintTemplate) {
   if (!templateCode.value) {
-    ElMessage.warning(translateMessage('feedback.templateCodeRequired'));
+    ElMessage.warning(translateMessage('wms.printTemplate.templateCodeRequired'));
     return;
   }
   saving.value = true;
@@ -285,15 +277,15 @@ async function persist(content: PrintTemplate) {
       sampleData: currentVo.value.sampleData
     };
     const result = await savePrintTemplate(vo);
-    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || '保存失败');
+    if (result.code !== HttpStatus.SUCCESS) throw new Error(result.msg || translateMessage('wms.auto.failedToSave_40525a'));
     currentVo.value = vo;
     templateData.value = content;
     migratedLegacy.value = false;
     lastSavedAt.value = new Date().toLocaleTimeString('zh-CN', { hour12: false });
     await router.replace({ query: { code: templateCode.value, name: vo.templateName } });
-    ElMessage.success(translateMessage('feedback.templateSaved'));
+    ElMessage.success(translateMessage('wms.printTemplate.templateSaved'));
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : '模板保存失败');
+    ElMessage.error(error instanceof Error ? error.message : translateMessage('wms.auto.failedToSaveTemplate_1e4db8'));
   } finally {
     saving.value = false;
   }
@@ -303,7 +295,7 @@ function saveCurrent() {
   if (!validateCurrent()) return;
   const content = designerRef.value?.getTemplate() || templateData.value;
   if (!content) {
-    ElMessage.warning(translateMessage('feedback.designerNotInitialized'));
+    ElMessage.warning(translateMessage('wms.printTemplate.designerNotInitialized'));
     return;
   }
   void persist(content);
@@ -339,17 +331,17 @@ function importTemplate(event: Event) {
     try {
       const parsed = JSON.parse(String(reader.result));
       if (!isWormTemplate(parsed) && !isLocalTemplate(parsed)) {
-        throw new Error('不支持的模板格式');
+        throw new Error(translateMessage('wms.auto.unsupportedTemplateFormat_fc93ac'));
       }
       templateData.value = parseTemplateContent(parsed);
       migratedLegacy.value = isWormTemplate(parsed);
       await remountDesigner();
-      ElMessage.success(translateMessage('feedback.templateImportedSaveToUploadItToThe'));
+      ElMessage.success(translateMessage('wms.printTemplate.templateImportedSaveToUploadItToThe'));
     } catch (error) {
-      ElMessage.error(error instanceof Error ? error.message : '模板文件读取失败');
+      ElMessage.error(error instanceof Error ? error.message : translateMessage('wms.printTemplate.cannotReadTemplateFile'));
     }
   };
-  reader.onerror = () => ElMessage.error(translateMessage('feedback.cannotReadTemplateFile'));
+  reader.onerror = () => ElMessage.error(translateMessage('wms.printTemplate.cannotReadTemplateFile'));
   reader.readAsText(file);
 }
 

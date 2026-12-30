@@ -2,21 +2,21 @@
   <div class="prep-rec-print-host" aria-hidden="true">
     <div ref="printPreviewContent" class="prep-rec-sheet">
       <header class="sheet-header">
-        <div class="sheet-title">备料需求打印单</div>
+        <div class="sheet-title">{{ $t('wms.auto.materialPreparationRequirementPrintout_075e33') }}</div>
         <div class="sheet-meta">
-          <span>打印人：{{ operatorLabel }}</span>
-          <span>打印时间：{{ printTime }}</span>
+          <span>{{ $t('wms.auto.printedBy_900a7d') }}{{ operatorLabel }}</span>
+          <span>{{ $t('wms.auto.printTime_18ba28') }}{{ printTime }}</span>
         </div>
       </header>
       <table class="print-table">
         <thead>
           <tr>
-            <th>{{ $t('fields.workOrderNumber') }}</th>
-            <th>{{ $t('fields.materialCode') }}</th>
-            <th>{{ $t('fields.materialName') }}</th>
-            <th>{{ $t('fields.requiredQuantity') }}</th>
-            <th>{{ $t('pages.actualIssuedQuantity') }}</th>
-            <th>{{ $t('fields.unit') }}</th>
+            <th>{{ $t('common.fields.workOrderNumber') }}</th>
+            <th>{{ $t('common.fields.materialCode') }}</th>
+            <th>{{ $t('common.fields.materialName') }}</th>
+            <th>{{ $t('common.fields.requiredQuantity') }}</th>
+            <th>{{ $t('wms.common.actualIssuedQuantity') }}</th>
+            <th>{{ $t('common.fields.unit') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -35,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, nextTick, ref, shallowRef } from 'vue';
 import dayjs from 'dayjs';
 import { storeToRefs } from 'pinia';
@@ -49,7 +50,7 @@ interface PrepRecPrintRow {
   unit?: string;
   issueQtyText: string;
   actualIssueQtyText: string;
-  typeLabel: '工单领料' | '移转';
+  typeLabel: string;
   qtyText: string;
 }
 
@@ -166,10 +167,10 @@ const buildPrintRows = (rows: WorkOrderPrepLocationRecVO[]): PrepRecPrintRow[] =
       actualIssueQtyText: formatQtyText(actualQty)
     };
     if (actualQty > issueQty && issueQty > 0) {
-      result.push({ ...base, typeLabel: '工单领料', qtyText: formatQtyText(issueQty) });
-      result.push({ ...base, typeLabel: '移转', qtyText: formatQtyText(actualQty - issueQty) });
+      result.push({ ...base, typeLabel: translateMessage('wms.auto.workOrderMaterialPicking_33e109'), qtyText: formatQtyText(issueQty) });
+      result.push({ ...base, typeLabel: translateMessage('wms.auto.transfer_f9e241'), qtyText: formatQtyText(actualQty - issueQty) });
     } else {
-      result.push({ ...base, typeLabel: '工单领料', qtyText: formatQtyText(actualQty) });
+      result.push({ ...base, typeLabel: translateMessage('wms.auto.workOrderMaterialPicking_33e109'), qtyText: formatQtyText(actualQty) });
     }
   });
   return result;

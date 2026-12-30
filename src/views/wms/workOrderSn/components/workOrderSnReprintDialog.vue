@@ -1,16 +1,15 @@
 <template>
-  <el-dialog title="补打印设置" v-model="visible" width="600px" append-to-body @close="handleClose">
-    <el-alert title="请选择打印模板并确认打印" type="info" show-icon />
+  <el-dialog :title="$t('wms.auto.rePrintSettings_8a2fa7')" v-model="visible" width="600px" append-to-body @close="handleClose">
+    <el-alert :title="$t('wms.auto.pleaseSelectAPrint_386095')" type="info" show-icon />
     <div style="margin-top: 15px">
       <el-form>
-        <el-form-item label="打印模板">
-          <el-select v-model="currentTemplate" placeholder="请选择打印模板" style="width: 100%" @change="handleTemplateChange">
+        <el-form-item :label="$t('wms.auto.printTemplate_698652')">
+          <el-select v-model="currentTemplate" :placeholder="$t('wms.auto.pleaseSelectAPrint_a2e23a')" style="width: 100%" @change="handleTemplateChange">
             <el-option v-for="template in printTemplates" :key="template.value" :label="template.label" :value="template.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="打印记录">
-          <div>
-            选中的记录数量: <strong>{{ selectedRecords.length }}</strong> {{ $t('pages.records') }}
+        <el-form-item :label="$t('wms.auto.printRecord_3959d3')">
+          <div> {{ $t('wms.auto.numberOfSelectedRecords_223474') }} <strong>{{ selectedRecords.length }}</strong> {{ $t('common.label.records') }}
           </div>
         </el-form-item>
       </el-form>
@@ -24,48 +23,48 @@
           <div v-if="currentTemplate === 'receiptOrderTemplate'" :class="['production-receipt', getPaperSizeClass(currentTemplate)]" ref="printPreviewContent">
             <div class="receipt-header">
               <div class="company-name-container">
-                <span class="company-name">{{ $t('pageLabels.semiFinishedAndFinishedGoodsReceipt') }}</span>
+                <span class="company-name">{{ $t('wms.common.semiFinishedAndFinishedGoodsReceipt') }}</span>
               </div>
             </div>
             <hr class="top-hr" />
             <div class="receipt-body">
               <div class="content-section">
                 <div class="info-row full-row">
-                  <label>{{ $t('fields.workOrderNumberField') }}</label>
+                  <label>{{ $t('common.fields.workOrderNumberField') }}</label>
                   <span class="work-order-content">
                     <span>{{ workOrderInfo.workOrderNo }}</span>
                     <span class="version-text">V{{ workOrderInfo.version }}</span>
                   </span>
                 </div>
                 <div class="info-row full-row">
-                  <label>{{ $t('pages.productNumber') }}</label>
+                  <label>{{ $t('common.label.productNumber') }}</label>
                   <span>{{ workOrderInfo.material }}</span>
                 </div>
                 <div class="info-row product-description">
-                  <label>{{ $t('fields.productDescription') }}</label>
+                  <label>{{ $t('common.fields.productDescription') }}</label>
                   <span>{{ workOrderInfo.materialDesc }}</span>
                 </div>
                 <div class="info-with-qr">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>{{ $t('fields.inboundQuantity') }}</label>
+                      <label>{{ $t('common.fields.inboundQuantity') }}</label>
                       <span>{{ formattedQty(workOrderInfo.qty) }} {{ workOrderInfo.unit }}</span>
                       <span>{{ workOrderInfo.remark }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('fields.productionDate') }}</label>
+                      <label>{{ $t('common.fields.productionDate') }}</label>
                       <span>{{ workOrderInfo.productDate }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.productionLine') }}</label>
+                      <label>{{ $t('wms.common.productionLine') }}</label>
                       <span>{{ workOrderInfo.productLine }}</span>
                     </div>
                     <div class="info-row">
-                      <label>操&nbsp;&nbsp;作 员</label>
+                      <label>{{ $t('wms.auto.operator_239c9a') }}</label>
                       <span>{{ workOrderInfo.operator }}</span>
                     </div>
                     <div class="info-row">
-                      <label>检&nbsp;&nbsp;验 员</label>
+                      <label>{{ $t('wms.auto.inspector_a19589') }}</label>
                       <span>{{ workOrderInfo.inspector }}</span>
                     </div>
                   </div>
@@ -85,15 +84,15 @@
           <div v-if="currentTemplate === 'receiptOrderTemplate2'" :class="['size9784-2']" ref="printPreviewContent">
             <div class="receipt-header">
               <div class="company-name-container">
-                <span class="company-name">{{ $t('pageLabels.semiFinishedAndFinishedGoodsReceipt') }}</span>
-                <span>第{{ workOrderInfo.sequence }}张/共{{ workOrderInfo.printTotal }}张</span>
+                <span class="company-name">{{ $t('wms.common.semiFinishedAndFinishedGoodsReceipt') }}</span>
+                <span>{{ $t('wms.auto.no_dae828') }}{{ workOrderInfo.sequence }}{{ $t('wms.auto.sheetsTotal_b091dd') }}{{ workOrderInfo.printTotal }}{{ $t('common.label.sheets') }}</span>
               </div>
             </div>
             <hr class="top-hr" />
             <div class="receipt-body">
               <div class="content-section">
                 <div class="info-row">
-                  <label>{{ $t('fields.workOrderNumberField') }}</label>
+                  <label>{{ $t('common.fields.workOrderNumberField') }}</label>
                   <span class="work-order-content">
                     <span class="work-order-main">
                       <span class="work-order-no">{{ workOrderInfo.workOrderNo }}</span>
@@ -105,25 +104,25 @@
                 <div class="info-with-qr">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>{{ $t('pageLabels.customerOrder') }}</label>
+                      <label>{{ $t('common.label.customerOrder') }}</label>
                       <span class="work-order-content">
                         <span>{{ workOrderInfo.salesOrderNo }}</span>
                       </span>
                     </div>
                     <div class="info-row">
-                      <label>交&nbsp;货&nbsp;日</label>
+                      <label>{{ $t('wms.auto.deliveryDate_bdccff') }}</label>
                       <span class="work-order-content">
                         <span>{{ parseTime(workOrderInfo.soDeliveryDate, '{y}-{m}-{d}') }}</span>
                       </span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pageLabels.orderQuantity') }}</label>
+                      <label>{{ $t('common.label.orderQuantity') }}</label>
                       <span class="work-order-content">
                         <span>{{ Number(workOrderInfo.plannedQty) }}&nbsp;{{ workOrderInfo.unit }}</span>
                       </span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.productNumber') }}</label>
+                      <label>{{ $t('common.label.productNumber') }}</label>
                       <span>{{ workOrderInfo.material }}</span>
                     </div>
                   </div>
@@ -133,7 +132,7 @@
                       <div v-else style="width: 80px"></div>
                       <div class="qr-info border-qty">
                         <div style="display: flex; flex-direction: column; justify-content: center; height: 100%">
-                          <p style="margin: 0; padding: 0">本卡数量</p>
+                          <p style="margin: 0; padding: 0">{{ $t('wms.auto.numberOfCards_8d5a89') }}</p>
                           <p style="margin: 20px 0 0 0; padding: 0">{{ Number(workOrderInfo.qty) }} {{ workOrderInfo.unit }}</p>
                         </div>
                       </div>
@@ -141,47 +140,47 @@
                   </div>
                 </div>
                 <div class="info-row product-description">
-                  <label>{{ $t('fields.productDescription') }}</label>
+                  <label>{{ $t('common.fields.productDescription') }}</label>
                   <span>{{ workOrderInfo.materialDesc }}</span>
                 </div>
                 <hr class="split-line" />
                 <div class="info-with-qr">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>当前制程</label>
+                      <label>{{ $t('wms.auto.currentProcess_ad3641') }}</label>
                       <span class="span-content-hidden">{{ workOrderInfo.curProcess }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.productionLine') }}</label>
+                      <label>{{ $t('wms.common.productionLine') }}</label>
                       <span>{{ workOrderInfo.productLine }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.plannedStart') }}</label>
+                      <label>{{ $t('common.label.plannedStart') }}</label>
                       <span>{{ parseTime(workOrderInfo.plannedStartDate) }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pageLabels.plannedFinish') }}</label>
+                      <label>{{ $t('common.label.plannedFinish') }}</label>
                       <span>{{ parseTime(workOrderInfo.plannedEndDate) }}</span>
                     </div>
                   </div>
                   <div class="info-column">
                     <div class="info-row">
-                      <label>{{ $t('fields.standardCapacity') }}</label>
+                      <label>{{ $t('common.fields.standardCapacity') }}</label>
                       <span class="standard-capacity-main">
                         <span class="standard-capacity">{{ workOrderInfo.standardPersonCapacity ? Number(workOrderInfo.standardPersonCapacity) : '' }}PCS/H</span>
-                        <span class="standard-person">{{ workOrderInfo.standardPersonNumber ? Number(workOrderInfo.standardPersonNumber) : '' }}人</span>
+                        <span class="standard-person">{{ workOrderInfo.standardPersonNumber ? Number(workOrderInfo.standardPersonNumber) : '' }}{{ $t('wms.common.people') }}</span>
                       </span>
                     </div>
                     <div class="info-row">
-                      <label>实际产能</label>
+                      <label>{{ $t('common.label.actualCapacity') }}</label>
                       <span>{{ workOrderInfo.actualCapacity }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.actualStart') }}</label>
+                      <label>{{ $t('common.label.actualStart') }}</label>
                       <span>{{ workOrderInfo.actualStartTime }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.actualFinish') }}</label>
+                      <label>{{ $t('common.label.actualFinish') }}</label>
                       <span>{{ workOrderInfo.actualEndTime }}</span>
                     </div>
                   </div>
@@ -190,21 +189,21 @@
                 <div class="info-with-qr">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>前一制程</label>
+                      <label>{{ $t('wms.auto.previousProcess_3d7941') }}</label>
                       <span>{{ formatPreviousOrderNo(workOrderInfo.previousOrderNo) }} {{ workOrderInfo.previousWorkCenter }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pageLabels.nextProcess') }}</label>
+                      <label>{{ $t('common.label.nextProcess') }}</label>
                       <span>{{ formatPreviousOrderNo(workOrderInfo.nextOrderNo) }} {{ workOrderInfo.nextWorkCenter }}</span>
                     </div>
                   </div>
                   <div class="info-column">
                     <div class="info-row">
-                      <label>{{ $t('fields.completionTime') }}</label>
+                      <label>{{ $t('common.fields.completionTime') }}</label>
                       <span>{{ workOrderInfo.previousEndDate }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.plannedStart') }}</label>
+                      <label>{{ $t('common.label.plannedStart') }}</label>
                       <span>{{ parseTime(workOrderInfo.nextPlannedStartDate) }}</span>
                     </div>
                   </div>
@@ -215,15 +214,15 @@
             <div class="receipt-bottom">
               <div class="bottom-info-row">
                 <div class="bottom-item operator-item">
-                  <span class="bottom-label">{{ $t('pageLabels.operatorLabel') }}</span>
+                  <span class="bottom-label">{{ $t('wms.common.operatorLabel') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.operator }}</span>
                 </div>
                 <div class="bottom-item inspector-item">
-                  <span class="bottom-label">检验员</span>
+                  <span class="bottom-label">{{ $t('wms.common.inspector') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.inspector }}</span>
                 </div>
                 <div class="bottom-item date-item">
-                  <span class="bottom-label">制表日期</span>
+                  <span class="bottom-label">{{ $t('wms.common.reportDate') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.makeDate }}</span>
                 </div>
               </div>
@@ -234,14 +233,14 @@
           <div v-if="currentTemplate === 'receiptOrderTemplate3'" :class="['size9784-3']" ref="printPreviewContent">
             <div class="receipt-header">
               <div class="company-name-container">
-                <span class="company-name">{{ $t('pageLabels.semiFinishedAndFinishedGoodsReceipt') }}</span>
+                <span class="company-name">{{ $t('wms.common.semiFinishedAndFinishedGoodsReceipt') }}</span>
               </div>
             </div>
             <hr class="top-hr" />
             <div class="receipt-body">
               <div class="content-section">
                 <div class="info-row full-row">
-                  <label>{{ $t('fields.workOrderNumberField') }}</label>
+                  <label>{{ $t('common.fields.workOrderNumberField') }}</label>
                   <span class="work-order-content">
                     <span>{{ workOrderInfo.workOrderNo }}</span>
                     <span class="version-text">V{{ workOrderInfo.version }}</span>
@@ -250,52 +249,52 @@
                 <div class="info-row-container">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>{{ $t('pageLabels.customerOrder') }}</label>
+                      <label>{{ $t('common.label.customerOrder') }}</label>
                       <span>{{ workOrderInfo.salesOrderNo }}</span>
                     </div>
                     <div class="info-row">
-                      <label>交&nbsp;货&nbsp;日</label>
+                      <label>{{ $t('wms.auto.deliveryDate_bdccff') }}</label>
                       <span>{{ parseTime(workOrderInfo.soDeliveryDate, '{y}-{m}-{d}') }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.productNumber') }}</label>
+                      <label>{{ $t('common.label.productNumber') }}</label>
                       <span>{{ workOrderInfo.material }}</span>
                     </div>
                   </div>
                   <div class="info-column">
                     <div class="info-row">
                       <div class="seal-stamp-container">
-                        <div class="seal-stamp seal-intensive" v-if="workOrderInfo.intensiveProductionFlag">集</div>
-                        <div class="seal-stamp seal-mantissa" v-if="workOrderInfo.mantissaOrderFlag">尾</div>
+                        <div class="seal-stamp seal-intensive" v-if="workOrderInfo.intensiveProductionFlag">{{ $t('wms.auto.set_2e5f0b') }}</div>
+                        <div class="seal-stamp seal-mantissa" v-if="workOrderInfo.mantissaOrderFlag">{{ $t('wms.auto.end_06303b') }}</div>
                       </div>
                     </div>
                   </div>
                 </div>
                 <div class="info-row product-description">
-                  <label>{{ $t('fields.productDescription') }}</label>
+                  <label>{{ $t('common.fields.productDescription') }}</label>
                   <span>{{ workOrderInfo.materialDesc }}</span>
                 </div>
                 <div class="info-row-container">
                   <div class="info-column">
                     <div class="info-row">
-                      <label>{{ $t('pageLabels.orderQuantity') }}</label>
+                      <label>{{ $t('common.label.orderQuantity') }}</label>
                       <span>{{ Number(workOrderInfo.plannedQty) }}&nbsp;{{ workOrderInfo.unit }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('fields.inboundQuantity') }}</label>
+                      <label>{{ $t('common.fields.inboundQuantity') }}</label>
                       <span>{{ workOrderInfo.qty }} {{ inboundUnitDisplay }}</span>
                       <span>{{ workOrderInfo.remark }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('fields.productionDate') }}</label>
+                      <label>{{ $t('common.fields.productionDate') }}</label>
                       <span>{{ workOrderInfo.productDate }}</span>
                     </div>
                     <div class="info-row">
-                      <label>{{ $t('pages.productionLine') }}</label>
+                      <label>{{ $t('wms.common.productionLine') }}</label>
                       <span>{{ workOrderInfo.productLine }}</span>
                     </div>
                     <div class="info-row">
-                      <label>批次号码</label>
+                      <label>{{ $t('wms.auto.batchNumber_32b122') }}</label>
                       <span></span>
                     </div>
                   </div>
@@ -311,13 +310,13 @@
                 <div class="info-row-container">
                   <div class="info-column">
                     <div class="info-row">
-                      <label style="font-size: 12px">{{ $t('pageLabels.nextProcess') }}</label>
+                      <label style="font-size: 12px">{{ $t('common.label.nextProcess') }}</label>
                       <span style="font-size: 12px">{{ formatPreviousOrderNo(workOrderInfo.nextOrderNo) }} {{ workOrderInfo.nextWorkCenter }}</span>
                     </div>
                   </div>
                   <div class="info-column">
                     <div class="info-row">
-                      <label style="font-size: 12px">{{ $t('pages.plannedStart') }}</label>
+                      <label style="font-size: 12px">{{ $t('common.label.plannedStart') }}</label>
                       <span style="font-size: 12px">{{ parseTime(workOrderInfo.nextPlannedStartDate) }}</span>
                     </div>
                   </div>
@@ -328,15 +327,15 @@
             <div class="receipt-bottom">
               <div class="bottom-info-row">
                 <div class="bottom-item operator-item">
-                  <span class="bottom-label">{{ $t('pageLabels.operatorLabel') }}</span>
+                  <span class="bottom-label">{{ $t('wms.common.operatorLabel') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.operator }}</span>
                 </div>
                 <div class="bottom-item inspector-item">
-                  <span class="bottom-label">检验员</span>
+                  <span class="bottom-label">{{ $t('wms.common.inspector') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.inspector }}</span>
                 </div>
                 <div class="bottom-item date-item">
-                  <span class="bottom-label">制表日期</span>
+                  <span class="bottom-label">{{ $t('wms.common.reportDate') }}</span>
                   <span class="bottom-value">{{ workOrderInfo.makeDate }}</span>
                 </div>
               </div>
@@ -384,8 +383,8 @@
 
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="printLoading" type="primary" @click="handleBatchPrint">确定打印</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="printLoading" type="primary" @click="handleBatchPrint">{{ $t('wms.common.confirmPrint') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -471,7 +470,7 @@ const inboundUnitDisplay = computed(() => workOrderInfo.value.inboundUnit || wor
 const printTemplates = ref([
   // { value: 'receiptOrderTemplate', label: '生产入库单模板1(97×84mm)' },
   // { value: 'receiptOrderTemplate2', label: '生产入库单模板2(97×84mm)' },
-  { value: 'receiptOrderTemplate3', label: '生产入库单模板3(97×84mm)' }
+  { value: 'receiptOrderTemplate3', label: translateMessage('wms.auto.productionInboundOrderTemplate_68612b') }
 ]);
 
 watch(
@@ -835,14 +834,14 @@ const buildPrintPageStyles = () => {
 
 const handleBatchPrint = async () => {
   if (props.selectedRecords.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.noRecordsToPrint'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.noRecordsToPrint'));
     return;
   }
   if (!printPreviewContent.value || printLoading.value) return;
 
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    proxy?.$modal.msgError(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
+    proxy?.$modal.msgError(translateMessage('wms.common.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
   printWindow.document.write('<!doctype html><html><head><title>正在准备打印</title></head><body>正在准备打印数据，请稍候...</body></html>');
@@ -865,7 +864,7 @@ const handleBatchPrint = async () => {
     await generatePreviewQRCode();
 
     if (printWindow.closed) {
-      throw new Error('打印窗口已关闭');
+      throw new Error(translateMessage('wms.auto.printWindowClosed_ff234b'));
     }
 
     printWindow.document.open();

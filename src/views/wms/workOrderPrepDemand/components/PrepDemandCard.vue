@@ -4,14 +4,14 @@
       <div class="card-title">
         <span class="demand-no">{{ row.demandNo }}</span>
         <dict-tag :options="wms_prepare_demand_type" :value="row.demandType" />
-        <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag>
+        <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('wms.common.urgent') }}</el-tag>
       </div>
       <dict-tag :options="wms_prepare_demand_status" :value="row.demandStatus" />
     </div>
 
     <div class="card-kit">
       <div class="kit-label">
-        <span>{{ $t('pages.kitCompletionRate') }}</span>
+        <span>{{ $t('wms.common.kitCompletionRate') }}</span>
         <strong :style="{ color: kitRateColor(displayKitRate) }">{{ formatKitRate(displayKitRate) }}%</strong>
       </div>
       <el-progress :percentage="kitRatePercent" :color="kitRateColor(displayKitRate)" :stroke-width="8" :show-text="false" />
@@ -19,36 +19,36 @@
 
     <div class="card-metrics">
       <div class="metric-item metric-work-order">
-        <span class="metric-label">{{ $t('fields.workOrder') }}</span>
+        <span class="metric-label">{{ $t('common.fields.workOrder') }}</span>
         <span class="metric-value">{{ row.workOrderCount ?? 0 }}</span>
       </div>
       <div class="metric-item metric-required">
-        <span class="metric-label">{{ $t('pages.pendingIssue') }}</span>
+        <span class="metric-label">{{ $t('wms.common.pendingIssue') }}</span>
         <span class="metric-value">{{ formatQty(row.totalRequired) ?? '-' }}</span>
       </div>
       <div class="metric-item metric-available">
-        <span class="metric-label">{{ $t('pages.issued') }}</span>
+        <span class="metric-label">{{ $t('wms.common.issued') }}</span>
         <span class="metric-value">{{ formatQty(row.totalIssuedQty) ?? '-' }}</span>
       </div>
       <div class="metric-item metric-shortage" :class="{ danger: hasShortage }">
-        <span class="metric-label">{{ $t('pages.shortage') }}</span>
+        <span class="metric-label">{{ $t('wms.common.shortage') }}</span>
         <span class="metric-value">{{ formatQty(row.totalShortage ?? 0) }}</span>
       </div>
     </div>
 
     <div class="card-tags">
       <el-tag :type="row.checkPassed ? 'success' : 'warning'" size="small" effect="plain">
-        {{ row.checkPassed ? '库存通过' : '库存未通过' }}
+        {{ row.checkPassed ? $t('wms.auto.inventoryApproved_dda36c') : $t('wms.auto.inventoryNotApproved_dafc6d') }}
       </el-tag>
-      <el-tag v-if="row.shortageLines" type="danger" size="small" effect="plain">{{ $t('pages.shortage') }} {{ row.shortageLines }} {{ $t('pages.rows') }}</el-tag>
+      <el-tag v-if="row.shortageLines" type="danger" size="small" effect="plain">{{ $t('wms.common.shortage') }} {{ row.shortageLines }} {{ $t('common.label.rows') }}</el-tag>
       <span class="create-time">{{ row.createTime }}</span>
     </div>
 
     <div class="card-actions" @click.stop>
-      <el-button link type="primary" @click="$emit('detail', row.id)" v-hasPermi="['wms:workOrderPrepDemand:query']">{{ $t('fields.details') }}</el-button>
-      <el-button v-if="row.issueId" link type="success" @click="$emit('issue', row.issueId)" v-hasPermi="['wms:materialIssue:query']">领料</el-button>
-      <el-button link type="primary" @click="$emit('edit', row)" v-hasPermi="['wms:workOrderPrepDemand:edit']">{{ $t('common.edit') }}</el-button>
-      <el-button link type="danger" @click="$emit('delete', row)" v-hasPermi="['wms:workOrderPrepDemand:remove']">{{ $t('common.delete') }}</el-button>
+      <el-button link type="primary" @click="$emit('detail', row.id)" v-hasPermi="['wms:workOrderPrepDemand:query']">{{ $t('common.fields.details') }}</el-button>
+      <el-button v-if="row.issueId" link type="success" @click="$emit('issue', row.issueId)" v-hasPermi="['wms:materialIssue:query']">{{ $t('wms.common.pickMaterials') }}</el-button>
+      <el-button link type="primary" @click="$emit('edit', row)" v-hasPermi="['wms:workOrderPrepDemand:edit']">{{ $t('common.action.edit') }}</el-button>
+      <el-button link type="danger" @click="$emit('delete', row)" v-hasPermi="['wms:workOrderPrepDemand:remove']">{{ $t('common.action.delete') }}</el-button>
     </div>
   </div>
 </template>

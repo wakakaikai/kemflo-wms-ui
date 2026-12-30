@@ -4,11 +4,11 @@
 
     <header class="dashboard-header">
       <div class="header-left">
-        <img src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" title="点击切换全屏" @click.stop="toggleFullscreen" />
+        <img src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" :title="$t('scada.auto.tapToSwitchTo_f6ddfc')" @click.stop="toggleFullscreen" />
       </div>
-      <div class="header-center" title="点击打开看板配置" @click="showSettings = true">
-        <h2 class="page-title">{{ $t('pages.materialSupermarketDashboard') }}</h2>
-        <el-tag v-if="lastRefreshTime" type="primary" effect="light" class="refresh-tag">数据更新 {{ lastRefreshTime }}</el-tag>
+      <div class="header-center" :title="$t('scada.auto.clickToOpenDashboard_c11062')" @click="showSettings = true">
+        <h2 class="page-title">{{ $t('scada.materialSupermarket.materialSupermarketDashboard') }}</h2>
+        <el-tag v-if="lastRefreshTime" type="primary" effect="light" class="refresh-tag">{{ $t('scada.auto.dataUpdate_8292ac') }} {{ lastRefreshTime }}</el-tag>
       </div>
       <div class="header-right">
         <div class="time-wrap">
@@ -41,15 +41,15 @@
       <section class="station-bottom">
         <div class="chart-panel">
           <div class="chart-panel-header">
-            <div class="panel-title">物料库存状态</div>
+            <div class="panel-title">{{ $t('scada.auto.materialInventoryStatus_1cbdcd') }}</div>
             <div class="chart-panel-meta">
               <span v-if="materialGroups.length" class="page-indicator">
                 {{ currentCarouselIndex + 1 }} / {{ materialGroups.length }}
               </span>
               <div class="stock-legend">
-                <span class="legend-item legend-normal">{{ $t('pages.normal') }}</span>
-                <span class="legend-item legend-low">不足</span>
-                <span class="legend-item legend-over">超储</span>
+                <span class="legend-item legend-normal">{{ $t('common.label.normal') }}</span>
+                <span class="legend-item legend-low">{{ $t('scada.auto.insufficient_8533f5') }}</span>
+                <span class="legend-item legend-over">{{ $t('scada.auto.excessInventory_7b8a9d') }}</span>
               </div>
             </div>
           </div>
@@ -67,7 +67,7 @@
                 <div :ref="(el) => setCarouselChartRef(el, index)" class="chart" :id="`carousel-chart-${index}`" />
               </el-carousel-item>
             </el-carousel>
-            <div v-else class="chart-empty">暂无物料数据</div>
+            <div v-else class="chart-empty">{{ $t('scada.auto.noMaterialDataAvailable_8826f0') }}</div>
           </div>
         </div>
       </section>
@@ -75,14 +75,14 @@
 
     <footer class="board-bottom">
       <div class="board-bottom-text">
-        <h5><span class="bottom-top">物料超市监控数据</span></h5>
+        <h5><span class="bottom-top">{{ $t('scada.auto.materialSupermarketMonitoringData_fd2d52') }}</span></h5>
         <p>Material Supermarket Monitoring Data</p>
       </div>
     </footer>
 
     <el-dialog
       v-model="showSettings"
-      title="看板参数配置"
+      :title="$t('scada.auto.dashboardParameterConfiguration_6222c9')"
       width="520px"
       append-to-body
       class="config-dialog"
@@ -90,20 +90,20 @@
     >
       <div class="settings-content">
         <el-form ref="queryFormRef" :model="userSettingsForm" label-width="110px">
-          <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
+          <el-form-item :label="$t('scada.common.refreshData')" prop="freshScadaData">
             <el-input-number v-model="userSettingsForm.freshScadaData" :min="5" :step="1" />
-            <span class="settings-unit">{{ $t('pages.sec') }}</span>
+            <span class="settings-unit">{{ $t('common.label.sec') }}</span>
           </el-form-item>
-          <el-form-item label="轮播间隔" prop="autoPlayInterval">
+          <el-form-item :label="$t('scada.auto.carouselInterval_629780')" prop="autoPlayInterval">
             <el-input-number v-model="userSettingsForm.autoPlayInterval" :min="3" :step="1" />
-            <span class="settings-unit">{{ $t('pages.sec') }}</span>
+            <span class="settings-unit">{{ $t('common.label.sec') }}</span>
           </el-form-item>
         </el-form>
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -224,53 +224,53 @@ const statCards = computed(() => {
     {
       key: 'types',
       theme: 'kpi-card--blue',
-      title: '总物料种类',
+      title: translateMessage('scada.auto.totalMaterialTypes_38092c'),
       value: s.totalMaterialTypes,
       rows: [
         [
-          { label: '安全库存', value: s.materialsWithLowStock },
-          { label: '超储物料', value: s.materialsWithOverStock }
+          { label: translateMessage('scada.auto.safetyStock_8c6990'), value: s.materialsWithLowStock },
+          { label: translateMessage('scada.auto.overstockedMaterials_a5e77a'), value: s.materialsWithOverStock }
         ],
-        [{ label: '缺料物料', value: s.materialsWithShortage }]
+        [{ label: translateMessage('scada.auto.materialsInShortage_dbad31'), value: s.materialsWithShortage }]
       ]
     },
     {
       key: 'inventory',
       theme: 'kpi-card--gold',
-      title: '库存总量',
+      title: translateMessage('scada.auto.totalInventory_85d914'),
       value: s.totalInventory,
       rows: [
         [
-          { label: '非限制', value: s.unrestrictedStock },
-          { label: '质检库存', value: s.inspectionStock }
+          { label: translateMessage('scada.auto.unrestricted_901767'), value: s.unrestrictedStock },
+          { label: translateMessage('wms.common.stockUnderInspection'), value: s.inspectionStock }
         ],
-        [{ label: '冻结库存', value: s.frozenStock }]
+        [{ label: translateMessage('wms.common.blockedStock'), value: s.frozenStock }]
       ]
     },
     {
       key: 'restock',
       theme: 'kpi-card--cyan',
-      title: '补货及时率',
+      title: translateMessage('scada.auto.replenishmentTimelinessRate_cb2e68'),
       value: `${s.restockTimelinessRate}%`,
       rows: [
         [
-          { label: '今日', value: `${s.todayRestockRate}%` },
-          { label: '本周', value: `${s.thisWeekRestockRate}%` }
+          { label: translateMessage('scada.auto.today_574cd4'), value: `${s.todayRestockRate}%` },
+          { label: translateMessage('scada.auto.thisWeek_e16e82'), value: `${s.thisWeekRestockRate}%` }
         ],
-        [{ label: '趋势', value: restockTrendText.value, className: restockTrendClass.value }]
+        [{ label: translateMessage('scada.auto.trend_376df6'), value: restockTrendText.value, className: restockTrendClass.value }]
       ]
     },
     {
       key: 'warning',
       theme: 'kpi-card--danger',
-      title: '库存预警',
+      title: translateMessage('scada.auto.inventoryAlert_e8ee7b'),
       value: s.inventoryWarnings,
       rows: [
         [
-          { label: '紧急', value: s.criticalWarnings },
-          { label: '一般', value: s.normalWarnings }
+          { label: translateMessage('wms.common.urgent'), value: s.criticalWarnings },
+          { label: translateMessage('scada.auto.average_f0aacc'), value: s.normalWarnings }
         ],
-        [{ label: '处理中', value: s.processingWarnings }]
+        [{ label: translateMessage('scada.auto.processing_fcb979'), value: s.processingWarnings }]
       ]
     }
   ];
@@ -295,7 +295,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
+    ElMessage.warning(translateMessage('scada.common.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {
@@ -345,29 +345,29 @@ const refreshData = async () => {
 // 初始化物料分组
 const initializeMaterialGroups = () => {
   const allMaterials = [
-    { name: '物料A001', currentStock: 750, maxStock: 1000, safetyStock: 200 },
-    { name: '物料B002', currentStock: 150, maxStock: 800, safetyStock: 200 },
-    { name: '物料C003', currentStock: 1100, maxStock: 1200, safetyStock: 300 },
-    { name: '物料D004', currentStock: 300, maxStock: 600, safetyStock: 150 },
-    { name: '物料E005', currentStock: 450, maxStock: 900, safetyStock: 200 },
-    { name: '物料F006', currentStock: 1200, maxStock: 1500, safetyStock: 400 },
-    { name: '物料G007', currentStock: 100, maxStock: 700, safetyStock: 150 },
-    { name: '物料H008', currentStock: 800, maxStock: 1100, safetyStock: 300 },
-    { name: '物料I009', currentStock: 850, maxStock: 950, safetyStock: 250 },
-    { name: '物料J010', currentStock: 1250, maxStock: 1300, safetyStock: 350 },
-    { name: '物料K011', currentStock: 50, maxStock: 500, safetyStock: 100 },
-    { name: '物料L012', currentStock: 700, maxStock: 850, safetyStock: 180 },
-    { name: '物料M013', currentStock: 1350, maxStock: 1400, safetyStock: 400 },
-    { name: '物料N014', currentStock: 200, maxStock: 650, safetyStock: 150 },
-    { name: '物料O015', currentStock: 950, maxStock: 1150, safetyStock: 280 },
-    { name: '物料P016', currentStock: 300, maxStock: 750, safetyStock: 175 },
-    { name: '物料Q017', currentStock: 1100, maxStock: 1250, safetyStock: 320 },
-    { name: '物料R018', currentStock: 80, maxStock: 900, safetyStock: 180 },
-    { name: '物料S019', currentStock: 650, maxStock: 1050, safetyStock: 220 },
-    { name: '物料T020', currentStock: 750, maxStock: 800, safetyStock: 200 },
-    { name: '物料U021', currentStock: 1300, maxStock: 1350, safetyStock: 380 },
-    { name: '物料V022', currentStock: 40, maxStock: 600, safetyStock: 120 },
-    { name: '物料W023', currentStock: 880, maxStock: 980, safetyStock: 260 }
+    { name: translateMessage('scada.auto.materialA001_0b6786'), currentStock: 750, maxStock: 1000, safetyStock: 200 },
+    { name: translateMessage('scada.auto.materialB002_7546c8'), currentStock: 150, maxStock: 800, safetyStock: 200 },
+    { name: translateMessage('scada.auto.materialC003_1fc06b'), currentStock: 1100, maxStock: 1200, safetyStock: 300 },
+    { name: translateMessage('scada.auto.materialD004_337847'), currentStock: 300, maxStock: 600, safetyStock: 150 },
+    { name: translateMessage('scada.auto.materialE005_fb7e83'), currentStock: 450, maxStock: 900, safetyStock: 200 },
+    { name: translateMessage('scada.auto.materialF006_6a9c76'), currentStock: 1200, maxStock: 1500, safetyStock: 400 },
+    { name: translateMessage('scada.auto.materialG007_72d107'), currentStock: 100, maxStock: 700, safetyStock: 150 },
+    { name: translateMessage('scada.auto.materialH008_dcc207'), currentStock: 800, maxStock: 1100, safetyStock: 300 },
+    { name: translateMessage('scada.auto.materialI009_ef2938'), currentStock: 850, maxStock: 950, safetyStock: 250 },
+    { name: translateMessage('scada.auto.materialJ010_cb30f6'), currentStock: 1250, maxStock: 1300, safetyStock: 350 },
+    { name: translateMessage('scada.auto.materialK011_2ef7c7'), currentStock: 50, maxStock: 500, safetyStock: 100 },
+    { name: translateMessage('scada.auto.materialL012_04de08'), currentStock: 700, maxStock: 850, safetyStock: 180 },
+    { name: translateMessage('scada.auto.materialM013_5e3524'), currentStock: 1350, maxStock: 1400, safetyStock: 400 },
+    { name: translateMessage('scada.auto.materialN014_cb02e1'), currentStock: 200, maxStock: 650, safetyStock: 150 },
+    { name: translateMessage('scada.auto.materialO015_e21c1b'), currentStock: 950, maxStock: 1150, safetyStock: 280 },
+    { name: translateMessage('scada.auto.materialP016_b19818'), currentStock: 300, maxStock: 750, safetyStock: 175 },
+    { name: translateMessage('scada.auto.materialQ017_70a980'), currentStock: 1100, maxStock: 1250, safetyStock: 320 },
+    { name: translateMessage('scada.auto.materialR018_1faaf7'), currentStock: 80, maxStock: 900, safetyStock: 180 },
+    { name: translateMessage('scada.auto.materialS019_2ca1fe'), currentStock: 650, maxStock: 1050, safetyStock: 220 },
+    { name: translateMessage('scada.auto.materialT020_51561c'), currentStock: 750, maxStock: 800, safetyStock: 200 },
+    { name: translateMessage('scada.auto.materialU021_fed6c1'), currentStock: 1300, maxStock: 1350, safetyStock: 380 },
+    { name: translateMessage('scada.auto.materialV022_23705e'), currentStock: 40, maxStock: 600, safetyStock: 120 },
+    { name: translateMessage('scada.auto.materialW023_b85cf7'), currentStock: 880, maxStock: 980, safetyStock: 260 }
   ];
 
   // 计算百分比并添加到物料数据中
@@ -562,7 +562,7 @@ const initCarouselChart = (index) => {
         z: 0
       },
       {
-        name: '外框',
+        name: translateMessage('scada.auto.outerFrame_a55774'),
         type: 'bar',
         barGap: '-130%', // 设置外框粗细
         data: Array(group.length).fill(total),
@@ -577,7 +577,7 @@ const initCarouselChart = (index) => {
       },
       {
         type: 'scatter',
-        name: '条形',
+        name: translateMessage('scada.auto.strip_f1afbd'),
         symbol: 'roundRect',
         symbolSize: [7, 20],
         symbolOffset: [3, -5],
@@ -640,29 +640,29 @@ const initBatteryChart = () => {
 
   // 示例数据 - 实际应用中应从API获取 (扩展到20+物料)
   const materialData = [
-    { name: '物料A001', maxStock: 1000, currentStock: 750, safetyStock: 200 },
-    { name: '物料B002', maxStock: 800, currentStock: 150, safetyStock: 200 }, // 低于安全库存
-    { name: '物料C003', maxStock: 1200, currentStock: 1100, safetyStock: 300 }, // 高于安全库存
-    { name: '物料D004', maxStock: 600, currentStock: 300, safetyStock: 150 },
-    { name: '物料E005', maxStock: 900, currentStock: 450, safetyStock: 200 },
-    { name: '物料F006', maxStock: 1500, currentStock: 1200, safetyStock: 400 },
-    { name: '物料G007', maxStock: 700, currentStock: 50, safetyStock: 150 }, // 低于安全库存且低于10%
-    { name: '物料H008', maxStock: 1100, currentStock: 800, safetyStock: 300 },
-    { name: '物料I009', maxStock: 950, currentStock: 850, safetyStock: 250 },
-    { name: '物料J010', maxStock: 1300, currentStock: 1250, safetyStock: 350 },
-    { name: '物料K011', maxStock: 500, currentStock: 30, safetyStock: 100 }, // 低于安全库存且低于10%
-    { name: '物料L012', maxStock: 850, currentStock: 700, safetyStock: 180 },
-    { name: '物料M013', maxStock: 1400, currentStock: 1350, safetyStock: 400 }, // 接近满库存
-    { name: '物料N014', maxStock: 650, currentStock: 200, safetyStock: 150 }, // 低库存
-    { name: '物料O015', maxStock: 1150, currentStock: 950, safetyStock: 280 },
-    { name: '物料P016', maxStock: 750, currentStock: 300, safetyStock: 175 },
-    { name: '物料Q017', maxStock: 1250, currentStock: 1100, safetyStock: 320 },
-    { name: '物料R018', maxStock: 900, currentStock: 60, safetyStock: 180 }, // 低于安全库存且低于10%
-    { name: '物料S019', maxStock: 1050, currentStock: 650, safetyStock: 220 },
-    { name: '物料T020', maxStock: 800, currentStock: 750, safetyStock: 200 },
-    { name: '物料U021', maxStock: 1350, currentStock: 1300, safetyStock: 380 },
-    { name: '物料V022', maxStock: 600, currentStock: 40, safetyStock: 120 }, // 低于安全库存且低于10%
-    { name: '物料W023', maxStock: 980, currentStock: 880, safetyStock: 260 }
+    { name: translateMessage('scada.auto.materialA001_0b6786'), maxStock: 1000, currentStock: 750, safetyStock: 200 },
+    { name: translateMessage('scada.auto.materialB002_7546c8'), maxStock: 800, currentStock: 150, safetyStock: 200 }, // 低于安全库存
+    { name: translateMessage('scada.auto.materialC003_1fc06b'), maxStock: 1200, currentStock: 1100, safetyStock: 300 }, // 高于安全库存
+    { name: translateMessage('scada.auto.materialD004_337847'), maxStock: 600, currentStock: 300, safetyStock: 150 },
+    { name: translateMessage('scada.auto.materialE005_fb7e83'), maxStock: 900, currentStock: 450, safetyStock: 200 },
+    { name: translateMessage('scada.auto.materialF006_6a9c76'), maxStock: 1500, currentStock: 1200, safetyStock: 400 },
+    { name: translateMessage('scada.auto.materialG007_72d107'), maxStock: 700, currentStock: 50, safetyStock: 150 }, // 低于安全库存且低于10%
+    { name: translateMessage('scada.auto.materialH008_dcc207'), maxStock: 1100, currentStock: 800, safetyStock: 300 },
+    { name: translateMessage('scada.auto.materialI009_ef2938'), maxStock: 950, currentStock: 850, safetyStock: 250 },
+    { name: translateMessage('scada.auto.materialJ010_cb30f6'), maxStock: 1300, currentStock: 1250, safetyStock: 350 },
+    { name: translateMessage('scada.auto.materialK011_2ef7c7'), maxStock: 500, currentStock: 30, safetyStock: 100 }, // 低于安全库存且低于10%
+    { name: translateMessage('scada.auto.materialL012_04de08'), maxStock: 850, currentStock: 700, safetyStock: 180 },
+    { name: translateMessage('scada.auto.materialM013_5e3524'), maxStock: 1400, currentStock: 1350, safetyStock: 400 }, // 接近满库存
+    { name: translateMessage('scada.auto.materialN014_cb02e1'), maxStock: 650, currentStock: 200, safetyStock: 150 }, // 低库存
+    { name: translateMessage('scada.auto.materialO015_e21c1b'), maxStock: 1150, currentStock: 950, safetyStock: 280 },
+    { name: translateMessage('scada.auto.materialP016_b19818'), maxStock: 750, currentStock: 300, safetyStock: 175 },
+    { name: translateMessage('scada.auto.materialQ017_70a980'), maxStock: 1250, currentStock: 1100, safetyStock: 320 },
+    { name: translateMessage('scada.auto.materialR018_1faaf7'), maxStock: 900, currentStock: 60, safetyStock: 180 }, // 低于安全库存且低于10%
+    { name: translateMessage('scada.auto.materialS019_2ca1fe'), maxStock: 1050, currentStock: 650, safetyStock: 220 },
+    { name: translateMessage('scada.auto.materialT020_51561c'), maxStock: 800, currentStock: 750, safetyStock: 200 },
+    { name: translateMessage('scada.auto.materialU021_fed6c1'), maxStock: 1350, currentStock: 1300, safetyStock: 380 },
+    { name: translateMessage('scada.auto.materialV022_23705e'), maxStock: 600, currentStock: 40, safetyStock: 120 }, // 低于安全库存且低于10%
+    { name: translateMessage('scada.auto.materialW023_b85cf7'), maxStock: 980, currentStock: 880, safetyStock: 260 }
   ];
 
   const category = materialData.map((item) => ({
@@ -818,7 +818,7 @@ const initBatteryChart = () => {
         z: 0
       },
       {
-        name: '外框',
+        name: translateMessage('scada.auto.outerFrame_a55774'),
         type: 'bar',
         barGap: '-130%', // 设置外框粗细
         data: materialData.map(() => total),

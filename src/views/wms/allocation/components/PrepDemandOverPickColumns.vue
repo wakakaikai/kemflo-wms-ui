@@ -1,5 +1,5 @@
 <template>
-  <el-table-column v-if="showOverPickColumn" :label="$t('pageLabels.reasonForExcessIssue')" min-width="150" show-overflow-tooltip>
+  <el-table-column v-if="showOverPickColumn" :label="$t('wms.common.reasonForExcessIssue')" min-width="150" show-overflow-tooltip>
     <template #default="{ row }">{{ formatPrepRowOverPickDisplay(row, overPickReasonOptions) }}</template>
   </el-table-column>
 </template>

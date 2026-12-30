@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.resource')" prop="resrce">
-              <el-input v-model="queryParams.resrce" :placeholder="$t('common.enter', { field: $t('fields.resource') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.resource')" prop="resrce">
+              <el-input v-model="queryParams.resrce" :placeholder="$t('common.message.enter', { field: $t('common.fields.resource') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.resourceDescription')" prop="description">
-              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.resourceDescription') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.resourceDescription')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.resourceDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.configurationStatus')" prop="setupState">
-              <el-input v-model="queryParams.setupState" :placeholder="$t('common.enter', { field: $t('fields.configurationStatus') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.configurationStatus')" prop="setupState">
+              <el-input v-model="queryParams.setupState" :placeholder="$t('common.message.enter', { field: $t('common.fields.configurationStatus') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['mes:resrce:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
+            <el-button v-hasPermi="['mes:resrce:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['mes:resrce:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['mes:resrce:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['mes:resrce:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -43,21 +43,21 @@
 
       <el-table v-loading="loading" :data="resrceList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.resource')" align="left" prop="resrce" width="200" />
-        <el-table-column :label="$t('fields.resourceDescription')" align="left" prop="description" width="300" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status" />
-        <el-table-column :label="$t('fields.configurationStatus')" align="center" prop="setupState" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180" />
-        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="180" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.resource')" align="left" prop="resrce" width="200" />
+        <el-table-column :label="$t('common.fields.resourceDescription')" align="left" prop="description" width="300" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status" />
+        <el-table-column :label="$t('common.fields.configurationStatus')" align="center" prop="setupState" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180" />
+        <el-table-column :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" width="180" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button v-hasPermi="['mes:resrce:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['mes:resrce:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -69,35 +69,35 @@
     <!-- 添加或修改资源对话框 -->
     <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="resrceFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
-          <el-input v-model="form.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" />
+        <el-form-item :label="$t('common.fields.dataRowIndex')" prop="handle">
+          <el-input v-model="form.handle" :placeholder="$t('common.message.enter', { field: $t('common.fields.dataRowIndex') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.resource')" prop="resrce">
-          <el-input v-model="form.resrce" :placeholder="$t('common.enter', { field: $t('fields.resource') })" />
+        <el-form-item :label="$t('common.fields.resource')" prop="resrce">
+          <el-input v-model="form.resrce" :placeholder="$t('common.message.enter', { field: $t('common.fields.resource') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.resourceDescription')" prop="description">
-          <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.resourceDescription') })" />
+        <el-form-item :label="$t('common.fields.resourceDescription')" prop="description">
+          <el-input v-model="form.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.resourceDescription') })" />
         </el-form-item>
-        <el-form-item label="流程资源" prop="processResource">
-          <el-input v-model="form.processResource" placeholder="请输入流程资源" />
+        <el-form-item :label="$t('mes.auto.processResources_ce124e')" prop="processResource">
+          <el-input v-model="form.processResource" :placeholder="$t('mes.auto.pleaseEnterTheProcess_3ba0dc')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.validFrom')" prop="validFrom">
-          <el-date-picker v-model="form.validFrom" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.validFrom') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.validFrom')" prop="validFrom">
+          <el-date-picker v-model="form.validFrom" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.validFrom') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.validUntil')" prop="validTo">
-          <el-date-picker v-model="form.validTo" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.validUntil') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.validUntil')" prop="validTo">
+          <el-date-picker v-model="form.validTo" clearable type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.validUntil') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.configurationStatus')" prop="setupState">
-          <el-input v-model="form.setupState" :placeholder="$t('common.enter', { field: $t('fields.configurationStatus') })" />
+        <el-form-item :label="$t('common.fields.configurationStatus')" prop="setupState">
+          <el-input v-model="form.setupState" :placeholder="$t('common.message.enter', { field: $t('common.fields.configurationStatus') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -255,7 +255,7 @@ const submitForm = () => {
       } else {
         await addResrce(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -267,7 +267,7 @@ const handleDelete = async (row?: ResrceVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('resource', _ids)).finally(() => (loading.value = false));
   await delResrce(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

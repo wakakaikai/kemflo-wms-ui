@@ -4,25 +4,25 @@
     <el-tabs v-model="tabActiveName" @tab-change="changeTab">
       <el-tab-pane name="processInfo">
         <template #label>
-          <span>工单工序信息</span>
+          <span>{{ $t('report.auto.workOrderProcessInformation_0eda2a') }}</span>
         </template>
       </el-tab-pane>
 
       <el-tab-pane name="workOrderSummary">
         <template #label>
-          <span>工单汇总信息</span>
+          <span>{{ $t('report.auto.workOrderSummaryInformation_6877ba') }}</span>
         </template>
       </el-tab-pane>
 
       <el-tab-pane name="customerOrderQuery">
         <template #label>
-          <span>依客户订单信息</span>
+          <span>{{ $t('report.auto.basedOnCustomerOrder_94514a') }}</span>
         </template>
       </el-tab-pane>
 
       <el-tab-pane name="workOrderReport">
         <template #label>
-          <span>工单报工信息</span>
+          <span>{{ $t('report.auto.workOrderLaborReporting_7ffd25') }}</span>
         </template>
       </el-tab-pane>
     </el-tabs>

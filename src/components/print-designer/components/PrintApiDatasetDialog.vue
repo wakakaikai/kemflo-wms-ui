@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     v-model="visible"
-    :title="t('printDesigner.apiDataset.title')"
+    :title="t('wms.printDesigner.apiDataset.title')"
     width="min(960px, 96vw)"
     append-to-body
     class="print-api-dataset-dialog"
@@ -11,17 +11,17 @@
       <el-form label-position="top" size="small" class="pds-form">
         <el-row :gutter="12">
           <el-col :xs="24" :sm="12" :md="8">
-            <el-form-item :label="t('printDesigner.apiDataset.code')" required>
-              <el-input v-model="ds.code" :placeholder="t('printDesigner.apiDataset.codePh')" />
+            <el-form-item :label="t('wms.printDesigner.apiDataset.code')" required>
+              <el-input v-model="ds.code" :placeholder="t('wms.printDesigner.apiDataset.codePh')" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :md="8">
-            <el-form-item :label="t('printDesigner.apiDataset.dsName')" required>
-              <el-input v-model="ds.name" :placeholder="t('printDesigner.apiDataset.namePh')" />
+            <el-form-item :label="t('wms.printDesigner.apiDataset.dsName')" required>
+              <el-input v-model="ds.name" :placeholder="t('wms.printDesigner.apiDataset.namePh')" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :md="8">
-            <el-form-item :label="t('printDesigner.apiDataset.method')">
+            <el-form-item :label="t('wms.printDesigner.apiDataset.method')">
               <el-select v-model="ds.method" class="w100">
                 <el-option label="GET" value="get" />
                 <el-option label="POST" value="post" />
@@ -31,47 +31,47 @@
         </el-row>
         <el-row :gutter="12">
           <el-col :span="12">
-            <el-checkbox v-model="ds.isCollection">{{ t('printDesigner.apiDataset.isCollection') }}</el-checkbox>
+            <el-checkbox v-model="ds.isCollection">{{ t('wms.printDesigner.apiDataset.isCollection') }}</el-checkbox>
           </el-col>
           <el-col :span="12">
-            <el-checkbox v-model="ds.isPaginated">{{ t('printDesigner.apiDataset.isPaginated') }}</el-checkbox>
+            <el-checkbox v-model="ds.isPaginated">{{ t('wms.printDesigner.apiDataset.isPaginated') }}</el-checkbox>
           </el-col>
         </el-row>
-        <el-form-item :label="t('printDesigner.apiDataset.converter')">
-          <el-input v-model="ds.converter" :placeholder="t('printDesigner.apiDataset.converterPh')" />
+        <el-form-item :label="t('wms.printDesigner.apiDataset.converter')">
+          <el-input v-model="ds.converter" :placeholder="t('wms.printDesigner.apiDataset.converterPh')" />
         </el-form-item>
-        <el-form-item :label="t('printDesigner.apiDataset.url')" required>
+        <el-form-item :label="t('wms.printDesigner.apiDataset.url')" required>
           <div class="pds-url-row">
-            <el-input v-model="ds.url" type="textarea" :rows="2" :placeholder="t('printDesigner.apiDataset.urlPh')" />
+            <el-input v-model="ds.url" type="textarea" :rows="2" :placeholder="t('wms.printDesigner.apiDataset.urlPh')" />
             <div class="pds-url-actions">
-              <el-button type="primary" :loading="parsing" @click="onParse">{{ t('printDesigner.apiDataset.parseBtn') }}</el-button>
-              <el-button :disabled="!lastRows.length" @click="applyPreview">{{ t('printDesigner.apiDataset.applyPreview') }}</el-button>
+              <el-button type="primary" :loading="parsing" @click="onParse">{{ t('wms.printDesigner.apiDataset.parseBtn') }}</el-button>
+              <el-button :disabled="!lastRows.length" @click="applyPreview">{{ t('wms.printDesigner.apiDataset.applyPreview') }}</el-button>
             </div>
           </div>
-          <div class="pds-hint">{{ t('printDesigner.apiDataset.urlHint', { example: '${paramName}' }) }}</div>
+          <div class="pds-hint">{{ t('wms.printDesigner.apiDataset.urlHint', { example: '${paramName}' }) }}</div>
         </el-form-item>
       </el-form>
 
       <el-tabs v-model="tab" type="border-card" class="pds-tabs">
-        <el-tab-pane :label="t('printDesigner.apiDataset.tabFields')" name="fields">
+        <el-tab-pane :label="t('wms.printDesigner.apiDataset.tabFields')" name="fields">
           <el-table :data="ds.fields" border stripe size="small" max-height="280">
             <el-table-column type="index" width="48" />
-            <el-table-column :label="t('printDesigner.apiDataset.colFieldName')" min-width="110">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colFieldName')" min-width="110">
               <template #default="{ row }">
                 <el-input v-model="row.fieldName" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colSort')" width="88">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colSort')" width="88">
               <template #default="{ row }">
                 <el-input-number v-model="row.sort" :min="0" controls-position="right" class="w100" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colFieldText')" min-width="110">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colFieldText')" min-width="110">
               <template #default="{ row }">
                 <el-input v-model="row.fieldText" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colType')" width="110">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colType')" width="110">
               <template #default="{ row }">
                 <el-select v-model="row.type" class="w100">
                   <el-option label="string" value="string" />
@@ -81,80 +81,80 @@
                 </el-select>
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colDict')" width="100">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colDict')" width="100">
               <template #default="{ row }">
                 <el-input v-model="row.dictCode" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colQuery')" width="72" align="center">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colQuery')" width="72" align="center">
               <template #default="{ row }">
                 <el-checkbox v-model="row.query" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colQueryMode')" width="110">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colQueryMode')" width="110">
               <template #default="{ row }">
                 <el-input v-model="row.queryMode" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colQueryDefault')" width="110">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colQueryDefault')" width="110">
               <template #default="{ row }">
                 <el-input v-model="row.queryDefault" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colQueryDateFmt')" width="120">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colQueryDateFmt')" width="120">
               <template #default="{ row }">
                 <el-input v-model="row.queryDateFormat" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.colParamCfg')" width="100">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.colParamCfg')" width="100">
               <template #default="{ row }">
                 <el-input v-model="row.paramConfig" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.ops')" width="72" fixed="right">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.ops')" width="72" fixed="right">
               <template #default="{ $index }">
-                <el-button link type="danger" @click="removeField($index)">{{ t('printDesigner.apiDataset.del') }}</el-button>
+                <el-button link type="danger" @click="removeField($index)">{{ t('wms.printDesigner.apiDataset.del') }}</el-button>
               </template>
             </el-table-column>
           </el-table>
-          <el-button class="mt-2" size="small" @click="addField">{{ t('printDesigner.apiDataset.addField') }}</el-button>
+          <el-button class="mt-2" size="small" @click="addField">{{ t('wms.printDesigner.apiDataset.addField') }}</el-button>
         </el-tab-pane>
-        <el-tab-pane :label="t('printDesigner.apiDataset.tabParams')" name="params">
+        <el-tab-pane :label="t('wms.printDesigner.apiDataset.tabParams')" name="params">
           <el-table :data="ds.params" border stripe size="small" max-height="260">
             <el-table-column type="index" width="48" />
-            <el-table-column :label="t('printDesigner.apiDataset.paramName')" min-width="120">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.paramName')" min-width="120">
               <template #default="{ row }">
                 <el-input v-model="row.name" placeholder="orderId" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.paramLabel')" min-width="120">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.paramLabel')" min-width="120">
               <template #default="{ row }">
                 <el-input v-model="row.label" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.paramDefault')" min-width="140">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.paramDefault')" min-width="140">
               <template #default="{ row }">
                 <el-input v-model="row.defaultValue" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.paramRequired')" width="88" align="center">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.paramRequired')" width="88" align="center">
               <template #default="{ row }">
                 <el-checkbox v-model="row.required" />
               </template>
             </el-table-column>
-            <el-table-column :label="t('printDesigner.apiDataset.ops')" width="72" fixed="right">
+            <el-table-column :label="t('wms.printDesigner.apiDataset.ops')" width="72" fixed="right">
               <template #default="{ $index }">
-                <el-button link type="danger" @click="removeParam($index)">{{ t('printDesigner.apiDataset.del') }}</el-button>
+                <el-button link type="danger" @click="removeParam($index)">{{ t('wms.printDesigner.apiDataset.del') }}</el-button>
               </template>
             </el-table-column>
           </el-table>
-          <el-button class="mt-2" size="small" @click="addParam">{{ t('printDesigner.apiDataset.addParam') }}</el-button>
+          <el-button class="mt-2" size="small" @click="addParam">{{ t('wms.printDesigner.apiDataset.addParam') }}</el-button>
         </el-tab-pane>
       </el-tabs>
-      <p class="pds-footer-note">{{ t('printDesigner.apiDataset.saveNote') }}</p>
+      <p class="pds-footer-note">{{ t('wms.printDesigner.apiDataset.saveNote') }}</p>
     </div>
     <template #footer>
-      <el-button type="primary" @click="visible = false">{{ t('printDesigner.dialogDone') }}</el-button>
+      <el-button type="primary" @click="visible = false">{{ t('wms.printDesigner.dialogDone') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -211,7 +211,7 @@ async function onParse() {
   ensureDataset();
   const d = ds.value;
   if (!d.url?.trim()) {
-    ElMessage.warning(t('printDesigner.apiDataset.needUrl'));
+    ElMessage.warning(t('wms.printDesigner.apiDataset.needUrl'));
     return;
   }
   parsing.value = true;
@@ -219,15 +219,15 @@ async function onParse() {
     const rows = await fetchPrintDatasetRows(d);
     lastRows.value = rows;
     if (!rows.length) {
-      ElMessage.warning(t('printDesigner.apiDataset.emptyRows'));
+      ElMessage.warning(t('wms.printDesigner.apiDataset.emptyRows'));
       return;
     }
     const sample = rows[0];
     d.fields = inferDatasetFields(sample);
-    ElMessage.success(t('printDesigner.apiDataset.parseOk', { count: rows.length }));
+    ElMessage.success(t('wms.printDesigner.apiDataset.parseOk', { count: rows.length }));
   } catch (e) {
     console.error(e);
-    ElMessage.error(t('printDesigner.apiDataset.parseFail'));
+    ElMessage.error(t('wms.printDesigner.apiDataset.parseFail'));
   } finally {
     parsing.value = false;
   }

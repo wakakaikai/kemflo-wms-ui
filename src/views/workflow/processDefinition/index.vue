@@ -4,7 +4,7 @@
       <!-- 流程分类树 -->
       <el-col :lg="4" :xs="24" style="">
         <el-card shadow="hover">
-          <el-input v-model="categoryName" placeholder="请输入流程分类名" prefix-icon="Search" clearable />
+          <el-input v-model="categoryName" :placeholder="$t('workflow.auto.pleaseEnterTheProcess_88416e')" prefix-icon="Search" clearable />
           <el-tree
             ref="categoryTreeRef"
             class="mt-2"
@@ -24,15 +24,15 @@
           <div v-show="showSearch" class="mb-[10px]">
             <el-card shadow="hover">
               <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="120px">
-                <el-form-item :label="$t('fields.workflowDefinitionName')" prop="flowName">
-                  <el-input v-model="queryParams.flowName" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionName') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.workflowDefinitionName')" prop="flowName">
+                  <el-input v-model="queryParams.flowName" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowDefinitionName') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item :label="$t('fields.workflowDefinitionCode')" prop="flowCode">
-                  <el-input v-model="queryParams.flowCode" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionCode') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.workflowDefinitionCode')" prop="flowCode">
+                  <el-input v-model="queryParams.flowCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowDefinitionCode') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
                 <el-form-item>
-                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
                 </el-form-item>
               </el-form>
             </el-card>
@@ -42,36 +42,36 @@
           <template #header>
             <el-row :gutter="10" class="mb8">
               <el-col :span="1.5">
-                <el-button v-hasPermi="['workflow:definition:add']" type="primary" icon="Plus" @click="handleAdd()">添加</el-button>
+                <el-button v-hasPermi="['workflow:definition:add']" type="primary" icon="Plus" @click="handleAdd()">{{ $t('common.label.add') }}</el-button>
               </el-col>
               <el-col :span="1.5">
-                <el-button v-hasPermi="['workflow:definition:edit']" type="success" icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
+                <el-button v-hasPermi="['workflow:definition:edit']" type="success" icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.action.edit') }}</el-button>
               </el-col>
               <el-col :span="1.5">
-                <el-button v-hasPermi="['workflow:definition:remove']" type="danger" icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+                <el-button v-hasPermi="['workflow:definition:remove']" type="danger" icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
               </el-col>
               <el-col :span="1.5">
-                <el-button v-hasPermi="['workflow:definition:import']" type="primary" icon="UploadFilled" @click="uploadDialog.visible = true">部署流程文件</el-button>
+                <el-button v-hasPermi="['workflow:definition:import']" type="primary" icon="UploadFilled" @click="uploadDialog.visible = true">{{ $t('workflow.processDefinition.deployWorkflowFile') }}</el-button>
               </el-col>
               <el-col :span="1.5">
-                <el-button v-hasPermi="['workflow:definition:export']" type="warning" icon="Download" :disabled="single" @click="handleExportDef">{{ $t('common.export') }}</el-button>
+                <el-button v-hasPermi="['workflow:definition:export']" type="warning" icon="Download" :disabled="single" @click="handleExportDef">{{ $t('common.action.export') }}</el-button>
               </el-col>
               <right-toolbar v-model:show-search="showSearch" @query-table="handleQuery"></right-toolbar>
             </el-row>
           </template>
           <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-            <el-tab-pane label="已发布" name="0"></el-tab-pane>
-            <el-tab-pane label="未发布" name="1"></el-tab-pane>
+            <el-tab-pane :label="$t('common.label.published')" name="0"></el-tab-pane>
+            <el-tab-pane :label="$t('workflow.auto.notPublished_5a65ae')" name="1"></el-tab-pane>
             <el-table v-loading="loading" border :data="processDefinitionList" @selection-change="handleSelectionChange">
               <el-table-column type="selection" width="55" align="center" />
-              <el-table-column align="center" prop="id" :label="$t('fields.primaryKey')" v-if="false"></el-table-column>
-              <el-table-column align="center" prop="flowName" :label="$t('fields.workflowDefinitionName')" :show-overflow-tooltip="true"></el-table-column>
-              <el-table-column align="center" prop="flowCode" label="标识KEY" :show-overflow-tooltip="true"></el-table-column>
-              <el-table-column align="center" prop="categoryName" :label="$t('pages.workflowCategories')" :show-overflow-tooltip="true"></el-table-column>
-              <el-table-column align="center" prop="version" :label="$t('fields.versionNumber')" width="80">
+              <el-table-column align="center" prop="id" :label="$t('common.fields.primaryKey')" v-if="false"></el-table-column>
+              <el-table-column align="center" prop="flowName" :label="$t('common.fields.workflowDefinitionName')" :show-overflow-tooltip="true"></el-table-column>
+              <el-table-column align="center" prop="flowCode" :label="$t('workflow.auto.identifierKey_cfa2ca')" :show-overflow-tooltip="true"></el-table-column>
+              <el-table-column align="center" prop="categoryName" :label="$t('workflow.common.workflowCategories')" :show-overflow-tooltip="true"></el-table-column>
+              <el-table-column align="center" prop="version" :label="$t('common.fields.versionNumber')" width="80">
                 <template #default="scope"> v{{ scope.row.version }}.0</template>
               </el-table-column>
-              <el-table-column align="center" prop="activityStatus" label="激活状态" width="130">
+              <el-table-column align="center" prop="activityStatus" :label="$t('workflow.auto.activationStatus_b71fc2')" width="130">
                 <template #default="scope">
                   <el-switch
                     v-hasPermi="['workflow:definition:active']"
@@ -82,32 +82,32 @@
                   />
                 </template>
               </el-table-column>
-              <el-table-column align="center" prop="isPublish" label="发布状态" width="100">
+              <el-table-column align="center" prop="isPublish" :label="$t('workflow.auto.releaseStatus_53372c')" width="100">
                 <template #default="scope">
-                  <el-tag v-if="scope.row.isPublish == 0" type="danger">未发布</el-tag>
-                  <el-tag v-else-if="scope.row.isPublish == 1" type="success">已发布</el-tag>
-                  <el-tag v-else type="danger">失效</el-tag>
+                  <el-tag v-if="scope.row.isPublish == 0" type="danger">{{ $t('workflow.auto.notPublished_5a65ae') }}</el-tag>
+                  <el-tag v-else-if="scope.row.isPublish == 1" type="success">{{ $t('common.label.published') }}</el-tag>
+                  <el-tag v-else type="danger">{{ $t('workflow.auto.invalid_47daa2') }}</el-tag>
                 </template>
               </el-table-column>
-              <el-table-column fixed="right" :label="$t('common.operations')" align="center" width="170" class-name="small-padding fixed-width">
+              <el-table-column fixed="right" :label="$t('common.label.operations')" align="center" width="170" class-name="small-padding fixed-width">
                 <template #default="scope">
                   <el-row :gutter="10" class="mb8">
                     <el-col :span="1.5">
-                      <el-button v-hasPermi="['workflow:definition:remove']" link type="primary" size="small" icon="Delete" @click="handleDelete(scope.row)">删除流程</el-button>
+                      <el-button v-hasPermi="['workflow:definition:remove']" link type="primary" size="small" icon="Delete" @click="handleDelete(scope.row)">{{ $t('workflow.processDefinition.deleteWorkflow') }}</el-button>
                     </el-col>
                     <el-col :span="1.5">
-                      <el-button v-hasPermi="['workflow:definition:copy']" link type="primary" size="small" icon="CopyDocument" @click="handleCopyDef(scope.row)">复制流程</el-button>
+                      <el-button v-hasPermi="['workflow:definition:copy']" link type="primary" size="small" icon="CopyDocument" @click="handleCopyDef(scope.row)">{{ $t('workflow.processDefinition.copyWorkflow') }}</el-button>
                     </el-col>
                   </el-row>
                   <el-row :gutter="10" class="mb8">
                     <el-col :span="1.5">
                       <el-button v-hasPermi="['workflow:definition:query']" link type="primary" v-if="scope.row.isPublish === 0" icon="Pointer" size="small" @click="design(scope.row)"
-                        >{{ $t('pages.workflowDesign') }}</el-button
+                        >{{ $t('workflow.processDefinition.workflowDesign') }}</el-button
                       >
-                      <el-button v-hasPermi="['workflow:definition:query']" link type="primary" v-else icon="View" size="small" @click="designView(scope.row)">查看流程</el-button>
+                      <el-button v-hasPermi="['workflow:definition:query']" link type="primary" v-else icon="View" size="small" @click="designView(scope.row)">{{ $t('workflow.processDefinition.viewWorkflow') }}</el-button>
                     </el-col>
                     <el-col v-if="scope.row.isPublish !== 1" :span="1.5">
-                      <el-button v-hasPermi="['workflow:definition:publish']" link type="primary" size="small" icon="CircleCheck" @click="handlePublish(scope.row)">{{ $t('common.publishFlow') }}</el-button>
+                      <el-button v-hasPermi="['workflow:definition:publish']" link type="primary" size="small" icon="CircleCheck" @click="handlePublish(scope.row)">{{ $t('common.action.publishFlow') }}</el-button>
                     </el-col>
                   </el-row>
                 </template>
@@ -129,7 +129,7 @@
     <el-dialog v-if="uploadDialog.visible" v-model="uploadDialog.visible" :title="uploadDialog.title" width="30%">
       <div v-loading="uploadDialogLoading">
         <div class="mb5">
-          <el-text class="mx-1" size="large"><span class="text-danger">*</span>请选择部署流程分类：</el-text>
+          <el-text class="mx-1" size="large"><span class="text-danger">*</span>{{ $t('workflow.auto.pleaseSelectTheDeployment_366c2c') }}</el-text>
           <el-tree-select
             v-model="selectCategory"
             :data="categoryOptions"
@@ -150,9 +150,9 @@
           :http-request="handlerImportDefinition"
         >
           <el-icon class="UploadFilled"><upload-filled /></el-icon>
-          <div class="el-upload__text"><em>点击上传，选择JSON流程文件</em></div>
-          <div class="el-upload__text">仅支持json格式文件</div>
-          <div class="el-upload__text">PS:如若部署请部署从本项目模型管理导出的数据</div>
+          <div class="el-upload__text"><em>{{ $t('workflow.auto.clickUploadAndSelect_3ff521') }}</em></div>
+          <div class="el-upload__text">{{ $t('workflow.auto.onlyJsonFormatFiles_efd0a6') }}</div>
+          <div class="el-upload__text">{{ $t('workflow.auto.psIfDeployingPlease_889273') }}</div>
         </el-upload>
       </div>
     </el-dialog>
@@ -161,7 +161,7 @@
     <el-dialog v-model="modelDialog.visible" :title="modelDialog.title" width="650px" append-to-body :close-on-click-modal="false">
       <template #footer>
         <el-form ref="defFormRef" :model="form" :rules="rules" label-width="120px">
-          <el-form-item label="流程类别" prop="category">
+          <el-form-item :label="$t('workflow.auto.processCategory_fccb38')" prop="category">
             <el-tree-select
               v-model="form.category"
               :data="categoryOptions"
@@ -173,34 +173,34 @@
               style="width: 100%"
             />
           </el-form-item>
-          <el-form-item :label="$t('fields.workflowCode')" prop="flowCode">
-            <el-input v-model="form.flowCode" :placeholder="$t('common.enter', { field: $t('fields.workflowCode') })" maxlength="40" show-word-limit />
+          <el-form-item :label="$t('common.fields.workflowCode')" prop="flowCode">
+            <el-input v-model="form.flowCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowCode') })" maxlength="40" show-word-limit />
           </el-form-item>
-          <el-form-item :label="$t('fields.workflowName')" prop="flowName">
-            <el-input v-model="form.flowName" :placeholder="$t('common.enter', { field: $t('fields.workflowName') })" maxlength="100" show-word-limit />
+          <el-form-item :label="$t('common.fields.workflowName')" prop="flowName">
+            <el-input v-model="form.flowName" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowName') })" maxlength="100" show-word-limit />
           </el-form-item>
-          <el-form-item :label="$t('fields.designerMode')" prop="modelValue">
+          <el-form-item :label="$t('common.fields.designerMode')" prop="modelValue">
             <el-radio-group v-model="form.modelValue" :disabled="!!form.id">
-              <el-radio value="CLASSICS" size="large" border>经典模式</el-radio>
-              <el-radio value="MIMIC" size="large" border>仿钉钉模式</el-radio>
+              <el-radio value="CLASSICS" size="large" border>{{ $t('workflow.auto.classicMode_59df3e') }}</el-radio>
+              <el-radio value="MIMIC" size="large" border>{{ $t('workflow.auto.dingtalkLikeMode_d6b9af') }}</el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="流程配置">
-            <el-checkbox v-model="autoPass" label="下一节点执行人是当前任务处理人自动审批" />
+          <el-form-item :label="$t('workflow.auto.processConfiguration_baa6d3')">
+            <el-checkbox v-model="autoPass" :label="$t('workflow.auto.theExecutorOfThe_b5b862')" />
           </el-form-item>
-          <el-form-item label="是否动态表单" prop="formCustom">
+          <el-form-item :label="$t('workflow.auto.isItADynamic_d74e6e')" prop="formCustom">
             <el-radio-group v-model="form.formCustom">
-              <el-radio value="Y" size="large" border disabled>{{ $t('pages.yes') }}</el-radio>
-              <el-radio value="N" size="large" border>{{ $t('pages.no') }}</el-radio>
+              <el-radio value="Y" size="large" border disabled>{{ $t('common.label.yes') }}</el-radio>
+              <el-radio value="N" size="large" border>{{ $t('common.label.no') }}</el-radio>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="表单路径" prop="formPath">
-            <el-input v-model="form.formPath" placeholder="请输入表单路径" maxlength="100" show-word-limit />
+          <el-form-item :label="$t('workflow.auto.formPath_7d3b3f')" prop="formPath">
+            <el-input v-model="form.formPath" :placeholder="$t('workflow.auto.pleaseEnterTheForm_a42f8c')" maxlength="100" show-word-limit />
           </el-form-item>
         </el-form>
         <div class="dialog-footer">
-          <el-button @click="modelDialog.visible = false">{{ $t('common.cancel') }}</el-button>
-          <el-button type="primary" @click="handleSubmit">{{ $t('common.save') }}</el-button>
+          <el-button @click="modelDialog.visible = false">{{ $t('common.action.cancel') }}</el-button>
+          <el-button type="primary" @click="handleSubmit">{{ $t('common.action.save') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -239,12 +239,12 @@ const defFormRef = ref<ElFormInstance>();
 const activeName = ref('0');
 const uploadDialog = reactive<DialogOption>({
   visible: false,
-  title: '部署流程文件'
+  title: translateMessage('workflow.processDefinition.deployWorkflowFile')
 });
 
 const processDefinitionDialog = reactive<DialogOption>({
   visible: false,
-  title: '历史版本'
+  title: translateMessage('workflow.auto.historicalVersions_5ec452')
 });
 
 const modelDialog = reactive<DialogOption>({
@@ -263,7 +263,7 @@ const queryParams = ref<FlowDefinitionQuery>({
 const rules = {
   category: [{ required: true, message: requiredFieldMessage('categoryName'), trigger: 'blur' }],
   flowName: [{ required: true, message: requiredFieldMessage('workflowDefinitionName'), trigger: 'blur' }],
-  formCustom: [{ required: true, message: validationMessage('validation.selectDynamicFormSetting'), trigger: 'change' }],
+  formCustom: [{ required: true, message: validationMessage('common.validation.selectDynamicFormSetting'), trigger: 'change' }],
   modelValue: [{ required: true, message: requiredFieldMessage('designerMode'), trigger: 'change' }],
   flowCode: [{ required: true, message: requiredFieldMessage('workflowDefinitionCode'), trigger: 'blur' }]
 };
@@ -388,7 +388,7 @@ const handleDelete = async (row?: FlowDefinitionVo) => {
   loading.value = true;
   await deleteDefinition(id).finally(() => (loading.value = false));
   await handleQuery();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 
 /** 发布流程定义 */
@@ -401,7 +401,7 @@ const handlePublish = async (row?: FlowDefinitionVo) => {
   processDefinitionDialog.visible = false;
   activeName.value = '0';
   await handleQuery();
-  proxy?.$modal.msgSuccess(translateMessage('feedback.published'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.published'));
 };
 /** 挂起/激活 */
 const handleProcessDefState = async (row: FlowDefinitionVo, status: number | string | boolean) => {
@@ -416,7 +416,7 @@ const handleProcessDefState = async (row: FlowDefinitionVo, status: number | str
     await proxy?.$modal.confirm(msg);
     await active(row.id, !!status);
     await handleQuery();
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
   } catch (error) {
     row.activityStatus = status === 0 ? 1 : 0;
     console.error(error);
@@ -428,11 +428,11 @@ const handleProcessDefState = async (row: FlowDefinitionVo, status: number | str
 //上传文件前的钩子
 const handlerBeforeUpload = () => {
   if (selectCategory.value === 'ALL') {
-    proxy?.$modal.msgError(translateMessage('feedback.topLevelNodeCannotBeACategory'));
+    proxy?.$modal.msgError(translateMessage('workflow.processDefinition.topLevelNodeCannotBeACategory'));
     return false;
   }
   if (!selectCategory.value) {
-    proxy?.$modal.msgError(translateMessage('feedback.selectAnUploadCategoryOnTheLeft'));
+    proxy?.$modal.msgError(translateMessage('workflow.processDefinition.selectAnUploadCategoryOnTheLeft'));
     return false;
   }
 };
@@ -445,7 +445,7 @@ const handlerImportDefinition = (data: UploadRequestOptions): XMLHttpRequest => 
   importDef(formData)
     .then(() => {
       uploadDialog.visible = false;
-      proxy?.$modal.msgSuccess(translateMessage('feedback.deployed'));
+      proxy?.$modal.msgSuccess(translateMessage('workflow.processDefinition.deployed'));
       activeName.value = '1';
       handleQuery();
     })
@@ -531,7 +531,7 @@ const handleSubmit = async () => {
         await add(form.value).finally(() => (loading.value = false));
         activeName.value = '1';
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       modelDialog.visible = false;
       handleQuery();
     }
@@ -539,16 +539,16 @@ const handleSubmit = async () => {
 };
 //复制
 const handleCopyDef = async (row: FlowDefinitionVo) => {
-  ElMessageBox.confirm(`是否确认复制【${row.flowCode}】版本为【${row.version}】的流程定义！`, translateMessage('common.prompt'), {
-    confirmButtonText: translateMessage('common.confirm'),
-    cancelButtonText: translateMessage('common.cancel'),
+  ElMessageBox.confirm(`${translateMessage('workflow.auto.confirmToCopy_bbea8e')}${row.flowCode}${translateMessage('workflow.auto.versionIs_3ca09d')}${row.version}${translateMessage('workflow.auto.processDefinition_5b6e72')}`, translateMessage('common.message.prompt'), {
+    confirmButtonText: translateMessage('common.action.confirm'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     type: 'warning'
   } as ElMessageBoxOptions).then(() => {
     loading.value = true;
     copy(row.id)
       .then((resp) => {
         if (resp.code === 200) {
-          proxy?.$modal.msgSuccess(translateMessage('common.success'));
+          proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
           activeName.value = '1';
           handleQuery();
         }

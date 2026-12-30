@@ -8,7 +8,7 @@
       filterable
       default-first-option
       remote
-      :placeholder="$t('common.search')"
+      :placeholder="$t('common.action.search')"
       class="header-search-select"
       @change="change"
     >

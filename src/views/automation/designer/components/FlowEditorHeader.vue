@@ -5,10 +5,10 @@
         <el-icon><Share /></el-icon>
       </span>
       <h1 class="flow-title" :title="title">{{ title }}</h1>
-      <span v-if="dirty" class="dirty-dot" title="有未保存的修改" />
+      <span v-if="dirty" class="dirty-dot" :title="$t('automation.auto.thereAreUnsavedChanges_b035e2')" />
       <el-tag v-if="statusLabel" :type="statusType" size="small" effect="light">{{ statusLabel }}</el-tag>
       <span v-if="currentVersion" class="version-label">v{{ currentVersion }}</span>
-      <button class="icon-action" title="修改流程名称" @click="$emit('rename')">
+      <button class="icon-action" :title="$t('automation.auto.modifyProcessName_19d117')" @click="$emit('rename')">
         <el-icon><EditPen /></el-icon>
       </button>
     </div>
@@ -20,27 +20,23 @@
       </span>
       <el-button class="action-btn" @click="$emit('history')">
         <el-icon><Clock /></el-icon>
-        {{ $t('fields.version') }}
+        {{ $t('common.fields.version') }}
       </el-button>
       <el-badge :value="issueCount" :hidden="issueCount === 0" type="danger">
         <el-button class="action-btn" @click="$emit('validate')">
-          <el-icon><List /></el-icon>
-          问题
-        </el-button>
+          <el-icon><List /></el-icon> {{ $t('automation.auto.problem_2fb49e') }} </el-button>
       </el-badge>
       <el-button class="action-btn" @click="$emit('debug')">
-        <el-icon><VideoPlay /></el-icon>
-        调试
-      </el-button>
+        <el-icon><VideoPlay /></el-icon> {{ $t('automation.auto.debugging_f4c117') }} </el-button>
       <el-button class="publish-btn" :loading="publishing" @click="$emit('publish')">
         <el-icon><Upload /></el-icon>
-        {{ $t('common.publish') }}
+        {{ $t('common.action.publish') }}
       </el-button>
       <el-button type="primary" class="save-btn" :loading="saving" @click="$emit('save')">
         <el-icon><DocumentChecked /></el-icon>
-        {{ $t('common.save') }}
+        {{ $t('common.action.save') }}
       </el-button>
-      <button class="close-action" :title="$t('common.close')" @click="$emit('close')">
+      <button class="close-action" :title="$t('common.action.close')" @click="$emit('close')">
         <el-icon><Close /></el-icon>
       </button>
     </div>

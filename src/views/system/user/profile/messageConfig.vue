@@ -1,7 +1,7 @@
 <!-- messageForm.vue -->
 <template>
   <el-form ref="messageRef" :model="form" label-width="auto">
-    <el-form-item label="接收呼叫消息">
+    <el-form-item :label="$t('system.auto.receiveCallMessages_6f1afe')">
       <el-checkbox-group v-model="checkedCities" @change="handleCheckedCitiesChange">
         <el-checkbox v-for="messageTitle in messageTitles" :key="messageTitle" :label="messageTitle" :value="messageTitle">
           {{ messageTitle }}
@@ -9,8 +9,8 @@
       </el-checkbox-group>
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" @click="submit">{{ $t('common.save') }}</el-button>
-      <el-button type="danger" @click="close">{{ $t('common.close') }}</el-button>
+      <el-button type="primary" @click="submit">{{ $t('common.action.save') }}</el-button>
+      <el-button type="danger" @click="close">{{ $t('common.action.close') }}</el-button>
     </el-form-item>
   </el-form>
 </template>
@@ -42,7 +42,7 @@ const submit = () => {
   messageRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       // await updateUserProfile(props.user);
-      proxy?.$modal.msgSuccess(translateMessage('common.updated'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.updated'));
     }
   });
 };

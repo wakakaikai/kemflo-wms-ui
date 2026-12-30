@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.palletNumberAlt')" prop="palletNo">
-              <el-input v-model="queryParams.palletNo" :placeholder="$t('common.enter', { field: $t('fields.palletNumberAlt') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.palletNumberAlt')" prop="palletNo">
+              <el-input v-model="queryParams.palletNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.palletNumberAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.material')" prop="item">
-              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:pallet:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:pallet:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:pallet:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:pallet:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:pallet:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:pallet:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:pallet:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:pallet:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
@@ -40,29 +40,29 @@
 
       <el-table v-loading="loading" :data="palletList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.palletNumberAlt')" align="center" prop="palletNo" />
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.palletNumberAlt')" align="center" prop="palletNo" />
         <!--        <el-table-column label="状态" align="center" prop="status" />
         <el-table-column label="业务类型" align="center" prop="businessType" />-->
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.productionDate')" align="center" prop="productTime" width="180">
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.productionDate')" align="center" prop="productTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.productTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[2].visible" label="托盘净重" align="center" prop="palletNetWeight" />
-        <el-table-column v-if="columns[3].visible" label="托盘毛重" align="center" prop="palletGrossWeight" />
-        <el-table-column v-if="columns[4].visible" label="装托数量" align="center" prop="palletNumber" />
-        <el-table-column v-if="columns[5].visible" label="客户PO" align="center" prop="customerPo" />
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.material')" align="center" prop="item" />
-        <el-table-column v-if="columns[7].visible" :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column v-if="columns[8].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
-        <el-table-column v-if="columns[9].visible" :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column v-if="columns[10].visible" :label="$t('common.updatedAt')" align="center" prop="modifyTime" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column v-if="columns[2].visible" :label="$t('mes.auto.netWeightOfPallet_7fb542')" align="center" prop="palletNetWeight" />
+        <el-table-column v-if="columns[3].visible" :label="$t('mes.auto.palletGrossWeight_a68bbc')" align="center" prop="palletGrossWeight" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.label.palletizedQuantity')" align="center" prop="palletNumber" />
+        <el-table-column v-if="columns[5].visible" :label="$t('common.label.customerPo')" align="center" prop="customerPo" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.material')" align="center" prop="item" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column v-if="columns[8].visible" :label="$t('common.label.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[9].visible" :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column v-if="columns[10].visible" :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:pallet:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:pallet:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -74,41 +74,41 @@
     <!-- 添加或修改MES栈板对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="palletFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.palletNumberAlt')" prop="palletNo">
-          <el-input v-model="form.palletNo" :placeholder="$t('common.enter', { field: $t('fields.palletNumberAlt') })" />
+        <el-form-item :label="$t('common.fields.palletNumberAlt')" prop="palletNo">
+          <el-input v-model="form.palletNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.palletNumberAlt') })" />
         </el-form-item>
-        <el-form-item label="1:栈板 2:外箱" prop="palletLevel">
-          <el-input v-model="form.palletLevel" placeholder="请输入1:栈板 2:外箱" />
+        <el-form-item :label="$t('mes.auto.palletOuterBox_6b7159')" prop="palletLevel">
+          <el-input v-model="form.palletLevel" :placeholder="$t('mes.auto.pleaseEnterPalletOuter_cca81c')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.batchNumber')" prop="batchId">
-          <el-input v-model="form.batchId" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" />
+        <el-form-item :label="$t('common.fields.batchNumber')" prop="batchId">
+          <el-input v-model="form.batchId" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.productionDate')" prop="productTime">
-          <el-date-picker clearable v-model="form.productTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.productionDate') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.productionDate')" prop="productTime">
+          <el-date-picker clearable v-model="form.productTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.productionDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="托盘净重" prop="palletNetWeight">
-          <el-input v-model="form.palletNetWeight" placeholder="请输入托盘净重" />
+        <el-form-item :label="$t('mes.auto.netWeightOfPallet_7fb542')" prop="palletNetWeight">
+          <el-input v-model="form.palletNetWeight" :placeholder="$t('mes.auto.pleaseEnterTheNet_b8f7e6')" />
         </el-form-item>
-        <el-form-item label="托盘毛重" prop="palletGrossWeight">
-          <el-input v-model="form.palletGrossWeight" placeholder="请输入托盘毛重" />
+        <el-form-item :label="$t('mes.auto.palletGrossWeight_a68bbc')" prop="palletGrossWeight">
+          <el-input v-model="form.palletGrossWeight" :placeholder="$t('mes.auto.pleaseEnterTheGross_2d5cfd')" />
         </el-form-item>
-        <el-form-item label="装托数量" prop="palletNumber">
-          <el-input v-model="form.palletNumber" placeholder="请输入装托数量" />
+        <el-form-item :label="$t('common.label.palletizedQuantity')" prop="palletNumber">
+          <el-input v-model="form.palletNumber" :placeholder="$t('common.message.enter', { field: $t('common.label.palletizedQuantity') })" />
         </el-form-item>
-        <el-form-item label="客户PO" prop="customerPo">
-          <el-input v-model="form.customerPo" :placeholder="$t('feedback.enterCustomerPo')" />
+        <el-form-item :label="$t('common.label.customerPo')" prop="customerPo">
+          <el-input v-model="form.customerPo" :placeholder="$t('common.message.enterCustomerPo')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.material')" prop="item">
-          <el-input v-model="form.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" />
+        <el-form-item :label="$t('common.fields.material')" prop="item">
+          <el-input v-model="form.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.createdBy')" prop="creator">
-          <el-input v-model="form.creator" :placeholder="$t('common.enter', { field: $t('fields.createdBy') })" />
+        <el-form-item :label="$t('common.fields.createdBy')" prop="creator">
+          <el-input v-model="form.creator" :placeholder="$t('common.message.enter', { field: $t('common.fields.createdBy') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -182,17 +182,17 @@ const { queryParams, form, rules } = toRefs(data);
 
 // 创建响应式数组对象
 const columns = ref<FieldOption[]>([
-  { key: 1, label: '栈板号', visible: true },
-  { key: 2, label: '生产日期', visible: true },
-  { key: 3, label: '托盘净重', visible: true },
-  { key: 4, label: '托盘毛重', visible: true },
-  { key: 5, label: '装托数量', visible: true },
-  { key: 6, label: '客户PO', visible: true },
-  { key: 7, label: '物料', visible: true },
-  { key: 8, label: '创建者', visible: false },
-  { key: 9, label: '创建时间', visible: false },
-  { key: 10, label: '更新者', visible: false },
-  { key: 11, label: '更新时间', visible: false }
+  { key: 1, label: translateMessage('common.fields.palletNumberAlt'), visible: true },
+  { key: 2, label: translateMessage('common.fields.productionDate'), visible: true },
+  { key: 3, label: translateMessage('mes.auto.netWeightOfPallet_7fb542'), visible: true },
+  { key: 4, label: translateMessage('mes.auto.palletGrossWeight_a68bbc'), visible: true },
+  { key: 5, label: translateMessage('common.label.palletizedQuantity'), visible: true },
+  { key: 6, label: translateMessage('common.label.customerPo'), visible: true },
+  { key: 7, label: translateMessage('common.entity.material'), visible: true },
+  { key: 8, label: translateMessage('common.fields.createdBy'), visible: false },
+  { key: 9, label: translateMessage('common.label.createdAt'), visible: false },
+  { key: 10, label: translateMessage('common.fields.updatedBy'), visible: false },
+  { key: 11, label: translateMessage('common.label.updatedAt'), visible: false }
 ]);
 
 /** 查询MES栈板列表 */
@@ -262,7 +262,7 @@ const submitForm = () => {
       } else {
         await addPallet(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -274,7 +274,7 @@ const handleDelete = async (row?: PalletVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('mesPallet', _ids)).finally(() => (loading.value = false));
   await delPallet(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

@@ -6,7 +6,7 @@
         <img src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click="toggleFullscreen" />
       </div>
       <div class="header-center">
-        <h2>异常呼叫看板（{{ currentDateTime }}）</h2>
+        <h2>{{ $t('scada.abnormalCall.incidentDashboard') }}{{ currentDateTime }}）</h2>
       </div>
       <div class="header-right">
         <!--        <el-button :icon="isFullscreen ? 'el-icon-close' : 'el-icon-full-screen'" circle  />-->
@@ -19,16 +19,16 @@
         <template #header>
           <div class="card-header">
             <div class="call-title">{{ titles[key] }}</div>
-            <div class="call-count">合计：{{ value.total }}</div>
+            <div class="call-count">{{ $t('scada.abnormalCall.total') }}{{ value.total }}</div>
           </div>
         </template>
         <div class="stats-row">
           <div class="stat-box">
-            <div class="stat-label">平均响应时间(分)</div>
+            <div class="stat-label">{{ $t('scada.abnormalCall.averageResponseMin') }}</div>
             <div class="stat-value">{{ value.avgTime }}</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">异常关闭率</div>
+            <div class="stat-label">{{ $t('scada.abnormalCall.incidentClosureRate') }}</div>
             <div
               class="stat-value"
               :class="{
@@ -287,7 +287,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
+    ElMessage.warning(translateMessage('scada.common.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

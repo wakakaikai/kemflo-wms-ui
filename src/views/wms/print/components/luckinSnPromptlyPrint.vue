@@ -6,10 +6,10 @@
         <!-- 扫描条码输入框 -->
         <el-form label-position="top" :model="workOrderInfo" :rules="rules" ref="settingFormRef">
           <!-- 打印机选择 -->
-          <el-form-item label="选择打印机">
-            <el-select v-model="selectedPrinter" placeholder="请选择打印机" style="width: 100%" filterable @change="onPrinterChange">
+          <el-form-item :label="$t('wms.print.selectPrinter')">
+            <el-select v-model="selectedPrinter" :placeholder="$t('common.message.choose', { field: $t('wms.print.printer') })" style="width: 100%" filterable @change="onPrinterChange">
               <template #prefix>
-                <el-button text @click="refreshPrinterList" :title="$t('pageLabels.refreshAllSettings')">
+                <el-button text @click="refreshPrinterList" :title="$t('wms.print.refreshAllSettings')">
                   <el-icon>
                     <Refresh />
                   </el-icon>
@@ -18,17 +18,17 @@
               <el-option v-for="printer in printerList" :key="printer.name" :label="printer.name" :value="printer.name">
                 <div class="printer-option">
                   <span>{{ printer.name }}</span>
-                  <span v-if="printer.isDefault" class="printer-default">{{ $t('pageLabels.default') }}</span>
+                  <span v-if="printer.isDefault" class="printer-default">{{ $t('common.label.default') }}</span>
                 </div>
               </el-option>
             </el-select>
           </el-form-item>
 
           <!-- 纸张选择 -->
-          <el-form-item label="选择纸张">
-            <el-select v-model="selectedPaper" :placeholder="$t('feedback.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
+          <el-form-item :label="$t('wms.print.selectPaper')">
+            <el-select v-model="selectedPaper" :placeholder="$t('wms.print.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
               <template #prefix>
-                <el-button text @click="refreshPapers" icon="Refresh" :title="$t('pageLabels.refreshAllSettings')"></el-button>
+                <el-button text @click="refreshPapers" icon="Refresh" :title="$t('wms.print.refreshAllSettings')"></el-button>
               </template>
               <el-option v-for="paper in paperList" :key="paper.value" :label="paper.label" :value="paper.value">
                 <div class="paper-option">
@@ -39,8 +39,8 @@
           </el-form-item>
 
           <!-- 工单号码 -->
-          <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
-            <el-input v-model="workOrderInfo.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })" readonly clearable>
+          <el-form-item :label="$t('common.fields.workOrderNumberField')" prop="shopOrder">
+            <el-input v-model="workOrderInfo.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumberField') })" readonly clearable>
               <template #append>
                 <el-button icon="Search" @click="showShopOrderDialog" />
               </template>
@@ -48,12 +48,12 @@
           </el-form-item>
 
           <!-- 扫描条码输入 -->
-          <el-form-item label="扫描条码">
-            <el-input ref="scanInputRef" v-model="scanInput" placeholder="请扫描条码" @keydown.enter.prevent="keyDownTab" @keydown.tab.prevent="keyDownTab" autofocus clearable />
+          <el-form-item :label="$t('wms.auto.scanBarcode_47c638')">
+            <el-input ref="scanInputRef" v-model="scanInput" :placeholder="$t('wms.auto.pleaseScanTheBarcode_a57ca2')" @keydown.enter.prevent="keyDownTab" @keydown.tab.prevent="keyDownTab" autofocus clearable />
           </el-form-item>
 
           <!-- 扫描打印张数 -->
-          <el-form-item label="扫描打印张数">
+          <el-form-item :label="$t('wms.auto.numberOfScansAnd_a1d4ca')">
             <el-input-number v-model="scanPrintCount" :min="1" :max="9999" :precision="0" controls-position="right" style="width: 100%" />
           </el-form-item>
 
@@ -76,7 +76,7 @@
         <div class="preview-container">
           <div class="preview-header">
             <div class="header-left">
-              <h4>瑞幸即扫即打预览(50mm*25mm)</h4>
+              <h4>{{ $t('wms.auto.luckinScanAndPrint_3b345b') }}</h4>
             </div>
           </div>
           <!-- 标签模板 -->
@@ -94,7 +94,7 @@
           <!-- 扫描历史面板 -->
           <div class="scan-history-panel">
             <div class="history-header">
-              <h4>扫描历史</h4>
+              <h4>{{ $t('wms.auto.scanHistory_216d58') }}</h4>
             </div>
             <div class="history-list">
               <div v-for="(item, index) in scanHistory" :key="index" class="history-item">
@@ -183,7 +183,7 @@ const shopOrderCallBack = (data: any) => {
 const getPrintersFromLodop = (): Array<{ name: string; isDefault: boolean }> => {
   const LODOP = getLodop();
   if (!LODOP) {
-    proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
+    proxy.$modal.msgError(translateMessage('wms.print.lodopPrintServiceMissingInstallTheLodopPlugin'));
     return [];
   }
 
@@ -224,7 +224,7 @@ const getPaperList = (printerName: string) => {
   try {
     const LODOP = getLodop();
     if (!LODOP) {
-      proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
+      proxy.$modal.msgError(translateMessage('wms.print.lodopPrintServiceMissingInstallTheLodopPlugin'));
       return [];
     }
 
@@ -276,7 +276,7 @@ const getPaperList = (printerName: string) => {
 // 刷新纸张列表
 const refreshPapers = async () => {
   if (!selectedPrinter.value) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAPrinterFirst'));
+    proxy.$modal.msgWarning(translateMessage('wms.print.selectAPrinterFirst'));
     return;
   }
 
@@ -320,7 +320,7 @@ const keyDownTab = async () => {
   if (!scanInput.value.trim()) return;
 
   if (!workOrderInfo.value.shopOrder) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkOrderNumberFirst'));
+    proxy.$modal.msgWarning(translateMessage('common.message.selectAWorkOrderNumberFirst'));
     return;
   }
 
@@ -351,7 +351,7 @@ const keyDownTab = async () => {
     }
     const LODOP = getLodop();
     if (!LODOP) {
-      proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
+      proxy.$modal.msgError(translateMessage('wms.print.lodopPrintServiceMissingInstallTheLodopPlugin'));
       return;
     }
 

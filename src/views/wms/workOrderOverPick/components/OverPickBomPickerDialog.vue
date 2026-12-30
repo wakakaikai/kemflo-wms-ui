@@ -1,41 +1,41 @@
 <template>
-  <el-dialog v-model="visible" :title="`从 BOM 选择物料 - ${workOrder?.workOrderNo || ''}`" width="1080px" destroy-on-close append-to-body>
-    <el-alert type="info" :closable="false" show-icon class="picker-tip"> 勾选物料、填写超领数量并选择超领原因后，即可点击「加入超领清单」。 </el-alert>
+  <el-dialog v-model="visible" :title="`${$t('wms.auto.selectItemsFromThe_c1a655')} ${workOrder?.workOrderNo || ''}`" width="1080px" destroy-on-close append-to-body>
+    <el-alert type="info" :closable="false" show-icon class="picker-tip"> {{ $t('wms.auto.afterSelectingTheItem_bedfd7') }} </el-alert>
     <div class="picker-toolbar">
-      <el-input v-model="materialCodeKeyword" :placeholder="$t('fields.materialCode')" clearable size="small" class="material-filter" />
-      <span class="selection-hint">{{ $t('pages.selected') }} {{ selectedCurrentRows.length }} / 可加入 {{ readyCount }} / 显示 {{ displayRows.length }} {{ $t('pages.records') }}</span>
+      <el-input v-model="materialCodeKeyword" :placeholder="$t('common.fields.materialCode')" clearable size="small" class="material-filter" />
+      <span class="selection-hint">{{ $t('common.label.selected') }} {{ selectedCurrentRows.length }} {{ $t('wms.auto.availableForAddition_09feb3') }} {{ readyCount }} {{ $t('wms.auto.show_97a75a') }} {{ displayRows.length }} {{ $t('common.label.records') }}</span>
     </div>
     <el-table ref="tableRef" v-loading="loading" :data="displayRows" border stripe size="small" max-height="420" :row-key="resolveRowKey" @selection-change="onSelectionChange">
       <el-table-column type="selection" width="48" :selectable="isRowSelectable" reserve-selection />
-      <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="56" />
-      <el-table-column prop="componentMaterial" :label="$t('fields.materialCode')" width="130" />
-      <el-table-column prop="componentDesc" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
-      <el-table-column label="BOM需求" width="100" align="right">
+      <el-table-column type="index" :label="$t('common.fields.sequenceNumber')" width="56" />
+      <el-table-column prop="componentMaterial" :label="$t('common.fields.materialCode')" width="130" />
+      <el-table-column prop="componentDesc" :label="$t('common.fields.materialDescription')" min-width="150" show-overflow-tooltip />
+      <el-table-column :label="$t('wms.common.bomRequirement')" width="100" align="right">
         <template #default="{ row }">{{ formatQty(row.componentQty) }}</template>
       </el-table-column>
-      <el-table-column :label="$t('pageLabels.materialsIssued')" width="90" align="right">
+      <el-table-column :label="$t('wms.common.materialsIssued')" width="90" align="right">
         <template #default="{ row }">{{ formatQty(row.issuedQty) }}</template>
       </el-table-column>
-      <el-table-column :label="$t('pages.pendingIssue')" width="90" align="right">
+      <el-table-column :label="$t('wms.common.pendingIssue')" width="90" align="right">
         <template #default="{ row }">{{ formatQty(row.pendingQty) }}</template>
       </el-table-column>
-      <el-table-column label="超领数量" min-width="150">
+      <el-table-column :label="$t('wms.auto.overIssueQuantity_37da3d')" min-width="150">
         <template #default="{ row }">
           <issue-qty-dual-input :row="row" :max-issue-qty="999999999" @change="(val: number) => onIssueQtyChange(row, val)" @unit-change="(altUnit: string) => onIssueUnitChange(row, altUnit)" />
         </template>
       </el-table-column>
-      <el-table-column :label="$t('pageLabels.reasonForExcessIssue')" min-width="180">
+      <el-table-column :label="$t('wms.common.reasonForExcessIssue')" min-width="180">
         <template #default="{ row }">
-          <el-select :model-value="row.moveReasonCode" :placeholder="$t('common.select')" filterable clearable size="small" class="reason-select" @update:model-value="(val: string | number) => onOverPickReasonChange(row, val)">
+          <el-select :model-value="row.moveReasonCode" :placeholder="$t('common.label.select')" filterable clearable size="small" class="reason-select" @update:model-value="(val: string | number) => onOverPickReasonChange(row, val)">
             <el-option v-for="dict in overPickReasonOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
           </el-select>
         </template>
       </el-table-column>
-      <el-table-column prop="unit" :label="$t('fields.unit')" width="72" align="center" />
+      <el-table-column prop="unit" :label="$t('common.fields.unit')" width="72" align="center" />
     </el-table>
     <template #footer>
-      <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-      <el-button type="primary" :disabled="!canConfirm" @click="handleConfirm">加入超领清单</el-button>
+      <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+      <el-button type="primary" :disabled="!canConfirm" @click="handleConfirm">{{ $t('wms.workOrderOverPick.addToExcessIssueList') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -218,14 +218,14 @@ const loadBom = async () => {
   try {
     const response = await getWorkOrderBom(props.workOrder.workOrderNo);
     if (response.code !== 200) {
-      ElMessage.error(response.msg || '加载 BOM 失败');
+      ElMessage.error(response.msg || translateMessage('wms.auto.failedToLoadBom_1d26d3'));
       return;
     }
     const rows = (response.data || []).map((bom) => mapApiBomToOverPickRow(bom, props.workOrder!));
     bomRows.value = restoreSavedQty(rows);
     await resyncTableSelection();
   } catch (error) {
-    ElMessage.error((error as Error)?.message || '加载 BOM 失败');
+    ElMessage.error((error as Error)?.message || translateMessage('wms.auto.failedToLoadBom_1d26d3'));
   } finally {
     loading.value = false;
   }
@@ -234,7 +234,7 @@ const loadBom = async () => {
 const handleConfirm = () => {
   const lines = selectedCurrentRows.value;
   if (!lines.length) {
-    ElMessage.warning(translateMessage('feedback.selectMaterialExcessQuantityAndReason'));
+    ElMessage.warning(translateMessage('wms.workOrderOverPick.selectMaterialExcessQuantityAndReason'));
     return;
   }
   const validationError = validateOverPickLines(lines);

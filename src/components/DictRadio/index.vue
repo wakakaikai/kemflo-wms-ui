@@ -40,7 +40,7 @@ watch(
 // 计算属性：根据showAll属性调整选项列表
 const dictList = computed(() => {
   if (props.showAll === 'all') {
-    return [{ label: translateMessage('fields.all'), value: null }, ...props.radioData];
+    return [{ label: translateMessage('common.fields.all'), value: null }, ...props.radioData];
   }
   return props.radioData;
 });

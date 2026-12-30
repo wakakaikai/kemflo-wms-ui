@@ -5,18 +5,18 @@
         <div v-show="showSearch" class="mb-[10px]">
           <el-card shadow="hover">
             <el-form ref="queryFormRef" :model="queryParams" :rules="rules" :inline="true" label-width="auto">
-              <el-form-item label="报工时间" prop="reportTimeRange">
-                <el-date-picker v-model="queryParams.reportTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" :default-time="defaultReportTime" :shortcuts="shortcuts" clearable style="width: 360px" />
+              <el-form-item :label="$t('report.common.reportingTime')" prop="reportTimeRange">
+                <el-date-picker v-model="queryParams.reportTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('common.label.to')" :start-placeholder="$t('common.fields.startTime')" :end-placeholder="$t('common.fields.endTime')" :default-time="defaultReportTime" :shortcuts="shortcuts" clearable style="width: 360px" />
               </el-form-item>
-              <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-                <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable style="width: 200px" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+                <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable style="width: 200px" @keyup.enter="handleQuery" />
               </el-form-item>
-              <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-                <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable style="width: 200px" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+                <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable style="width: 200px" @keyup.enter="handleQuery" />
               </el-form-item>
               <el-form-item>
-                <el-button type="primary" icon="Search" :loading="reportLoading" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" :loading="reportLoading" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
               </el-form-item>
             </el-form>
           </el-card>
@@ -27,31 +27,31 @@
         <template #header>
           <el-row :gutter="10" class="mb8">
             <el-col :span="1.5">
-              <el-button v-hasPermi="['mes:shopOrderReport:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+              <el-button v-hasPermi="['mes:shopOrderReport:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
             </el-col>
             <right-toolbar v-model:showSearch="showSearch" @query-table="handleQuery" />
           </el-row>
         </template>
 
         <el-table v-loading="reportLoading" :data="reportList" border fit class="report-table">
-          <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" min-width="165" fixed="left">
+          <el-table-column :label="$t('common.fields.workOrderNumber')" prop="shopOrder" min-width="165" fixed="left">
             <template #default="scope">
               <span class="link-type" @click="openReportDetail(scope.row)">{{ scope.row.shopOrder }}</span>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('fields.workCenter')" prop="workCenter" min-width="100" />
-          <el-table-column :label="$t('fields.productionStartTime')" prop="startDateTime" min-width="170">
+          <el-table-column :label="$t('common.fields.workCenter')" prop="workCenter" min-width="100" />
+          <el-table-column :label="$t('common.fields.productionStartTime')" prop="startDateTime" min-width="170">
             <template #default="scope">{{ parseTime(scope.row.startDateTime) }}</template>
           </el-table-column>
-          <el-table-column :label="$t('fields.completionTime')" prop="endDateTime" min-width="170">
+          <el-table-column :label="$t('common.fields.completionTime')" prop="endDateTime" min-width="170">
             <template #default="scope">{{ parseTime(scope.row.endDateTime) }}</template>
           </el-table-column>
-          <el-table-column :label="$t('fields.goodQuantity')" prop="qtyReport" width="90" />
-          <el-table-column :label="$t('fields.elapsedTime')" prop="totalDuration" min-width="100" />
-          <el-table-column :label="$t('fields.breakDuration')" prop="restDuration" min-width="100" />
-          <el-table-column :label="$t('fields.operationDuration')" prop="loadDuration" min-width="100" />
-          <el-table-column :label="$t('fields.loadTime')" prop="effectiveDuration" min-width="100" />
-          <el-table-column :label="$t('fields.validityPeriod')" prop="effectiveDuration" min-width="100" />
+          <el-table-column :label="$t('common.fields.goodQuantity')" prop="qtyReport" width="90" />
+          <el-table-column :label="$t('common.fields.elapsedTime')" prop="totalDuration" min-width="100" />
+          <el-table-column :label="$t('common.fields.breakDuration')" prop="restDuration" min-width="100" />
+          <el-table-column :label="$t('common.fields.operationDuration')" prop="loadDuration" min-width="100" />
+          <el-table-column :label="$t('common.fields.loadTime')" prop="effectiveDuration" min-width="100" />
+          <el-table-column :label="$t('common.fields.validityPeriod')" prop="effectiveDuration" min-width="100" />
         </el-table>
         <pagination v-show="reportTotal > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="reportTotal" @pagination="getReportList" />
       </el-card>
@@ -79,7 +79,7 @@ const defaultReportTime: [Date, Date] = [new Date(2000, 1, 1, 0, 0, 0), new Date
 
 const shortcuts = [
   {
-    text: '今天',
+    text: translateMessage('report.auto.today_17e83c'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -89,7 +89,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('report.auto.yesterday_59c4fc'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -101,7 +101,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近两天',
+    text: translateMessage('report.auto.lastTwoDays_25e5ce'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -112,7 +112,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三天',
+    text: translateMessage('report.auto.lastThreeDays_a21e40'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -123,7 +123,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一周',
+    text: translateMessage('report.auto.nearlyAWeek_23d551'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -134,7 +134,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一月',
+    text: translateMessage('report.auto.nearlyAMonth_468bc9'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -149,7 +149,7 @@ const shortcuts = [
 const MAX_REPORT_RANGE_DAYS = 90;
 
 const rules = {
-  reportTimeRange: [{ required: true, message: validationMessage('validation.selectProductionReportingPeriod'), trigger: 'change' }]
+  reportTimeRange: [{ required: true, message: validationMessage('common.validation.selectProductionReportingPeriod'), trigger: 'change' }]
 };
 
 const queryParams = reactive({
@@ -197,12 +197,12 @@ const isReportTimeRangeWithinLimit = () => {
 
 const validateReportTimeRange = () => {
   if (!hasReportTimeRange()) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectAProductionReportingPeriod'));
+    proxy?.$modal.msgWarning(translateMessage('report.common.selectAProductionReportingPeriod'));
     queryFormRef.value?.validateField('reportTimeRange').catch(() => undefined);
     return false;
   }
   if (!isReportTimeRangeWithinLimit()) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.reportingPeriodCannotExceed90Days'));
+    proxy?.$modal.msgWarning(translateMessage('report.mesShopOrderReportData.reportingPeriodCannotExceed90Days'));
     return false;
   }
   return true;

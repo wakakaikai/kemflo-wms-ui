@@ -2,12 +2,12 @@
   <div class="p-2 shortage-task-page">
     <el-card shadow="never" class="analysis-card">
       <div class="analysis-toolbar">
-        <el-button type="primary" :loading="analyzing" @click="analyzeInventory">一键分析库存状态</el-button>
-        <span v-if="fulfillmentResult" class="analyzed-meta">已分析 {{ fulfillmentResult.summary.shortageLineCount }} {{ $t('pages.records') }}</span>
+        <el-button type="primary" :loading="analyzing" @click="analyzeInventory">{{ $t('wms.shortageTask.analyzeStockStatus') }}</el-button>
+        <span v-if="fulfillmentResult" class="analyzed-meta">{{ $t('wms.auto.analyzed_38d69c') }} {{ fulfillmentResult.summary.shortageLineCount }} {{ $t('common.label.records') }}</span>
         <div v-if="fulfillmentResult" class="status-tags">
-          <el-tag type="success" effect="plain">充足 {{ fulfillmentResult.summary.fullLineCount }}</el-tag>
-          <el-tag type="warning" effect="plain">部分缺料 {{ fulfillmentResult.summary.partialLineCount }}</el-tag>
-          <el-tag type="danger" effect="plain">{{ $t('pages.shortage') }} {{ fulfillmentResult.summary.noneLineCount }}</el-tag>
+          <el-tag type="success" effect="plain">{{ $t('wms.auto.sufficient_bb8cb0') }} {{ fulfillmentResult.summary.fullLineCount }}</el-tag>
+          <el-tag type="warning" effect="plain">{{ $t('wms.auto.partiallyMissingMaterials_870da0') }} {{ fulfillmentResult.summary.partialLineCount }}</el-tag>
+          <el-tag type="danger" effect="plain">{{ $t('wms.common.shortage') }} {{ fulfillmentResult.summary.noneLineCount }}</el-tag>
         </div>
       </div>
     </el-card>
@@ -16,18 +16,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.demandNumber')" prop="demandNo">
-              <el-input v-model="queryParams.demandNo" :placeholder="$t('fields.demandNumber')" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.demandNumber')" prop="demandNo">
+              <el-input v-model="queryParams.demandNo" :placeholder="$t('common.fields.demandNumber')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('fields.workOrderNumber')" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.fields.workOrderNumber')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-              <el-input v-model="queryParams.materialCode" :placeholder="$t('fields.materialCode')" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.fields.materialCode')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -37,33 +37,33 @@
     <el-card shadow="never" class="section-card">
       <template #header>
         <div class="list-toolbar">
-          <span class="section-title">缺料明细</span>
+          <span class="section-title">{{ $t('wms.auto.materialShortageDetails_ada3b3') }}</span>
           <div class="list-toolbar-right">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:shortageTask:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:shortageTask:export']">{{ $t('common.action.export') }}</el-button>
             <right-toolbar v-model:showSearch="showSearch" @queryTable="getShortageList" />
           </div>
         </div>
       </template>
 
       <el-table v-loading="loading" :data="lineList" border stripe>
-        <el-table-column :label="$t('pages.inventory')" width="52" align="center" fixed="left">
+        <el-table-column :label="$t('wms.common.inventory')" width="52" align="center" fixed="left">
           <template #default="{ row }">
             <el-tooltip :content="inventoryStatusTooltip(row)" :disabled="!inventoryStatusTooltip(row)" placement="top">
               <inventory-status :material="getInventoryMaterial(row)" />
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.demandNumber')" align="center" prop="demandNo" min-width="140" fixed="left" show-overflow-tooltip />
-        <el-table-column label="需求时间" align="center" prop="createTime" min-width="160" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.materialCode')" align="center" prop="materialCode" min-width="120" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.materialDescription')" align="left" prop="materialName" min-width="160" show-overflow-tooltip />
-        <el-table-column :label="$t('pages.stockId')" align="center" width="96">
+        <el-table-column :label="$t('common.fields.demandNumber')" align="center" prop="demandNo" min-width="140" fixed="left" show-overflow-tooltip />
+        <el-table-column :label="$t('wms.auto.demandTime_02985e')" align="center" prop="createTime" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.materialCode')" align="center" prop="materialCode" min-width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.materialDescription')" align="left" prop="materialName" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('wms.common.stockId')" align="center" width="96">
           <template #default="{ row }">
             <dict-tag :options="wms_inventory_special_flag" :value="resolveRowInventoryFlag(row)" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pages.shortageRequests')" align="right" width="96">
+        <el-table-column :label="$t('wms.shortageTask.shortageRequests')" align="right" width="96">
           <template #default="{ row }">
             <span class="shortage-qty">{{ formatQty(row.shortageQty) }}</span>
           </template>
@@ -71,26 +71,26 @@
         <!--        <el-table-column label="待发数量" align="right" width="96">
           <template #default="{ row }">{{ formatQty(row.pendingQty) }}</template>
         </el-table-column>-->
-        <el-table-column label="可用数量" align="right" width="96">
+        <el-table-column :label="$t('wms.common.availableQuantity')" align="right" width="96">
           <template #default="{ row }">{{ formatQty(resolveDisplayAvailableQty(row)) }}</template>
         </el-table-column>
-        <el-table-column v-if="fulfillmentResult" :label="$t('pageLabels.shortageQuantity')" align="right" width="96">
+        <el-table-column v-if="fulfillmentResult" :label="$t('wms.common.shortageQuantity')" align="right" width="96">
           <template #default="{ row }">
             <span :class="{ 'shortage-qty': Number(resolveDisplayRemainingQty(row) ?? 0) > 0 }">
               {{ formatQty(resolveDisplayRemainingQty(row)) }}
             </span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.unit')" align="center" prop="unit" width="64" />
-        <el-table-column :label="$t('fields.inventoryInformation')" width="160">
+        <el-table-column :label="$t('common.fields.unit')" align="center" prop="unit" width="64" />
+        <el-table-column :label="$t('common.fields.inventoryInformation')" width="160">
           <template #default="{ row }">
-            <el-button type="primary" link size="small" @click="openLocationRecommend(row)">{{ $t('pageLabels.systemRecommendation') }}</el-button>
-            <el-button type="primary" link size="small" @click="openLocationQuery(row)">{{ $t('pageLabels.checkInventory') }}</el-button>
+            <el-button type="primary" link size="small" @click="openLocationRecommend(row)">{{ $t('wms.common.systemRecommendation') }}</el-button>
+            <el-button type="primary" link size="small" @click="openLocationQuery(row)">{{ $t('wms.common.checkInventory') }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" width="120" fixed="right">
+        <el-table-column :label="$t('common.label.operations')" align="center" width="120" fixed="right">
           <template #default="{ row }">
-            <el-button v-if="row.demandId" link type="primary" :loading="generatingLineId === row.id" :disabled="!canGenerateShortagePrep(fulfillmentResult?.lineMap, row)" @click="handleGeneratePrep(row)" v-hasPermi="['wms:allocationPlan:add']">{{ $t('pages.generateMaterialRequests') }}</el-button>
+            <el-button v-if="row.demandId" link type="primary" :loading="generatingLineId === row.id" :disabled="!canGenerateShortagePrep(fulfillmentResult?.lineMap, row)" @click="handleGeneratePrep(row)" v-hasPermi="['wms:allocationPlan:add']">{{ $t('wms.common.generateMaterialRequests') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -219,7 +219,7 @@ async function openLocationRecommend(row: ShortageTaskLineVO) {
   const fulfillment = getLineFulfillment(row);
   const recommendQty = Number(row.shortageQty ?? 0);
   if (recommendQty <= 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.shortageQuantityMustBePositive'));
+    proxy?.$modal.msgWarning(translateMessage('wms.shortageTask.shortageQuantityMustBePositive'));
     return;
   }
   activeShortageLine.value = row;
@@ -227,7 +227,7 @@ async function openLocationRecommend(row: ShortageTaskLineVO) {
   inventoryWorkOrderNo.value = String(row.workOrderNo || '');
   await ensureMaterialLocations(String(row.materialCode || ''));
   if (fulfillment && Number(inventoryBomMaterial.value?.effectiveAvailableQty ?? inventoryBomMaterial.value?.availableQty ?? 0) <= 0) {
-    ElMessage.info(translateMessage('feedback.noStockAvailable'));
+    ElMessage.info(translateMessage('wms.shortageTask.noStockAvailable'));
   }
   inventoryDialogMode.value = 'recommend';
   inventoryDialogVisible.value = true;
@@ -267,7 +267,7 @@ function onLocationConfirm(payload: {
     }
   };
   inventoryBomMaterial.value = buildShortageLineBomMaterial(row, updated);
-  ElMessage.success(payload.overrideReason ? '库位选择已保存（已记录数量调整原因）' : payload.locations.length ? '库位选择已保存，可用数量已更新' : '已更新可用数量');
+  ElMessage.success(payload.overrideReason ? translateMessage('wms.auto.storageLocationSelectionHas_db8bf5') : payload.locations.length ? translateMessage('wms.auto.storageLocationSelectionHas_133205') : translateMessage('wms.auto.availableQuantityUpdated_37d5ca'));
 }
 
 const getShortageList = async () => {
@@ -285,7 +285,7 @@ const getShortageList = async () => {
 
 const analyzeInventory = async () => {
   if (!lineList.value.length) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.noShortageDetailsOnThisPage'));
+    proxy?.$modal.msgWarning(translateMessage('wms.shortageTask.noShortageDetailsOnThisPage'));
     return;
   }
   analyzing.value = true;
@@ -344,7 +344,7 @@ const submitGeneratePrep = async (row: ShortageTaskLineVO, prepItems: PrepDemand
 const handleGeneratePrep = async (row: ShortageTaskLineVO) => {
   const fulfillment = getLineFulfillment(row);
   if (!fulfillment || fulfillment.poolAllocatedQty <= 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.analyzeStockFirstAndEnsureThisLineHas'));
+    proxy?.$modal.msgWarning(translateMessage('wms.shortageTask.analyzeStockFirstAndEnsureThisLineHas'));
     return;
   }
   const prepItems = buildShortageGeneratePrepItems(
@@ -353,7 +353,7 @@ const handleGeneratePrep = async (row: ShortageTaskLineVO) => {
     resolveShortageDemandMetaForLine(fulfillmentResult.value, row)
   );
   if (!prepItems.length) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.noLocationPreparationLinesToGenerate'));
+    proxy?.$modal.msgWarning(translateMessage('wms.shortageTask.noLocationPreparationLinesToGenerate'));
     return;
   }
   const allocatedQty = resolveShortageLineAllocatedQty(fulfillment);
@@ -376,7 +376,7 @@ const onTargetLocationConfirm = async (selection: TargetDemandLocationSelection)
   if (!row) return;
   const prepItems = applyTargetDemandLocationToShortagePrepItems(pendingPrepItems.value, selection);
   if (findShortagePrepItemsMissingTargetLocation(prepItems).length > 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectTargetDemandLocation'));
+    proxy?.$modal.msgWarning(translateMessage('wms.shortageTask.selectTargetDemandLocation'));
     return;
   }
   showTargetLocationDialog.value = false;

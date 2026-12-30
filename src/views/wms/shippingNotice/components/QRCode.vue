@@ -1,6 +1,6 @@
 <template>
   <canvas v-show="props.type != 'DataURL'" ref="canvas"></canvas>
-  <img :src="qrCodeDataURL" alt="二维码" />
+  <img :src="qrCodeDataURL" :alt="$t('wms.printDesigner.barcodeTypes.qrcode2d')" />
 </template>
 
 <script setup name="QRCode" lang="ts">

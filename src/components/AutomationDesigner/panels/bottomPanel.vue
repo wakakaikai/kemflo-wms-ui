@@ -13,19 +13,20 @@
     <div class="panel-content">
       <!-- 日志输出 -->
       <div v-show="activeTab === 'log'" class="log-viewer" ref="logViewerRef">
-        <div v-if="logs.length === 0" class="log-empty">暂无日志</div>
+        <div v-if="logs.length === 0" class="log-empty">{{ $t('automation.auto.noLogsYet_44060e') }}</div>
         <div v-for="(log, idx) in logs" :key="idx" :class="['log-line', 'log-' + log.level]">
           <span class="log-time">{{ log.time }}</span>
           <span class="log-msg">{{ log.message }}</span>
         </div>
       </div>
-      <div v-show="activeTab === 'input'" class="empty-tab">请选择节点查看输入</div>
-      <div v-show="activeTab === 'output'" class="empty-tab">请选择节点查看输出</div>
+      <div v-show="activeTab === 'input'" class="empty-tab">{{ $t('automation.auto.pleaseSelectTheNode_066fd2') }}</div>
+      <div v-show="activeTab === 'output'" class="empty-tab">{{ $t('automation.auto.pleaseSelectANode_4c9123') }}</div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, nextTick, watch } from 'vue';
 
 const props = defineProps<{
@@ -35,9 +36,9 @@ const props = defineProps<{
 const activeTab = ref('log');
 const logViewerRef = ref<HTMLDivElement>();
 const tabs = [
-  { key: 'log', label: '日志' },
-  { key: 'input', label: '输入' },
-  { key: 'output', label: '输出' },
+  { key: 'log', label: translateMessage('common.entity.log') },
+  { key: 'input', label: translateMessage('automation.auto.input_e88504') },
+  { key: 'output', label: translateMessage('automation.auto.output_ded698') },
 ];
 
 watch(() => props.logs.length, async () => {

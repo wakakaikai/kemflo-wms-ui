@@ -1,30 +1,30 @@
 <template>
-  <el-dialog :model-value="modelValue" :title="$t('clockIn.centerTitle')" width="1080px" class="workpanel-action-dialog work-center-employee-dialog" append-to-body destroy-on-close :close-on-click-modal="false" @update:model-value="emit('update:modelValue', $event)" @opened="handleOpened">
+  <el-dialog :model-value="modelValue" :title="$t('mes.lineLeader.clockIn.centerTitle')" width="1080px" class="workpanel-action-dialog work-center-employee-dialog" append-to-body destroy-on-close :close-on-click-modal="false" @update:model-value="emit('update:modelValue', $event)" @opened="handleOpened">
     <div v-loading="pageLoading" class="work-center-employee-content">
       <div class="work-center-employee-toolbar">
-        <span>{{ $t('fields.workCenter') }}</span>
+        <span>{{ $t('common.fields.workCenter') }}</span>
         <strong>{{ workCenterLabel }}</strong>
-        <span class="time-label">{{ $t('fields.clockInTime') }}</span>
+        <span class="time-label">{{ $t('common.fields.clockInTime') }}</span>
         <el-date-picker v-model="actionDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" :shortcuts="workPanelDateTimeShortcuts" class="action-time-picker" />
-        <el-button link type="primary" @click="actionDateTime = now()">{{ $t('clockIn.now') }}</el-button>
-        <span class="time-label">{{ $t('fields.clockOutTime') }}</span>
+        <el-button link type="primary" @click="actionDateTime = now()">{{ $t('mes.lineLeader.clockIn.now') }}</el-button>
+        <span class="time-label">{{ $t('common.fields.clockOutTime') }}</span>
         <el-date-picker v-model="offlineDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" :shortcuts="workPanelDateTimeShortcuts" class="action-time-picker" />
-        <el-button link type="primary" @click="offlineDateTime = now()">{{ $t('clockIn.now') }}</el-button>
+        <el-button link type="primary" @click="offlineDateTime = now()">{{ $t('mes.lineLeader.clockIn.now') }}</el-button>
       </div>
 
       <div class="work-center-employee-body">
         <section class="online-panel">
           <div class="panel-title">
             <span>
-              {{ $t('clockIn.online') }}<em v-if="onlineEmployeeList.length"> ({{ onlineEmployeeList.length }})</em>
+              {{ $t('mes.lineLeader.clockIn.online') }}<em v-if="onlineEmployeeList.length"> ({{ onlineEmployeeList.length }})</em>
             </span>
-            <el-button v-if="onlineEmployeeList.length > 1" link type="primary" @click="toggleSelectAllOnline">{{ allOnlineSelected ? $t('clockIn.deselectAllOnline') : $t('clockIn.selectAllOnline') }}</el-button>
+            <el-button v-if="onlineEmployeeList.length > 1" link type="primary" @click="toggleSelectAllOnline">{{ allOnlineSelected ? $t('mes.lineLeader.clockIn.deselectAllOnline') : $t('mes.lineLeader.clockIn.selectAllOnline') }}</el-button>
           </div>
-          <el-input ref="cardInputRef" v-model="employeeCardInput" :placeholder="$t('clockIn.cardHint')" clearable @keyup.enter="handleSwipeOnline">
-            <template #prepend>{{ $t('fields.employeeNumberAlt') }}</template>
+          <el-input ref="cardInputRef" v-model="employeeCardInput" :placeholder="$t('mes.lineLeader.clockIn.cardHint')" clearable @keyup.enter="handleSwipeOnline">
+            <template #prepend>{{ $t('common.fields.employeeNumberAlt') }}</template>
           </el-input>
           <div class="online-employee-list">
-            <el-empty v-if="!onlineEmployeeList.length" :description="$t('clockIn.empty')" :image-size="48" />
+            <el-empty v-if="!onlineEmployeeList.length" :description="$t('mes.lineLeader.clockIn.empty')" :image-size="48" />
             <div v-for="item in onlineEmployeeList" :key="item.id" role="button" tabindex="0" class="online-employee-card" :class="{ 'is-selected': isOnlineSelected(item) }" @click="toggleOnlineSelection(item)" @keydown.enter.prevent="toggleOnlineSelection(item)">
               <el-icon>
                 <UserFilled />
@@ -36,77 +36,98 @@
                 <small v-if="item.shopOrder">{{ item.shopOrder }}</small>
               </div>
               <span v-if="isOnlineSelected(item)" class="online-selected-mark">✓</span>
-              <button type="button" class="online-card-action" :title="$t('clockIn.choose')" @click.stop="openCommandDialog(item)">⋯</button>
+              <button type="button" class="online-card-action" :title="$t('mes.lineLeader.clockIn.choose')" @click.stop="openCommandDialog(item)">⋯</button>
             </div>
           </div>
         </section>
 
         <section class="favorite-panel">
           <div class="panel-title">
-            <span>{{ $t('clockIn.favorites') }}</span>
-            <el-button link type="primary" icon="Plus" @click="addFavoriteFromInput">{{ $t('clockIn.addFavorite') }}</el-button>
+            <span>{{ $t('mes.lineLeader.clockIn.favorites') }}</span>
+            <el-button link type="primary" icon="Plus" @click="addFavoriteFromInput">{{ $t('mes.lineLeader.clockIn.addFavorite') }}</el-button>
           </div>
           <el-table :data="employeeFavoriteList" height="360">
             <el-table-column width="48">
+              <template #header>
+                <el-checkbox
+                  :aria-label="$t('mes.lineLeader.clockIn.selectAllOnline')"
+                  :model-value="selectableFavoriteIds.length > 0 && selectedFavoriteCount === selectableFavoriteIds.length"
+                  :indeterminate="selectedFavoriteCount > 0 && selectedFavoriteCount < selectableFavoriteIds.length"
+                  :disabled="!selectableFavoriteIds.length"
+                  @change="toggleAllFavorites"
+                />
+              </template>
               <template #default="{ row }">
                 <el-checkbox :model-value="isEmployeeOnline(row.employeeId) || isFavoriteSelected(row)" :disabled="isEmployeeOnline(row.employeeId)" @change="(checked) => handleFavoriteCheckboxChange(row, checked)" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('fields.employeeNumberAlt')" prop="employeeId" min-width="110" />
-            <el-table-column :label="$t('fields.fullName')" prop="employeeName" min-width="90" />
+            <el-table-column :label="$t('common.fields.employeeNumberAlt')" prop="employeeId" min-width="110" />
+            <el-table-column :label="$t('common.fields.fullName')" prop="employeeName" min-width="90" />
           </el-table>
         </section>
       </div>
     </div>
 
     <template #footer>
-      <el-button @click="emit('update:modelValue', false)">{{ $t('common.close') }}</el-button>
+      <el-button class="history-entry" type="primary" plain icon="Clock" :disabled="submitLoading || pageLoading" @click="historyVisible = true">
+        {{ $t('mes.lineLeader.clockIn.history') }}
+      </el-button>
+      <el-button @click="emit('update:modelValue', false)">{{ $t('common.action.close') }}</el-button>
       <el-button type="warning" :disabled="!selectedOnlineBindingIds.length" :loading="submitLoading" @click="handleBatchCancelOnline">
-        {{ $t('clockIn.batchCancel') }}<span v-if="selectedOnlineBindingIds.length"> ({{ selectedOnlineBindingIds.length }})</span>
+        {{ $t('mes.lineLeader.clockIn.batchCancel') }}<span v-if="selectedOnlineBindingIds.length"> ({{ selectedOnlineBindingIds.length }})</span>
       </el-button>
       <el-button type="danger" :disabled="!selectedOnlineBindingIds.length" :loading="submitLoading" @click="handleBatchOffline">
-        {{ $t('clockIn.batchOut') }}<span v-if="selectedOnlineBindingIds.length"> ({{ selectedOnlineBindingIds.length }})</span>
+        {{ $t('mes.lineLeader.clockIn.batchOut') }}<span v-if="selectedOnlineBindingIds.length"> ({{ selectedOnlineBindingIds.length }})</span>
       </el-button>
-      <el-button type="primary" :loading="submitLoading" @click="handleOnlineSelected">{{ $t('clockIn.batchIn') }}</el-button>
+      <el-button type="primary" :loading="submitLoading" @click="handleOnlineSelected">{{ $t('mes.lineLeader.clockIn.batchIn') }}</el-button>
     </template>
   </el-dialog>
+
+  <EmployeeHistoryDialog
+    v-if="historyVisible && modelValue"
+    :work-center="resolvedCenter || workCenter"
+    :resrce="resrce"
+    :today="now().slice(0, 10)"
+    @close="historyVisible = false"
+    @changed="refreshAfterHistory"
+  />
 
   <el-dialog v-model="commandDialog.visible" :title="commandDialogTitle" width="460px" append-to-body :close-on-click-modal="false">
     <div v-loading="pageLoading">
       <el-radio-group v-model="commandDialog.action" class="command-radio-group">
-        <el-radio value="offline">{{ $t('clockIn.out') }}</el-radio>
-        <el-radio value="cancel">{{ $t('clockIn.cancel') }}</el-radio>
+        <el-radio value="offline">{{ $t('mes.lineLeader.clockIn.out') }}</el-radio>
+        <el-radio value="cancel">{{ $t('mes.lineLeader.clockIn.cancel') }}</el-radio>
       </el-radio-group>
       <div v-if="commandDialog.action === 'offline'" class="command-time-row">
-        <span>{{ $t('fields.clockOutTime') }}</span>
+        <span>{{ $t('common.fields.clockOutTime') }}</span>
         <el-date-picker v-model="commandDialog.dateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" :shortcuts="workPanelDateTimeShortcuts" />
       </div>
     </div>
     <template #footer>
-      <el-button @click="commandDialog.visible = false">{{ $t('common.cancel') }}</el-button>
-      <el-button type="primary" :loading="submitLoading" @click="confirmEmployeeCommand">{{ $t('fields.confirm') }}</el-button>
+      <el-button @click="commandDialog.visible = false">{{ $t('common.action.cancel') }}</el-button>
+      <el-button type="primary" :loading="submitLoading" @click="confirmEmployeeCommand">{{ $t('common.fields.confirm') }}</el-button>
     </template>
   </el-dialog>
 
-  <el-dialog v-model="conflictDialog.visible" :before-close="closeConflictDialog" :title="$t('clockIn.conflict')" width="900px" append-to-body :close-on-click-modal="false">
+  <el-dialog v-model="conflictDialog.visible" :before-close="closeConflictDialog" :title="$t('mes.lineLeader.clockIn.conflict')" width="900px" append-to-body :close-on-click-modal="false">
     <div v-loading="pageLoading">
-      <el-alert type="warning" :closable="false" show-icon class="mb-[12px]" :title="conflictDialog.status?.message || $t('clockIn.conflictHint')" />
+      <el-alert type="warning" :closable="false" show-icon class="mb-[12px]" :title="conflictDialog.status?.message || $t('mes.lineLeader.clockIn.conflictHint')" />
       <el-table ref="conflictTableRef" :data="conflictDialog.status?.onlineBindingList || []" @selection-change="handleConflictSelectionChange">
         <el-table-column type="selection" width="48" />
-        <el-table-column :label="$t('clockIn.details')" min-width="300">
+        <el-table-column :label="$t('mes.lineLeader.clockIn.details')" min-width="300">
           <template #default="{ row }">
             {{ formatOnlineBindingDesc(row) }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="100" />
-        <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" width="130" />
-        <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" width="170" />
+        <el-table-column :label="$t('common.fields.workCenter')" prop="workCenter" width="100" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" prop="shopOrder" width="130" />
+        <el-table-column :label="$t('common.fields.clockInTime')" prop="onLineTime" width="170" />
       </el-table>
     </div>
     <template #footer>
-      <el-button @click="closeConflictDialog">{{ $t('common.cancel') }}</el-button>
-      <el-button type="warning" :loading="submitLoading" @click="confirmConflictOnline('cancel')">{{ $t('clockIn.cancelAndTransfer') }}</el-button>
-      <el-button type="primary" :loading="submitLoading" @click="confirmConflictOnline('offline')">{{ $t('clockIn.transfer') }}</el-button>
+      <el-button @click="closeConflictDialog">{{ $t('common.action.cancel') }}</el-button>
+      <el-button type="warning" :loading="submitLoading" @click="confirmConflictOnline('cancel')">{{ $t('mes.lineLeader.clockIn.cancelAndTransfer') }}</el-button>
+      <el-button type="primary" :loading="submitLoading" @click="confirmConflictOnline('offline')">{{ $t('mes.lineLeader.clockIn.transfer') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -114,8 +135,10 @@
 <script setup lang="ts">
 import { translateMessage } from '@/utils/i18n';
 import { UserFilled } from '@element-plus/icons-vue';
+import EmployeeHistoryDialog from './EmployeeHistoryDialog.vue';
 import { ElMessage } from 'element-plus';
-import { checkEmployeeOnlineStatus, employeeBatchCancelOnline, employeeBatchOffline, employeeBatchOnline, employeeCancelOnline, employeeOffline, employeeOnline, getWorkPanelData, listEmployeeFavorite, saveEmployeeFavorite } from '@/api/mes/workpanel';
+import { checkEmployeeOnlineStatus, employeeBatchCancelOnline, employeeBatchOffline, employeeBatchOnline, employeeCancelOnline, employeeOffline, employeeOnline, listEmployeeFavorite, listWorkPanelOnlineBindings, saveEmployeeFavorite } from '@/api/mes/workpanel';
+import { resolveWorkCenter } from '@/api/mes/workCenter';
 import type { WorkCenterEmployeeBindingVO, WorkPanelEmployeeBatchCancelOnlineForm, WorkPanelEmployeeBatchOfflineForm, WorkPanelEmployeeBatchOnlineForm, WorkPanelEmployeeFavoriteVO, WorkPanelEmployeeForm, WorkPanelEmployeeOnlineStatusVO } from '@/api/mes/workpanel/types';
 import { workPanelDateTimeShortcuts } from '@/views/mes/workpanel/utils/workPanelDateTimeShortcuts';
 
@@ -139,6 +162,11 @@ const emit = defineEmits<{
 const cardInputRef = ref();
 const conflictTableRef = ref();
 const submitLoading = ref(false);
+const historyVisible = ref(false);
+const refreshAfterHistory = async () => {
+  emit('changed');
+  await loadDialogData();
+};
 const loadingCount = ref(0);
 const pageLoading = computed(() => loadingCount.value > 0);
 const withPageLoading = async <T,>(request: () => Promise<T>): Promise<T> => {
@@ -184,8 +212,8 @@ const resolvedCenter = ref('');
 const workCenterLabel = computed(() => resolvedCenter.value || (props.resrce ? '-' : props.workCenter || '-'));
 const commandDialogTitle = computed(() => {
   const binding = commandDialog.binding;
-  if (!binding) return translateMessage('clockIn.choose');
-  return translateMessage('clockIn.command', { id: binding.employeeId, name: binding.employeeName || '-', time: binding.onLineTime || '-' });
+  if (!binding) return translateMessage('mes.lineLeader.clockIn.choose');
+  return translateMessage('mes.lineLeader.clockIn.command', { id: binding.employeeId, name: binding.employeeName || '-', time: binding.onLineTime || '-' });
 });
 const allOnlineSelected = computed(() => onlineEmployeeList.value.length > 0 && selectedOnlineBindingIds.value.length === onlineEmployeeList.value.length);
 
@@ -205,11 +233,11 @@ const formatOnlineTime = (value?: string) => {
 const formatOnlineBindingDesc = (binding: WorkCenterEmployeeBindingVO) => {
   const employeeId = binding.employeeId || '';
   const params = { id: employeeId, time: binding.onLineTime || '-', center: binding.workCenter || '-' };
-  return binding.shopOrder ? translateMessage('clockIn.onOrder', { ...params, order: binding.shopOrder }) : translateMessage('clockIn.onCenter', params);
+  return binding.shopOrder ? translateMessage('mes.lineLeader.clockIn.onOrder', { ...params, order: binding.shopOrder }) : translateMessage('mes.lineLeader.clockIn.onCenter', params);
 };
 
 const buildPayload = (employeeId: string, employeeName?: string, extra?: Partial<WorkPanelEmployeeForm>): WorkPanelEmployeeForm => ({
-  workCenter: props.workCenter,
+  workCenter: resolvedCenter.value || props.workCenter,
   resrce: props.resrce,
   employeeId: normalizeEmployeeId(employeeId),
   employeeName: employeeName || '',
@@ -227,6 +255,16 @@ const isEmployeeOnline = (employeeId: string) => onlineEmployeeList.value.some((
 const isOnlineSelected = (item: WorkCenterEmployeeBindingVO) => selectedOnlineBindingIds.value.includes(item.id);
 const isFavoriteSelected = (row: EmployeeFavorite) => selectedFavoriteIds.value.includes(normalizeEmployeeId(row.employeeId));
 
+const selectableFavoriteIds = computed(() => {
+  const ids = employeeFavoriteList.value.map((row) => normalizeEmployeeId(row.employeeId));
+  return [...new Set(ids.filter((id) => id && !isEmployeeOnline(id)))];
+});
+const selectedFavoriteCount = computed(() => selectableFavoriteIds.value.filter((id) => selectedFavoriteIds.value.includes(id)).length);
+
+const toggleAllFavorites = (checked: unknown) => {
+  selectedFavoriteIds.value = checked ? [...selectableFavoriteIds.value] : [];
+};
+
 const syncSelection = () => {
   const onlineIds = new Set(onlineEmployeeList.value.map((item) => item.id));
   selectedOnlineBindingIds.value = selectedOnlineBindingIds.value.filter((id) => onlineIds.has(id));
@@ -235,17 +273,17 @@ const syncSelection = () => {
 };
 
 const loadDialogData = async () => {
-  const [panelRes, favoriteRes] = await withPageLoading(() =>
+  const { workCenter, resrce } = props;
+  const [center, onlineRes, favoriteRes] = await withPageLoading(() =>
     Promise.all([
-      getWorkPanelData({
-        workCenter: props.workCenter,
-        resrce: props.resrce
-      }),
+      resolvedCenter.value || (resrce ? resolveWorkCenter({ workCenter, resrce }).then(({ data }) => data) : workCenter),
+      listWorkPanelOnlineBindings({ workCenter, resrce }),
       listEmployeeFavorite(1)
     ])
   );
-  resolvedCenter.value = panelRes.data?.workCenter || '';
-  onlineEmployeeList.value = panelRes.data?.onlineEmployeeList || [];
+  if (resrce !== props.resrce || (!resrce && workCenter !== props.workCenter)) return;
+  resolvedCenter.value = center || '';
+  onlineEmployeeList.value = onlineRes.data || [];
   employeeFavoriteList.value = (favoriteRes.data || []).map(mapEmployeeFavorite);
   syncSelection();
 };
@@ -304,7 +342,7 @@ const addFavorite = async (employee: EmployeeFavorite) => {
   const employeeId = normalizeEmployeeId(employee.employeeId);
   if (!employeeId) return;
   if (isEmployeeFavorited(employeeId)) {
-    ElMessage.warning(translateMessage('clockIn.favorited', { id: employeeId }));
+    ElMessage.warning(translateMessage('mes.lineLeader.clockIn.favorited', { id: employeeId }));
     return;
   }
   await withPageLoading(() =>
@@ -320,16 +358,16 @@ const addFavorite = async (employee: EmployeeFavorite) => {
 const addFavoriteFromInput = async () => {
   const employeeId = normalizeEmployeeId(employeeCardInput.value);
   if (!employeeId) {
-    ElMessage.warning(translateMessage('feedback.enterEmployeeNumberFirst'));
+    ElMessage.warning(translateMessage('mes.lineLeader.enterEmployeeNumberFirst'));
     return;
   }
   if (isEmployeeFavorited(employeeId)) {
-    ElMessage.warning(translateMessage('clockIn.favorited', { id: employeeId }));
+    ElMessage.warning(translateMessage('mes.lineLeader.clockIn.favorited', { id: employeeId }));
     return;
   }
   try {
     await addFavorite({ employeeId, employeeName: '' });
-    ElMessage.success(translateMessage('feedback.addedToFavorites'));
+    ElMessage.success(translateMessage('mes.lineLeader.addedToFavorites'));
   } catch {
     /* 请求层已提示 */
   }
@@ -377,7 +415,7 @@ const finishOnlineQueue = async () => {
   pendingOnlineQueue.value = [];
   pendingConflicts.value = [];
   if (successCount > 0) {
-    await finishAction(translateMessage('clockIn.batchSuccess', { count: successCount }));
+    await finishAction(translateMessage('mes.lineLeader.clockIn.batchSuccess', { count: successCount }));
     return;
   }
   await loadDialogData();
@@ -406,7 +444,7 @@ const processOnlineQueue = async () => {
     payload.employeeName = status.employeeName || payload.employeeName;
 
     if (status.onlineStatus === 1 || status.onlineStatus === 2) {
-      ElMessage.warning(status.message || translateMessage('clockIn.already', { id: payload.employeeId }));
+      ElMessage.warning(status.message || translateMessage('mes.lineLeader.clockIn.already', { id: payload.employeeId }));
       pendingOnlineQueue.value.shift();
       continue;
     }
@@ -424,7 +462,7 @@ const processOnlineQueue = async () => {
 const startOnlineQueue = async (payloads: WorkPanelEmployeeForm[]) => {
   if (submitLoading.value || conflictDialog.visible) return;
   if (!payloads.length) {
-    ElMessage.warning(translateMessage('feedback.selectEmployeesToClockIn'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectEmployeesToClockIn'));
     return;
   }
   pendingOnlineQueue.value = payloads;
@@ -444,11 +482,11 @@ const startOnlineQueue = async (payloads: WorkPanelEmployeeForm[]) => {
 const startBatchOnline = async (payloads: WorkPanelEmployeeForm[]) => {
   if (submitLoading.value || conflictDialog.visible) return;
   if (!payloads.length) {
-    ElMessage.warning(translateMessage('feedback.selectEmployeesToClockIn'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectEmployeesToClockIn'));
     return;
   }
   const payload: WorkPanelEmployeeBatchOnlineForm = {
-    workCenter: props.workCenter,
+    workCenter: resolvedCenter.value || props.workCenter,
     resrce: props.resrce,
     employeeIdList: payloads.map((item) => item.employeeId),
     dateTime: actionDateTime.value || now()
@@ -527,7 +565,7 @@ const closeConflictDialog = async () => {
 const confirmConflictOnline = async (mode: 'offline' | 'cancel' = 'offline') => {
   if (submitLoading.value || !conflictDialog.payload) return;
   if (!selectedConflictBindingIds.value.length) {
-    ElMessage.warning(translateMessage(mode === 'cancel' ? 'clockIn.selectRecordsToCancel' : 'feedback.selectRecordsToClockOut'));
+    ElMessage.warning(translateMessage(mode === 'cancel' ? 'mes.lineLeader.clockIn.selectRecordsToCancel' : 'mes.lineLeader.selectRecordsToClockOut'));
     return;
   }
   submitLoading.value = true;
@@ -571,22 +609,22 @@ const confirmEmployeeCommand = async () => {
     });
     if (commandDialog.action === 'cancel') {
       await withPageLoading(() => employeeCancelOnline(payload));
-      await finishAction(translateMessage('clockIn.cancelled', { id: binding.employeeId }));
+      await finishAction(translateMessage('mes.lineLeader.clockIn.cancelled', { id: binding.employeeId }));
       return;
     }
     await withPageLoading(() => employeeOffline(payload));
-    await finishAction(translateMessage('clockIn.outSuccess', { id: binding.employeeId }));
+    await finishAction(translateMessage('mes.lineLeader.clockIn.outSuccess', { id: binding.employeeId }));
   } finally {
     submitLoading.value = false;
   }
 };
 
 const getSelectedOnlineIds = () => {
-  // 保留 /mes/workpanel/data 返回的 onlineEmployeeList[].id 原值。
+  // 保留 /mes/workCenterEmployeeBinding/online-list 返回的列表项 id 原值。
   // 绑定 ID 为雪花 ID，转换成 JS Number 会丢失精度，导致 bindingIdList 变成错误的 ID。
   const ids = [...selectedOnlineBindingIds.value];
   if (!ids.length) {
-    ElMessage.warning(translateMessage('clockIn.selectOnlineToBatchOut'));
+    ElMessage.warning(translateMessage('mes.lineLeader.clockIn.selectOnlineToBatchOut'));
     return [];
   }
   return ids;
@@ -597,7 +635,7 @@ const handleBatchCancelOnline = async () => {
   const ids = getSelectedOnlineIds();
   if (!ids.length) return;
   const payload: WorkPanelEmployeeBatchCancelOnlineForm = {
-    workCenter: props.workCenter,
+    workCenter: resolvedCenter.value || props.workCenter,
     resrce: props.resrce,
     bindingIdList: ids
   };
@@ -605,7 +643,7 @@ const handleBatchCancelOnline = async () => {
   try {
     await withPageLoading(() => employeeBatchCancelOnline(payload));
     selectedOnlineBindingIds.value = [];
-    await finishAction(translateMessage('clockIn.batchCancelSuccess', { count: ids.length }));
+    await finishAction(translateMessage('mes.lineLeader.clockIn.batchCancelSuccess', { count: ids.length }));
   } finally {
     submitLoading.value = false;
   }
@@ -616,7 +654,7 @@ const handleBatchOffline = async () => {
   const ids = getSelectedOnlineIds();
   if (!ids.length) return;
   const payload: WorkPanelEmployeeBatchOfflineForm = {
-    workCenter: props.workCenter,
+    workCenter: resolvedCenter.value || props.workCenter,
     resrce: props.resrce,
     bindingIdList: ids,
     dateTime: offlineDateTime.value || now()
@@ -625,7 +663,7 @@ const handleBatchOffline = async () => {
   try {
     await withPageLoading(() => employeeBatchOffline(payload));
     selectedOnlineBindingIds.value = [];
-    await finishAction(translateMessage('clockIn.batchOutSuccess', { count: ids.length }));
+    await finishAction(translateMessage('mes.lineLeader.clockIn.batchOutSuccess', { count: ids.length }));
   } finally {
     submitLoading.value = false;
   }
@@ -635,6 +673,7 @@ watch(
   () => props.modelValue,
   (visible) => {
     if (!visible) {
+      historyVisible.value = false;
       commandDialog.visible = false;
       conflictDialog.visible = false;
       pendingOnlineQueue.value = [];
@@ -645,6 +684,11 @@ watch(
 </script>
 
 <style scoped>
+.history-entry {
+  float: left;
+  margin-right: auto;
+}
+
 .work-center-employee-toolbar {
   display: flex;
   flex-wrap: wrap;

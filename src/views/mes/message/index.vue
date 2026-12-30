@@ -4,36 +4,36 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workstationField')" prop="workStation">
-              <el-input v-model="queryParams.workStation" :placeholder="$t('common.enter', { field: $t('fields.workstationField') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workstationField')" prop="workStation">
+              <el-input v-model="queryParams.workStation" :placeholder="$t('common.message.enter', { field: $t('common.fields.workstationField') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.messageTitle')" prop="title">
-              <el-input v-model="queryParams.title" :placeholder="$t('common.enter', { field: $t('fields.messageTitle') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.messageTitle')" prop="title">
+              <el-input v-model="queryParams.title" :placeholder="$t('common.message.enter', { field: $t('common.fields.messageTitle') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.confirmationStatus')" prop="status">
-              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('pageLabels.confirmationStatus') })" clearable filterable>
-                <el-option label="已发送" value="1" />
-                <el-option label="已确认" value="2" />
+            <el-form-item :label="$t('mes.common.confirmationStatus')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.message.choose', { field: $t('mes.common.confirmationStatus') })" clearable filterable>
+                <el-option :label="$t('mes.common.sent')" value="1" />
+                <el-option :label="$t('home.confirmedTag')" value="2" />
               </el-select>
             </el-form-item>
-            <el-form-item label="发送时间" prop="sendTimeRange">
+            <el-form-item :label="$t('mes.auto.sendTime_98c64d')" prop="sendTimeRange">
               <el-date-picker
                 v-model="queryParams.sendTimeRange"
                 type="datetimerange"
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 range-separator="-"
-                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
-                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
+                :start-placeholder="$t('common.message.choose', { field: $t('common.label.startDate') })"
+                :end-placeholder="$t('common.message.choose', { field: $t('common.label.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -44,16 +44,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:message:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:message:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:message:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:message:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:message:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:message:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:message:export']"> {{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:message:export']"> {{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -61,38 +61,38 @@
 
       <el-table v-loading="loading" :data="messageList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column prop="workStation" align="left" :label="$t('fields.workstation')">
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column prop="workStation" align="left" :label="$t('common.fields.workstation')">
           <template #default="{ row }">
             <span v-if="row.workStation || row.workStationDesc"> {{ row.workStation }}（{{ row.workStationDesc }}） </span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.messageTitle')" align="center" prop="title" />
-        <el-table-column :label="$t('fields.messageContent')" align="center" prop="content" />
-        <el-table-column prop="priority" :label="$t('fields.priority')" sortable :sort-method="prioritySort">
+        <el-table-column :label="$t('common.fields.messageTitle')" align="center" prop="title" />
+        <el-table-column :label="$t('common.fields.messageContent')" align="center" prop="content" />
+        <el-table-column prop="priority" :label="$t('common.fields.priority')" sortable :sort-method="prioritySort">
           <template #default="{ row }">
             <el-tag :type="getPriorityTagType(row.priority as MessagePriority)">
               {{ getPriorityName(row.priority) }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.confirmationStatus')" align="center" prop="messageStatus" sortable :sort-method="statusSort">
+        <el-table-column :label="$t('mes.common.confirmationStatus')" align="center" prop="messageStatus" sortable :sort-method="statusSort">
           <template #default="{ row }">
             <dict-tag :options="mes_message_status" :value="row.status" />
           </template>
         </el-table-column>
-        <el-table-column label="呼叫发送人" align="center" prop="sendUserName" />
-        <el-table-column label="呼叫时间" align="center" prop="sendTime" sortable />
-        <el-table-column label="响应确认人" align="center" prop="confirmUserName" />
-        <el-table-column label="响应时间" align="center" prop="confirmTime" sortable />
-        <el-table-column label="响应时长（分）" align="center" prop="confirmDurationTime" sortable :sort-method="durationSort" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('mes.auto.callSender_e785b2')" align="center" prop="sendUserName" />
+        <el-table-column :label="$t('mes.auto.callTime_adce65')" align="center" prop="sendTime" sortable />
+        <el-table-column :label="$t('mes.auto.responseConfirmer_4e7280')" align="center" prop="confirmUserName" />
+        <el-table-column :label="$t('mes.auto.responseTime_6228c6')" align="center" prop="confirmTime" sortable />
+        <el-table-column :label="$t('mes.auto.responseTimeMinutes_33a32f')" align="center" prop="confirmDurationTime" sortable :sort-method="durationSort" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:message:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:message:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -104,29 +104,29 @@
     <!-- 添加或修改消息主表对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="70%" append-to-body>
       <el-form ref="messageFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workstationField')" prop="workStation">
-          <el-input v-model="form.workStation" :placeholder="$t('common.enter', { field: $t('fields.workstationField') })" />
+        <el-form-item :label="$t('common.fields.workstationField')" prop="workStation">
+          <el-input v-model="form.workStation" :placeholder="$t('common.message.enter', { field: $t('common.fields.workstationField') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.messageTitle')" prop="title">
-          <el-input v-model="form.title" :placeholder="$t('common.enter', { field: $t('fields.messageTitle') })" />
+        <el-form-item :label="$t('common.fields.messageTitle')" prop="title">
+          <el-input v-model="form.title" :placeholder="$t('common.message.enter', { field: $t('common.fields.messageTitle') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.messageContent')">
+        <el-form-item :label="$t('common.fields.messageContent')">
           <editor v-model="form.content" :min-height="192" />
         </el-form-item>
-        <el-form-item :label="$t('fields.priority')" prop="priority">
-          <el-input v-model="form.priority" :placeholder="$t('common.enter', { field: $t('fields.priority09HigherIs') })" />
+        <el-form-item :label="$t('common.fields.priority')" prop="priority">
+          <el-input v-model="form.priority" :placeholder="$t('common.message.enter', { field: $t('common.fields.priority09HigherIs') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -250,7 +250,7 @@ const statusSort = (a: MessageVO, b: MessageVO) => {
 };
 const shortcuts = [
   {
-    text: '今天',
+    text: translateMessage('mes.auto.today_17e83c'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -261,7 +261,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('mes.auto.yesterday_59c4fc'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -273,7 +273,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近两天',
+    text: translateMessage('mes.auto.lastTwoDays_25e5ce'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -284,7 +284,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三天',
+    text: translateMessage('mes.auto.lastThreeDays_a21e40'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -295,7 +295,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一周',
+    text: translateMessage('mes.auto.nearlyAWeek_23d551'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -306,7 +306,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一月',
+    text: translateMessage('mes.auto.nearlyAMonth_468bc9'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -317,7 +317,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三月',
+    text: translateMessage('mes.auto.lastThreeMonths_19244f'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -410,7 +410,7 @@ const submitForm = () => {
       } else {
         await addMessage(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -422,7 +422,7 @@ const handleDelete = async (row?: MessageVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('message', _ids)).finally(() => (loading.value = false));
   await delMessage(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

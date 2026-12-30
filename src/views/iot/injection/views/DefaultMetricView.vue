@@ -4,20 +4,20 @@
       <div class="device-brief">
         <div class="device-brief__title">
           <strong>{{ device?.deviceCode || '--' }}</strong>
-          <span>{{ device?.deviceName || '请选择设备' }}</span>
+          <span>{{ device?.deviceName || $t('iot.auto.pleaseSelectADevice_61f337') }}</span>
         </div>
         <div class="device-brief__status" :class="{ online: isOnline(device) }">
           <span class="status-dot" />
-          {{ isOnline(device) ? '在线' : '离线' }}
+          {{ isOnline(device) ? $t('common.label.onlineSessions') : $t('iot.auto.offline_211357') }}
         </div>
       </div>
       <div class="metric-stats">
         <div class="stat-chip">
-          <span>属性总数</span>
+          <span>{{ $t('iot.auto.totalNumberOfAttributes_fb9112') }}</span>
           <strong>{{ allDisplayCards.length }}</strong>
         </div>
         <div class="stat-chip warn">
-          <span>异常</span>
+          <span>{{ $t('common.label.exception') }}</span>
           <strong>{{ warnCountAll }}</strong>
         </div>
       </div>
@@ -38,7 +38,7 @@
 
     <div v-if="!deviceId" class="empty-state">
       <el-icon><Monitor /></el-icon>
-      <span>{{ $t('common.choose', { field: $t('fields.device') }) }}</span>
+      <span>{{ $t('common.message.choose', { field: $t('common.fields.device') }) }}</span>
     </div>
 
     <div v-else-if="filteredCards.length" class="metric-grid">
@@ -49,8 +49,8 @@
         :class="[`tone-${categoryTone(card.category)}`, { alarm: card.warn, active: card.active && card.kind === 'indicator' }]"
       >
         <div class="metric-card__top">
-          <span class="metric-card__category">{{ card.category || '其他' }}</span>
-          <span class="metric-card__badge" :class="{ warn: card.warn }">{{ card.warn ? '异常' : card.kind === 'indicator' ? '状态' : '数值' }}</span>
+          <span class="metric-card__category">{{ card.category || $t('common.label.other') }}</span>
+          <span class="metric-card__badge" :class="{ warn: card.warn }">{{ card.warn ? $t('common.label.exception') : card.kind === 'indicator' ? $t('common.fields.status') : $t('iot.auto.numericalValue_521523') }}</span>
         </div>
 
         <div v-if="card.kind === 'indicator'" class="metric-card__indicator">
@@ -69,7 +69,7 @@
 
     <div v-else class="empty-state">
       <el-icon><WarningFilled /></el-icon>
-      <span>暂无可展示属性，请在点位配置中开启「是否显示」</span>
+      <span>{{ $t('iot.auto.thereIsCurrentlyNo_d01e85') }}</span>
     </div>
   </main>
 </template>

@@ -4,16 +4,16 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.operation')" prop="process">
-              <el-input v-model="queryParams.process" :placeholder="$t('common.enter', { field: $t('fields.operation') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.operation')" prop="process">
+              <el-input v-model="queryParams.process" :placeholder="$t('common.message.enter', { field: $t('common.fields.operation') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -33,7 +33,7 @@
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderScadaPrintHistory:remove']">删除</el-button>
           </el-col>-->
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderScadaPrintHistory:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderScadaPrintHistory:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -41,36 +41,36 @@
 
       <el-table v-loading="loading" :data="workOrderScadaPrintHistoryList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" fixed="left" />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.operation')" align="center" prop="process" fixed="left" />
-        <el-table-column v-if="columns[2].visible" :label="$t('fields.printTime')" align="center" prop="dateTime" />
-        <el-table-column v-if="columns[3].visible" :label="$t('fields.productItemNumber')" align="center" prop="item" />
-        <el-table-column v-if="columns[4].visible" :label="$t('fields.productDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
-        <el-table-column v-if="columns[5].visible" :label="$t('fields.plannedQuantity')" align="center" prop="plannedQty" />
-        <el-table-column v-if="columns[6].visible" label="看板卡数量" align="center" prop="scadaQty" />
-        <el-table-column v-if="columns[7].visible" :label="$t('fields.unit')" align="center" prop="unit" />
-        <el-table-column v-if="columns[8].visible" :label="$t('pageLabels.salesOrderNo')" align="center" prop="salesOrderNo" />
-        <el-table-column v-if="columns[9].visible" label="交货日" align="center" prop="soDeliveryDate" width="180">
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" fixed="left" />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.operation')" align="center" prop="process" fixed="left" />
+        <el-table-column v-if="columns[2].visible" :label="$t('common.fields.printTime')" align="center" prop="dateTime" />
+        <el-table-column v-if="columns[3].visible" :label="$t('common.fields.productItemNumber')" align="center" prop="item" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.fields.productDescription')" align="center" prop="itemDesc" show-overflow-tooltip />
+        <el-table-column v-if="columns[5].visible" :label="$t('common.fields.plannedQuantity')" align="center" prop="plannedQty" />
+        <el-table-column v-if="columns[6].visible" :label="$t('wms.auto.numberOfKanbanCards_354112')" align="center" prop="scadaQty" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.fields.unit')" align="center" prop="unit" />
+        <el-table-column v-if="columns[8].visible" :label="$t('wms.common.salesOrderNo')" align="center" prop="salesOrderNo" />
+        <el-table-column v-if="columns[9].visible" :label="$t('wms.auto.deliveryDate_5d176c')" align="center" prop="soDeliveryDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.soDeliveryDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[10].visible" :label="$t('fields.operationDescription')" align="center" prop="processShortDesc" />
-        <el-table-column v-if="columns[11].visible" :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column v-if="columns[12].visible" label="前一制程工单号" align="center" prop="previousStepOrderNo" />
-        <el-table-column v-if="columns[13].visible" label="前一制程工作中心" align="center" prop="previousStepWorkCenter" />
-        <el-table-column v-if="columns[14].visible" label="前一制程完工时间" align="center" prop="previousStepCompleteTime" width="180" />
-        <el-table-column v-if="columns[15].visible" label="下一制程工单号" align="center" prop="nextStepOrderNo" />
-        <el-table-column v-if="columns[16].visible" label="下一制程工作中心" align="center" prop="nextStepWorkCenter" />
-        <el-table-column v-if="columns[17].visible" label="下一制程开工时间" align="center" prop="nextStepStartTime" width="180" />
-        <el-table-column v-if="columns[18].visible" :label="$t('pages.standardHeadcount')" align="center" prop="standardPerson" />
-        <el-table-column v-if="columns[19].visible" :label="$t('fields.standardCapacity')" align="center" prop="standardCapacity" />
-        <el-table-column v-if="columns[20].visible" :label="$t('fields.plannedProductionStartDate')" align="center" prop="plannedStartDate" width="180" />
-        <el-table-column v-if="columns[21].visible" :label="$t('fields.plannedCompletionDate')" align="center" prop="plannedEndDate" width="180" />
-        <el-table-column v-if="columns[22].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
-        <el-table-column v-if="columns[23].visible" :label="$t('fields.createdBy')" align="center" prop="createByName" />
-        <el-table-column v-if="columns[24].visible" :label="$t('common.updatedAt')" align="center" prop="updateTime" />
-        <el-table-column v-if="columns[25].visible" :label="$t('fields.updatedBy')" align="center" prop="updateByName" />
+        <el-table-column v-if="columns[10].visible" :label="$t('common.fields.operationDescription')" align="center" prop="processShortDesc" />
+        <el-table-column v-if="columns[11].visible" :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column v-if="columns[12].visible" :label="$t('wms.auto.previousProcessWorkOrder_b608f8')" align="center" prop="previousStepOrderNo" />
+        <el-table-column v-if="columns[13].visible" :label="$t('wms.auto.previousProcessWorkCenter_2adb42')" align="center" prop="previousStepWorkCenter" />
+        <el-table-column v-if="columns[14].visible" :label="$t('wms.auto.completionTimeOfThe_bec302')" align="center" prop="previousStepCompleteTime" width="180" />
+        <el-table-column v-if="columns[15].visible" :label="$t('wms.auto.nextProcessWorkOrder_b2bf33')" align="center" prop="nextStepOrderNo" />
+        <el-table-column v-if="columns[16].visible" :label="$t('wms.auto.nextProcessWorkCenter_bc8d63')" align="center" prop="nextStepWorkCenter" />
+        <el-table-column v-if="columns[17].visible" :label="$t('wms.auto.startTimeOfThe_57aaf3')" align="center" prop="nextStepStartTime" width="180" />
+        <el-table-column v-if="columns[18].visible" :label="$t('common.label.standardHeadcount')" align="center" prop="standardPerson" />
+        <el-table-column v-if="columns[19].visible" :label="$t('common.fields.standardCapacity')" align="center" prop="standardCapacity" />
+        <el-table-column v-if="columns[20].visible" :label="$t('common.fields.plannedProductionStartDate')" align="center" prop="plannedStartDate" width="180" />
+        <el-table-column v-if="columns[21].visible" :label="$t('common.fields.plannedCompletionDate')" align="center" prop="plannedEndDate" width="180" />
+        <el-table-column v-if="columns[22].visible" :label="$t('common.label.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[23].visible" :label="$t('common.fields.createdBy')" align="center" prop="createByName" />
+        <el-table-column v-if="columns[24].visible" :label="$t('common.label.updatedAt')" align="center" prop="updateTime" />
+        <el-table-column v-if="columns[25].visible" :label="$t('common.fields.updatedBy')" align="center" prop="updateByName" />
         <!--        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
@@ -88,74 +88,74 @@
     <!-- 添加或修改工单看板卡打印历史对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="workOrderScadaPrintHistoryFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-          <el-input v-model="form.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+          <el-input v-model="form.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.productItemNumber')" prop="item">
-          <el-input v-model="form.item" :placeholder="$t('common.enter', { field: $t('fields.productItemNumber') })" />
+        <el-form-item :label="$t('common.fields.productItemNumber')" prop="item">
+          <el-input v-model="form.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.productItemNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.productDescription')" prop="itemDesc">
-          <el-input v-model="form.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.productDescription') })" />
+        <el-form-item :label="$t('common.fields.productDescription')" prop="itemDesc">
+          <el-input v-model="form.itemDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.productDescription') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedQuantity')" prop="plannedQty">
-          <el-input v-model="form.plannedQty" :placeholder="$t('common.enter', { field: $t('fields.plannedQuantity') })" />
+        <el-form-item :label="$t('common.fields.plannedQuantity')" prop="plannedQty">
+          <el-input v-model="form.plannedQty" :placeholder="$t('common.message.enter', { field: $t('common.fields.plannedQuantity') })" />
         </el-form-item>
-        <el-form-item label="看板卡数量" prop="scadaQty">
-          <el-input v-model="form.scadaQty" placeholder="请输入看板卡数量" />
+        <el-form-item :label="$t('wms.auto.numberOfKanbanCards_354112')" prop="scadaQty">
+          <el-input v-model="form.scadaQty" :placeholder="$t('wms.auto.pleaseEnterTheNumber_78dadf')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.unit')" prop="unit">
-          <el-input v-model="form.unit" :placeholder="$t('common.enter', { field: $t('fields.unit') })" />
+        <el-form-item :label="$t('common.fields.unit')" prop="unit">
+          <el-input v-model="form.unit" :placeholder="$t('common.message.enter', { field: $t('common.fields.unit') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.salesOrderNo')" prop="salesOrderNo">
-          <el-input v-model="form.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" />
+        <el-form-item :label="$t('wms.common.salesOrderNo')" prop="salesOrderNo">
+          <el-input v-model="form.salesOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrderNumber') })" />
         </el-form-item>
-        <el-form-item label="交货日" prop="soDeliveryDate">
-          <el-date-picker clearable v-model="form.soDeliveryDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择交货日"> </el-date-picker>
+        <el-form-item :label="$t('wms.auto.deliveryDate_5d176c')" prop="soDeliveryDate">
+          <el-date-picker clearable v-model="form.soDeliveryDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('wms.auto.pleaseSelectTheDelivery_3e6adb')"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.operation')" prop="process">
-          <el-input v-model="form.process" :placeholder="$t('common.enter', { field: $t('fields.operation') })" />
+        <el-form-item :label="$t('common.fields.operation')" prop="process">
+          <el-input v-model="form.process" :placeholder="$t('common.message.enter', { field: $t('common.fields.operation') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.operationDescription')" prop="processShortDesc">
-          <el-input v-model="form.processShortDesc" :placeholder="$t('common.enter', { field: $t('fields.operationDescription') })" />
+        <el-form-item :label="$t('common.fields.operationDescription')" prop="processShortDesc">
+          <el-input v-model="form.processShortDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.operationDescription') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" />
         </el-form-item>
-        <el-form-item label="前一制程工单号" prop="previousStepOrderNo">
-          <el-input v-model="form.previousStepOrderNo" placeholder="请输入前一制程工单号" />
+        <el-form-item :label="$t('wms.auto.previousProcessWorkOrder_b608f8')" prop="previousStepOrderNo">
+          <el-input v-model="form.previousStepOrderNo" :placeholder="$t('wms.auto.pleaseEnterThePrevious_8091f8')" />
         </el-form-item>
-        <el-form-item label="前一制程工作中心" prop="previousStepWorkCenter">
-          <el-input v-model="form.previousStepWorkCenter" placeholder="请输入前一制程工作中心" />
+        <el-form-item :label="$t('wms.auto.previousProcessWorkCenter_2adb42')" prop="previousStepWorkCenter">
+          <el-input v-model="form.previousStepWorkCenter" :placeholder="$t('wms.auto.pleaseEnterThePrevious_fe553f')" />
         </el-form-item>
-        <el-form-item label="前一制程完工时间" prop="previousStepCompleteTime">
-          <el-date-picker clearable v-model="form.previousStepCompleteTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择前一制程完工时间"> </el-date-picker>
+        <el-form-item :label="$t('wms.auto.completionTimeOfThe_bec302')" prop="previousStepCompleteTime">
+          <el-date-picker clearable v-model="form.previousStepCompleteTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('wms.auto.pleaseSelectTheCompletion_353c8f')"> </el-date-picker>
         </el-form-item>
-        <el-form-item label="下一制程工单号" prop="nextStepOrderNo">
-          <el-input v-model="form.nextStepOrderNo" placeholder="请输入下一制程工单号" />
+        <el-form-item :label="$t('wms.auto.nextProcessWorkOrder_b2bf33')" prop="nextStepOrderNo">
+          <el-input v-model="form.nextStepOrderNo" :placeholder="$t('wms.auto.pleaseEnterTheNext_7ac478')" />
         </el-form-item>
-        <el-form-item label="下一制程工作中心" prop="nextStepWorkCenter">
-          <el-input v-model="form.nextStepWorkCenter" placeholder="请输入下一制程工作中心" />
+        <el-form-item :label="$t('wms.auto.nextProcessWorkCenter_bc8d63')" prop="nextStepWorkCenter">
+          <el-input v-model="form.nextStepWorkCenter" :placeholder="$t('wms.auto.pleaseEnterTheNext_0601d8')" />
         </el-form-item>
-        <el-form-item label="下一制程开工时间" prop="nextStepStartTime">
-          <el-date-picker clearable v-model="form.nextStepStartTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择下一制程开工时间"> </el-date-picker>
+        <el-form-item :label="$t('wms.auto.startTimeOfThe_57aaf3')" prop="nextStepStartTime">
+          <el-date-picker clearable v-model="form.nextStepStartTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('wms.auto.pleaseSelectTheStart_03918d')"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('pages.standardHeadcount')" prop="standardPerson">
-          <el-input v-model="form.standardPerson" :placeholder="$t('common.enter', { field: $t('pages.standardHeadcount') })" />
+        <el-form-item :label="$t('common.label.standardHeadcount')" prop="standardPerson">
+          <el-input v-model="form.standardPerson" :placeholder="$t('common.message.enter', { field: $t('common.label.standardHeadcount') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.standardCapacity')" prop="standardCapacity">
-          <el-input v-model="form.standardCapacity" :placeholder="$t('common.enter', { field: $t('fields.standardCapacity') })" />
+        <el-form-item :label="$t('common.fields.standardCapacity')" prop="standardCapacity">
+          <el-input v-model="form.standardCapacity" :placeholder="$t('common.message.enter', { field: $t('common.fields.standardCapacity') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedProductionStartDate')" prop="plannedStartDate">
-          <el-date-picker clearable v-model="form.plannedStartDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedProductionStartDate') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.plannedProductionStartDate')" prop="plannedStartDate">
+          <el-date-picker clearable v-model="form.plannedStartDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.plannedProductionStartDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.plannedCompletionDate')" prop="plannedEndDate">
-          <el-date-picker clearable v-model="form.plannedEndDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.plannedCompletionDate') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.plannedCompletionDate')" prop="plannedEndDate">
+          <el-date-picker clearable v-model="form.plannedEndDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.plannedCompletionDate') })"> </el-date-picker>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -254,32 +254,32 @@ const { queryParams, form, rules } = toRefs(data);
 
 // 创建响应式数组对象
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `工单号`, visible: true, children: [] },
-  { key: 1, label: `工序`, visible: true, children: [] },
-  { key: 2, label: `打印时间`, visible: true, children: [] },
-  { key: 3, label: `产品料号`, visible: true, children: [] },
-  { key: 4, label: `产品描述`, visible: true, children: [] },
-  { key: 5, label: `计划数量`, visible: true, children: [] },
-  { key: 6, label: `看板卡数量`, visible: false, children: [] },
-  { key: 7, label: `单位`, visible: false, children: [] },
-  { key: 8, label: `销售单号`, visible: true, children: [] },
-  { key: 9, label: `交货日`, visible: true, children: [] },
-  { key: 10, label: `工序描述`, visible: true, children: [] },
-  { key: 11, label: `工作中心`, visible: true, children: [] },
-  { key: 12, label: `前一制程工单号`, visible: true, children: [] },
-  { key: 13, label: `前一制程工作中心`, visible: true, children: [] },
-  { key: 14, label: `前一制程完工时间`, visible: true, children: [] },
-  { key: 15, label: `下一制程工单号`, visible: true, children: [] },
-  { key: 16, label: `下一制程工作中心`, visible: true, children: [] },
-  { key: 17, label: `下一制程开工时间`, visible: true, children: [] },
-  { key: 18, label: `标准人数`, visible: true, children: [] },
-  { key: 19, label: `标准产能`, visible: true, children: [] },
-  { key: 20, label: `计划开工日期`, visible: true, children: [] },
-  { key: 21, label: `计划完工日期`, visible: true, children: [] },
-  { key: 22, label: `创建时间`, visible: false, children: [] },
-  { key: 23, label: `创建者`, visible: false, children: [] },
-  { key: 24, label: `更新时间`, visible: false, children: [] },
-  { key: 25, label: `更新者`, visible: false, children: [] }
+  { key: 0, label: translateMessage('common.fields.workOrderNumber'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.entity.operation'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.printTime'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.productItemNumber'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.productDescription'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.plannedQuantity'), visible: true, children: [] },
+  { key: 6, label: translateMessage('wms.auto.numberOfKanbanCards_354112'), visible: false, children: [] },
+  { key: 7, label: translateMessage('common.fields.unit'), visible: false, children: [] },
+  { key: 8, label: translateMessage('wms.common.salesOrderNo'), visible: true, children: [] },
+  { key: 9, label: translateMessage('wms.auto.deliveryDate_5d176c'), visible: true, children: [] },
+  { key: 10, label: translateMessage('common.fields.operationDescription'), visible: true, children: [] },
+  { key: 11, label: translateMessage('common.entity.workCenter'), visible: true, children: [] },
+  { key: 12, label: translateMessage('wms.auto.previousProcessWorkOrder_b608f8'), visible: true, children: [] },
+  { key: 13, label: translateMessage('wms.auto.previousProcessWorkCenter_2adb42'), visible: true, children: [] },
+  { key: 14, label: translateMessage('wms.auto.completionTimeOfThe_bec302'), visible: true, children: [] },
+  { key: 15, label: translateMessage('wms.auto.nextProcessWorkOrder_b2bf33'), visible: true, children: [] },
+  { key: 16, label: translateMessage('wms.auto.nextProcessWorkCenter_bc8d63'), visible: true, children: [] },
+  { key: 17, label: translateMessage('wms.auto.startTimeOfThe_57aaf3'), visible: true, children: [] },
+  { key: 18, label: translateMessage('common.label.standardHeadcount'), visible: true, children: [] },
+  { key: 19, label: translateMessage('common.fields.standardCapacity'), visible: true, children: [] },
+  { key: 20, label: translateMessage('common.fields.plannedProductionStartDate'), visible: true, children: [] },
+  { key: 21, label: translateMessage('common.fields.plannedCompletionDate'), visible: true, children: [] },
+  { key: 22, label: translateMessage('common.label.createdAt'), visible: false, children: [] },
+  { key: 23, label: translateMessage('common.fields.createdBy'), visible: false, children: [] },
+  { key: 24, label: translateMessage('common.label.updatedAt'), visible: false, children: [] },
+  { key: 25, label: translateMessage('common.fields.updatedBy'), visible: false, children: [] }
 ]);
 
 /** 查询工单看板卡打印历史列表 */
@@ -349,7 +349,7 @@ const submitForm = () => {
       } else {
         await addWorkOrderScadaPrintHistory(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -361,7 +361,7 @@ const handleDelete = async (row?: WorkOrderScadaPrintHistoryVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('kanbanPrintHistory', _ids)).finally(() => (loading.value = false));
   await delWorkOrderScadaPrintHistory(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

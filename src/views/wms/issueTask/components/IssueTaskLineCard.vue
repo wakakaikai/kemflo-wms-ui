@@ -6,7 +6,7 @@
     <div class="card-top">
       <div class="card-header-row">
         <div class="card-header-main">
-          <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag>
+          <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('wms.common.urgent') }}</el-tag>
           <span class="work-order-no" :title="row.workOrderNo">{{ row.workOrderNo || '-' }}</span>
         </div>
         <div class="card-header-tags">
@@ -24,7 +24,7 @@
 
     <div v-if="showLocationFlow" class="location-flow card-data-grid">
       <div v-if="showLocation" class="location-node location-node--source">
-        <span class="location-node-label">原始库位</span>
+        <span class="location-node-label">{{ $t('wms.auto.originalStorageLocation_0d8367') }}</span>
         <span class="location-node-code" :title="sourceLocationTitle">{{ sourceLocationCode }}</span>
         <span v-if="sourceLocationName" class="location-node-desc" :title="sourceLocationName">{{ sourceLocationName }}</span>
       </div>
@@ -34,12 +34,12 @@
       </div>
       <div v-if="showTargetLocation || materialUserLabel !== '-'" class="location-node location-node--target location-node--combined">
         <div v-if="materialUserLabel !== '-'" class="location-node-inline location-node-inline--user">
-          <span class="location-node-label">{{ $t('pageLabels.requester') }}</span>
+          <span class="location-node-label">{{ $t('wms.common.requester') }}</span>
           <span class="location-node-code" :title="materialUserLabel">{{ materialUserLabel }}</span>
         </div>
         <div v-if="materialUserLabel !== '-' && showTargetLocation" class="location-node-split" aria-hidden="true" />
         <div v-if="showTargetLocation" class="location-node-inline location-node-inline--target">
-          <span class="location-node-label">{{ $t('fields.destinationLocation') }}</span>
+          <span class="location-node-label">{{ $t('common.fields.destinationLocation') }}</span>
           <span class="location-node-code" :title="targetLocationTitle">{{ targetLocationCode }}</span>
         </div>
       </div>
@@ -48,29 +48,27 @@
 
     <div class="card-metrics card-data-grid">
       <div class="metric-item">
-        <span class="metric-label">预留号</span>
+        <span class="metric-label">{{ $t('wms.auto.reservedNumber_3d48fa') }}</span>
         <span class="metric-value">{{ row.reserveNo || '-' }}</span>
       </div>
       <div class="metric-item">
-        <span class="metric-label">预留项次</span>
+        <span class="metric-label">{{ $t('wms.auto.reservedItemNumber_157fe6') }}</span>
         <span class="metric-value">{{ row.reserveItemNo || '-' }}</span>
       </div>
       <div class="metric-item">
-        <span class="metric-label">{{ $t('entity.batch') }}</span>
+        <span class="metric-label">{{ $t('common.entity.batch') }}</span>
         <span class="metric-value">{{ row.batchCode || '-' }}</span>
       </div>
       <div class="metric-item highlight primary">
-        <span class="metric-label">{{ $t('pages.pendingIssue') }}</span>
+        <span class="metric-label">{{ $t('wms.common.pendingIssue') }}</span>
         <span class="metric-value">{{ formatQtyWithUnit(row.issueQty, row.inventoryUnit) }}</span>
       </div>
       <div class="metric-item highlight">
-        <span class="metric-label">{{ $t('pages.issued') }}</span>
+        <span class="metric-label">{{ $t('wms.common.issued') }}</span>
         <span class="metric-value">{{ formatQtyWithUnit(row.issuedQty, row.inventoryUnit) }}</span>
       </div>
       <div class="metric-item highlight success actual-issue">
-        <span class="metric-label">
-          实发
-          <span v-if="canEditActualIssue" class="actual-issue-unit">（{{ row.inventoryUnit }}）</span>
+        <span class="metric-label"> {{ $t('wms.auto.actuallyShipped_c5c073') }} <span v-if="canEditActualIssue" class="actual-issue-unit">（{{ row.inventoryUnit }}）</span>
         </span>
         <div v-if="canEditActualIssue" class="actual-issue-editor">
           <el-input-number v-model="actualIssueQty" :min="0" :precision="3" :step="1" controls-position="right" size="small" class="actual-issue-input-inline" />
@@ -86,14 +84,14 @@
         </el-tag>
         <el-popover v-if="isUserSelectedLocation" placement="top" :width="280" trigger="hover" :show-after="80" :show-arrow="true">
           <template #reference>
-            <el-tag type="danger" size="small" effect="plain" class="tag-popover-trigger">用户选择</el-tag>
+            <el-tag type="danger" size="small" effect="plain" class="tag-popover-trigger">{{ $t('wms.auto.userSelection_6cfd23') }}</el-tag>
           </template>
           <div class="recommendation-reason-popover">
-            <div class="recommendation-reason-title">选择原因</div>
+            <div class="recommendation-reason-title">{{ $t('wms.auto.reasonForSelection_67ed65') }}</div>
             <div class="recommendation-reason-value">{{ userSelectedReason || '-' }}</div>
           </div>
         </el-popover>
-        <el-tag v-else-if="row.recommendationSource == 'SYSTEM_RECOMMENDED'" type="primary" size="small" effect="plain">{{ $t('pageLabels.systemRecommendation') }}</el-tag>
+        <el-tag v-else-if="row.recommendationSource == 'SYSTEM_RECOMMENDED'" type="primary" size="small" effect="plain">{{ $t('wms.common.systemRecommendation') }}</el-tag>
         <el-popover v-if="isSpecialInventory" v-model:visible="partnerPopoverVisible" placement="top" :width="280" trigger="hover" :show-arrow="true">
           <template #reference>
             <span class="inventory-flag-trigger" @mouseenter="openPartnerPopover" @mouseleave="closePartnerPopoverLater" @click.stop="togglePartnerPopover">
@@ -101,13 +99,13 @@
             </span>
           </template>
           <div class="partner-popover" @mouseenter="openPartnerPopover" @mouseleave="closePartnerPopoverLater">
-            <div class="partner-popover-title">特殊库存明细</div>
+            <div class="partner-popover-title">{{ $t('wms.auto.specialInventoryDetails_4a674c') }}</div>
             <div class="partner-popover-row">
-              <span class="partner-popover-label">{{ $t('fields.businessPartner') }}</span>
+              <span class="partner-popover-label">{{ $t('common.fields.businessPartner') }}</span>
               <span class="partner-popover-value" :title="businessPartner.businessCode">{{ businessPartner.businessCode || '-' }}</span>
             </div>
             <div class="partner-popover-row">
-              <span class="partner-popover-label">{{ $t('fields.partnerName') }}</span>
+              <span class="partner-popover-label">{{ $t('common.fields.partnerName') }}</span>
               <span class="partner-popover-value" :title="businessPartner.businessName">{{ businessPartner.businessName || '-' }}</span>
             </div>
           </div>
@@ -117,16 +115,16 @@
     </div>
 
     <div class="card-actions card-actions-main">
-      <el-button color="#626aef" size="small" icon="Printer" @click="$emit('print', row)">{{ $t('fields.print') }}</el-button>
+      <el-button color="#626aef" size="small" icon="Printer" @click="$emit('print', row)">{{ $t('common.fields.print') }}</el-button>
       <template v-if="canShowIssue">
-        <el-tooltip v-if="!canExecute" content="缺少需求单或库位信息" placement="top">
+        <el-tooltip v-if="!canExecute" :content="$t('wms.auto.demandOrderOrStorage_fe8147')" placement="top">
           <el-button link type="success" size="small" disabled v-hasPermi="['wms:materialIssue:issue']">{{ issueActionLabel }}</el-button>
         </el-tooltip>
         <el-button v-else-if="canExecute" type="primary" size="small" @click="$emit('issue', row)" v-hasPermi="['wms:materialIssue:issue']"> {{ issueActionLabel }} </el-button>
       </template>
     </div>
     <div v-if="!canShowIssue && isLineCompleted" class="card-actions card-remark">
-      <span class="remark-label">{{ $t('common.remark') }}</span>
+      <span class="remark-label">{{ $t('common.label.remark') }}</span>
       <span class="remark-text" :title="lineRemark">{{ lineRemark || '-' }}</span>
     </div>
   </div>

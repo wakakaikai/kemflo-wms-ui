@@ -71,7 +71,7 @@
         @click="pickTransparent"
       >
         <span class="pd-color-transparent-btn__swatch" />
-        {{ t('printDesigner.colorPicker.transparent') }}
+        {{ t('wms.printDesigner.colorPicker.transparent') }}
       </button>
       <div class="pd-color-grid" :style="{ gridTemplateColumns: `repeat(${PRINT_COLOR_GRID_COLS}, 1fr)` }">
         <button
@@ -89,7 +89,7 @@
         v-model="hexDraft"
         class="pd-color-hex-input"
         size="small"
-        :placeholder="t('printDesigner.colorPicker.hexPlaceholder')"
+        :placeholder="t('wms.printDesigner.colorPicker.hexPlaceholder')"
         :disabled="disabled"
         @change="commitHex"
         @keyup.enter="commitHex"

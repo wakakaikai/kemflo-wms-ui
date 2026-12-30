@@ -3,12 +3,12 @@
     <el-card shadow="hover">
       <template #header>
         <div class="card-header">
-          <span>串口调试工具</span>
+          <span>{{ $t('mes.auto.serialDebuggingTool_6e5ad9') }}</span>
           <el-tag :type="isConnected ? 'success' : 'info'" size="small">
-            {{ isConnected ? `已连接: ${form.portName}` : '未连接' }}
+            {{ isConnected ? `${$t('mes.auto.connected_058a6b')} ${form.portName}` : $t('mes.auto.notConnected_f2f3e9') }}
           </el-tag>
           <el-button type="primary" size="small" @click="handleConnect" :loading="connecting">
-            {{ isConnected ? '关闭串口' : '打开串口' }}
+            {{ isConnected ? $t('mes.auto.closeSerialPort_e4a341') : $t('mes.auto.openSerialPort_7d5ecb') }}
           </el-button>
         </div>
       </template>
@@ -16,16 +16,16 @@
       <el-form :model="form" label-width="100px">
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="串口端口">
-              <el-select v-model="form.portName" :placeholder="$t('feedback.selectSerialPort')" :disabled="isConnected">
+            <el-form-item :label="$t('mes.auto.serialPort_bfedeb')">
+              <el-select v-model="form.portName" :placeholder="$t('mes.common.selectSerialPort')" :disabled="isConnected">
                 <el-option v-for="port in serialPortVoList" :key="port.portName" :label="port.portName + ' ' + port.portDesc" :value="port.portName" />
               </el-select>
             </el-form-item>
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="波特率">
-              <el-select v-model="form.baudRate" placeholder="请选择波特率" :disabled="isConnected" filterable>
+            <el-form-item :label="$t('mes.auto.baudRate_917c91')">
+              <el-select v-model="form.baudRate" :placeholder="$t('mes.auto.pleaseSelectABaud_982050')" :disabled="isConnected" filterable>
                 <el-option v-for="rate in baudRates" :key="rate" :label="rate.toString()" :value="rate" />
               </el-select>
             </el-form-item>
@@ -34,7 +34,7 @@
 
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="数据位">
+            <el-form-item :label="$t('mes.auto.dataBits_39a52f')">
               <el-select v-model="form.dataBits" :disabled="isConnected">
                 <el-option :label="'8'" :value="8" />
                 <el-option :label="'7'" :value="7" />
@@ -45,7 +45,7 @@
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="停止位">
+            <el-form-item :label="$t('mes.auto.stopBit_a04650')">
               <el-select v-model="form.stopBits" :disabled="isConnected">
                 <el-option :label="'1'" :value="1" />
                 <el-option :label="'2'" :value="2" />
@@ -56,7 +56,7 @@
 
         <el-row :gutter="20">
           <el-col :span="12">
-            <el-form-item label="校验位">
+            <el-form-item :label="$t('mes.auto.checkDigit_bd749a')">
               <el-select v-model="form.parity" :disabled="isConnected">
                 <el-option label="None" value="none" />
                 <el-option label="Even" value="even" />
@@ -66,7 +66,7 @@
           </el-col>
 
           <el-col :span="12">
-            <el-form-item label="流控">
+            <el-form-item :label="$t('mes.auto.flowControl_a9c6d2')">
               <el-select v-model="form.flowControl" :disabled="isConnected">
                 <el-option label="None" value="none" />
                 <el-option label="Hardware" value="hardware" />
@@ -83,17 +83,17 @@
           <el-card shadow="never">
             <template #header>
               <div class="card-header">
-                <span>发送数据</span>
-                <el-button type="primary" size="small" @click="sendData" :disabled="!isConnected"> 发送 </el-button>
+                <span>{{ $t('mes.common.sendData') }}</span>
+                <el-button type="primary" size="small" @click="sendData" :disabled="!isConnected"> {{ $t('mes.common.send') }} </el-button>
               </div>
             </template>
 
-            <el-input v-model="sendText" type="textarea" :rows="5" :placeholder="$t('feedback.enterDataToSend')" resize="none" />
+            <el-input v-model="sendText" type="textarea" :rows="5" :placeholder="$t('mes.common.enterDataToSend')" resize="none" />
 
             <div class="send-options">
-              <el-checkbox v-model="sendOptions.autoClear">发送后自动清空</el-checkbox>
-              <el-checkbox v-model="sendOptions.hexMode">十六进制发送</el-checkbox>
-              <el-checkbox v-model="sendOptions.addNewline">自动添加换行</el-checkbox>
+              <el-checkbox v-model="sendOptions.autoClear">{{ $t('mes.common.clearAfterSending') }}</el-checkbox>
+              <el-checkbox v-model="sendOptions.hexMode">{{ $t('mes.common.sendAsHexadecimal') }}</el-checkbox>
+              <el-checkbox v-model="sendOptions.addNewline">{{ $t('mes.common.appendNewline') }}</el-checkbox>
             </div>
           </el-card>
         </el-col>
@@ -102,10 +102,10 @@
           <el-card shadow="never">
             <template #header>
               <div class="card-header">
-                <span>接收数据</span>
+                <span>{{ $t('mes.common.receiveData') }}</span>
                 <div>
-                  <el-button type="info" size="small" @click="clearReceivedData"> {{ $t('fields.clear') }} </el-button>
-                  <el-button type="success" size="small" @click="saveReceivedData"> {{ $t('common.save') }}</el-button>
+                  <el-button type="info" size="small" @click="clearReceivedData"> {{ $t('common.fields.clear') }} </el-button>
+                  <el-button type="success" size="small" @click="saveReceivedData"> {{ $t('common.action.save') }}</el-button>
                 </div>
               </div>
             </template>
@@ -113,8 +113,8 @@
             <el-input v-model="receivedText" type="textarea" :rows="5" readonly resize="none" />
 
             <div class="receive-info">
-              <span>已接收: {{ receivedBytes }} 字节</span>
-              <el-checkbox v-model="receiveOptions.autoScroll">{{ $t('pageLabels.autoScroll') }}</el-checkbox>
+              <span>{{ $t('mes.common.received') }} {{ receivedBytes }} {{ $t('mes.common.bytes') }}</span>
+              <el-checkbox v-model="receiveOptions.autoScroll">{{ $t('common.label.autoScroll') }}</el-checkbox>
             </div>
           </el-card>
         </el-col>
@@ -124,24 +124,24 @@
     <el-card shadow="never" style="margin-top: 20px">
       <template #header>
         <div class="card-header">
-          <span>{{ $t('pageLabels.historicalData') }}</span>
+          <span>{{ $t('mes.common.historicalData') }}</span>
           <div>
-            <el-button type="info" size="small" @click="clearHistoryData"> {{ $t('pages.clearHistory') }} </el-button>
+            <el-button type="info" size="small" @click="clearHistoryData"> {{ $t('common.label.clearHistory') }} </el-button>
           </div>
         </div>
       </template>
 
       <el-table :data="paginatedHistoryData" style="width: 100%" size="small" max-height="300">
-        <el-table-column prop="timestamp" :label="$t('fields.time')" width="160" />
-        <el-table-column :label="$t('fields.type')" width="80">
+        <el-table-column prop="timestamp" :label="$t('common.fields.time')" width="160" />
+        <el-table-column :label="$t('common.fields.type')" width="80">
           <template #default="scope">
             <el-tag :type="scope.row.type === 'send' ? 'primary' : 'success'">
-              {{ scope.row.type === 'send' ? '发送' : '接收' }}
+              {{ scope.row.type === 'send' ? $t('mes.common.send') : $t('wms.packing.receive') }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="data" label="数据内容" show-overflow-tooltip />
-        <el-table-column label="上传状态" width="100">
+        <el-table-column prop="data" :label="$t('mes.auto.dataContent_ed697b')" show-overflow-tooltip />
+        <el-table-column :label="$t('mes.auto.uploadStatus_afda9d')" width="100">
           <template #default="scope">
             <el-tag :type="getStatusType(scope.row.status)">
               {{ getStatusText(scope.row.status) }}
@@ -278,7 +278,7 @@ onMounted(() => {
 
   // 检查浏览器是否支持Web Serial API
   if (!('serial' in navigator)) {
-    ElMessage.error(translateMessage('feedback.webSerialApiUnavailableUseChrome89Or'));
+    ElMessage.error(translateMessage('mes.common.webSerialApiUnavailableUseChrome89Or'));
   }
 
   // 监听连接状态变化
@@ -306,7 +306,7 @@ onBeforeUnmount(async () => {
 
 // 处理串口连接事件
 const handleSerialConnect = (event: Event) => {
-  ElMessage.success(translateMessage('feedback.serialDeviceDetected'));
+  ElMessage.success(translateMessage('mes.common.serialDeviceDetected'));
   refreshSerialPortVoList();
 };
 
@@ -314,7 +314,7 @@ const handleSerialConnect = (event: Event) => {
 const handleSerialDisconnect = (event: Event) => {
   if (isConnected.value) {
     disconnect();
-    ElMessage.warning(translateMessage('feedback.serialDeviceDisconnected'));
+    ElMessage.warning(translateMessage('mes.common.serialDeviceDisconnected'));
   }
 };
 
@@ -323,10 +323,10 @@ const refreshSerialPortVoList = async () => {
   try {
     // Web Serial API不提供列出所有可用端口的功能
     // 用户需要通过requestPort手动选择
-    ElMessage.info(translateMessage('feedback.clickOpenSerialPortToSelectADevice'));
+    ElMessage.info(translateMessage('mes.common.clickOpenSerialPortToSelectADevice'));
     serialPortVoList.value = []; // 清空列表
   } catch (error) {
-    ElMessage.error(translateMessage('feedback.cannotListSerialPorts'));
+    ElMessage.error(translateMessage('mes.common.cannotListSerialPorts'));
   }
 };
 
@@ -385,12 +385,12 @@ const connect = async () => {
 
     // 启动数据读取
     readSerialData();
-    ElMessage.success(translateMessage('feedback.serialPortConnected'));
+    ElMessage.success(translateMessage('mes.common.serialPortConnected'));
   } catch (error: any) {
     if (error.name === 'NotFoundError') {
-      ElMessage.warning(translateMessage('feedback.noSerialDeviceSelected'));
+      ElMessage.warning(translateMessage('mes.common.noSerialDeviceSelected'));
     } else {
-      ElMessage.error('串口连接失败: ' + (error.message || error));
+      ElMessage.error(translateMessage('mes.auto.serialConnectionFailed_1493d9') + (error.message || error));
     }
   } finally {
     connecting.value = false;
@@ -506,7 +506,7 @@ const readSerialData = async () => {
     }
   } catch (error: any) {
     if (keepReading) {
-      ElMessage.error('读取串口数据出错: ' + (error.message || error));
+      ElMessage.error(translateMessage('mes.auto.errorReadingSerialPort_c44f03') + (error.message || error));
     }
   } finally {
     // 释放读取器锁
@@ -571,21 +571,21 @@ const disconnect = async () => {
     serialPort.value = null;
     dataBuffer = []; // 清空数据缓冲区
 
-    ElMessage.info(translateMessage('feedback.serialPortDisconnected'));
+    ElMessage.info(translateMessage('mes.common.serialPortDisconnected'));
   } catch (error: any) {
-    ElMessage.error('断开串口失败: ' + (error.message || error));
+    ElMessage.error(translateMessage('mes.auto.failedToDisconnectSerial_745830') + (error.message || error));
   }
 };
 
 // 发送数据
 const sendData = async () => {
   if (!sendText.value.trim()) {
-    ElMessage.warning(translateMessage('feedback.enterDataToSend'));
+    ElMessage.warning(translateMessage('mes.common.enterDataToSend'));
     return;
   }
 
   if (!serialPort.value || !serialPort.value.writable) {
-    ElMessage.error(translateMessage('feedback.serialPortDisconnectedOrReadOnly'));
+    ElMessage.error(translateMessage('mes.collectWeight.serialPortDisconnectedOrReadOnly'));
     return;
   }
 
@@ -638,7 +638,7 @@ const sendData = async () => {
     // 更新分页总数
     pagination.value.total = historyData.value.length;
 
-    ElMessage.success(translateMessage('feedback.dataSent'));
+    ElMessage.success(translateMessage('mes.common.dataSent'));
 
     if (sendOptions.value.autoClear) {
       sendText.value = '';
@@ -663,7 +663,7 @@ const sendData = async () => {
 
     pagination.value.total = historyData.value.length;
 
-    ElMessage.error('数据发送失败: ' + (error.message || error));
+    ElMessage.error(translateMessage('mes.auto.dataSendingFailed_51b233') + (error.message || error));
   }
 };
 
@@ -676,7 +676,7 @@ const clearReceivedData = () => {
 // 保存接收数据到文件
 const saveReceivedData = () => {
   if (!receivedText.value) {
-    ElMessage.warning(translateMessage('feedback.nothingToSave'));
+    ElMessage.warning(translateMessage('mes.common.nothingToSave'));
     return;
   }
 
@@ -690,7 +690,7 @@ const saveReceivedData = () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  ElMessage.success(translateMessage('feedback.dataSaved'));
+  ElMessage.success(translateMessage('mes.common.dataSaved'));
 };
 
 // 计算分页后的数据

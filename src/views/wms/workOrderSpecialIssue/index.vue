@@ -4,18 +4,18 @@
       <template #header>
         <div class="page-header">
           <div>
-            <h2 class="page-title">{{ $t('pages.specialOrderMaterialRequests') }}</h2>
-            <p class="page-subtitle">{{ $t('pageLabels.confirmTheOperatorSelectASpecialOrderClassifyMaterialsRequestStagingAndPostThe261Issue') }}</p>
+            <h2 class="page-title">{{ $t('wms.workOrderSpecialIssue.specialOrderMaterialRequests') }}</h2>
+            <p class="page-subtitle">{{ $t('wms.workOrderSpecialIssue.confirmTheOperatorSelectASpecialOrderClassifyMaterialsRequestStagingAndPostThe261Issue') }}</p>
           </div>
           <el-tag v-if="ui.workOrder" type="primary" effect="light">{{ ui.workOrder.workOrderNo }}</el-tag>
         </div>
       </template>
       <div class="zp-panel">
         <el-steps :active="ui.stepsActive" finish-status="success" align-center class="workbench-steps">
-          <el-step :title="$t('pageLabels.confirmOperator')" :description="ui.demandUserStepDesc" />
-          <el-step :title="$t('pageLabels.selectOrderAndMaterials')" :description="$t('pageLabels.selectAnOrderAddMaterialsCheckStockAndConfirmClassification')" />
-          <el-step :title="$t('pageLabels.warehouseClassification')" :description="$t('pageLabels.groupByWarehouseCodeOfTheAssignedLocation')" />
-          <el-step :title="$t('pageLabels.processTasks')" :description="$t('pageLabels.useTaskCardsToIssueMaterialsOrTrackPreparationAndShortages')" />
+          <el-step :title="$t('wms.common.confirmOperator')" :description="ui.demandUserStepDesc" />
+          <el-step :title="$t('wms.common.selectOrderAndMaterials')" :description="$t('wms.workOrderSpecialIssue.selectAnOrderAddMaterialsCheckStockAndConfirmClassification')" />
+          <el-step :title="$t('wms.common.warehouseClassification')" :description="$t('wms.common.groupByWarehouseCodeOfTheAssignedLocation')" />
+          <el-step :title="$t('wms.common.processTasks')" :description="$t('wms.common.useTaskCardsToIssueMaterialsOrTrackPreparationAndShortages')" />
         </el-steps>
 
         <!-- 结果提示（全局） -->
@@ -34,26 +34,26 @@
                 ><el-icon><UserFilled /></el-icon
               ></span>
               <div>
-                <div class="demand-user-title">{{ $t('pageLabels.confirmOperatorForThisIssue') }}</div>
-                <div class="demand-user-desc">{{ $t('pageLabels.thisOperatorWillBeAssignedToRequestsIssueTasksAndProgressTracking') }}</div>
+                <div class="demand-user-title">{{ $t('wms.workOrderSpecialIssue.confirmOperatorForThisIssue') }}</div>
+                <div class="demand-user-desc">{{ $t('wms.workOrderSpecialIssue.thisOperatorWillBeAssignedToRequestsIssueTasksAndProgressTracking') }}</div>
               </div>
             </div>
             <el-form label-width="96px" class="demand-user-form">
-              <el-form-item :label="$t('pageLabels.operator')">
+              <el-form-item :label="$t('common.label.operator')">
                 <el-radio-group v-model="ui.demandUserMode" @change="ui.onDemandUserModeChange">
-                  <el-radio-button value="self">本人（{{ ui.currentUserDisplay || '-' }}）</el-radio-button>
-                  <el-radio-button value="other">{{ $t('pageLabels.otherStaff') }}</el-radio-button>
+                  <el-radio-button value="self">{{ $t('wms.auto.i_0567ed') }}{{ ui.currentUserDisplay || '-' }}）</el-radio-button>
+                  <el-radio-button value="other">{{ $t('wms.common.otherStaff') }}</el-radio-button>
                 </el-radio-group>
               </el-form-item>
-              <el-form-item v-if="ui.demandUserMode === 'other'" :label="$t('pageLabels.otherStaff')">
-                <el-select v-model="ui.otherUserCode" :placeholder="$t('pageLabels.selectAnotherOperator')" filterable clearable style="width: 320px">
+              <el-form-item v-if="ui.demandUserMode === 'other'" :label="$t('wms.common.otherStaff')">
+                <el-select v-model="ui.otherUserCode" :placeholder="$t('wms.common.selectAnotherOperator')" filterable clearable style="width: 320px">
                   <el-option v-for="dict in ui.otherUserOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
                 </el-select>
               </el-form-item>
             </el-form>
             <div class="demand-user-actions">
               <el-button type="primary" class="primary-step-button" @click="ui.confirmDemandUser">
-                {{ $t('pageLabels.confirmOperator') }}
+                {{ $t('wms.common.confirmOperator') }}
                 <el-icon><ArrowRight /></el-icon>
               </el-button>
             </div>
@@ -65,111 +65,111 @@
           <div class="workflow-action-bar">
             <div class="prep-action-summary">
               <el-button link class="back-button" @click="ui.goToDemandUserStep"
-                ><el-icon><ArrowLeft /></el-icon>{{ $t('pageLabels.previousStep') }}</el-button
+                ><el-icon><ArrowLeft /></el-icon>{{ $t('wms.common.previousStep') }}</el-button
               >
               <span class="prep-action-divider"></span>
               <div>
-                <div class="prep-action-title">{{ $t('pageLabels.selectOrderAndCompleteTheIssueList') }}</div>
+                <div class="prep-action-title">{{ $t('wms.workOrderSpecialIssue.selectOrderAndCompleteTheIssueList') }}</div>
                 <div class="prep-action-desc">
-                  <template v-if="ui.workOrder">当前工单 {{ ui.workOrder.workOrderNo }}，领料清单 {{ ui.pickLines.length }} {{ $t('pages.records') }}</template>
-                  <template v-else>{{ $t('pageLabels.selectASpecialOrderBeforeAddingMaterials') }}</template>
+                  <template v-if="ui.workOrder">{{ $t('common.label.currentWorkOrder') }} {{ ui.workOrder.workOrderNo }}{{ $t('wms.auto.materialRequisitionList_94e09f') }} {{ ui.pickLines.length }} {{ $t('common.label.records') }}</template>
+                  <template v-else>{{ $t('wms.workOrderSpecialIssue.selectASpecialOrderBeforeAddingMaterials') }}</template>
                 </div>
               </div>
             </div>
             <div class="prep-action-buttons">
               <el-button :type="ui.workOrder ? undefined : 'primary'" @click="ui.showOrderDialog = true"
-                ><el-icon><Plus /></el-icon>{{ ui.workOrder ? '更换工单' : '选择工单' }}</el-button
+                ><el-icon><Plus /></el-icon>{{ ui.workOrder ? $t('wms.auto.replaceWorkOrder_df7129') : $t('wms.auto.selectWorkOrder_7a8fe2') }}</el-button
               >
-              <el-button type="success" plain :disabled="!ui.canGenerate" :loading="ui.checkingInventory" @click="() => ui.handleCheckInventory()">{{ $t('pageLabels.checkStock') }}</el-button>
+              <el-button type="success" plain :disabled="!ui.canGenerate" :loading="ui.checkingInventory" @click="() => ui.handleCheckInventory()">{{ $t('wms.workOrderSpecialIssue.checkStock') }}</el-button>
               <el-button type="primary" class="primary-workflow-button" :disabled="!ui.canGenerate" :loading="ui.classifyLoading" @click="ui.confirmClassify"
-                ><el-icon><Sort /></el-icon>{{ $t('pageLabels.confirmPreparationAndClassify') }}</el-button
+                ><el-icon><Sort /></el-icon>{{ $t('wms.common.confirmPreparationAndClassify') }}</el-button
               >
             </div>
           </div>
 
           <div v-if="ui.workOrder" class="work-order-meta">
             <span class="meta-item"
-              ><span>{{ $t('fields.workOrderNumber') }}</span><strong>{{ ui.workOrder.workOrderNo }}</strong></span
+              ><span>{{ $t('common.fields.workOrderNumber') }}</span><strong>{{ ui.workOrder.workOrderNo }}</strong></span
             >
             <span class="meta-item"
-              ><span>{{ $t('fields.productItemNumber') }}</span><strong>{{ ui.workOrder.item || '-' }}</strong></span
+              ><span>{{ $t('common.fields.productItemNumber') }}</span><strong>{{ ui.workOrder.item || '-' }}</strong></span
             >
             <span class="meta-item meta-item-wide"
-              ><span>{{ $t('fields.productDescription') }}</span><strong>{{ ui.workOrder.itemDesc || '-' }}</strong></span
+              ><span>{{ $t('common.fields.productDescription') }}</span><strong>{{ ui.workOrder.itemDesc || '-' }}</strong></span
             >
             <span class="meta-item"
-              ><span>{{ $t('fields.plannedQuantity') }}</span><strong>{{ ui.formatQty(ui.workOrder.plannedQty) }} {{ ui.workOrder.unit }}</strong></span
+              ><span>{{ $t('common.fields.plannedQuantity') }}</span><strong>{{ ui.formatQty(ui.workOrder.plannedQty) }} {{ ui.workOrder.unit }}</strong></span
             >
           </div>
 
           <!-- 手动添加物料 -->
           <div v-if="ui.workOrder" class="material-entry-panel">
             <div class="material-entry-title">
-              <el-icon><Box /></el-icon><span>{{ $t('pageLabels.addMaterialToIssue') }}</span>
+              <el-icon><Box /></el-icon><span>{{ $t('wms.workOrderSpecialIssue.addMaterialToIssue') }}</span>
             </div>
             <div class="material-add-row">
-              <HistoryInput v-model="ui.materialCode" :config="ui.materialCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" class="material-input" @keydown.enter.prevent="ui.handleAddByMaterial">
+              <HistoryInput v-model="ui.materialCode" :config="ui.materialCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" class="material-input" @keydown.enter.prevent="ui.handleAddByMaterial">
                 <template #append><el-button icon="Search" @click="showItemDialog" /></template>
               </HistoryInput>
-              <el-input-number v-model="ui.requiredQty" :min="0" :precision="3" :step="1" controls-position="right" :placeholder="$t('fields.requiredQuantity')" class="quantity-input" @keydown.enter.prevent="ui.handleAddByMaterial" />
-              <el-button type="primary" :loading="ui.loadingAdd" :disabled="!ui.canAddMaterial" @click="ui.handleAddByMaterial">{{ $t('pageLabels.addToList') }}</el-button>
+              <el-input-number v-model="ui.requiredQty" :min="0" :precision="3" :step="1" controls-position="right" :placeholder="$t('common.fields.requiredQuantity')" class="quantity-input" @keydown.enter.prevent="ui.handleAddByMaterial" />
+              <el-button type="primary" :loading="ui.loadingAdd" :disabled="!ui.canAddMaterial" @click="ui.handleAddByMaterial">{{ $t('wms.common.addToList') }}</el-button>
             </div>
           </div>
 
           <!-- 清单工具栏 -->
           <div class="list-toolbar">
             <div class="list-heading">
-              <span class="list-title">{{ $t('pageLabels.materialIssueList') }}</span><el-tag type="info" effect="plain">{{ ui.pickLines.length }} {{ $t('pages.records') }}</el-tag>
+              <span class="list-title">{{ $t('wms.workOrderSpecialIssue.materialIssueList') }}</span><el-tag type="info" effect="plain">{{ ui.pickLines.length }} {{ $t('common.label.records') }}</el-tag>
             </div>
             <div class="list-actions">
-              <el-button type="danger" plain :disabled="!ui.pickLines.length" @click="ui.clearPickLines">{{ $t('pageLabels.clearList') }}</el-button>
+              <el-button type="danger" plain :disabled="!ui.pickLines.length" @click="ui.clearPickLines">{{ $t('wms.common.clearManifest') }}</el-button>
             </div>
           </div>
 
           <!-- 领料清单表格 -->
-          <el-table :data="ui.pickLines" border stripe height="100%" class="pick-table" :empty-text="$t('pageLabels.selectTheOrderEnterTheMaterialCodeAndQuantityThenAddToTheList')">
-            <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="56" align="center" />
-            <el-table-column :label="$t('pages.inventory')" width="52" align="center">
+          <el-table :data="ui.pickLines" border stripe height="100%" class="pick-table" :empty-text="$t('wms.workOrderSpecialIssue.selectTheOrderEnterTheMaterialCodeAndQuantityThenAddToTheList')">
+            <el-table-column type="index" :label="$t('common.fields.sequenceNumber')" width="56" align="center" />
+            <el-table-column :label="$t('wms.common.inventory')" width="52" align="center">
               <template #default="{ row }">
                 <inventory-status :material="row" />
               </template>
             </el-table-column>
-            <el-table-column prop="componentMaterial" :label="$t('fields.materialCode')" min-width="120" />
-            <el-table-column prop="componentDesc" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
-            <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="160">
+            <el-table-column prop="componentMaterial" :label="$t('common.fields.materialCode')" min-width="120" />
+            <el-table-column prop="componentDesc" :label="$t('common.fields.materialDescription')" min-width="150" show-overflow-tooltip />
+            <el-table-column :label="$t('common.fields.currentPreparationQuantity')" min-width="160">
               <template #default="{ row, $index }">
                 <issue-qty-dual-input :row="row" :max-issue-qty="999999999" @change="(val: number) => ui.updatePickQty($index, val)" @unit-change="(altUnit: string) => ui.updatePickUnit($index, altUnit)" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('pageLabels.availableStock')" width="90" align="right">
+            <el-table-column :label="$t('common.label.availableStock')" width="90" align="right">
               <template #default="{ row }">{{ ui.formatQty(row.availableQty) }}</template>
             </el-table-column>
-            <el-table-column :label="$t('pages.kitCompletionRate')" width="120" align="center">
+            <el-table-column :label="$t('wms.common.kitCompletionRate')" width="120" align="center">
               <template #default="{ row }">
                 <kit-rate-indicator :material="row" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('pageLabels.recommendationDetails')" min-width="300">
+            <el-table-column :label="$t('wms.common.recommendationDetails')" min-width="300">
               <template #default="{ row, $index }">
                 <template v-if="ui.getRecommendItems(row, $index).length">
-                  <div v-for="(pick, lineIndex) in ui.getRecommendItems(row, $index)" :key="lineIndex" class="recommend-pick-row" :class="{ 'is-other-line': pick.isOtherLine }" :title="pick.isOtherLine ? '其他线边仓' : undefined">
+                  <div v-for="(pick, lineIndex) in ui.getRecommendItems(row, $index)" :key="lineIndex" class="recommend-pick-row" :class="{ 'is-other-line': pick.isOtherLine }" :title="pick.isOtherLine ? $t('wms.auto.otherLineSideWarehouses_fe9740') : undefined">
                     <span class="pick-loc" :title="pick.location">{{ pick.location }}</span>
                     <dict-tag class="pick-inventory-type" :options="ui.wmsInventorySpecialFlag" :value="pick.specialInventoryFlag" />
                     <span class="pick-qty">{{ formatQtyWithUnit(pick.qty, pick.unit) }}</span>
                   </div>
                 </template>
-                <span v-else class="text-muted">{{ $t('pageLabels.noRecommendations') }}</span>
+                <span v-else class="text-muted">{{ $t('wms.common.noRecommendations') }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('fields.inventoryInformation')" width="160">
+            <el-table-column :label="$t('common.fields.inventoryInformation')" width="160">
               <template #default="{ row }">
-                <el-button type="primary" link @click="ui.openLocationRecommend(row)">{{ $t('pageLabels.systemRecommendation') }}</el-button>
-                <el-button type="primary" link @click="ui.openLocationQuery(row)">{{ $t('pageLabels.checkInventory') }}</el-button>
+                <el-button type="primary" link @click="ui.openLocationRecommend(row)">{{ $t('wms.common.systemRecommendation') }}</el-button>
+                <el-button type="primary" link @click="ui.openLocationQuery(row)">{{ $t('wms.common.checkInventory') }}</el-button>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('common.operations')" width="70" align="center" fixed="right">
+            <el-table-column :label="$t('common.label.operations')" width="70" align="center" fixed="right">
               <template #default="{ $index }">
-                <el-button type="danger" link @click="ui.removePickLine($index)">{{ $t('pages.remove') }}</el-button>
+                <el-button type="danger" link @click="ui.removePickLine($index)">{{ $t('common.label.remove') }}</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -180,18 +180,18 @@
           <div class="workflow-action-bar">
             <div class="prep-action-summary">
               <el-button link class="back-button" @click="ui.goBackToPrepStep"
-                ><el-icon><ArrowLeft /></el-icon>{{ $t('pageLabels.previousStep') }}</el-button
+                ><el-icon><ArrowLeft /></el-icon>{{ $t('wms.common.previousStep') }}</el-button
               >
               <span class="prep-action-divider"></span>
               <div>
-                <div class="prep-action-title">{{ $t('pageLabels.confirmWarehouseClassification') }}</div>
-                <div class="prep-action-desc">自动仓 {{ ui.autoMaterialRows.length }} 条 · 线边仓 {{ ui.lineMaterialRows.length }} 条 · 平面仓 {{ ui.flatMaterialRows.length }} 条 · 缺料 {{ ui.shortageMaterialRows.length }} {{ $t('pages.records') }}</div>
+                <div class="prep-action-title">{{ $t('wms.common.confirmWarehouseClassification') }}</div>
+                <div class="prep-action-desc">{{ $t('wms.auto.automatedWarehouse_34fd68') }} {{ ui.autoMaterialRows.length }} {{ $t('wms.auto.itemSLineSide_d9d669') }} {{ ui.lineMaterialRows.length }} {{ $t('wms.auto.itemSFlatWarehouse_0d6695') }} {{ ui.flatMaterialRows.length }} {{ $t('wms.auto.itemSMaterialShortage_df7c5e') }} {{ ui.shortageMaterialRows.length }} {{ $t('common.label.records') }}</div>
               </div>
             </div>
             <div class="prep-action-buttons">
-              <el-tag type="info" effect="plain">{{ $t('pages.total') }} {{ ui.classifiedMaterialRows.length }} {{ $t('pages.records') }}</el-tag>
+              <el-tag type="info" effect="plain">{{ $t('common.label.total') }} {{ ui.classifiedMaterialRows.length }} {{ $t('common.label.records') }}</el-tag>
               <el-button type="primary" class="primary-workflow-button" :disabled="!ui.classifiedMaterialRows.length" :loading="ui.generating" @click="ui.openTargetLocationDialog"
-                ><el-icon><MagicStick /></el-icon>{{ $t('pages.generateMaterialRequests') }}</el-button
+                ><el-icon><MagicStick /></el-icon>{{ $t('wms.common.generateMaterialRequests') }}</el-button
               >
             </div>
           </div>
@@ -203,88 +203,88 @@
           <div v-if="ui.generatedDemand" class="execution-module">
             <div class="workflow-action-bar execution-overview">
               <span class="execution-section-label"
-                ><el-icon><Tickets /></el-icon>{{ $t('pageLabels.requestSummary') }}</span
+                ><el-icon><Tickets /></el-icon>{{ $t('wms.common.requestSummary') }}</span
               >
               <div class="plan-meta">
                 <span class="plan-meta-item"
-                  ><span>{{ $t('fields.demandNumber') }}</span><strong>{{ ui.generatedDemand.demandNo }}</strong></span
+                  ><span>{{ $t('common.fields.demandNumber') }}</span><strong>{{ ui.generatedDemand.demandNo }}</strong></span
                 >
                 <span class="plan-meta-item"
-                  ><span>{{ $t('pageLabels.orderCount') }}</span><strong>{{ ui.generatedDemand.workOrderCount }} {{ $t('pages.items') }}</strong></span
+                  ><span>{{ $t('wms.common.orderCount') }}</span><strong>{{ ui.generatedDemand.workOrderCount }} {{ $t('common.label.items') }}</strong></span
                 >
                 <span class="plan-meta-item"
-                  ><span>{{ $t('pageLabels.shortageLines') }}</span><strong>{{ executionShortageCount }} {{ $t('pages.records') }}</strong></span
+                  ><span>{{ $t('wms.common.shortageLines') }}</span><strong>{{ executionShortageCount }} {{ $t('common.label.records') }}</strong></span
                 >
                 <span class="plan-meta-item"
-                  ><span>{{ $t('pages.kitCompletionRate') }}</span><strong>{{ ui.formatKitRate(ui.generatedDemand.kitRate) }}%</strong></span
+                  ><span>{{ $t('wms.common.kitCompletionRate') }}</span><strong>{{ ui.formatKitRate(ui.generatedDemand.kitRate) }}%</strong></span
                 >
               </div>
               <div class="execution-header-actions">
-                <el-tag v-if="ui.taskExecutionFinished" type="success">{{ $t('pageLabels.tasksSubmitted') }}</el-tag>
-                <el-button v-if="ui.generatedDemand.issueId && !ui.taskExecutionFinished" type="primary" size="small" @click="ui.goToMaterialIssue">{{ $t('pageLabels.issueMaterials') }}</el-button>
+                <el-tag v-if="ui.taskExecutionFinished" type="success">{{ $t('wms.common.tasksSubmitted') }}</el-tag>
+                <el-button v-if="ui.generatedDemand.issueId && !ui.taskExecutionFinished" type="primary" size="small" @click="ui.goToMaterialIssue">{{ $t('wms.common.issueMaterials') }}</el-button>
                 <el-button type="primary" class="next-round-button" @click="ui.startNewIssue"
-                  ><el-icon><RefreshRight /></el-icon>{{ $t('pageLabels.startNextIssue') }}</el-button
+                  ><el-icon><RefreshRight /></el-icon>{{ $t('wms.workOrderSpecialIssue.startNextIssue') }}</el-button
                 >
               </div>
             </div>
             <div v-if="ui.hasWarehouse261Tasks && !ui.taskExecutionFinished" class="execution-operation-row">
-              <span class="warehouse261-label">{{ $t('pageLabels.post261Issue') }}</span>
-              <el-button v-if="ui.prep261AutoRows.length" type="success" size="small" :loading="ui.submittingAuto" @click="ui.submitAutoIssue">自动仓 · 261 扣账（{{ ui.prep261AutoRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
-              <el-button v-if="ui.prep261LineRows.length" type="warning" size="small" :loading="ui.submittingLine" @click="ui.submitLineIssue">线边仓 · 待物料员 261 扣料（{{ ui.prep261LineRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
-              <el-button v-if="ui.canSubmitCombined261" type="primary" size="small" :loading="ui.submittingCombined" @click="ui.submitCombinedIssue">自动仓+线边仓 · 261 合并扣料（{{ ui.combined261RowCount }}{{ $t('pages.recordsLabel') }}</el-button>
+              <span class="warehouse261-label">{{ $t('wms.common.post261Issue') }}</span>
+              <el-button v-if="ui.prep261AutoRows.length" type="success" size="small" :loading="ui.submittingAuto" @click="ui.submitAutoIssue">{{ $t('wms.common.automatedWarehouse261Posting') }}{{ ui.prep261AutoRows.length }}{{ $t('common.label.recordsLabel') }}</el-button>
+              <el-button v-if="ui.prep261LineRows.length" type="warning" size="small" :loading="ui.submittingLine" @click="ui.submitLineIssue">{{ $t('wms.common.lineSideStockAwaiting261Issue') }}{{ ui.prep261LineRows.length }}{{ $t('common.label.recordsLabel') }}</el-button>
+              <el-button v-if="ui.canSubmitCombined261" type="primary" size="small" :loading="ui.submittingCombined" @click="ui.submitCombinedIssue">{{ $t('wms.common.automatedAndLineSideStockCombined261Issue') }}{{ ui.combined261RowCount }}{{ $t('common.label.recordsLabel') }}</el-button>
             </div>
             <prep-demand-execution-table :rows="ui.prepDisplayRows" />
           </div>
-          <el-empty v-else :description="$t('pageLabels.createAMaterialRequestInThePreviousStep')" />
+          <el-empty v-else :description="$t('wms.common.createAMaterialRequestInThePreviousStep')" />
         </div>
 
         <!-- 旧版分卡展示保留为不可渲染模板，便于业务字段兼容 -->
         <div v-if="false" class="step-body">
           <div class="step-toolbar">
-            <el-button v-if="ui.generatedDemand && !ui.taskExecutionFinished" type="primary" @click="ui.startNewIssue">{{ $t('pageLabels.continueIssuing') }}</el-button>
+            <el-button v-if="ui.generatedDemand && !ui.taskExecutionFinished" type="primary" @click="ui.startNewIssue">{{ $t('wms.workOrderSpecialIssue.continueIssuing') }}</el-button>
           </div>
-          <el-result v-if="ui.taskExecutionFinished" icon="success" :title="$t('pageLabels.preparationTasksSubmitted')" sub-title="平面仓与缺料需求已纳入备料计划，仓库将按任务跟进。可开始下一轮备料。" class="task-finish-result">
+          <el-result v-if="ui.taskExecutionFinished" icon="success" :title="$t('wms.workOrderSpecialIssue.preparationTasksSubmitted')" :sub-title="$t('wms.auto.theFlatWarehouseAnd_4821c8')" class="task-finish-result">
             <template #extra>
-              <el-button type="primary" @click="ui.startNewIssue">{{ $t('pageLabels.startNextPreparation') }}</el-button>
+              <el-button type="primary" @click="ui.startNewIssue">{{ $t('wms.common.startNextPreparation') }}</el-button>
             </template>
           </el-result>
           <el-descriptions v-if="ui.generatedDemand" :column="4" border size="small" class="plan-summary">
-            <el-descriptions-item :label="$t('fields.demandNumber')">{{ ui.generatedDemand.demandNo }}</el-descriptions-item>
-            <el-descriptions-item :label="$t('pageLabels.orderCount')">{{ ui.generatedDemand.workOrderCount }} {{ $t('pages.items') }}</el-descriptions-item>
-            <el-descriptions-item :label="$t('pageLabels.shortageLines')">{{ ui.shortageMaterialRows.length }} {{ $t('pages.records') }}</el-descriptions-item>
-            <el-descriptions-item :label="$t('pages.kitCompletionRate')">{{ ui.formatKitRate(ui.generatedDemand.kitRate) }}%</el-descriptions-item>
+            <el-descriptions-item :label="$t('common.fields.demandNumber')">{{ ui.generatedDemand.demandNo }}</el-descriptions-item>
+            <el-descriptions-item :label="$t('wms.common.orderCount')">{{ ui.generatedDemand.workOrderCount }} {{ $t('common.label.items') }}</el-descriptions-item>
+            <el-descriptions-item :label="$t('wms.common.shortageLines')">{{ ui.shortageMaterialRows.length }} {{ $t('common.label.records') }}</el-descriptions-item>
+            <el-descriptions-item :label="$t('wms.common.kitCompletionRate')">{{ ui.formatKitRate(ui.generatedDemand.kitRate) }}%</el-descriptions-item>
           </el-descriptions>
           <div v-if="ui.generatedDemand && ui.hasWarehouse261Tasks && !ui.taskExecutionFinished" class="warehouse261-toolbar">
-            <span class="warehouse261-label">{{ $t('pageLabels.post261Issue') }}</span>
-            <el-button v-if="ui.prep261AutoRows.length" type="success" :loading="ui.submittingAuto" @click="ui.submitAutoIssue">自动仓 · 261 扣账（{{ ui.prep261AutoRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
-            <el-button v-if="ui.prep261LineRows.length" type="warning" :loading="ui.submittingLine" @click="ui.submitLineIssue">线边仓 · 待物料员 261 扣料（{{ ui.prep261LineRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
-            <el-button v-if="ui.canSubmitCombined261" type="primary" :loading="ui.submittingCombined" @click="ui.submitCombinedIssue">自动仓+线边仓 · 261 合并扣料（{{ ui.combined261RowCount }}{{ $t('pages.recordsLabel') }}</el-button>
+            <span class="warehouse261-label">{{ $t('wms.common.post261Issue') }}</span>
+            <el-button v-if="ui.prep261AutoRows.length" type="success" :loading="ui.submittingAuto" @click="ui.submitAutoIssue">{{ $t('wms.common.automatedWarehouse261Posting') }}{{ ui.prep261AutoRows.length }}{{ $t('common.label.recordsLabel') }}</el-button>
+            <el-button v-if="ui.prep261LineRows.length" type="warning" :loading="ui.submittingLine" @click="ui.submitLineIssue">{{ $t('wms.common.lineSideStockAwaiting261Issue') }}{{ ui.prep261LineRows.length }}{{ $t('common.label.recordsLabel') }}</el-button>
+            <el-button v-if="ui.canSubmitCombined261" type="primary" :loading="ui.submittingCombined" @click="ui.submitCombinedIssue">{{ $t('wms.common.automatedAndLineSideStockCombined261Issue') }}{{ ui.combined261RowCount }}{{ $t('common.label.recordsLabel') }}</el-button>
           </div>
           <el-row v-if="ui.generatedDemand" :gutter="16" class="task-cards">
             <el-col v-if="ui.prep261AutoDisplayRows.length" :span="12" class="task-col">
               <el-card shadow="never" class="task-card section-card">
                 <template #header>
                   <div class="section-header">
-                    <span>{{ $t('pageLabels.automatedWarehouse261Issue') }}</span>
-                    <el-tag v-if="ui.prep261AutoRows.length" type="warning" size="small">{{ $t('pages.pendingExecution') }}</el-tag>
-                    <el-tag v-else type="success" size="small">{{ $t('feedback.completed') }}</el-tag>
-                    <el-tag type="info" size="small">{{ ui.prep261AutoDisplayRows.length }} {{ $t('pages.records') }}</el-tag>
+                    <span>{{ $t('wms.common.automatedWarehouse261Issue') }}</span>
+                    <el-tag v-if="ui.prep261AutoRows.length" type="warning" size="small">{{ $t('common.label.pendingExecution') }}</el-tag>
+                    <el-tag v-else type="success" size="small">{{ $t('common.message.completed') }}</el-tag>
+                    <el-tag type="info" size="small">{{ ui.prep261AutoDisplayRows.length }} {{ $t('common.label.records') }}</el-tag>
                   </div>
                 </template>
                 <div class="task-card-body">
                   <el-table :data="ui.prep261AutoDisplayRows" border size="small" max-height="280">
-                    <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="100" />
-                    <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="100" />
-                    <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="110" align="right">
+                    <el-table-column prop="workOrderNo" :label="$t('common.fields.workOrderNumber')" min-width="100" />
+                    <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="100" />
+                    <el-table-column :label="$t('common.fields.currentPreparationQuantity')" min-width="110" align="right">
                       <template #default="{ row }">{{ formatPrepQtyWithUnit(row) }}</template>
                     </el-table-column>
-                    <el-table-column :label="$t('pageLabels.warehouseType')" width="90">
+                    <el-table-column :label="$t('wms.common.warehouseType')" width="90">
                       <template #default="{ row }">{{ row.warehouseCode || '-' }}</template>
                     </el-table-column>
-                    <el-table-column :label="$t('fields.location')" min-width="100">
+                    <el-table-column :label="$t('common.fields.location')" min-width="100">
                       <template #default="{ row }">{{ row.locationCode || '-' }}</template>
                     </el-table-column>
-                    <el-table-column :label="$t('common.status')" width="88" align="center">
+                    <el-table-column :label="$t('common.label.status')" width="88" align="center">
                       <template #default="{ row }">
                         <el-tag :type="lineStatusTag(row.lineStatus)" size="small">{{ lineStatusLabel(row.lineStatus) }}</el-tag>
                       </template>
@@ -298,26 +298,26 @@
               <el-card shadow="never" class="task-card section-card">
                 <template #header>
                   <div class="section-header">
-                    <span>{{ $t('pageLabels.lineSideWarehouseAwaiting261Issue') }}</span>
-                    <el-tag v-if="ui.prep261LineRows.length" type="warning" size="small">{{ $t('pages.pendingExecution') }}</el-tag>
-                    <el-tag v-else type="success" size="small">{{ $t('feedback.completed') }}</el-tag>
-                    <el-tag type="info" size="small">{{ ui.prep261LineDisplayRows.length }} {{ $t('pages.records') }}</el-tag>
+                    <span>{{ $t('wms.common.lineSideWarehouseAwaiting261Issue') }}</span>
+                    <el-tag v-if="ui.prep261LineRows.length" type="warning" size="small">{{ $t('common.label.pendingExecution') }}</el-tag>
+                    <el-tag v-else type="success" size="small">{{ $t('common.message.completed') }}</el-tag>
+                    <el-tag type="info" size="small">{{ ui.prep261LineDisplayRows.length }} {{ $t('common.label.records') }}</el-tag>
                   </div>
                 </template>
                 <div class="task-card-body">
                   <el-table :data="ui.prep261LineDisplayRows" border size="small" max-height="280">
-                    <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="100" />
-                    <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="100" />
-                    <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="110" align="right">
+                    <el-table-column prop="workOrderNo" :label="$t('common.fields.workOrderNumber')" min-width="100" />
+                    <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="100" />
+                    <el-table-column :label="$t('common.fields.currentPreparationQuantity')" min-width="110" align="right">
                       <template #default="{ row }">{{ formatPrepQtyWithUnit(row) }}</template>
                     </el-table-column>
-                    <el-table-column :label="$t('pageLabels.warehouseType')" width="90">
+                    <el-table-column :label="$t('wms.common.warehouseType')" width="90">
                       <template #default="{ row }">{{ row.warehouseCode || '-' }}</template>
                     </el-table-column>
-                    <el-table-column :label="$t('fields.location')" min-width="100">
+                    <el-table-column :label="$t('common.fields.location')" min-width="100">
                       <template #default="{ row }">{{ row.locationCode || '-' }}</template>
                     </el-table-column>
-                    <el-table-column :label="$t('common.status')" width="88" align="center">
+                    <el-table-column :label="$t('common.label.status')" width="88" align="center">
                       <template #default="{ row }">
                         <el-tag :type="lineStatusTag(row.lineStatus)" size="small">{{ lineStatusLabel(row.lineStatus) }}</el-tag>
                       </template>
@@ -331,27 +331,27 @@
               <el-card shadow="never" class="task-card section-card">
                 <template #header>
                   <div class="section-header task-card-header">
-                    <span>{{ $t('pageLabels.floorWarehouseStagingRequest') }}</span>
+                    <span>{{ $t('wms.workOrderSpecialIssue.floorWarehouseStagingRequest') }}</span>
                     <div class="task-header-actions">
-                      <el-tag type="info" size="small">{{ $t('pageLabels.includedInPreparationPlan') }}</el-tag>
-                      <el-button type="primary" size="small" link @click="ui.openPlanDetail">{{ $t('pageLabels.viewPreparationList') }}</el-button>
-                      <el-tag type="primary" size="small">{{ ui.flatMaterialRows.length }} {{ $t('pages.records') }}</el-tag>
+                      <el-tag type="info" size="small">{{ $t('wms.workOrderSpecialIssue.includedInPreparationPlan') }}</el-tag>
+                      <el-button type="primary" size="small" link @click="ui.openPlanDetail">{{ $t('wms.workOrderSpecialIssue.viewPreparationList') }}</el-button>
+                      <el-tag type="primary" size="small">{{ ui.flatMaterialRows.length }} {{ $t('common.label.records') }}</el-tag>
                     </div>
                   </div>
                 </template>
                 <div class="task-card-body">
                   <el-table :data="ui.flatMaterialRows" border size="small" max-height="280">
-                    <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="100" />
-                    <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="100" />
-                    <el-table-column prop="materialDesc" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
-                    <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="110" align="right">
+                    <el-table-column prop="workOrderNo" :label="$t('common.fields.workOrderNumber')" min-width="100" />
+                    <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="100" />
+                    <el-table-column prop="materialDesc" :label="$t('common.fields.materialDescription')" min-width="150" show-overflow-tooltip />
+                    <el-table-column :label="$t('common.fields.currentPreparationQuantity')" min-width="110" align="right">
                       <template #default="{ row }">{{ ui.formatClassifiedPrepQty(row) }}</template>
                     </el-table-column>
-                    <el-table-column :label="$t('pageLabels.recommendedLocation')" min-width="100">
+                    <el-table-column :label="$t('wms.common.recommendedLocation')" min-width="100">
                       <template #default="{ row }">{{ row.recommendedLocation || '-' }}</template>
                     </el-table-column>
                     <prep-demand-location-source-column show-remark :rows="ui.flatMaterialRows" />
-                    <el-table-column :label="$t('pageLabels.requestedDestination')" min-width="140">
+                    <el-table-column :label="$t('wms.workOrderSpecialIssue.requestedDestination')" min-width="140">
                       <template #default="{ row }">{{ row.targetDemandLocationCode || '-' }}</template>
                     </el-table-column>
                   </el-table>
@@ -362,25 +362,25 @@
               <el-card shadow="never" class="task-card section-card">
                 <template #header>
                   <div class="section-header task-card-header">
-                    <span>{{ $t('pages.shortage') }}</span>
+                    <span>{{ $t('wms.common.shortage') }}</span>
                     <div class="task-header-actions">
-                      <el-tag type="info" size="small">{{ $t('pageLabels.includedInPreparationPlan') }}</el-tag>
-                      <el-button type="primary" size="small" link @click="ui.openPlanDetail">{{ $t('pageLabels.viewPreparationList') }}</el-button>
-                      <el-tag type="danger" size="small">{{ ui.shortageMaterialRows.length }} {{ $t('pages.records') }}</el-tag>
+                      <el-tag type="info" size="small">{{ $t('wms.workOrderSpecialIssue.includedInPreparationPlan') }}</el-tag>
+                      <el-button type="primary" size="small" link @click="ui.openPlanDetail">{{ $t('wms.workOrderSpecialIssue.viewPreparationList') }}</el-button>
+                      <el-tag type="danger" size="small">{{ ui.shortageMaterialRows.length }} {{ $t('common.label.records') }}</el-tag>
                     </div>
                   </div>
                 </template>
                 <div class="task-card-body">
                   <el-table :data="ui.shortageMaterialRows" border size="small" max-height="280">
-                    <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="100" />
-                    <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="100" />
-                    <el-table-column prop="materialDesc" :label="$t('fields.materialDescription')" min-width="150" show-overflow-tooltip />
-                    <el-table-column :label="$t('fields.stockType')" width="100" align="center">
+                    <el-table-column prop="workOrderNo" :label="$t('common.fields.workOrderNumber')" min-width="100" />
+                    <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="100" />
+                    <el-table-column prop="materialDesc" :label="$t('common.fields.materialDescription')" min-width="150" show-overflow-tooltip />
+                    <el-table-column :label="$t('common.fields.stockType')" width="100" align="center">
                       <template #default="{ row }">
                         <dict-tag :options="ui.wmsInventorySpecialFlag" :value="resolveDemandRowInventoryFlag(row)" />
                       </template>
                     </el-table-column>
-                    <el-table-column :label="$t('fields.currentPreparationQuantity')" min-width="110" align="right">
+                    <el-table-column :label="$t('common.fields.currentPreparationQuantity')" min-width="110" align="right">
                       <template #default="{ row }">{{ ui.formatClassifiedPrepQty(row) }}</template>
                     </el-table-column>
                   </el-table>
@@ -389,11 +389,11 @@
             </el-col>
           </el-row>
           <el-collapse v-if="ui.generatedDemand && ui.showPlanDetail" v-model="ui.planDetailOpen" class="plan-detail-collapse">
-            <el-collapse-item :title="$t('pageLabels.viewPreparationList')" name="plan">
+            <el-collapse-item :title="$t('wms.workOrderSpecialIssue.viewPreparationList')" name="plan">
               <prep-demand-plan-view :demand="ui.generatedDemand" :location-hints="ui.prepLocationHints" :issue-line-hints="ui.prepIssueLineHints" @refresh="ui.reloadGeneratedDemand" @go-issue="ui.goToMaterialIssue" />
             </el-collapse-item>
           </el-collapse>
-          <el-empty v-else-if="!ui.generatedDemand" :description="$t('pageLabels.finishPreparationAndClassificationBeforeCreatingThePlan')" :image-size="72" />
+          <el-empty v-else-if="!ui.generatedDemand" :description="$t('wms.workOrderSpecialIssue.finishPreparationAndClassificationBeforeCreatingThePlan')" :image-size="72" />
         </div>
 
         <!-- 工单选择对话框 -->
@@ -592,7 +592,7 @@ async function resolveMaterialByCode(code: string): Promise<ItemVO | null> {
   if (!matCode) return null;
   const response = await listItem({ item: matCode, pageNum: 1, pageSize: 50 } as ItemQuery);
   if (response.code !== 200) {
-    throw new Error(response.msg || '查询物料失败');
+    throw new Error(response.msg || translateMessage('wms.auto.failedToQueryMaterials_7b3382'));
   }
   const normalized = matCode.toUpperCase();
   const rows = (response.rows || []) as ItemVO[];
@@ -733,7 +733,7 @@ function useZpIssue() {
     if (!orders.length) return;
     const order = orders[0];
     if (orders.length > 1) {
-      ElMessage.warning(translateMessage('feedback.specialOrdersAllowOneWorkOrderFirstSelected'));
+      ElMessage.warning(translateMessage('wms.workOrderSpecialIssue.specialOrdersAllowOneWorkOrderFirstSelected'));
     }
     clearAll();
     workOrderNo.value = order.workOrderNo;
@@ -873,7 +873,7 @@ function useZpIssue() {
   // ==================== 库位选择（系统推荐 / 查库存） ====================
   const openLocationRecommend = (row: SpecialIssueLine) => {
     if (Number(row.issueQty ?? 0) <= 0) {
-      ElMessage.warning(translateMessage('feedback.enterCurrentPreparationQuantity'));
+      ElMessage.warning(translateMessage('wms.common.enterCurrentPreparationQuantity'));
       return;
     }
     selectedMaterial.value = row as unknown as WorkOrderBomVO;
@@ -915,18 +915,18 @@ function useZpIssue() {
       locationOverrideReason: payload.overrideReason || (normalizedLocations.length ? current.locationOverrideReason : undefined)
     };
     classifiedOrder.value = null;
-    ElMessage.success(translateMessage('feedback.locationSelectionSaved'));
+    ElMessage.success(translateMessage('wms.workOrderSpecialIssue.locationSelectionSaved'));
   };
 
   // ==================== 库存检查 ====================
   /** 批量检查已填数量的物料库存，回写可用量/状态并分类工单 */
   const handleCheckInventory = async (silent = false) => {
     if (!applyDemandUserSelection()) {
-      if (!silent) ElMessage.warning(translateMessage('feedback.selectRequesterFirst'));
+      if (!silent) ElMessage.warning(translateMessage('wms.common.selectRequesterFirst'));
       return;
     }
     if (!canGenerate.value) {
-      if (!silent) ElMessage.warning(translateMessage('feedback.enterIssueQuantityBeforeCheckingStock'));
+      if (!silent) ElMessage.warning(translateMessage('wms.workOrderSpecialIssue.enterIssueQuantityBeforeCheckingStock'));
       return;
     }
     checkingInventory.value = true;
@@ -972,7 +972,7 @@ function useZpIssue() {
   // ==================== 向导步骤切换 ====================
   const confirmDemandUser = () => {
     if (!applyDemandUserSelection()) {
-      ElMessage.warning(translateMessage('feedback.selectRequester'));
+      ElMessage.warning(translateMessage('wms.workOrderSpecialIssue.selectRequester'));
       return;
     }
     activeStep.value = 1;
@@ -990,15 +990,15 @@ function useZpIssue() {
   // ==================== 确认备料并分类 ====================
   const confirmClassify = async () => {
     if (!workOrder.value) {
-      ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
+      ElMessage.warning(translateMessage('wms.common.selectAWorkOrderFirst'));
       return;
     }
     if (!applyDemandUserSelection()) {
-      ElMessage.warning(translateMessage('feedback.selectRequesterFirst'));
+      ElMessage.warning(translateMessage('wms.common.selectRequesterFirst'));
       return;
     }
     if (!canGenerate.value) {
-      ElMessage.warning(translateMessage('feedback.addMaterialAndEnterIssueQuantity'));
+      ElMessage.warning(translateMessage('wms.workOrderSpecialIssue.addMaterialAndEnterIssueQuantity'));
       return;
     }
     classifyLoading.value = true;
@@ -1016,11 +1016,11 @@ function useZpIssue() {
   // ==================== 生成备料计划 ====================
   const openTargetLocationDialog = async () => {
     if (!workOrder.value) {
-      ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
+      ElMessage.warning(translateMessage('wms.common.selectAWorkOrderFirst'));
       return;
     }
     if (!canGenerate.value) {
-      ElMessage.warning(translateMessage('feedback.addMaterialAndEnterIssueQuantity'));
+      ElMessage.warning(translateMessage('wms.workOrderSpecialIssue.addMaterialAndEnterIssueQuantity'));
       return;
     }
     if (!classifiedOrder.value) {
@@ -1165,7 +1165,7 @@ function useZpIssue() {
       return;
     }
     try {
-      await ElMessageBox.confirm(`将对 ${issueOutBoList.length} 条${routeLabel}库位需求执行 ${movementType.value} 扣料，是否继续？`, `确认 ${movementType.value} 扣料`, { type: 'warning' });
+      await ElMessageBox.confirm(`${translateMessage('wms.auto.willExecute_5f5b32')} ${issueOutBoList.length} ${translateMessage('common.label.records')}${routeLabel}${translateMessage('wms.auto.storageLocationDemandExecution_9ce5d3')} ${movementType.value} ${translateMessage('wms.auto.materialDeductionDoYou_059d74')}`, `${translateMessage('common.fields.confirm')} ${movementType.value} ${translateMessage('wms.auto.materialDeduction_99475a')}`, { type: 'warning' });
       const res = await prepLocationRecIssueOut({ issueOutBoList });
       if (res.code !== HttpStatus.SUCCESS) {
         resultStatus.value = false;
@@ -1223,7 +1223,7 @@ function useZpIssue() {
     }
     submittingCombined.value = true;
     try {
-      await ElMessageBox.confirm(`将对 ${issueOutBoList.length} 条自动仓+线边仓需求合并执行 ${movementType.value} 扣料，是否继续？`, `确认 ${movementType.value} 扣料`, { type: 'warning' });
+      await ElMessageBox.confirm(`${translateMessage('wms.auto.willExecute_5f5b32')} ${issueOutBoList.length} ${translateMessage('wms.auto.combinedExecutionOfAutomated_eb2613')} ${movementType.value} ${translateMessage('wms.auto.materialDeductionDoYou_059d74')}`, `${translateMessage('common.fields.confirm')} ${movementType.value} ${translateMessage('wms.auto.materialDeduction_99475a')}`, { type: 'warning' });
       const res = await prepLocationRecIssueOut({ issueOutBoList });
       if (res.code !== HttpStatus.SUCCESS) {
         resultStatus.value = false;
@@ -1262,7 +1262,7 @@ function useZpIssue() {
     if (generatedDemand.value?.issueId) {
       currentIssueId.value = generatedDemand.value.issueId;
       issueDrawerVisible.value = true;
-    } else ElMessage.info(translateMessage('feedback.noIssueDocumentLinked'));
+    } else ElMessage.info(translateMessage('wms.common.noIssueDocumentLinked'));
   };
 
   const startNewIssue = async () => {

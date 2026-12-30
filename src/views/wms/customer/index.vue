@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
-              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerCode')" prop="customerCode">
+              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.customerName')" prop="customerName">
-              <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerName')" prop="customerName">
+              <el-input v-model="queryParams.customerName" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:customer:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:customer:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:customer:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:customer:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:customer:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:customer:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:customer:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:customer:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,28 +40,28 @@
 
       <el-table v-loading="loading" :data="customerList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.customerCode')" align="center" prop="customerCode" />
-        <el-table-column :label="$t('fields.customerName')" align="center" prop="customerName" />
-        <el-table-column :label="$t('pageLabels.countryCode')" align="center" prop="countryCode" />
-        <el-table-column :label="$t('pageLabels.countryName')" align="center" prop="countryName" />
-        <el-table-column :label="$t('fields.language')" align="center" prop="language" />
-        <el-table-column :label="$t('fields.address')" align="center" prop="address" />
-        <el-table-column :label="$t('fields.city')" align="center" prop="city" />
-        <el-table-column :label="$t('pageLabels.region')" align="center" prop="region" />
-        <el-table-column :label="$t('pageLabels.postalCode')" align="center" prop="postalCode" />
-        <el-table-column :label="$t('fields.contact')" align="center" prop="contactPerson" />
-        <el-table-column :label="$t('pageLabels.phone')" align="center" prop="phone" />
-        <el-table-column :label="$t('pageLabels.fax')" align="center" prop="fax" />
-        <el-table-column :label="$t('pageLabels.extension')" align="center" prop="extension" />
-        <el-table-column :label="$t('pageLabels.email')" align="center" prop="email" />
-        <el-table-column label="状态：1-有效 0-无效" align="center" prop="status" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.customerCode')" align="center" prop="customerCode" />
+        <el-table-column :label="$t('common.fields.customerName')" align="center" prop="customerName" />
+        <el-table-column :label="$t('wms.common.countryCode')" align="center" prop="countryCode" />
+        <el-table-column :label="$t('wms.common.countryName')" align="center" prop="countryName" />
+        <el-table-column :label="$t('common.fields.language')" align="center" prop="language" />
+        <el-table-column :label="$t('common.fields.address')" align="center" prop="address" />
+        <el-table-column :label="$t('common.fields.city')" align="center" prop="city" />
+        <el-table-column :label="$t('wms.common.region')" align="center" prop="region" />
+        <el-table-column :label="$t('wms.common.postalCode')" align="center" prop="postalCode" />
+        <el-table-column :label="$t('common.fields.contact')" align="center" prop="contactPerson" />
+        <el-table-column :label="$t('wms.common.phone')" align="center" prop="phone" />
+        <el-table-column :label="$t('wms.common.fax')" align="center" prop="fax" />
+        <el-table-column :label="$t('wms.common.extension')" align="center" prop="extension" />
+        <el-table-column :label="$t('wms.common.email')" align="center" prop="email" />
+        <el-table-column :label="$t('wms.auto.statusActiveInactive_a600ac')" align="center" prop="status" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:customer:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:customer:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -73,56 +73,56 @@
     <!-- 添加或修改客户档案对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="customerFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
-          <el-input v-model="form.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" />
+        <el-form-item :label="$t('common.fields.customerCode')" prop="customerCode">
+          <el-input v-model="form.customerCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.customerName')" prop="customerName">
-          <el-input v-model="form.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" />
+        <el-form-item :label="$t('common.fields.customerName')" prop="customerName">
+          <el-input v-model="form.customerName" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerName') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.countryCode')" prop="countryCode">
-          <el-input v-model="form.countryCode" :placeholder="$t('common.enter', { field: $t('pageLabels.countryCode') })" />
+        <el-form-item :label="$t('wms.common.countryCode')" prop="countryCode">
+          <el-input v-model="form.countryCode" :placeholder="$t('common.message.enter', { field: $t('wms.common.countryCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.countryName')" prop="countryName">
-          <el-input v-model="form.countryName" :placeholder="$t('common.enter', { field: $t('pageLabels.countryName') })" />
+        <el-form-item :label="$t('wms.common.countryName')" prop="countryName">
+          <el-input v-model="form.countryName" :placeholder="$t('common.message.enter', { field: $t('wms.common.countryName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.language')" prop="language">
-          <el-input v-model="form.language" :placeholder="$t('common.enter', { field: $t('fields.language') })" />
+        <el-form-item :label="$t('common.fields.language')" prop="language">
+          <el-input v-model="form.language" :placeholder="$t('common.message.enter', { field: $t('common.fields.language') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.address')" prop="address">
-          <el-input v-model="form.address" :placeholder="$t('common.enter', { field: $t('fields.address') })" />
+        <el-form-item :label="$t('common.fields.address')" prop="address">
+          <el-input v-model="form.address" :placeholder="$t('common.message.enter', { field: $t('common.fields.address') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.city')" prop="city">
-          <el-input v-model="form.city" :placeholder="$t('common.enter', { field: $t('fields.city') })" />
+        <el-form-item :label="$t('common.fields.city')" prop="city">
+          <el-input v-model="form.city" :placeholder="$t('common.message.enter', { field: $t('common.fields.city') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.region')" prop="region">
-          <el-input v-model="form.region" :placeholder="$t('common.enter', { field: $t('pageLabels.region') })" />
+        <el-form-item :label="$t('wms.common.region')" prop="region">
+          <el-input v-model="form.region" :placeholder="$t('common.message.enter', { field: $t('wms.common.region') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.postalCode')" prop="postalCode">
-          <el-input v-model="form.postalCode" :placeholder="$t('common.enter', { field: $t('pageLabels.postalCode') })" />
+        <el-form-item :label="$t('wms.common.postalCode')" prop="postalCode">
+          <el-input v-model="form.postalCode" :placeholder="$t('common.message.enter', { field: $t('wms.common.postalCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.contact')" prop="contactPerson">
-          <el-input v-model="form.contactPerson" :placeholder="$t('common.enter', { field: $t('fields.contact') })" />
+        <el-form-item :label="$t('common.fields.contact')" prop="contactPerson">
+          <el-input v-model="form.contactPerson" :placeholder="$t('common.message.enter', { field: $t('common.fields.contact') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.phone')" prop="phone">
-          <el-input v-model="form.phone" :placeholder="$t('common.enter', { field: $t('pageLabels.phone') })" />
+        <el-form-item :label="$t('wms.common.phone')" prop="phone">
+          <el-input v-model="form.phone" :placeholder="$t('common.message.enter', { field: $t('wms.common.phone') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.fax')" prop="fax">
-          <el-input v-model="form.fax" :placeholder="$t('common.enter', { field: $t('pageLabels.fax') })" />
+        <el-form-item :label="$t('wms.common.fax')" prop="fax">
+          <el-input v-model="form.fax" :placeholder="$t('common.message.enter', { field: $t('wms.common.fax') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.extension')" prop="extension">
-          <el-input v-model="form.extension" :placeholder="$t('common.enter', { field: $t('pageLabels.extension') })" />
+        <el-form-item :label="$t('wms.common.extension')" prop="extension">
+          <el-input v-model="form.extension" :placeholder="$t('common.message.enter', { field: $t('wms.common.extension') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.email')" prop="email">
-          <el-input v-model="form.email" :placeholder="$t('common.enter', { field: $t('pageLabels.email') })" />
+        <el-form-item :label="$t('wms.common.email')" prop="email">
+          <el-input v-model="form.email" :placeholder="$t('common.message.enter', { field: $t('wms.common.email') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-            <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+            <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -203,7 +203,7 @@ const data = reactive<PageData<CustomerForm, CustomerQuery>>({
       { required: true, message: requiredFieldMessage('customerCode'), trigger: "blur" }
     ],
     status: [
-      { required: true, message: validationMessage('validation.statusRequired1Active0'), trigger: "change" }
+      { required: true, message: validationMessage('common.validation.statusRequired1Active0'), trigger: "change" }
     ],
   }
 });
@@ -277,7 +277,7 @@ const submitForm = () => {
       } else {
         await addCustomer(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -289,7 +289,7 @@ const handleDelete = async (row?: CustomerVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('customerRecord', _ids)).finally(() => loading.value = false);
   await delCustomer(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 }
 

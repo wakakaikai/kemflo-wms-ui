@@ -4,23 +4,23 @@
       <div v-show="showSearch" class="mb-[10px] search-container">
         <el-card shadow="hover" class="search-card">
           <el-form ref="queryFormRef" :model="queryParams" :rules="rules" :inline="true">
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <HistoryInput ref="shopOrderInputRef" v-model.trim="queryParams.shopOrder" :config="shopOrderConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" @keyup.enter="handleQuery">
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <HistoryInput ref="shopOrderInputRef" v-model.trim="queryParams.shopOrder" :config="shopOrderConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" @keyup.enter="handleQuery">
                 <template #append>
                   <el-button icon="Search" @click="openShopOrderDialog" />
                 </template>
               </HistoryInput>
             </el-form-item>
-            <el-form-item :label="$t('fields.barcode')" prop="sfcStr">
-              <el-input v-model="queryParams.sfcStr" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleQuery" readonly>
+            <el-form-item :label="$t('common.fields.barcode')" prop="sfcStr">
+              <el-input v-model="queryParams.sfcStr" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcode') })" clearable @keyup.enter="handleQuery" readonly>
                 <template #append>
-                  <el-button icon="CopyDocument" @click="openBatchInputDialog" title="批量录入条码" />
+                  <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('mes.auto.batchBarcodeEntry_c7b406')" />
                 </template>
               </el-input>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -40,11 +40,11 @@
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderSfc:remove']">删除</el-button>
           </el-col>-->
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderSfc:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderSfc:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button color="#34d399" class="text-white flex-1" :disabled="multiple" icon="Printer" @click="handleAddPrintCount" v-hasPermi="['mes:shopOrderSfcReprintAuthorizeHistory:add']"
-              >打印授权</el-button
+              >{{ $t('mes.auto.printAuthorization_5a0321') }}</el-button
             >
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -53,15 +53,15 @@
 
       <el-table ref="shopOrderSfcTableRef" v-loading="loading" :data="shopOrderSfcList" @selection-change="handleSelectionChange" row-key="id" border stripe fixed-header fit>
         <el-table-column type="selection" width="55" align="center" :reserve-selection="true" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column :label="$t('fields.barcode')" align="center" prop="sfc" />
-        <el-table-column :label="$t('pageLabels.barcodeCount')" align="center" prop="qty" />
-        <el-table-column label="标签可打印次数" align="center" prop="normalPrintQuantity" />
-        <el-table-column label="即扫即打次数" align="center" prop="promptlyPrintQuantity" />
-        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" />
-        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('common.fields.barcode')" align="center" prop="sfc" />
+        <el-table-column :label="$t('common.label.barcodeCount')" align="center" prop="qty" />
+        <el-table-column :label="$t('mes.auto.numberOfTimesThe_35224e')" align="center" prop="normalPrintQuantity" />
+        <el-table-column :label="$t('mes.auto.numberOfScanAnd_5b63eb')" align="center" prop="promptlyPrintQuantity" />
+        <el-table-column :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" />
+        <el-table-column :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" />
         <!--        <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
@@ -79,32 +79,32 @@
     <!-- 添加或修改工单下达的条码对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderSfcFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.workOrderLine')" prop="shopOrderBo">
-          <el-input v-model="form.shopOrderBo" :placeholder="$t('common.enter', { field: $t('fields.workOrderLine') })" />
+        <el-form-item :label="$t('common.fields.workOrderLine')" prop="shopOrderBo">
+          <el-input v-model="form.shopOrderBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderLine') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.barcodeLine')" prop="sfcBo">
-          <el-input v-model="form.sfcBo" :placeholder="$t('common.enter', { field: $t('fields.barcodeLine') })" />
+        <el-form-item :label="$t('common.fields.barcodeLine')" prop="sfcBo">
+          <el-input v-model="form.sfcBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcodeLine') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.barcodeCount')" prop="qty">
-          <el-input v-model="form.qty" :placeholder="$t('common.enter', { field: $t('pageLabels.barcodeCount') })" />
+        <el-form-item :label="$t('common.label.barcodeCount')" prop="qty">
+          <el-input v-model="form.qty" :placeholder="$t('common.message.enter', { field: $t('common.label.barcodeCount') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.batchNumber')" prop="batchId">
-          <el-input v-model="form.batchId" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" />
+        <el-form-item :label="$t('common.fields.batchNumber')" prop="batchId">
+          <el-input v-model="form.batchId" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
 
     <!-- 批量输入对话框 -->
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" title="批量录入条码" placeholder="请输入条码，支持多行粘贴" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('mes.auto.batchBarcodeEntry_c7b406')" :placeholder="$t('mes.auto.pleaseEnterTheBarcode_78ad8c')" @confirm="handleBatchInputConfirm" />
 
     <!-- 添加打印次数对话框 -->
     <AddPrintCountDialog ref="addPrintCountDialogRef" :selectedShopOrderSfcList="selectedShopOrderSfcList" @confirm="confirmAddPrintCount" />
@@ -309,7 +309,7 @@ const submitForm = () => {
       } else {
         await addShopOrderSfc(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -321,7 +321,7 @@ const handleDelete = async (row?: ShopOrderSfcVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('releasedBarcode', _ids)).finally(() => (loading.value = false));
   await delShopOrderSfc(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
@@ -354,7 +354,7 @@ const handleAddPrintCount = () => {
     ? selectedShopOrderSfcList.value.filter((item) => String(item.shopOrder || '').trim() === currentShopOrder)
     : selectedShopOrderSfcList.value;
   if (!selectedList.length) {
-    proxy.$message.error('请选择一条要增加打印次数的数据');
+    proxy.$message.error(translateMessage('mes.auto.pleaseSelectAData_d64839'));
     return;
   }
   selectedShopOrderSfcList.value = selectedList;

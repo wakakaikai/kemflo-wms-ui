@@ -12,11 +12,11 @@ export const QMS352_EXCEL_TEMPLATE_URL = 'qms352/excel/importTemplate';
  */
 export const QMS352_TEMPLATE_NAME: Record<Qms352ExcelBizType, string> = {
   receiveCompleted: 'qms352_已完成检验归档模板',
-  materialException: 'qms352_物料异常归档模板',
+  materialException: 'qms352_来料异常归档模板',
   faiArchive: 'qms352_首件检验完单归档模板',
   patArchive: 'qms352_巡检完单归档模板',
   fqcArchive: 'qms352_FQC完单归档模板',
-  ortArchive: 'qms352_可靠性检验完单归档模板',
+  processIssue: 'qms352_制程异常归档模板',
   bftArchive: 'qms352_老化功能测试完单归档模板',
   productSnTrace: 'qms352_产品SN追溯模板',
   repairRecord: 'qms352_维修记录模板',
@@ -28,17 +28,17 @@ export const QMS352_TEMPLATE_NAME: Record<Qms352ExcelBizType, string> = {
  * 页面可选业务类型。
  */
 export const QMS352_EXCEL_BIZ_OPTIONS: Qms352ExcelBizOption[] = [
-  { value: 'receiveCompleted', label: '已完成检验归档', group: 'iqc' },
-  { value: 'materialException', label: '物料异常归档', group: 'iqc' },
-  { value: 'faiArchive', label: '首件检验完单归档', group: 'pq' },
-  { value: 'patArchive', label: '巡检完单归档', group: 'pq' },
-  { value: 'fqcArchive', label: 'FQC完单归档', group: 'pq' },
-  { value: 'ortArchive', label: '可靠性检验完单归档', group: 'pq' },
-  { value: 'bftArchive', label: '老化功能测试完单归档', group: 'pq' },
-  { value: 'productSnTrace', label: '产品SN追溯创建', group: 'pq' },
-  { value: 'repairRecord', label: '维修记录新增', group: 'pq' },
-  { value: 'productionYield', label: '生产良率数据新增', group: 'pq' },
-  { value: 'materialDefect', label: '关键物料上线不良统计', group: 'pq' }
+  { value: 'receiveCompleted', label: 'qms.qms352.biz.receiveCompleted', group: 'iqc' },
+  { value: 'materialException', label: 'qms.qms352.biz.materialException', group: 'iqc' },
+  { value: 'faiArchive', label: 'qms.qms352.biz.faiArchive', group: 'pq' },
+  { value: 'patArchive', label: 'qms.qms352.biz.patArchive', group: 'pq' },
+  { value: 'fqcArchive', label: 'qms.qms352.biz.fqcArchive', group: 'pq' },
+  { value: 'processIssue', label: 'qms.qms352.biz.processIssue', group: 'pq' },
+  { value: 'bftArchive', label: 'qms.qms352.biz.bftArchive', group: 'pq' },
+  { value: 'productSnTrace', label: 'qms.qms352.biz.productSnTrace', group: 'pq' },
+  { value: 'repairRecord', label: 'qms.qms352.biz.repairRecord', group: 'pq' },
+  { value: 'productionYield', label: 'qms.qms352.biz.productionYield', group: 'pq' },
+  { value: 'materialDefect', label: 'qms.qms352.biz.materialDefect', group: 'pq' }
 ];
 
 /**

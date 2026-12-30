@@ -843,3 +843,25 @@ export interface ShopOrderReportQuery extends PageQuery {
    */
   params?: any;
 }
+
+export interface ShopOrderReportPanelVO {
+  /**
+   * 工作中心
+   */
+  workCenter?: string;
+
+  /**
+   * 工单报工记录列表
+   */
+  reportList: ShopOrderReportVO[];
+
+  /**
+   * 已报工数：mes_erp_integration_message 中 counted = true 的 qty 累计
+   */
+  qtyReportedCounted?: number;
+
+  /**
+   * 待上传数：mes_shop_order_report 中 status 非 3 且非 -1 的 qtyReport 累计
+   */
+  qtyPendingUpload?: number;
+}

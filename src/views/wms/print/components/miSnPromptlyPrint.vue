@@ -6,10 +6,10 @@
         <!-- 扫描条码输入框 -->
         <el-form label-position="top" :model="workOrderInfo" :rules="rules" ref="settingFormRef">
           <!-- 打印机选择 -->
-          <el-form-item label="选择打印机">
-            <el-select v-model="selectedPrinter" placeholder="请选择打印机" style="width: 100%" filterable @change="onPrinterChange">
+          <el-form-item :label="$t('wms.print.selectPrinter')">
+            <el-select v-model="selectedPrinter" :placeholder="$t('common.message.choose', { field: $t('wms.print.printer') })" style="width: 100%" filterable @change="onPrinterChange">
               <template #prefix>
-                <el-button text @click="refreshPrinterList" :title="$t('pageLabels.refreshAllSettings')">
+                <el-button text @click="refreshPrinterList" :title="$t('wms.print.refreshAllSettings')">
                   <el-icon>
                     <Refresh />
                   </el-icon>
@@ -18,17 +18,17 @@
               <el-option v-for="printer in printerList" :key="printer.name" :label="printer.name" :value="printer.name">
                 <div class="printer-option">
                   <span>{{ printer.name }}</span>
-                  <span v-if="printer.isDefault" class="printer-default">{{ $t('pageLabels.default') }}</span>
+                  <span v-if="printer.isDefault" class="printer-default">{{ $t('common.label.default') }}</span>
                 </div>
               </el-option>
             </el-select>
           </el-form-item>
 
           <!-- 纸张选择 -->
-          <el-form-item label="选择纸张">
-            <el-select v-model="selectedPaper" :placeholder="$t('feedback.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
+          <el-form-item :label="$t('wms.print.selectPaper')">
+            <el-select v-model="selectedPaper" :placeholder="$t('wms.print.selectAPrinterFirst')" style="width: 100%" filterable :disabled="!selectedPrinter" @change="onPaperChange">
               <template #prefix>
-                <el-button text @click="refreshPapers" icon="Refresh" :title="$t('pageLabels.refreshAllSettings')"></el-button>
+                <el-button text @click="refreshPapers" icon="Refresh" :title="$t('wms.print.refreshAllSettings')"></el-button>
               </template>
               <el-option v-for="paper in paperList" :key="paper.value" :label="paper.label" :value="paper.value">
                 <div class="paper-option">
@@ -39,8 +39,8 @@
           </el-form-item>
 
           <!-- 工单号码 -->
-          <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
-            <el-input v-model="workOrderInfo.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })" readonly>
+          <el-form-item :label="$t('common.fields.workOrderNumberField')" prop="shopOrder">
+            <el-input v-model="workOrderInfo.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumberField') })" readonly>
               <template #append>
                 <el-button icon="Search" @click="showShopOrderDialog" />
               </template>
@@ -53,8 +53,8 @@
           </el-form-item>
 
           <!-- 扫描条码输入 -->
-          <el-form-item label="扫描条码">
-            <el-input ref="scanInputRef" v-model="scanInput" placeholder="请扫描条码" @keydown.enter.prevent="keyDownTab" @keydown.tab.prevent="keyDownTab" autofocus clearable></el-input>
+          <el-form-item :label="$t('wms.auto.scanBarcode_47c638')">
+            <el-input ref="scanInputRef" v-model="scanInput" :placeholder="$t('wms.auto.pleaseScanTheBarcode_a57ca2')" @keydown.enter.prevent="keyDownTab" @keydown.tab.prevent="keyDownTab" autofocus clearable></el-input>
           </el-form-item>
 
           <!-- 打印份数 -->
@@ -81,7 +81,7 @@
         <div class="preview-container">
           <div class="preview-header">
             <div class="header-left">
-              <h3>MI即扫即打预览(47mm*30mm)</h3>
+              <h3>{{ $t('wms.auto.miScanAndPrint_ba9e4d') }}</h3>
             </div>
           </div>
           <el-alert v-if="apiMessage" :title="apiMessage" :type="apiMessageType" show-icon closable class="preview-api-alert" @close="apiMessage = ''" />
@@ -96,7 +96,7 @@
                     <!-- 标签顶部：项目描述及颜色 -->
                     <div class="top-section">
                       <span class="product-description">{{ workOrderInfo.productDesc }}</span>
-                      <span class="product-color">颜色：{{ workOrderInfo.color }}</span>
+                      <span class="product-color">{{ $t('wms.auto.color_c82460') }}{{ workOrderInfo.color }}</span>
                     </div>
 
                     <!-- 条形码区域 -->
@@ -128,11 +128,11 @@
 
                     <div class="footer-row">
                       <div class="footer-left">
-                        <span class="production-date">生产日期：{{ workOrderInfo.productDate }}</span>
+                        <span class="production-date">{{ $t('wms.auto.productionDate_43784b') }}{{ workOrderInfo.productDate }}</span>
                       </div>
                       <div class="footer-right">
                         <div class="cert-box">
-                          <span class="cert-text">合格证 已检验</span>
+                          <span class="cert-text">{{ $t('wms.auto.certificateOfConformityInspected_6430f8') }}</span>
                         </div>
                       </div>
                     </div>
@@ -142,7 +142,7 @@
                 <!-- 扫描历史面板 -->
                 <div class="scan-history-panel">
                   <div class="history-header">
-                    <h4>扫描历史</h4>
+                    <h4>{{ $t('wms.auto.scanHistory_216d58') }}</h4>
                   </div>
                   <div class="history-list">
                     <div v-for="(item, index) in scanHistory" :key="index" class="history-item">
@@ -157,10 +157,10 @@
               <!-- 预览信息 -->
               <div class="preview-info">
                 <el-descriptions :column="2" size="small" border>
-                  <el-descriptions-item label="标签尺寸">47mm × 30mm</el-descriptions-item>
-                  <el-descriptions-item label="打印份数">{{ copies }} 份</el-descriptions-item>
-                  <el-descriptions-item label="当前缩放">{{ (zoom * 100).toFixed(0) }}%</el-descriptions-item>
-                  <el-descriptions-item label="当前打印机" :span="2">{{ selectedPrinter || '未选择' }}</el-descriptions-item>
+                  <el-descriptions-item :label="$t('wms.auto.labelSize_a2c9e5')">47mm × 30mm</el-descriptions-item>
+                  <el-descriptions-item :label="$t('wms.auto.numberOfCopiesTo_779444')">{{ copies }} {{ $t('wms.auto.copies_aa9f1a') }}</el-descriptions-item>
+                  <el-descriptions-item :label="$t('wms.auto.currentZoom_d962d9')">{{ (zoom * 100).toFixed(0) }}%</el-descriptions-item>
+                  <el-descriptions-item :label="$t('wms.auto.currentPrinter_ff03ba')" :span="2">{{ selectedPrinter || $t('wms.auto.notSelected_53e2db') }}</el-descriptions-item>
                 </el-descriptions>
               </div>
             </div>
@@ -310,7 +310,7 @@ const getShopOrderList = async () => {
 const getPrintersFromLodop = (): Array<{ name: string; isDefault: boolean }> => {
   const LODOP = getLodop();
   if (!LODOP) {
-    proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
+    proxy.$modal.msgError(translateMessage('wms.print.lodopPrintServiceMissingInstallTheLodopPlugin'));
     return [];
   }
 
@@ -352,7 +352,7 @@ const getPaperList = (printerName: string) => {
   try {
     const LODOP = getLodop();
     if (!LODOP) {
-      proxy.$modal.msgError(translateMessage('feedback.lodopPrintServiceMissingInstallTheLodopPlugin'));
+      proxy.$modal.msgError(translateMessage('wms.print.lodopPrintServiceMissingInstallTheLodopPlugin'));
       return [];
     }
 
@@ -407,7 +407,7 @@ const getPaperList = (printerName: string) => {
 // 刷新纸张列表
 const refreshPapers = async () => {
   if (!selectedPrinter.value) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAPrinterFirst'));
+    proxy.$modal.msgWarning(translateMessage('wms.print.selectAPrinterFirst'));
     return;
   }
 
@@ -484,7 +484,7 @@ const EAN_PARITY = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 
 const EAN_GUARD_MODULES = new Set([0, 2, 46, 48, 92, 94]);
 
 const buildEan13Modules = (content: string) => {
-  if (!/^\d{13}$/.test(content)) throw new Error('69码必须是13位数字');
+  if (!/^\d{13}$/.test(content)) throw new Error(translateMessage('wms.auto.theCodeMustBe_0ef324'));
   const digits = [...content].map(Number);
   const parity = EAN_PARITY[digits[0]];
   let modules = '101';
@@ -576,7 +576,7 @@ const paintCertificate = (canvas: HTMLCanvasElement, clone: HTMLElement, bounds:
 
 // 按打印机原生分辨率截取网页模板，再转成纯黑白图，保证实物布局与网页预览一致。
 const renderPrintImage = async () => {
-  if (!printContent.value) throw new Error('标签模板尚未加载');
+  if (!printContent.value) throw new Error(translateMessage('wms.auto.labelTemplateHasNot_92ac00'));
 
   await nextTick();
   const clone = printContent.value.cloneNode(true) as HTMLElement;
@@ -597,7 +597,7 @@ const renderPrintImage = async () => {
     barcodeCanvas.height = Math.round((10.3 * TX610_DPI) / 25.4);
     barcodeCanvas.setAttribute('style', 'position:absolute;top:0;left:5.1mm;display:block;width:38.5mm;height:10.3mm;');
     const barcodeContext = barcodeCanvas.getContext('2d');
-    if (!barcodeContext) throw new Error('无法创建69码图像');
+    if (!barcodeContext) throw new Error(translateMessage('wms.auto.unableToCreateGs1_81e736'));
     const moduleWidth = barcodeCanvas.width / 95;
     barcodeContext.fillStyle = '#000000';
     [...modules].forEach((module, index) => {
@@ -625,7 +625,7 @@ const renderPrintImage = async () => {
       height: bounds.height
     });
     const context = canvas.getContext('2d', { willReadFrequently: true });
-    if (!context) throw new Error('无法创建标签图像');
+    if (!context) throw new Error(translateMessage('wms.auto.unableToCreateLabel_391063'));
 
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
     for (let index = 0; index < pixels.data.length; index += 4) {
@@ -741,9 +741,9 @@ const exportLabel = async () => {
     link.href = canvas.toDataURL('image/png');
     link.click();
 
-    proxy.$modal.msgSuccess(translateMessage('feedback.labelExported'));
+    proxy.$modal.msgSuccess(translateMessage('wms.print.labelExported'));
   } catch (error) {
-    proxy.$modal.msgError('导出失败:' + +(error as Error).message);
+    proxy.$modal.msgError(translateMessage('wms.auto.exportFailed_5d489e') + +(error as Error).message);
   }
 };
 

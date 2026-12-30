@@ -10,13 +10,13 @@
         v-if="!item.builtin"
         type="button"
         class="output-remove"
-        :title="$t('common.delete')"
+        :title="$t('common.action.delete')"
         @click="remove(index)"
       >
         <el-icon :size="14"><Delete /></el-icon>
       </button>
     </div>
-    <button type="button" class="section-add" @click="emit('add')">+ 添加变量</button>
+    <button type="button" class="section-add" @click="emit('add')">{{ $t('automation.designer.addVariable') }}</button>
   </div>
 </template>
 

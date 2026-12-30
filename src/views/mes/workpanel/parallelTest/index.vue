@@ -1,5 +1,5 @@
 <template>
-  <div class="header-content">SKYNOMAD澎程 车顶横杆行李架 - N90版</div>
+  <div class="header-content">{{ $t('mes.auto.skynomadRoofCrossbarLuggage_b9dc85') }}</div>
 </template>
 
 <script lang="ts"></script>

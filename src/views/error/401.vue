@@ -1,14 +1,14 @@
 <template>
   <div class="errPage-container">
-    <el-button icon="arrow-left" class="pan-back-btn" @click="back"> {{ $t('common.back') }}</el-button>
+    <el-button icon="arrow-left" class="pan-back-btn" @click="back"> {{ $t('common.action.back') }}</el-button>
     <el-row>
       <el-col :span="12">
-        <h1 class="text-jumbo text-ginormous">401错误!</h1>
-        <h2>您没有访问权限！</h2>
-        <h6>对不起，您没有访问权限，请不要进行非法操作！您可以返回主页面</h6>
+        <h1 class="text-jumbo text-ginormous">{{ $t('common.auto.error_dea484') }}</h1>
+        <h2>{{ $t('common.auto.youDonTHave_be6c81') }}</h2>
+        <h6>{{ $t('common.auto.sorryYouDoNot_fabed7') }}</h6>
         <ul class="list-unstyled">
           <li class="link-type">
-            <router-link to="/"> 回首页 </router-link>
+            <router-link to="/"> {{ $t('common.auto.returnToHomePage_9997e8') }} </router-link>
           </li>
         </ul>
       </el-col>

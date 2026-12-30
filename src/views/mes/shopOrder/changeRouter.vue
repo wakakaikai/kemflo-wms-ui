@@ -1,61 +1,61 @@
 <template>
   <div v-loading="loading" class="route-change-page">
     <div class="action-bar">
-      <el-button icon="ArrowLeft" :disabled="saving" @click="goBack">{{ $t('common.back') }}</el-button>
-      <el-button type="primary" icon="Check" :loading="saving" :disabled="!ready || loading || stepsLoading || !selectedRouter" @click="save">{{ $t('common.save') }}</el-button>
-      <span v-if="context" class="order-label">工单：{{ context.shopOrder }}</span>
+      <el-button icon="ArrowLeft" :disabled="saving" @click="goBack">{{ $t('common.action.back') }}</el-button>
+      <el-button type="primary" icon="Check" :loading="saving" :disabled="!ready || loading || stepsLoading || !selectedRouter" @click="save">{{ $t('common.action.save') }}</el-button>
+      <span v-if="context" class="order-label">{{ $t('common.label.workOrder') }}{{ context.shopOrder }}</span>
     </div>
-    <el-alert v-if="loadFailed" title="工单工序信息加载失败，请重新加载后操作" type="error" show-icon :closable="false">
-      <el-button type="primary" link @click="loadData">重新加载</el-button>
+    <el-alert v-if="loadFailed" :title="$t('mes.auto.failedToLoadWork_7badb4')" type="error" show-icon :closable="false">
+      <el-button type="primary" link @click="loadData">{{ $t('mes.common.reload') }}</el-button>
     </el-alert>
     <el-card v-else shadow="never">
-      <template #header><div class="section-title">工单工序信息</div></template>
+      <template #header><div class="section-title">{{ $t('mes.auto.workOrderProcessInformation_0eda2a') }}</div></template>
       <el-form label-width="150px" :disabled="saving">
         <el-row :gutter="40">
           <el-col :xs="24" :lg="12">
-            <el-form-item label="当前工艺路线"><el-input :model-value="context?.plannedRouter" disabled /></el-form-item>
-            <el-form-item label="当前工艺路线版本"><el-input :model-value="context?.plannedRouterRevision" disabled /></el-form-item>
+            <el-form-item :label="$t('mes.auto.currentProcessRoute_7dfc0f')"><el-input :model-value="context?.plannedRouter" disabled /></el-form-item>
+            <el-form-item :label="$t('mes.auto.currentRoutingVersion_28fded')"><el-input :model-value="context?.plannedRouterRevision" disabled /></el-form-item>
           </el-col>
           <el-col :xs="24" :lg="12">
-            <el-form-item :label="$t('fields.newRouting')" required>
-              <el-input :model-value="selectedRouter?.router" readonly placeholder="请选择新的计划工艺路线">
+            <el-form-item :label="$t('common.fields.newRouting')" required>
+              <el-input :model-value="selectedRouter?.router" readonly :placeholder="$t('mes.auto.pleaseSelectANew_16f764')">
                 <template #append><el-button icon="Search" :disabled="!ready || saving || stepsLoading" @click="openPicker" /></template>
               </el-input>
             </el-form-item>
-            <el-form-item label="新工艺路线版本"><el-input :model-value="selectedRouter?.revision" disabled /></el-form-item>
+            <el-form-item :label="$t('mes.auto.newProcessRouteVersion_d0d929')"><el-input :model-value="selectedRouter?.revision" disabled /></el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <el-table v-loading="stepsLoading" :data="rows" :row-key="rowKey" border max-height="560">
-        <el-table-column :label="$t('fields.stepId')" prop="stepId" width="100" align="center" />
-        <el-table-column :label="$t('fields.operation')" prop="operation" min-width="140" />
-        <el-table-column :label="$t('fields.operationDescription')" prop="operationDescription" min-width="160" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.routingVersion')" min-width="180" align="center"
+        <el-table-column :label="$t('common.fields.stepId')" prop="stepId" width="100" align="center" />
+        <el-table-column :label="$t('common.fields.operation')" prop="operation" min-width="140" />
+        <el-table-column :label="$t('common.fields.operationDescription')" prop="operationDescription" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.routingVersion')" min-width="180" align="center"
           ><template #default="{ row }">{{ row.router }}/{{ row.routerRevision }}</template></el-table-column
         >
-        <el-table-column label="排队中数量" prop="qtyInQueue" width="120" align="center" />
-        <el-table-column :label="$t('fields.workInProgressQuantity')" prop="qtyInWork" width="110" align="center" />
-        <el-table-column label="已完成数量" prop="qtyCompleted" width="120" align="center" />
-        <el-table-column label="新排队工序" min-width="260">
+        <el-table-column :label="$t('mes.auto.numberInQueue_66b8e5')" prop="qtyInQueue" width="120" align="center" />
+        <el-table-column :label="$t('common.fields.workInProgressQuantity')" prop="qtyInWork" width="110" align="center" />
+        <el-table-column :label="$t('mes.auto.completedQuantity_955ef0')" prop="qtyCompleted" width="120" align="center" />
+        <el-table-column :label="$t('mes.auto.newQueuedProcess_730acd')" min-width="260">
           <template #default="{ row }">
-            <el-select v-model="row.newStepId" filterable clearable class="w-full" :disabled="saving || stepsLoading || !selectedRouter || !hasLiveQty(row)" :placeholder="hasLiveQty(row) ? '请选择新排队工序' : '无排队或在制数量'">
+            <el-select v-model="row.newStepId" filterable clearable class="w-full" :disabled="saving || stepsLoading || !selectedRouter || !hasLiveQty(row)" :placeholder="hasLiveQty(row) ? $t('mes.auto.pleaseSelectANew_314be7') : $t('mes.auto.noQueuedOrIn_5616fa')">
               <el-option v-for="step in newSteps" :key="step.stepId" :value="step.stepId" :label="`${step.stepId} · ${step.operation}${step.operationDescription ? ' — ' + step.operationDescription : ''}`" />
             </el-select>
           </template>
         </el-table-column>
       </el-table>
-      <p class="mapping-tip">排队或在制数量大于 0 的工序必须选择新排队工序；保存会同步切换工单及所属条码的工艺路线。</p>
+      <p class="mapping-tip">{{ $t('mes.auto.forOperationsWithA_df6f16') }}</p>
     </el-card>
 
-    <el-dialog v-model="pickerVisible" title="选择新工艺路线" width="850px" append-to-body :close-on-click-modal="false">
-      <el-input v-model="search" clearable prefix-icon="Search" placeholder="搜索工艺路线、版本或描述" class="mb-3" @input="pickerPage = 1" />
+    <el-dialog v-model="pickerVisible" :title="$t('mes.auto.selectANewProcess_73c729')" width="850px" append-to-body :close-on-click-modal="false">
+      <el-input v-model="search" clearable prefix-icon="Search" :placeholder="$t('mes.auto.searchForRoutingVersion_aac592')" class="mb-3" @input="pickerPage = 1" />
       <el-table :data="pickerRows" border highlight-current-row height="360" @current-change="pickerSelection = $event" @row-dblclick="chooseRouter">
-        <el-table-column :label="$t('fields.routing')" prop="router" min-width="160" />
-        <el-table-column :label="$t('fields.version')" prop="revision" width="100" />
-        <el-table-column :label="$t('fields.description')" prop="description" min-width="240" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.routing')" prop="router" min-width="160" />
+        <el-table-column :label="$t('common.fields.version')" prop="revision" width="100" />
+        <el-table-column :label="$t('common.fields.description')" prop="description" min-width="240" show-overflow-tooltip />
       </el-table>
       <pagination :total="filteredRouters.length" v-model:page="pickerPage" v-model:limit="pickerSize" />
-      <template #footer><el-button @click="pickerVisible = false">{{ $t('common.cancel') }}</el-button><el-button type="primary" :disabled="!pickerSelection" @click="chooseRouter(pickerSelection)">{{ $t('common.confirm') }}</el-button></template>
+      <template #footer><el-button @click="pickerVisible = false">{{ $t('common.action.cancel') }}</el-button><el-button type="primary" :disabled="!pickerSelection" @click="chooseRouter(pickerSelection)">{{ $t('common.action.confirm') }}</el-button></template>
     </el-dialog>
   </div>
 </template>
@@ -154,7 +154,7 @@ const save = async () => {
       newPlannedRouterBo: selectedRouter.value.handle,
       operationMappingList: rows.value.map((row) => ({ routerBo: row.routerBo, stepId: row.stepId, operationBo: row.operationBo, newStepId: row.newStepId }))
     });
-    proxy?.$modal.msgSuccess(translateMessage('feedback.routingUpdated'));
+    proxy?.$modal.msgSuccess(translateMessage('mes.shopOrder.routingUpdated'));
     if (proxy?.$tab) proxy.$tab.closeOpenPage({ path: '/mes/shopOrder' });
     else await router.push('/mes/shopOrder');
   } catch {

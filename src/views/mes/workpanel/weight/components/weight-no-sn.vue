@@ -13,7 +13,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[40px]">
                     <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon>
-                    {{ $t('pages.operation') }}
+                    {{ $t('mes.common.operation') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
@@ -29,12 +29,12 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center">
                     <el-icon class="mr-1.5 text-blue-500"><Cpu /></el-icon>
-                    {{ $t('pages.resource') }}
+                    {{ $t('mes.common.resource') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
                   <el-button @click="openResourceDialog" class="dashed-blue-btn min-w-[120px]" size="small">
-                    {{ podConfig.resource || '点击选择资源' }}
+                    {{ podConfig.resource || $t('mes.auto.clickToSelectResources_0e2f05') }}
                   </el-button>
                   <el-button v-if="podConfig.resource" @click="clearSelection('resource')" text size="small" class="!text-gray-400 hover:!text-red-500">
                     <el-icon>
@@ -51,18 +51,18 @@
     <el-card shadow="hover" class="weight-form-card">
       <div class="weight-toolbar mb-3">
         <div class="weight-toolbar-row">
-          <div class="no-sn-toolbar-title">称重采集</div>
+          <div class="no-sn-toolbar-title">{{ $t('mes.auto.weightCollection_d971ff') }}</div>
           <div class="weight-toolbar-actions">
             <button type="button" class="serial-port-switch" :class="{ 'is-connected': isConnected, 'is-connecting': connecting }" :disabled="connecting" @click="handleConnect">
               <span class="serial-led" aria-hidden="true" />
               <span class="serial-status-label">
-                <span class="serial-status-title">{{ connecting ? '连接中' : isConnected ? '已连接' : '未连接' }}</span>
-                <span class="serial-status-hint">{{ connecting ? '请稍候' : isConnected ? '点击断开' : '点击连接' }}</span>
+                <span class="serial-status-title">{{ connecting ? $t('mes.auto.connecting_699ade') : isConnected ? $t('mes.auto.connected_65fe35') : $t('mes.auto.notConnected_f2f3e9') }}</span>
+                <span class="serial-status-hint">{{ connecting ? $t('mes.auto.pleaseWait_cc4403') : isConnected ? $t('mes.auto.tapToDisconnect_9e4808') : $t('mes.auto.tapToConnect_652062') }}</span>
               </span>
             </button>
-            <el-button size="small" @click="getDataCollectionByShopOrder">{{ $t('common.refresh') }}</el-button>
-            <el-button type="primary" size="small" :loading="loading" @click="submitForm">手动提交</el-button>
-            <el-checkbox v-model="autoUpload" size="small" border>自动上传</el-checkbox>
+            <el-button size="small" @click="getDataCollectionByShopOrder">{{ $t('common.action.refresh') }}</el-button>
+            <el-button type="primary" size="small" :loading="loading" @click="submitForm">{{ $t('mes.weight.submitManually') }}</el-button>
+            <el-checkbox v-model="autoUpload" size="small" border>{{ $t('mes.auto.autoUpload_2410c1') }}</el-checkbox>
           </div>
         </div>
         <div v-if="resultMessage">
@@ -77,8 +77,8 @@
       <el-form ref="queryFormRef" :model="workOrderQueryParams" :rules="workOrderRules" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item :label="$t('fields.workOrderNumberField')" prop="shopOrder">
-              <HistoryInput ref="workOrderInputRef" v-model.trim="workOrderQueryParams.shopOrder" :config="shopOrderConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumberField') })">
+            <el-form-item :label="$t('common.fields.workOrderNumberField')" prop="shopOrder">
+              <HistoryInput ref="workOrderInputRef" v-model.trim="workOrderQueryParams.shopOrder" :config="shopOrderConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumberField') })">
                 <template #append>
                   <el-button icon="Search" @click="openShopOrderDialog" />
                 </template>
@@ -86,70 +86,70 @@
             </el-form-item>
           </el-col>
           <el-col :lg="5" :md="5" :sm="24">
-            <el-form-item label="产品料号:" prop="plannedItem">
+            <el-form-item :label="$t('common.label.productCodeLabel')" prop="plannedItem">
               <el-button class="dashed-blue-btn w-[100%]">
                 {{ workOrderQueryParams.plannedItem || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="11" :md="11" :sm="24">
-            <el-form-item label="产品描述:" prop="itemDesc">
+            <el-form-item :label="$t('common.label.productDescription')" prop="itemDesc">
               <el-button class="dashed-blue-btn w-[100%] text-ellipsis">
                 {{ workOrderQueryParams.itemDesc || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item label="数据收集组:" prop="dcGroup">
+            <el-form-item :label="$t('mes.auto.dataCollectionGroup_d53b0d')" prop="dcGroup">
               <el-button class="dashed-blue-btn w-[100%]">
                 {{ workOrderQueryParams.dcGroup || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="5" :md="5" :sm="24">
-            <el-form-item label="产品总数:" prop="qtyToBuild">
+            <el-form-item :label="$t('mes.auto.totalNumberOfProducts_386397')" prop="qtyToBuild">
               <el-button class="dashed-blue-btn w-[100%]">
                 {{ workOrderQueryParams.qtyToBuild != null ? parseFloat(String(workOrderQueryParams.qtyToBuild)) : '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="5" :md="5" :sm="24" :offset="0">
-            <el-form-item label="已称重产品数:" prop="doneWeightQty">
+            <el-form-item :label="$t('mes.auto.numberOfProductsWeighed_a7debb')" prop="doneWeightQty">
               <el-button class="dashed-blue-btn w-[100%]">
                 {{ workOrderQueryParams.doneWeightQty || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="5" :md="5" :sm="24" :offset="1">
-            <el-form-item label="已称重箱数:" prop="doneBoxQty">
+            <el-form-item :label="$t('mes.auto.numberOfBoxesWeighed_ee1e3d')" prop="doneBoxQty">
               <el-button class="dashed-blue-btn w-[100%]">
                 {{ workOrderQueryParams.doneBoxQty || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item label="重量:" prop="actualWeight">
+            <el-form-item :label="$t('mes.auto.weight_f156c6')" prop="actualWeight">
               <el-button class="dashed-blue-btn w-[100%]">
                 <strong> {{ `${workOrderQueryParams.actualWeight || ''} ${workOrderQueryParams.weightUnit || ''}` }}</strong>
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="5" :md="5" :sm="24">
-            <el-form-item label="下限:" prop="itemDesc">
+            <el-form-item :label="$t('mes.auto.lowerLimit_105fa7')" prop="itemDesc">
               <el-button class="dashed-blue-btn w-[100%]">
                 {{ workOrderQueryParams.lowLimit ? parseFloat(workOrderQueryParams.lowLimit) : '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="5" :md="5" :sm="24">
-            <el-form-item label="上限:" prop="itemDesc">
+            <el-form-item :label="$t('mes.auto.upperLimit_80a32e')" prop="itemDesc">
               <el-button class="dashed-blue-btn w-[100%]">
                 {{ workOrderQueryParams.hightLimit ? parseFloat(workOrderQueryParams.hightLimit) : '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="5" :md="5" :sm="24" :offset="1">
-            <el-form-item label="装箱数量:" prop="boxQty">
+            <el-form-item :label="$t('mes.auto.packingQuantity_f6ffa3')" prop="boxQty">
               <el-select v-model="workOrderQueryParams.boxQty" @change="handleBoxQtyChange">
                 <el-option v-for="(option, index) in boxQtyOptions" :key="option.value" :label="option.label" :value="index" />
               </el-select>
@@ -164,19 +164,19 @@
                 'is-pending': latestHistoryRow.result !== 'PASS' && latestHistoryRow.result !== 'FAIL'
               }"
             >
-              <span class="summary-title">最新称重结果</span>
+              <span class="summary-title">{{ $t('mes.weight.latestWeight') }}</span>
               <span class="summary-time">{{ latestHistoryRow.timestamp }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">{{ $t('fields.workOrder') }}</span>
+              <span class="summary-inline-label">{{ $t('common.fields.workOrder') }}</span>
               <span class="hero-sfc">{{ latestHistoryRow.shopOrder }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">{{ $t('pages.weight') }}</span>
+              <span class="summary-inline-label">{{ $t('mes.weight.weight') }}</span>
               <span class="hero-weight">{{ latestHistoryRow.actualWeight }}</span>
               <span class="summary-meta">
-                {{ $t('pages.lowerLimit') }} <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> {{ $t('pages.upperLimit') }} <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
+                {{ $t('common.label.lowerLimit') }} <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> {{ $t('common.label.upperLimit') }} <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
               </span>
               <el-tag class="summary-result-tag" size="small" :type="latestHistoryRow.result === 'PASS' ? 'success' : latestHistoryRow.result === 'FAIL' ? 'danger' : 'warning'">
-                {{ latestHistoryRow.result === 'PASS' ? '成功' : latestHistoryRow.result === 'FAIL' ? '失败' : latestHistoryRow.result }}
+                {{ latestHistoryRow.result === 'PASS' ? $t('common.label.success') : latestHistoryRow.result === 'FAIL' ? $t('common.label.failed') : latestHistoryRow.result }}
               </el-tag>
             </div>
           </el-col>
@@ -191,26 +191,26 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">{{ $t('pageLabels.historicalData') }}</span>
-            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} {{ $t('pages.recordsLabel') }}</span>
+            <span class="history-header-title">{{ $t('mes.common.historicalData') }}</span>
+            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} {{ $t('common.label.recordsLabel') }}</span>
           </div>
-          <el-button type="info" size="small" @click.stop="clearHistoryData">{{ $t('pages.clearHistory') }}</el-button>
+          <el-button type="info" size="small" @click.stop="clearHistoryData">{{ $t('common.label.clearHistory') }}</el-button>
         </div>
       </template>
 
       <div v-show="historyExpanded" class="history-card-body">
         <el-table :data="paginatedHistoryData" style="width: 100%" size="small" max-height="300" border>
-          <el-table-column prop="timestamp" :label="$t('fields.time')" min-width="160" />
-          <el-table-column prop="shopOrder" :label="$t('fields.workOrderNumber')" min-width="140" />
-          <el-table-column prop="item" :label="$t('pages.productCode')" min-width="120" />
-          <el-table-column prop="itemDesc" :label="$t('fields.materialDescription')" min-width="150" />
-          <el-table-column prop="actualWeight" :label="$t('pages.weight')" min-width="90" />
-          <el-table-column prop="lowLimit" :label="$t('pages.lowerLimit')" min-width="80" />
-          <el-table-column prop="hightLimit" :label="$t('pages.upperLimit')" min-width="80" />
-          <el-table-column :label="$t('pages.result')" min-width="80">
+          <el-table-column prop="timestamp" :label="$t('common.fields.time')" min-width="160" />
+          <el-table-column prop="shopOrder" :label="$t('common.fields.workOrderNumber')" min-width="140" />
+          <el-table-column prop="item" :label="$t('common.label.productCode')" min-width="120" />
+          <el-table-column prop="itemDesc" :label="$t('common.fields.materialDescription')" min-width="150" />
+          <el-table-column prop="actualWeight" :label="$t('mes.weight.weight')" min-width="90" />
+          <el-table-column prop="lowLimit" :label="$t('common.label.lowerLimit')" min-width="80" />
+          <el-table-column prop="hightLimit" :label="$t('common.label.upperLimit')" min-width="80" />
+          <el-table-column :label="$t('common.label.result')" min-width="80">
             <template #default="scope">
               <el-tag :type="scope.row.result === 'PASS' ? 'success' : scope.row.result === 'FAIL' ? 'danger' : 'warning'">
-                {{ scope.row.result === 'PASS' ? '成功' : scope.row.result === 'FAIL' ? '失败' : scope.row.result }}
+                {{ scope.row.result === 'PASS' ? $t('common.label.success') : scope.row.result === 'FAIL' ? $t('common.label.failed') : scope.row.result }}
               </el-tag>
             </template>
           </el-table-column>
@@ -227,6 +227,7 @@
 </template>
 
 <script lang="ts" setup>
+import { translateMessage } from '@/utils/i18n';
 import { ShopOrderForm, ShopOrderQuery, ShopOrderVO } from '@/api/mes/shopOrder/types';
 import type { OperationObj, ResourceObj } from '@/components/common-type';
 import ShopOrderDialog from '@/views/mes/workpanel/components/shopOrderDialog.vue';
@@ -831,13 +832,13 @@ onMounted(() => {
     if (lastSegment === 'WGT-NO-SN') {
       saveOperationToLocalStorage({
         operation: 'WGT-NO-SN',
-        operationDesc: '无条码称重'
+        operationDesc: translateMessage('mes.auto.weighingWithoutBarcode_ffecb9')
       });
     }
     if (lastSegment === 'TEST-SAFETY') {
       saveOperationToLocalStorage({
         operation: 'TEST-SAFETY',
-        operationDesc: '安规测试'
+        operationDesc: translateMessage('mes.auto.safetyRegulationTest_8c2cab')
       });
     }
   }

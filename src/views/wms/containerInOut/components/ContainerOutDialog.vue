@@ -1,49 +1,49 @@
 <template>
-  <el-dialog title="容器出库" v-model="visible" width="500px" append-to-body>
+  <el-dialog :title="$t('wms.containerInOut.containerDispatch')" v-model="visible" width="500px" append-to-body>
     <el-form ref="formRef" :model="form" :rules="rules" label-width="auto">
-      <el-form-item :label="$t('fields.materialCode')">
+      <el-form-item :label="$t('common.fields.materialCode')">
         <el-input v-model="form.itemCode" readonly />
       </el-form-item>
-      <el-form-item :label="$t('fields.materialName')">
+      <el-form-item :label="$t('common.fields.materialName')">
         <el-input v-model="form.itemName" readonly />
       </el-form-item>
-      <el-form-item :label="$t('fields.locationCode')">
+      <el-form-item :label="$t('common.fields.locationCode')">
         <el-input v-model="form.locationCode" readonly />
       </el-form-item>
-      <el-form-item :label="$t('pageLabels.stockQuantity')">
+      <el-form-item :label="$t('wms.common.stockQuantity')">
         <el-input v-model="currentStock" readonly />
       </el-form-item>
-      <el-form-item :label="$t('fields.outboundQuantity')" prop="quantity">
-        <el-input-number v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.outboundQuantity') })" :precision="3" :max="maxQuantity" style="width: 100%" />
+      <el-form-item :label="$t('common.fields.outboundQuantity')" prop="quantity">
+        <el-input-number v-model="form.quantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.outboundQuantity') })" :precision="3" :max="maxQuantity" style="width: 100%" />
       </el-form-item>
-      <el-form-item :label="$t('fields.businessPartner')">
+      <el-form-item :label="$t('common.fields.businessPartner')">
         <el-radio-group v-model="businessPartnerType" @change="handleBusinessPartnerTypeChange">
-          <el-radio value="customer">客户</el-radio>
-          <el-radio value="supplier">托外供应商</el-radio>
+          <el-radio value="customer">{{ $t('wms.common.customer') }}</el-radio>
+          <el-radio value="supplier">{{ $t('wms.auto.outsourcedSupplier_7a4f84') }}</el-radio>
         </el-radio-group>
       </el-form-item>
-      <el-form-item v-if="businessPartnerType === 'customer'" label="客户" prop="businessCode">
-        <HistoryInput v-model="form.businessCode" :config="customerCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })">
+      <el-form-item v-if="businessPartnerType === 'customer'" :label="$t('wms.common.customer')" prop="businessCode">
+        <HistoryInput v-model="form.businessCode" :config="customerCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })">
           <template #append>
             <el-button icon="Search" @click="showCustomerDialog()" />
           </template>
         </HistoryInput>
       </el-form-item>
-      <el-form-item v-else label="托外供应商" prop="businessCode">
-        <HistoryInput v-model="form.businessCode" :config="supplierCodeConfig" placeholder="请输入托外供应商代码">
+      <el-form-item v-else :label="$t('wms.auto.outsourcedSupplier_7a4f84')" prop="businessCode">
+        <HistoryInput v-model="form.businessCode" :config="supplierCodeConfig" :placeholder="$t('wms.auto.pleaseEnterTheOutsourced_211afb')">
           <template #append>
             <el-button icon="Search" @click="showSupplierDialog()" />
           </template>
         </HistoryInput>
       </el-form-item>
-      <el-form-item :label="$t('common.remark')" prop="remark">
-        <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+      <el-form-item :label="$t('common.label.remark')" prop="remark">
+        <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
     <CustomerDialog ref="customerDialogRef" @customer-select-call-back="customerSelectCallBack" />
@@ -97,7 +97,7 @@ const rules = computed(() => ({
   businessCode: [
     {
       required: true,
-      message: () => translateMessage(businessPartnerType.value === 'customer' ? 'common.customerRequired' : 'common.vendorRequired'),
+      message: () => translateMessage(businessPartnerType.value === 'customer' ? 'wms.containerInOut.customerRequired' : 'wms.containerInOut.vendorRequired'),
       trigger: 'blur'
     }
   ]
@@ -194,7 +194,7 @@ const submitForm = () => {
         } as InventoryDetailForm).finally(() => {
           buttonLoading.value = false;
         });
-        proxy?.$modal.msgSuccess(translateMessage('feedback.containerDispatched'));
+        proxy?.$modal.msgSuccess(translateMessage('wms.containerInOut.containerDispatched'));
         visible.value = false;
         emit('success');
       } catch {

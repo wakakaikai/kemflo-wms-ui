@@ -16,6 +16,14 @@ export const listWorkCenter = (query?: WorkCenterQuery): AxiosPromise<WorkCenter
   });
 };
 
+export const resolveWorkCenter = (params: { workCenter?: string; resrce?: string }): AxiosPromise<string> => {
+  return request({
+    url: '/mes/workCenter/resolve',
+    method: 'get',
+    params
+  });
+};
+
 /**
  * 查询工作中心档案详细
  * @param id

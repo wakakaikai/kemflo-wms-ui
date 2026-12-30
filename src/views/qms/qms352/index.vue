@@ -3,12 +3,12 @@
     <section class="page-hero">
       <div class="hero-copy">
         <div class="hero-eyebrow"><span class="eyebrow-dot"></span>QMS · SUPPLIER QUALITY</div>
-        <h1>质量数据交换中心</h1>
-        <p>集中处理检验数据归档与质量附件上传，让批量导入、异常报告关联更清晰。</p>
+        <h1>{{ $t('qms.auto.qualityDataExchangeCenter_3743db') }}</h1>
+        <p>{{ $t('qms.auto.centrallyHandleTheArchiving_953d36') }}</p>
         <div class="hero-tags">
-          <span><i class="tag-dot green"></i>模板化导入</span>
-          <span><i class="tag-dot blue"></i>附件 ID 回填</span>
-          <span><i class="tag-dot orange"></i>格式自动校验</span>
+          <span><i class="tag-dot green"></i>{{ $t('qms.auto.templateBasedImport_5d7b49') }}</span>
+          <span><i class="tag-dot blue"></i>{{ $t('qms.auto.attachmentIdBackfill_d56b55') }}</span>
+          <span><i class="tag-dot orange"></i>{{ $t('qms.auto.automaticFormatValidation_9623f5') }}</span>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -27,12 +27,12 @@
     <section class="channel-switcher">
       <button type="button" class="channel-card" :class="{ active: activeTab === 'data' }" @click="activeTab = 'data'">
         <span class="channel-icon excel"><i-ep-document /></span>
-        <span class="channel-content"><strong>Excel 数据导入</strong><small>批量归档检验及物料异常业务数据</small></span>
+        <span class="channel-content"><strong>{{ $t('qms.auto.excelDataImport_43b123') }}</strong><small>{{ $t('qms.auto.batchArchivingOfInspection_9ff160') }}</small></span>
         <span class="channel-state">01</span>
       </button>
       <button type="button" class="channel-card" :class="{ active: activeTab === 'attachment' }" @click="activeTab = 'attachment'">
         <span class="channel-icon attachment"><i-ep-paperclip /></span>
-        <span class="channel-content"><strong>质量附件管理</strong><small>上传图片、PDF、8D 报告并获取附件 ID</small></span>
+        <span class="channel-content"><strong>{{ $t('qms.auto.qualityAttachmentManagement_b9e034') }}</strong><small>{{ $t('qms.auto.uploadImagesPdfs8d_91f5c5') }}</small></span>
         <span class="channel-state">02</span>
       </button>
     </section>
@@ -40,20 +40,20 @@
     <div class="channel-notice">
       <span class="notice-icon"><i-ep-info-filled /></span>
       <div>
-        <strong>请按文件用途选择通道</strong>
-        <p>支持来料质量与制程质量共 11 类 Excel；含明细业务按扁平多行填写，无需 JSON；图片、PDF 与 8D 报告需先上传附件再回填 ID。</p>
+        <strong>{{ $t('qms.auto.pleaseSelectTheChannel_20e0db') }}</strong>
+        <p>{{ $t('qms.auto.supportsATotalOf_6713c2') }}</p>
       </div>
     </div>
 
     <el-tabs v-model="activeTab" class="content-tabs">
       <el-tab-pane name="data">
-        <template #label><span>Excel 数据导入</span></template>
+        <template #label><span>{{ $t('qms.auto.excelDataImport_43b123') }}</span></template>
         <section class="workspace-card">
           <div class="section-heading">
             <div>
               <span class="section-kicker">DATA IMPORT</span>
-              <h2>业务数据批量导入</h2>
-              <p>来料与制程质量按业务类型下载模板并导入；含明细模板统一用「明细类型」多行填写（与已完成检验归档相同，无需 JSON）。</p>
+              <h2>{{ $t('qms.auto.batchImportOfBusiness_75a094') }}</h2>
+              <p>{{ $t('qms.auto.downloadAndImportTemplates_14edd0') }}</p>
             </div>
             <span class="heading-badge">XLS / XLSX</span>
           </div>
@@ -63,30 +63,30 @@
           <div class="step-card">
             <div class="step-index">01</div>
             <div class="step-main">
-              <div class="step-title"><strong>选择数据类型</strong><span>不同业务类型使用独立模板，请勿混用</span></div>
+              <div class="step-title"><strong>{{ $t('qms.auto.selectDataType_78321a') }}</strong><span>{{ $t('qms.auto.differentBusinessTypesUse_c03b3a') }}</span></div>
               <el-select v-model="bizType" class="biz-selector" filterable style="width: min(100%, 420px)">
-                <el-option-group label="来料质量">
-                  <el-option v-for="item in iqcBizOptions" :key="item.value" :label="item.label" :value="item.value" />
+                <el-option-group :label="$t('qms.auto.incomingMaterialQuality_60a787')">
+                  <el-option v-for="item in iqcBizOptions" :key="item.value" :label="$t(item.label)" :value="item.value" />
                 </el-option-group>
-                <el-option-group label="制程质量">
-                  <el-option v-for="item in pqBizOptions" :key="item.value" :label="item.label" :value="item.value" />
+                <el-option-group :label="$t('qms.auto.manufacturingProcessQuality_5e4ff0')">
+                  <el-option v-for="item in pqBizOptions" :key="item.value" :label="$t(item.label)" :value="item.value" />
                 </el-option-group>
               </el-select>
             </div>
-            <el-button v-hasPermi="['qms352:excel:import']" class="template-button" type="primary" plain icon="Download" @click="downloadTemplate">下载对应模板</el-button>
+            <el-button v-hasPermi="['qms352:excel:import']" class="template-button" type="primary" plain icon="Download" @click="downloadTemplate">{{ $t('qms.qms352.downloadMatchingTemplate') }}</el-button>
           </div>
 
           <div class="step-card upload-step">
             <div class="step-index">02</div>
             <div class="step-main full-width">
-              <div class="step-title"><strong>上传填写后的模板</strong><span>上传前请确认必填列和日期、数量格式</span></div>
+              <div class="step-title"><strong>{{ $t('qms.auto.uploadTheCompletedTemplate_d0e780') }}</strong><span>{{ $t('qms.auto.pleaseConfirmTheRequired_682499') }}</span></div>
               <el-upload ref="dataUploadRef" class="modern-upload" drag :limit="1" accept=".xlsx,.xls" :headers="globalHeaders()" :action="dataUploadUrl" :disabled="dataUploading" :before-upload="beforeDataUpload" :on-progress="onDataProgress" :on-success="onDataSuccess" :on-error="onDataError" :auto-upload="false">
                 <div class="upload-illustration">
                   <i-ep-upload-filled />
                 </div>
-                <div class="upload-title">拖放 Excel 文件到这里</div>
-                <div class="upload-subtitle">或者 <em>浏览本地文件</em>，单次仅处理一个业务表</div>
-                <div class="upload-formats"><span>.XLS</span><span>.XLSX</span><small>业务表不会保存为 QMS 附件</small></div>
+                <div class="upload-title">{{ $t('qms.auto.dragAndDropThe_0fefd6') }}</div>
+                <div class="upload-subtitle">{{ $t('qms.auto.or_3fbe3e') }} <em>{{ $t('qms.auto.browseLocalFiles_74c916') }}</em>{{ $t('qms.auto.onlyOneBusinessTable_176d06') }}</div>
+                <div class="upload-formats"><span>.XLS</span><span>.XLSX</span><small>{{ $t('qms.auto.theBusinessTableWill_85707a') }}</small></div>
               </el-upload>
             </div>
           </div>
@@ -94,21 +94,21 @@
           <div class="action-bar">
             <div class="action-tip">
               <i-ep-lock />
-              <span>文件通过格式校验后才会提交，导入结果将在当前页面返回。</span>
+              <span>{{ $t('qms.auto.theFileWillOnly_c14d53') }}</span>
             </div>
-            <el-button v-hasPermi="['qms352:excel:import']" type="primary" size="large" :loading="dataUploading" icon="Upload" @click="submitData">{{ dataUploading ? '正在导入' : '开始导入数据' }}</el-button>
+            <el-button v-hasPermi="['qms352:excel:import']" type="primary" size="large" :loading="dataUploading" icon="Upload" @click="submitData">{{ dataUploading ? $t('qms.auto.importing_c3ddf1') : $t('qms.auto.startImportingData_69c2f0') }}</el-button>
           </div>
         </section>
       </el-tab-pane>
 
       <el-tab-pane name="attachment">
-        <template #label><span>质量附件管理</span></template>
+        <template #label><span>{{ $t('qms.auto.qualityAttachmentManagement_b9e034') }}</span></template>
         <section class="workspace-card">
           <div class="section-heading">
             <div>
               <span class="section-kicker">ATTACHMENT CENTER</span>
-              <h2>质量附件上传</h2>
-              <p>上传检验图片、PDF、Word 或压缩包，复制返回的附件 ID 用于业务数据关联。</p>
+              <h2>{{ $t('qms.auto.uploadQualityAttachments_b7cee0') }}</h2>
+              <p>{{ $t('qms.auto.uploadInspectionImagesPdfs_35e372') }}</p>
             </div>
             <span class="heading-badge">MULTIPLE</span>
           </div>
@@ -120,7 +120,7 @@
               <div class="config-icon">
                 <i-ep-folder-opened />
               </div>
-              <div class="config-copy"><strong>附件归属模块</strong><span>用于区分附件存储目录，只允许字母、数字、下划线和横杠</span></div>
+              <div class="config-copy"><strong>{{ $t('qms.auto.attachmentAttributionModule_2938b7') }}</strong><span>{{ $t('qms.auto.usedToDistinguishAttachment_37e8ba') }}</span></div>
               <el-input v-model="fileModule" placeholder="external" class="module-input">
                 <template #prefix>
                   <i-ep-collection-tag />
@@ -130,15 +130,15 @@
 
             <div class="attachment-warning">
               <i-ep-warning-filled />
-              <span>此通道不接收 Excel。上传完成后，请复制附件 ID 并填写到物料异常模板的“附件ID”或“8D报告ID”。</span>
+              <span>{{ $t('qms.auto.thisChannelDoesNot_cc1acd') }}</span>
             </div>
 
             <el-upload class="modern-upload attachment-upload" drag multiple :headers="attachmentHeaders" :action="attachmentUploadUrl" :before-upload="beforeAttachmentUpload" :on-success="onAttachmentSuccess" :on-error="onAttachmentError" accept=".pdf,.png,.jpg,.jpeg,.gif,.bmp,.doc,.docx,.zip,.rar">
               <div class="upload-illustration attachment-icon">
                 <i-ep-paperclip />
               </div>
-              <div class="upload-title">拖放质量附件到这里</div>
-              <div class="upload-subtitle">或者 <em>浏览本地文件</em>，支持同时选择多个附件</div>
+              <div class="upload-title">{{ $t('qms.auto.dragAndDropQuality_4f2530') }}</div>
+              <div class="upload-subtitle">{{ $t('qms.auto.or_3fbe3e') }} <em>{{ $t('qms.auto.browseLocalFiles_74c916') }}</em>{{ $t('qms.auto.supportsSelectingMultipleAttachments_84b829') }}</div>
               <div class="upload-formats"><span>PDF</span><span>IMAGE</span><span>WORD</span><span>ZIP / RAR</span></div>
             </el-upload>
           </div>
@@ -146,12 +146,12 @@
           <div class="record-section">
             <div class="record-heading">
               <div>
-                <strong>本次上传记录</strong><span>{{ $t('pages.total') }} {{ attachments.length }} 个附件</span>
+                <strong>{{ $t('qms.auto.thisUploadRecord_5872a8') }}</strong><span>{{ $t('common.label.total') }} {{ attachments.length }} {{ $t('qms.auto.attachments_1ea073') }}</span>
               </div>
-              <span class="record-hint">附件 ID 可直接复制</span>
+              <span class="record-hint">{{ $t('qms.auto.attachmentIdCanBe_0e9524') }}</span>
             </div>
-            <el-table :data="attachments" class="attachment-table" empty-text="暂无上传记录" row-key="uid">
-              <el-table-column :label="$t('fields.file')" prop="fileName" min-width="220">
+            <el-table :data="attachments" class="attachment-table" :empty-text="$t('qms.auto.noUploadRecordsYet_f30513')" row-key="uid">
+              <el-table-column :label="$t('common.fields.file')" prop="fileName" min-width="220">
                 <template #default="scope">
                   <div class="file-cell">
                     <QmsFileTypeIcon class="file-icon" :file-name="scope.row.fileName" /><span
@@ -161,15 +161,15 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column label="附件 ID" prop="attachmentId" min-width="220">
+              <el-table-column :label="$t('qms.auto.attachmentId_7cdbea')" prop="attachmentId" min-width="220">
                 <template #default="scope"
                   ><code class="attachment-id">{{ scope.row.attachmentId || '-' }}</code></template
                 >
               </el-table-column>
-              <el-table-column label="上传时间" prop="uploadTime" width="190" />
-              <el-table-column :label="$t('common.operations')" width="120" align="center">
+              <el-table-column :label="$t('qms.auto.uploadTime_109db2')" prop="uploadTime" width="190" />
+              <el-table-column :label="$t('common.label.operations')" width="120" align="center">
                 <template #default="scope">
-                  <el-button link type="primary" icon="CopyDocument" :disabled="!scope.row.attachmentId" @click="copyId(scope.row.attachmentId)">复制 ID</el-button>
+                  <el-button link type="primary" icon="CopyDocument" :disabled="!scope.row.attachmentId" @click="copyId(scope.row.attachmentId)">{{ $t('qms.qms352.copyId') }}</el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -218,7 +218,7 @@ const isExcel = (name: string) => /\.xlsx?$/i.test(name);
 
 const beforeDataUpload = (file: UploadRawFile) => {
   if (!isExcel(file.name)) {
-    proxy?.$modal.msgError(translateMessage('feedback.onlyExcelFilesAreAcceptedForBusinessData'));
+    proxy?.$modal.msgError(translateMessage('qms.qms352.onlyExcelFilesAreAcceptedForBusinessData'));
     return false;
   }
   return true;
@@ -298,11 +298,11 @@ const submitData = () => {
 
 const beforeAttachmentUpload = (file: UploadRawFile) => {
   if (isExcel(file.name)) {
-    proxy?.$modal.msgError(translateMessage('feedback.useExcelImportForSpreadsheetsAttachmentsDoNot'));
+    proxy?.$modal.msgError(translateMessage('qms.qms352.useExcelImportForSpreadsheetsAttachmentsDoNot'));
     return false;
   }
   if (!/^[A-Za-z0-9_-]+$/.test(fileModule.value || '')) {
-    proxy?.$modal.msgError(translateMessage('feedback.fileModuleAllowsOnlyEnglishLettersDigitsUnderscores'));
+    proxy?.$modal.msgError(translateMessage('qms.qms352.fileModuleAllowsOnlyEnglishLettersDigitsUnderscores'));
     return false;
   }
   return true;
@@ -348,7 +348,7 @@ const extractAttachmentId = (data: unknown) => {
 
 const copyId = async (id: string) => {
   await navigator.clipboard.writeText(id);
-  proxy?.$modal.msgSuccess(translateMessage('feedback.attachmentIdCopied'));
+  proxy?.$modal.msgSuccess(translateMessage('qms.qms352.attachmentIdCopied'));
 };
 </script>
 

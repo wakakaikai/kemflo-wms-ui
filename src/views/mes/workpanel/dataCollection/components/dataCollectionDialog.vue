@@ -83,7 +83,7 @@ const sfcRef = ref<HTMLInputElement | null>(null);
 const itemRef = ref('');
 const itemGroupRef = ref('');
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '数据收集'
+  title: translateMessage('mes.auto.dataCollection_4cff05')
 });
 
 const getDataTypeDesc = (record: DcDetail) => {
@@ -108,7 +108,7 @@ const getDataTypeDesc = (record: DcDetail) => {
 const getDataSource = async () => {
   if (!formData.sfc) {
     dataSource.value = [];
-    ElMessage.warning(translateMessage('feedback.productBarcodeRequired'));
+    ElMessage.warning(translateMessage('mes.dataCollection.productBarcodeRequired'));
     return;
   }
 
@@ -140,7 +140,7 @@ const getDataSource = async () => {
       });
       console.log('array', array);
     } else {
-      ElMessage.warning(translateMessage('feedback.noDataCollectionParameters'));
+      ElMessage.warning(translateMessage('mes.dataCollection.noDataCollectionParameters'));
     }
     dataSource.value = array;
 
@@ -151,7 +151,7 @@ const getDataSource = async () => {
       }
     });
   } else {
-    ElMessage.warning(res.msg || res.message || '系统错误');
+    ElMessage.warning(res.msg || res.message || translateMessage('mes.auto.systemError_eda9b0'));
   }
 };
 
@@ -282,7 +282,7 @@ const handleOk = async () => {
   loading.value = false;
 
   if (res.success) {
-    ElMessage.success(res.msg || res.message || '数据收集完成');
+    ElMessage.success(res.msg || res.message || translateMessage('mes.auto.dataCollectionCompleted_7efc4e'));
     dataSource.value = [];
     formData.sfc = '';
     await nextTick(() => {
@@ -293,7 +293,7 @@ const handleOk = async () => {
     });
     return true;
   } else {
-    ElMessage.warning(res.msg || res.message || '系统错误');
+    ElMessage.warning(res.msg || res.message || translateMessage('mes.auto.systemError_eda9b0'));
     return false;
   }
 };
@@ -343,37 +343,37 @@ defineExpose({
       </div>
     </template>
     <el-input ref="inputRef" v-model.trim="formData.sfc" @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab">
-      <template #prepend> {{ $t('fields.productBarcode') }} </template>
+      <template #prepend> {{ $t('common.fields.productBarcode') }} </template>
       <template #suffix>
         <el-icon><Search /></el-icon>
       </template>
     </el-input>
 
     <el-table :data="dataSource" border style="margin-top: 10px; width: 100%" :scroll="{ x: 'max-content' }">
-      <el-table-column :label="$t('fields.sequenceNumber')" align="center" width="60">
+      <el-table-column :label="$t('common.fields.sequenceNumber')" align="center" width="60">
         <template #default="{ $index }">
           {{ $index + 1 }}
         </template>
       </el-table-column>
 
-      <el-table-column prop="dcGroupAndRevision" :label="$t('fields.dataCollectionGroup')" align="center" />
-      <el-table-column prop="contentRule" label="规则" align="center" width="100" />
-      <el-table-column prop="dcParameter" :label="$t('fields.parameterNumber')" align="center">
+      <el-table-column prop="dcGroupAndRevision" :label="$t('common.fields.dataCollectionGroup')" align="center" />
+      <el-table-column prop="contentRule" :label="$t('mes.auto.rules_ed904c')" align="center" width="100" />
+      <el-table-column prop="dcParameter" :label="$t('common.fields.parameterNumber')" align="center">
         <template #default="{ row }">
           <span v-if="row?.required" class="span-title">*</span>
           {{ row.dcParameter || ' ' }}
         </template>
       </el-table-column>
 
-      <el-table-column prop="description" :label="$t('fields.parameterDescription')" align="center" show-overflow-tooltip />
+      <el-table-column prop="description" :label="$t('common.fields.parameterDescription')" align="center" show-overflow-tooltip />
 
-      <el-table-column :label="$t('fields.type')" align="center">
+      <el-table-column :label="$t('common.fields.type')" align="center">
         <template #default="{ row }">
           {{ getDataTypeDesc(row) }}
         </template>
       </el-table-column>
 
-      <el-table-column :label="$t('fields.value')" align="center" width="200">
+      <el-table-column :label="$t('common.fields.value')" align="center" width="200">
         <template #default="{ row, $index }">
           <div class="editable-cell">
             <div class="editable-cell-input-wrapper">
@@ -390,7 +390,7 @@ defineExpose({
         </template>
       </el-table-column>
 
-      <el-table-column :label="$t('common.remark')" align="center" width="150">
+      <el-table-column :label="$t('common.label.remark')" align="center" width="150">
         <template #default="{ row }">
           <el-input v-model="row.remark" :tabindex="-1" />
         </template>

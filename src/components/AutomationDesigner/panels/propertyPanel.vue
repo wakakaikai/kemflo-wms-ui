@@ -2,7 +2,7 @@
   <div class="property-panel-inner" :class="{ 'is-drawer': drawerMode }">
     <div v-if="!node" class="empty-hint">
       <el-icon style="font-size: 40px; color: #d6e4ff"><Collection /></el-icon>
-      <p>选中画布中的节点<br />在此编辑属性配置</p>
+      <p>{{ $t('automation.auto.selectANodeIn_2b5200') }}<br />{{ $t('automation.auto.editPropertyConfigurationHere_c92d33') }}</p>
     </div>
     <template v-else>
       <div v-if="!drawerMode" class="node-info-bar">
@@ -10,16 +10,16 @@
         <span style="font-size:12px;color:#86909c">ID: {{ nodeId }}</span>
       </div>
       <el-form :model="formData" label-position="top" size="default" class="property-form">
-        <el-form-item label="节点名称">
-          <el-input v-model="formData.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" @change="handleChange" />
+        <el-form-item :label="$t('automation.auto.nodeName_3de90b')">
+          <el-input v-model="formData.name" :placeholder="$t('common.message.enter', { field: $t('common.fields.name') })" @change="handleChange" />
         </el-form-item>
-        <el-form-item v-if="drawerMode" label="节点别名">
-          <el-input v-model="formData.alias" :placeholder="$t('pageLabels.optional')" @change="handleChange" />
+        <el-form-item v-if="drawerMode" :label="$t('automation.auto.nodeAlias_fc60b9')">
+          <el-input v-model="formData.alias" :placeholder="$t('common.label.optional')" @change="handleChange" />
         </el-form-item>
-        <el-form-item v-if="drawerMode" label="节点说明">
-          <el-input v-model="formData.description" type="textarea" :rows="2" :placeholder="$t('pageLabels.optional')" @change="handleChange" />
+        <el-form-item v-if="drawerMode" :label="$t('automation.auto.nodeDescription_88a535')">
+          <el-input v-model="formData.description" type="textarea" :rows="2" :placeholder="$t('common.label.optional')" @change="handleChange" />
         </el-form-item>
-        <h4 class="section-title">节点配置</h4>
+        <h4 class="section-title">{{ $t('automation.auto.nodeConfiguration_7eddbd') }}</h4>
         <template v-if="configFields.length > 0 && nodeType !== 'HTTP_CALL'">
           <el-form-item
             v-for="field in configFields"
@@ -44,7 +44,7 @@
             <el-select
               v-else-if="field.type === 'select'"
               v-model="formData[field.key]"
-              :placeholder="$t('common.select')"
+              :placeholder="$t('common.label.select')"
               :multiple="false"
               style="width: 100%"
               @change="handleChange"
@@ -79,8 +79,8 @@
             <KeyValueListEditor
               v-else-if="field.type === 'keyValueList'"
               v-model="formData[field.key]"
-              :key-placeholder="field.placeholder || '名称'"
-              value-placeholder="值"
+              :key-placeholder="field.placeholder || $t('common.fields.name')"
+              :value-placeholder="$t('common.fields.value')"
               add-label="+ header"
               @change="handleChange"
             />
@@ -89,7 +89,7 @@
               v-model="formData[field.key]"
               type="textarea"
               :rows="4"
-              :placeholder="field.placeholder || 'JSON格式'"
+              :placeholder="field.placeholder || $t('automation.auto.jsonFormat_36273a')"
               @change="handleChange"
             />
             <el-switch
@@ -99,28 +99,28 @@
             />
           </el-form-item>
         </template>
-        <div v-else class="no-config">无需额外配置</div>
+        <div v-else class="no-config">{{ $t('automation.auto.noAdditionalConfigurationRequired_0f993f') }}</div>
 
-        <h4 class="section-title">失败策略</h4>
-        <el-form-item label="策略">
+        <h4 class="section-title">{{ $t('automation.auto.failureStrategy_d10d20') }}</h4>
+        <el-form-item :label="$t('automation.auto.strategy_f3c498')">
           <el-select v-model="formData.failStrategy" style="width: 100%" @change="handleChange">
-            <el-option label="停止" value="STOP" />
-            <el-option label="跳过继续" value="CONTINUE" />
-            <el-option :label="$t('pageLabels.retry')" value="RETRY" />
+            <el-option :label="$t('common.label.stop')" value="STOP" />
+            <el-option :label="$t('automation.designer.skipAndContinue')" value="CONTINUE" />
+            <el-option :label="$t('common.label.retry')" value="RETRY" />
           </el-select>
         </el-form-item>
 
         <template v-if="formData.failStrategy === 'RETRY'">
-          <el-form-item label="最大重试次数">
+          <el-form-item :label="$t('automation.auto.maximumNumberOfRetries_11b03b')">
             <el-input-number v-model="retry.maxRetryCount" :min="0" :max="10" @change="handleChange" />
           </el-form-item>
-          <el-form-item label="重试间隔(秒)">
+          <el-form-item :label="$t('automation.auto.retryIntervalSeconds_30358e')">
             <el-input-number v-model="retry.retryInterval" :min="1" :max="300" @change="handleChange" />
           </el-form-item>
         </template>
 
-        <h4 class="section-title">超时设置</h4>
-        <el-form-item label="超时时间(秒)">
+        <h4 class="section-title">{{ $t('automation.auto.timeoutSettings_f6709e') }}</h4>
+        <el-form-item :label="$t('automation.auto.timeoutSeconds_caa570')">
           <el-input-number v-model="formData.timeout" :min="0" :max="86400" @change="handleChange" />
         </el-form-item>
       </el-form>

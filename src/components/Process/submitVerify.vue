@@ -1,74 +1,68 @@
 <template>
   <el-dialog v-model="dialog.visible" :title="dialog.title" width="50%" draggable :before-close="cancel" center :close-on-click-modal="false">
     <el-form v-loading="loading" :model="form" label-width="120px">
-      <el-form-item label="消息提醒">
+      <el-form-item :label="$t('workflow.process.notifications')">
         <el-checkbox-group v-model="form.messageType">
-          <el-checkbox value="1" name="type" disabled>站内信</el-checkbox>
-          <el-checkbox value="2" name="type">邮件</el-checkbox>
-          <el-checkbox value="3" name="type">短信</el-checkbox>
+          <el-checkbox value="1" name="type" disabled>{{ $t('workflow.process.inbox') }}</el-checkbox>
+          <el-checkbox value="2" name="type">{{ $t('workflow.process.email') }}</el-checkbox>
+          <el-checkbox value="3" name="type">{{ $t('workflow.process.sms') }}</el-checkbox>
         </el-checkbox-group>
       </el-form-item>
-      <el-form-item :label="$t('pageLabels.attachments')" v-if="buttonObj.file">
+      <el-form-item :label="$t('workflow.process.attachments')" v-if="buttonObj.file">
         <fileUpload v-model="form.fileId" :file-type="['png', 'jpg', 'jpeg', 'doc', 'docx', 'xlsx', 'xls', 'ppt', 'txt', 'pdf']" :file-size="20" />
       </el-form-item>
-      <el-form-item label="抄送" v-if="buttonObj.copy">
+      <el-form-item :label="$t('workflow.auto.cc_48a091')" v-if="buttonObj.copy">
         <el-button type="primary" icon="Plus" circle @click="openUserSelectCopy" />
         <el-tag v-for="user in selectCopyUserList" :key="user.userId" closable style="margin: 2px" @close="handleCopyCloseTag(user)">
           {{ user.nickName }}
         </el-tag>
       </el-form-item>
-      <el-form-item v-if="buttonObj.pop && nestNodeList && nestNodeList.length > 0" label="下一步审批人" prop="assigneeMap">
+      <el-form-item v-if="buttonObj.pop && nestNodeList && nestNodeList.length > 0" :label="$t('workflow.auto.nextApprover_384fb8')" prop="assigneeMap">
         <div v-for="(item, index) in nestNodeList" :key="index" style="margin-bottom: 5px; width: 500px">
           <span>【{{ item.nodeName }}】：</span>
           <el-input v-if="false" v-model="form.assigneeMap[item.nodeCode]" />
-          <el-input placeholder="请选择审批人" readonly v-model="nickName[item.nodeCode]">
+          <el-input :placeholder="$t('workflow.auto.pleaseSelectTheApprover_263670')" readonly v-model="nickName[item.nodeCode]">
             <template v-slot:append>
-              <el-button @click="choosePeople(item)" icon="search">{{ $t('fields.select') }}</el-button>
+              <el-button @click="choosePeople(item)" icon="search">{{ $t('common.fields.select') }}</el-button>
             </template>
           </el-input>
         </div>
       </el-form-item>
-      <el-form-item v-if="task.flowStatus === 'waiting'" label="审批意见">
+      <el-form-item v-if="task.flowStatus === 'waiting'" :label="$t('workflow.process.approvalComments')">
         <el-input v-model="form.message" type="textarea" resize="none" />
       </el-form-item>
     </el-form>
     <template #footer>
       <span class="dialog-footer">
-        <el-button :disabled="buttonDisabled" type="primary" @click="handleCompleteTask"> {{ $t('common.submit') }}</el-button>
-        <el-button v-if="task.flowStatus === 'waiting' && buttonObj.trust" :disabled="buttonDisabled" type="primary" @click="openDelegateTask">
-          委托
-        </el-button>
+        <el-button :disabled="buttonDisabled" type="primary" @click="handleCompleteTask"> {{ $t('common.action.submit') }}</el-button>
+        <el-button v-if="task.flowStatus === 'waiting' && buttonObj.trust" :disabled="buttonDisabled" type="primary" @click="openDelegateTask"> {{ $t('workflow.auto.entrust_b86037') }} </el-button>
         <el-button v-if="task.flowStatus === 'waiting' && buttonObj.transfer" :disabled="buttonDisabled" type="primary" @click="openTransferTask">
-          转办
+          {{ $t('workflow.process.transferTask') }}
         </el-button>
         <el-button
           v-if="task.flowStatus === 'waiting' && Number(task.nodeRatio) > 0 && buttonObj.addSign"
           :disabled="buttonDisabled"
           type="primary"
           @click="openMultiInstanceUser"
-        >
-          加签
-        </el-button>
+        > {{ $t('workflow.auto.affidavit_f2218c') }} </el-button>
         <el-button
           v-if="task.flowStatus === 'waiting' && Number(task.nodeRatio) > 0 && buttonObj.subSign"
           :disabled="buttonDisabled"
           type="primary"
           @click="handleTaskUser"
-        >
-          减签
-        </el-button>
+        > {{ $t('workflow.auto.visaReduction_ba57b0') }} </el-button>
         <el-button
           v-if="task.flowStatus === 'waiting' && buttonObj.termination"
           :disabled="buttonDisabled"
           type="danger"
           @click="handleTerminationTask"
         >
-          终止
+          {{ $t('common.label.terminate') }}
         </el-button>
         <el-button v-if="task.flowStatus === 'waiting' && buttonObj.back" :disabled="buttonDisabled" type="danger" @click="handleBackProcessOpen">
-          退回
+          {{ $t('common.label.sendBack') }}
         </el-button>
-        <el-button :disabled="buttonDisabled" @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :disabled="buttonDisabled" @click="cancel">{{ $t('common.action.cancel') }}</el-button>
       </span>
     </template>
     <!-- 抄送 -->
@@ -89,47 +83,47 @@
     ></UserSelect>
 
     <!-- 驳回开始 -->
-    <el-dialog v-model="backVisible" draggable title="驳回" width="40%" :close-on-click-modal="false">
+    <el-dialog v-model="backVisible" draggable :title="$t('workflow.auto.dismiss_21ec78')" width="40%" :close-on-click-modal="false">
       <el-form v-if="task.flowStatus === 'waiting'" v-loading="backLoading" :model="backForm" label-width="120px">
-        <el-form-item label="驳回节点">
-          <el-select v-model="backForm.nodeCode" clearable :placeholder="$t('common.select')" style="width: 300px">
+        <el-form-item :label="$t('workflow.auto.rejectNode_3403e7')">
+          <el-select v-model="backForm.nodeCode" clearable :placeholder="$t('common.label.select')" style="width: 300px">
             <el-option v-for="item in taskNodeList" :key="item.nodeCode" :label="item.nodeName" :value="item.nodeCode" />
           </el-select>
         </el-form-item>
-        <el-form-item label="消息提醒">
+        <el-form-item :label="$t('workflow.process.notifications')">
           <el-checkbox-group v-model="backForm.messageType">
-            <el-checkbox label="1" name="type" disabled>站内信</el-checkbox>
-            <el-checkbox label="2" name="type">邮件</el-checkbox>
-            <el-checkbox label="3" name="type">短信</el-checkbox>
+            <el-checkbox label="1" name="type" disabled>{{ $t('workflow.process.inbox') }}</el-checkbox>
+            <el-checkbox label="2" name="type">{{ $t('workflow.process.email') }}</el-checkbox>
+            <el-checkbox label="3" name="type">{{ $t('workflow.process.sms') }}</el-checkbox>
           </el-checkbox-group>
         </el-form-item>
-        <el-form-item v-if="task.flowStatus === 'waiting'" :label="$t('pageLabels.attachments')">
+        <el-form-item v-if="task.flowStatus === 'waiting'" :label="$t('workflow.process.attachments')">
           <fileUpload
             v-model="backForm.fileId"
             :file-type="['png', 'jpg', 'jpeg', 'doc', 'docx', 'xlsx', 'xls', 'ppt', 'txt', 'pdf']"
             :file-size="20"
           />
         </el-form-item>
-        <el-form-item label="审批意见">
+        <el-form-item :label="$t('workflow.process.approvalComments')">
           <el-input v-model="backForm.message" type="textarea" resize="none" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer" style="float: right; padding-bottom: 20px">
-          <el-button :disabled="backButtonDisabled" type="primary" @click="handleBackProcess">{{ $t('fields.confirm') }}</el-button>
-          <el-button :disabled="backButtonDisabled" @click="backVisible = false">{{ $t('common.cancel') }}</el-button>
+          <el-button :disabled="backButtonDisabled" type="primary" @click="handleBackProcess">{{ $t('common.fields.confirm') }}</el-button>
+          <el-button :disabled="backButtonDisabled" @click="backVisible = false">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
     <!-- 驳回结束 -->
-    <el-dialog v-model="deleteSignatureVisible" draggable title="减签人员" width="700px" height="400px" append-to-body :close-on-click-modal="false">
+    <el-dialog v-model="deleteSignatureVisible" draggable :title="$t('workflow.auto.visaReductionPersonnel_9128bc')" width="700px" height="400px" append-to-body :close-on-click-modal="false">
       <div>
         <el-table :data="deleteUserList" border>
-          <el-table-column prop="nodeName" :label="$t('fields.taskName')" />
-          <el-table-column prop="nickName" :label="$t('pages.assignee')" />
-          <el-table-column :label="$t('common.operations')" align="center" width="160">
+          <el-table-column prop="nodeName" :label="$t('common.fields.taskName')" />
+          <el-table-column prop="nickName" :label="$t('workflow.common.assignee')" />
+          <el-table-column :label="$t('common.label.operations')" align="center" width="160">
             <template #default="scope">
-              <el-button type="danger" size="small" icon="Delete" @click="deleteMultiInstanceUser(scope.row)">{{ $t('common.delete') }}</el-button>
+              <el-button type="danger" size="small" icon="Delete" @click="deleteMultiInstanceUser(scope.row)">{{ $t('common.action.delete') }}</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -233,7 +227,7 @@ const task = ref<FlowTaskVO>({
 });
 const dialog = reactive<DialogOption>({
   visible: false,
-  title: '提示'
+  title: translateMessage('workflow.auto.tips_ab3656')
 });
 //减签弹窗
 const deleteSignatureVisible = ref(false);
@@ -306,7 +300,7 @@ const handleCompleteTask = async () => {
       }
     });
     if (verify) {
-      proxy?.$modal.msgWarning(translateMessage('feedback.selectAnApprover'));
+      proxy?.$modal.msgWarning(translateMessage('workflow.process.selectAnApprover'));
       return false;
     }
   } else {
@@ -323,14 +317,14 @@ const handleCompleteTask = async () => {
     });
     form.value.flowCopyList = flowCopyList;
   }
-  await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
+  await proxy?.$modal.confirm(translateMessage('workflow.common.submitNow'));
   loading.value = true;
   buttonDisabled.value = true;
   try {
     await completeTask(form.value);
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
   } finally {
     loading.value = false;
     buttonDisabled.value = false;
@@ -353,7 +347,7 @@ const handleBackProcessOpen = async () => {
 /** 驳回流程 */
 const handleBackProcess = async () => {
   backForm.value.taskId = taskId.value;
-  await proxy?.$modal.confirm(translateMessage('feedback.returnToApplicant'));
+  await proxy?.$modal.confirm(translateMessage('workflow.process.returnToApplicant'));
   loading.value = true;
   backLoading.value = true;
   backButtonDisabled.value = true;
@@ -365,7 +359,7 @@ const handleBackProcess = async () => {
   backLoading.value = false;
   backButtonDisabled.value = false;
   emits('submitCallback');
-  proxy?.$modal.msgSuccess(translateMessage('common.success'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
 };
 //取消
 const cancel = async () => {
@@ -407,7 +401,7 @@ const addMultiInstanceUser = async (data) => {
       message: form.value.message,
       messageType: ['1']
     });
-    await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
+    await proxy?.$modal.confirm(translateMessage('workflow.common.submitNow'));
     loading.value = true;
     buttonDisabled.value = true;
     await taskOperation(taskOperationBo, 'addSignature').finally(() => {
@@ -416,14 +410,14 @@ const addMultiInstanceUser = async (data) => {
     });
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
   } else {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectAUser'));
+    proxy?.$modal.msgWarning(translateMessage('workflow.common.selectAUser'));
   }
 };
 //减签
 const deleteMultiInstanceUser = async (row) => {
-  await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
+  await proxy?.$modal.confirm(translateMessage('workflow.common.submitNow'));
   loading.value = true;
   buttonDisabled.value = true;
   const taskOperationBo = reactive<TaskOperationBo>({
@@ -438,7 +432,7 @@ const deleteMultiInstanceUser = async (row) => {
   });
   dialog.visible = false;
   emits('submitCallback');
-  proxy?.$modal.msgSuccess(translateMessage('common.success'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
 };
 //打开转办
 const openTransferTask = () => {
@@ -453,7 +447,7 @@ const handleTransferTask = async (data) => {
       message: form.value.message,
       messageType: ['1']
     });
-    await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
+    await proxy?.$modal.confirm(translateMessage('workflow.common.submitNow'));
     loading.value = true;
     buttonDisabled.value = true;
     await taskOperation(taskOperationBo, 'transferTask').finally(() => {
@@ -462,9 +456,9 @@ const handleTransferTask = async (data) => {
     });
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
   } else {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectAUser'));
+    proxy?.$modal.msgWarning(translateMessage('workflow.common.selectAUser'));
   }
 };
 
@@ -481,7 +475,7 @@ const handleDelegateTask = async (data) => {
       message: form.value.message,
       messageType: ['1']
     });
-    await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
+    await proxy?.$modal.confirm(translateMessage('workflow.common.submitNow'));
     loading.value = true;
     buttonDisabled.value = true;
     await taskOperation(taskOperationBo, 'delegateTask').finally(() => {
@@ -490,9 +484,9 @@ const handleDelegateTask = async (data) => {
     });
     dialog.visible = false;
     emits('submitCallback');
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
   } else {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectAUser'));
+    proxy?.$modal.msgWarning(translateMessage('workflow.common.selectAUser'));
   }
 };
 //终止任务
@@ -501,7 +495,7 @@ const handleTerminationTask = async () => {
     taskId: taskId.value,
     comment: form.value.message
   };
-  await proxy?.$modal.confirm(translateMessage('feedback.confirmTermination'));
+  await proxy?.$modal.confirm(translateMessage('workflow.process.confirmTermination'));
   loading.value = true;
   buttonDisabled.value = true;
   await terminationTask(params).finally(() => {
@@ -510,7 +504,7 @@ const handleTerminationTask = async () => {
   });
   dialog.visible = false;
   emits('submitCallback');
-  proxy?.$modal.msgSuccess(translateMessage('common.success'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
 };
 const handleTaskUser = async () => {
   const data = await currentTaskAllUser(taskId.value);
@@ -525,7 +519,7 @@ const handleTaskUser = async () => {
 // 选择人员
 const choosePeople = async (data) => {
   if (!data.permissionFlag) {
-    proxy?.$modal.msgError(translateMessage('feedback.noPeopleAvailableContactYourAdministrator'));
+    proxy?.$modal.msgError(translateMessage('workflow.process.noPeopleAvailableContactYourAdministrator'));
   }
   popUserIds.value = data.permissionFlag;
   nodeCode.value = data.nodeCode;

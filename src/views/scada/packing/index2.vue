@@ -5,7 +5,7 @@
         <img v-if="tenantId === '000001'" src="@/assets/logo/yakima-logo.png" alt="Logo" class="logo" @click="toggleFullscreen" />
         <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click="toggleFullscreen" />
       </div>
-      <button class="header-title" type="button" @click="showSettings = true">{{ $t('pages.packingDashboard') }}</button>
+      <button class="header-title" type="button" @click="showSettings = true">{{ $t('scada.packing.packingDashboard') }}</button>
       <div class="header-right">
         <el-icon class="time-icon"><Clock /></el-icon>
         <div class="time-block">
@@ -25,11 +25,11 @@
             <div class="kpi-title">{{ card.title }}</div>
             <div class="kpi-value">{{ card.value }}</div>
             <div class="kpi-details">
-              <span>{{ $t('pages.today') }}{{ card.today }}</span>
-              <span>{{ $t('pages.yesterday') }}{{ card.yesterday }}</span>
-              <span>{{ $t('pages.weeklyAverage') }}{{ card.weekAvg }}</span>
-              <span>{{ $t('pages.weeklyTotal') }}{{ card.weekTotal }}</span>
-              <span>{{ $t('pages.monthlyTotal') }}{{ card.monthTotal }}</span>
+              <span>{{ $t('scada.packing.today') }}{{ card.today }}</span>
+              <span>{{ $t('scada.packing.yesterday') }}{{ card.yesterday }}</span>
+              <span>{{ $t('scada.packing.weeklyAverage') }}{{ card.weekAvg }}</span>
+              <span>{{ $t('scada.packing.weeklyTotal') }}{{ card.weekTotal }}</span>
+              <span>{{ $t('scada.packing.monthlyTotal') }}{{ card.monthTotal }}</span>
             </div>
           </div>
           <div class="kpi-bars" aria-hidden="true">
@@ -42,17 +42,17 @@
 
       <section class="middle-grid">
         <article class="panel pie-panel">
-          <div class="panel-title">仓库接收占比</div>
+          <div class="panel-title">{{ $t('scada.auto.proportionOfWarehouseReceipts_68979f') }}</div>
           <div class="chart-area">
             <div ref="pieChart" class="chart"></div>
           </div>
         </article>
         <article class="panel trend-panel">
           <div class="panel-header">
-            <div class="panel-title">打包入库趋势</div>
+            <div class="panel-title">{{ $t('scada.auto.packagingAndWarehousingTrend_76483e') }}</div>
             <el-radio-group v-model="tabPosition" class="range-switch" @change="dateChange">
-              <el-radio-button label="week">近一周</el-radio-button>
-              <el-radio-button label="month">近一月</el-radio-button>
+              <el-radio-button label="week">{{ $t('scada.auto.nearlyAWeek_23d551') }}</el-radio-button>
+              <el-radio-button label="month">{{ $t('scada.auto.nearlyAMonth_468bc9') }}</el-radio-button>
             </el-radio-group>
           </div>
           <div class="chart-area">
@@ -71,19 +71,19 @@
       </section>
     </main>
 
-    <el-dialog v-model="showSettings" title="显示设置" width="520px" append-to-body class="packing-config-dialog">
+    <el-dialog v-model="showSettings" :title="$t('scada.common.displaySettings')" width="520px" append-to-body class="packing-config-dialog">
       <el-form :model="userSettingsForm" label-width="110px">
-        <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
+        <el-form-item :label="$t('scada.common.refreshData')" prop="freshScadaData">
           <el-input-number v-model="userSettingsForm.freshScadaData" :min="5" :step="1">
             <template #suffix>
-              <span>{{ $t('pages.sec') }}</span>
+              <span>{{ $t('common.label.sec') }}</span>
             </template>
           </el-input-number>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -168,7 +168,7 @@ const normalizeSeries = (value: unknown, length = 7) => {
 const statCards = computed(() => [
   {
     key: 'packed',
-    title: '打包',
+    title: translateMessage('scada.auto.packing_aa2221'),
     tone: 'tone-blue',
     icon: Box,
     value: num(packingData.value.totalInQueuePackedQty),
@@ -180,7 +180,7 @@ const statCards = computed(() => [
   },
   {
     key: 'pending',
-    title: '待入库',
+    title: translateMessage('scada.auto.pendingWarehousing_bf7447'),
     tone: 'tone-gold',
     icon: Timer,
     value: num(packingData.value.totalInQueueInboundPendingQty),
@@ -192,7 +192,7 @@ const statCards = computed(() => [
   },
   {
     key: 'received',
-    title: '已接收',
+    title: translateMessage('common.label.receivedAlt'),
     tone: 'tone-green',
     icon: Check,
     value: num(packingData.value.todayTotalReceivedQty),
@@ -204,7 +204,7 @@ const statCards = computed(() => [
   },
   {
     key: 'rejected',
-    title: '已退回',
+    title: translateMessage('common.label.returned'),
     tone: 'tone-red',
     icon: RefreshLeft,
     value: num(packingData.value.totalInQueueRejectedQty),
@@ -216,7 +216,7 @@ const statCards = computed(() => [
   },
   {
     key: 'failed',
-    title: '接收失败',
+    title: translateMessage('common.label.receiptFailed'),
     tone: 'tone-purple',
     icon: CircleClose,
     value: num(packingData.value.totalInQueueReceivedFailedQty),
@@ -229,11 +229,11 @@ const statCards = computed(() => [
 ]);
 
 const lineChartMetas: LineChartMeta[] = [
-  { title: '近7日打包数', color: '#28a8ff', field: 'weekPackedQtyList', refSetter: (el) => (lineChart1.value = el as HTMLElement | null) },
-  { title: '近7日送仓数', color: '#24dfc1', field: 'weekInboundQtyList', refSetter: (el) => (lineChart2.value = el as HTMLElement | null) },
-  { title: '近7日接收数', color: '#9b75ff', field: 'weekReceivedQtyList', refSetter: (el) => (lineChart3.value = el as HTMLElement | null) },
-  { title: '近7日退回数', color: '#ff5c76', field: 'weekRejectedQtyList', refSetter: (el) => (lineChart4.value = el as HTMLElement | null) },
-  { title: '近7日接收失败数', color: '#ffad40', field: 'weekReceivedFailedQtyList', refSetter: (el) => (lineChart5.value = el as HTMLElement | null) }
+  { title: translateMessage('scada.auto.numberOfPackagesIn_e3d142'), color: '#28a8ff', field: 'weekPackedQtyList', refSetter: (el) => (lineChart1.value = el as HTMLElement | null) },
+  { title: translateMessage('scada.auto.numberOfItemsSent_fdcde0'), color: '#24dfc1', field: 'weekInboundQtyList', refSetter: (el) => (lineChart2.value = el as HTMLElement | null) },
+  { title: translateMessage('scada.auto.numberOfItemsReceived_866430'), color: '#9b75ff', field: 'weekReceivedQtyList', refSetter: (el) => (lineChart3.value = el as HTMLElement | null) },
+  { title: translateMessage('scada.auto.numberOfReturnsIn_ec0a0b'), color: '#ff5c76', field: 'weekRejectedQtyList', refSetter: (el) => (lineChart4.value = el as HTMLElement | null) },
+  { title: translateMessage('scada.auto.numberOfFailedReceptions_81d8f7'), color: '#ffad40', field: 'weekReceivedFailedQtyList', refSetter: (el) => (lineChart5.value = el as HTMLElement | null) }
 ];
 
 const updateDateTime = () => {
@@ -254,7 +254,7 @@ const updateDateTime = () => {
 
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
+    ElMessage.warning(translateMessage('scada.common.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {
@@ -319,10 +319,10 @@ const initPieChart = () => {
   if (!pieChart.value) return;
   pieChartInstance = echarts.init(pieChart.value);
   const chartData = [
-    { value: num(packingData.value.totalInQueueInboundPendingQty), name: '待入库', itemStyle: { color: '#ffc04d' } },
-    { value: num(packingData.value.todayTotalReceivedQty), name: '已接收', itemStyle: { color: '#2ee6a6' } },
-    { value: num(packingData.value.totalInQueueRejectedQty), name: '已退回', itemStyle: { color: '#ff5268' } },
-    { value: num(packingData.value.totalInQueueReceivedFailedQty), name: '接收失败', itemStyle: { color: '#75a7ff' } }
+    { value: num(packingData.value.totalInQueueInboundPendingQty), name: translateMessage('scada.auto.pendingWarehousing_bf7447'), itemStyle: { color: '#ffc04d' } },
+    { value: num(packingData.value.todayTotalReceivedQty), name: translateMessage('common.label.receivedAlt'), itemStyle: { color: '#2ee6a6' } },
+    { value: num(packingData.value.totalInQueueRejectedQty), name: translateMessage('common.label.returned'), itemStyle: { color: '#ff5268' } },
+    { value: num(packingData.value.totalInQueueReceivedFailedQty), name: translateMessage('common.label.receiptFailed'), itemStyle: { color: '#75a7ff' } }
   ];
   const total = chartData.reduce((sum, item) => sum + item.value, 0);
 
@@ -344,11 +344,11 @@ const initPieChart = () => {
     },
     graphic: [
       { type: 'text', left: '30%', top: '40%', style: { text: String(total), fill: '#fff', fontSize: 30, fontWeight: 700, textAlign: 'center' } },
-      { type: 'text', left: '29%', top: '53%', style: { text: '总数量', fill: '#c6ddf8', fontSize: 14, textAlign: 'center' } }
+      { type: 'text', left: '29%', top: '53%', style: { text: translateMessage('scada.auto.totalQuantity_c2bdcf'), fill: '#c6ddf8', fontSize: 14, textAlign: 'center' } }
     ],
     series: [
       {
-        name: '仓库接收占比',
+        name: translateMessage('scada.auto.proportionOfWarehouseReceipts_68979f'),
         type: 'pie',
         center: ['34%', '50%'],
         radius: ['50%', '72%'],
@@ -411,7 +411,7 @@ const getLineChartOption = (xData: string[], yData: number[], color: string) => 
   yAxis: { type: 'value', minInterval: 1, ...axisStyle() },
   series: [
     {
-      name: '数量',
+      name: translateMessage('common.fields.quantity'),
       type: 'line',
       smooth: true,
       symbol: 'circle',
@@ -456,10 +456,10 @@ const dateChange = (value: string | number | boolean | undefined) => {
     },
     grid: { left: 48, right: 28, top: 58, bottom: 38 },
     xAxis: { type: 'category', data: xData, ...axisStyle(), splitLine: { show: true, lineStyle: { color: 'rgba(82, 150, 210, 0.13)' } } },
-    yAxis: { type: 'value', minInterval: 1, name: '数量', nameTextStyle: { color: '#d7eaff', padding: [0, 0, 6, -28] }, ...axisStyle() },
+    yAxis: { type: 'value', minInterval: 1, name: translateMessage('common.fields.quantity'), nameTextStyle: { color: '#d7eaff', padding: [0, 0, 6, -28] }, ...axisStyle() },
     series: [
       {
-        name: '打包数',
+        name: translateMessage('scada.auto.numberOfPackages_c20103'),
         type: 'bar',
         barWidth: isMonth ? 10 : 38,
         data: packedData,
@@ -472,7 +472,7 @@ const dateChange = (value: string | number | boolean | undefined) => {
         label: { show: true, position: 'top', color: '#28a8ff', fontSize: 13 }
       },
       {
-        name: '接收数',
+        name: translateMessage('scada.auto.numberOfItemsReceived_5cba8d'),
         type: 'bar',
         barWidth: isMonth ? 10 : 38,
         data: receivedData,

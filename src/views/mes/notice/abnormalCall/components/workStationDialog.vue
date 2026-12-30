@@ -2,15 +2,15 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="70%" append-to-body>
       <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-        <el-form-item :label="$t('fields.resourceTypeCode')" prop="resourceType">
-          <el-input v-model="queryParams.resourceType" :placeholder="$t('common.enter', { field: $t('fields.resourceTypeCode') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.resourceTypeCode')" prop="resourceType">
+          <el-input v-model="queryParams.resourceType" :placeholder="$t('common.message.enter', { field: $t('common.fields.resourceTypeCode') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item :label="$t('fields.resourceTypeDescription')" prop="description">
-          <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.resourceTypeDescription') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.resourceTypeDescription')" prop="description">
+          <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.resourceTypeDescription') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
         </el-form-item>
       </el-form>
 
@@ -23,21 +23,22 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.resourceTypeCode')" align="center" prop="resourceType" />
-        <el-table-column :label="$t('fields.resourceTypeDescription')" align="center" prop="description" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.fields.resourceTypeCode')" align="center" prop="resourceType" />
+        <el-table-column :label="$t('common.fields.resourceTypeDescription')" align="center" prop="description" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
       </el-table>
 <!--      <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />-->
 
       <template #footer>
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { queryWorkStationList } from '@/api/mes/resourceType';
 import { ResourceTypeVO, ResourceTypeQuery, ResourceTypeForm } from '@/api/mes/resourceType/types';
 import useDialog from '@/hooks/useDialog';
@@ -72,7 +73,7 @@ const data = reactive<PageData<ResourceTypeForm, ResourceTypeQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择工作岗位'
+  title: translateMessage('mes.auto.chooseAJob_813a24')
 });
 
 /** 查询异常呼叫工位列表 */

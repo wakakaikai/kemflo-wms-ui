@@ -10,14 +10,14 @@
       </router-link>
     </div>
     <el-dropdown v-if="overflowTags.length" trigger="click" placement="bottom-end" :max-height="320" popper-class="tags-overflow-dropdown" @command="selectOverflowTag">
-      <button class="tags-more-button" type="button" :aria-label="$t('pages.moreOpenTabs')" :title="$t('pages.moreOpenTabs')" @click="closeMenu">
+      <button class="tags-more-button" type="button" :aria-label="$t('layout.tagsView.moreOpenTabs')" :title="$t('layout.tagsView.moreOpenTabs')" @click="closeMenu">
         <el-icon><MoreFilled /></el-icon>
       </button>
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item v-for="tag in overflowTags" :key="tag.path" :command="tag.path" @contextmenu.prevent="openMenu(tag, $event)">
             <span class="tags-overflow-title">{{ tag.title ? translateRouteTitle(String(tag.title)) : '' }}</span>
-            <button v-if="!isAffix(tag)" class="tags-overflow-close" type="button" :aria-label="$t('adminText.closeTab', { name: translateRouteTitle(String(tag.title || '')) })" @click.stop="closeSelectedTag(tag)" @keydown.stop>
+            <button v-if="!isAffix(tag)" class="tags-overflow-close" type="button" :aria-label="$t('layout.tagsView.closeTab', { name: translateRouteTitle(String(tag.title || '')) })" @click.stop="closeSelectedTag(tag)" @keydown.stop>
               <el-icon><Close /></el-icon>
             </button>
           </el-dropdown-item>
@@ -25,12 +25,12 @@
       </template>
     </el-dropdown>
     <ul v-show="visible" :style="{ left: left + 'px', top: top + 'px' }" class="contextmenu">
-      <li @click="refreshSelectedTag(selectedTag)"><refresh-right style="width: 1em; height: 1em" /> {{ $t('pages.refreshPage') }}</li>
-      <li v-if="!isAffix(selectedTag)" @click="closeSelectedTag(selectedTag)"><close style="width: 1em; height: 1em" /> {{ $t('pages.closeCurrentTab') }}</li>
-      <li @click="closeOthersTags"><circle-close style="width: 1em; height: 1em" /> {{ $t('pages.closeOtherTabs') }}</li>
-      <li v-if="!isFirstView()" @click="closeLeftTags"><back style="width: 1em; height: 1em" /> {{ $t('pages.closeTabsToTheLeft') }}</li>
-      <li v-if="!isLastView()" @click="closeRightTags"><right style="width: 1em; height: 1em" /> {{ $t('pages.closeTabsToTheRight') }}</li>
-      <li @click="closeAllTags(selectedTag)"><circle-close style="width: 1em; height: 1em" /> {{ $t('pages.closeAllTabs') }}</li>
+      <li @click="refreshSelectedTag(selectedTag)"><refresh-right style="width: 1em; height: 1em" /> {{ $t('layout.tagsView.refreshPage') }}</li>
+      <li v-if="!isAffix(selectedTag)" @click="closeSelectedTag(selectedTag)"><close style="width: 1em; height: 1em" /> {{ $t('layout.tagsView.closeCurrentTab') }}</li>
+      <li @click="closeOthersTags"><circle-close style="width: 1em; height: 1em" /> {{ $t('layout.tagsView.closeOtherTabs') }}</li>
+      <li v-if="!isFirstView()" @click="closeLeftTags"><back style="width: 1em; height: 1em" /> {{ $t('layout.tagsView.closeTabsToTheLeft') }}</li>
+      <li v-if="!isLastView()" @click="closeRightTags"><right style="width: 1em; height: 1em" /> {{ $t('layout.tagsView.closeTabsToTheRight') }}</li>
+      <li @click="closeAllTags(selectedTag)"><circle-close style="width: 1em; height: 1em" /> {{ $t('layout.tagsView.closeAllTabs') }}</li>
     </ul>
   </div>
 </template>

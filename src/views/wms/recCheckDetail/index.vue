@@ -4,24 +4,24 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.inspectionLot')" prop="checkNo">
-              <el-input v-model="queryParams.checkNo" :placeholder="$t('common.enter', { field: $t('fields.inspectionLot') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.inspectionLot')" prop="checkNo">
+              <el-input v-model="queryParams.checkNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.inspectionLot') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.barcode')" prop="sfc">
-              <el-input v-model="queryParams.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.barcode')" prop="sfc">
+              <el-input v-model="queryParams.sfc" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.material')" prop="item">
-              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialDescription')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -32,19 +32,19 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:import']" type="info" plain icon="Upload" @click="handleImport">{{ $t('common.import') }}</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:import']" type="info" plain icon="Upload" @click="handleImport">{{ $t('common.action.import') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:recCheckDetail:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['wms:recCheckDetail:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -52,18 +52,18 @@
 
       <el-table v-loading="loading" :data="recCheckDetailList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.inspectionLot')" align="center" prop="checkNo" />
-        <el-table-column :label="$t('fields.barcode')" align="center" prop="sfc" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column :label="$t('fields.quantity')" align="center" prop="qty" />
-        <el-table-column :label="$t('fields.material')" align="center" prop="item" />
-        <el-table-column :label="$t('fields.materialDescription')" align="center" prop="itemDesc" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.inspectionLot')" align="center" prop="checkNo" />
+        <el-table-column :label="$t('common.fields.barcode')" align="center" prop="sfc" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('common.fields.quantity')" align="center" prop="qty" />
+        <el-table-column :label="$t('common.fields.material')" align="center" prop="item" />
+        <el-table-column :label="$t('common.fields.materialDescription')" align="center" prop="itemDesc" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button v-hasPermi="['wms:recCheckDetail:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['wms:recCheckDetail:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -75,17 +75,17 @@
     <!-- 添加或修改收货检验单详细对话框 -->
     <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="recCheckDetailFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.inspectionLot')" prop="checkNo">
-          <el-input v-model="form.checkNo" :placeholder="$t('common.enter', { field: $t('fields.inspectionLot') })" clearable />
+        <el-form-item :label="$t('common.fields.inspectionLot')" prop="checkNo">
+          <el-input v-model="form.checkNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.inspectionLot') })" clearable />
         </el-form-item>
-        <el-form-item :label="$t('fields.barcode')" prop="sfc">
-          <el-input ref="sfcRef" v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" @keydown.enter.prevent="keyDownTab" />
+        <el-form-item :label="$t('common.fields.barcode')" prop="sfc">
+          <el-input ref="sfcRef" v-model="form.sfc" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcode') })" @keydown.enter.prevent="keyDownTab" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -108,19 +108,19 @@
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">{{ $t('pages.dropAFileHereOr') }}<em>{{ $t('pages.clickToUpload') }}</em></div>
+        <div class="el-upload__text">{{ $t('common.label.dropAFileHereOr') }}<em>{{ $t('common.label.clickToUpload') }}</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
-            <div class="el-upload__tip"><el-checkbox v-model="upload.updateSupport" />是否更新已经存在的条码数据</div>
-            <span>{{ $t('pageLabels.onlyXlsAndXlsxFilesAreSupported') }}</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-link>
+            <div class="el-upload__tip"><el-checkbox v-model="upload.updateSupport" />{{ $t('wms.auto.updateExistingBarcodeData_bb3806') }}</div>
+            <span>{{ $t('common.label.onlyXlsAndXlsxFilesAreSupported') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('common.label.downloadTemplate') }}</el-link>
           </div>
         </template>
       </el-upload>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="upload.open = false">{{ $t('common.cancel') }}</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitFileForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="upload.open = false">{{ $t('common.action.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitFileForm">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -268,7 +268,7 @@ const keyEnter = async () => {
           sfcRef.value.select();
         });
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
     }
   });
 };
@@ -285,7 +285,7 @@ const keyDownTab = async () => {
           sfcRef.value.select();
         });
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
     }
   });
 };
@@ -300,7 +300,7 @@ const submitForm = () => {
       } else {
         await addRecCheckDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -312,7 +312,7 @@ const handleDelete = async (row?: RecCheckDetailVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('receiptInspectionLine', _ids)).finally(() => (loading.value = false));
   await delRecCheckDetail(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 /** 导入按钮操作 */
@@ -341,7 +341,7 @@ const handleFileSuccess = (response: any, file: UploadFile) => {
   upload.open = false;
   upload.isUploading = false;
   uploadRef.value?.handleRemove(file);
-  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;'>" + response.msg + '</div>', '导入结果', {
+  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;'>" + response.msg + '</div>', translateMessage('common.label.importResult'), {
     dangerouslyUseHTMLString: true,
     customStyle: {
       'max-width': '35%'

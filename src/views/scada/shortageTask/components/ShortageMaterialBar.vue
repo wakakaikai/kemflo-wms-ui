@@ -22,7 +22,7 @@
       </div>
     </li>
   </ul>
-  <div v-else class="rank-empty">暂无缺料排行数据</div>
+  <div v-else class="rank-empty">{{ $t('scada.auto.noMaterialShortageRanking_19fa4e') }}</div>
 </template>
 
 <script setup lang="ts">

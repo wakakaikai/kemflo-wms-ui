@@ -1,25 +1,25 @@
 <template>
-  <el-table-column v-if="showLocationSourceColumn" label="库位来源" width="96" align="center">
+  <el-table-column v-if="showLocationSourceColumn" :label="$t('wms.auto.storageLocationSource_d1f10f')" width="96" align="center">
     <template #default="{ row }">
       <el-popover v-if="isPrepLocationUserSelected(resolvePrepLocationRecommendationSource(row))" placement="top" :width="280" trigger="hover" :show-after="80" :show-arrow="true">
         <template #reference>
-          <el-tag type="warning" size="small" class="tag-popover-trigger">用户选择</el-tag>
+          <el-tag type="warning" size="small" class="tag-popover-trigger">{{ $t('wms.auto.userSelection_6cfd23') }}</el-tag>
         </template>
         <div class="recommendation-reason-popover">
-          <div class="recommendation-reason-title">选择原因</div>
+          <div class="recommendation-reason-title">{{ $t('wms.auto.reasonForSelection_67ed65') }}</div>
           <div class="recommendation-reason-value">{{ resolvePrepRowLocationAdjustRemark(row) || '-' }}</div>
         </div>
       </el-popover>
-      <el-tag v-else-if="isPrepLocationSystemRecommended(resolvePrepLocationRecommendationSource(row))" type="info" size="small">{{ $t('pageLabels.systemRecommendation') }}</el-tag>
+      <el-tag v-else-if="isPrepLocationSystemRecommended(resolvePrepLocationRecommendationSource(row))" type="info" size="small">{{ $t('wms.common.systemRecommendation') }}</el-tag>
       <span v-else class="text-muted">-</span>
     </template>
   </el-table-column>
-  <el-table-column v-if="showAdjustReasonColumn" label="库位调整原因" min-width="120" show-overflow-tooltip>
+  <el-table-column v-if="showAdjustReasonColumn" :label="$t('wms.auto.reasonForStorageLocation_1cdc50')" min-width="120" show-overflow-tooltip>
     <template #default="{ row }">
       <span>{{ resolvePrepRowLocationAdjustRemark(row) || '-' }}</span>
     </template>
   </el-table-column>
-  <el-table-column :label="$t('common.remark')" min-width="120" show-overflow-tooltip>
+  <el-table-column :label="$t('common.label.remark')" min-width="120" show-overflow-tooltip>
     <template #default="{ row }">
       <span>{{ resolvePrepRowRemark(row) || '-' }}</span>
     </template>

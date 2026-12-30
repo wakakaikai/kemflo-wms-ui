@@ -4,31 +4,31 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="实例编号" prop="instanceNo">
-              <el-input v-model="queryParams.instanceNo" placeholder="请输入实例编号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('automation.instance.instanceNumber')" prop="instanceNo">
+              <el-input v-model="queryParams.instanceNo" :placeholder="$t('common.message.enter', { field: $t('automation.instance.instanceNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.triggerType')" prop="triggerType">
-              <el-select v-model="queryParams.triggerType" :placeholder="$t('fields.triggerType')" clearable>
-                <el-option label="手工触发" value="MANUAL_TRIGGER" />
-                <el-option label="定时触发" value="CRON_TRIGGER" />
-                <el-option label="Webhook触发" value="WEBHOOK_TRIGGER" />
-                <el-option label="数据触发" value="DATA_TRIGGER" />
+            <el-form-item :label="$t('common.fields.triggerType')" prop="triggerType">
+              <el-select v-model="queryParams.triggerType" :placeholder="$t('common.fields.triggerType')" clearable>
+                <el-option :label="$t('automation.instance.manualTrigger')" value="MANUAL_TRIGGER" />
+                <el-option :label="$t('automation.common.scheduledTrigger')" value="CRON_TRIGGER" />
+                <el-option :label="$t('automation.auto.webhookTrigger_fdc39e')" value="WEBHOOK_TRIGGER" />
+                <el-option :label="$t('automation.instance.dataTrigger')" value="DATA_TRIGGER" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="queryParams.status" placeholder="实例状态" clearable>
-                <el-option label="已创建" value="CREATED" />
-                <el-option :label="$t('pageLabels.running')" value="RUNNING" />
-                <el-option label="等待中" value="WAITING" />
-                <el-option :label="$t('pages.success')" value="SUCCESS" />
-                <el-option :label="$t('pages.failed')" value="FAILED" />
-                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
-                <el-option :label="$t('feedback.terminated')" value="TERMINATED" />
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('automation.auto.instanceStatus_7b9869')" clearable>
+                <el-option :label="$t('automation.instance.created')" value="CREATED" />
+                <el-option :label="$t('common.label.running')" value="RUNNING" />
+                <el-option :label="$t('automation.common.waiting')" value="WAITING" />
+                <el-option :label="$t('common.label.success')" value="SUCCESS" />
+                <el-option :label="$t('common.label.failed')" value="FAILED" />
+                <el-option :label="$t('common.message.cancelled')" value="CANCELLED" />
+                <el-option :label="$t('automation.instance.terminated')" value="TERMINATED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -39,7 +39,7 @@
       <template #header>
         <el-row :gutter="10">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="CircleClose" @click="handleBatchTerminate">批量终止</el-button>
+            <el-button type="warning" plain icon="CircleClose" @click="handleBatchTerminate">{{ $t('automation.instance.terminateSelected') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
@@ -47,44 +47,44 @@
 
       <el-table v-loading="loading" :data="instanceList" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column label="实例编号" prop="instanceNo" min-width="160" />
-        <el-table-column :label="$t('pages.workflowDefinitions')" prop="definitionName" min-width="160" />
-        <el-table-column :label="$t('fields.triggerType')" align="center" width="120">
+        <el-table-column :label="$t('automation.instance.instanceNumber')" prop="instanceNo" min-width="160" />
+        <el-table-column :label="$t('common.label.workflowDefinitions')" prop="definitionName" min-width="160" />
+        <el-table-column :label="$t('common.fields.triggerType')" align="center" width="120">
           <template #default="scope">
             <dict-tag :options="triggerTypeOptions" :value="scope.row.triggerType" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.status')" align="center" width="100">
+        <el-table-column :label="$t('common.label.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="instanceStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.startTime')" align="center" width="170" prop="startTime">
+        <el-table-column :label="$t('common.fields.startTime')" align="center" width="170" prop="startTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.startTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.endTime')" align="center" width="170" prop="endTime">
+        <el-table-column :label="$t('common.fields.endTime')" align="center" width="170" prop="endTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.endTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.elapsedMs')" align="center" width="100" prop="durationMs" />
-        <el-table-column label="错误信息" prop="errorMessage" min-width="180" show-overflow-tooltip />
-        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('automation.common.elapsedMs')" align="center" width="100" prop="durationMs" />
+        <el-table-column :label="$t('automation.common.errorMessage')" prop="errorMessage" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="180">
+        <el-table-column fixed="right" align="center" :label="$t('common.label.operations')" width="180">
           <template #default="scope">
-            <el-button link type="primary" icon="View" @click="handleDetail(scope.row)">{{ $t('fields.details') }}</el-button>
-            <el-button link type="primary" icon="Tickets" @click="handleNodeLogs(scope.row)">{{ $t('pages.nodeLog') }}</el-button>
+            <el-button link type="primary" icon="View" @click="handleDetail(scope.row)">{{ $t('common.fields.details') }}</el-button>
+            <el-button link type="primary" icon="Tickets" @click="handleNodeLogs(scope.row)">{{ $t('automation.instance.nodeLog') }}</el-button>
             <el-button
               v-if="scope.row.status === 'RUNNING' || scope.row.status === 'WAITING'"
               link type="danger" icon="CircleClose"
               @click="handleTerminate(scope.row)"
-            >终止</el-button>
+            >{{ $t('common.label.terminate') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -99,38 +99,38 @@
     </el-card>
 
     <!-- 详情对话框 -->
-    <el-dialog v-model="detailDialog.visible" title="实例详情" destroy-on-close append-to-body width="780px">
+    <el-dialog v-model="detailDialog.visible" :title="$t('automation.auto.instanceDetails_53d973')" destroy-on-close append-to-body width="780px">
       <el-descriptions :column="2" border v-if="currentInstance">
-        <el-descriptions-item label="实例编号">{{ currentInstance.instanceNo }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('pages.workflowDefinitions')">{{ currentInstance.definitionName }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('fields.triggerType')">{{ currentInstance.triggerType }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('common.status')">
+        <el-descriptions-item :label="$t('automation.instance.instanceNumber')">{{ currentInstance.instanceNo }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.workflowDefinitions')">{{ currentInstance.definitionName }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.fields.triggerType')">{{ currentInstance.triggerType }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.status')">
           <dict-tag :options="instanceStatusOptions" :value="currentInstance.status" />
         </el-descriptions-item>
-        <el-descriptions-item :label="$t('fields.startTime')">{{ proxy?.parseTime(currentInstance.startTime) }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('fields.endTime')">{{ proxy?.parseTime(currentInstance.endTime) }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('pageLabels.elapsedMs')">{{ currentInstance.durationMs }}</el-descriptions-item>
-        <el-descriptions-item label="当前节点">{{ currentInstance.currentNodeId || '-' }}</el-descriptions-item>
-        <el-descriptions-item label="错误信息" :span="2">{{ currentInstance.errorMessage || '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.fields.startTime')">{{ proxy?.parseTime(currentInstance.startTime) }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.fields.endTime')">{{ proxy?.parseTime(currentInstance.endTime) }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('automation.common.elapsedMs')">{{ currentInstance.durationMs }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('automation.auto.currentNode_4711c5')">{{ currentInstance.currentNodeId || '-' }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('automation.common.errorMessage')" :span="2">{{ currentInstance.errorMessage || '-' }}</el-descriptions-item>
       </el-descriptions>
       <div class="mt-4" v-if="traceNodes.length">
-        <div class="mb-2 font-medium">节点执行状态</div>
+        <div class="mb-2 font-medium">{{ $t('automation.auto.nodeExecutionStatus_c9b84b') }}</div>
         <el-table :data="traceNodes" border size="small">
-          <el-table-column label="节点ID" prop="nodeId" min-width="140" show-overflow-tooltip />
-          <el-table-column :label="$t('fields.name')" prop="nodeName" min-width="100" />
-          <el-table-column :label="$t('fields.type')" prop="nodeType" width="110" />
-          <el-table-column :label="$t('common.status')" prop="status" width="100" align="center">
+          <el-table-column :label="$t('automation.auto.nodeId_fe26dc')" prop="nodeId" min-width="140" show-overflow-tooltip />
+          <el-table-column :label="$t('common.fields.name')" prop="nodeName" min-width="100" />
+          <el-table-column :label="$t('common.fields.type')" prop="nodeType" width="110" />
+          <el-table-column :label="$t('common.label.status')" prop="status" width="100" align="center">
             <template #default="scope">
               <el-tag size="small" :type="nodeStatusTag(scope.row.status)">{{ scope.row.status }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('pageLabels.elapsedMs')" prop="durationMs" width="90" align="center" />
-          <el-table-column label="错误" prop="errorMessage" min-width="140" show-overflow-tooltip />
+          <el-table-column :label="$t('automation.common.elapsedMs')" prop="durationMs" width="90" align="center" />
+          <el-table-column :label="$t('automation.auto.error_b859c7')" prop="errorMessage" min-width="140" show-overflow-tooltip />
         </el-table>
       </div>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="detailDialog.visible = false">{{ $t('common.close') }}</el-button>
+          <el-button @click="detailDialog.visible = false">{{ $t('common.action.close') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -236,21 +236,21 @@ const handleNodeLogs = (row: AutoInstanceVo) => {
 const handleTerminate = async (row: AutoInstanceVo) => {
   await proxy?.$modal.confirm('确认终止实例"' + row.instanceNo + '"?');
   await terminateInstance(row.id);
-  proxy?.$modal.msgSuccess(translateMessage('feedback.terminated'));
+  proxy?.$modal.msgSuccess(translateMessage('automation.instance.terminated'));
   await getList();
 };
 
 /** 批量终止 */
 const handleBatchTerminate = async () => {
   if (selectedIds.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectInstancesToTerminate'));
+    proxy?.$modal.msgWarning(translateMessage('automation.instance.selectInstancesToTerminate'));
     return;
   }
   await proxy?.$modal.confirm('确认终止选中的 ' + selectedIds.value.length + ' 个实例?');
   for (const id of selectedIds.value) {
     await terminateInstance(id);
   }
-  proxy?.$modal.msgSuccess(translateMessage('feedback.batchTerminationSuccessful'));
+  proxy?.$modal.msgSuccess(translateMessage('automation.instance.batchTerminationSuccessful'));
   await getList();
 };
 

@@ -16,15 +16,16 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { useAppStore } from '@/store/modules/app';
 
 const appStore = useAppStore();
 const size = computed(() => appStore.size);
 
 const sizeOptions = ref([
-  { label: '较大', value: 'large' },
-  { label: '默认', value: 'default' },
-  { label: '稍小', value: 'small' }
+  { label: translateMessage('layout.auto.larger_3b41ee'), value: 'large' },
+  { label: translateMessage('common.label.default'), value: 'default' },
+  { label: translateMessage('layout.auto.slightlySmaller_a7ef8b'), value: 'small' }
 ]);
 
 const handleSetSize = (size: 'large' | 'default' | 'small') => {

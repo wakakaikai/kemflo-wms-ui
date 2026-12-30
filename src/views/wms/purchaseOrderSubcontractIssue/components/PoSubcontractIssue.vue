@@ -8,7 +8,7 @@
               <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
                 <ArrowRight />
               </el-icon>
-              <span class="history-header-title">采购单 BOM 发料（PO+物料+供应商）</span>
+              <span class="history-header-title">{{ $t('wms.auto.purchaseOrderBomMaterial_26f933') }}</span>
             </div>
             <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
           </div>
@@ -16,43 +16,43 @@
 
         <div v-show="historyExpanded" class="history-card-body">
           <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.purchaseOrderNumber')" prop="poNumber">
-              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.purchaseOrderNumber')" prop="poNumber">
+              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.purchaseOrderNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.lineItem')" prop="itemNumber">
-              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.enter', { field: $t('fields.lineItem') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.lineItem')" prop="itemNumber">
+              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.lineItem') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="组件物料" prop="componentMaterial">
-              <HistoryInput v-model="queryParams.componentMaterial" :config="materialConfig" placeholder="请输入组件物料" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.auto.componentMaterials_650aca')" prop="componentMaterial">
+              <HistoryInput v-model="queryParams.componentMaterial" :config="materialConfig" :placeholder="$t('wms.auto.pleaseEnterTheComponent_a70a42')" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="显示已发货" prop="showOpenQuantityZero">
+            <el-form-item :label="$t('wms.auto.showShipped_bd7347')" prop="showOpenQuantityZero">
               <el-checkbox v-model="queryParams.showOpenQuantityZero" @change="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('fields.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
 
           <div class="search-result">
             <el-table ref="bomTableRef" :data="bomList" height="300" border v-loading="loading" @selection-change="handleSelectionChange">
               <el-table-column type="selection" width="55" align="center" />
-              <el-table-column v-if="columns[0].visible" :label="$t('fields.purchaseOrderNumber')" align="left" prop="poNumber" fixed="left" min-width="120" />
-              <el-table-column v-if="columns[1].visible" :label="$t('fields.lineItem')" align="left" prop="itemNumber" fixed="left" min-width="80" />
-              <el-table-column v-if="columns[2].visible" label="组件物料" align="left" prop="componentMaterial" min-width="135" />
-              <el-table-column v-if="columns[3].visible" :label="$t('fields.materialDescription')" align="left" prop="componentDesc" show-overflow-tooltip min-width="140" />
-              <el-table-column v-if="columns[4].visible" :label="$t('fields.requiredQuantity')" align="right" min-width="100">
+              <el-table-column v-if="columns[0].visible" :label="$t('common.fields.purchaseOrderNumber')" align="left" prop="poNumber" fixed="left" min-width="120" />
+              <el-table-column v-if="columns[1].visible" :label="$t('common.fields.lineItem')" align="left" prop="itemNumber" fixed="left" min-width="80" />
+              <el-table-column v-if="columns[2].visible" :label="$t('wms.auto.componentMaterials_650aca')" align="left" prop="componentMaterial" min-width="135" />
+              <el-table-column v-if="columns[3].visible" :label="$t('common.fields.materialDescription')" align="left" prop="componentDesc" show-overflow-tooltip min-width="140" />
+              <el-table-column v-if="columns[4].visible" :label="$t('common.fields.requiredQuantity')" align="right" min-width="100">
                 <template #default="scope">{{ formatQty(scope.row.componentQty) }}</template>
               </el-table-column>
-              <el-table-column v-if="columns[5].visible" label="已发数量" align="right" min-width="100">
+              <el-table-column v-if="columns[5].visible" :label="$t('wms.common.issuedQuantity')" align="right" min-width="100">
                 <template #default="scope">{{ formatQty(scope.row.receivedQuantity) }}</template>
               </el-table-column>
-              <el-table-column v-if="columns[6].visible" :label="$t('pages.openQuantity')" align="right" min-width="100">
+              <el-table-column v-if="columns[6].visible" :label="$t('wms.common.openQuantity')" align="right" min-width="100">
                 <template #default="scope">{{ formatQty(scope.row.openQuantity) }}</template>
               </el-table-column>
-              <el-table-column v-if="columns[7].visible" :label="$t('fields.unit')" align="center" prop="orderUnit" min-width="70" />
-              <el-table-column v-if="columns[8].visible" :label="$t('fields.supplierCode')" align="center" prop="supplierCode" min-width="120" />
-              <el-table-column v-if="columns[9].visible" :label="$t('fields.supplierName')" align="center" prop="supplierName" show-overflow-tooltip min-width="120" />
+              <el-table-column v-if="columns[7].visible" :label="$t('common.fields.unit')" align="center" prop="orderUnit" min-width="70" />
+              <el-table-column v-if="columns[8].visible" :label="$t('common.fields.supplierCode')" align="center" prop="supplierCode" min-width="120" />
+              <el-table-column v-if="columns[9].visible" :label="$t('common.fields.supplierName')" align="center" prop="supplierName" show-overflow-tooltip min-width="120" />
             </el-table>
             <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
           </div>
@@ -76,10 +76,10 @@
               <el-icon class="history-collapse-icon" :class="{ 'is-expanded': transferExpanded }">
                 <ArrowRight />
               </el-icon>
-              <span class="header-title">发料清单</span>
+              <span class="header-title">{{ $t('wms.auto.materialIssueList_eb00bc') }}</span>
             </div>
             <div class="header-actions" @click.stop>
-              <el-button type="danger" @click="clearIssueList" :disabled="issueList.length === 0">{{ $t('pages.clearList') }}</el-button>
+              <el-button type="danger" @click="clearIssueList" :disabled="issueList.length === 0">{{ $t('wms.common.clearList') }}</el-button>
             </div>
           </div>
         </template>
@@ -88,18 +88,18 @@
           <el-form :model="fixedIssueForm" ref="fixedIssueFormRef" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('pages.materialDocument')" prop="mtsnr">
-                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.enter', { field: $t('pages.materialDocument') })" />
+                <el-form-item :label="$t('wms.common.materialDocument')" prop="mtsnr">
+                  <HistoryInput v-model="fixedIssueForm.mtsnr" :config="mtsnrConfig" :placeholder="$t('common.message.enter', { field: $t('wms.common.materialDocument') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
-                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
+                <el-form-item :label="$t('common.fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedIssueForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" />
+                <el-form-item :label="$t('common.fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedIssueForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.fields.postingDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -115,28 +115,28 @@
 
           <el-table :data="issueList" border style="width: 100%" v-loading="tableLoading" max-height="400">
             <el-table-column type="index" width="50" align="center" />
-            <el-table-column :label="$t('fields.materialCode')" prop="materialCode" min-width="135" />
-            <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" show-overflow-tooltip min-width="140" />
-            <el-table-column :label="$t('fields.supplier')" prop="supplierCode" min-width="110" />
-            <el-table-column :label="$t('fields.supplier')" prop="supplierName" show-overflow-tooltip min-width="110" />
-            <el-table-column :label="$t('fields.sourceLocationInformation')" min-width="200">
+            <el-table-column :label="$t('common.fields.materialCode')" prop="materialCode" min-width="135" />
+            <el-table-column :label="$t('common.fields.materialDescription')" prop="materialDesc" show-overflow-tooltip min-width="140" />
+            <el-table-column :label="$t('common.fields.supplier')" prop="supplierCode" min-width="110" />
+            <el-table-column :label="$t('common.fields.supplier')" prop="supplierName" show-overflow-tooltip min-width="110" />
+            <el-table-column :label="$t('common.fields.sourceLocationInformation')" min-width="200">
               <template #default="scope">
                 <div class="inventory-source-cell">
                   <div v-if="scope.row.locationCode">
-                    <div>{{ $t('pages.location') }} {{ scope.row.locationCode || '-' }}</div>
-                    <div>批次: {{ scope.row.batchCode || '-' }}</div>
+                    <div>{{ $t('wms.common.location') }} {{ scope.row.locationCode || '-' }}</div>
+                    <div>{{ $t('wms.auto.batch_1e32dc') }} {{ scope.row.batchCode || '-' }}</div>
                   </div>
-                  <el-tag v-else type="warning" size="small">未选择库存</el-tag>
+                  <el-tag v-else type="warning" size="small">{{ $t('wms.auto.noInventorySelected_eab6dc') }}</el-tag>
                   <el-button type="primary" link icon="Search" @click="openInventoryDialog(scope.$index, scope.row)"></el-button>
                 </div>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('pages.openQuantity')" min-width="155" align="right">
+            <el-table-column :label="$t('wms.common.openQuantity')" min-width="155" align="right">
               <template #default="scope">
                 {{ formatQtyWithUnit(scope.row.orderOpenQuantity, scope.row.orderUnit) }}
               </template>
             </el-table-column>
-            <el-table-column :label="$t('fields.issueQuantity')" align="center" min-width="200">
+            <el-table-column :label="$t('common.fields.issueQuantity')" align="center" min-width="200">
               <template #default="scope">
                 <div class="issue-qty-cell">
                   <el-input-number v-model="scope.row.issueQuantity" :min="0" :max="resolveIssueQuantityMax(scope.row)" :precision="3" size="small" controls-position="right" />
@@ -144,7 +144,7 @@
                 </div>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('common.operations')" width="80" align="center">
+            <el-table-column :label="$t('common.label.operations')" width="80" align="center">
               <template #default="scope">
                 <el-button type="danger" link icon="Delete" @click="removeFromIssueList(scope.$index)"></el-button>
               </template>
@@ -152,7 +152,7 @@
           </el-table>
 
           <div style="margin-top: 20px; text-align: center">
-            <el-button :loading="buttonLoading" type="primary" @click="submitForm" :disabled="issueList.length === 0" v-hasPermi="['wms:purchaseOrder:subcontractIssue']">541发料</el-button>
+            <el-button :loading="buttonLoading" type="primary" @click="submitForm" :disabled="issueList.length === 0" v-hasPermi="['wms:purchaseOrder:subcontractIssue']">{{ $t('wms.auto.materialIssue_2307a5') }}</el-button>
           </div>
         </div>
       </el-card>
@@ -255,16 +255,16 @@ const mtsnrConfig: HistoryConfig = {
 };
 
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `采购单号`, visible: true, children: [] },
-  { key: 1, label: `项次`, visible: true, children: [] },
-  { key: 2, label: `组件物料`, visible: true, children: [] },
-  { key: 3, label: `物料描述`, visible: true, children: [] },
-  { key: 4, label: `需求数量`, visible: true, children: [] },
-  { key: 5, label: `已发数量`, visible: true, children: [] },
-  { key: 6, label: `未清数量`, visible: true, children: [] },
-  { key: 7, label: `单位`, visible: true, children: [] },
-  { key: 8, label: `供应商代码`, visible: true, children: [] },
-  { key: 9, label: `供应商名称`, visible: true, children: [] }
+  { key: 0, label: translateMessage('common.fields.purchaseOrderNumber'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.lineItem'), visible: true, children: [] },
+  { key: 2, label: translateMessage('wms.auto.componentMaterials_650aca'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.materialDescription'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.requiredQuantity'), visible: true, children: [] },
+  { key: 5, label: translateMessage('wms.common.issuedQuantity'), visible: true, children: [] },
+  { key: 6, label: translateMessage('wms.common.openQuantity'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.fields.unit'), visible: true, children: [] },
+  { key: 8, label: translateMessage('common.fields.supplierCode'), visible: true, children: [] },
+  { key: 9, label: translateMessage('common.fields.supplierName'), visible: true, children: [] }
 ]);
 
 const disabledFutureDate = (time: Date) => {
@@ -345,12 +345,12 @@ const resolveRemainingOpenQuantity = (row: any, excludeIndex?: number) => {
 
 const addSelectedToIssueList = () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectBomLinesForIssue'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseOrderSubcontractIssue.selectBomLinesForIssue'));
     return;
   }
   const missingSupplier = selectedSearchItems.value.filter((item) => !item.supplierCode);
   if (missingSupplier.length > 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.configureMissingSuppliersForSelectedMaterialsFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseOrderSubcontractIssue.configureMissingSuppliersForSelectedMaterialsFirst'));
     return;
   }
   const newItems = selectedSearchItems.value.map((item) => {
@@ -431,7 +431,7 @@ const handleInventoryConfirm = ({ locations }: { locations: any[] }) => {
     .filter((row) => toNumber(row.issueQuantity) > 0);
 
   if (!splitRows.length) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.issueQuantityCannotExceedOpenQuantityInStock'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseOrderSubcontractIssue.issueQuantityCannotExceedOpenQuantityInStock'));
     return;
   }
 

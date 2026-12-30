@@ -1,15 +1,15 @@
 <template>
   <div class="node-settings-panel jdbc-settings">
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.inputVariables') }}</div>
+      <div class="section-title">{{ $t('automation.designer.inputVariables') }}</div>
       <InputMappingEditor v-model="inputMapping" :node="node" @change="emitChange" />
     </section>
 
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.dataSource') }}</div>
+      <div class="section-title">{{ $t('common.label.dataSource') }}</div>
       <div class="datasource-row">
-        <el-input v-model="form.dataSourceName" placeholder="master / 业务数据源" @change="emitChange" />
-        <el-button @click="emitChange">{{ $t('fields.select') }}</el-button>
+        <el-input v-model="form.dataSourceName" :placeholder="$t('automation.auto.masterBusinessDataSource_6a8851')" @change="emitChange" />
+        <el-button @click="emitChange">{{ $t('common.fields.select') }}</el-button>
       </div>
     </section>
 
@@ -20,13 +20,13 @@
         class="settings-textarea"
         type="textarea"
         :rows="8"
-        placeholder="支持 {{变量名}} 动态替换，例如 SELECT * FROM orders WHERE id = {{orderId}}"
+        :placeholder="$t('automation.auto.supportsDynamicReplacementOf_a59080')"
         @change="emitChange"
       />
     </section>
 
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
+      <div class="section-title">{{ $t('automation.designer.outputVariables') }}</div>
       <div class="output-row">
         <el-select v-model="form.outputType" class="output-type-select" @change="emitChange">
           <el-option label="object[]" value="object[]" />
@@ -35,7 +35,7 @@
         </el-select>
         <el-input v-model="form.outputVar" placeholder="sqlResult" @change="emitChange" />
       </div>
-      <p class="section-desc">SELECT 返回 JSON 集合；INSERT/UPDATE/DELETE 返回受影响行数。</p>
+      <p class="section-desc">{{ $t('automation.auto.selectReturnsAJson_cdb5b1') }}</p>
     </section>
   </div>
 </template>

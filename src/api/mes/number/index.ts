@@ -2,6 +2,14 @@ import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
 import { NumberVO, NumberForm, NumberQuery, NumberDetailForm, NumberDetailVO } from '@/api/mes/number/types';
 
+export const previewNumberParts = (parts: { partType: string; variableType: string; length?: number }[]): AxiosPromise<string[]> =>
+  request({
+    url: '/mes/number/previewParts',
+    method: 'post',
+    headers: { repeatSubmit: false },
+    data: parts
+  });
+
 /**
  * 查询编号规则定义主表列表
  * @param query

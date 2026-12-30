@@ -3,26 +3,26 @@
     <el-form ref="queryFormRef" :model="form" :rules="rules" label-width="auto" :inline="true">
       <el-row :gutter="24">
         <el-col :lg="8" :md="8" :sm="12">
-          <el-form-item :label="$t('fields.productBarcode')" prop="sfc" style="display: flex; width: 100%">
-            <el-input ref="sfcInputRef" v-model="form.sfc" :placeholder="$t('common.enter', { field: $t('fields.productBarcode') })" clearable @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab" style="flex: 1" />
+          <el-form-item :label="$t('common.fields.productBarcode')" prop="sfc" style="display: flex; width: 100%">
+            <el-input ref="sfcInputRef" v-model="form.sfc" :placeholder="$t('common.message.enter', { field: $t('common.fields.productBarcode') })" clearable @keydown.tab.prevent="keyDownTab" @keydown.enter.prevent="keyDownTab" style="flex: 1" />
           </el-form-item>
         </el-col>
         <el-col :lg="4" :md="4" :sm="4">
-          <el-form-item label="工单号:" prop="shopOrder">
+          <el-form-item :label="$t('mes.auto.workOrderNo_c40c3a')" prop="shopOrder">
             <el-button class="dashed-blue-btn min-w-[120px]" size="small">
               {{ assembleInfo.shopOrder || '' }}
             </el-button>
           </el-form-item>
         </el-col>
         <el-col :lg="4" :md="4" :sm="4">
-          <el-form-item label="产品料号:" prop="item">
+          <el-form-item :label="$t('common.label.productCodeLabel')" prop="item">
             <el-button class="dashed-blue-btn min-w-[120px]" size="small">
               {{ assembleInfo.item || '' }}
             </el-button>
           </el-form-item>
         </el-col>
         <el-col :lg="8" :md="8" :sm="8">
-          <el-form-item label="产品描述:" prop="itemDesc">
+          <el-form-item :label="$t('common.label.productDescription')" prop="itemDesc">
             <el-button class="dashed-blue-btn min-w-[150px]" size="small">
               {{ assembleInfo.itemDesc || '' }}
             </el-button>
@@ -41,24 +41,24 @@
 
     <el-table v-loading="loading" :data="form.bomComponentVoList" row-key="id" border highlight-current-row :row-class-name="({ row }) => (row.validateMsg ? 'error-row' : '')">
       <template #empty>
-        <el-empty :description="$t('pages.noData')" />
+        <el-empty :description="$t('common.label.noData')" />
       </template>
-      <el-table-column prop="sequence" :label="$t('pages.sequence')" width="60" align="center" />
-      <el-table-column prop="bomItem" label="组件" width="140" align="center" />
-      <el-table-column prop="bomItemDesc" :label="$t('fields.description')" min-width="200" align="center" />
-      <el-table-column prop="assembleOperation" :label="$t('fields.operation')" width="100" align="center" />
+      <el-table-column prop="sequence" :label="$t('mes.common.sequence')" width="60" align="center" />
+      <el-table-column prop="bomItem" :label="$t('wms.printDesigner.tabs.widgets')" width="140" align="center" />
+      <el-table-column prop="bomItemDesc" :label="$t('common.fields.description')" min-width="200" align="center" />
+      <el-table-column prop="assembleOperation" :label="$t('common.fields.operation')" width="100" align="center" />
       <!--      <el-table-column prop="itemNeedValid" label="料号校验" width="110" align="center">
               <template #default="{ row }">
                 {{ row.itemNeedValid }}
               </template>
             </el-table-column>-->
       <!--      <el-table-column prop="itemSfcLength" label="条码位数" width="80" align="center" />-->
-      <el-table-column prop="sfcItemRule" label="物料正则" width="150" align="center" />
-      <el-table-column prop="bomItemSfc" label="组件条码" min-width="300" align="center">
+      <el-table-column prop="sfcItemRule" :label="$t('mes.auto.materialRegularExpression_c96f5b')" width="150" align="center" />
+      <el-table-column prop="bomItemSfc" :label="$t('mes.auto.componentBarcode_15aa30')" min-width="300" align="center">
         <template #default="{ row, $index }">
           <div class="table-cell-wrapper">
             <el-form-item :prop="`bomItemSfc${$index}`" :class="['dynamic-error-item', { 'has-error': !!row.validateMsg }]">
-              <el-input :ref="(el) => setInputRef(el, $index)" v-model="row[`bomItemSfc${$index}`]" :placeholder="`请扫描${row.checkName || '组件条码'}`" :disabled="!!row.bomItemSfc" autocomplete="off" @keydown.tab.prevent="keyDownTableTab(row, $index)" @keydown.enter.prevent="keyDownTableTab(row, $index)" />
+              <el-input :ref="(el) => setInputRef(el, $index)" v-model="row[`bomItemSfc${$index}`]" :placeholder="`${$t('mes.auto.pleaseScan_c62b01')}${row.checkName || $t('mes.auto.componentBarcode_15aa30')}`" :disabled="!!row.bomItemSfc" autocomplete="off" @keydown.tab.prevent="keyDownTableTab(row, $index)" @keydown.enter.prevent="keyDownTableTab(row, $index)" />
               <div v-if="row.validateMsg" class="custom-error-msg">
                 {{ row.validateMsg }}
               </div>
@@ -66,29 +66,28 @@
           </div>
         </template>
       </el-table-column>
-      <el-table-column :label="$t('fields.componentType')" align="center" prop="componentSnType">
+      <el-table-column :label="$t('common.fields.componentType')" align="center" prop="componentSnType">
         <template #default="scope">
           <dict-tag :options="mes_bom_component_type" :value="scope.row.componentSnType" />
         </template>
       </el-table-column>
       <!-- 操作列 -->
-      <el-table-column v-if="showOperationColumn" :label="$t('common.operations')" width="120" align="center">
+      <el-table-column v-if="showOperationColumn" :label="$t('common.label.operations')" width="120" align="center">
         <template #default="{ row }">
-          <el-button v-if="row.componentSnType !== 2 && row.bomItemSfc" type="danger" size="small" @click="onReplace(row)"> 替换</el-button>
+          <el-button v-if="row.componentSnType !== 2 && row.bomItemSfc" type="danger" size="small" @click="onReplace(row)"> {{ $t('mes.common.replace') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
 
-    <el-dialog v-model="modalVisibleDisassemble" title="拆解" width="80%" :close-on-click-modal="false" @close="handleModalCancel">
+    <el-dialog v-model="modalVisibleDisassemble" :title="$t('mes.auto.disassembly_1833c5')" width="80%" :close-on-click-modal="false" @close="handleModalCancel">
       <el-skeleton :spinning="disassemblyLoading">
-        <div style="text-align: center">
-          组件条码：{{ rowRecord.bomItemSfc || rowRecord.inventoryId }}, 物料：{{ rowRecord.bomItem || rowRecord.componentAndRevision }}
+        <div style="text-align: center"> {{ $t('mes.auto.componentBarcode_7dfaf3') }}{{ rowRecord.bomItemSfc || rowRecord.inventoryId }}{{ $t('mes.auto.material_277476') }}{{ rowRecord.bomItem || rowRecord.componentAndRevision }}
           <div>{{ rowRecord.bomItemDesc || rowRecord.componentDesc }}</div>
         </div>
       </el-skeleton>
       <template #footer>
-        <el-button @click="handleModalCancel">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="handlModalOK">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="handleModalCancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="handlModalOK">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
 
@@ -97,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { requiredFieldMessage } from '@/utils/i18n';
 import { computed, nextTick, onMounted, reactive, ref } from 'vue';
 import { ElMessage } from 'element-plus';
@@ -402,7 +402,7 @@ const handlModalOK = async () => {
   const res: any = await services.disassemblyComponent(params);
   disassemblyLoading.value = false;
   if (!res.success) {
-    ElMessage.warning(res.msg || res.message || '拆解失败');
+    ElMessage.warning(res.msg || res.message || translateMessage('mes.auto.disassemblyFailed_79919e'));
     warnVoice();
     return;
   }

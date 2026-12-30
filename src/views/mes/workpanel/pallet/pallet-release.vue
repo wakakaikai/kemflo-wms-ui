@@ -1,13 +1,13 @@
 <template>
-  <div class="app-container pallet-panel" v-loading="loading" element-loading-text="加载中，请稍候！">
+  <div class="app-container pallet-panel" v-loading="loading" :element-loading-text="$t('mes.auto.loadingPleaseWait_bf5abd')">
     <el-card shadow="never" class="panel-card">
       <template #header>
         <div class="panel-heading">
           <div class="heading-main">
             <span class="heading-icon"><el-icon><DocumentAdd /></el-icon></span>
             <div>
-              <h3 class="heading-title">栈板 / 外箱条码下达</h3>
-              <p class="heading-desc">选择产品与条码类型，系统批量生成条码并自动导出</p>
+              <h3 class="heading-title">{{ $t('mes.auto.palletOuterBoxBarcode_0d5745') }}</h3>
+              <p class="heading-desc">{{ $t('mes.auto.selectTheProductAnd_a89846') }}</p>
             </div>
           </div>
           <div v-if="resultMessage" class="status-alert">
@@ -19,37 +19,37 @@
           </div>
         </div>
       </template>
-      <div class="section-label">下达参数</div>
+      <div class="section-label">{{ $t('mes.auto.issueParameters_57ad83') }}</div>
       <el-form ref="formRef" :model="searchForm" :rules="rules" label-position="top" class="work-form">
         <el-row :gutter="18">
           <el-col :xs="24" :sm="24" :md="10">
             <div class="form-field">
-              <el-form-item :label="$t('pageLabels.selectProduct')" prop="item">
+              <el-form-item :label="$t('mes.pallet.selectProduct')" prop="item">
                 <ItemPalletPickField v-model="searchForm.item" @pick="handleItemPick" />
               </el-form-item>
             </div>
           </el-col>
           <el-col :xs="24" :sm="12" :md="7">
             <div class="form-field">
-              <el-form-item label="条码类型" prop="palletLevel">
+              <el-form-item :label="$t('common.label.barcodeType')" prop="palletLevel">
                 <el-radio-group v-model="searchForm.palletLevel">
-                  <el-radio-button value="1">栈板条码</el-radio-button>
-                  <el-radio-button value="2">外箱条码</el-radio-button>
+                  <el-radio-button value="1">{{ $t('mes.auto.palletBarcode_670722') }}</el-radio-button>
+                  <el-radio-button value="2">{{ $t('mes.auto.outerBoxBarcode_3863e2') }}</el-radio-button>
                 </el-radio-group>
               </el-form-item>
             </div>
           </el-col>
           <el-col :xs="24" :sm="12" :md="7">
             <div class="form-field">
-              <el-form-item :label="$t('fields.pendingReleaseQuantity')" prop="qty">
+              <el-form-item :label="$t('common.fields.pendingReleaseQuantity')" prop="qty">
                 <el-input-number v-model="searchForm.qty" :min="1" :precision="0" class="w-full" controls-position="right" />
               </el-form-item>
             </div>
           </el-col>
           <el-col :span="24">
             <div class="action-bar release-action">
-              <span class="action-tip">下达成功后将自动下载条码Excel文件</span>
-              <el-button type="primary" class="primary-action" @click="releasePallet">下达并导出条码</el-button>
+              <span class="action-tip">{{ $t('mes.auto.theBarcodeExcelFile_85b4d3') }}</span>
+              <el-button type="primary" class="primary-action" @click="releasePallet">{{ $t('mes.pallet.releaseAndExportBarcodes') }}</el-button>
             </div>
           </el-col>
         </el-row>
@@ -59,6 +59,7 @@
 </template>
 
 <script setup name="WorkPanelPalletRelease" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { validationMessage } from '@/utils/i18n';
 import { reactive, ref } from 'vue';
 import type { FormInstance, FormRules } from 'element-plus';
@@ -94,9 +95,9 @@ const setResult = (message: string, success = false) => {
 const getErrorMessage = (error: any, fallback: string) => error?.msg || error?.response?.data?.msg || fallback;
 
 const rules: FormRules = {
-  item: [{ required: true, message: validationMessage('validation.selectProduct'), trigger: 'change' }],
-  palletLevel: [{ required: true, message: validationMessage('validation.selectBarcodeType'), trigger: 'change' }],
-  qty: [{ required: true, message: validationMessage('validation.enterReleaseQuantity'), trigger: 'blur' }]
+  item: [{ required: true, message: validationMessage('common.validation.selectProduct'), trigger: 'change' }],
+  palletLevel: [{ required: true, message: validationMessage('common.validation.selectBarcodeType'), trigger: 'change' }],
+  qty: [{ required: true, message: validationMessage('common.validation.enterReleaseQuantity'), trigger: 'blur' }]
 };
 
 const handleItemPick = (row: WorkPanelItemPalletVO) => {
@@ -127,11 +128,11 @@ const releasePallet = async () => {
       batchId: res.data?.batchId,
       item: searchForm.item,
       exportColumn: [
-        { field: 'rowId', title: '序号' },
-        { field: 'palletNo', title: '栈板号/箱号' },
-        { field: 'item', title: '物料' },
-        { field: 'itemDesc', title: '物料描述' },
-        { field: 'qty', title: '数量' }
+        { field: 'rowId', title: translateMessage('common.fields.sequenceNumber') },
+        { field: 'palletNo', title: translateMessage('mes.auto.palletNumberBoxNumber_07bb4f') },
+        { field: 'item', title: translateMessage('common.entity.material') },
+        { field: 'itemDesc', title: translateMessage('common.fields.materialDescription') },
+        { field: 'qty', title: translateMessage('common.fields.quantity') }
       ]
     };
     const exRes = await exportWorkPanelPalletExcel(exportPayload);

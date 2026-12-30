@@ -2,7 +2,7 @@
   <div class="item-detail">
     <el-tabs v-model="activeTab" class="item-tabs">
       <!-- 计量单位 Tab -->
-      <el-tab-pane :label="$t('fields.unitOfMeasure')" name="unit">
+      <el-tab-pane :label="$t('common.fields.unitOfMeasure')" name="unit">
         <MaterialUnitConversion :item-code="itemCode" />
       </el-tab-pane>
     </el-tabs>

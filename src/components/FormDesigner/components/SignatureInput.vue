@@ -11,7 +11,7 @@
     <el-dialog v-model="visible" width="520px" append-to-body destroy-on-close class="signature-dialog" :show-close="false" @opened="initCanvas">
       <template #header>
         <div class="signature-dialog-head">
-          <span>请在下方空白处横向书写签名</span>
+          <span>{{ $t('lowcode.auto.pleaseWriteYourSignature_3df858') }}</span>
           <el-button link icon="Close" @click="visible = false" />
         </div>
       </template>
@@ -22,8 +22,8 @@
 
       <template #footer>
         <div class="signature-footer">
-          <el-button @click="clearCanvas">{{ $t('fields.clear') }}</el-button>
-          <el-button type="primary" @click="saveSignature">{{ $t('fields.finish') }}</el-button>
+          <el-button @click="clearCanvas">{{ $t('common.fields.clear') }}</el-button>
+          <el-button type="primary" @click="saveSignature">{{ $t('common.fields.finish') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { nextTick, ref } from 'vue';
 import { Close, EditPen } from '@element-plus/icons-vue';
 
@@ -42,7 +43,7 @@ const props = withDefaults(
   }>(),
   {
     modelValue: '',
-    buttonText: '添加签名',
+    buttonText: translateMessage('lowcode.auto.addSignature_82e67e'),
     disabled: false
   }
 );

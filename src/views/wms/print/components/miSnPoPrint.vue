@@ -9,22 +9,22 @@
             </el-icon>
           </div>
           <div>
-            <div class="setting-title">小米客户PO标签</div>
-            <div class="setting-subtitle">输入客户PO后，通过浏览器直接打印标签</div>
+            <div class="setting-title">{{ $t('wms.auto.xiaomiCustomerPoLabel_ebd620') }}</div>
+            <div class="setting-subtitle">{{ $t('wms.auto.afterEnteringTheCustomer_8e0f7c') }}</div>
           </div>
         </div>
         <el-tag effect="plain">35 × 12 mm</el-tag>
       </div>
 
       <el-form class="po-form" label-position="top" @submit.prevent>
-        <el-form-item label="客户PO">
-          <el-input ref="poInputRef" v-model="customerPo" size="large" maxlength="100" show-word-limit clearable autofocus :placeholder="$t('feedback.enterCustomerPo')" @keyup.enter="print()" />
+        <el-form-item :label="$t('common.label.customerPo')">
+          <el-input ref="poInputRef" v-model="customerPo" size="large" maxlength="100" show-word-limit clearable autofocus :placeholder="$t('common.message.enterCustomerPo')" @keyup.enter="print()" />
         </el-form-item>
-        <el-form-item label="打印份数">
+        <el-form-item :label="$t('wms.auto.numberOfCopiesTo_779444')">
           <el-input-number v-model="printCopies" :min="1" :max="999" :precision="0" controls-position="right" size="large" />
         </el-form-item>
         <el-form-item class="action-form-item" label=" ">
-          <el-button type="primary" size="large" icon="Printer" :disabled="!canPrint" @click="print()">网页打印</el-button>
+          <el-button type="primary" size="large" icon="Printer" :disabled="!canPrint" @click="print()">{{ $t('wms.warehousePicker.print') }}</el-button>
         </el-form-item>
       </el-form>
     </section>
@@ -32,11 +32,11 @@
     <section class="preview-card">
       <div class="preview-header">
         <div>
-          <div class="preview-title">{{ $t('pageLabels.labelPreview') }}</div>
-          <div class="preview-subtitle">预览已放大 4 倍，打印尺寸为 35 × 12 mm</div>
+          <div class="preview-title">{{ $t('wms.common.labelPreview') }}</div>
+          <div class="preview-subtitle">{{ $t('wms.auto.thePreviewHasBeen_e37b9d') }}</div>
         </div>
         <el-tag :type="canPrint ? 'success' : 'warning'" effect="light">
-          {{ canPrint ? '可以打印' : '请输入客户PO' }}
+          {{ canPrint ? $t('wms.auto.readyToPrint_9f587c') : $t('common.message.enterCustomerPo') }}
         </el-tag>
       </div>
 
@@ -133,18 +133,18 @@ const collectPrintStyleResources = () =>
 
 const print = (options: PrintOptions = {}) => {
   if (!normalizedCustomerPo.value) {
-    ElMessage.warning(translateMessage('feedback.enterCustomerPo'));
+    ElMessage.warning(translateMessage('common.message.enterCustomerPo'));
     poInputRef.value?.focus();
     return;
   }
   if (!labelRef.value) {
-    ElMessage.error(translateMessage('feedback.labelContentHasNotBeenGenerated'));
+    ElMessage.error(translateMessage('wms.print.labelContentHasNotBeenGenerated'));
     return;
   }
 
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
-    ElMessage.error(translateMessage('feedback.printWindowBlockedAllowPopUpsAndRetry'));
+    ElMessage.error(translateMessage('wms.common.printWindowBlockedAllowPopUpsAndRetry'));
     return;
   }
 

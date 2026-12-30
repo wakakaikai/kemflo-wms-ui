@@ -5,19 +5,19 @@
         <el-form ref="storageLocationFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-                <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+                <el-input v-model="queryParams.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('fields.locationName')" prop="locationName">
-                <el-input v-model="queryParams.locationName" :placeholder="$t('common.enter', { field: $t('fields.locationName') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.locationName')" prop="locationName">
+                <el-input v-model="queryParams.locationName" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationName') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -33,13 +33,13 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
-        <el-table-column :label="$t('fields.warehouseName')" align="center" prop="warehouseName" />
-        <el-table-column :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
-        <el-table-column :label="$t('fields.storageAreaName')" align="center" prop="areaName" />
-        <el-table-column :label="$t('fields.locationCode')" align="center" prop="locationCode" />
-        <el-table-column :label="$t('fields.locationName')" align="center" prop="locationName" />
-        <el-table-column :label="$t('fields.enabled')" align="center" prop="enableFlag">
+        <el-table-column :label="$t('common.fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column :label="$t('common.fields.warehouseName')" align="center" prop="warehouseName" />
+        <el-table-column :label="$t('common.fields.storageAreaCode')" align="center" prop="areaCode" />
+        <el-table-column :label="$t('common.fields.storageAreaName')" align="center" prop="areaName" />
+        <el-table-column :label="$t('common.fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column :label="$t('common.fields.locationName')" align="center" prop="locationName" />
+        <el-table-column :label="$t('common.fields.enabled')" align="center" prop="enableFlag">
           <template #default="scope">
             <dict-tag :options="sys_yes_no" :value="scope.row.enableFlag" />
           </template>
@@ -50,14 +50,15 @@
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="WarehouseLocationDialog" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import useDialog from '@/hooks/useDialog';
 
 import { StorageLocationVO, StorageLocationQuery, StorageLocationForm } from '@/api/wms/storageLocation/types';
@@ -76,7 +77,7 @@ const queryFormRef = ref<ElFormInstance>();
 const storageLocationFormRef = ref<ElFormInstance>();
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择库位'
+  title: translateMessage('wms.auto.selectStorageLocation_704a41')
 });
 
 const emit = defineEmits(['storageLocationSelectCallBack']);

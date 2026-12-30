@@ -2,17 +2,17 @@
   <div class="work-order-detail">
     <el-tabs v-model="activeTab" class="work-order-tabs">
       <!-- 工单BOM Tab -->
-      <el-tab-pane :label="$t('entity.workOrderBom')" name="bom">
+      <el-tab-pane :label="$t('common.entity.workOrderBom')" name="bom">
         <work-order-bom :work-order-no="workOrderNo" />
       </el-tab-pane>
 
       <!-- 工单工序 Tab -->
-      <el-tab-pane :label="$t('entity.workOrderOperation')" name="process">
+      <el-tab-pane :label="$t('common.entity.workOrderOperation')" name="process">
         <work-order-process :work-order-no="workOrderNo" />
       </el-tab-pane>
 
       <!-- 工单标签 Tab -->
-      <el-tab-pane :label="$t('pages.workOrderLabels')" name="barcode">
+      <el-tab-pane :label="$t('wms.workOrder.workOrderLabels')" name="barcode">
         <work-order-sn-manage :work-order-no="workOrderNo" />
       </el-tab-pane>
     </el-tabs>

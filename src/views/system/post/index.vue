@@ -4,7 +4,7 @@
       <!-- 部门树 -->
       <el-col :lg="4" :xs="24" style="">
         <el-card shadow="hover">
-          <el-input v-model="deptName" :placeholder="$t('common.enter', { field: $t('fields.departmentName') })" prefix-icon="Search" clearable />
+          <el-input v-model="deptName" :placeholder="$t('common.message.enter', { field: $t('common.fields.departmentName') })" prefix-icon="Search" clearable />
           <el-tree
             ref="deptTreeRef"
             class="mt-2"
@@ -24,39 +24,39 @@
           <div v-show="showSearch" class="mb-[10px]">
             <el-card shadow="hover">
               <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-                <el-form-item :label="$t('fields.postCode')" prop="postCode">
-                  <el-input v-model="queryParams.postCode" :placeholder="$t('common.enter', { field: $t('fields.postCode') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.postCode')" prop="postCode">
+                  <el-input v-model="queryParams.postCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.postCode') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item :label="$t('pages.categoryCode')" prop="postCategory">
+                <el-form-item :label="$t('system.common.categoryCode')" prop="postCategory">
                   <el-input
                     v-model="queryParams.postCategory"
-                    :placeholder="$t('common.enter', { field: $t('pages.categoryCode') })"
+                    :placeholder="$t('common.message.enter', { field: $t('system.common.categoryCode') })"
                     clearable
                     style="width: 200px"
                     @keyup.enter="handleQuery"
                   />
                 </el-form-item>
-                <el-form-item :label="$t('fields.postName')" prop="postName">
-                  <el-input v-model="queryParams.postName" :placeholder="$t('common.enter', { field: $t('fields.postName') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.postName')" prop="postName">
+                  <el-input v-model="queryParams.postName" :placeholder="$t('common.message.enter', { field: $t('common.fields.postName') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item :label="$t('fields.department')" prop="deptId">
+                <el-form-item :label="$t('common.fields.department')" prop="deptId">
                   <el-tree-select
                     v-model="queryParams.deptId"
                     :data="deptOptions"
                     :props="{ value: 'id', label: 'label', children: 'children' } as any"
                     value-key="id"
-                    :placeholder="$t('common.choose', { field: $t('fields.department') })"
+                    :placeholder="$t('common.message.choose', { field: $t('common.fields.department') })"
                     check-strictly
                   />
                 </el-form-item>
-                <el-form-item :label="$t('common.status')" prop="status">
-                  <el-select v-model="queryParams.status" placeholder="岗位状态" clearable>
+                <el-form-item :label="$t('common.label.status')" prop="status">
+                  <el-select v-model="queryParams.status" :placeholder="$t('system.auto.positionStatus_f25914')" clearable>
                     <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item>
                 <el-form-item>
-                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
                 </el-form-item>
               </el-form>
             </el-card>
@@ -66,48 +66,48 @@
           <template #header>
             <el-row :gutter="10" class="mb8">
               <el-col :span="1.5">
-                <el-button v-hasPermi="['system:post:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+                <el-button v-hasPermi="['system:post:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
               </el-col>
               <el-col :span="1.5">
                 <el-button v-hasPermi="['system:post:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"
-                  >{{ $t('common.edit') }}</el-button
+                  >{{ $t('common.action.edit') }}</el-button
                 >
               </el-col>
               <el-col :span="1.5">
                 <el-button v-hasPermi="['system:post:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-                  {{ $t('common.delete') }}
+                  {{ $t('common.action.delete') }}
                 </el-button>
               </el-col>
               <el-col :span="1.5">
-                <el-button v-hasPermi="['system:post:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+                <el-button v-hasPermi="['system:post:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
               </el-col>
               <right-toolbar v-model:show-search="showSearch" @query-table="getList"></right-toolbar>
             </el-row>
           </template>
           <el-table v-loading="loading" border :data="postList" @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="55" align="center" />
-            <el-table-column v-if="false" label="岗位编号" align="center" prop="postId" />
-            <el-table-column :label="$t('fields.postCode')" align="center" prop="postCode" />
-            <el-table-column :label="$t('pages.categoryCode')" align="center" prop="postCategory" />
-            <el-table-column :label="$t('fields.postName')" align="center" prop="postName" />
-            <el-table-column :label="$t('fields.department')" align="center" prop="deptName" />
-            <el-table-column :label="$t('pages.sortOrder')" align="center" prop="postSort" />
-            <el-table-column :label="$t('common.status')" align="center" prop="status">
+            <el-table-column v-if="false" :label="$t('system.auto.positionNumber_cbef77')" align="center" prop="postId" />
+            <el-table-column :label="$t('common.fields.postCode')" align="center" prop="postCode" />
+            <el-table-column :label="$t('system.common.categoryCode')" align="center" prop="postCategory" />
+            <el-table-column :label="$t('common.fields.postName')" align="center" prop="postName" />
+            <el-table-column :label="$t('common.fields.department')" align="center" prop="deptName" />
+            <el-table-column :label="$t('common.label.sortOrder')" align="center" prop="postSort" />
+            <el-table-column :label="$t('common.label.status')" align="center" prop="status">
               <template #default="scope">
                 <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
               </template>
             </el-table-column>
-            <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180">
+            <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180">
               <template #default="scope">
                 <span>{{ proxy.parseTime(scope.row.createTime) }}</span>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('common.operations')" width="180" align="center" class-name="small-padding fixed-width">
+            <el-table-column :label="$t('common.label.operations')" width="180" align="center" class-name="small-padding fixed-width">
               <template #default="scope">
-                <el-tooltip :content="$t('common.edit')" placement="top">
+                <el-tooltip :content="$t('common.action.edit')" placement="top">
                   <el-button v-hasPermi="['system:post:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
                 </el-tooltip>
-                <el-tooltip :content="$t('common.delete')" placement="top">
+                <el-tooltip :content="$t('common.action.delete')" placement="top">
                   <el-button v-hasPermi="['system:post:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
                 </el-tooltip>
               </template>
@@ -126,41 +126,41 @@
         <!-- 添加或修改岗位对话框 -->
         <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
           <el-form ref="postFormRef" :model="form" :rules="rules" label-width="80px">
-            <el-form-item :label="$t('fields.postName')" prop="postName">
-              <el-input v-model="form.postName" :placeholder="$t('common.enter', { field: $t('fields.postName') })" />
+            <el-form-item :label="$t('common.fields.postName')" prop="postName">
+              <el-input v-model="form.postName" :placeholder="$t('common.message.enter', { field: $t('common.fields.postName') })" />
             </el-form-item>
-            <el-form-item :label="$t('fields.department')" prop="deptId">
+            <el-form-item :label="$t('common.fields.department')" prop="deptId">
               <el-tree-select
                 v-model="form.deptId"
                 :data="deptOptions"
                 :props="{ value: 'id', label: 'label', children: 'children' } as any"
                 value-key="id"
-                :placeholder="$t('common.choose', { field: $t('fields.department') })"
+                :placeholder="$t('common.message.choose', { field: $t('common.fields.department') })"
                 check-strictly
               />
             </el-form-item>
-            <el-form-item :label="$t('fields.postCode')" prop="postCode">
-              <el-input v-model="form.postCode" placeholder="请输入编码名称" />
+            <el-form-item :label="$t('common.fields.postCode')" prop="postCode">
+              <el-input v-model="form.postCode" :placeholder="$t('system.auto.pleaseEnterTheCode_5a5d38')" />
             </el-form-item>
-            <el-form-item :label="$t('pages.categoryCode')" prop="postCategory">
-              <el-input v-model="form.postCategory" :placeholder="$t('common.enter', { field: $t('pages.categoryCode') })" />
+            <el-form-item :label="$t('system.common.categoryCode')" prop="postCategory">
+              <el-input v-model="form.postCategory" :placeholder="$t('common.message.enter', { field: $t('system.common.categoryCode') })" />
             </el-form-item>
-            <el-form-item :label="$t('fields.positionOrder')" prop="postSort">
+            <el-form-item :label="$t('common.fields.positionOrder')" prop="postSort">
               <el-input-number v-model="form.postSort" controls-position="right" :min="0" />
             </el-form-item>
-            <el-form-item label="岗位状态" prop="status">
+            <el-form-item :label="$t('system.auto.positionStatus_f25914')" prop="status">
               <el-radio-group v-model="form.status">
                 <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
               </el-radio-group>
             </el-form-item>
-            <el-form-item :label="$t('common.remark')" prop="remark">
-              <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+            <el-form-item :label="$t('common.label.remark')" prop="remark">
+              <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
             </el-form-item>
           </el-form>
           <template #footer>
             <div class="dialog-footer">
-              <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-              <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+              <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+              <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
             </div>
           </template>
         </el-dialog>
@@ -328,7 +328,7 @@ const submitForm = () => {
   postFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       form.value.postId ? await updatePost(form.value) : await addPost(form.value);
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -341,7 +341,7 @@ const handleDelete = async (row?: PostVO) => {
   await proxy?.$modal.confirm(confirmDeleteMessage('position', postIds));
   await delPost(postIds);
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 
 /** 导出按钮操作 */

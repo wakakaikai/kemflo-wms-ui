@@ -1,81 +1,78 @@
 <template>
   <div class="node-settings-panel start-settings">
     <section class="settings-section">
-      <div class="section-title">输入字段</div>
-      <p class="section-desc">
-        定义调用流程时的入参，下游节点可引用。默认提供用户问题、对话历史、图片；图片字段名建议为
-        <code>images</code>，LLM 节点才能自动携带图片。
-      </p>
+      <div class="section-title">{{ $t('automation.auto.inputField_f4cbd6') }}</div>
+      <p class="section-desc"> {{ $t('automation.auto.defineTheInputParameters_9b36a9') }} <code>images</code>{{ $t('automation.auto.llmNodesCanAutomatically_d042a3') }} </p>
       <div class="field-table-head">
-        <span>字段名称</span>
-        <span>{{ $t('fields.displayName') }}</span>
-        <span>{{ $t('fields.fieldType') }}</span>
-        <span>{{ $t('pageLabels.required') }}</span>
+        <span>{{ $t('automation.auto.fieldName_1c6849') }}</span>
+        <span>{{ $t('common.fields.displayName') }}</span>
+        <span>{{ $t('common.fields.fieldType') }}</span>
+        <span>{{ $t('common.label.required') }}</span>
         <span />
       </div>
       <div v-for="(field, index) in fields" :key="index" class="field-table-row">
         <el-input v-model="field.name" placeholder="content" @change="emitChange" />
-        <el-input v-model="field.displayName" placeholder="用户问题" @change="emitChange" />
+        <el-input v-model="field.displayName" :placeholder="$t('automation.auto.userIssues_9e7e44')" @change="emitChange" />
         <el-select v-model="field.type" @change="emitChange">
-          <el-option label="文本" value="text" />
-          <el-option label="数字" value="number" />
-          <el-option label="图片" value="image" />
+          <el-option :label="$t('automation.designer.text')" value="text" />
+          <el-option :label="$t('automation.designer.number')" value="number" />
+          <el-option :label="$t('automation.designer.image')" value="image" />
         </el-select>
         <el-switch v-model="field.required" @change="emitChange" />
         <button type="button" class="field-remove" :disabled="fields.length <= 1" @click="removeField(index)">
           <el-icon :size="14"><Delete /></el-icon>
         </button>
       </div>
-      <button type="button" class="field-add" @click="addField">+ 添加字段</button>
+      <button type="button" class="field-add" @click="addField">{{ $t('automation.auto.addField_40e675') }}</button>
     </section>
 
     <section v-if="isCronTrigger" class="settings-section">
       <div class="section-title-row">
         <div>
-          <div class="section-title">定时触发器</div>
-          <p class="section-desc">流程发布后按设定频率自动执行；撤销发布会停止后续触发。</p>
+          <div class="section-title">{{ $t('automation.auto.timedTrigger_513c87') }}</div>
+          <p class="section-desc">{{ $t('automation.auto.afterTheProcessIs_c4ac9d') }}</p>
         </div>
-        <el-switch v-model="schedule.enabled" active-text="启用" inactive-text="未启用" @change="emitChange" />
+        <el-switch v-model="schedule.enabled" :active-text="$t('common.label.enable')" :inactive-text="$t('automation.designer.notEnabled')" @change="emitChange" />
       </div>
 
       <div class="cron-grid" :class="{ disabled: !schedule.enabled }">
         <div>
-          <label class="field-label">开始执行时间</label>
+          <label class="field-label">{{ $t('automation.auto.startExecutionTime_9052df') }}</label>
           <el-date-picker
             v-model="schedule.startTime"
             type="datetime"
             value-format="YYYY-MM-DD HH:mm:ss"
-            placeholder="为空则从发布成功时间起算"
+            :placeholder="$t('automation.auto.ifItIsEmpty_31a94e')"
             style="width: 100%"
             @change="onScheduleTimeChange"
           />
         </div>
         <div>
-          <label class="field-label">结束执行时间</label>
+          <label class="field-label">{{ $t('automation.auto.endExecutionTime_2d4848') }}</label>
           <el-date-picker
             v-model="schedule.endTime"
             type="datetime"
             value-format="YYYY-MM-DD HH:mm:ss"
-            placeholder="为空则永不结束"
+            :placeholder="$t('automation.auto.ifEmptyItWill_9bcca0')"
             style="width: 100%"
             @change="emitChange"
           />
         </div>
         <div>
-          <label class="field-label">循环频率</label>
+          <label class="field-label">{{ $t('automation.auto.cycleFrequency_b8f0d0') }}</label>
           <el-select v-model="schedule.frequency" style="width: 100%" @change="onFrequencyChange">
-            <el-option label="每分钟" value="MINUTE" />
-            <el-option label="每小时" value="HOUR" />
-            <el-option label="每天" value="DAY" />
-            <el-option label="自定义 Cron" value="CUSTOM" />
+            <el-option :label="$t('automation.designer.everyMinute')" value="MINUTE" />
+            <el-option :label="$t('automation.designer.hourly')" value="HOUR" />
+            <el-option :label="$t('automation.designer.daily')" value="DAY" />
+            <el-option :label="$t('automation.designer.customCron')" value="CUSTOM" />
           </el-select>
         </div>
         <div>
-          <label class="field-label">时区</label>
+          <label class="field-label">{{ $t('automation.auto.timeZone_fb2a23') }}</label>
           <el-input v-model="schedule.timeZone" placeholder="Asia/Shanghai" @change="emitChange" />
         </div>
         <div class="cron-full">
-          <label class="field-label">Cron 表达式</label>
+          <label class="field-label">{{ $t('automation.auto.cronExpression_6859f8') }}</label>
           <el-input
             v-model="schedule.cronExpression"
             :disabled="schedule.frequency !== 'CUSTOM'"
@@ -87,17 +84,17 @@
       </div>
 
       <div class="preview-box" :class="{ disabled: !schedule.enabled }">
-        <div class="preview-title">执行时间预览</div>
+        <div class="preview-title">{{ $t('automation.auto.executionTimePreview_044387') }}</div>
         <ul v-if="nextRuns.length" class="preview-list">
           <li v-for="(item, idx) in nextRuns" :key="idx">{{ item }}</li>
         </ul>
-        <p v-else class="preview-empty">当前配置无法预览下一次执行时间</p>
+        <p v-else class="preview-empty">{{ $t('automation.auto.theCurrentConfigurationCannot_f7737b') }}</p>
         <p class="preview-end">{{ endHint }}</p>
       </div>
 
       <div class="default-params" :class="{ disabled: !schedule.enabled }">
-        <div class="section-title">默认参数（入参）</div>
-        <p class="section-desc">定时触发时预置入参，等价于外部调用传入的流程参数。必填字段需提供值。</p>
+        <div class="section-title">{{ $t('automation.auto.defaultParametersInputParameters_838deb') }}</div>
+        <p class="section-desc">{{ $t('automation.auto.theInputParametersAre_5f81fc') }}</p>
         <div v-for="field in fields.filter((f) => f.name?.trim())" :key="field.name" class="param-row">
           <label class="param-label">
             {{ field.displayName || field.name }}
@@ -106,7 +103,7 @@
           <el-input
             v-if="field.type !== 'number'"
             v-model="defaultParams[field.name]"
-            :placeholder="field.type === 'image' ? '图片地址或留空' : `请输入 ${field.displayName || field.name}`"
+            :placeholder="field.type === 'image' ? $t('automation.auto.imageAddressOrLeave_e52b7d') : `${$t('common.label.enterAValue')} ${field.displayName || field.name}`"
             @change="emitChange"
           />
           <el-input-number
@@ -117,7 +114,7 @@
             @change="emitChange"
           />
         </div>
-        <el-empty v-if="!fields.some((f) => f.name?.trim())" description="请先添加输入字段" :image-size="48" />
+        <el-empty v-if="!fields.some((f) => f.name?.trim())" :description="$t('automation.auto.pleaseAddInputFields_a87f2c')" :image-size="48" />
       </div>
     </section>
   </div>

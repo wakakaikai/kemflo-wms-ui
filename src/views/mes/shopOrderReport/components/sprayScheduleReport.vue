@@ -1,10 +1,11 @@
 <template>
   <div class="spray-page">
+    <MesFeedbackAlert v-model="notice" class="spray-feedback" />
     <el-tabs v-model="activeTab" class="spray-tabs" @tab-change="onTabChange">
-      <el-tab-pane :label="$t('pages.dailyReport')" name="report">
+      <el-tab-pane :label="$t('mes.shopOrderReport.dailyReport')" name="report">
         <SprayScheduleReportTab />
       </el-tab-pane>
-      <el-tab-pane :label="$t('pages.scheduleResults')" name="result">
+      <el-tab-pane :label="$t('mes.shopOrderReport.scheduleResults')" name="result">
         <SprayScheduleResultTab />
       </el-tab-pane>
     </el-tabs>
@@ -13,58 +14,55 @@
 
 <script setup lang="ts">
 import { translateMessage } from '@/utils/i18n';
-/**
- * 喷涂报工排程系统（单组件迁移版）
- * ------------------------------------------------------------------
- * 迁移自 mes-report-system（原生 JS + Node/Express + SQLite）。
- * 本组件使用 Vue3 + Element Plus，数据层统一走项目 request，对接后端接口。
- *
- * 【后端接口（返回体遵循 RuoYi 规范 { code, msg, data }）】
- *   GET    /mes/spraySchedule/reports/{taskId} 报工详情 { task, items, rows, summary, employee_schedules }
- *   POST   /mes/spraySchedule/calculateReport   计算排程（按报工口径返回计算属性）
- *   GET    /mes/spraySchedule/reports/{taskId}/export 导出排程 Excel
- *   GET    /mes/spraySchedule/shopOrderReports/{taskId} 按任务查询报工明细
- *   GET    /mes/spraySchedule/abnormalRecords/{taskId} 按任务查询异常登记记录
- * ------------------------------------------------------------------
- */
 import { computed, nextTick, onMounted, provide, reactive, ref, watch } from 'vue';
-import { ElMessage, ElMessageBox } from 'element-plus';
+import { ElMessageBox } from 'element-plus';
+import { HttpStatus } from '@/enums/RespEnum';
+import MesFeedbackAlert from '@/views/mes/components/MesFeedbackAlert.vue';
+import { useMesAlert } from '@/views/mes/components/useMesAlert';
 import FileSaver from 'file-saver';
 import { blobValidate } from '@/utils/ruoyi';
 import request from '@/utils/request';
+import type { AxiosRequestConfig } from 'axios';
 import SprayScheduleReportTab from './SprayScheduleReportTab.vue';
 import SprayScheduleResultTab from './SprayScheduleResultTab.vue';
 import { SPRAY_SCHEDULE_CONTEXT } from './sprayScheduleContext';
-import { overallSprayOee } from './sprayOee';
+import { displayShares, overallSprayOee } from './sprayOee';
 import { sprayCapacity } from './sprayCapacity';
 import { kemfloWmsDB } from '@/utils/indexedDB';
 import { getProductionShiftList } from '@/api/mes/workpanel';
 
+const { notice, feedback } = useMesAlert();
 const API_ROOT = '/mes/spraySchedule';
 
 /** request 拦截器返回 { code, msg, data }，这里统一取出 data；兼容直接返回数据的情况 */
-const dataOf = (res: any): any => (res && typeof res === 'object' && 'code' in res && 'data' in res ? res.data : res);
+const dataOf = (res: any): any => {
+  if (res?.code === HttpStatus.PARAM_ERROR) throw new Error(res.msg || translateMessage('common.message.failed'));
+  return res && typeof res === 'object' && 'code' in res && 'data' in res ? res.data : res;
+};
+
+// 报工页自行显示持久提示，避免请求拦截器再弹出相同的消息。
+const reportRequest = (config: AxiosRequestConfig) => request({ ...config, headers: { isShowError: false } }).then(dataOf);
 
 const api = {
-  // 批次统一使用涂装工单计划任务列表，避免再调用旧的 /spraySchedule/batches 接口。
+  // 批次统一使用涂装工单计划任务列表
   listBatches: async () => {
-    const data = await request({
+    const data = await reportRequest({
       url: '/mes/sprayWorkOrderPlan/list',
       method: 'get',
       params: { pageNum: 1, pageSize: 1000 }
-    }).then(dataOf);
+    });
     return data?.rows || data || [];
   },
-  getBatch: (id: any) => request({ url: `/mes/sprayWorkOrderPlanDetail/task/${id}`, method: 'get' }).then(dataOf),
-  getReport: (id: any) => request({ url: `${API_ROOT}/reports/${id}`, method: 'get' }).then(dataOf),
-  exportReport: (id: any) => request({ url: `${API_ROOT}/reports/${id}/export`, method: 'get', responseType: 'blob' }),
-  saveReport: (body: any) => request({ url: `${API_ROOT}/calculateReport`, method: 'post', data: body }).then(dataOf),
-  submitReports: (body: any) => request({ url: `${API_ROOT}/submitReports`, method: 'post', data: body }).then(dataOf),
-  listShopOrderReports: (taskId: any) => request({ url: `${API_ROOT}/shopOrderReports/${taskId}`, method: 'get' }).then(dataOf),
-  listAbnormalRecords: (taskId: any) => request({ url: `${API_ROOT}/abnormalRecords/${taskId}`, method: 'get' }).then(dataOf),
-  deleteAbnormalRecords: (taskId: any, ids: any[]) => request({ url: `${API_ROOT}/abnormalRecords/${taskId}/delete`, method: 'post', data: ids }).then(dataOf),
-  playShopOrderReport: (taskId: any, reportId: any) => request({ url: `${API_ROOT}/reports/${taskId}/${reportId}/play`, method: 'post' }).then(dataOf),
-  replayShopOrderReport: (taskId: any, reportId: any) => request({ url: `${API_ROOT}/reports/${taskId}/${reportId}/replay`, method: 'post' }).then(dataOf)
+  getBatch: (id: any) => reportRequest({ url: `/mes/sprayWorkOrderPlanDetail/task/${id}`, method: 'get' }),
+  getReport: (id: any) => reportRequest({ url: `${API_ROOT}/reports/${id}`, method: 'get' }),
+  exportReport: (id: any) => reportRequest({ url: `${API_ROOT}/reports/${id}/export`, method: 'get', responseType: 'blob' }),
+  saveReport: (body: any) => reportRequest({ url: `${API_ROOT}/calculateReport`, method: 'post', data: body }),
+  submitReports: (body: any) => reportRequest({ url: `${API_ROOT}/submitReports`, method: 'post', data: body }),
+  listShopOrderReports: (taskId: any) => reportRequest({ url: `${API_ROOT}/shopOrderReports/${taskId}`, method: 'get' }),
+  listAbnormalRecords: (taskId: any) => reportRequest({ url: `${API_ROOT}/abnormalRecords/${taskId}`, method: 'get' }),
+  deleteAbnormalRecords: (taskId: any, ids: any[]) => reportRequest({ url: `${API_ROOT}/abnormalRecords/${taskId}/delete`, method: 'post', data: ids }),
+  playShopOrderReport: (taskId: any, reportId: any) => reportRequest({ url: `${API_ROOT}/reports/${taskId}/${reportId}/play`, method: 'post' }),
+  replayShopOrderReport: (taskId: any, reportId: any) => reportRequest({ url: `${API_ROOT}/reports/${taskId}/${reportId}/replay`, method: 'post' })
 };
 
 /* ------------------------- 状态 ------------------------- */
@@ -163,12 +161,11 @@ const selectedProductionShift = computed(() => {
 const selectedShiftId = () => String(selectedProductionShift.value?.shiftId || '');
 const loadProductionShifts = async () => {
   try {
-    const response: any = await getProductionShiftList();
-    let data = response?.data ?? response;
-    if (data?.code !== undefined && data?.data !== undefined) data = data.data;
-    productionShifts.value = Array.isArray(data) ? data : data?.rows || [];
+    const { data } = await getProductionShiftList(false);
+    productionShifts.value = data || [];
   } catch (e) {
     productionShifts.value = [];
+    feedback.error(e);
   }
 };
 const addReportEmployees = (rows: any[]) => {
@@ -306,12 +303,13 @@ const previewCalc = computed(() => {
 
   const totalTheoryHours = picked.reduce((sum, r) => sum + r.theoryHours, 0);
   const result = new Map<any, { theoryMinutes: string; weight: string; actualMinutes: string }>();
-  picked.forEach((r) => {
+  const shares = displayShares(picked.map((row) => row.theoryHours));
+  picked.forEach((r, index) => {
     const weight = totalTheoryHours > 0 ? r.theoryHours / totalTheoryHours : 0;
     const actualHours = standardMode ? r.theoryHours : windowHours * weight;
     result.set(r.key, {
       theoryMinutes: (r.theoryHours * 60).toFixed(2),
-      weight: (weight * 100).toFixed(2) + '%',
+      weight: shares[index],
       actualMinutes: (actualHours * 60).toFixed(2)
     });
   });
@@ -335,7 +333,7 @@ const loadBatches = async () => {
   try {
     batches.value = (await api.listBatches()) || [];
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || '加载批次失败');
+    feedback.error(e?.msg || e?.message || translateMessage('mes.auto.failedToLoadBatch_6010d1'));
   }
 };
 /* ------------------------- 报工条件 / 恢复 ------------------------- */
@@ -413,7 +411,7 @@ const loadBatchDetail = async (id: any) => {
     await loadTaskRecords();
   } catch (e: any) {
     autoSaveSuspended.value = false;
-    ElMessage.error(e?.msg || e?.message || '加载工单失败');
+    feedback.error(e?.msg || e?.message || translateMessage('mes.auto.failedToLoadTicket_5e6973'));
   }
 };
 
@@ -432,7 +430,7 @@ const loadCachedDraft = async () => {
     renderRows();
     await nextTick();
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || '加载缓存失败');
+    feedback.error(e?.msg || e?.message || translateMessage('mes.auto.failedToLoadCache_8753f4'));
   } finally {
     autoSaveSuspended.value = false;
   }
@@ -611,26 +609,33 @@ const addManualOrder = (seed: Record<string, any> = {}) => {
   manualOrders.value.push(m);
   rowOrder.value.push({ key: m._uid, type: 'manual', ref: m });
 };
-const addChangeover = async () => {
+const addChangeover = () => addPlannedStop(false);
+const addPreparation = () => addPlannedStop(true);
+const addPlannedStop = async (preparation: boolean) => {
   try {
-    const result = await ElMessageBox.prompt('请输入换粉时间（分钟）', '新增换粉', {
-      inputValue: '20',
+    const title = translateMessage(preparation ? 'mes.shopOrderReport.addPreparation' : 'mes.shopOrderReport.addPowderChange');
+    const result = await ElMessageBox.prompt(translateMessage('mes.shopOrderReport.stopMinutes'), title, {
+      inputValue: preparation ? '90' : '20',
       inputType: 'number',
       inputValidator: (value) => {
         const minutes = Number(value);
-        if (!Number.isFinite(minutes) || minutes <= 0) return '换粉时间必须是大于 0 的数字';
+        if (!Number.isFinite(minutes) || minutes <= 0) return translateMessage('mes.shopOrderReport.stopMinutesPositive');
         return true;
       },
-      confirmButtonText: translateMessage('common.confirm'),
-      cancelButtonText: translateMessage('common.cancel')
+      confirmButtonText: translateMessage('common.action.confirm'),
+      cancelButtonText: translateMessage('common.action.cancel')
     });
     const minutes = Number(result.value);
     if (!Number.isFinite(minutes) || minutes <= 0) return;
+    if (preparation) {
+      rowOrder.value.unshift({ key: nextUid('chg_'), type: 'change', ref: { preparation: true, minutes, note: '' } });
+      return;
+    }
     powderChangeMin.value = minutes;
     rowOrder.value.push({ key: nextUid('chg_'), type: 'change', ref: { minutes, note: '' } });
-    ElMessage.success(translateMessage('feedback.powderChangeAddedDragToReorder'));
+    feedback.success(translateMessage('mes.shopOrderReport.powderChangeAddedDragToReorder'));
   } catch {
-    // 用户取消输入时不新增换粉行。
+    // 取消输入时不新增停机行。
   }
 };
 const removeRow = (key: any) => {
@@ -642,7 +647,7 @@ const removeRow = (key: any) => {
     // 只从当前页面数据中移除，不调用后台删除接口。
     orders.value = orders.value.filter((o) => `imp_${o.id}` !== key);
   }
-  ElMessage.success(r?.type === 'change' ? '已移除换粉' : r?.type === 'import' ? '已移除当前工单行' : '已移除手工工单');
+  feedback.success(r?.ref?.preparation ? translateMessage('mes.shopOrderReport.preparationRemoved') : r?.type === 'change' ? translateMessage('mes.auto.powderChangeRemoved_a186b6') : r?.type === 'import' ? '已移除当前工单行' : '已移除手工工单');
 };
 const qtyAllPlan = () => {
   rowOrder.value.forEach((row) => {
@@ -666,7 +671,7 @@ const qtyClear = () => {
       }
     }
   });
-  ElMessage.success(translateMessage('feedback.fullCompletionClearedGoodQuantityResetToZero'));
+  feedback.success(translateMessage('mes.shopOrderReport.fullCompletionClearedGoodQuantityResetToZero'));
 };
 
 /* ------------------------- 拖拽排序 ------------------------- */
@@ -692,7 +697,7 @@ const onRowDrop = (e: DragEvent, key: any) => {
       const [row] = rowOrder.value.splice(from, 1);
       const to = rowOrder.value.findIndex((r) => r.key === key);
       rowOrder.value.splice(to, 0, row);
-      ElMessage.success(translateMessage('feedback.orderAdjusted'));
+      feedback.success(translateMessage('mes.shopOrderReport.orderAdjusted'));
     }
   }
   resetDrag();
@@ -707,7 +712,7 @@ const windowHintText = computed(() => {
   const defect = defectIncluded.value === '1' ? '计入' : '不计入';
   return `时间窗 ${h.toFixed(2)} 小时 · ${mode} · 不良品${defect} · 换粉按前端指定（${powderChangeMin.value || 0} 分钟/次）`;
 });
-const orderCountLabel = computed(() => `（导入 ${currentOrders.value.length} 单 + 手工 ${manualOrders.value.length} 单 + 换粉 ${rowOrder.value.filter((r) => r.type === 'change').length} 次）`);
+const orderCountLabel = computed(() => `（导入 ${currentOrders.value.length} 单 + 手工 ${manualOrders.value.length} 单 + 换粉 ${rowOrder.value.filter((r) => r.type === 'change' && !r.ref.preparation).length} 次）`);
 const footStatsHtml = computed(() => {
   const importItems = rowOrder.value.filter((r) => r.type === 'import');
   let totalGood = 0;
@@ -724,7 +729,7 @@ const footStatsHtml = computed(() => {
     totalDefect += Number(m.defect_qty) || 0;
   });
   const mCount = manualOrders.value.length;
-  const cCount = rowOrder.value.filter((r) => r.type === 'change').length;
+  const cCount = rowOrder.value.filter((r) => r.type === 'change' && !r.ref.preparation).length;
   const selectedCount = rowOrder.value.filter((r) => r.type !== 'change' && isDone(r)).length;
   const totalQty = totalGood + totalDefect;
   return `导入 <b>${importItems.length}</b> 单 + 手工 <b>${mCount}</b> 单 + 换粉 <b>${cCount}</b> 次 · 已选择报工 <b>${selectedCount}</b> 单 · 良品合计 <b>${totalGood}</b> · 不良品合计 <b>${totalDefect}</b> · 总计（良品+不良） <b>${totalQty}</b>`;
@@ -789,15 +794,38 @@ const collectSequence = () => {
           manual_index: selectedManualKeys.indexOf(r.key)
         };
       }
-      return { kind: 'changeover', minutes: Number(r.ref.minutes) || 0, remark: r.ref.note || '' };
+      return { kind: r.ref.preparation ? 'preparation' : 'changeover', minutes: Number(r.ref.minutes) || 0, remark: r.ref.note || '' };
     });
 };
+const validateFixedStops = () => {
+  // 与后端 LocalDateTime 一致，按输入的日期时间计算，不引入浏览器时区偏移。
+  const seconds = (value: string) => Date.parse(backendDateTime(value).replace(' ', 'T') + 'Z') / 1000;
+  const windowSeconds = seconds(endTime.value) - seconds(startTime.value);
+  if (!(windowSeconds > 0)) throw new Error(translateMessage('mes.shopOrderReport.sprayReport.rangeRequired'));
+  let stopSeconds = 0;
+  for (const row of rowOrder.value) {
+    if (row.type !== 'change') continue;
+    const duration = Math.round(Number(row.ref.minutes) * 60);
+    if (!Number.isFinite(duration) || duration <= 0) throw new Error(translateMessage('mes.shopOrderReport.stopMinutesPositive'));
+    stopSeconds += duration;
+  }
+  if (stopSeconds >= windowSeconds) {
+    throw new Error(
+      translateMessage('mes.shopOrderReport.sprayReport.fixedStopsTooLong', {
+        window: Number((windowSeconds / 60).toFixed(3)),
+        stops: Number((stopSeconds / 60).toFixed(3))
+      })
+    );
+  }
+};
+
 const buildReportPayload = () => {
-  if (!selectedResource.value?.resrce) throw new Error(translateMessage('feedback.selectAResourceFirst'));
-  if (!reportBatch.value) throw new Error(translateMessage('feedback.selectWorkOrderPlan'));
-  if (!filterForm.shift) throw new Error(translateMessage('feedback.selectShiftBeforeReporting'));
-  if (!selectedShiftId()) throw new Error(translateMessage('sprayReport.shiftMissing'));
-  if (!startTime.value || !endTime.value) throw new Error(translateMessage('sprayReport.rangeRequired'));
+  if (!selectedResource.value?.resrce) throw new Error(translateMessage('mes.common.selectAResourceFirst'));
+  if (!reportBatch.value) throw new Error(translateMessage('mes.common.selectWorkOrderPlan'));
+  if (!filterForm.shift) throw new Error(translateMessage('mes.shopOrderReport.selectShiftBeforeReporting'));
+  if (!selectedShiftId()) throw new Error(translateMessage('mes.shopOrderReport.sprayReport.shiftMissing'));
+  if (!startTime.value || !endTime.value) throw new Error(translateMessage('mes.shopOrderReport.sprayReport.rangeRequired'));
+  validateFixedStops();
   rowOrder.value.forEach((row) => {
     if (!isDone(row)) return;
     const actual = quantityNumber(row.type === 'import' ? draftOf(row.ref.id).good_qty : manualOf(row.key)?.good_qty);
@@ -805,17 +833,17 @@ const buildReportPayload = () => {
     const completed = quantityNumber(completedQtyOf(row));
     if (actual + completed > plan) {
       const order = row.type === 'import' ? row.ref.workOrderNo : manualOf(row.key)?.order_no || '-';
-      throw new Error(translateMessage('sprayReport.overPlan', { order }));
+      throw new Error(translateMessage('mes.shopOrderReport.sprayReport.overPlan', { order }));
     }
   });
   const sequence = collectSequence();
   const items = collectItems();
   const manual = collectManualOrders();
   manual.forEach((m, i) => {
-    if (!String(m.work_order_no || '').trim()) throw new Error(translateMessage('sprayReport.missingOrder', { row: items.length + i + 1 }));
-    if (!(Number(m.standard_capacity) > 0)) throw new Error(translateMessage('sprayReport.capacity', { order: m.work_order_no }));
+    if (!String(m.work_order_no || '').trim()) throw new Error(translateMessage('mes.shopOrderReport.sprayReport.missingOrder', { row: items.length + i + 1 }));
+    if (!(Number(m.standard_capacity) > 0)) throw new Error(translateMessage('mes.shopOrderReport.sprayReport.capacity', { order: m.work_order_no }));
   });
-  if (!items.length && !manual.length) throw new Error(translateMessage('sprayReport.noOrders'));
+  if (!items.length && !manual.length) throw new Error(translateMessage('mes.shopOrderReport.sprayReport.noOrders'));
   return {
     task_id: String(reportBatch.value),
     resource: selectedResource.value?.resrce || '',
@@ -864,8 +892,9 @@ const scheduleAutoSave = () => {
   if (!reportBatch.value || autoSaveSuspended.value) return;
   if (autoSaveTimer) clearTimeout(autoSaveTimer);
   autoSaveTimer = setTimeout(() => {
-    persistDraft().catch(() => {
+    persistDraft().catch((error) => {
       draftStatus.value = '自动保存失败';
+      feedback.error(error);
     });
   }, 400);
 };
@@ -928,21 +957,21 @@ const calculate = async () => {
     const result = await api.saveReport(p);
     if (revision !== resultRevision) return;
     if (!matchesCurrentInput(snapshot)) {
-      ElMessage.warning(translateMessage('sprayReport.recalculate'));
+      feedback.warning(translateMessage('mes.shopOrderReport.sprayReport.recalculate'));
       return;
     }
     calculatedPayload.value = snapshot;
     const id = p.task_id;
     currentReportId.value = id;
-    draftStatus.value = translateMessage('sprayReport.calculated');
+    draftStatus.value = translateMessage('mes.shopOrderReport.sprayReport.calculated');
     renderResult(result);
     const s: any = result?.summary || deriveSummary(result?.rows || []);
-    ElMessage.success(translateMessage('sprayReport.scheduled', { orders: s.order_count, actual: s.actual_qty_count, planned: s.plan_qty_count, changes: s.changeover_count }));
+    feedback.success(translateMessage('mes.shopOrderReport.sprayReport.scheduled', { orders: s.order_count, actual: s.actual_qty_count, planned: s.plan_qty_count, changes: s.changeover_count }));
     await nextTick();
     activeTab.value = 'result';
     resultReport.value = id;
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || translateMessage('sprayReport.calculationFailed'));
+    feedback.error(e?.msg || e?.message || translateMessage('mes.shopOrderReport.sprayReport.calculationFailed'));
   } finally {
     calculating.value = false;
   }
@@ -994,16 +1023,16 @@ const applySubmittedCompletedQty = (rows: any[]) => {
 const submitReports = async (rows: any[]) => {
   if (submitting.value || calculating.value) return;
   if (!canSubmit.value || rows !== scheduleRows.value) {
-    ElMessage.warning(translateMessage('sprayReport.recalculate'));
+    feedback.warning(translateMessage('mes.shopOrderReport.sprayReport.recalculate'));
     return;
   }
   if (!reportBatch.value) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderPlanFirst'));
+    feedback.warning(translateMessage('mes.shopOrderReport.selectAWorkOrderPlanFirst'));
     return;
   }
-  const selectedRows = (rows || []).filter((row: any) => row.kind !== 'changeover' && Number(row.user_input) === 1);
+  const selectedRows = (rows || []).filter((row: any) => row.kind === 'production' && Number(row.user_input) === 1);
   if (!selectedRows.length) {
-    ElMessage.warning(translateMessage('feedback.checkWorkOrdersToReport'));
+    feedback.warning(translateMessage('mes.shopOrderReport.checkWorkOrdersToReport'));
     return;
   }
   const invalidRows = selectedRows.filter((row: any) => {
@@ -1015,12 +1044,12 @@ const submitReports = async (rows: any[]) => {
     activeTab.value = 'report';
     const invalid = invalidRows[0];
     const order = invalid.work_order_no || invalid.shop_order || '-';
-    ElMessage.warning(defectIncluded.value === '1' ? translateMessage('sprayReport.actualRequired', { order }) : translateMessage('sprayReport.goodRequired', { order }));
+    feedback.warning(defectIncluded.value === '1' ? translateMessage('mes.shopOrderReport.sprayReport.actualRequired', { order }) : translateMessage('mes.shopOrderReport.sprayReport.goodRequired', { order }));
     return;
   }
   const productionShift = selectedShiftId();
   if (!productionShift) {
-    ElMessage.warning(translateMessage('feedback.selectShiftBeforeReporting'));
+    feedback.warning(translateMessage('mes.shopOrderReport.selectShiftBeforeReporting'));
     return;
   }
   const reportQtyByOrder = new Map<string, { reportQty: number; completedQty: number; planQty: number }>();
@@ -1038,7 +1067,7 @@ const submitReports = async (rows: any[]) => {
   }
   const overPlanOrder = [...reportQtyByOrder.entries()].find(([, qty]) => qty.reportQty + qty.completedQty > qty.planQty);
   if (overPlanOrder) {
-    ElMessage.warning(translateMessage('sprayReport.overPlan', { order: overPlanOrder[0] }));
+    feedback.warning(translateMessage('mes.shopOrderReport.sprayReport.overPlan', { order: overPlanOrder[0] }));
     return;
   }
   submitting.value = true;
@@ -1046,7 +1075,7 @@ const submitReports = async (rows: any[]) => {
     const taskId = String(reportBatch.value);
     // 服务端依前后工单归属换粉记录，必须保留时间线顺序。
     const submitRows = rows
-      .filter((row) => row.kind === 'changeover' || Number(row.user_input) === 1)
+      .filter((row) => row.kind === 'changeover' || row.kind === 'preparation' || Number(row.user_input) === 1)
       .map((row: any) => {
         const { reportResult, report_result, ...submitRow } = row;
         return { ...submitRow, productionShift };
@@ -1059,13 +1088,13 @@ const submitReports = async (rows: any[]) => {
       rows: submitRows
     });
     calculatedPayload.value = '';
+    feedback.success(translateMessage('mes.shopOrderReport.sprayReport.submitted', { count: selectedRows.length }));
     if (String(reportBatch.value) === taskId) {
       applySubmittedCompletedQty(selectedRows);
-      await loadTaskRecords();
+      await refreshAfterAction();
     }
-    ElMessage.success(translateMessage('sprayReport.submitted', { count: selectedRows.length }));
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || translateMessage('sprayReport.submitFailed'));
+    feedback.error(e?.msg || e?.message || translateMessage('mes.shopOrderReport.sprayReport.submitFailed'));
   } finally {
     submitting.value = false;
   }
@@ -1102,25 +1131,25 @@ const toggleAllAbnormalSelect = (checked: boolean) => {
 
 const deleteSelectedAbnormalRecords = async () => {
   if (!reportBatch.value) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderPlanFirst'));
+    feedback.warning(translateMessage('mes.shopOrderReport.selectAWorkOrderPlanFirst'));
     return;
   }
   if (!selectedAbnormalIds.value.length) {
-    ElMessage.warning(translateMessage('feedback.checkExceptionRecordsToDelete'));
+    feedback.warning(translateMessage('mes.shopOrderReport.checkExceptionRecordsToDelete'));
     return;
   }
   try {
-    await ElMessageBox.confirm(`确定删除已选 ${selectedAbnormalIds.value.length} 条异常登记记录吗？`, translateMessage('common.prompt'), { type: 'warning' });
+    await ElMessageBox.confirm(`${translateMessage('mes.auto.areYouSureYou_92b47a')} ${selectedAbnormalIds.value.length} ${translateMessage('mes.auto.exceptionRegistrationRecords_9eb7e0')}`, translateMessage('common.message.prompt'), { type: 'warning' });
   } catch {
     return;
   }
   abnormalActionLoading.value = true;
   try {
     await api.deleteAbnormalRecords(reportBatch.value, selectedAbnormalIds.value);
-    await loadTaskRecords();
-    ElMessage.success(translateMessage('common.deleted'));
+    feedback.success(translateMessage('common.message.deleted'));
+    await refreshAfterAction();
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || '删除异常登记记录失败');
+    feedback.error(e?.msg || e?.message || translateMessage('mes.auto.failedToDeleteException_8e8f65'));
   } finally {
     abnormalActionLoading.value = false;
   }
@@ -1245,8 +1274,8 @@ const playActionLabel = (row: any) => {
 /** 回退操作按钮：删除开工 / 取消SAP报工 / 恢复报工。 */
 const replayActionLabel = (row: any) => {
   const status = reportStatusOf(row);
-  if (status === 0) return translateMessage('sprayReport.deleteStart');
-  if (status === 1 || status === 4 || status === 7) return translateMessage('sprayReport.deleteStart');
+  if (status === 0) return translateMessage('mes.shopOrderReport.sprayReport.deleteStart');
+  if (status === 1 || status === 4 || status === 7) return translateMessage('mes.shopOrderReport.sprayReport.deleteStart');
   if (status === 3) return '取消SAP报工';
   if (status === 8) return '恢复报工';
   return '';
@@ -1262,8 +1291,8 @@ const playConfirmText = (row: any) => {
 
 const replayConfirmText = (row: any) => {
   const status = reportStatusOf(row);
-  if (status === 0) return translateMessage('sprayReport.deleteStartConfirm');
-  if (status === 1 || status === 4 || status === 7) return translateMessage('sprayReport.deleteStartConfirm');
+  if (status === 0) return translateMessage('mes.shopOrderReport.sprayReport.deleteStartConfirm');
+  if (status === 1 || status === 4 || status === 7) return translateMessage('mes.shopOrderReport.sprayReport.deleteStartConfirm');
   if (status === 3) return '确定取消SAP报工吗？';
   if (status === 8) return '确定恢复报工吗？';
   return '确定执行该操作吗？';
@@ -1292,12 +1321,12 @@ const applyCancelledCompletedQty = (row: any, previousStatus: number, nextStatus
 
 const runReportAction = async (row: any, action: 'play' | 'replay') => {
   if (!reportBatch.value || !row?.id) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderPlanAndReport'));
+    feedback.warning(translateMessage('mes.shopOrderReport.selectAWorkOrderPlanAndReport'));
     return;
   }
   const confirmText = action === 'play' ? playConfirmText(row) : replayConfirmText(row);
   try {
-    await ElMessageBox.confirm(confirmText, translateMessage('common.prompt'), { type: 'warning' });
+    await ElMessageBox.confirm(confirmText, translateMessage('common.message.prompt'), { type: 'warning' });
   } catch {
     return;
   }
@@ -1310,10 +1339,10 @@ const runReportAction = async (row: any, action: 'play' | 'replay') => {
     } else if (previousStatus === 0) {
       applySubmittedCompletedQty([{ shop_order: row.shopOrder, good_qty: row.qtyReport }]);
     }
-    await loadTaskRecords();
-    ElMessage.success(translateMessage('common.success'));
+    feedback.success(translateMessage('common.message.success'));
+    await refreshAfterAction();
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || '操作失败');
+    feedback.error(e?.msg || e?.message || translateMessage('common.message.failed'));
   } finally {
     reportActionLoading.value = false;
   }
@@ -1331,16 +1360,16 @@ const batchConfirmText = (rows: any[], action: 'play' | 'replay') => {
 /** 相同状态的报工按当前操作逐条提交，全部完成后再刷新明细。 */
 const runBatchReportAction = async (status: number, action: 'play' | 'replay') => {
   if (!reportBatch.value) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderPlanFirst'));
+    feedback.warning(translateMessage('mes.shopOrderReport.selectAWorkOrderPlanFirst'));
     return;
   }
   const rows = selectedReportsOf(status).filter((row: any) => (action === 'play' ? playActionLabel(row) : replayActionLabel(row)));
   if (!rows.length) {
-    ElMessage.warning(translateMessage('feedback.selectEligibleReportsWithTheSameStatus'));
+    feedback.warning(translateMessage('mes.shopOrderReport.selectEligibleReportsWithTheSameStatus'));
     return;
   }
   try {
-    await ElMessageBox.confirm(batchConfirmText(rows, action), translateMessage('common.prompt'), { type: 'warning' });
+    await ElMessageBox.confirm(batchConfirmText(rows, action), translateMessage('common.message.prompt'), { type: 'warning' });
   } catch {
     return;
   }
@@ -1362,22 +1391,24 @@ const runBatchReportAction = async (status: number, action: 'play' | 'replay') =
         failedMessages.push(`${row.shopOrder || row.id}：${e?.msg || e?.message || '操作失败'}`);
       }
     }
-    await loadTaskRecords();
     if (!failedMessages.length) {
-      ElMessage.success(`已完成 ${successCount} 条`);
+      feedback.success(translateMessage('mes.shopOrderReport.sprayReport.batchCompleted', { count: successCount }));
     } else {
-      ElMessage.warning(`成功 ${successCount} 条，失败 ${failedMessages.length} 条。${failedMessages[0]}`);
+      feedback.warning([translateMessage('mes.shopOrderReport.sprayReport.batchSummary', { success: successCount, failed: failedMessages.length }), ...failedMessages].join('\n'));
     }
+    await refreshAfterAction();
   } finally {
     reportActionLoading.value = false;
   }
 };
 
+const refreshAfterAction = () => loadTaskRecords(notice.value?.text);
+
 const batchPlayShopOrderReport = (status: number) => runBatchReportAction(status, 'play');
 const batchReplayShopOrderReport = (status: number) => runBatchReportAction(status, 'replay');
 
 /** 按当前工单计划 taskId 查询已提交报工明细和异常登记记录。 */
-const loadTaskRecords = async () => {
+const loadTaskRecords = async (actionMessage = '') => {
   const taskId = reportBatch.value;
   if (!taskId) {
     submittedReports.value = [];
@@ -1401,7 +1432,7 @@ const loadTaskRecords = async () => {
     abnormalRecords.value = [];
     clearReportSelection();
     clearAbnormalSelection();
-    ElMessage.error(e?.msg || e?.message || '加载报工明细失败');
+    feedback.error([actionMessage, e?.msg || e?.message || '加载报工明细失败'].filter(Boolean).join('\n'));
   } finally {
     recordsLoading.value = false;
   }
@@ -1463,7 +1494,7 @@ const loadResultReports = async () => {
       scheduleSummary.value = null;
     }
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || '加载排程报表失败');
+    feedback.error(e?.msg || e?.message || translateMessage('mes.auto.failedToLoadSchedule_deb722'));
   }
 };
 const loadSchedule = async (id: any) => {
@@ -1482,13 +1513,14 @@ const loadSchedule = async (id: any) => {
       scheduleSummary.value = null;
     }
   } catch (e: any) {
-    ElMessage.error(e?.msg || e?.message || '加载排程失败');
+    feedback.error(e?.msg || e?.message || translateMessage('mes.auto.failedToLoadSchedule_a883c2'));
   }
 };
 const toTime = (v: any) => new Date(String(v || '').replace(' ', 'T')).getTime();
 const deriveSummary = (rows: any[]) => {
   const prod = rows.filter((r) => r.kind === 'production');
   const chg = rows.filter((r) => r.kind === 'changeover');
+  const preparationHours = rows.reduce((s, r) => s + (r.kind === 'preparation' ? Number(r.actual_time || 0) : 0), 0);
   const th = prod.reduce((s, r) => s + Number(r.theory_time || 0), 0);
   const ah = prod.reduce((s, r) => s + Number(r.actual_time || 0), 0);
   const ch = chg.reduce((s, r) => s + Number(r.actual_time || 0), 0);
@@ -1499,7 +1531,7 @@ const deriveSummary = (rows: any[]) => {
     actual_qty_count: actualCount,
     plan_qty_count: prod.length - actualCount,
     changeover_count: chg.length,
-    window_time: +(elapsed - ch).toFixed(2),
+    window_time: +(elapsed - ch - preparationHours).toFixed(2),
     theory_time: +th.toFixed(4),
     actual_time: +ah.toFixed(4),
     changeover_time: +ch.toFixed(4),
@@ -1519,13 +1551,13 @@ const statCards = computed(() => {
   const s = scheduleSummary.value;
   if (!s) return [];
   return [
-    { cls: 'blue', label: translateMessage('pages.totalOrders'), value: s.order_count, unit: '' },
-    { cls: 'orange', label: translateMessage('pages.powderChanges'), value: s.changeover_count, unit: '' },
-    { cls: '', label: translateMessage('pages.timeWindow'), value: (Number(s.window_time || 0) * 60).toFixed(2), unit: translateMessage('sprayReport.minute') },
-    { cls: '', label: translateMessage('pages.theoreticalTime'), value: (Number(s.theory_time || 0) * 60).toFixed(2), unit: translateMessage('sprayReport.minute') },
-    { cls: 'blue', label: translateMessage('pages.allocatedTime'), value: (Number(s.actual_time || 0) * 60).toFixed(2), unit: translateMessage('sprayReport.minute') },
-    { cls: 'blue', label: translateMessage('sprayReport.labor'), value: Number(s.person_time || 0).toFixed(2), unit: translateMessage('sprayReport.minute') },
-    { cls: 'green', label: translateMessage('pages.overallOee'), value: (Number(s.oee || 0) * 100).toFixed(2), unit: '%' }
+    { cls: 'blue', label: translateMessage('mes.shopOrderReport.totalOrders'), value: s.order_count, unit: '' },
+    { cls: 'orange', label: translateMessage('mes.shopOrderReport.powderChanges'), value: s.changeover_count, unit: '' },
+    { cls: '', label: translateMessage('mes.shopOrderReport.timeWindow'), value: (Number(s.window_time || 0) * 60).toFixed(2), unit: translateMessage('mes.shopOrderReport.sprayReport.minute') },
+    { cls: '', label: translateMessage('mes.common.theoreticalTime'), value: (Number(s.theory_time || 0) * 60).toFixed(2), unit: translateMessage('mes.shopOrderReport.sprayReport.minute') },
+    { cls: 'blue', label: translateMessage('mes.shopOrderReport.allocatedTime'), value: (Number(s.actual_time || 0) * 60).toFixed(2), unit: translateMessage('mes.shopOrderReport.sprayReport.minute') },
+    { cls: 'blue', label: translateMessage('mes.shopOrderReport.sprayReport.labor'), value: Number(s.person_time || 0).toFixed(2), unit: translateMessage('mes.shopOrderReport.sprayReport.minute') },
+    { cls: 'green', label: translateMessage('mes.shopOrderReport.overallOee'), value: (Number(s.oee || 0) * 100).toFixed(2), unit: '%' }
   ];
 });
 const ganttModel = computed(() => {
@@ -1545,21 +1577,21 @@ const ganttModel = computed(() => {
     const b = toTime(r.end_time);
     const left = +(((a - t0) / span) * 100).toFixed(2);
     const width = +Math.max(((b - a) / span) * 100, 0.3).toFixed(2);
-    const change = r.kind === 'changeover';
-    const changeName = translateMessage('pages.powderChange');
-    const label = change ? [changeName, r.powder].filter(Boolean).join(' · ') : r.work_order_no;
+    const change = r.kind === 'changeover' || r.kind === 'preparation';
+    const changeName = translateMessage(r.kind === 'preparation' ? 'mes.shopOrderReport.preparation' : 'mes.shopOrderReport.powderChange');
+    const label = change ? changeName : r.work_order_no;
     const goodQty = Number(r.good_qty ?? r.qty_report ?? 0);
     const defectQty = Number(r.defect_qty ?? r.qty_scrapped ?? 0);
     const hasActualInput = hasActualQuantity(r);
     const scheduleQty = Number(r.actual_qty || 0);
-    const goodText = translateMessage('adminText.goodUnits') + ' ' + goodQty;
-    const quantityText = resultIncludesDefects.value ? goodText + ' + ' + translateMessage('pages.defects') + ' ' + defectQty : goodText;
-    const scheduleText = translateMessage('pages.plannedProductionQuantity') + ' ' + scheduleQty;
+    const goodText = translateMessage('report.mesReportHRDifferenceData.goodUnits') + ' ' + goodQty;
+    const quantityText = resultIncludesDefects.value ? goodText + ' + ' + translateMessage('common.label.defects') + ' ' + defectQty : goodText;
+    const scheduleText = translateMessage('mes.shopOrderReport.plannedProductionQuantity') + ' ' + scheduleQty;
     const displayLabel = change ? label : [label, hasActualInput && quantityText, scheduleText].filter(Boolean).join(' · ');
     const actualMinutes = Number(r.actual_time || 0) * 60;
     const time = String(r.start_time || '').slice(11, 16) + '-' + String(r.end_time || '').slice(11, 16);
-    const title = displayLabel + ' ' + time + ' (' + actualMinutes.toFixed(2) + ' ' + translateMessage('sprayReport.minute') + ')';
-    const cls = r.kind === 'changeover' ? 'change' : hasActualInput ? 'prod-actual' : scheduleQty > 0 ? 'prod-schedule' : 'prod-plan';
+    const title = displayLabel + ' ' + time + ' (' + actualMinutes.toFixed(2) + ' ' + translateMessage('mes.shopOrderReport.sprayReport.minute') + ')';
+    const cls = change ? 'change' : hasActualInput ? 'prod-actual' : scheduleQty > 0 ? 'prod-schedule' : 'prod-plan';
     return {
       seq: r.seq,
       rowLabel: displayLabel,
@@ -1573,17 +1605,17 @@ const ganttModel = computed(() => {
   return { ticks: axis, rows: bars };
 });
 const exportResult = async () => {
-  if (!currentReportId.value) return ElMessage.warning(translateMessage('feedback.calculateTheScheduleFirst'));
+  if (!currentReportId.value) return feedback.warning(translateMessage('mes.shopOrderReport.calculateTheScheduleFirst'));
   try {
     const blob = await api.exportReport(currentReportId.value);
     if (!blobValidate(blob) || String(blob?.type || '').includes('json')) {
       const text = await blob.text();
       const error = JSON.parse(text);
-      throw new Error(error?.msg || error?.message || translateMessage('request.downloadFailed'));
+      throw new Error(error?.msg || error?.message || translateMessage('common.request.downloadFailed'));
     }
     FileSaver.saveAs(blob, `schedule_${currentReportId.value}.xlsx`);
   } catch (error: any) {
-    ElMessage.error(error?.msg || error?.message || translateMessage('request.downloadFailed'));
+    feedback.error(error?.msg || error?.message || translateMessage('common.request.downloadFailed'));
   }
 };
 
@@ -1593,6 +1625,7 @@ const onTabChange = (name: string) => {
 };
 
 const sprayScheduleState = {
+  feedback,
   batches,
   reportBatch,
   goReport,
@@ -1639,6 +1672,7 @@ const sprayScheduleState = {
   previewCalc,
   removeRow,
   addManualOrder,
+  addPreparation,
   addChangeover,
   qtyAllPlan,
   qtyClear,
@@ -1709,6 +1743,12 @@ onMounted(async () => {
 </script>
 
 <style>
+.spray-page .spray-feedback {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
 .spray-page {
   background: #f4f6fa;
   color: #1f2937;
@@ -1739,12 +1779,6 @@ onMounted(async () => {
   font-size: 20px;
   font-weight: 700;
   margin: 0;
-}
-
-.page-head p {
-  color: #6b7280;
-  font-size: 13px;
-  margin-top: 4px;
 }
 
 .head-actions {
@@ -2019,14 +2053,67 @@ tbody tr:hover {
   align-items: center;
 }
 
-.filter-grid {
+.spray-page .report-condition-card {
+  container-type: inline-size;
+}
+
+.spray-page .filter-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 18px;
 }
 
-.filter-grid .span2 {
-  grid-column: span 2;
+.spray-page .schedule-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.spray-page .filter-grid .form-row {
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.spray-page .schedule-options .el-date-editor.el-input {
+  width: 100%;
+}
+
+@container (min-width: 1640px) {
+  .spray-page .report-filters {
+    display: grid;
+    grid-template-columns:
+      minmax(150px, 0.8fr) minmax(240px, 1.45fr) minmax(270px, 1.6fr)
+      repeat(2, clamp(210px, 12cqi, 280px)) clamp(155px, 8cqi, 200px) clamp(260px, 14cqi, 340px);
+    column-gap: 18px;
+    max-width: 2480px;
+  }
+
+  .spray-page .report-filters .filter-grid {
+    display: contents;
+  }
+}
+
+@container (max-width: 1020px) {
+  .spray-page .schedule-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 640px) {
+  .spray-page .filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spray-page .filter-grid .defect-switch {
+  align-self: flex-start;
+  width: fit-content;
+  height: 20px;
+  margin-block: 6px;
+}
+
+.spray-page .filter-grid .allocation-mode {
+  width: 100%;
+  --el-segmented-item-selected-bg-color: var(--el-color-primary);
+  --el-segmented-item-selected-color: var(--el-color-white);
 }
 
 .calc-hint {
@@ -2071,7 +2158,9 @@ tbody tr:hover {
 }
 
 .report-condition-card .report-table tbody tr {
-  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  transition:
+    background-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .report-condition-card .report-table tbody tr:hover {
@@ -2617,10 +2706,6 @@ tbody tr:hover {
 @media (max-width: 1100px) {
   .grid-2 {
     grid-template-columns: 1fr;
-  }
-
-  .filter-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .stat-grid {

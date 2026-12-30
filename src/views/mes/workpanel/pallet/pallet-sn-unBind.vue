@@ -8,8 +8,8 @@
               ><el-icon><Unlock /></el-icon
             ></span>
             <div>
-              <h3 class="heading-title">{{ $t('pages.unbindPalletSn') }}</h3>
-              <p class="heading-desc">可按栈板号或SN查询，支持单条解绑与整板解绑</p>
+              <h3 class="heading-title">{{ $t('mes.pallet.unbindPalletSn') }}</h3>
+              <p class="heading-desc">{{ $t('mes.auto.searchByPalletNumber_b7fda9') }}</p>
             </div>
           </div>
           <div v-if="resultMessage" class="status-alert">
@@ -21,13 +21,13 @@
           </div>
         </div>
       </template>
-      <div class="section-label">查询条件</div>
+      <div class="section-label">{{ $t('mes.auto.searchCriteria_d798f6') }}</div>
       <el-row :gutter="18" align="middle">
         <el-col :xs="24" :sm="12" :md="8">
           <div class="scan-field">
             <el-form label-width="70px" class="work-form" @submit.prevent>
-              <el-form-item :label="$t('fields.palletNumberAlt')">
-                <el-input ref="palletNoInputRef" v-model="palletNo" placeholder="请输入或扫描栈板号" clearable @keydown.enter.prevent="() => queryPalletSn()" />
+              <el-form-item :label="$t('common.fields.palletNumberAlt')">
+                <el-input ref="palletNoInputRef" v-model="palletNo" :placeholder="$t('mes.auto.pleaseEnterOrScan_c36ad3')" clearable @keydown.enter.prevent="() => queryPalletSn()" />
               </el-form-item>
             </el-form>
           </div>
@@ -36,27 +36,27 @@
           <div class="scan-field">
             <el-form label-width="42px" class="work-form" @submit.prevent>
               <el-form-item label="SN">
-                <el-input ref="sfcInputRef" v-model="sfc" placeholder="请输入或扫描产品SN" clearable @keydown.enter.prevent="() => queryPalletSn()" />
+                <el-input ref="sfcInputRef" v-model="sfc" :placeholder="$t('mes.auto.pleaseEnterOrScan_f4bea3')" clearable @keydown.enter.prevent="() => queryPalletSn()" />
               </el-form-item>
             </el-form>
           </div>
         </el-col>
         <el-col :xs="24" :sm="24" :md="8">
           <div class="action-bar query-actions">
-            <el-button type="primary" @click="() => queryPalletSn()">{{ $t('fields.search') }}</el-button>
-            <el-button type="danger" @click="openUnbindDialog">解绑栈板</el-button>
-            <el-button @click="handleReset">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" @click="() => queryPalletSn()">{{ $t('common.fields.search') }}</el-button>
+            <el-button type="danger" @click="openUnbindDialog">{{ $t('mes.pallet.unlinkPallet') }}</el-button>
+            <el-button @click="handleReset">{{ $t('common.action.reset') }}</el-button>
           </div>
         </el-col>
         <el-col :span="24">
           <div class="table-shell">
             <el-table :data="pagedDataSource" stripe row-key="sfc">
-              <el-table-column prop="palletNo" label="栈板码" min-width="160" align="center" show-overflow-tooltip />
+              <el-table-column prop="palletNo" :label="$t('mes.auto.palletCode_c924e7')" min-width="160" align="center" show-overflow-tooltip />
               <el-table-column prop="sfc" label="SN" min-width="200" align="center" show-overflow-tooltip />
-              <el-table-column prop="modifyTime" label="绑定时间" min-width="180" align="center" />
-              <el-table-column :label="$t('common.operations')" width="100" align="center" fixed="right">
+              <el-table-column prop="modifyTime" :label="$t('mes.auto.bindingTime_d9bbd3')" min-width="180" align="center" />
+              <el-table-column :label="$t('common.label.operations')" width="100" align="center" fixed="right">
                 <template #default="{ row }">
-                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row)">{{ $t('pageLabels.unbind') }}</el-button>
+                  <el-button v-if="row.sfc" type="danger" link size="small" @click="delTableRecord(row)">{{ $t('common.label.unbind') }}</el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -66,13 +66,11 @@
       </el-row>
     </el-card>
 
-    <el-dialog v-model="open" title="解绑栈板SN" width="420px" :close-on-click-modal="false" @close="open = false">
-      <div class="confirm-content">
-        确定解绑栈板 <strong>{{ confirmPalletNo }}</strong> 绑定的全部SN条码吗？
-      </div>
+    <el-dialog v-model="open" :title="$t('mes.auto.unbindPalletSn_7835d9')" width="420px" :close-on-click-modal="false" @close="open = false">
+      <div class="confirm-content"> {{ $t('mes.auto.confirmUnbindingOfPallet_4ffcc9') }} <strong>{{ confirmPalletNo }}</strong> {{ $t('mes.auto.allSnBarcodesBound_15e6c5') }} </div>
       <template #footer>
-        <el-button @click="open = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="handleUnbindPalletSn">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="open = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="handleUnbindPalletSn">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

@@ -2,70 +2,70 @@
   <div ref="pageRef" v-loading="loading" :class="['machine-status-page', { 'image-capture-mode': imageCaptureMode }]">
     <div class="page-heading">
       <div class="heading-tabs">
-        <span class="active-tab"><i class="tab-icon">≡</i> {{ $t('common.status') }}</span>
+        <span class="active-tab"><i class="tab-icon">≡</i> {{ $t('common.label.status') }}</span>
         <span>{{ machineScopeTitle }}</span>
       </div>
     </div>
 
     <section class="filter-bar no-print">
-      <el-select v-model="selectedMachines" class="machine-select" multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="1" clearable placeholder="请选择机器" @change="handleFilterChange">
+      <el-select v-model="selectedMachines" class="machine-select" multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="1" clearable :placeholder="$t('report.auto.pleaseSelectAMachine_2addca')" @change="handleFilterChange">
         <template #header>
           <div class="machine-select-header">
-            <el-input v-model="machineKeyword" clearable prefix-icon="Search" placeholder="搜索机器名称" class="machine-search-input" />
+            <el-input v-model="machineKeyword" clearable prefix-icon="Search" :placeholder="$t('report.auto.searchMachineName_8e9481')" class="machine-search-input" />
             <div class="machine-select-actions">
-              <button type="button" @click.stop="clearMachineSelection">全部清除</button>
-              <button type="button" @click.stop="selectAllMachines">{{ machineKeyword.trim() ? '选择搜索结果' : '全部选择' }}</button>
+              <button type="button" @click.stop="clearMachineSelection">{{ $t('report.auto.clearAll_1d12b9') }}</button>
+              <button type="button" @click.stop="selectAllMachines">{{ machineKeyword.trim() ? $t('report.auto.selectSearchResults_77f241') : $t('report.auto.selectAll_3e26ad') }}</button>
             </div>
           </div>
         </template>
         <el-option v-for="machine in filteredMachineOptions" :key="machine" :label="machine" :value="machine" />
       </el-select>
-      <el-date-picker v-model="dateRange" type="daterange" value-format="YYYY-MM-DD" unlink-panels :clearable="false" :disabled-date="disableDateRangeDate" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" class="date-range-picker" @calendar-change="handleDateCalendarChange" @visible-change="handleDatePickerVisibleChange" @change="handleDateRangeChange" />
+      <el-date-picker v-model="dateRange" type="daterange" value-format="YYYY-MM-DD" unlink-panels :clearable="false" :disabled-date="disableDateRangeDate" :start-placeholder="$t('common.label.startDate')" :end-placeholder="$t('common.label.endDate')" class="date-range-picker" @calendar-change="handleDateCalendarChange" @visible-change="handleDatePickerVisibleChange" @change="handleDateRangeChange" />
       <div class="filter-spacer"></div>
-      <el-button type="success" icon="Download" @click="handleDownload">{{ $t('common.export') }}</el-button>
-      <el-button type="primary" icon="Camera" @click="handlePrint">截图</el-button>
+      <el-button type="success" icon="Download" @click="handleDownload">{{ $t('common.action.export') }}</el-button>
+      <el-button type="primary" icon="Camera" @click="handlePrint">{{ $t('common.label.screenshot') }}</el-button>
     </section>
 
     <section class="chart-grid">
       <article class="chart-card">
-        <header>机器停止/闲置原因（分钟）</header>
+        <header>{{ $t('report.auto.reasonForMachineStoppage_f965ac') }}</header>
         <div class="chart-body">
           <div ref="reasonChartRef" class="chart-canvas"></div>
           <ul class="chart-legend">
-            <li v-for="item in reasonChartItems" :key="item.name" :class="{ 'is-disabled': reasonLegendSelected[item.name] === false }" :title="`${item.name} ${Number(item.minutes).toFixed(2)} 分钟`" @click="toggleChartLegend('reason', item.name)" @mouseenter="highlightChartItem('reason', item.name)" @mouseleave="downplayChartItem('reason', item.name)">
+            <li v-for="item in reasonChartItems" :key="item.name" :class="{ 'is-disabled': reasonLegendSelected[item.name] === false }" :title="`${item.name} ${Number(item.minutes).toFixed(2)} ${$t('common.label.minutes')}`" @click="toggleChartLegend('reason', item.name)" @mouseenter="highlightChartItem('reason', item.name)" @mouseleave="downplayChartItem('reason', item.name)">
               <i :style="{ backgroundColor: item.color }"></i>
               <span>{{ item.name }}</span>
             </li>
-            <li v-if="dashboard.reasonDistribution.length === 0" class="legend-empty">暂无停止/闲置原因</li>
+            <li v-if="dashboard.reasonDistribution.length === 0" class="legend-empty">{{ $t('report.auto.noReasonForStoppage_e866dc') }}</li>
           </ul>
         </div>
-        <footer>时间（小时）：{{ formatHours(windowHours) }}</footer>
+        <footer>{{ $t('report.auto.timeHours_16a44d') }}{{ formatHours(windowHours) }}</footer>
       </article>
       <article class="chart-card">
-        <header>机器状态（分钟）</header>
+        <header>{{ $t('report.auto.machineStatusMinutes_a125b6') }}</header>
         <div class="chart-body">
           <div ref="statusChartRef" class="chart-canvas"></div>
           <ul class="chart-legend">
-            <li v-for="item in dashboard.statusDistribution" :key="item.name" :class="{ 'is-disabled': statusLegendSelected[item.name] === false }" :title="`${item.name} ${Number(item.minutes).toFixed(2)} 分钟`" @click="toggleChartLegend('status', item.name)" @mouseenter="highlightChartItem('status', item.name)" @mouseleave="downplayChartItem('status', item.name)">
+            <li v-for="item in dashboard.statusDistribution" :key="item.name" :class="{ 'is-disabled': statusLegendSelected[item.name] === false }" :title="`${item.name} ${Number(item.minutes).toFixed(2)} ${$t('common.label.minutes')}`" @click="toggleChartLegend('status', item.name)" @mouseenter="highlightChartItem('status', item.name)" @mouseleave="downplayChartItem('status', item.name)">
               <i :style="{ backgroundColor: item.color }"></i>
               <span>{{ item.name }}</span>
             </li>
-            <li v-if="dashboard.statusDistribution.length === 0" class="legend-empty">暂无机器状态</li>
+            <li v-if="dashboard.statusDistribution.length === 0" class="legend-empty">{{ $t('report.auto.noMachineStatusAvailable_70c4fe') }}</li>
           </ul>
         </div>
-        <footer>时间（小时）：{{ formatHours(windowHours) }}</footer>
+        <footer>{{ $t('report.auto.timeHours_16a44d') }}{{ formatHours(windowHours) }}</footer>
       </article>
     </section>
 
     <section class="timeline-section">
       <div class="timeline-title-row">
-        <h2>机器状态</h2>
+        <h2>{{ $t('report.auto.machineStatus_897252') }}</h2>
         <div class="timeline-tools no-print">
           <template v-if="singleMachineMode">
-            <span class="timeline-hint">{{ selectedMachines[0] }} · 按所选日期范围逐日显示</span>
+            <span class="timeline-hint">{{ selectedMachines[0] }} {{ $t('report.auto.displayDayByDay_5abc81') }}</span>
           </template>
           <template v-else>
-            <span class="timeline-hint">按生产日 08:00～次日 08:00 显示</span>
+            <span class="timeline-hint">{{ $t('report.auto.displayedByProductionDay_025869') }}</span>
             <el-date-picker v-model="timelineDate" type="date" value-format="YYYY-MM-DD" :clearable="false" :disabled-date="disableTimelineDate" class="timeline-date-picker" @change="handleTimelineDateChange" />
           </template>
         </div>
@@ -75,20 +75,20 @@
         <div class="timeline-table">
           <div class="summary-row table-grid">
             <div></div>
-            <strong>机器状态（24小时）</strong>
-            <strong>平均 OEE</strong>
+            <strong>{{ $t('report.auto.machineStatusHours_447d08') }}</strong>
+            <strong>{{ $t('report.auto.averageOee_f1c132') }}</strong>
             <strong class="average-oee">{{ formatPercent(timelineAverageOee) }}</strong>
-            <span>总不良品：{{ timelineTotalDefective }}</span>
+            <span>{{ $t('report.auto.totalDefectiveProducts_401d6f') }}{{ timelineTotalDefective }}</span>
           </div>
 
           <div class="header-row table-grid">
-            <div class="machine-cell">{{ singleMachineMode ? '日期' : '机器' }}</div>
+            <div class="machine-cell">{{ singleMachineMode ? $t('common.fields.date') : $t('report.auto.machine_f956f4') }}</div>
             <div class="hour-axis">
               <span v-for="hour in hours" :key="hour" :class="{ nextDay: hour >= 20 || hour < 8 }">{{ hour }}:00</span>
             </div>
             <div>OEE %</div>
-            <div>{{ $t('fields.quantity') }}</div>
-            <div>{{ $t('pages.defects') }}</div>
+            <div>{{ $t('common.fields.quantity') }}</div>
+            <div>{{ $t('common.label.defects') }}</div>
           </div>
 
           <div v-for="timeline in timelineRows" :key="timeline.rowKey" class="machine-row table-grid">
@@ -103,13 +103,13 @@
                 <template #content>
                   <div class="segment-tooltip">
                     <strong>{{ segment.statusName }}</strong>
-                    <span>英文状态：{{ segment.status || '-' }}</span>
-                    <span>时间：{{ segment.startAt }} ～ {{ segment.endAt }}</span>
-                    <span>时长：{{ formatDuration(segment.durationSeconds) }}</span>
-                    <span>原因：{{ segment.reason || '没有原因' }}</span>
-                    <span v-if="segment.inherited">来源：跨时段继承前一状态</span>
-                    <span v-if="segment.jobId">工单：{{ segment.jobId }}</span>
-                    <span v-if="segment.moldId">模具：{{ segment.moldId }}</span>
+                    <span>{{ $t('report.auto.englishStatus_167d9c') }}{{ segment.status || '-' }}</span>
+                    <span>{{ $t('report.auto.time_32d773') }}{{ segment.startAt }} ～ {{ segment.endAt }}</span>
+                    <span>{{ $t('report.auto.duration_70c5b4') }}{{ formatDuration(segment.durationSeconds) }}</span>
+                    <span>{{ $t('report.auto.reason_0f93c2') }}{{ segment.reason || $t('report.auto.noReason_3fdddd') }}</span>
+                    <span v-if="segment.inherited">{{ $t('report.auto.sourceInheritPreviousStatus_50e9fe') }}</span>
+                    <span v-if="segment.jobId">{{ $t('common.label.workOrder') }}{{ segment.jobId }}</span>
+                    <span v-if="segment.moldId">{{ $t('report.auto.mold_483895') }}{{ segment.moldId }}</span>
                   </div>
                 </template>
                 <span class="status-segment" :style="getSegmentStyle(segment)"></span>
@@ -120,7 +120,7 @@
             <div>{{ timeline.defectiveCount ?? 0 }}</div>
           </div>
 
-          <div v-if="timelineRows.length === 0" class="empty-row">所选日期暂无机器状态数据</div>
+          <div v-if="timelineRows.length === 0" class="empty-row">{{ $t('report.auto.noMachineStatusData_86c558') }}</div>
         </div>
       </div>
     </section>
@@ -486,7 +486,7 @@ function buildPieOption(items: MachineStatusDistributionVO[], emptyText: string,
     },
     series: [
       {
-        name: '时长',
+        name: translateMessage('report.auto.duration_29d055'),
         type: 'pie',
         radius: ['0%', '84%'],
         center: ['50%', '50%'],
@@ -644,7 +644,7 @@ function canvasToBlob(canvas: HTMLCanvasElement) {
       if (blob) {
         resolve(blob);
       } else {
-        reject(new Error('图片生成失败'));
+        reject(new Error(translateMessage('report.auto.imageGenerationFailed_ecfb3e')));
       }
     }, 'image/png');
   });
@@ -685,10 +685,10 @@ async function handlePrint() {
     const [startDate, endDate] = dateRange.value;
     const rangeName = startDate === endDate ? startDate : `${startDate}_${endDate}`;
     FileSaver.saveAs(blob, `机器状态看板_${rangeName}_${timelineDate.value}.png`);
-    proxy?.$modal.msgSuccess(translateMessage('feedback.pageImageGenerated'));
+    proxy?.$modal.msgSuccess(translateMessage('report.scMachineStatusReport.pageImageGenerated'));
   } catch (error) {
     console.error('生成页面图片失败:', error);
-    proxy?.$modal.msgError(translateMessage('feedback.cannotGeneratePageImage'));
+    proxy?.$modal.msgError(translateMessage('report.scMachineStatusReport.cannotGeneratePageImage'));
   } finally {
     root.style.width = originalWidth;
     imageCaptureMode.value = false;

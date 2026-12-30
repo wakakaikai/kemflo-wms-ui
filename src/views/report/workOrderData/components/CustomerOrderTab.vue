@@ -4,28 +4,28 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form :model="queryParams" ref="queryFormRef" :inline="true" v-show="showSearch" label-width="auto">
-            <el-form-item :label="$t('entity.salesOrder')" prop="salesOrderNo">
-              <el-input v-model="queryParams.salesOrderNo" :placeholder="$t('common.enter', { field: $t('entity.salesOrder') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.entity.salesOrder')" prop="salesOrderNo">
+              <el-input v-model="queryParams.salesOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.entity.salesOrder') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 <!--            <el-form-item label="销售单项次" prop="salesOrderItem">
               <el-input v-model="queryParams.salesOrderItem" placeholder="请输入销售订单项次" clearable @keyup.enter="handleQuery" />
             </el-form-item>-->
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单编码" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('report.auto.pleaseEnterTheWork_b8656b')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 <!--            <el-form-item label="物料编码" prop="item">
               <el-input v-model="queryParams.item" placeholder="请输入物料编码" clearable @keyup.enter="handleQuery" />
             </el-form-item>-->
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
       </div>
     </transition>
 
-    <div class="gantt-wrapper" v-loading="loading" element-loading-text="正在加载数据..." element-loading-background="rgba(255, 255, 255, 0.9)">
+    <div class="gantt-wrapper" v-loading="loading" :element-loading-text="$t('report.auto.loadingData_c290e6')" element-loading-background="rgba(255, 255, 255, 0.9)">
       <div class="gantt-content">
         <GanttChar class="gantt-chart" ref="ganttCharRef" :tasks="tasks" />
       </div>

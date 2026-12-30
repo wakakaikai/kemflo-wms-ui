@@ -82,11 +82,11 @@
           </el-input>
           <div v-else-if="widget.type === 'map'" class="form-map-placeholder" :style="{ height: `${Number(widget.props?.height ?? 180)}px` }">
             <el-icon><MapLocation /></el-icon>
-            <span>地图位置</span>
+            <span>{{ $t('lowcode.auto.mapLocation_1c9712') }}</span>
           </div>
           <el-input v-else-if="widget.type === 'location'" v-model="model[widget.field]" :placeholder="widget.placeholder" :disabled="isDisabled(widget)" readonly>
             <template #append>
-              <el-button>{{ widget.props?.buttonText || '获取定位' }}</el-button>
+              <el-button>{{ widget.props?.buttonText || $t('lowcode.auto.getPositioning_46ba4d') }}</el-button>
             </template>
           </el-input>
           <SignatureInput v-else-if="widget.type === 'signature'" v-model="model[widget.field]" :button-text="String(widget.props?.buttonText || '添加签名')" :disabled="isDisabled(widget) || isReadonly(widget)" />

@@ -1,50 +1,50 @@
 <template>
   <div class="container">
-    <el-dialog v-model="visible" draggable title="审批记录" :width="props.width" :height="props.height" :close-on-click-modal="false">
+    <el-dialog v-model="visible" draggable :title="$t('workflow.auto.approvalRecords_8fc838')" :width="props.width" :height="props.height" :close-on-click-modal="false">
       <el-tabs v-model="tabActiveName" class="demo-tabs">
-        <el-tab-pane v-loading="loading" label="流程图" name="image" style="height: 68vh">
+        <el-tab-pane v-loading="loading" :label="$t('workflow.auto.flowchart_3bffba')" name="image" style="height: 68vh">
           <flowChart :ins-id="insId" v-if="insId" />
         </el-tab-pane>
-        <el-tab-pane v-loading="loading" label="审批信息" name="info">
+        <el-tab-pane v-loading="loading" :label="$t('workflow.auto.approvalInformation_d7fd2d')" name="info">
           <div>
             <el-table :data="historyList" style="width: 100%" border fit>
-              <el-table-column type="index" :label="$t('fields.sequenceNumber')" align="center" width="60"></el-table-column>
-              <el-table-column prop="nodeName" :label="$t('fields.taskName')" sortable align="center"></el-table-column>
-              <el-table-column prop="approveName" :show-overflow-tooltip="true" :label="$t('pages.assignee')" sortable align="center">
+              <el-table-column type="index" :label="$t('common.fields.sequenceNumber')" align="center" width="60"></el-table-column>
+              <el-table-column prop="nodeName" :label="$t('common.fields.taskName')" sortable align="center"></el-table-column>
+              <el-table-column prop="approveName" :show-overflow-tooltip="true" :label="$t('workflow.common.assignee')" sortable align="center">
                 <template #default="scope">
                   <template v-if="scope.row.approveName">
                     <el-tag v-for="(item, index) in scope.row.approveName.split(',')" :key="index" type="success">{{ item }}</el-tag>
                   </template>
-                  <template v-else> <el-tag type="success">无</el-tag></template>
+                  <template v-else> <el-tag type="success">{{ $t('workflow.common.none') }}</el-tag></template>
                 </template>
               </el-table-column>
-              <el-table-column prop="flowStatus" :label="$t('common.status')" width="80" sortable align="center">
+              <el-table-column prop="flowStatus" :label="$t('common.label.status')" width="80" sortable align="center">
                 <template #default="scope">
                   <dict-tag :options="wf_task_status" :value="scope.row.flowStatus"></dict-tag>
                 </template>
               </el-table-column>
-              <el-table-column prop="message" label="审批意见" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
-              <el-table-column prop="createTime" :label="$t('fields.startTime')" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
-              <el-table-column prop="updateTime" :label="$t('fields.endTime')" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
+              <el-table-column prop="message" :label="$t('workflow.process.approvalComments')" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
+              <el-table-column prop="createTime" :label="$t('common.fields.startTime')" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
+              <el-table-column prop="updateTime" :label="$t('common.fields.endTime')" width="160" :show-overflow-tooltip="true" sortable align="center"></el-table-column>
               <el-table-column
                 prop="runDuration"
-                label="运行时长"
+                :label="$t('workflow.auto.runningTime_66836c')"
                 width="140"
                 :show-overflow-tooltip="true"
                 sortable
                 align="center"
               ></el-table-column>
-              <el-table-column prop="attachmentList" width="120" :label="$t('pageLabels.attachments')" align="center">
+              <el-table-column prop="attachmentList" width="120" :label="$t('workflow.process.attachments')" align="center">
                 <template #default="scope">
                   <el-popover v-if="scope.row.attachmentList && scope.row.attachmentList.length > 0" placement="right" :width="310" trigger="click">
                     <template #reference>
-                      <el-button type="primary" style="margin-right: 16px">{{ $t('pageLabels.attachments') }}</el-button>
+                      <el-button type="primary" style="margin-right: 16px">{{ $t('workflow.process.attachments') }}</el-button>
                     </template>
                     <el-table border :data="scope.row.attachmentList">
-                      <el-table-column prop="originalName" width="202" :show-overflow-tooltip="true" label="附件名称"></el-table-column>
-                      <el-table-column prop="name" width="80" align="center" :show-overflow-tooltip="true" :label="$t('common.operations')">
+                      <el-table-column prop="originalName" width="202" :show-overflow-tooltip="true" :label="$t('workflow.auto.attachmentName_0515d6')"></el-table-column>
+                      <el-table-column prop="name" width="80" align="center" :show-overflow-tooltip="true" :label="$t('common.label.operations')">
                         <template #default="tool">
-                          <el-button text @click="handleDownload(tool.row.ossId)">{{ $t('fields.download') }}</el-button>
+                          <el-button text @click="handleDownload(tool.row.ossId)">{{ $t('common.fields.download') }}</el-button>
                         </template>
                       </el-table-column>
                     </el-table>

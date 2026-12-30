@@ -4,21 +4,21 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.productionReportId')" prop="reportId">
-              <el-input v-model="queryParams.reportId" :placeholder="$t('common.enter', { field: $t('fields.productionReportId') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.productionReportId')" prop="reportId">
+              <el-input v-model="queryParams.reportId" :placeholder="$t('common.message.enter', { field: $t('common.fields.productionReportId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.employeeNumberAlt')" prop="employeeId">
-              <el-input v-model="queryParams.employeeId" :placeholder="$t('common.enter', { field: $t('fields.employeeNumberAlt') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.employeeNumberAlt')" prop="employeeId">
+              <el-input v-model="queryParams.employeeId" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeNumberAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,16 +29,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderReportEmployee:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderReportEmployee:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderReportEmployee:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderReportEmployee:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderReportEmployee:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderReportEmployee:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderReportEmployee:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderReportEmployee:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -46,22 +46,22 @@
 
       <el-table v-loading="loading" :data="shopOrderReportEmployeeList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.productionReportId')" align="center" prop="reportId" />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column :label="$t('fields.employeeNumberAlt')" align="center" prop="employeeId" />
-        <el-table-column :label="$t('fields.employeeName')" align="center" prop="employeeName" />
-        <el-table-column :label="$t('fields.clockInTime')" align="center" prop="onLineTime" width="180" />
-        <el-table-column :label="$t('fields.clockOutTime')" align="center" prop="offLineTime" width="180" />
-        <el-table-column :label="$t('fields.attendanceDuration')" align="center" prop="duration" />
-        <el-table-column :label="$t('fields.validityPeriod')" align="center" prop="effectiveDuration" />
-        <el-table-column :label="$t('fields.operationDuration')" align="center" prop="operationDuration" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.productionReportId')" align="center" prop="reportId" />
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('common.fields.employeeNumberAlt')" align="center" prop="employeeId" />
+        <el-table-column :label="$t('common.fields.employeeName')" align="center" prop="employeeName" />
+        <el-table-column :label="$t('common.fields.clockInTime')" align="center" prop="onLineTime" width="180" />
+        <el-table-column :label="$t('common.fields.clockOutTime')" align="center" prop="offLineTime" width="180" />
+        <el-table-column :label="$t('common.fields.attendanceDuration')" align="center" prop="duration" />
+        <el-table-column :label="$t('common.fields.validityPeriod')" align="center" prop="effectiveDuration" />
+        <el-table-column :label="$t('common.fields.operationDuration')" align="center" prop="operationDuration" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:shopOrderReportEmployee:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:shopOrderReportEmployee:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -73,30 +73,30 @@
     <!-- 添加或修改工单报工员工在线明细对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderReportEmployeeFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.productionReportId')" prop="reportId">
-          <el-input v-model="form.reportId" :placeholder="$t('common.enter', { field: $t('fields.productionReportId') })" />
+        <el-form-item :label="$t('common.fields.productionReportId')" prop="reportId">
+          <el-input v-model="form.reportId" :placeholder="$t('common.message.enter', { field: $t('common.fields.productionReportId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.employeeNumberAlt')" prop="employeeId">
-          <el-input v-model="form.employeeId" :placeholder="$t('common.enter', { field: $t('fields.employeeNumberAlt') })" />
+        <el-form-item :label="$t('common.fields.employeeNumberAlt')" prop="employeeId">
+          <el-input v-model="form.employeeId" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeNumberAlt') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.employeeName')" prop="employeeName">
-          <el-input v-model="form.employeeName" :placeholder="$t('common.enter', { field: $t('fields.employeeName') })" />
+        <el-form-item :label="$t('common.fields.employeeName')" prop="employeeName">
+          <el-input v-model="form.employeeName" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeName') })" />
         </el-form-item>
 
-        <el-form-item :label="$t('fields.employeeClockInId')" prop="employeeBindingId">
-          <el-input v-model="form.employeeBindingId" :placeholder="$t('common.enter', { field: $t('fields.employeeClockInId') })" />
+        <el-form-item :label="$t('common.fields.employeeClockInId')" prop="employeeBindingId">
+          <el-input v-model="form.employeeBindingId" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeClockInId') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -282,7 +282,7 @@ const submitForm = () => {
       } else {
         await addShopOrderReportEmployee(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -294,7 +294,7 @@ const handleDelete = async (row?: ShopOrderReportEmployeeVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('productionAttendanceLine', _ids)).finally(() => (loading.value = false));
   await delShopOrderReportEmployee(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

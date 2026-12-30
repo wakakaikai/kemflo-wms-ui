@@ -10,7 +10,7 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[40px]">
                     <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon>
-                    {{ $t('pages.operation') }}
+                    {{ $t('mes.common.operation') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
@@ -25,12 +25,12 @@
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center">
                     <el-icon class="mr-1.5 text-blue-500"><Cpu /></el-icon>
-                    {{ $t('pages.resource') }}
+                    {{ $t('mes.common.resource') }}
                   </span>
                 </div>
                 <div class="flex items-center gap-1">
                   <el-button @click="openResourceDialog" class="dashed-blue-btn min-w-[120px]" size="small">
-                    {{ podConfig.resource || '点击选择资源' }}
+                    {{ podConfig.resource || $t('mes.auto.clickToSelectResources_0e2f05') }}
                   </el-button>
                   <el-button v-if="podConfig.resource" @click="clearSelection('resource')" text size="small" class="!text-gray-400 hover:!text-red-500">
                     <el-icon>
@@ -49,27 +49,27 @@
       <div class="weight-toolbar mb-3">
         <div class="weight-toolbar-row">
           <el-form @submit.prevent class="barcode-scan-form">
-            <el-form-item :label="$t('fields.barcode')" label-width="80px" class="barcode-form-item">
-              <el-input ref="sfcInputRef" v-model="sfcInput" placeholder="请扫描或输入产品条码后回车" clearable class="barcode-input-sn" @keydown.tab.prevent="handleSfcEnter" @keydown.enter.prevent="handleSfcEnter" />
+            <el-form-item :label="$t('common.fields.barcode')" label-width="80px" class="barcode-form-item">
+              <el-input ref="sfcInputRef" v-model="sfcInput" :placeholder="$t('mes.auto.pleaseScanOrEnter_dd9345')" clearable class="barcode-input-sn" @keydown.tab.prevent="handleSfcEnter" @keydown.enter.prevent="handleSfcEnter" />
             </el-form-item>
           </el-form>
           <button type="button" class="serial-port-switch" :class="{ 'is-connected': isConnected, 'is-connecting': connecting }" :disabled="connecting" @click="handleConnect">
             <span class="serial-led" aria-hidden="true" />
             <span class="serial-status-label">
-              <span class="serial-status-title">{{ connecting ? '连接中' : isConnected ? '已连接' : '未连接' }}</span>
-              <span class="serial-status-hint">{{ connecting ? '请稍候' : isConnected ? '点击断开' : '点击连接' }}</span>
+              <span class="serial-status-title">{{ connecting ? $t('mes.auto.connecting_699ade') : isConnected ? $t('mes.auto.connected_65fe35') : $t('mes.auto.notConnected_f2f3e9') }}</span>
+              <span class="serial-status-hint">{{ connecting ? $t('mes.auto.pleaseWait_cc4403') : isConnected ? $t('mes.auto.tapToDisconnect_9e4808') : $t('mes.auto.tapToConnect_652062') }}</span>
             </span>
           </button>
           <div class="weight-toolbar-actions">
-            <el-button type="warning" plain size="small" @click="clearFormData">{{ $t('fields.clear') }}</el-button>
+            <el-button type="warning" plain size="small" @click="clearFormData">{{ $t('common.fields.clear') }}</el-button>
             <label class="mode-chip" :class="{ 'is-on': scanBeforeWeight }">
               <el-checkbox v-model="scanBeforeWeight" />
               <span class="mode-chip-flow">
                 <span class="mode-chip-n">1</span>
-                <span>扫码</span>
+                <span>{{ $t('mes.auto.scanQrCode_b8a8fe') }}</span>
                 <span class="mode-chip-arrow">→</span>
                 <span class="mode-chip-n">2</span>
-                <span>{{ $t('pages.weighing') }}</span>
+                <span>{{ $t('mes.weight.weighing') }}</span>
               </span>
             </label>
           </div>
@@ -93,59 +93,59 @@
       <el-form ref="queryFormRef" :model="formData" label-width="auto">
         <el-row :gutter="24">
           <el-col :lg="6" :md="8" :sm="24">
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.shopOrder)">
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.shopOrder)">
                 {{ formData.shopOrder || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="6" :md="8" :sm="24">
-            <el-form-item :label="$t('pages.productCode')" prop="item">
-              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.item)">
+            <el-form-item :label="$t('common.label.productCode')" prop="item">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.item)">
                 {{ formData.item || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="8" :sm="24">
-            <el-form-item :label="$t('fields.productDescription')" prop="itemDesc">
-              <el-button class="dashed-blue-btn w-[100%] text-ellipsis" :title="$t('pages.clickToCopy')" @click="copyText(formData.itemDesc)">
+            <el-form-item :label="$t('common.fields.productDescription')" prop="itemDesc">
+              <el-button class="dashed-blue-btn w-[100%] text-ellipsis" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.itemDesc)">
                 {{ formData.itemDesc || '' }}
               </el-button>
             </el-form-item>
           </el-col>
 
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item :label="$t('fields.barcode')" prop="sfc">
-              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.sfc)">
+            <el-form-item :label="$t('common.fields.barcode')" prop="sfc">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.sfc)">
                 {{ formData.sfc || '' }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-form-item label="收集组" prop="dcGroup">
-              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.dcGroup)">
+            <el-form-item :label="$t('mes.auto.collectionGroup_c8f70b')" prop="dcGroup">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.dcGroup)">
                 {{ formData.dcGroup || '' }}
               </el-button>
             </el-form-item>
           </el-col>
 
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item :label="$t('pages.weight')" prop="actualWeight">
-              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.actualWeight)">
+            <el-form-item :label="$t('mes.weight.weight')" prop="actualWeight">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.actualWeight)">
                 <span class="font-semibold">{{ formData.actualWeight || '' }}</span>
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item :label="$t('pages.lowerLimit')" prop="lowLimit">
-              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.lowLimit)">
+            <el-form-item :label="$t('common.label.lowerLimit')" prop="lowLimit">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.lowLimit)">
                 {{ formatNumber(formData.lowLimit) }}
               </el-button>
             </el-form-item>
           </el-col>
           <el-col :lg="8" :md="8" :sm="24">
-            <el-form-item :label="$t('pages.upperLimit')" prop="hightLimit">
-              <el-button class="dashed-blue-btn w-[100%]" :title="$t('pages.clickToCopy')" @click="copyText(formData.hightLimit)">
+            <el-form-item :label="$t('common.label.upperLimit')" prop="hightLimit">
+              <el-button class="dashed-blue-btn w-[100%]" :title="$t('mes.weight.clickToCopy')" @click="copyText(formData.hightLimit)">
                 {{ formatNumber(formData.hightLimit) }}
               </el-button>
             </el-form-item>
@@ -160,19 +160,19 @@
                 'is-pending': latestHistoryRow.result !== 'PASS' && latestHistoryRow.result !== 'FAIL'
               }"
             >
-              <span class="summary-title">最新称重结果</span>
+              <span class="summary-title">{{ $t('mes.weight.latestWeight') }}</span>
               <span class="summary-time">{{ latestHistoryRow.timestamp }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">{{ $t('fields.barcode') }}</span>
-              <span class="hero-sfc" :title="$t('pages.clickToCopy')" @click="copyText(latestHistoryRow.sfc)">{{ latestHistoryRow.sfc }}</span>
+              <span class="summary-inline-label">{{ $t('common.fields.barcode') }}</span>
+              <span class="hero-sfc" :title="$t('mes.weight.clickToCopy')" @click="copyText(latestHistoryRow.sfc)">{{ latestHistoryRow.sfc }}</span>
               <span class="summary-sep" aria-hidden="true" />
-              <span class="summary-inline-label">{{ $t('pages.weight') }}</span>
+              <span class="summary-inline-label">{{ $t('mes.weight.weight') }}</span>
               <span class="hero-weight">{{ latestHistoryRow.actualWeight }}</span>
               <span class="summary-meta">
-                {{ $t('pages.lowerLimit') }} <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> {{ $t('pages.upperLimit') }} <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
+                {{ $t('common.label.lowerLimit') }} <span class="limit-num">{{ latestHistoryRow.lowLimit }}</span> {{ $t('common.label.upperLimit') }} <span class="limit-num">{{ latestHistoryRow.hightLimit }}</span>
               </span>
               <el-tag class="summary-result-tag" size="small" :type="latestHistoryRow.result === 'PASS' ? 'success' : latestHistoryRow.result === 'FAIL' ? 'danger' : 'warning'">
-                {{ latestHistoryRow.result === 'PASS' ? '成功' : latestHistoryRow.result === 'FAIL' ? '失败' : latestHistoryRow.result }}
+                {{ latestHistoryRow.result === 'PASS' ? $t('common.label.success') : latestHistoryRow.result === 'FAIL' ? $t('common.label.failed') : latestHistoryRow.result }}
               </el-tag>
             </div>
           </el-col>
@@ -187,26 +187,26 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">{{ $t('pageLabels.historicalData') }}</span>
-            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} {{ $t('pages.recordsLabel') }}</span>
+            <span class="history-header-title">{{ $t('mes.common.historicalData') }}</span>
+            <span v-if="pagination.total" class="text-gray-400 text-sm font-normal">（{{ pagination.total }} {{ $t('common.label.recordsLabel') }}</span>
           </div>
-          <el-button type="info" size="small" @click.stop="clearHistoryData">{{ $t('pages.clearHistory') }}</el-button>
+          <el-button type="info" size="small" @click.stop="clearHistoryData">{{ $t('common.label.clearHistory') }}</el-button>
         </div>
       </template>
 
       <div v-show="historyExpanded" class="history-card-body">
         <el-table :data="paginatedHistoryData" style="width: 100%" size="small" max-height="300" border>
-          <el-table-column prop="timestamp" :label="$t('fields.time')" min-width="160" />
-          <el-table-column prop="sfc" :label="$t('fields.barcode')" min-width="140" />
-          <el-table-column prop="item" :label="$t('pages.productCode')" min-width="120" />
-          <el-table-column prop="itemDesc" :label="$t('fields.materialDescription')" min-width="150" />
-          <el-table-column prop="actualWeight" :label="$t('pages.weight')" min-width="90" />
-          <el-table-column prop="lowLimit" :label="$t('pages.lowerLimit')" min-width="80" />
-          <el-table-column prop="hightLimit" :label="$t('pages.upperLimit')" min-width="80" />
-          <el-table-column :label="$t('pages.result')" min-width="80">
+          <el-table-column prop="timestamp" :label="$t('common.fields.time')" min-width="160" />
+          <el-table-column prop="sfc" :label="$t('common.fields.barcode')" min-width="140" />
+          <el-table-column prop="item" :label="$t('common.label.productCode')" min-width="120" />
+          <el-table-column prop="itemDesc" :label="$t('common.fields.materialDescription')" min-width="150" />
+          <el-table-column prop="actualWeight" :label="$t('mes.weight.weight')" min-width="90" />
+          <el-table-column prop="lowLimit" :label="$t('common.label.lowerLimit')" min-width="80" />
+          <el-table-column prop="hightLimit" :label="$t('common.label.upperLimit')" min-width="80" />
+          <el-table-column :label="$t('common.label.result')" min-width="80">
             <template #default="scope">
               <el-tag :type="scope.row.result === 'PASS' ? 'success' : scope.row.result === 'FAIL' ? 'danger' : 'warning'">
-                {{ scope.row.result === 'PASS' ? '成功' : scope.row.result === 'FAIL' ? '失败' : scope.row.result }}
+                {{ scope.row.result === 'PASS' ? $t('common.label.success') : scope.row.result === 'FAIL' ? $t('common.label.failed') : scope.row.result }}
               </el-tag>
             </template>
           </el-table-column>
@@ -221,6 +221,7 @@
 </template>
 
 <script lang="ts" setup>
+import { translateMessage } from '@/utils/i18n';
 import type { OperationObj, ResourceObj } from '@/components/common-type';
 import ResourceDialog from '@/views/mes/workpanel/components/resourceDialog.vue';
 import { ArrowRight, Bell, Close, Cpu, Operation } from '@element-plus/icons-vue';
@@ -892,7 +893,7 @@ onMounted(() => {
     if (lastSegment === 'WGT-PACK' || lastSegment === 'weight-pack') {
       saveOperationToLocalStorage({
         operation: 'WGT-PACK',
-        operationDesc: '包装称重'
+        operationDesc: translateMessage('mes.auto.packageWeighing_a10674')
       });
     }
   }

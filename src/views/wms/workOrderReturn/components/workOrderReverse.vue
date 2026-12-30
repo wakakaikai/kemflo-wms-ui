@@ -7,7 +7,7 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">工单移动历史</span>
+            <span class="history-header-title">{{ $t('wms.auto.workOrderMovementHistory_ec2239') }}</span>
           </div>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList" />
         </div>
@@ -15,24 +15,24 @@
 
       <div v-show="historyExpanded" class="history-card-body">
         <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item :label="$t('fields.movementType')">
-            <HistoryInput v-model="searchMoveType" :config="moveTypeConfig" :placeholder="$t('common.enter', { field: $t('fields.movementType') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.movementType')">
+            <HistoryInput v-model="searchMoveType" :config="moveTypeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.movementType') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.materialDocumentNumber')" prop="sapMaterialOrderNo">
-            <HistoryInput v-model="searchSapMaterialOrderNo" :config="sapMaterialOrderNoConfig" :placeholder="$t('common.enter', { field: $t('fields.materialDocumentNumber') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.materialDocumentNumber')" prop="sapMaterialOrderNo">
+            <HistoryInput v-model="searchSapMaterialOrderNo" :config="sapMaterialOrderNoConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDocumentNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="物料凭证项次" prop="sapMaterialItem">
-            <HistoryInput v-model="queryParams.sapMaterialItem" :config="sapMaterialItemConfig" placeholder="请输入物料凭证项次" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('wms.auto.materialDocumentItem_52a697')" prop="sapMaterialItem">
+            <HistoryInput v-model="queryParams.sapMaterialItem" :config="sapMaterialItemConfig" :placeholder="$t('wms.auto.pleaseEnterTheMaterial_a8b12b')" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.workOrderNumber')" prop="sourceDocCode">
-            <HistoryInput v-model="searchSourceDocCode" :config="sourceDocCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.workOrderNumber')" prop="sourceDocCode">
+            <HistoryInput v-model="searchSourceDocCode" :config="sourceDocCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
-            <HistoryInput v-model="searchItemCode" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.materialCode')" prop="itemCode">
+            <HistoryInput v-model="searchItemCode" :config="itemCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
 
@@ -43,37 +43,37 @@
               <template #default="{ row }">
                 <div class="movement-detail-panel">
                   <div v-if="row.outMovement" class="detail-section detail-from">
-                    <div class="detail-section-title">从（出库）</div>
+                    <div class="detail-section-title">{{ $t('wms.auto.fromOutbound_bae7bf') }}</div>
                     <MovementDetailBlock :movement="row.outMovement" />
                   </div>
                   <div v-if="row.inMovement" class="detail-section detail-to">
-                    <div class="detail-section-title">目的地（入库）</div>
+                    <div class="detail-section-title">{{ $t('wms.auto.destinationInbound_93962d') }}</div>
                     <MovementDetailBlock :movement="row.inMovement" />
                   </div>
-                  <div v-if="!row.outMovement && !row.inMovement" class="detail-empty">暂无进出明细</div>
+                  <div v-if="!row.outMovement && !row.inMovement" class="detail-empty">{{ $t('wms.auto.noInOutDetails_8ee4f8') }}</div>
                 </div>
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[0].visible" :label="$t('fields.movementType')" prop="moveType" width="90" />
-            <el-table-column v-if="columns[1].visible" :label="$t('fields.materialDocumentNumber')" prop="sapMaterialOrderNo" min-width="120" />
-            <el-table-column v-if="columns[2].visible" :label="$t('fields.documentItem')" prop="sapMaterialItem" width="90" />
-            <el-table-column v-if="columns[3].visible" :label="$t('fields.workOrderNumber')" prop="sourceDocCode" min-width="120" />
-            <el-table-column v-if="columns[4].visible" :label="$t('fields.materialCode')" prop="itemCode" min-width="120" />
-            <el-table-column v-if="columns[5].visible" :label="$t('fields.materialName')" prop="itemName" min-width="140" show-overflow-tooltip />
-            <el-table-column v-if="columns[6].visible" :label="$t('fields.batchNumber')" prop="batchCode" min-width="100" />
-            <el-table-column v-if="columns[7].visible" :label="$t('fields.quantity')" align="center" width="120">
+            <el-table-column v-if="columns[0].visible" :label="$t('common.fields.movementType')" prop="moveType" width="90" />
+            <el-table-column v-if="columns[1].visible" :label="$t('common.fields.materialDocumentNumber')" prop="sapMaterialOrderNo" min-width="120" />
+            <el-table-column v-if="columns[2].visible" :label="$t('common.fields.documentItem')" prop="sapMaterialItem" width="90" />
+            <el-table-column v-if="columns[3].visible" :label="$t('common.fields.workOrderNumber')" prop="sourceDocCode" min-width="120" />
+            <el-table-column v-if="columns[4].visible" :label="$t('common.fields.materialCode')" prop="itemCode" min-width="120" />
+            <el-table-column v-if="columns[5].visible" :label="$t('common.fields.materialName')" prop="itemName" min-width="140" show-overflow-tooltip />
+            <el-table-column v-if="columns[6].visible" :label="$t('common.fields.batchNumber')" prop="batchCode" min-width="100" />
+            <el-table-column v-if="columns[7].visible" :label="$t('common.fields.quantity')" align="center" width="120">
               <template #default="scope">
                 {{ formatQtyWithUnit(scope.row.quantity, scope.row.unit) }}
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[8].visible" label="进出" align="center" width="110">
+            <el-table-column v-if="columns[8].visible" :label="$t('wms.auto.inAndOut_1600c0')" align="center" width="110">
               <template #default="scope">
-                <el-tag v-if="scope.row.hasPair" size="small" type="warning">出+入</el-tag>
-                <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">{{ $t('pages.outbound') }}</el-tag>
-                <el-tag v-else size="small" type="success">{{ $t('pages.inbound') }}</el-tag>
+                <el-tag v-if="scope.row.hasPair" size="small" type="warning">{{ $t('wms.auto.outIn_0d5556') }}</el-tag>
+                <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">{{ $t('wms.common.outbound') }}</el-tag>
+                <el-tag v-else size="small" type="success">{{ $t('wms.common.inbound') }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column v-if="columns[9].visible" label="冲销标识" align="center" width="100">
+            <el-table-column v-if="columns[9].visible" :label="$t('wms.auto.reversalIndicator_46e3ee')" align="center" width="100">
               <template #default="scope">
                 <el-tag :type="getInventoryMovementReversalTagType(scope.row.reversalFlag)" size="small">
                   {{ formatInventoryMovementReversalFlag(scope.row.reversalFlag) }}
@@ -99,10 +99,10 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': transferExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="header-title">工单冲销列表</span>
+            <span class="header-title">{{ $t('wms.auto.workOrderWriteOff_cd99ed') }}</span>
           </div>
           <div class="header-actions" @click.stop>
-            <el-button type="danger" @click="clearReverseList" :disabled="reverseList.length === 0">{{ $t('pages.clearList') }}</el-button>
+            <el-button type="danger" @click="clearReverseList" :disabled="reverseList.length === 0">{{ $t('wms.common.clearList') }}</el-button>
             <right-toolbar :search="false" :columns="reverseColumns" />
           </div>
         </div>
@@ -113,13 +113,13 @@
           <el-form ref="cancelFormRef" :model="cancelForm" :rules="cancelRules" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
-                  <HistoryInput v-model="cancelForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
+                <el-form-item :label="$t('common.fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="cancelForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
-                  <el-date-picker v-model="cancelForm.postingDate" clearable type="date" value-format="YYYY-MM-DD" :disabled-date="disabledFutureDate" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" style="width: 100%" />
+                <el-form-item :label="$t('common.fields.postingDate')" prop="postingDate">
+                  <el-date-picker v-model="cancelForm.postingDate" clearable type="date" value-format="YYYY-MM-DD" :disabled-date="disabledFutureDate" :placeholder="$t('common.message.choose', { field: $t('common.fields.postingDate') })" style="width: 100%" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -136,25 +136,25 @@
 
         <el-table :data="reverseList" border style="width: 100%" max-height="520" row-key="groupKey">
           <el-table-column type="index" width="50" align="center" />
-          <el-table-column v-if="reverseColumns[0].visible" :label="$t('fields.materialDocumentNumber')" prop="sapMaterialOrderNo" min-width="120" />
-          <el-table-column v-if="reverseColumns[1].visible" :label="$t('fields.documentItem')" prop="sapMaterialItem" width="90" />
-          <el-table-column v-if="reverseColumns[2].visible" :label="$t('fields.workOrderNumber')" prop="sourceDocCode" min-width="120" />
-          <el-table-column v-if="reverseColumns[3].visible" :label="$t('fields.materialCode')" prop="itemCode" min-width="120" />
-          <el-table-column v-if="reverseColumns[4].visible" :label="$t('fields.materialName')" prop="itemName" min-width="140" show-overflow-tooltip />
-          <el-table-column v-if="reverseColumns[5].visible" :label="$t('fields.batchNumber')" prop="batchCode" min-width="100" />
-          <el-table-column v-if="reverseColumns[6].visible" :label="$t('fields.quantity')" align="center" width="120">
+          <el-table-column v-if="reverseColumns[0].visible" :label="$t('common.fields.materialDocumentNumber')" prop="sapMaterialOrderNo" min-width="120" />
+          <el-table-column v-if="reverseColumns[1].visible" :label="$t('common.fields.documentItem')" prop="sapMaterialItem" width="90" />
+          <el-table-column v-if="reverseColumns[2].visible" :label="$t('common.fields.workOrderNumber')" prop="sourceDocCode" min-width="120" />
+          <el-table-column v-if="reverseColumns[3].visible" :label="$t('common.fields.materialCode')" prop="itemCode" min-width="120" />
+          <el-table-column v-if="reverseColumns[4].visible" :label="$t('common.fields.materialName')" prop="itemName" min-width="140" show-overflow-tooltip />
+          <el-table-column v-if="reverseColumns[5].visible" :label="$t('common.fields.batchNumber')" prop="batchCode" min-width="100" />
+          <el-table-column v-if="reverseColumns[6].visible" :label="$t('common.fields.quantity')" align="center" width="120">
             <template #default="scope">
               {{ formatQtyWithUnit(scope.row.quantity, scope.row.unit) }}
             </template>
           </el-table-column>
-          <el-table-column v-if="reverseColumns[7].visible" label="进出" align="center" width="110">
+          <el-table-column v-if="reverseColumns[7].visible" :label="$t('wms.auto.inAndOut_1600c0')" align="center" width="110">
             <template #default="scope">
-              <el-tag v-if="scope.row.hasPair" size="small" type="warning">出+入</el-tag>
-              <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">{{ $t('pages.outbound') }}</el-tag>
-              <el-tag v-else size="small" type="success">{{ $t('pages.inbound') }}</el-tag>
+              <el-tag v-if="scope.row.hasPair" size="small" type="warning">{{ $t('wms.auto.outIn_0d5556') }}</el-tag>
+              <el-tag v-else-if="scope.row.outMovement" size="small" type="danger">{{ $t('wms.common.outbound') }}</el-tag>
+              <el-tag v-else size="small" type="success">{{ $t('wms.common.inbound') }}</el-tag>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('common.operations')" width="80" align="center" fixed="right">
+          <el-table-column :label="$t('common.label.operations')" width="80" align="center" fixed="right">
             <template #default="scope">
               <el-button type="danger" link icon="Delete" @click.stop="removeFromReverseList(scope.$index)"></el-button>
             </template>
@@ -162,7 +162,7 @@
         </el-table>
 
         <div style="text-align: center">
-          <el-button :loading="buttonLoading" type="primary" @click="submitCancel" :disabled="reverseList.length === 0">提交冲销</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitCancel" :disabled="reverseList.length === 0">{{ $t('wms.common.submitReversal') }}</el-button>
         </div>
       </div>
     </el-card>
@@ -170,6 +170,7 @@
 </template>
 
 <script setup name="WorkOrderReverse" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref } from 'vue';
 import { ArrowRight, Bell, Switch } from '@element-plus/icons-vue';
 import { listInventoryMovement } from '@/api/wms/inventoryMovement';
@@ -182,6 +183,7 @@ import { formatQty } from '@/utils/ruoyi';
 import { HistoryConfig } from '@/types/history';
 import HistoryInput from '@/components/HistoryInput/index.vue';
 import MovementDetailBlock from '@/views/wms/inventoryReverse/components/MovementDetailBlock.vue';
+import { buildMovementDisplayGroups } from '@/views/wms/inventoryReverse/utils/reverseMovement';
 
 interface VoucherItemGroup {
   groupKey: string;
@@ -246,27 +248,27 @@ const cancelForm = ref({
 const cancelRules = {};
 
 const columns = ref<FieldOption[]>([
-  { key: 0, label: '移动类型', visible: true, children: [] },
-  { key: 1, label: '物料凭证号', visible: true, children: [] },
-  { key: 2, label: '凭证项次', visible: true, children: [] },
-  { key: 3, label: '工单号', visible: true, children: [] },
-  { key: 4, label: '物料编码', visible: true, children: [] },
-  { key: 5, label: '物料名称', visible: true, children: [] },
-  { key: 6, label: '批次号', visible: true, children: [] },
-  { key: 7, label: '数量', visible: true, children: [] },
-  { key: 8, label: '进出', visible: true, children: [] },
-  { key: 9, label: '冲销标识', visible: true, children: [] }
+  { key: 0, label: translateMessage('common.fields.movementType'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.materialDocumentNumber'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.documentItem'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.workOrderNumber'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.materialCode'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.materialName'), visible: true, children: [] },
+  { key: 6, label: translateMessage('common.fields.batchNumber'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.fields.quantity'), visible: true, children: [] },
+  { key: 8, label: translateMessage('wms.auto.inAndOut_1600c0'), visible: true, children: [] },
+  { key: 9, label: translateMessage('wms.auto.reversalIndicator_46e3ee'), visible: true, children: [] }
 ]);
 
 const reverseColumns = ref<FieldOption[]>([
-  { key: 0, label: '物料凭证号', visible: true, children: [] },
-  { key: 1, label: '凭证项次', visible: true, children: [] },
-  { key: 2, label: '工单号', visible: true, children: [] },
-  { key: 3, label: '物料编码', visible: true, children: [] },
-  { key: 4, label: '物料名称', visible: true, children: [] },
-  { key: 5, label: '批次号', visible: true, children: [] },
-  { key: 6, label: '数量', visible: true, children: [] },
-  { key: 7, label: '进出', visible: true, children: [] }
+  { key: 0, label: translateMessage('common.fields.materialDocumentNumber'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.documentItem'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.workOrderNumber'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.materialCode'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.materialName'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.batchNumber'), visible: true, children: [] },
+  { key: 6, label: translateMessage('common.fields.quantity'), visible: true, children: [] },
+  { key: 7, label: translateMessage('wms.auto.inAndOut_1600c0'), visible: true, children: [] }
 ]);
 
 const historyPage = 'workOrderReverse';
@@ -395,7 +397,7 @@ const getList = async () => {
   loading.value = true;
   try {
     const res = await listInventoryMovement(queryParams.value);
-    inventoryDetailList.value = (res.rows || []) as VoucherItemGroup[];
+    inventoryDetailList.value = buildMovementDisplayGroups(res.rows || []) as VoucherItemGroup[];
     total.value = res.total || 0;
   } finally {
     loading.value = false;

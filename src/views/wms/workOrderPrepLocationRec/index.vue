@@ -4,28 +4,28 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.demandNumber')" prop="demandNo">
-              <el-input v-model="queryParams.demandNo" :placeholder="$t('common.enter', { field: $t('fields.demandNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.demandNumber')" prop="demandNo">
+              <el-input v-model="queryParams.demandNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.demandNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+              <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
-            <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
-            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+              <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
 
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -36,16 +36,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:workOrderPrepLocationRec:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:workOrderPrepLocationRec:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderPrepLocationRec:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderPrepLocationRec:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderPrepLocationRec:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderPrepLocationRec:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderPrepLocationRec:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderPrepLocationRec:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -53,43 +53,43 @@
 
       <el-table v-loading="loading" :data="workOrderPrepLocationRecList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.demandNumber')" align="center" prop="demandNo" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
-        <el-table-column :label="$t('pageLabels.reservationNo')" align="center" prop="reserveNo" />
-        <el-table-column :label="$t('fields.lineItem')" align="center" prop="reserveItemNo" />
-        <el-table-column :label="$t('fields.materialCode')" align="center" prop="materialCode" />
-        <el-table-column :label="$t('fields.materialName')" align="center" prop="materialName" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.batchNumber')" align="center" prop="batchCode" />
-        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
-        <el-table-column :label="$t('fields.locationCode')" align="center" prop="locationCode" />
-        <el-table-column :label="$t('fields.specialStockIndicator')" align="center" prop="specialInventoryFlag">
+        <el-table-column :label="$t('common.fields.demandNumber')" align="center" prop="demandNo" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('wms.common.reservationNo')" align="center" prop="reserveNo" />
+        <el-table-column :label="$t('common.fields.lineItem')" align="center" prop="reserveItemNo" />
+        <el-table-column :label="$t('common.fields.materialCode')" align="center" prop="materialCode" />
+        <el-table-column :label="$t('common.fields.materialName')" align="center" prop="materialName" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.batchNumber')" align="center" prop="batchCode" />
+        <el-table-column :label="$t('common.fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column :label="$t('common.fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column :label="$t('common.fields.specialStockIndicator')" align="center" prop="specialInventoryFlag">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.businessPartner')" align="center" prop="businessCode" />
-        <el-table-column :label="$t('fields.businessPartnerName')" align="center" prop="businessName" />
-        <el-table-column label="目标需求仓库编码" align="center" prop="targetDemandWarehouseCode" />
-        <el-table-column label="目标需求库位编码" align="center" prop="targetDemandLocationCode" />
-        <el-table-column :label="$t('fields.issueQuantity')" align="center" prop="issueQty" />
-        <el-table-column label="已发数量" align="center" prop="issuedQty" />
-        <el-table-column label="实际发货数量" align="center" prop="actualIssueQty" />
-        <el-table-column :label="$t('fields.stockUnit')" align="center" prop="inventoryUnit" />
-        <el-table-column :label="$t('fields.conversionRatio')" align="center" prop="conversionRatio" />
-        <el-table-column :label="$t('common.status')" align="center" prop="lineStatus">
+        <el-table-column :label="$t('common.fields.businessPartner')" align="center" prop="businessCode" />
+        <el-table-column :label="$t('common.fields.businessPartnerName')" align="center" prop="businessName" />
+        <el-table-column :label="$t('wms.auto.targetDemandWarehouseCode_775546')" align="center" prop="targetDemandWarehouseCode" />
+        <el-table-column :label="$t('wms.auto.targetDemandLocationCode_0387d1')" align="center" prop="targetDemandLocationCode" />
+        <el-table-column :label="$t('common.fields.issueQuantity')" align="center" prop="issueQty" />
+        <el-table-column :label="$t('wms.common.issuedQuantity')" align="center" prop="issuedQty" />
+        <el-table-column :label="$t('wms.auto.actualShipmentQuantity_236c92')" align="center" prop="actualIssueQty" />
+        <el-table-column :label="$t('common.fields.stockUnit')" align="center" prop="inventoryUnit" />
+        <el-table-column :label="$t('common.fields.conversionRatio')" align="center" prop="conversionRatio" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="lineStatus">
           <template #default="scope">
             <dict-tag :options="wms_prepare_demand_status" :value="scope.row.lineStatus" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" show-overflow-tooltip />
-        <el-table-column label="超领编码" align="center" prop="moveReasonCode" />
-        <el-table-column :label="$t('pageLabels.reasonForExcessIssue')" align="center" prop="moveReasonDesc" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" show-overflow-tooltip />
+        <el-table-column :label="$t('wms.auto.overReceiptCode_da0ffc')" align="center" prop="moveReasonCode" />
+        <el-table-column :label="$t('wms.common.reasonForExcessIssue')" align="center" prop="moveReasonDesc" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:workOrderPrepLocationRec:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:workOrderPrepLocationRec:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -101,95 +101,95 @@
     <!-- 添加或修改工单备料库位明细对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="workOrderPrepLocationRecFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.preparationDemandId')" prop="demandId">
-          <el-input v-model="form.demandId" :placeholder="$t('common.enter', { field: $t('fields.preparationDemandId') })" />
+        <el-form-item :label="$t('common.fields.preparationDemandId')" prop="demandId">
+          <el-input v-model="form.demandId" :placeholder="$t('common.message.enter', { field: $t('common.fields.preparationDemandId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.demandNumber')" prop="demandNo">
-          <el-input v-model="form.demandNo" :placeholder="$t('common.enter', { field: $t('fields.demandNumber') })" />
+        <el-form-item :label="$t('common.fields.demandNumber')" prop="demandNo">
+          <el-input v-model="form.demandNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.demandNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.preparationDemandDetailId')" prop="demandLineId">
-          <el-input v-model="form.demandLineId" :placeholder="$t('common.enter', { field: $t('fields.preparationDemandDetailId') })" />
+        <el-form-item :label="$t('common.fields.preparationDemandDetailId')" prop="demandLineId">
+          <el-input v-model="form.demandLineId" :placeholder="$t('common.message.enter', { field: $t('common.fields.preparationDemandDetailId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-          <el-input v-model="form.workOrderNo" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+          <el-input v-model="form.workOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.reservationNo')" prop="reserveNo">
-          <el-input v-model="form.reserveNo" :placeholder="$t('common.enter', { field: $t('pageLabels.reservationNo') })" />
+        <el-form-item :label="$t('wms.common.reservationNo')" prop="reserveNo">
+          <el-input v-model="form.reserveNo" :placeholder="$t('common.message.enter', { field: $t('wms.common.reservationNo') })" />
         </el-form-item>
-        <el-form-item label="预留单项次" prop="reserveItemNo">
-          <el-input v-model="form.reserveItemNo" placeholder="请输入预留单项次" />
+        <el-form-item :label="$t('wms.common.reservationLine')" prop="reserveItemNo">
+          <el-input v-model="form.reserveItemNo" :placeholder="$t('common.message.enter', { field: $t('wms.common.reservationLine') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-          <el-input v-model="form.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" />
+        <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+          <el-input v-model="form.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialName')" prop="materialName">
-          <el-input v-model="form.materialName" :placeholder="$t('common.enter', { field: $t('fields.materialName') })" />
+        <el-form-item :label="$t('common.fields.materialName')" prop="materialName">
+          <el-input v-model="form.materialName" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.batchNumber')" prop="batchCode">
-          <el-input v-model="form.batchCode" :placeholder="$t('common.enter', { field: $t('fields.batchNumber') })" />
+        <el-form-item :label="$t('common.fields.batchNumber')" prop="batchCode">
+          <el-input v-model="form.batchCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.batchNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-          <el-input v-model="form.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" />
+        <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+          <el-input v-model="form.warehouseCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-          <el-input v-model="form.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" />
+        <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+          <el-input v-model="form.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" />
         </el-form-item>
-        <el-form-item label="仓别路线(AUTO/LINE/FLAT/SHORTAGE)" prop="warehouseRoute">
-          <el-input v-model="form.warehouseRoute" placeholder="请输入仓别路线(AUTO/LINE/FLAT/SHORTAGE)" />
+        <el-form-item :label="$t('wms.auto.warehouseRouteAutoLine_16433a')" prop="warehouseRoute">
+          <el-input v-model="form.warehouseRoute" :placeholder="$t('wms.auto.pleaseEnterTheWarehouse_61047e')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.specialStockIndicator')" prop="specialInventoryFlag">
-          <el-input v-model="form.specialInventoryFlag" :placeholder="$t('common.enter', { field: $t('fields.specialStockIndicator') })" />
+        <el-form-item :label="$t('common.fields.specialStockIndicator')" prop="specialInventoryFlag">
+          <el-input v-model="form.specialInventoryFlag" :placeholder="$t('common.message.enter', { field: $t('common.fields.specialStockIndicator') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.businessPartner')" prop="businessCode">
-          <el-input v-model="form.businessCode" :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })" />
+        <el-form-item :label="$t('common.fields.businessPartner')" prop="businessCode">
+          <el-input v-model="form.businessCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.businessPartner') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.businessPartnerName')" prop="businessName">
-          <el-input v-model="form.businessName" :placeholder="$t('common.enter', { field: $t('fields.businessPartnerName') })" />
+        <el-form-item :label="$t('common.fields.businessPartnerName')" prop="businessName">
+          <el-input v-model="form.businessName" :placeholder="$t('common.message.enter', { field: $t('common.fields.businessPartnerName') })" />
         </el-form-item>
-        <el-form-item label="目标需求仓库编码" prop="targetDemandWarehouseCode">
-          <el-input v-model="form.targetDemandWarehouseCode" placeholder="请输入目标需求仓库编码" />
+        <el-form-item :label="$t('wms.auto.targetDemandWarehouseCode_775546')" prop="targetDemandWarehouseCode">
+          <el-input v-model="form.targetDemandWarehouseCode" :placeholder="$t('wms.auto.pleaseEnterTheTarget_7b15e3')" />
         </el-form-item>
-        <el-form-item label="目标需求库位编码" prop="targetDemandLocationCode">
-          <el-input v-model="form.targetDemandLocationCode" placeholder="请输入目标需求库位编码" />
+        <el-form-item :label="$t('wms.auto.targetDemandLocationCode_0387d1')" prop="targetDemandLocationCode">
+          <el-input v-model="form.targetDemandLocationCode" :placeholder="$t('wms.auto.pleaseEnterTheTarget_4ef2e5')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.issueQuantity')" prop="issueQty">
-          <el-input v-model="form.issueQty" :placeholder="$t('common.enter', { field: $t('fields.issueQuantity') })" />
+        <el-form-item :label="$t('common.fields.issueQuantity')" prop="issueQty">
+          <el-input v-model="form.issueQty" :placeholder="$t('common.message.enter', { field: $t('common.fields.issueQuantity') })" />
         </el-form-item>
-        <el-form-item label="已发数量" prop="issuedQty">
-          <el-input v-model="form.issuedQty" placeholder="请输入已发数量" />
+        <el-form-item :label="$t('wms.common.issuedQuantity')" prop="issuedQty">
+          <el-input v-model="form.issuedQty" :placeholder="$t('common.message.enter', { field: $t('wms.common.issuedQuantity') })" />
         </el-form-item>
-        <el-form-item label="实际发货数量" prop="actualIssueQty">
-          <el-input v-model="form.actualIssueQty" placeholder="请输入实际发货数量" />
+        <el-form-item :label="$t('wms.auto.actualShipmentQuantity_236c92')" prop="actualIssueQty">
+          <el-input v-model="form.actualIssueQty" :placeholder="$t('wms.auto.pleaseEnterTheActual_d40e4e')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.stockUnit')" prop="inventoryUnit">
-          <el-input v-model="form.inventoryUnit" :placeholder="$t('common.enter', { field: $t('fields.stockUnit') })" />
+        <el-form-item :label="$t('common.fields.stockUnit')" prop="inventoryUnit">
+          <el-input v-model="form.inventoryUnit" :placeholder="$t('common.message.enter', { field: $t('common.fields.stockUnit') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.conversionRatio')" prop="conversionRatio">
-          <el-input v-model="form.conversionRatio" :placeholder="$t('common.enter', { field: $t('fields.conversionRatio') })" />
+        <el-form-item :label="$t('common.fields.conversionRatio')" prop="conversionRatio">
+          <el-input v-model="form.conversionRatio" :placeholder="$t('common.message.enter', { field: $t('common.fields.conversionRatio') })" />
         </el-form-item>
-        <el-form-item label="FIFO序号(接收日期越早序号越小)" prop="fifoSequence">
-          <el-input v-model="form.fifoSequence" placeholder="请输入FIFO序号(接收日期越早序号越小)" />
+        <el-form-item :label="$t('wms.auto.fifoNumberTheEarlier_998a29')" prop="fifoSequence">
+          <el-input v-model="form.fifoSequence" :placeholder="$t('wms.auto.pleaseEnterTheFifo_8477ef')" />
         </el-form-item>
-        <el-form-item label="推荐来源(USER_SELECTED-用户选择,SYSTEM_RECOMMENDED-系统推荐)" prop="recommendationSource">
-          <el-input v-model="form.recommendationSource" placeholder="请输入推荐来源(USER_SELECTED-用户选择,SYSTEM_RECOMMENDED-系统推荐)" />
+        <el-form-item :label="$t('wms.auto.recommendationSourceUserSelected_7752ee')" prop="recommendationSource">
+          <el-input v-model="form.recommendationSource" :placeholder="$t('wms.auto.pleaseEnterTheRecommendation_63bf00')" />
         </el-form-item>
-        <el-form-item label="推荐理由" prop="recommendationReason">
-          <el-input v-model="form.recommendationReason" placeholder="请输入推荐理由" />
+        <el-form-item :label="$t('wms.auto.reasonForRecommendation_567411')" prop="recommendationReason">
+          <el-input v-model="form.recommendationReason" :placeholder="$t('wms.auto.pleaseEnterTheReason_db20d3')" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
-        <el-form-item label="超领编码" prop="moveReasonCode">
-          <el-input v-model="form.moveReasonCode" placeholder="请输入超领编码" />
+        <el-form-item :label="$t('wms.auto.overReceiptCode_da0ffc')" prop="moveReasonCode">
+          <el-input v-model="form.moveReasonCode" :placeholder="$t('wms.auto.pleaseEnterTheOver_fd12f8')" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.reasonForExcessIssue')" prop="moveReasonDesc">
-          <el-input v-model="form.moveReasonDesc" :placeholder="$t('common.enter', { field: $t('pageLabels.reasonForExcessIssue') })" />
+        <el-form-item :label="$t('wms.common.reasonForExcessIssue')" prop="moveReasonDesc">
+          <el-input v-model="form.moveReasonDesc" :placeholder="$t('common.message.enter', { field: $t('wms.common.reasonForExcessIssue') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -366,7 +366,7 @@ const submitForm = () => {
       } else {
         await addWorkOrderPrepLocationRec(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -378,7 +378,7 @@ const handleDelete = async (row?: WorkOrderPrepLocationRecVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('workOrderPreparationLocationLine', _ids)).finally(() => (loading.value = false));
   await delWorkOrderPrepLocationRec(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

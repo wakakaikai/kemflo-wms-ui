@@ -1,17 +1,17 @@
 <template>
   <el-dialog v-model="dialogVisible" :title="title" width="700px" :append-to-body="appendToBody">
     <el-form label-width="auto">
-      <el-form-item label="批量输入" :label-width="labelWidth">
+      <el-form-item :label="$t('common.auto.batchInput_0281ef')" :label-width="labelWidth">
         <el-input v-model="inputText" :placeholder="placeholder" :autosize="{ minRows: 2, maxRows: 4 }" type="textarea" clearable @paste="handlePaste" @keyup.enter="handleAddItems" />
       </el-form-item>
       <el-form-item>
-        <el-button icon="Plus" type="primary" @click="handleAddItems">添加</el-button>
-        <el-button icon="Delete" type="danger" @click="resetInput">{{ $t('fields.clear') }}</el-button>
+        <el-button icon="Plus" type="primary" @click="handleAddItems">{{ $t('common.label.add') }}</el-button>
+        <el-button icon="Delete" type="danger" @click="resetInput">{{ $t('common.fields.clear') }}</el-button>
       </el-form-item>
     </el-form>
     <el-table :data="items" max-height="300" style="margin-top: 10px" border stripe fixed-header fit>
-      <el-table-column prop="value" :label="$t('fields.barcode')" width="300" align="left" />
-      <el-table-column :label="$t('common.operations')" align="center">
+      <el-table-column prop="value" :label="$t('common.fields.barcode')" width="300" align="left" />
+      <el-table-column :label="$t('common.label.operations')" align="center">
         <template #default="scope">
           <el-button link type="danger" icon="Delete" @click="removeItem(scope.$index)"></el-button>
         </template>
@@ -19,14 +19,15 @@
     </el-table>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="handleCancel">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="handleSubmit">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="handleCancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="handleSubmit">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { ref, watch } from 'vue';
 
 interface Props {
@@ -45,8 +46,8 @@ interface Emits {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  title: '批量输入',
-  placeholder: '请输入条码，支持多行粘贴',
+  title: translateMessage('common.auto.batchInput_0281ef'),
+  placeholder: translateMessage('common.auto.pleaseEnterTheBarcode_78ad8c'),
   labelWidth: '80px',
   appendToBody: true
 });

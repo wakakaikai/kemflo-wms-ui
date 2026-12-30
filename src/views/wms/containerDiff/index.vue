@@ -4,22 +4,22 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover" class="container-difference-header-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.materialCode')" prop="itemCodeStr">
-              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery">
+            <el-form-item :label="$t('common.fields.materialCode')" prop="itemCodeStr">
+              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" @keyup.enter="handleQuery">
                 <template #append>
-                  <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('pages.enterMultipleMaterialCodes')" />
+                  <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('wms.common.enterMultipleMaterialCodes')" />
                 </template>
               </HistoryInput>
             </el-form-item>
-            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" @save="handleQuery" @select="handleQuery" />
+            <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" @save="handleQuery" @select="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.movementTime')" prop="dateTimeRange">
-              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('pages.startDate')" :end-placeholder="$t('pages.endDate')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
+            <el-form-item :label="$t('common.fields.movementTime')" prop="dateTimeRange">
+              <el-date-picker v-model="queryParams.dateTimeRange" type="datetimerange" :shortcuts="shortcuts" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('common.label.to')" :start-placeholder="$t('common.label.startDate')" :end-placeholder="$t('common.label.endDate')" :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -30,21 +30,21 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:containerDiff:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:containerDiff:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="containerDiffList" style="width: 100%" border>
-        <el-table-column :label="$t('fields.materialCode')" align="left" prop="itemCode" min-width="120" />
-        <el-table-column :label="$t('fields.materialName')" align="left" prop="itemName" min-width="180" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" min-width="100" />
-        <el-table-column label="目标编码" align="center" prop="businessCode" min-width="100" />
-        <el-table-column label="目标名称" align="center" prop="businessName" min-width="100" />
-        <el-table-column :label="$t('fields.inboundQuantity')" align="right" prop="inboundQuantity" min-width="100" />
-        <el-table-column :label="$t('fields.outboundQuantity')" align="right" prop="outboundQuantity" min-width="100" />
-        <el-table-column label="差异数量" align="right" prop="diffQuantity" min-width="100">
+        <el-table-column :label="$t('common.fields.materialCode')" align="left" prop="itemCode" min-width="120" />
+        <el-table-column :label="$t('common.fields.materialName')" align="left" prop="itemName" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.warehouseCode')" align="center" prop="warehouseCode" min-width="100" />
+        <el-table-column :label="$t('wms.auto.targetCode_6dccf8')" align="center" prop="businessCode" min-width="100" />
+        <el-table-column :label="$t('wms.auto.targetName_d397fc')" align="center" prop="businessName" min-width="100" />
+        <el-table-column :label="$t('common.fields.inboundQuantity')" align="right" prop="inboundQuantity" min-width="100" />
+        <el-table-column :label="$t('common.fields.outboundQuantity')" align="right" prop="outboundQuantity" min-width="100" />
+        <el-table-column :label="$t('wms.auto.differenceQuantity_533fa8')" align="right" prop="diffQuantity" min-width="100">
           <template #default="scope">
             <span :class="{ 'text-red': scope.row.diffQuantity > 0, 'text-green': scope.row.diffQuantity === 0, 'text-warn': scope.row.diffQuantity < 0 }">
               {{ scope.row.diffQuantity }}
@@ -56,11 +56,12 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pages.enterMultipleMaterialCodes')" :placeholder="$t('pages.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('wms.common.enterMultipleMaterialCodes')" :placeholder="$t('wms.common.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
   </div>
 </template>
 
 <script setup name="ContainerDiff" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listContainerDiff } from '@/api/wms/containerDiff';
 import { ContainerDiffVO, ContainerDiffQuery } from '@/api/wms/containerDiff/types';
 import { ref } from 'vue';
@@ -116,9 +117,9 @@ const warehouseCodeConfig: HistoryConfig = {
 
 // 快捷时间选择
 const shortcuts = [
-  { text: '今天', value: () => [new Date(new Date().toDateString()), new Date(new Date().toDateString() + ' 23:59:59')] },
+  { text: translateMessage('wms.auto.today_17e83c'), value: () => [new Date(new Date().toDateString()), new Date(new Date().toDateString() + ' 23:59:59')] },
   {
-    text: '昨天',
+    text: translateMessage('wms.auto.yesterday_59c4fc'),
     value: () => {
       const now = new Date();
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
@@ -127,7 +128,7 @@ const shortcuts = [
     }
   },
   {
-    text: '最近7天',
+    text: translateMessage('wms.auto.lastDays_fc1184'),
     value: () => {
       const now = new Date();
       const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
@@ -136,7 +137,7 @@ const shortcuts = [
     }
   },
   {
-    text: '最近30天',
+    text: translateMessage('wms.auto.lastDays_cb892b'),
     value: () => {
       const now = new Date();
       const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);

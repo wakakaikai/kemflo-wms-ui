@@ -4,12 +4,12 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keydown.tab.prevent="handleQuery" @keydown.enter.prevent="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+              <el-input v-model="queryParams.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" clearable @keydown.tab.prevent="handleQuery" @keydown.enter.prevent="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -20,16 +20,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:materialUnitConversion:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:materialUnitConversion:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:materialUnitConversion:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:materialUnitConversion:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:materialUnitConversion:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:materialUnitConversion:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:materialUnitConversion:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:materialUnitConversion:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -38,27 +38,27 @@
       <el-table v-loading="loading" :data="materialUnitConversionList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column :label="$t('fields.materialCode')" align="center" prop="materialCode" />
-        <el-table-column label="基本计量单位" align="center" prop="baseUnit" />
-        <el-table-column label="可选计量单位" align="center" prop="altUnit" />
-        <el-table-column label="换算分子" align="center" prop="numerator" />
-        <el-table-column label="换算分母" align="center" prop="denominator" />
-        <el-table-column label="换算率" align="center" prop="conversionRate" />
-        <el-table-column label="长度" align="center" prop="length" />
-        <el-table-column label="宽度" align="center" prop="width" />
-        <el-table-column label="高度" align="center" prop="height" />
-        <el-table-column label="尺寸单位" align="center" prop="dimUnit" />
-        <el-table-column label="体积" align="center" prop="volume" />
-        <el-table-column label="体积单位" align="center" prop="volUnit" />
-        <el-table-column label="毛重" align="center" prop="grossWeight" />
-        <el-table-column label="净重" align="center" prop="netWeight" />
-        <el-table-column label="重量单位" align="center" prop="weightUnit" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.materialCode')" align="center" prop="materialCode" />
+        <el-table-column :label="$t('wms.auto.baseUnitOfMeasurement_884fb6')" align="center" prop="baseUnit" />
+        <el-table-column :label="$t('wms.auto.optionalUnitOfMeasurement_9f7813')" align="center" prop="altUnit" />
+        <el-table-column :label="$t('wms.auto.conversionNumerator_4f33ef')" align="center" prop="numerator" />
+        <el-table-column :label="$t('wms.auto.conversionDenominator_9c2147')" align="center" prop="denominator" />
+        <el-table-column :label="$t('wms.auto.conversionRate_1be3c0')" align="center" prop="conversionRate" />
+        <el-table-column :label="$t('wms.auto.length_a53949')" align="center" prop="length" />
+        <el-table-column :label="$t('wms.printDesigner.canvas.width')" align="center" prop="width" />
+        <el-table-column :label="$t('wms.printDesigner.canvas.height')" align="center" prop="height" />
+        <el-table-column :label="$t('wms.auto.unitOfMeasurement_f1bcd8')" align="center" prop="dimUnit" />
+        <el-table-column :label="$t('wms.auto.volume_a79cfe')" align="center" prop="volume" />
+        <el-table-column :label="$t('wms.auto.volumeUnit_ccc8fe')" align="center" prop="volUnit" />
+        <el-table-column :label="$t('wms.auto.grossWeight_7711ba')" align="center" prop="grossWeight" />
+        <el-table-column :label="$t('wms.auto.netWeight_0991e9')" align="center" prop="netWeight" />
+        <el-table-column :label="$t('wms.auto.unitOfWeight_e3eabd')" align="center" prop="weightUnit" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:materialUnitConversion:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:materialUnitConversion:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -70,56 +70,56 @@
     <!-- 添加或修改物料计量单位转换对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="materialUnitConversionFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-          <el-input v-model="form.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" />
+        <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+          <el-input v-model="form.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" />
         </el-form-item>
-        <el-form-item label="基本计量单位" prop="baseUnit">
-          <el-input v-model="form.baseUnit" placeholder="请输入基本计量单位" />
+        <el-form-item :label="$t('wms.auto.baseUnitOfMeasurement_884fb6')" prop="baseUnit">
+          <el-input v-model="form.baseUnit" :placeholder="$t('wms.auto.pleaseEnterTheBase_64b77f')" />
         </el-form-item>
-        <el-form-item label="可选计量单位" prop="altUnit">
-          <el-input v-model="form.altUnit" placeholder="请输入可选计量单位" />
+        <el-form-item :label="$t('wms.auto.optionalUnitOfMeasurement_9f7813')" prop="altUnit">
+          <el-input v-model="form.altUnit" :placeholder="$t('wms.auto.pleaseEnterAnOptional_b733cf')" />
         </el-form-item>
-        <el-form-item label="换算分子" prop="numerator">
-          <el-input v-model="form.numerator" placeholder="请输入换算分子" />
+        <el-form-item :label="$t('wms.auto.conversionNumerator_4f33ef')" prop="numerator">
+          <el-input v-model="form.numerator" :placeholder="$t('wms.auto.pleaseEnterTheConversion_29fdb4')" />
         </el-form-item>
-        <el-form-item label="换算分母" prop="denominator">
-          <el-input v-model="form.denominator" placeholder="请输入换算分母" />
+        <el-form-item :label="$t('wms.auto.conversionDenominator_9c2147')" prop="denominator">
+          <el-input v-model="form.denominator" :placeholder="$t('wms.auto.pleaseEnterTheConversion_129b9e')" />
         </el-form-item>
-        <el-form-item label="换算率" prop="conversionRate">
-          <el-input v-model="form.conversionRate" placeholder="请输入换算率" />
+        <el-form-item :label="$t('wms.auto.conversionRate_1be3c0')" prop="conversionRate">
+          <el-input v-model="form.conversionRate" :placeholder="$t('wms.auto.pleaseEnterTheConversion_3eae4b')" />
         </el-form-item>
-        <el-form-item label="长度" prop="length">
-          <el-input v-model="form.length" placeholder="请输入长度" />
+        <el-form-item :label="$t('wms.auto.length_a53949')" prop="length">
+          <el-input v-model="form.length" :placeholder="$t('wms.auto.pleaseEnterTheLength_46c644')" />
         </el-form-item>
-        <el-form-item label="宽度" prop="width">
-          <el-input v-model="form.width" placeholder="请输入宽度" />
+        <el-form-item :label="$t('wms.printDesigner.canvas.width')" prop="width">
+          <el-input v-model="form.width" :placeholder="$t('wms.auto.pleaseEnterTheWidth_9297b1')" />
         </el-form-item>
-        <el-form-item label="高度" prop="height">
-          <el-input v-model="form.height" placeholder="请输入高度" />
+        <el-form-item :label="$t('wms.printDesigner.canvas.height')" prop="height">
+          <el-input v-model="form.height" :placeholder="$t('wms.auto.pleaseEnterTheHeight_1fe606')" />
         </el-form-item>
-        <el-form-item label="尺寸单位" prop="dimUnit">
-          <el-input v-model="form.dimUnit" placeholder="请输入尺寸单位" />
+        <el-form-item :label="$t('wms.auto.unitOfMeasurement_f1bcd8')" prop="dimUnit">
+          <el-input v-model="form.dimUnit" :placeholder="$t('wms.auto.pleaseEnterTheUnit_7702ea')" />
         </el-form-item>
-        <el-form-item label="体积" prop="volume">
-          <el-input v-model="form.volume" placeholder="请输入体积" />
+        <el-form-item :label="$t('wms.auto.volume_a79cfe')" prop="volume">
+          <el-input v-model="form.volume" :placeholder="$t('wms.auto.pleaseEnterTheVolume_ab0989')" />
         </el-form-item>
-        <el-form-item label="体积单位" prop="volUnit">
-          <el-input v-model="form.volUnit" placeholder="请输入体积单位" />
+        <el-form-item :label="$t('wms.auto.volumeUnit_ccc8fe')" prop="volUnit">
+          <el-input v-model="form.volUnit" :placeholder="$t('wms.auto.pleaseEnterTheUnit_949b88')" />
         </el-form-item>
-        <el-form-item label="毛重" prop="grossWeight">
-          <el-input v-model="form.grossWeight" placeholder="请输入毛重" />
+        <el-form-item :label="$t('wms.auto.grossWeight_7711ba')" prop="grossWeight">
+          <el-input v-model="form.grossWeight" :placeholder="$t('wms.auto.pleaseEnterTheGross_f3e64e')" />
         </el-form-item>
-        <el-form-item label="净重" prop="netWeight">
-          <el-input v-model="form.netWeight" placeholder="请输入净重" />
+        <el-form-item :label="$t('wms.auto.netWeight_0991e9')" prop="netWeight">
+          <el-input v-model="form.netWeight" :placeholder="$t('wms.auto.pleaseEnterTheNet_93f8d4')" />
         </el-form-item>
-        <el-form-item label="重量单位" prop="weightUnit">
-          <el-input v-model="form.weightUnit" placeholder="请输入重量单位" />
+        <el-form-item :label="$t('wms.auto.unitOfWeight_e3eabd')" prop="weightUnit">
+          <el-input v-model="form.weightUnit" :placeholder="$t('wms.auto.pleaseEnterTheUnit_2695ab')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -263,7 +263,7 @@ const submitForm = () => {
       } else {
         await addMaterialUnitConversion(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -275,7 +275,7 @@ const handleDelete = async (row?: MaterialUnitConversionVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('materialUnitConversion', _ids)).finally(() => (loading.value = false));
   await delMaterialUnitConversion(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

@@ -2,20 +2,20 @@
   <div class="register">
     <el-form ref="registerRef" :model="registerForm" :rules="registerRules" class="register-form">
       <div class="auth-language"><lang-select /></div>
-      <h3 class="title">{{ $t('register.title') }}</h3>
+      <h3 class="title">{{ $t('auth.register.title') }}</h3>
       <el-form-item v-if="tenantEnabled" prop="tenantId">
-        <el-select v-model="registerForm.tenantId" filterable :placeholder="$t('register.selectPlaceholder')" style="width: 100%">
+        <el-select v-model="registerForm.tenantId" filterable :placeholder="$t('auth.register.selectPlaceholder')" style="width: 100%">
           <el-option v-for="item in tenantList" :key="item.tenantId" :label="translateTenantName(item.companyName)" :value="item.tenantId"> </el-option>
           <template #prefix><svg-icon icon-class="company" class="el-input__icon input-icon" /></template>
         </el-select>
       </el-form-item>
       <el-form-item prop="username">
-        <el-input v-model="registerForm.username" text size="large" auto-complete="off" :placeholder="$t('register.username')">
+        <el-input v-model="registerForm.username" text size="large" auto-complete="off" :placeholder="$t('auth.register.username')">
           <template #prefix><svg-icon icon-class="user" class="el-input__icon input-icon" /></template>
         </el-input>
       </el-form-item>
       <el-form-item prop="password">
-        <el-input v-model="registerForm.password" type="password" size="large" auto-complete="off" :placeholder="$t('register.password')" @keyup.enter="handleRegister">
+        <el-input v-model="registerForm.password" type="password" size="large" auto-complete="off" :placeholder="$t('auth.register.password')" @keyup.enter="handleRegister">
           <template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
         </el-input>
       </el-form-item>
@@ -25,14 +25,14 @@
           type="password"
           size="large"
           auto-complete="off"
-          :placeholder="$t('register.confirmPassword')"
+          :placeholder="$t('auth.register.confirmPassword')"
           @keyup.enter="handleRegister"
         >
           <template #prefix><svg-icon icon-class="password" class="el-input__icon input-icon" /></template>
         </el-input>
       </el-form-item>
       <el-form-item v-if="captchaEnabled" prop="code">
-        <el-input v-model="registerForm.code" size="large" auto-complete="off" :placeholder="$t('register.code')" style="width: 63%" @keyup.enter="handleRegister">
+        <el-input v-model="registerForm.code" size="large" auto-complete="off" :placeholder="$t('auth.register.code')" style="width: 63%" @keyup.enter="handleRegister">
           <template #prefix><svg-icon icon-class="validCode" class="el-input__icon input-icon" /></template>
         </el-input>
         <div class="register-code">
@@ -41,11 +41,11 @@
       </el-form-item>
       <el-form-item style="width: 100%">
         <el-button :loading="loading" size="large" type="primary" style="width: 100%" @click.prevent="handleRegister">
-          <span v-if="!loading">{{ $t('register.register') }}</span>
-          <span v-else>{{ $t('register.registering') }}</span>
+          <span v-if="!loading">{{ $t('auth.register.register') }}</span>
+          <span v-else>{{ $t('auth.register.registering') }}</span>
         </el-button>
         <div style="float: right">
-          <router-link class="link-type" :to="'/login'">{{ $t('register.switchLoginPage') }}</router-link>
+          <router-link class="link-type" :to="'/login'">{{ $t('auth.register.switchLoginPage') }}</router-link>
         </div>
       </el-form-item>
     </el-form>
@@ -82,28 +82,28 @@ const tenantEnabled = ref(true);
 
 const equalToPassword = (rule: any, value: string, callback: any) => {
   if (registerForm.value.password !== value) {
-    callback(new Error(t('register.rule.confirmPassword.equalToPassword')));
+    callback(new Error(t('auth.register.rule.confirmPassword.equalToPassword')));
   } else {
     callback();
   }
 };
 
 const registerRules = computed<ElFormRules>(() => ({
-  tenantId: [{ required: true, trigger: 'blur', message: t('register.rule.tenantId.required') }],
+  tenantId: [{ required: true, trigger: 'blur', message: t('auth.register.rule.tenantId.required') }],
   username: [
-    { required: true, trigger: 'blur', message: t('register.rule.username.required') },
-    { min: 2, max: 20, message: t('register.rule.username.length', { min: 2, max: 20 }), trigger: 'blur' }
+    { required: true, trigger: 'blur', message: t('auth.register.rule.username.required') },
+    { min: 2, max: 20, message: t('auth.register.rule.username.length', { min: 2, max: 20 }), trigger: 'blur' }
   ],
   password: [
-    { required: true, trigger: 'blur', message: t('register.rule.password.required') },
-    { min: 5, max: 20, message: t('register.rule.password.length', { min: 5, max: 20 }), trigger: 'blur' },
-    { pattern: /^[^<>"'|\\]+$/, message: t('register.rule.password.pattern', { strings: "< > \" ' \\ |" }), trigger: 'blur' }
+    { required: true, trigger: 'blur', message: t('auth.register.rule.password.required') },
+    { min: 5, max: 20, message: t('auth.register.rule.password.length', { min: 5, max: 20 }), trigger: 'blur' },
+    { pattern: /^[^<>"'|\\]+$/, message: t('auth.register.rule.password.pattern', { strings: "< > \" ' \\ |" }), trigger: 'blur' }
   ],
   confirmPassword: [
-    { required: true, trigger: 'blur', message: t('register.rule.confirmPassword.required') },
+    { required: true, trigger: 'blur', message: t('auth.register.rule.confirmPassword.required') },
     { required: true, validator: equalToPassword, trigger: 'blur' }
   ],
-  code: [{ required: true, trigger: 'change', message: t('register.rule.code.required') }]
+  code: [{ required: true, trigger: 'change', message: t('auth.register.rule.code.required') }]
 }));
 const codeUrl = ref('');
 const loading = ref(false);
@@ -123,7 +123,7 @@ const handleRegister = () => {
       const [err] = await to(register(registerForm.value));
       if (!err) {
         const username = registerForm.value.username;
-        await ElMessageBox.alert(t('register.registerSuccess', { username }), t('common.prompt'), {
+        await ElMessageBox.alert(t('auth.register.registerSuccess', { username }), t('common.message.prompt'), {
           type: 'success'
         });
         await router.push('/login');

@@ -22,19 +22,19 @@ export default {
   },
   // 弹出提示
   alert(content: any) {
-    ElMessageBox.alert(content, i18n.global.t('common.prompt'));
+    ElMessageBox.alert(content, i18n.global.t('common.message.prompt'));
   },
   // 错误提示
   alertError(content: any) {
-    ElMessageBox.alert(content, i18n.global.t('common.prompt'), { type: 'error' });
+    ElMessageBox.alert(content, i18n.global.t('common.message.prompt'), { type: 'error' });
   },
   // 成功提示
   alertSuccess(content: any) {
-    ElMessageBox.alert(content, i18n.global.t('common.prompt'), { type: 'success' });
+    ElMessageBox.alert(content, i18n.global.t('common.message.prompt'), { type: 'success' });
   },
   // 警告提示
   alertWarning(content: any) {
-    ElMessageBox.alert(content, i18n.global.t('common.prompt'), { type: 'warning' });
+    ElMessageBox.alert(content, i18n.global.t('common.message.prompt'), { type: 'warning' });
   },
   // 通知提示
   notify(content: any) {
@@ -54,17 +54,17 @@ export default {
   },
   // 确认窗体
   confirm(content: any): Promise<MessageBoxData> {
-    return ElMessageBox.confirm(content, i18n.global.t('common.prompt'), {
-      confirmButtonText: i18n.global.t('common.confirm'),
-      cancelButtonText: i18n.global.t('common.cancel'),
+    return ElMessageBox.confirm(content, i18n.global.t('common.message.prompt'), {
+      confirmButtonText: i18n.global.t('common.action.confirm'),
+      cancelButtonText: i18n.global.t('common.action.cancel'),
       type: 'warning'
     });
   },
   // 提交内容
   prompt(content: any) {
-    return ElMessageBox.prompt(content, i18n.global.t('common.prompt'), {
-      confirmButtonText: i18n.global.t('common.confirm'),
-      cancelButtonText: i18n.global.t('common.cancel'),
+    return ElMessageBox.prompt(content, i18n.global.t('common.message.prompt'), {
+      confirmButtonText: i18n.global.t('common.action.confirm'),
+      cancelButtonText: i18n.global.t('common.action.cancel'),
       type: 'warning'
     });
   },

@@ -5,19 +5,19 @@
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('fields.employeeNumber')" prop="userName">
-                <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.employeeNumber') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.employeeNumber')" prop="userName">
+                <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.employeeNumber') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('fields.fullName')" prop="nickName">
-                <el-input v-model="queryParams.nickName" :placeholder="$t('common.enter', { field: $t('fields.fullName') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.fullName')" prop="nickName">
+                <el-input v-model="queryParams.nickName" :placeholder="$t('common.message.enter', { field: $t('common.fields.fullName') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -33,22 +33,23 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.employeeNumber')" align="center" prop="userName" />
-        <el-table-column :label="$t('fields.fullName')" align="center" prop="nickName" />
+        <el-table-column :label="$t('common.fields.employeeNumber')" align="center" prop="userName" />
+        <el-table-column :label="$t('common.fields.fullName')" align="center" prop="nickName" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="UserCollectionsDialog" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { requiredFieldMessage } from '@/utils/i18n';
 import useDialog from '@/hooks/useDialog';
 import { listUserCollections } from '@/api/wms/userCollections';
@@ -106,7 +107,7 @@ const data = reactive<PageData<UserCollectionsForm, UserCollectionsQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择收藏用户'
+  title: translateMessage('wms.auto.selectFavoriteUsers_f37cb0')
 });
 
 const emit = defineEmits(['userCollectionsCallBack']);

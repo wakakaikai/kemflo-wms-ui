@@ -4,7 +4,7 @@
       <template #header>
         <div class="workbench-header">
           <div>
-            <h2 class="title">{{ $t('pages.materialIssueWorkstation') }}</h2>
+            <h2 class="title">{{ $t('wms.allocation.materialIssueWorkstation') }}</h2>
             <p class="subtitle">{{ WORKBENCH_SUBTITLE }}</p>
           </div>
         </div>

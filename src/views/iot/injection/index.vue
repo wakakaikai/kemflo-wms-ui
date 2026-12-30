@@ -2,20 +2,20 @@
   <div class="injection-page">
     <header class="page-header">
       <div class="header-left">
-        <button class="icon-button" type="button" :title="$t('pageLabels.backToDevices')" @click="goBack">
+        <button class="icon-button" type="button" :title="$t('iot.common.backToDevices')" @click="goBack">
           <el-icon><ArrowLeft /></el-icon>
         </button>
         <div class="title-group">
           <span>Injection Data Acquisition</span>
-          <h1>数采看板</h1>
-          <small v-if="activeViewLabel">视图：{{ activeViewLabel }}</small>
+          <h1>{{ $t('iot.auto.dataAcquisitionBillboard_25bf47') }}</h1>
+          <small v-if="activeViewLabel">{{ $t('iot.auto.view_3de5b8') }}{{ activeViewLabel }}</small>
         </div>
       </div>
 
       <div class="header-actions">
         <label class="device-picker">
-          <span>{{ $t('fields.device') }}</span>
-          <el-select v-model="selectedDeviceId" filterable :placeholder="$t('common.choose', { field: $t('fields.device') })" @change="onDeviceChange">
+          <span>{{ $t('common.fields.device') }}</span>
+          <el-select v-model="selectedDeviceId" filterable :placeholder="$t('common.message.choose', { field: $t('common.fields.device') })" @change="onDeviceChange">
             <el-option v-for="item in deviceOptions" :key="toIdStr(item.id)" :label="item.deviceCode || item.deviceName" :value="toIdStr(item.id)">
               <div class="option-row">
                 <b>{{ item.deviceCode }}</b>
@@ -26,9 +26,9 @@
         </label>
         <button class="text-button primary" type="button" :disabled="loadingDevices || refreshing" @click="refreshData">
           <el-icon><Refresh /></el-icon>
-          <span>{{ $t('common.refresh') }}</span>
+          <span>{{ $t('common.action.refresh') }}</span>
         </button>
-        <button class="icon-button" type="button" :title="$t('navbar.full')" @click="toggleFullscreen">
+        <button class="icon-button" type="button" :title="$t('layout.navbar.full')" @click="toggleFullscreen">
           <el-icon><FullScreen /></el-icon>
         </button>
       </div>

@@ -72,7 +72,7 @@ service.interceptors.request.use(
         const s_time = sessionObj.time; // 请求时间
         const interval = 500; // 间隔时间(ms)，小于此时间视为重复提交
         if (s_data === requestObj.data && requestObj.time - s_time < interval && s_url === requestObj.url) {
-          const message = i18n.global.t('request.repeat');
+          const message = i18n.global.t('common.request.repeat');
           console.warn(`[${s_url}]: ` + message);
           return Promise.reject(new Error(message));
         } else {
@@ -132,9 +132,9 @@ service.interceptors.response.use(
       // prettier-ignore
       if (!isRelogin.show) {
         isRelogin.show = true;
-        ElMessageBox.confirm(i18n.global.t('request.sessionExpired'), i18n.global.t('common.prompt'), {
-          confirmButtonText: i18n.global.t('request.signInAgain'),
-          cancelButtonText: i18n.global.t('common.cancel'),
+        ElMessageBox.confirm(i18n.global.t('common.request.sessionExpired'), i18n.global.t('common.message.prompt'), {
+          confirmButtonText: i18n.global.t('common.request.signInAgain'),
+          cancelButtonText: i18n.global.t('common.action.cancel'),
           type: 'warning'
         }).then(() => {
           isRelogin.show = false;
@@ -150,7 +150,7 @@ service.interceptors.response.use(
           isRelogin.show = false;
         });
       }
-      return Promise.reject(i18n.global.t('request.invalidSession'));
+      return Promise.reject(i18n.global.t('common.request.invalidSession'));
     } else if (code === HttpStatus.SERVER_ERROR) {
       if (showError) {
         ElMessage({ message: msg, type: 'error' });
@@ -176,11 +176,11 @@ service.interceptors.response.use(
     const showError = (error?.config?.headers as Record<string, unknown> | undefined)?.isShowError !== false;
     let message = error?.message || getApiErrorMessage();
     if (message == 'Network Error') {
-      message = i18n.global.t('request.network');
+      message = i18n.global.t('common.request.network');
     } else if (message.includes('timeout')) {
-      message = i18n.global.t('request.timeout');
+      message = i18n.global.t('common.request.timeout');
     } else if (message.includes('Request failed with status code')) {
-      message = i18n.global.t('request.httpError', { status: error.response?.status ?? message.slice(-3) });
+      message = i18n.global.t('common.request.httpError', { status: error.response?.status ?? message.slice(-3) });
     }
     if (showError) {
       ElMessage({ message: formatApiErrorMessage(message) || message, type: 'error', duration: 5 * 1000 });
@@ -191,7 +191,7 @@ service.interceptors.response.use(
 
 // 通用下载方法
 export function download(url: string, params: any, fileName: string) {
-  const downloadLoadingInstance = ElLoading.service({ text: i18n.global.t('request.downloading'), background: 'rgba(0, 0, 0, 0.7)' });
+  const downloadLoadingInstance = ElLoading.service({ text: i18n.global.t('common.request.downloading'), background: 'rgba(0, 0, 0, 0.7)' });
   // prettier-ignore
   return service.post(url, params, {
     transformRequest: [
@@ -218,7 +218,7 @@ export function download(url: string, params: any, fileName: string) {
     }
   }).catch((r: any) => {
     console.error(r);
-    ElMessage.error(i18n.global.t('request.downloadFailed'));
+    ElMessage.error(i18n.global.t('common.request.downloadFailed'));
     return false;
   }).finally(() => {
     downloadLoadingInstance.close();

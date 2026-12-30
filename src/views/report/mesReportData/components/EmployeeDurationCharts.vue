@@ -2,23 +2,23 @@
   <div class="employee-duration-charts" :class="{ 'is-fill': fillHeight }">
   <div class="chart-summary">
     <div class="summary-item primary">
-      <span>总出勤</span>
+      <span>{{ $t('report.auto.totalAttendance_feb90b') }}</span>
       <strong>{{ formatDisplayDuration(totalStats.totalDuration) }}</strong>
     </div>
     <div class="summary-item operation">
-      <span>总操作</span>
+      <span>{{ $t('report.auto.totalOperations_932884') }}</span>
       <strong>{{ formatDisplayDuration(totalStats.operationDuration) }}</strong>
     </div>
     <div class="summary-item effective">
-      <span>{{ $t('fields.validityPeriod') }}</span>
+      <span>{{ $t('common.fields.validityPeriod') }}</span>
       <strong>{{ formatDisplayDuration(totalStats.effectiveDuration) }}</strong>
     </div>
     <div class="summary-item warning">
-      <span>重复上线</span>
+      <span>{{ $t('report.auto.duplicateLaunch_707628') }}</span>
       <strong>{{ formatDisplayDuration(totalStats.duplicateDuration) }}</strong>
     </div>
     <div class="summary-item">
-      <span>员工数</span>
+      <span>{{ $t('report.auto.numberOfEmployees_81625f') }}</span>
       <strong>{{ totalStats.employeeCount }}</strong>
     </div>
   </div>
@@ -26,30 +26,30 @@
   <div class="chart-grid">
     <div class="chart-panel">
       <div class="chart-title">
-        <span>个人每日出勤趋势</span>
-        <small>{{ props.employeeId ? `工号 ${props.employeeId}` : '自动展示出勤最高员工' }}</small>
+        <span>{{ $t('report.auto.individualDailyAttendanceTrend_3af994') }}</span>
+        <small>{{ props.employeeId ? `${$t('common.fields.employeeNumber')} ${props.employeeId}` : $t('report.auto.automaticallyDisplayTheEmployee_472722') }}</small>
       </div>
       <div class="trend-employee">{{ trendEmployeeLabel }}</div>
       <div ref="employeeTrendRef" class="chart-box"></div>
     </div>
     <div class="chart-panel">
       <div class="chart-title">
-        <span>员工累计操作时长 TOP10</span>
-        <small>按总操作{{ unitLabel }}{{ $t('pages.sortOrder') }}</small>
+        <span>{{ $t('report.auto.topEmployeesByCumulative_1d3a66') }}</span>
+        <small>{{ $t('report.auto.byTotalOperations_42152a') }}{{ unitLabel }}{{ $t('common.label.sortOrder') }}</small>
       </div>
       <div ref="employeeTopRef" class="chart-box"></div>
     </div>
     <div class="chart-panel">
       <div class="chart-title">
-        <span>重复上线 TOP10</span>
-        <small>按重复上线{{ unitLabel }}{{ $t('pages.sortOrder') }}</small>
+        <span>{{ $t('report.auto.topForRepeatedLogins_e7af79') }}</span>
+        <small>{{ $t('report.auto.byRepeatedGoLives_41f205') }}{{ unitLabel }}{{ $t('common.label.sortOrder') }}</small>
       </div>
       <div ref="duplicateTopRef" class="chart-box"></div>
     </div>
     <div class="chart-panel">
       <div class="chart-title">
-        <span>每日操作与重复趋势</span>
-        <small>操作与异常对比</small>
+        <span>{{ $t('report.auto.dailyOperationsAndRepetition_5c4236') }}</span>
+        <small>{{ $t('report.auto.comparisonOfOperationsAnd_06f498') }}</small>
       </div>
       <div ref="dailyCompareRef" class="chart-box"></div>
     </div>
@@ -58,6 +58,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import * as echarts from 'echarts';
 import type { ShopOrderReportEmployeeDurationChartVO } from '@/api/mes/shopOrderReport/types';
 
@@ -143,7 +144,7 @@ const emptyGraphic = (show: boolean) => ({
   silent: true,
   invisible: !show,
   style: {
-    text: '暂无图表数据',
+    text: translateMessage('report.auto.noChartDataAvailable_66d040'),
     fill: palette.muted,
     fontSize: 13
   }
@@ -172,7 +173,7 @@ const lineSeries = (name: string, data: number[], color: string) => ({
       type: 'dashed',
       width: 1
     },
-    data: [{ type: 'average', name: `${name}平均` }]
+    data: [{ type: 'average', name: `${name}${translateMessage('report.auto.average_d1454e')}` }]
   },
   data
 });
@@ -413,7 +414,7 @@ const renderDailyCompare = () => {
       yAxis: valueAxis(),
       series: [
         {
-          name: '总操作',
+          name: translateMessage('report.auto.totalOperations_932884'),
           type: 'bar',
           selectedMode: false,
           barWidth: 14,

@@ -11,7 +11,7 @@ let downloadLoadingInstance: LoadingInstance;
 export default {
   async oss(ossId: string | number) {
     const url = baseURL + '/resource/oss/download/' + ossId;
-    downloadLoadingInstance = ElLoading.service({ text: i18n.global.t('request.downloading'), background: 'rgba(0, 0, 0, 0.7)' });
+    downloadLoadingInstance = ElLoading.service({ text: i18n.global.t('common.request.downloading'), background: 'rgba(0, 0, 0, 0.7)' });
     try {
       const res = await axios({
         method: 'get',
@@ -29,13 +29,13 @@ export default {
       downloadLoadingInstance.close();
     } catch (r) {
       console.error(r);
-      ElMessage.error(i18n.global.t('request.downloadFailed'));
+      ElMessage.error(i18n.global.t('common.request.downloadFailed'));
       downloadLoadingInstance.close();
     }
   },
   async zip(url: string, name: string) {
     url = baseURL + url;
-    downloadLoadingInstance = ElLoading.service({ text: i18n.global.t('request.downloading'), background: 'rgba(0, 0, 0, 0.7)' });
+    downloadLoadingInstance = ElLoading.service({ text: i18n.global.t('common.request.downloading'), background: 'rgba(0, 0, 0, 0.7)' });
     try {
       const res = await axios({
         method: 'get',
@@ -53,7 +53,7 @@ export default {
       downloadLoadingInstance.close();
     } catch (r) {
       console.error(r);
-      ElMessage.error(i18n.global.t('request.downloadFailed'));
+      ElMessage.error(i18n.global.t('common.request.downloadFailed'));
       downloadLoadingInstance.close();
     }
   },

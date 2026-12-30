@@ -3,19 +3,17 @@
     <el-row>
       <el-col :span="12">
         <el-form-item prop="tplCategory">
-          <template #label>生成模板</template>
+          <template #label>{{ $t('tool.auto.generateTemplate_4f9819') }}</template>
           <el-select v-model="infoForm.tplCategory" @change="tplSelectChange">
-            <el-option label="单表（增删改查）" value="crud" />
-            <el-option label="树表（增删改查）" value="tree" />
+            <el-option :label="$t('tool.gen.singleTableCrud')" value="crud" />
+            <el-option :label="$t('tool.gen.treeTableCrud')" value="tree" />
           </el-select>
         </el-form-item>
       </el-col>
 
       <el-col :span="12">
         <el-form-item prop="packageName">
-          <template #label>
-            生成包路径
-            <el-tooltip content="生成在哪个java包下，例如 com.ruoyi.system" placement="top">
+          <template #label> {{ $t('tool.auto.generatePackagePath_a5c933') }} <el-tooltip :content="$t('tool.auto.underWhichJavaPackage_f4bf57')" placement="top">
               <el-icon><question-filled /></el-icon>
             </el-tooltip>
           </template>
@@ -25,9 +23,7 @@
 
       <el-col :span="12">
         <el-form-item prop="moduleName">
-          <template #label>
-            生成模块名
-            <el-tooltip content="可理解为子系统名，例如 system" placement="top">
+          <template #label> {{ $t('tool.auto.generateModuleName_953d24') }} <el-tooltip :content="$t('tool.auto.canBeUnderstoodAs_7fb102')" placement="top">
               <el-icon><question-filled /></el-icon>
             </el-tooltip>
           </template>
@@ -37,9 +33,7 @@
 
       <el-col :span="12">
         <el-form-item prop="businessName">
-          <template #label>
-            生成业务名
-            <el-tooltip content="可理解为功能英文名，例如 user" placement="top">
+          <template #label> {{ $t('tool.auto.generateBusinessName_514175') }} <el-tooltip :content="$t('tool.auto.canBeUnderstoodAs_1692bb')" placement="top">
               <el-icon><question-filled /></el-icon>
             </el-tooltip>
           </template>
@@ -49,9 +43,7 @@
 
       <el-col :span="12">
         <el-form-item prop="functionName">
-          <template #label>
-            生成功能名
-            <el-tooltip content="用作类描述，例如 用户" placement="top">
+          <template #label> {{ $t('tool.auto.generateFunctionName_174354') }} <el-tooltip :content="$t('tool.auto.usedAsAClass_af1166')" placement="top">
               <el-icon><question-filled /></el-icon>
             </el-tooltip>
           </template>
@@ -62,8 +54,8 @@
       <el-col :span="12">
         <el-form-item>
           <template #label>
-            {{ $t('pages.parentMenu') }}
-            <el-tooltip content="分配到指定菜单下，例如 系统管理" placement="top">
+            {{ $t('common.label.parentMenu') }}
+            <el-tooltip :content="$t('tool.auto.assignToASpecific_b3988b')" placement="top">
               <el-icon><question-filled /></el-icon>
             </el-tooltip>
           </template>
@@ -73,7 +65,7 @@
             :props="{ value: 'menuId', label: menuTreeLabel, children: 'children' } as any"
             value-key="menuId"
             node-key="menuId"
-            :placeholder="$t('pages.selectParentMenu')"
+            :placeholder="$t('common.label.selectParentMenu')"
             check-strictly
             filterable
             clearable
@@ -85,17 +77,15 @@
     </el-row>
 
     <template v-if="info.tplCategory == 'tree'">
-      <h4 class="form-header">其他信息</h4>
+      <h4 class="form-header">{{ $t('tool.auto.additionalInformation_d5f4cb') }}</h4>
       <el-row v-show="info.tplCategory == 'tree'">
         <el-col :span="12">
           <el-form-item>
-            <template #label>
-              树编码字段
-              <el-tooltip content="树显示的编码字段名， 如：dept_id" placement="top">
+            <template #label> {{ $t('tool.auto.treeCodeField_93db66') }} <el-tooltip :content="$t('tool.auto.theNameOfThe_f4499d')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.treeCode" :placeholder="$t('common.select')">
+            <el-select v-model="infoForm.treeCode" :placeholder="$t('common.label.select')">
               <el-option
                 v-for="(column, index) in info.columns"
                 :key="index"
@@ -107,13 +97,11 @@
         </el-col>
         <el-col :span="12">
           <el-form-item>
-            <template #label>
-              树父编码字段
-              <el-tooltip content="树显示的父编码字段名， 如：parent_Id" placement="top">
+            <template #label> {{ $t('tool.auto.treeParentCodeField_118c7d') }} <el-tooltip :content="$t('tool.auto.theNameOfThe_861728')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.treeParentCode" :placeholder="$t('common.select')">
+            <el-select v-model="infoForm.treeParentCode" :placeholder="$t('common.label.select')">
               <el-option
                 v-for="(column, index) in infoForm.columns"
                 :key="index"
@@ -125,13 +113,11 @@
         </el-col>
         <el-col :span="12">
           <el-form-item>
-            <template #label>
-              树名称字段
-              <el-tooltip content="树节点的显示名称字段名， 如：dept_name" placement="top">
+            <template #label> {{ $t('tool.auto.treeNameField_3479b2') }} <el-tooltip :content="$t('tool.auto.displayNameFieldName_f592f9')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.treeName" :placeholder="$t('common.select')">
+            <el-select v-model="infoForm.treeName" :placeholder="$t('common.label.select')">
               <el-option
                 v-for="(column, index) in info.columns"
                 :key="index"
@@ -145,30 +131,26 @@
     </template>
 
     <template v-if="info.tplCategory == 'sub'">
-      <h4 class="form-header">关联信息</h4>
+      <h4 class="form-header">{{ $t('tool.auto.associatedInformation_4872a8') }}</h4>
       <el-row>
         <el-col :span="12">
           <el-form-item>
-            <template #label>
-              关联子表的表名
-              <el-tooltip content="关联子表的表名， 如：sys_user" placement="top">
+            <template #label> {{ $t('tool.auto.tableNameOfThe_899940') }} <el-tooltip :content="$t('tool.auto.tableNameOfThe_62b018')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.subTableName" :placeholder="$t('common.select')" @change="subSelectChange">
+            <el-select v-model="infoForm.subTableName" :placeholder="$t('common.label.select')" @change="subSelectChange">
               <el-option v-for="(t, index) in table" :key="index" :label="t.tableName + '：' + t.tableComment" :value="t.tableName"></el-option>
             </el-select>
           </el-form-item>
         </el-col>
         <el-col :span="12">
           <el-form-item>
-            <template #label>
-              子表关联的外键名
-              <el-tooltip content="子表关联的外键名， 如：user_id" placement="top">
+            <template #label> {{ $t('tool.auto.foreignKeyNameAssociated_243c76') }} <el-tooltip :content="$t('tool.auto.foreignKeyNameAssociated_432ac9')" placement="top">
                 <el-icon><question-filled /></el-icon>
               </el-tooltip>
             </template>
-            <el-select v-model="infoForm.subTableFkName" :placeholder="$t('common.select')">
+            <el-select v-model="infoForm.subTableFkName" :placeholder="$t('common.label.select')">
               <el-option
                 v-for="(column, index) in subColumns"
                 :key="index"
@@ -209,11 +191,11 @@ const table = computed(() => props.tables);
 
 // 表单校验
 const rules = ref({
-  tplCategory: [{ required: true, message: validationMessage('validation.selectGenerationTemplate'), trigger: 'blur' }],
-  packageName: [{ required: true, message: validationMessage('validation.enterGeneratedPackagePath'), trigger: 'blur' }],
-  moduleName: [{ required: true, message: validationMessage('validation.enterGeneratedModuleName'), trigger: 'blur' }],
-  businessName: [{ required: true, message: validationMessage('validation.enterGeneratedBusinessName'), trigger: 'blur' }],
-  functionName: [{ required: true, message: validationMessage('validation.enterGeneratedFunctionName'), trigger: 'blur' }]
+  tplCategory: [{ required: true, message: validationMessage('common.validation.selectGenerationTemplate'), trigger: 'blur' }],
+  packageName: [{ required: true, message: validationMessage('common.validation.enterGeneratedPackagePath'), trigger: 'blur' }],
+  moduleName: [{ required: true, message: validationMessage('common.validation.enterGeneratedModuleName'), trigger: 'blur' }],
+  businessName: [{ required: true, message: validationMessage('common.validation.enterGeneratedBusinessName'), trigger: 'blur' }],
+  functionName: [{ required: true, message: validationMessage('common.validation.enterGeneratedFunctionName'), trigger: 'blur' }]
 });
 const subSelectChange = () => {
   infoForm.value.subTableFkName = '';

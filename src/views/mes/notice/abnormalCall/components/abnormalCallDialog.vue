@@ -2,16 +2,16 @@
   <div>
     <el-dialog v-model="visible" :title="title" width="70%" append-to-body @opened="getList" @closed="closeDialogRefresh">
       <el-table v-loading="loading" :data="messageList" @selection-change="handleSelectionChange">
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" width="100" />
-        <el-table-column :label="$t('fields.workstation')" align="center" prop="workStationDesc" width="150" />
-        <el-table-column :label="$t('fields.messageTitle')" align="center" prop="title" width="100" />
-        <el-table-column :label="$t('fields.messageContent')" align="center" prop="content" />
-        <el-table-column label="发送人" align="center" prop="sendUser" width="100" />
-        <el-table-column label="消息发送时间" align="center" prop="sendTime" width="180" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" width="100" />
+        <el-table-column :label="$t('common.fields.workstation')" align="center" prop="workStationDesc" width="150" />
+        <el-table-column :label="$t('common.fields.messageTitle')" align="center" prop="title" width="100" />
+        <el-table-column :label="$t('common.fields.messageContent')" align="center" prop="content" />
+        <el-table-column :label="$t('mes.auto.sender_3bc6e6')" align="center" prop="sendUser" width="100" />
+        <el-table-column :label="$t('mes.auto.messageSendingTime_0872cd')" align="center" prop="sendTime" width="180" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
-            <el-tooltip :content="$t('fields.confirm')" placement="top">
-              <el-button v-hasPermi="['mes:message:edit']" link type="primary" icon="Edit" @click="confirmMessage(scope.row)">{{ $t('fields.confirm') }}</el-button>
+            <el-tooltip :content="$t('common.fields.confirm')" placement="top">
+              <el-button v-hasPermi="['mes:message:edit']" link type="primary" icon="Edit" @click="confirmMessage(scope.row)">{{ $t('common.fields.confirm') }}</el-button>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -41,7 +41,7 @@ const queryFormRef = ref<ElFormInstance>();
 const messageFormRef = ref<ElFormInstance>();
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '消息确认'
+  title: translateMessage('mes.auto.messageConfirmation_8f378b')
 });
 const props = defineProps<{
   podConfig: Record<string, any>;
@@ -103,9 +103,9 @@ const handleSelectionChange = (selection: MessageVO[]) => {
 };
 
 const confirmMessage = async (row) => {
-  await ElMessageBox.confirm(`确认【${row.content}】异常呼叫已被响应?`, translateMessage('common.prompt'), {
-    confirmButtonText: translateMessage('common.confirm'),
-    cancelButtonText: translateMessage('common.cancel'),
+  await ElMessageBox.confirm(`${translateMessage('mes.auto.confirm_684bc1')}${row.content}${translateMessage('mes.auto.theAbnormalCallHas_31c7b6')}`, translateMessage('common.message.prompt'), {
+    confirmButtonText: translateMessage('common.action.confirm'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     type: 'warning'
   })
     .then(async () => {
@@ -114,7 +114,7 @@ const confirmMessage = async (row) => {
         row.status = 2;
         await updateMessage(row);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       await getList(); // 重新查询列表
 
       // 如果列表为空则关闭弹框，否则保持打开

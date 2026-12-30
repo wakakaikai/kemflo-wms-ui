@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.attachmentHeaderLine')" prop="attachmentBo">
-              <el-input v-model="queryParams.attachmentBo" :placeholder="$t('common.enter', { field: $t('fields.attachmentHeaderLine') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.attachmentHeaderLine')" prop="attachmentBo">
+              <el-input v-model="queryParams.attachmentBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.attachmentHeaderLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.attachmentDetailLine')" prop="attachedGbo">
-              <el-input v-model="queryParams.attachedGbo" :placeholder="$t('common.enter', { field: $t('fields.attachmentDetailLine') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.attachmentDetailLine')" prop="attachedGbo">
+              <el-input v-model="queryParams.attachedGbo" :placeholder="$t('common.message.enter', { field: $t('common.fields.attachmentDetailLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.attachedObjectCount')" prop="countTotal">
-              <el-input v-model="queryParams.countTotal" :placeholder="$t('common.enter', { field: $t('fields.attachedObjectCount') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.attachedObjectCount')" prop="countTotal">
+              <el-input v-model="queryParams.countTotal" :placeholder="$t('common.message.enter', { field: $t('common.fields.attachedObjectCount') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:attached:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:attached:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:attached:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:attached:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:attached:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:attached:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:attached:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:attached:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -43,26 +43,26 @@
 
       <el-table v-loading="loading" :data="attachedList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.attachmentHeaderLine')" align="center" prop="attachmentBo" />
-        <el-table-column :label="$t('fields.attachmentDetailLine')" align="center" prop="attachedGbo" />
-        <el-table-column :label="$t('fields.attachedObjectCount')" align="center" prop="countTotal" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('fields.creatorId')" align="center" prop="createUserId" />
-        <el-table-column :label="$t('fields.recordCreator')" align="center" prop="creator" />
-        <el-table-column :label="$t('fields.lastEditorId')" align="center" prop="modifyUserId" />
-        <el-table-column :label="$t('fields.lastEditor')" align="center" prop="updater" />
-        <el-table-column :label="$t('fields.lastUpdateTime')" align="center" prop="modifyTime" width="180">
+        <el-table-column :label="$t('common.fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('common.fields.attachmentHeaderLine')" align="center" prop="attachmentBo" />
+        <el-table-column :label="$t('common.fields.attachmentDetailLine')" align="center" prop="attachedGbo" />
+        <el-table-column :label="$t('common.fields.attachedObjectCount')" align="center" prop="countTotal" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.fields.creatorId')" align="center" prop="createUserId" />
+        <el-table-column :label="$t('common.fields.recordCreator')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.fields.lastEditorId')" align="center" prop="modifyUserId" />
+        <el-table-column :label="$t('common.fields.lastEditor')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.fields.lastUpdateTime')" align="center" prop="modifyTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.modifyTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:attached:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:attached:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -74,23 +74,23 @@
     <!-- 添加或修改附加项明细对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="attachedFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.attachmentHeaderLine')" prop="attachmentBo">
-          <el-input v-model="form.attachmentBo" :placeholder="$t('common.enter', { field: $t('fields.attachmentHeaderLine') })" />
+        <el-form-item :label="$t('common.fields.attachmentHeaderLine')" prop="attachmentBo">
+          <el-input v-model="form.attachmentBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.attachmentHeaderLine') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.attachmentDetailLine')" prop="attachedGbo">
-          <el-input v-model="form.attachedGbo" :placeholder="$t('common.enter', { field: $t('fields.attachmentDetailLine') })" />
+        <el-form-item :label="$t('common.fields.attachmentDetailLine')" prop="attachedGbo">
+          <el-input v-model="form.attachedGbo" :placeholder="$t('common.message.enter', { field: $t('common.fields.attachmentDetailLine') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.attachedObjectCount')" prop="countTotal">
-          <el-input v-model="form.countTotal" :placeholder="$t('common.enter', { field: $t('fields.attachedObjectCount') })" />
+        <el-form-item :label="$t('common.fields.attachedObjectCount')" prop="countTotal">
+          <el-input v-model="form.countTotal" :placeholder="$t('common.message.enter', { field: $t('common.fields.attachedObjectCount') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -252,7 +252,7 @@ const submitForm = () => {
       } else {
         await addAttached(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -264,7 +264,7 @@ const handleDelete = async (row?: AttachedVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('attachmentLine', _ids)).finally(() => (loading.value = false));
   await delAttached(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

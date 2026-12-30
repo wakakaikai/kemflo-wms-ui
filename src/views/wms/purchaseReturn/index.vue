@@ -1,13 +1,13 @@
 <template>
   <div class="p-2">
     <el-tabs v-model="activeTab" :tab-position="'top'" @tab-click="handleTabClick">
-      <el-tab-pane name="purchase-return" :label="$t('pages.purchaseReturns')">
+      <el-tab-pane name="purchase-return" :label="$t('wms.purchaseReturn.purchaseReturns')">
         <PurchaseReturn />
       </el-tab-pane>
-      <el-tab-pane name="purchase-return-161" label="采购退货161">
+      <el-tab-pane name="purchase-return-161" :label="$t('wms.auto.purchaseReturn_2a2c47')">
         <PurchaseReturn161 />
       </el-tab-pane>
-      <el-tab-pane name="purchase-reverse" label="采购冲销">
+      <el-tab-pane name="purchase-reverse" :label="$t('wms.auto.purchaseReversal_b70b7f')">
         <PurchaseReverse />
       </el-tab-pane>
     </el-tabs>

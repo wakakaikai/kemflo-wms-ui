@@ -13,6 +13,7 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed } from 'vue';
 import type { ShortageFulfillmentSimulationResult } from '@/api/scada/shortageTask';
 import iconGreen from '@/assets/images/scada/shortageTask/hub/green.png';
@@ -28,21 +29,21 @@ const items = computed(() => {
   return [
     {
       key: 'full',
-      label: '库存完全满足',
+      label: translateMessage('scada.auto.inventoryFullyMeetsRequirements_fafa5b'),
       value: s?.fullLineCount ?? 0,
       theme: 'theme-green',
       iconImg: iconGreen
     },
     {
       key: 'partial',
-      label: '部分满足',
+      label: translateMessage('scada.auto.partiallyMet_1b9279'),
       value: s?.partialLineCount ?? 0,
       theme: 'theme-orange',
       iconImg: iconOrange
     },
     {
       key: 'none',
-      label: '无法满足',
+      label: translateMessage('scada.auto.cannotBeMet_6cc47d'),
       value: s?.noneLineCount ?? 0,
       theme: 'theme-red',
       iconImg: iconNone

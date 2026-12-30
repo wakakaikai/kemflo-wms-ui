@@ -4,38 +4,38 @@
       <div v-show="showSearch" class="mb8-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
-              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerCode')" prop="customerCode">
+              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.customerName')" prop="customerName">
-              <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerName')" prop="customerName">
+              <el-input v-model="queryParams.customerName" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.customerOrderNo')" prop="customerNo">
-              <el-input v-model="queryParams.customerNo" :placeholder="$t('common.enter', { field: $t('pages.customerOrderNo') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.label.customerOrderNo')" prop="customerNo">
+              <el-input v-model="queryParams.customerNo" :placeholder="$t('common.message.enter', { field: $t('common.label.customerOrderNo') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.customerReference')" prop="customerRef">
-              <el-input v-model="queryParams.customerRef" :placeholder="$t('common.enter', { field: $t('pages.customerReference') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.customerReference')" prop="customerRef">
+              <el-input v-model="queryParams.customerRef" :placeholder="$t('common.message.enter', { field: $t('wms.common.customerReference') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.shippingDate')" prop="deliveryTime" style="width: 308px">
-              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.shippingDate') })" :shortcuts="shortcuts" />
+            <el-form-item :label="$t('common.fields.shippingDate')" prop="deliveryTime" style="width: 308px">
+              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.shippingDate') })" :shortcuts="shortcuts" />
             </el-form-item>
-            <el-form-item :label="$t('fields.material')" prop="item">
-              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
-              <el-input v-model="queryParams.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.previousItemNumber')" prop="oldItem">
+              <el-input v-model="queryParams.oldItem" :placeholder="$t('common.message.enter', { field: $t('common.fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialDescription')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="statusList" style="width: 308px">
-              <el-select v-model="queryParams.statusList" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="5">
+            <el-form-item :label="$t('common.label.status')" prop="statusList" style="width: 308px">
+              <el-select v-model="queryParams.statusList" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="5">
                 <el-option v-for="dict in wms_shipping_notice_status" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -46,23 +46,23 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingNotice:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['wms:shippingNotice:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingNotice:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
+            <el-button v-hasPermi="['wms:shippingNotice:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingNotice:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['wms:shippingNotice:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingNotice:import']" type="info" plain icon="Upload" @click="handleImport">{{ $t('common.import') }}</el-button>
+            <el-button v-hasPermi="['wms:shippingNotice:import']" type="info" plain icon="Upload" @click="handleImport">{{ $t('common.action.import') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingNotice:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['wms:shippingNotice:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <router-link to="/wms/shipping-notice/print">
-              <el-button v-hasPermi="['wms:shippingNotice:print']" color="#626aef" plain icon="Printer">{{ $t('fields.print') }}</el-button>
+              <el-button v-hasPermi="['wms:shippingNotice:print']" color="#626aef" plain icon="Printer">{{ $t('common.fields.print') }}</el-button>
             </router-link>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @query-table="getList"></right-toolbar>
@@ -71,40 +71,40 @@
 
       <el-table :key="tableKey" v-loading="loading" :data="shippingNoticeList" row-key="id" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.customerCode')" align="left" prop="customerCode" width="120" />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.customerName')" align="left" prop="customerName" width="240" />
-        <el-table-column v-if="columns[2].visible" :label="$t('pages.customerOrderNo')" align="left" prop="customerNo" width="120" />
-        <el-table-column v-if="columns[3].visible" :label="$t('pages.customerReference')" align="left" prop="customerRef" width="120" />
-        <el-table-column v-if="columns[4].visible" :label="$t('fields.material')" align="left" prop="item" width="150" />
-        <el-table-column v-if="columns[5].visible" :label="$t('fields.previousItemNumber')" align="left" prop="oldItem" width="150" />
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.materialDescription')" align="left" prop="itemDesc" width="250" />
-        <el-table-column v-if="columns[7].visible" :label="$t('fields.shippingDate')" align="left" prop="deliveryTime" width="180">
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.customerCode')" align="left" prop="customerCode" width="120" />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.customerName')" align="left" prop="customerName" width="240" />
+        <el-table-column v-if="columns[2].visible" :label="$t('common.label.customerOrderNo')" align="left" prop="customerNo" width="120" />
+        <el-table-column v-if="columns[3].visible" :label="$t('wms.common.customerReference')" align="left" prop="customerRef" width="120" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.fields.material')" align="left" prop="item" width="150" />
+        <el-table-column v-if="columns[5].visible" :label="$t('common.fields.previousItemNumber')" align="left" prop="oldItem" width="150" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.materialDescription')" align="left" prop="itemDesc" width="250" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.fields.shippingDate')" align="left" prop="deliveryTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.deliveryTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[8].visible" :label="$t('pages.destination')" align="left" prop="deliveryDestination" />
-        <el-table-column v-if="columns[9].visible" :label="$t('pageLabels.shipmentQuantity')" align="left" prop="qty" />
-        <el-table-column v-if="columns[10].visible" label="扫码数量" align="left" prop="scanQty">
+        <el-table-column v-if="columns[8].visible" :label="$t('common.label.destination')" align="left" prop="deliveryDestination" />
+        <el-table-column v-if="columns[9].visible" :label="$t('common.label.shipmentQuantity')" align="left" prop="qty" />
+        <el-table-column v-if="columns[10].visible" :label="$t('wms.auto.numberOfScans_57b7bc')" align="left" prop="scanQty">
           <template #default="scope">
             <router-link :to="'/wms/shipping-notice-detail/index/2/' + scope.row.id" class="link-type">
               <span>{{ scope.row.scanQty }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[11].visible" label="数量备注" align="left" prop="qtyRemark" />
-        <el-table-column v-if="columns[12].visible" :label="$t('common.status')" align="left" prop="status">
+        <el-table-column v-if="columns[11].visible" :label="$t('wms.auto.quantityRemarks_720100')" align="left" prop="qtyRemark" />
+        <el-table-column v-if="columns[12].visible" :label="$t('common.label.status')" align="left" prop="status">
           <template #default="scope">
             <dict-tag :options="wms_shipping_notice_status" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[13].visible" :label="$t('common.remark')" align="left" prop="remark" width="200" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column v-if="columns[13].visible" :label="$t('common.label.remark')" align="left" prop="remark" width="200" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button v-hasPermi="['wms:shippingNotice:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['wms:shippingNotice:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -115,49 +115,49 @@
     <!-- 添加或修改出货通知对话框 -->
     <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="35%" append-to-body>
       <el-form ref="shippingNoticeFormRef" :model="form" :rules="rules" label-width="100px">
-        <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
-          <el-input v-model="form.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" />
+        <el-form-item :label="$t('common.fields.customerCode')" prop="customerCode">
+          <el-input v-model="form.customerCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.customerName')" prop="customerName">
-          <el-input v-model="form.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" />
+        <el-form-item :label="$t('common.fields.customerName')" prop="customerName">
+          <el-input v-model="form.customerName" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerName') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.customerOrderNo')" prop="customerNo">
-          <el-input v-model="form.customerNo" :placeholder="$t('common.enter', { field: $t('pages.customerOrderNo') })" />
+        <el-form-item :label="$t('common.label.customerOrderNo')" prop="customerNo">
+          <el-input v-model="form.customerNo" :placeholder="$t('common.message.enter', { field: $t('common.label.customerOrderNo') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.customerReference')" prop="customerRef">
-          <el-input v-model="form.customerRef" :placeholder="$t('common.enter', { field: $t('pages.customerReference') })" />
+        <el-form-item :label="$t('wms.common.customerReference')" prop="customerRef">
+          <el-input v-model="form.customerRef" :placeholder="$t('common.message.enter', { field: $t('wms.common.customerReference') })" />
         </el-form-item>
-        <el-form-item label="发货目的地" prop="deliveryDestination">
-          <el-input v-model="form.deliveryDestination" placeholder="请输入发货目的地" />
+        <el-form-item :label="$t('wms.auto.shipmentDestination_6bdccb')" prop="deliveryDestination">
+          <el-input v-model="form.deliveryDestination" :placeholder="$t('wms.auto.pleaseEnterTheShipping_82ce24')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.shippingDate')" prop="deliveryTime">
+        <el-form-item :label="$t('common.fields.shippingDate')" prop="deliveryTime">
           <el-date-picker
             v-model="form.deliveryTime"
             clearable
             type="date"
             value-format="YYYY-MM-DD HH:mm:ss"
-            :placeholder="$t('common.choose', { field: $t('fields.shippingDate') })"
+            :placeholder="$t('common.message.choose', { field: $t('common.fields.shippingDate') })"
             :shortcuts="shortcuts"
             style="width: 100% !important"
           ></el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.material')" prop="item">
-          <el-input v-model="form.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" />
+        <el-form-item :label="$t('common.fields.material')" prop="item">
+          <el-input v-model="form.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
-          <el-input v-model="form.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" />
+        <el-form-item :label="$t('common.fields.previousItemNumber')" prop="oldItem">
+          <el-input v-model="form.oldItem" :placeholder="$t('common.message.enter', { field: $t('common.fields.previousItemNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
-          <el-input v-model="form.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" />
+        <el-form-item :label="$t('common.fields.materialDescription')" prop="itemDesc">
+          <el-input v-model="form.itemDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDescription') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.shipmentQuantity')" prop="qty">
-          <el-input-number v-model="form.qty" :min="0" controls-position="right" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
+        <el-form-item :label="$t('common.label.shipmentQuantity')" prop="qty">
+          <el-input-number v-model="form.qty" :min="0" controls-position="right" :placeholder="$t('common.message.enter', { field: $t('common.fields.quantity') })" />
         </el-form-item>
-        <el-form-item label="数量备注" prop="qtyRemark">
-          <el-input v-model="form.qtyRemark" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" maxlength="255" show-word-limit placeholder="请输入数量备注" />
+        <el-form-item :label="$t('wms.auto.quantityRemarks_720100')" prop="qtyRemark">
+          <el-input v-model="form.qtyRemark" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" maxlength="255" show-word-limit :placeholder="$t('wms.auto.pleaseEnterQuantityRemarks_5286bf')" />
         </el-form-item>
-        <el-form-item :label="$t('common.status')" prop="status">
-          <el-select v-model="form.status" :placeholder="$t('common.choose', { field: $t('fields.status') })">
+        <el-form-item :label="$t('common.label.status')" prop="status">
+          <el-select v-model="form.status" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })">
             <el-option
               v-for="dict in wms_shipping_notice_status"
               :key="dict.value"
@@ -167,14 +167,14 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" maxlength="1000" show-word-limit :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :autosize="{ minRows: 2, maxRows: 4 }" maxlength="1000" show-word-limit :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm()">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm()">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -196,18 +196,18 @@
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">{{ $t('pages.dropAFileHereOr') }}<em>{{ $t('pages.clickToUpload') }}</em></div>
+        <div class="el-upload__text">{{ $t('common.label.dropAFileHereOr') }}<em>{{ $t('common.label.clickToUpload') }}</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
-            <span>{{ $t('pageLabels.onlyXlsAndXlsxFilesAreSupported') }}</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-link>
+            <span>{{ $t('common.label.onlyXlsAndXlsxFilesAreSupported') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('common.label.downloadTemplate') }}</el-link>
           </div>
         </template>
       </el-upload>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="upload.open = false">{{ $t('common.cancel') }}</el-button>
-          <el-button type="primary" @click="submitFileForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="upload.open = false">{{ $t('common.action.cancel') }}</el-button>
+          <el-button type="primary" @click="submitFileForm">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -236,7 +236,7 @@ const multiple = ref(true);
 const total = ref(0);
 const shortcuts = [
   {
-    text: '前天',
+    text: translateMessage('wms.auto.theDayBeforeYesterday_f25223'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() - 3600 * 1000 * 48);
@@ -244,7 +244,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('wms.auto.yesterday_59c4fc'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() - 3600 * 1000 * 24);
@@ -252,11 +252,11 @@ const shortcuts = [
     }
   },
   {
-    text: '今天',
+    text: translateMessage('wms.auto.today_17e83c'),
     value: new Date()
   },
   {
-    text: '明天',
+    text: translateMessage('wms.auto.tomorrow_b76ce2'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() + 3600 * 1000 * 24);
@@ -264,7 +264,7 @@ const shortcuts = [
     }
   },
   {
-    text: '后天',
+    text: translateMessage('wms.auto.theDayAfterTomorrow_639e8f'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() + 3600 * 1000 * 48);
@@ -282,20 +282,20 @@ const dialog = reactive<DialogOption>({
 const tableKey = ref(1);
 // 创建响应式数组对象
 const columns = ref<FieldOption[]>([
-  { key: 1, label: '客户代码', visible: true },
-  { key: 2, label: '客户名称', visible: true },
-  { key: 3, label: '客户单号', visible: true },
-  { key: 4, label: '客户参考', visible: true },
-  { key: 5, label: '物料', visible: true },
-  { key: 6, label: '旧料号', visible: true },
-  { key: 7, label: '物料描述', visible: true },
-  { key: 8, label: '发货日期', visible: true },
-  { key: 9, label: '目的地', visible: true },
-  { key: 10, label: '出货数量', visible: true },
-  { key: 11, label: '扫码数量', visible: true },
-  { key: 12, label: '数量备注', visible: true },
-  { key: 13, label: '状态', visible: true },
-  { key: 14, label: '备注', visible: true }
+  { key: 1, label: translateMessage('common.fields.customerCode'), visible: true },
+  { key: 2, label: translateMessage('common.fields.customerName'), visible: true },
+  { key: 3, label: translateMessage('common.label.customerOrderNo'), visible: true },
+  { key: 4, label: translateMessage('wms.common.customerReference'), visible: true },
+  { key: 5, label: translateMessage('common.entity.material'), visible: true },
+  { key: 6, label: translateMessage('common.fields.previousItemNumber'), visible: true },
+  { key: 7, label: translateMessage('common.fields.materialDescription'), visible: true },
+  { key: 8, label: translateMessage('common.fields.shippingDate'), visible: true },
+  { key: 9, label: translateMessage('common.label.destination'), visible: true },
+  { key: 10, label: translateMessage('common.label.shipmentQuantity'), visible: true },
+  { key: 11, label: translateMessage('wms.auto.numberOfScans_57b7bc'), visible: true },
+  { key: 12, label: translateMessage('wms.auto.quantityRemarks_720100'), visible: true },
+  { key: 13, label: translateMessage('common.fields.status'), visible: true },
+  { key: 14, label: translateMessage('common.fields.remark'), visible: true }
 ]);
 watch(
   columns,
@@ -447,7 +447,7 @@ const submitForm = () => {
       } else {
         await addShippingNotice(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -459,7 +459,7 @@ const handleDelete = async (row?: ShippingNoticeVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('shippingPlan', _ids)).finally(() => (loading.value = false));
   await delShippingNotice(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 /** 导入按钮操作 */
@@ -480,7 +480,7 @@ const handleFileSuccess = (response: any, file: UploadFile) => {
   upload.open = false;
   upload.isUploading = false;
   uploadRef.value?.handleRemove(file);
-  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + '</div>', '导入结果', {
+  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + '</div>', translateMessage('common.label.importResult'), {
     dangerouslyUseHTMLString: true
   });
   getList();

@@ -1,6 +1,6 @@
 <template>
-  <el-dialog v-model="visible" title="快速布局" width="560px" append-to-body>
-    <p class="hint">选择列布局后，将应用到当前选中的布局容器，或当前字段所在的同一行字段。</p>
+  <el-dialog v-model="visible" :title="$t('lowcode.common.quickLayout')" width="560px" append-to-body>
+    <p class="hint">{{ $t('lowcode.auto.afterSelectingAColumn_169020') }}</p>
     <div class="preset-grid">
       <button v-for="item in presets" :key="item.key" type="button" class="preset-card" @click="choose(item.spans)">
         <div class="preset-preview" :style="{ gridTemplateColumns: item.template }">
@@ -13,16 +13,17 @@
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 const visible = defineModel<boolean>({ default: false });
 const emit = defineEmits<{ apply: [spans: number[]] }>();
 
 const presets = [
-  { key: '1', label: '单列', spans: [24], template: '1fr' },
-  { key: '2', label: '两列', spans: [12, 12], template: '1fr 1fr' },
-  { key: '3', label: '三列', spans: [8, 8, 8], template: '1fr 1fr 1fr' },
-  { key: '4', label: '四列', spans: [6, 6, 6, 6], template: '1fr 1fr 1fr 1fr' },
-  { key: '1-2', label: '左窄右宽', spans: [8, 16], template: '1fr 2fr' },
-  { key: '2-1', label: '左宽右窄', spans: [16, 8], template: '2fr 1fr' }
+  { key: '1', label: translateMessage('lowcode.auto.singleColumn_f870e1'), spans: [24], template: '1fr' },
+  { key: '2', label: translateMessage('lowcode.auto.twoColumns_6e051d'), spans: [12, 12], template: '1fr 1fr' },
+  { key: '3', label: translateMessage('lowcode.auto.threeColumns_75cb02'), spans: [8, 8, 8], template: '1fr 1fr 1fr' },
+  { key: '4', label: translateMessage('lowcode.auto.fourColumns_eae6b7'), spans: [6, 6, 6, 6], template: '1fr 1fr 1fr 1fr' },
+  { key: '1-2', label: translateMessage('lowcode.auto.narrowOnTheLeft_c088a8'), spans: [8, 16], template: '1fr 2fr' },
+  { key: '2-1', label: translateMessage('lowcode.auto.wideOnTheLeft_89e437'), spans: [16, 8], template: '2fr 1fr' }
 ];
 
 function choose(spans: number[]) {

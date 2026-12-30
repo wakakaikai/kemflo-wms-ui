@@ -1,23 +1,24 @@
 <template>
   <el-dialog v-model="visible" :title="title" width="900px" append-to-body>
+    <MesFeedbackAlert v-model="notice" />
     <el-card shadow="never">
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-          <el-form-item :label="$t('fields.taskName')" prop="name">
-            <el-input v-model="queryParams.name" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.taskName')" prop="name">
+            <el-input v-model="queryParams.name" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskName') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('pageLabels.line')" prop="line">
-            <el-input v-model="queryParams.line" :placeholder="$t('common.enter', { field: $t('pageLabels.line') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('mes.common.line')" prop="line">
+            <el-input v-model="queryParams.line" :placeholder="$t('common.message.enter', { field: $t('mes.common.line') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('pages.shift')" prop="shift">
-            <el-input v-model="queryParams.shift" :placeholder="$t('common.enter', { field: $t('pages.shift') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('mes.common.shift')" prop="shift">
+            <el-input v-model="queryParams.shift" :placeholder="$t('common.message.enter', { field: $t('mes.common.shift') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('pageLabels.plannedDate')" prop="planDate">
-            <el-date-picker v-model="queryParams.planDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" clearable />
+          <el-form-item :label="$t('mes.common.plannedDate')" prop="planDate">
+            <el-date-picker v-model="queryParams.planDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.label.selectDate')" clearable />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -30,18 +31,18 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.taskName')" align="center" prop="name" min-width="220" show-overflow-tooltip />
-        <el-table-column :label="$t('pageLabels.plannedDate')" align="center" prop="planDate" width="120" />
-        <el-table-column :label="$t('pageLabels.line')" align="center" prop="line" width="100" />
-        <el-table-column :label="$t('pages.shift')" align="center" prop="shift" width="100" />
+        <el-table-column :label="$t('common.fields.taskName')" align="center" prop="name" min-width="220" show-overflow-tooltip />
+        <el-table-column :label="$t('mes.common.plannedDate')" align="center" prop="planDate" width="120" />
+        <el-table-column :label="$t('mes.common.line')" align="center" prop="line" width="100" />
+        <el-table-column :label="$t('mes.common.shift')" align="center" prop="shift" width="100" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -52,8 +53,10 @@ import { translateMessage } from '@/utils/i18n';
 import { listSprayWorkOrderPlan } from '@/api/mes/sprayWorkOrderPlan';
 import { SprayWorkOrderPlanVO, SprayWorkOrderPlanQuery, SprayWorkOrderPlanForm } from '@/api/mes/sprayWorkOrderPlan/types';
 import useDialog from '@/hooks/useDialog';
+import MesFeedbackAlert from '@/views/mes/components/MesFeedbackAlert.vue';
+import { useMesAlert } from '@/views/mes/components/useMesAlert';
 
-const { proxy } = getCurrentInstance() as ComponentInternalInstance;
+const { notice, feedback } = useMesAlert();
 
 const planList = ref<SprayWorkOrderPlanVO[]>([]);
 const buttonLoading = ref(false);
@@ -84,7 +87,7 @@ const queryParams = ref<SprayWorkOrderPlanQuery>(initQueryParams());
 
 const emit = defineEmits(['planSelectCallBack']);
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择工单计划'
+  title: translateMessage('mes.shopOrderReport.selectProductionPlan')
 });
 
 /** 单选框选中数据 */
@@ -92,6 +95,7 @@ const selectedRow = ref<SprayWorkOrderPlanForm>({ ...initFormData });
 
 /** 打开弹框：重置查询条件与选中行 */
 const handleOpen = () => {
+  notice.value = undefined;
   queryParams.value = initQueryParams();
   selectedRow.value = { ...initFormData };
   openDialog();
@@ -99,11 +103,14 @@ const handleOpen = () => {
 
 /** 查询涂装工单计划任务列表 */
 const getList = async () => {
+  notice.value = undefined;
   loading.value = true;
   try {
-    const res = await listSprayWorkOrderPlan(queryParams.value);
+    const res = await listSprayWorkOrderPlan(queryParams.value, false);
     planList.value = res.rows;
     total.value = res.total;
+  } catch (error) {
+    feedback.error(error);
   } finally {
     loading.value = false;
   }
@@ -135,6 +142,7 @@ const resetQuery = () => {
 
 /** 单选选中数据 */
 const handleSelectionChange = (selection: any) => {
+  if (selection?.id) notice.value = undefined;
   selectedRow.value = selection || { ...initFormData };
 };
 
@@ -147,7 +155,7 @@ const handleDblclick = (row: SprayWorkOrderPlanVO) => {
 /** 提交按钮 */
 const submitForm = () => {
   if (!selectedRow.value?.id) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectWorkOrderPlan'));
+    feedback.warning(translateMessage('mes.common.selectWorkOrderPlan'));
     return;
   }
   emit('planSelectCallBack', selectedRow.value);

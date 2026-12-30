@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px] search-container">
         <el-card shadow="hover" class="search-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <HistoryInput v-model.trim="queryParams.shopOrder" :config="shopOrderConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <HistoryInput v-model.trim="queryParams.shopOrder" :config="shopOrderConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.bomItem')" prop="bomItem">
-              <HistoryInput v-model.trim="queryParams.bomItem" :config="bomItemConfig" :placeholder="$t('common.enter', { field: $t('fields.bomItem') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.bomItem')" prop="bomItem">
+              <HistoryInput v-model.trim="queryParams.bomItem" :config="bomItemConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.bomItem') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.componentItemNumber')" prop="componentItem">
-              <HistoryInput v-model.trim="queryParams.componentItem" :config="componentItemConfig" :placeholder="$t('common.enter', { field: $t('fields.componentItemNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.componentItemNumber')" prop="componentItem">
+              <HistoryInput v-model.trim="queryParams.componentItem" :config="componentItemConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.componentItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderBomComponent:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderBomComponent:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderBomComponent:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderBomComponent:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderBomComponent:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderBomComponent:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderBomComponent:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderBomComponent:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
@@ -43,29 +43,29 @@
 
       <el-table v-loading="loading" :data="shopOrderBomComponentList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.bomItem')" align="center" prop="bomItem" />
-        <el-table-column v-if="columns[2].visible" :label="$t('fields.componentItemNumber')" align="center" prop="componentItem" />
-        <el-table-column v-if="columns[3].visible" :label="$t('fields.sequenceNumberAlt')" align="center" prop="sequence" />
-        <el-table-column v-if="columns[4].visible" :label="$t('fields.componentType')" align="center" prop="type">
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.bomItem')" align="center" prop="bomItem" />
+        <el-table-column v-if="columns[2].visible" :label="$t('common.fields.componentItemNumber')" align="center" prop="componentItem" />
+        <el-table-column v-if="columns[3].visible" :label="$t('common.fields.sequenceNumberAlt')" align="center" prop="sequence" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.fields.componentType')" align="center" prop="type">
           <template #default="scope">
             <dict-tag :options="mes_bom_component_type" :value="scope.row.type" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[5].visible" :label="$t('fields.componentQuantity')" align="center" prop="quantity" />
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.componentOperation')" align="center" prop="operation" />
-        <el-table-column v-if="columns[7].visible" :label="$t('fields.barcodeRule')" align="center" prop="snRegex" />
-        <el-table-column v-if="columns[8].visible" :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column v-if="columns[9].visible" :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column v-if="columns[10].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
-        <el-table-column v-if="columns[11].visible" :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column v-if="columns[12].visible" :label="$t('common.updatedAt')" align="center" prop="modifyTime" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column v-if="columns[5].visible" :label="$t('common.fields.componentQuantity')" align="center" prop="quantity" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.componentOperation')" align="center" prop="operation" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.fields.barcodeRule')" align="center" prop="snRegex" />
+        <el-table-column v-if="columns[8].visible" :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column v-if="columns[9].visible" :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column v-if="columns[10].visible" :label="$t('common.label.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[11].visible" :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column v-if="columns[12].visible" :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:shopOrderBomComponent:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:shopOrderBomComponent:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -77,40 +77,40 @@
     <!-- 添加或修改工单BOM组件对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderBomComponentFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.bomItem')" prop="bomItem">
-          <el-input v-model="form.bomItem" :placeholder="$t('common.enter', { field: $t('fields.bomItem') })" />
+        <el-form-item :label="$t('common.fields.bomItem')" prop="bomItem">
+          <el-input v-model="form.bomItem" :placeholder="$t('common.message.enter', { field: $t('common.fields.bomItem') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.componentItemNumber')" prop="componentItem">
-          <el-input v-model="form.componentItem" :placeholder="$t('common.enter', { field: $t('fields.componentItemNumber') })" />
+        <el-form-item :label="$t('common.fields.componentItemNumber')" prop="componentItem">
+          <el-input v-model="form.componentItem" :placeholder="$t('common.message.enter', { field: $t('common.fields.componentItemNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.sequenceNumberAlt')" prop="sequence">
-          <el-input v-model="form.sequence" :placeholder="$t('common.enter', { field: $t('fields.sequenceNumberAlt') })" />
+        <el-form-item :label="$t('common.fields.sequenceNumberAlt')" prop="sequence">
+          <el-input v-model="form.sequence" :placeholder="$t('common.message.enter', { field: $t('common.fields.sequenceNumberAlt') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.componentType')" prop="type">
-          <el-select v-model="form.type" :placeholder="$t('common.choose', { field: $t('fields.componentType') })">
+        <el-form-item :label="$t('common.fields.componentType')" prop="type">
+          <el-select v-model="form.type" :placeholder="$t('common.message.choose', { field: $t('common.fields.componentType') })">
             <el-option v-for="dict in mes_bom_component_type" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.componentQuantity')" prop="quantity">
-          <el-input-number v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.componentQuantity') })" size="small" :min="1" :max="100" :step="1" :precision="3" />
+        <el-form-item :label="$t('common.fields.componentQuantity')" prop="quantity">
+          <el-input-number v-model="form.quantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.componentQuantity') })" size="small" :min="1" :max="100" :step="1" :precision="3" />
         </el-form-item>
-        <el-form-item :label="$t('fields.componentOperation')" prop="operation">
-          <el-input v-model="form.operation" :placeholder="$t('common.enter', { field: $t('fields.componentOperation') })" />
+        <el-form-item :label="$t('common.fields.componentOperation')" prop="operation">
+          <el-input v-model="form.operation" :placeholder="$t('common.message.enter', { field: $t('common.fields.componentOperation') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.barcodeRule')" prop="snRegex">
-          <el-input v-model="form.snRegex" :placeholder="$t('common.enter', { field: $t('fields.barcodeRule') })" />
+        <el-form-item :label="$t('common.fields.barcodeRule')" prop="snRegex">
+          <el-input v-model="form.snRegex" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcodeRule') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -200,19 +200,19 @@ const data = reactive<PageData<ShopOrderBomComponentForm, ShopOrderBomComponentQ
 const { queryParams, form, rules } = toRefs(data);
 
 const columns = ref<FieldOption[]>([
-  { key: 1, label: '工单号', visible: true },
-  { key: 2, label: 'BOM料号', visible: true },
-  { key: 3, label: '组件料号', visible: true },
-  { key: 4, label: '顺序号', visible: true },
-  { key: 5, label: '组件类型', visible: true },
-  { key: 6, label: '组件数量', visible: true },
-  { key: 7, label: '组件工序', visible: true },
-  { key: 8, label: '条码规则', visible: false },
-  { key: 9, label: '备注', visible: false },
-  { key: 10, label: '创建者', visible: false },
-  { key: 11, label: '创建时间', visible: false },
-  { key: 12, label: '更新者', visible: false },
-  { key: 13, label: '更新时间', visible: false }
+  { key: 1, label: translateMessage('common.fields.workOrderNumber'), visible: true },
+  { key: 2, label: translateMessage('common.fields.bomItem'), visible: true },
+  { key: 3, label: translateMessage('common.fields.componentItemNumber'), visible: true },
+  { key: 4, label: translateMessage('common.fields.sequenceNumberAlt'), visible: true },
+  { key: 5, label: translateMessage('common.fields.componentType'), visible: true },
+  { key: 6, label: translateMessage('common.fields.componentQuantity'), visible: true },
+  { key: 7, label: translateMessage('common.fields.componentOperation'), visible: true },
+  { key: 8, label: translateMessage('common.fields.barcodeRule'), visible: false },
+  { key: 9, label: translateMessage('common.fields.remark'), visible: false },
+  { key: 10, label: translateMessage('common.fields.createdBy'), visible: false },
+  { key: 11, label: translateMessage('common.label.createdAt'), visible: false },
+  { key: 12, label: translateMessage('common.fields.updatedBy'), visible: false },
+  { key: 13, label: translateMessage('common.label.updatedAt'), visible: false }
 ]);
 
 const shopOrderConfig: HistoryConfig = {
@@ -324,7 +324,7 @@ const submitForm = () => {
       } else {
         await addShopOrderBomComponent(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -336,7 +336,7 @@ const handleDelete = async (row?: ShopOrderBomComponentVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('workOrderBomComponent', _ids)).finally(() => (loading.value = false));
   await delShopOrderBomComponent(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

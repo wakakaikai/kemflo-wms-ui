@@ -4,24 +4,24 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.purchaseOrderNumberAlt')" prop="poNumber">
-              <el-input v-model="queryParams.poNumber" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumberAlt') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.purchaseOrderNumberAlt')" prop="poNumber">
+              <el-input v-model="queryParams.poNumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.purchaseOrderNumberAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.purchasingGroup')" prop="purchasingGroup">
-              <el-input v-model="queryParams.purchasingGroup" :placeholder="$t('common.enter', { field: $t('pageLabels.purchasingGroup') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.purchasingGroup')" prop="purchasingGroup">
+              <el-input v-model="queryParams.purchasingGroup" :placeholder="$t('common.message.enter', { field: $t('wms.common.purchasingGroup') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.purchasingOrganization')" prop="purchasingOrg">
-              <el-input v-model="queryParams.purchasingOrg" :placeholder="$t('common.enter', { field: $t('pageLabels.purchasingOrganization') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.purchasingOrganization')" prop="purchasingOrg">
+              <el-input v-model="queryParams.purchasingOrg" :placeholder="$t('common.message.enter', { field: $t('wms.common.purchasingOrganization') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
-              <el-input v-model="queryParams.supplierCode" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.supplierCode')" prop="supplierCode">
+              <el-input v-model="queryParams.supplierCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="同步SAP" prop="enableSapSync">
+            <el-form-item :label="$t('wms.auto.syncWithSap_6c5f75')" prop="enableSapSync">
               <el-switch v-model="queryParams.enableSapSync" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -32,16 +32,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:purchaseOrder:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:purchaseOrder:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:purchaseOrder:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:purchaseOrder:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:purchaseOrder:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:purchaseOrder:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:purchaseOrder:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:purchaseOrder:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -49,24 +49,24 @@
 
       <el-table v-loading="loading" :data="purchaseOrderList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.purchaseOrderNumberAlt')" align="center" prop="poNumber">
+        <el-table-column :label="$t('common.fields.purchaseOrderNumberAlt')" align="center" prop="poNumber">
           <template #default="scope">
             <router-link :to="{ path: '/basic/warehouse/purchaseOrderDetail', query: { poNumber: scope.row.poNumber } }" class="link-type">
               <span>{{ scope.row.poNumber }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.documentType')" align="center" prop="docType" />
-        <el-table-column :label="$t('pageLabels.purchasingGroup')" align="center" prop="purchasingGroup" />
-        <el-table-column :label="$t('pageLabels.purchasingOrganization')" align="center" prop="purchasingOrg" />
-        <el-table-column :label="$t('fields.supplierCode')" align="center" prop="supplierCode" />
-        <el-table-column :label="$t('fields.supplierName')" align="center" prop="supplierName" show-overflow-tooltip min-width="120" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.documentType')" align="center" prop="docType" />
+        <el-table-column :label="$t('wms.common.purchasingGroup')" align="center" prop="purchasingGroup" />
+        <el-table-column :label="$t('wms.common.purchasingOrganization')" align="center" prop="purchasingOrg" />
+        <el-table-column :label="$t('common.fields.supplierCode')" align="center" prop="supplierCode" />
+        <el-table-column :label="$t('common.fields.supplierName')" align="center" prop="supplierName" show-overflow-tooltip min-width="120" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:purchaseOrder:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:purchaseOrder:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -78,29 +78,29 @@
     <!-- 添加或修改采购订单对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="purchaseOrderFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.purchaseOrderNumberAlt')" prop="poNumber">
-          <el-input v-model="form.poNumber" :placeholder="$t('common.enter', { field: $t('fields.purchaseOrderNumberAlt') })" />
+        <el-form-item :label="$t('common.fields.purchaseOrderNumberAlt')" prop="poNumber">
+          <el-input v-model="form.poNumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.purchaseOrderNumberAlt') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.purchasingGroup')" prop="purchasingGroup">
-          <el-input v-model="form.purchasingGroup" :placeholder="$t('common.enter', { field: $t('pageLabels.purchasingGroup') })" />
+        <el-form-item :label="$t('wms.common.purchasingGroup')" prop="purchasingGroup">
+          <el-input v-model="form.purchasingGroup" :placeholder="$t('common.message.enter', { field: $t('wms.common.purchasingGroup') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.purchasingOrganization')" prop="purchasingOrg">
-          <el-input v-model="form.purchasingOrg" :placeholder="$t('common.enter', { field: $t('pageLabels.purchasingOrganization') })" />
+        <el-form-item :label="$t('wms.common.purchasingOrganization')" prop="purchasingOrg">
+          <el-input v-model="form.purchasingOrg" :placeholder="$t('common.message.enter', { field: $t('wms.common.purchasingOrganization') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
-          <el-input v-model="form.supplierCode" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })" />
+        <el-form-item :label="$t('common.fields.supplierCode')" prop="supplierCode">
+          <el-input v-model="form.supplierCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.supplierName')" prop="supplierName">
-          <el-input v-model="form.supplierName" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })" />
+        <el-form-item :label="$t('common.fields.supplierName')" prop="supplierName">
+          <el-input v-model="form.supplierName" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -230,7 +230,7 @@ const submitForm = () => {
       } else {
         await addPurchaseOrder(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -242,7 +242,7 @@ const handleDelete = async (row?: PurchaseOrderVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('purchaseOrder', _ids)).finally(() => (loading.value = false));
   await delPurchaseOrder(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

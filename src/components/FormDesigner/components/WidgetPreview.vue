@@ -23,7 +23,7 @@
             <slot name="child" :widget="child" :parent-id="widget.id" :index="childIndex" />
           </el-col>
           <el-col v-if="!(widget.children || []).length" :span="24">
-            <div class="layout-placeholder">从左侧或画布拖拽字段到栅格</div>
+            <div class="layout-placeholder">{{ $t('lowcode.auto.dragFieldsFromThe_128e67') }}</div>
           </el-col>
         </el-row>
       </template>
@@ -41,7 +41,7 @@
                 <slot name="child" :widget="child" :parent-id="widget.id" :index="childIndex" />
               </el-col>
               <el-col v-if="!(widget.children || []).length" :span="24">
-                <div class="layout-placeholder">从左侧或画布拖拽字段到卡片</div>
+                <div class="layout-placeholder">{{ $t('lowcode.auto.dragFieldsFromThe_68cf23') }}</div>
               </el-col>
             </el-row>
           </div>
@@ -61,7 +61,7 @@
                   <slot name="child" :widget="child" :parent-id="pane.id" :index="childIndex" />
                 </el-col>
                 <el-col v-if="!(pane.children || []).length" :span="24">
-                  <div class="layout-placeholder">从左侧或画布拖拽字段到 {{ pane.label }}</div>
+                  <div class="layout-placeholder">{{ $t('lowcode.auto.dragFieldsFromThe_1a6259') }} {{ pane.label }}</div>
                 </el-col>
               </el-row>
             </div>

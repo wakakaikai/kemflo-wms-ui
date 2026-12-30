@@ -8,9 +8,10 @@ import { ResrceVO, ResrceForm, ResrceQuery } from '@/api/mes/resrce/types';
  * @returns {*}
  */
 
-export const listResrce = (query?: ResrceQuery): AxiosPromise<ResrceVO[]> => {
+export const listResrce = (query?: ResrceQuery, showError = true): AxiosPromise<ResrceVO[]> => {
   return request({
     url: '/mes/resrce/list',
+    headers: showError ? undefined : { isShowError: false },
     method: 'get',
     params: query
   });

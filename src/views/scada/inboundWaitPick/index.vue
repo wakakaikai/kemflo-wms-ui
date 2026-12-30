@@ -6,7 +6,7 @@
         <img src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click.stop="toggleFullscreen" />
       </div>
       <div class="header-center">
-        <h2>{{ $t('pages.pendingInboundPicks') }}</h2>
+        <h2>{{ $t('scada.inboundWaitPick.pendingInboundPicks') }}</h2>
 <!--        <el-tag type="info" class="header-tag">{{ settingsForm.warehouseCode }}</el-tag>-->
       </div>
       <div class="header-right">
@@ -20,7 +20,7 @@
         <div class="card-wrapper">
           <div class="top-item-box item-box-one">
             <div class="card-content">
-              <div class="card-title-large">水处理</div>
+              <div class="card-title-large">{{ $t('scada.auto.waterTreatment_f38184') }}</div>
               <div class="card-main">
                 <div class="card-value-wrapper">
                   <div class="card-value">{{ stats.sclAvailableReservedQty }}</div>
@@ -28,21 +28,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.sclTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.sclDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.sclWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.reserved') }}</span>
                       <span class="detail-value">{{ stats.sclReservedQty }}</span>
                     </div>
                   </div>
@@ -54,7 +54,7 @@
         <div class="card-wrapper">
           <div class="top-item-box item-box-five">
             <div class="card-content">
-              <div class="card-title-large">饮水机</div>
+              <div class="card-title-large">{{ $t('scada.auto.waterDispenser_9c5794') }}</div>
               <div class="card-main">
                 <div class="card-value-wrapper">
                   <div class="card-value">{{ stats.ysjAvailableReservedQty }}</div>
@@ -62,21 +62,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.ysjTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.ysjDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.ysjWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.reserved') }}</span>
                       <span class="detail-value">{{ stats.ysjReservedQty }}</span>
                     </div>
                   </div>
@@ -88,7 +88,7 @@
         <div class="card-wrapper">
           <div class="top-item-box item-box-two">
             <div class="card-content">
-              <div class="card-title-large">滤芯</div>
+              <div class="card-title-large">{{ $t('scada.auto.filterCartridge_b8a305') }}</div>
               <div class="card-main">
                 <div class="card-value-wrapper">
                   <div class="card-value">{{ stats.lxAvailableReservedQty }}</div>
@@ -96,21 +96,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.lxTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.lxDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.lxWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.reserved') }}</span>
                       <span class="detail-value">{{ stats.lxReservedQty }}</span>
                     </div>
                   </div>
@@ -130,21 +130,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.ppTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.ppDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.ppWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.reserved') }}</span>
                       <span class="detail-value">{{ stats.ppReservedQty }}</span>
                     </div>
                   </div>
@@ -156,7 +156,7 @@
         <div class="card-wrapper">
           <div class="top-item-box item-box-six">
             <div class="card-content">
-              <div class="card-title-large">出精密</div>
+              <div class="card-title-large">{{ $t('scada.auto.precisionOutput_77632c') }}</div>
               <div class="card-main">
                 <div class="card-value-wrapper">
                   <div class="card-value">{{ stats.cn10AvailableReservedQty }}</div>
@@ -164,21 +164,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.cn10TotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.cn10DeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.cn10WarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.reserved') }}</span>
                       <span class="detail-value">{{ stats.cn10ReservedQty }}</span>
                     </div>
                   </div>
@@ -190,7 +190,7 @@
         <div class="card-wrapper">
           <div class="top-item-box item-box-four">
             <div class="card-content">
-              <div class="card-title-large">{{ $t('pageLabels.other') }}</div>
+              <div class="card-title-large">{{ $t('common.label.other') }}</div>
               <div class="card-main">
                 <div class="card-value-wrapper">
                   <div class="card-value">{{ stats.otherAvailableReservedQty }}</div>
@@ -198,21 +198,21 @@
                 <div class="card-details">
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.totalTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.totalTransfers') }}</span>
                       <span class="detail-value">{{ stats.otherTotalTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.departmentTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.departmentTransfers') }}</span>
                       <span class="detail-value">{{ stats.otherDeptTransferQty }}</span>
                     </div>
                   </div>
                   <div class="detail-row">
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.warehouseTransfers') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.warehouseTransfers') }}</span>
                       <span class="detail-value">{{ stats.otherWarehouseTransferQty }}</span>
                     </div>
                     <div class="detail-item">
-                      <span class="detail-label">{{ $t('pages.reserved') }}</span>
+                      <span class="detail-label">{{ $t('scada.inboundWaitPick.reserved') }}</span>
                       <span class="detail-value">{{ stats.otherReservedQty }}</span>
                     </div>
                   </div>
@@ -228,24 +228,24 @@
     <div class="station-middle">
       <el-card class="box-card" shadow="never">
         <div class="card-header">
-          <div class="card-title">栈板库存清单</div>
+          <div class="card-title">{{ $t('scada.auto.palletInventoryList_7cde73') }}</div>
         </div>
         <div class="scroll-table-container">
           <!-- 固定表头 -->
           <div class="table-header-fixed layout-desktop">
             <div class="header-row">
-              <div class="header-cell work-order">{{ $t('fields.workOrder') }}</div>
-              <div class="header-cell material-code">{{ $t('fields.itemNumber') }}</div>
-              <div class="header-cell material-desc">{{ $t('fields.description') }}</div>
-              <div class="header-cell quantity">{{ $t('fields.quantity') }}</div>
-              <div class="header-cell unit">{{ $t('fields.unit') }}</div>
-              <div class="header-cell next-process">{{ $t('pageLabels.nextProcessLabel') }}</div>
-              <div class="header-cell next-process-unit">下制程单位</div>
-              <div class="header-cell start-date">开工日</div>
-              <div class="header-cell days-to-start">距开工天数</div>
-              <div class="header-cell reserved-status">{{ $t('fields.reservationStatus') }}</div>
-              <div class="header-cell material-operator">物料员</div>
-              <div class="header-cell location">{{ $t('fields.location') }}</div>
+              <div class="header-cell work-order">{{ $t('common.fields.workOrder') }}</div>
+              <div class="header-cell material-code">{{ $t('common.fields.itemNumber') }}</div>
+              <div class="header-cell material-desc">{{ $t('common.fields.description') }}</div>
+              <div class="header-cell quantity">{{ $t('common.fields.quantity') }}</div>
+              <div class="header-cell unit">{{ $t('common.fields.unit') }}</div>
+              <div class="header-cell next-process">{{ $t('common.label.nextProcessLabel') }}</div>
+              <div class="header-cell next-process-unit">{{ $t('common.label.nextOperationUnit') }}</div>
+              <div class="header-cell start-date">{{ $t('scada.auto.startDate_e56d1a') }}</div>
+              <div class="header-cell days-to-start">{{ $t('scada.auto.daysUntilStartDate_aa0527') }}</div>
+              <div class="header-cell reserved-status">{{ $t('common.fields.reservationStatus') }}</div>
+              <div class="header-cell material-operator">{{ $t('scada.auto.materialsClerk_ce30f4') }}</div>
+              <div class="header-cell location">{{ $t('common.fields.location') }}</div>
             </div>
           </div>
 
@@ -253,7 +253,7 @@
           <div class="scroll-wrapper layout-desktop">
             <div class="scroll-container">
               <!-- 无数据提示 -->
-              <div v-if="filteredTableData.length == 0" class="no-data">{{ $t('pages.noData') }}</div>
+              <div v-if="filteredTableData.length == 0" class="no-data">{{ $t('common.label.noData') }}</div>
 
               <!-- 无缝滚动表格 -->
               <Vue3SeamlessScroll
@@ -285,14 +285,14 @@
                       <div class="item-cell days-to-start">
                         <div class="days-badge" :class="getDaysBadgeClass(data.distanceToStart)" v-if="data.distanceToStart">
                           <span class="days-value">{{ data.distanceToStart }}</span>
-                          <span class="days-unit">天</span>
+                          <span class="days-unit">{{ $t('report.workOrderData.days') }}</span>
                         </div>
                         <div v-else>-</div>
                       </div>
 
                       <div class="item-cell reserved-status">
                         <div class="status-badge" :class="data.status ? 'status-reserved' : 'status-unreserved'">
-                          {{ data.status === 1 ? '已预约' : '未预约' }}
+                          {{ data.status === 1 ? $t('scada.auto.appointmentMade_7eb895') : $t('scada.auto.notBooked_776aaf') }}
                         </div>
                       </div>
                       <div class="item-cell material-operator">{{ data.reservedName || '-' }}</div>
@@ -310,29 +310,29 @@
     </div>
 
     <!-- 设置对话框 -->
-    <el-dialog v-model="showSettings" title="看板配置" width="600px" class="settings-dialog">
+    <el-dialog v-model="showSettings" :title="$t('scada.auto.dashboardConfiguration_c6e7de')" width="600px" class="settings-dialog">
       <div class="settings-content">
         <el-form :model="settingsForm" label-width="120px">
-          <el-form-item label="显示数量">
+          <el-form-item :label="$t('scada.common.displayCount')">
             <el-slider v-model="settingsForm.displayLimit" :min="1" :max="50" :step="1" show-input />
-            <div class="setting-tip">设置表格同时显示的数据条数</div>
+            <div class="setting-tip">{{ $t('scada.auto.setTheNumberOf_91a1e1') }}</div>
           </el-form-item>
-          <el-form-item :label="$t('pageLabels.scrollSpeed')">
+          <el-form-item :label="$t('scada.common.scrollSpeed')">
             <el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input />
-            <div class="setting-tip">数值越大滚动越快</div>
+            <div class="setting-tip">{{ $t('scada.auto.theHigherTheValue_db4541') }}</div>
           </el-form-item>
-          <el-form-item label="刷新间隔" v-if="settingsForm.autoRefresh">
+          <el-form-item :label="$t('scada.common.refreshInterval')" v-if="settingsForm.autoRefresh">
             <el-input-number v-model="settingsForm.refreshInterval" :min="30" :max="300" :step="5">
               <template #suffix>
-                <span>{{ $t('pages.sec') }}</span>
+                <span>{{ $t('common.label.sec') }}</span>
               </template>
             </el-input-number>
           </el-form-item>
-          <el-form-item :label="$t('fields.warehouse')">
-            <el-input v-model="settingsForm.warehouseCode" placeholder="请输入仓库代码" clearable style="width: 100%" />
+          <el-form-item :label="$t('common.fields.warehouse')">
+            <el-input v-model="settingsForm.warehouseCode" :placeholder="$t('scada.auto.pleaseEnterTheWarehouse_2d0fa5')" clearable style="width: 100%" />
           </el-form-item>
-          <el-form-item :label="$t('pageLabels.nextProcess')">
-            <el-select v-model="settingsForm.selectedProcess" :placeholder="$t('common.choose', { field: $t('pageLabels.nextProcess') })" multiple style="width: 100%">
+          <el-form-item :label="$t('common.label.nextProcess')">
+            <el-select v-model="settingsForm.selectedProcess" :placeholder="$t('common.message.choose', { field: $t('common.label.nextProcess') })" multiple style="width: 100%">
               <el-option v-for="process in processOptions" :key="process.value" :label="process.label" :value="process.value" />
             </el-select>
           </el-form-item>
@@ -340,8 +340,8 @@
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -416,12 +416,12 @@ const settingsForm = reactive<SettingsForm>({
 
 // 制程选项
 const processOptions = [
-  { label: '水处理', value: 'SCL' },
-  { label: '饮水机', value: 'YSJ' },
-  { label: '滤芯', value: 'LX' },
+  { label: translateMessage('scada.auto.waterTreatment_f38184'), value: 'SCL' },
+  { label: translateMessage('scada.auto.waterDispenser_9c5794'), value: 'YSJ' },
+  { label: translateMessage('scada.auto.filterCartridge_b8a305'), value: 'LX' },
   { label: 'PP', value: 'PP' },
-  { label: '出精密', value: 'CN10' },
-  { label: '其他', value: 'OTHER' }
+  { label: translateMessage('scada.auto.precisionOutput_77632c'), value: 'CN10' },
+  { label: translateMessage('common.label.other'), value: 'OTHER' }
 ];
 
 const stepVal = ref(1);
@@ -588,7 +588,7 @@ const updateDateTime = () => {
 // 全屏切换
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    proxy.$modal.msgWarning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
+    proxy.$modal.msgWarning(translateMessage('scada.common.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {
@@ -615,7 +615,7 @@ const handleRefresh = () => {
 // 保存设置
 const saveSettings = () => {
   localStorage.setItem('inboundWaitPickSettings', JSON.stringify(settingsForm));
-  proxy.$modal.msgSuccess(translateMessage('feedback.settingsSaved'));
+  proxy.$modal.msgSuccess(translateMessage('scada.inboundWaitPick.settingsSaved'));
   showSettings.value = false;
 
   stepVal.value = settingsForm.scrollSpeed;

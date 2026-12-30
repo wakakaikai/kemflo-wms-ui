@@ -1,37 +1,37 @@
 <template>
   <!-- 导入表 -->
-  <el-dialog v-model="visible" title="导入表" width="1100px" top="5vh" append-to-body>
+  <el-dialog v-model="visible" :title="$t('tool.auto.importTable_42853f')" width="1100px" top="5vh" append-to-body>
     <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-      <el-form-item :label="$t('pageLabels.dataSource')" prop="dataName">
-        <el-select v-model="queryParams.dataName" filterable placeholder="请选择/输入数据源名称">
+      <el-form-item :label="$t('common.label.dataSource')" prop="dataName">
+        <el-select v-model="queryParams.dataName" filterable :placeholder="$t('tool.auto.pleaseSelectEnterThe_5b7419')">
           <el-option v-for="item in dataNameList" :key="item" :label="item" :value="item"> </el-option>
         </el-select>
       </el-form-item>
-      <el-form-item :label="$t('fields.tableName')" prop="tableName">
-        <el-input v-model="queryParams.tableName" :placeholder="$t('common.enter', { field: $t('fields.tableName') })" clearable @keyup.enter="handleQuery" />
+      <el-form-item :label="$t('common.fields.tableName')" prop="tableName">
+        <el-input v-model="queryParams.tableName" :placeholder="$t('common.message.enter', { field: $t('common.fields.tableName') })" clearable @keyup.enter="handleQuery" />
       </el-form-item>
-      <el-form-item :label="$t('fields.tableDescription')" prop="tableComment">
-        <el-input v-model="queryParams.tableComment" :placeholder="$t('common.enter', { field: $t('fields.tableDescription') })" clearable @keyup.enter="handleQuery" />
+      <el-form-item :label="$t('common.fields.tableDescription')" prop="tableComment">
+        <el-input v-model="queryParams.tableComment" :placeholder="$t('common.message.enter', { field: $t('common.fields.tableDescription') })" clearable @keyup.enter="handleQuery" />
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-        <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+        <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+        <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
       </el-form-item>
     </el-form>
     <el-row>
       <el-table ref="tableRef" border :data="dbTableList" height="260px" @row-click="clickRow" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55"></el-table-column>
-        <el-table-column prop="tableName" :label="$t('fields.tableName')" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="tableComment" :label="$t('fields.tableDescription')" :show-overflow-tooltip="true"></el-table-column>
-        <el-table-column prop="createTime" :label="$t('common.createdAt')"></el-table-column>
-        <el-table-column prop="updateTime" :label="$t('common.updatedAt')"></el-table-column>
+        <el-table-column prop="tableName" :label="$t('common.fields.tableName')" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="tableComment" :label="$t('common.fields.tableDescription')" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column prop="createTime" :label="$t('common.label.createdAt')"></el-table-column>
+        <el-table-column prop="updateTime" :label="$t('common.label.updatedAt')"></el-table-column>
       </el-table>
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-row>
     <template #footer>
       <div class="dialog-footer">
-        <el-button type="primary" @click="handleImportTable">{{ $t('common.confirm') }}</el-button>
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="handleImportTable">{{ $t('common.action.confirm') }}</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -106,7 +106,7 @@ const resetQuery = () => {
 const handleImportTable = async () => {
   const tableNames = tables.value.join(',');
   if (tableNames == '') {
-    proxy?.$modal.msgError(translateMessage('feedback.selectTablesToImport'));
+    proxy?.$modal.msgError(translateMessage('tool.gen.selectTablesToImport'));
     return;
   }
   const res = await importTable({ tables: tableNames, dataName: queryParams.dataName });

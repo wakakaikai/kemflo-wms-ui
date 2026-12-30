@@ -2,10 +2,10 @@
   <div class="p-2">
     <el-card shadow="never">
       <el-tabs v-model="activeTab">
-        <el-tab-pane label="采购收货" name="po">
+        <el-tab-pane :label="$t('wms.purchaseInbound.receivePurchase')" name="po">
           <PurchaseReceive />
         </el-tab-pane>
-        <el-tab-pane label="STO收货" name="sto" lazy>
+        <el-tab-pane :label="$t('wms.auto.stoReceipt_2d8900')" name="sto" lazy>
           <StoReceive />
         </el-tab-pane>
       </el-tabs>

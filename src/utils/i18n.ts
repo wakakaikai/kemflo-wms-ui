@@ -15,7 +15,7 @@ export const translateTenantName = (name?: string | null) => displayName(tenantN
 
 export function translateRouteTitle(title?: string | null): string {
   if (!title) return '';
-  const key = 'route.' + title;
+  const key = 'common.route.' + title;
   if (i18n.global.te(key)) return i18n.global.t(key);
   const translated = displayName(menuNames, title);
   if (translated !== title || i18n.global.locale.value === 'zh_CN') return translated;
@@ -33,12 +33,12 @@ export const menuTreeLabel = (item: { menuName?: string; label?: string }) =>
 
 /** Resolve the message at validation time so open forms follow locale changes. */
 export const requiredFieldMessage = (field: string, mode: 'enter' | 'choose' | 'required' = 'required') => () =>
-  i18n.global.t('common.' + mode, { field: i18n.global.t('fields.' + field) });
+  i18n.global.t('common.message.' + mode, { field: i18n.global.t('common.fields.' + field) });
 
 export const translateMessage = (key: string, params: Record<string, string | number> = {}) => i18n.global.t(key, params);
 
 export const confirmDeleteMessage = (entity: string, ids: unknown) =>
-  i18n.global.t('common.confirmDelete', { entity: i18n.global.t('entity.' + entity), ids: String(ids) });
+  i18n.global.t('common.message.confirmDelete', { entity: i18n.global.t('common.entity.' + entity), ids: String(ids) });
 
 export const validationMessage = (key: string, values: Record<string, string> = {}) => () => i18n.global.t(key, values);
 

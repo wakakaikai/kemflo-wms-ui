@@ -8,9 +8,10 @@ import { SprayWorkOrderPlanVO, SprayWorkOrderPlanForm, SprayWorkOrderPlanQuery }
  * @returns {*}
  */
 
-export const listSprayWorkOrderPlan = (query?: SprayWorkOrderPlanQuery): AxiosPromise<SprayWorkOrderPlanVO[]> => {
+export const listSprayWorkOrderPlan = (query?: SprayWorkOrderPlanQuery, showError = true): AxiosPromise<SprayWorkOrderPlanVO[]> => {
   return request({
     url: '/mes/sprayWorkOrderPlan/list',
+    headers: showError ? undefined : { isShowError: false },
     method: 'get',
     params: query
   });

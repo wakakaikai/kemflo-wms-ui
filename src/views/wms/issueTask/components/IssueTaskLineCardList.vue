@@ -35,46 +35,46 @@
           <el-checkbox :model-value="isSelected(row)" @change="(val) => emit('toggle-select', row, !!val)" />
         </template>
       </el-table-column>
-      <el-table-column :label="$t('common.status')" width="92" align="center" fixed="left">
+      <el-table-column :label="$t('common.label.status')" width="92" align="center" fixed="left">
         <template #default="{ row }">
           <el-tag :type="lineStatusTag(row.lineStatus)" size="small" effect="dark">{{ lineStatusLabel(row.lineStatus) }}</el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="demandNo" :label="$t('fields.demandNumber')" min-width="150" show-overflow-tooltip />
-      <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="145" show-overflow-tooltip>
+      <el-table-column prop="demandNo" :label="$t('common.fields.demandNumber')" min-width="150" show-overflow-tooltip />
+      <el-table-column prop="workOrderNo" :label="$t('common.fields.workOrderNumber')" min-width="145" show-overflow-tooltip>
         <template #default="{ row }">
-          <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">急</el-tag>
+          <el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('wms.auto.urgent_eec997') }}</el-tag>
           <span>{{ row.workOrderNo || '-' }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="materialCode" :label="$t('fields.materialCode')" min-width="145" show-overflow-tooltip />
-      <el-table-column prop="materialName" :label="$t('fields.materialName')" min-width="180" show-overflow-tooltip />
-      <el-table-column label="原始库位" min-width="120" show-overflow-tooltip>
+      <el-table-column prop="materialCode" :label="$t('common.fields.materialCode')" min-width="145" show-overflow-tooltip />
+      <el-table-column prop="materialName" :label="$t('common.fields.materialName')" min-width="180" show-overflow-tooltip />
+      <el-table-column :label="$t('wms.auto.originalStorageLocation_0d8367')" min-width="120" show-overflow-tooltip>
         <template #default="{ row }">{{ formatLocation(row.locationCode, row.locationName) }}</template>
       </el-table-column>
-      <el-table-column prop="targetDemandLocationCode" :label="$t('fields.destinationLocation')" min-width="110" show-overflow-tooltip />
-      <el-table-column prop="batchCode" :label="$t('entity.batch')" min-width="118" show-overflow-tooltip />
-      <el-table-column :label="$t('fields.specialStock')" width="105" align="center">
+      <el-table-column prop="targetDemandLocationCode" :label="$t('common.fields.destinationLocation')" min-width="110" show-overflow-tooltip />
+      <el-table-column prop="batchCode" :label="$t('common.entity.batch')" min-width="118" show-overflow-tooltip />
+      <el-table-column :label="$t('common.fields.specialStock')" width="105" align="center">
         <template #default="{ row }"><dict-tag :options="wms_inventory_special_flag" :value="row.specialInventoryFlag" /></template>
       </el-table-column>
-      <el-table-column :label="$t('pages.pendingIssue')" width="105" align="right">
+      <el-table-column :label="$t('wms.common.pendingIssue')" width="105" align="right">
         <template #default="{ row }">{{ formatQtyWithUnit(row.issueQty, row.inventoryUnit) }}</template>
       </el-table-column>
-      <el-table-column :label="$t('pages.issued')" width="105" align="right">
+      <el-table-column :label="$t('wms.common.issued')" width="105" align="right">
         <template #default="{ row }">{{ formatQtyWithUnit(row.issuedQty, row.inventoryUnit) }}</template>
       </el-table-column>
-      <el-table-column label="实发" width="150" align="right">
+      <el-table-column :label="$t('wms.auto.actuallyShipped_c5c073')" width="150" align="right">
         <template #default="{ row }">
           <el-input-number v-if="canEditIssueTaskLineActualIssue(row)" :model-value="numberValue(row.actualIssueQty ?? row.issueQty)" :min="0" :precision="3" :step="1" controls-position="right" size="small" class="table-actual-input" @update:model-value="(value) => emit('actual-issue-change', row, value)" />
           <span v-else>{{ formatQtyWithUnit(row.actualIssueQty ?? row.issueQty, row.inventoryUnit) }}</span>
         </template>
       </el-table-column>
-      <el-table-column prop="materialUserName" :label="$t('pageLabels.requester')" min-width="100" show-overflow-tooltip />
-      <el-table-column :label="$t('common.operations')" width="150" align="center" fixed="right">
+      <el-table-column prop="materialUserName" :label="$t('wms.common.requester')" min-width="100" show-overflow-tooltip />
+      <el-table-column :label="$t('common.label.operations')" width="150" align="center" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" size="small" icon="Printer" @click="emit('print', row)">{{ $t('fields.print') }}</el-button>
+          <el-button link type="primary" size="small" icon="Printer" @click="emit('print', row)">{{ $t('common.fields.print') }}</el-button>
           <el-button v-if="canExecuteIssueTaskLine261(row)" type="primary" link size="small" @click="emit('issue', row)" v-hasPermi="['wms:materialIssue:issue']">{{ getIssueTaskLineActionLabel(row) }}</el-button>
-          <el-tooltip v-else-if="canIssueTaskLine261(row)" content="缺少需求单或库位信息" placement="top">
+          <el-tooltip v-else-if="canIssueTaskLine261(row)" :content="$t('wms.auto.demandOrderOrStorage_fe8147')" placement="top">
             <el-button link type="success" size="small" disabled>{{ getIssueTaskLineActionLabel(row) }}</el-button>
           </el-tooltip>
         </template>

@@ -2,23 +2,23 @@
   <transition name="drawer-slide">
     <aside v-if="visible" class="settings-drawer" role="dialog" aria-modal="false">
       <header class="drawer-header">
-        <button class="drawer-icon-btn" :aria-label="$t('common.close')" @click="handleCancel">
+        <button class="drawer-icon-btn" :aria-label="$t('common.action.close')" @click="handleCancel">
           <el-icon><Close /></el-icon>
         </button>
         <div class="drawer-title-wrap">
           <span class="drawer-title">{{ drawerTitle }}</span>
           <span class="drawer-type-badge">
             <span class="type-icon" :style="{ background: nodeConfig?.color || '#1677ff' }" v-html="typeIconSvg" />
-            {{ nodeConfig?.label || '节点' }}
+            {{ nodeConfig?.label || $t('automation.auto.node_e840cd') }}
           </span>
         </div>
-        <button class="drawer-icon-btn" title="修改名称" @click="renameNode">
+        <button class="drawer-icon-btn" :title="$t('automation.auto.modifyName_29e63a')" @click="renameNode">
           <el-icon><EditPen /></el-icon>
         </button>
-        <button v-if="canCopy" class="drawer-icon-btn" :title="$t('fields.copy')" @click="copyNode">
+        <button v-if="canCopy" class="drawer-icon-btn" :title="$t('common.fields.copy')" @click="copyNode">
           <el-icon><CopyDocument /></el-icon>
         </button>
-        <button v-if="canDelete" class="drawer-icon-btn is-danger" :title="$t('common.delete')" @click="deleteNode">
+        <button v-if="canDelete" class="drawer-icon-btn is-danger" :title="$t('common.action.delete')" @click="deleteNode">
           <el-icon><Delete /></el-icon>
         </button>
       </header>
@@ -28,7 +28,7 @@
           v-model="description"
           type="textarea"
           :rows="2"
-          :placeholder="$t('fields.description')"
+          :placeholder="$t('common.fields.description')"
           @change="onDescriptionChange"
         />
       </div>
@@ -205,11 +205,11 @@ function deleteNode() {
 async function renameNode() {
   if (!props.node) return;
   try {
-    const { value } = await ElMessageBox.prompt('请输入节点名称', '修改名称', {
+    const { value } = await ElMessageBox.prompt(translateMessage('automation.auto.pleaseEnterTheNode_e5ed35'), translateMessage('automation.auto.modifyName_29e63a'), {
       inputValue: drawerTitle.value,
-      confirmButtonText: translateMessage('common.confirm'),
-      cancelButtonText: translateMessage('common.cancel'),
-      inputValidator: (val) => (val?.trim() ? true : '名称不能为空'),
+      confirmButtonText: translateMessage('common.action.confirm'),
+      cancelButtonText: translateMessage('common.action.cancel'),
+      inputValidator: (val) => (val?.trim() ? true : translateMessage('automation.auto.nameCannotBeEmpty_ca8984')),
     });
     const name = value?.trim();
     if (!name) return;

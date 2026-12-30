@@ -9,7 +9,7 @@
           </div>
 
           <button class="header-title" type="button" @click="showSettings = true">
-            <strong>{{ $t('pages.shipmentScanningDashboard') }}</strong>
+            <strong>{{ $t('scada.shippingDetail.shipmentScanningDashboard') }}</strong>
             <span>OUTBOUND SCAN DASHBOARD</span>
           </button>
 
@@ -49,13 +49,13 @@
         <section class="middle-grid">
           <article class="dashboard-panel trend-panel">
             <header class="panel-title">
-              <h2>扫码数量趋势</h2>
+              <h2>{{ $t('scada.auto.scanCountTrend_2ebc72') }}</h2>
               <div class="legend-inline">
-                <span class="normal">{{ $t('pages.normal') }}</span>
-                <span class="abnormal">异常</span>
+                <span class="normal">{{ $t('common.label.normal') }}</span>
+                <span class="abnormal">{{ $t('common.label.exception') }}</span>
               </div>
             </header>
-            <div class="unit-label">单位：次</div>
+            <div class="unit-label">{{ $t('scada.auto.unitTimes_466749') }}</div>
             <div class="panel-body">
               <div ref="trendChartRef" class="chart"></div>
             </div>
@@ -63,7 +63,7 @@
 
           <article class="dashboard-panel ratio-panel">
             <header class="panel-title">
-              <h2>扫码状态占比</h2>
+              <h2>{{ $t('scada.auto.proportionOfScanStatus_e3fc35') }}</h2>
             </header>
             <div class="panel-body ratio-body">
               <div ref="ratioChartRef" class="chart ratio-chart"></div>
@@ -80,7 +80,7 @@
 
           <article class="dashboard-panel top-panel">
             <header class="panel-title">
-              <h2>TOP5 发货客户</h2>
+              <h2>{{ $t('scada.auto.topShippingCustomers_8a15fb') }}</h2>
             </header>
             <div class="top-list">
               <div v-for="(item, index) in topCustomers.slice(0, 5)" :key="`${item.customerCode}-${index}`" class="top-row">
@@ -89,27 +89,27 @@
                 <span class="top-bar"><i :style="{ width: `${topBarPercent(item.qty)}%` }"></i></span>
                 <strong>{{ formatNumber(item.qty) }}</strong>
               </div>
-              <div v-if="topCustomers.length === 0" class="empty-state">暂无客户排行</div>
+              <div v-if="topCustomers.length === 0" class="empty-state">{{ $t('scada.auto.noCustomerRankingsAvailable_6b592c') }}</div>
             </div>
           </article>
         </section>
 
         <section class="dashboard-panel detail-panel">
           <header class="panel-title">
-            <h2>实时出货扫码明细</h2>
+            <h2>{{ $t('scada.auto.realTimeShipmentScan_13ce28') }}</h2>
           </header>
           <div class="detail-table-wrap">
             <div class="detail-head detail-row">
-              <span>{{ $t('fields.sequenceNumber') }}</span>
-              <span>{{ $t('pageLabels.scanTime') }}</span>
-              <span>{{ $t('fields.customerCode') }}</span>
-              <span>{{ $t('fields.customerName') }}</span>
-              <span>{{ $t('pages.customerOrderNo') }}</span>
-              <span>{{ $t('fields.barcode') }}</span>
-              <span>{{ $t('common.status') }}</span>
-              <span>{{ $t('fields.workOrderNumber') }}</span>
-              <span>{{ $t('fields.material') }}</span>
-              <span>{{ $t('fields.materialDescription') }}</span>
+              <span>{{ $t('common.fields.sequenceNumber') }}</span>
+              <span>{{ $t('common.label.scanTime') }}</span>
+              <span>{{ $t('common.fields.customerCode') }}</span>
+              <span>{{ $t('common.fields.customerName') }}</span>
+              <span>{{ $t('common.label.customerOrderNo') }}</span>
+              <span>{{ $t('common.fields.barcode') }}</span>
+              <span>{{ $t('common.label.status') }}</span>
+              <span>{{ $t('common.fields.workOrderNumber') }}</span>
+              <span>{{ $t('common.fields.material') }}</span>
+              <span>{{ $t('common.fields.materialDescription') }}</span>
             </div>
             <div class="detail-body">
               <Vue3SeamlessScroll v-if="showScroll && settingsForm.enableScroll && detailRows.length > settingsForm.displayLimit" :key="detailScrollKey" :list="detailScrollRows" :visible-count="settingsForm.displayLimit" :hover="true" :step="stepVal" :wheel="true">
@@ -122,7 +122,7 @@
                     <span class="ellipsis" :title="row.customerNo">{{ row.customerNo || '-' }}</span>
                     <span class="ellipsis" :title="row.sfc">{{ row.sfc || '-' }}</span>
                     <span
-                      ><i :class="['status-tag', isAbnormalStatus(row.status) ? 'abnormal' : 'normal']">{{ isAbnormalStatus(row.status) ? '异常' : '正常' }}</i></span
+                      ><i :class="['status-tag', isAbnormalStatus(row.status) ? 'abnormal' : 'normal']">{{ isAbnormalStatus(row.status) ? $t('common.label.exception') : $t('common.label.normal') }}</i></span
                     >
                     <span class="ellipsis" :title="row.shopOrder">{{ row.shopOrder || '-' }}</span>
                     <span class="ellipsis" :title="row.item">{{ row.item || '-' }}</span>
@@ -139,13 +139,13 @@
                   <span class="ellipsis" :title="row.customerNo">{{ row.customerNo || '-' }}</span>
                   <span class="ellipsis" :title="row.sfc">{{ row.sfc || '-' }}</span>
                   <span
-                    ><i :class="['status-tag', isAbnormalStatus(row.status) ? 'abnormal' : 'normal']">{{ isAbnormalStatus(row.status) ? '异常' : '正常' }}</i></span
+                    ><i :class="['status-tag', isAbnormalStatus(row.status) ? 'abnormal' : 'normal']">{{ isAbnormalStatus(row.status) ? $t('common.label.exception') : $t('common.label.normal') }}</i></span
                   >
                   <span class="ellipsis" :title="row.shopOrder">{{ row.shopOrder || '-' }}</span>
                   <span class="ellipsis" :title="row.item">{{ row.item || '-' }}</span>
                   <span class="ellipsis" :title="row.itemDesc">{{ row.itemDesc || '-' }}</span>
                 </div>
-                <div v-if="detailRows.length === 0" class="empty-state">暂无扫码明细</div>
+                <div v-if="detailRows.length === 0" class="empty-state">{{ $t('scada.auto.noScanDetailsAvailable_688ce3') }}</div>
               </template>
             </div>
           </div>
@@ -153,37 +153,38 @@
       </div>
     </div>
 
-    <el-dialog v-model="showSettings" title="看板设置" width="520px" append-to-body :append-to="settingsDialogAppendTo" class="shipping-config-dialog">
+    <el-dialog v-model="showSettings" :title="$t('scada.common.dashboardSettings')" width="520px" append-to-body :append-to="settingsDialogAppendTo" class="shipping-config-dialog">
       <el-form label-width="110px">
-        <el-form-item label="显示数量">
+        <el-form-item :label="$t('scada.common.displayCount')">
           <el-slider v-model="settingsForm.displayLimit" :min="5" :max="10000" show-input />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.scrollSpeed')">
+        <el-form-item :label="$t('scada.common.scrollSpeed')">
           <el-slider v-model="settingsForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input />
         </el-form-item>
-        <el-form-item label="刷新间隔">
+        <el-form-item :label="$t('scada.common.refreshInterval')">
           <el-input-number v-model="settingsForm.refreshInterval" :min="30" :max="300" :step="5" />
-          <span class="setting-suffix">{{ $t('pages.sec') }}</span>
+          <span class="setting-suffix">{{ $t('common.label.sec') }}</span>
         </el-form-item>
-        <el-form-item label="自动更新日期">
+        <el-form-item :label="$t('scada.auto.autoUpdateDate_a4b5e9')">
           <el-switch v-model="settingsForm.autoUpdateDate" @change="handleAutoUpdateDateChange" />
         </el-form-item>
-        <el-form-item label="查看日期">
+        <el-form-item :label="$t('scada.auto.viewDate_1959d5')">
           <el-date-picker v-model="settingsForm.selectedDate" type="date" value-format="YYYY-MM-DD" :disabled="settingsForm.autoUpdateDate" :disabled-date="disableFutureDate" :teleported="!isFullscreen" :clearable="!settingsForm.autoUpdateDate" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.autoScroll')">
+        <el-form-item :label="$t('common.label.autoScroll')">
           <el-switch v-model="settingsForm.enableScroll" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
   </main>
 </template>
 
 <script setup name="ScadaShippingDetailBoard" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { Clock } from '@element-plus/icons-vue';
 import * as echarts from 'echarts';
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
@@ -300,10 +301,10 @@ const metrics = computed(() => {
   const o = overview.value;
   const prefix = metricDatePrefix.value;
   return [
-    { title: `${prefix}扫码数量`, value: formatNumber(o.todayScanQty), icon: 'box' as IconName, tone: 'blue', rate: formatRate(o.scanQtyChangeRate), down: Number(o.scanQtyChangeRate) < 0 },
-    { title: `${prefix}发货客户`, value: formatNumber(o.todayCustomerCount), icon: 'truck' as IconName, tone: 'green', rate: formatRate(o.customerChangeRate), down: Number(o.customerChangeRate) < 0 },
-    { title: `${prefix}发货单数`, value: formatNumber(o.todayOrderCount), icon: 'order' as IconName, tone: 'amber', rate: formatRate(o.orderChangeRate), down: Number(o.orderChangeRate) < 0 },
-    { title: `${prefix}发货物料`, value: formatNumber(o.todayItemCount), icon: 'item' as IconName, tone: 'violet', rate: formatRate(o.itemChangeRate), down: Number(o.itemChangeRate) < 0 }
+    { title: `${prefix}${translateMessage('scada.auto.numberOfScans_57b7bc')}`, value: formatNumber(o.todayScanQty), icon: 'box' as IconName, tone: 'blue', rate: formatRate(o.scanQtyChangeRate), down: Number(o.scanQtyChangeRate) < 0 },
+    { title: `${prefix}${translateMessage('scada.auto.shippingCustomer_6f8491')}`, value: formatNumber(o.todayCustomerCount), icon: 'truck' as IconName, tone: 'green', rate: formatRate(o.customerChangeRate), down: Number(o.customerChangeRate) < 0 },
+    { title: `${prefix}${translateMessage('scada.auto.numberOfDeliveryOrders_1c37ec')}`, value: formatNumber(o.todayOrderCount), icon: 'order' as IconName, tone: 'amber', rate: formatRate(o.orderChangeRate), down: Number(o.orderChangeRate) < 0 },
+    { title: `${prefix}${translateMessage('scada.auto.shipmentMaterials_1ffa63')}`, value: formatNumber(o.todayItemCount), icon: 'item' as IconName, tone: 'violet', rate: formatRate(o.itemChangeRate), down: Number(o.itemChangeRate) < 0 }
   ];
 });
 
@@ -395,7 +396,7 @@ function renderTrendChart() {
     },
     series: [
       {
-        name: '正常',
+        name: translateMessage('common.label.normal'),
         type: 'bar',
         stack: 'scan',
         barWidth: 18,
@@ -408,7 +409,7 @@ function renderTrendChart() {
         data: normal
       },
       {
-        name: '异常',
+        name: translateMessage('common.label.exception'),
         type: 'bar',
         stack: 'scan',
         barWidth: 18,
@@ -427,7 +428,7 @@ function renderRatioChart() {
     backgroundColor: 'transparent',
     tooltip: chartTooltip('item'),
     title: {
-      text: `{n|${formatNumber(total)}}\n{s|总扫码数}`,
+      text: `{n|${formatNumber(total)}}\n{s|${translateMessage('scada.auto.totalScannedQuantity_226c07')}}`,
       left: '38%',
       top: '40%',
       textAlign: 'center',
@@ -549,18 +550,18 @@ function registerWebMcpTools() {
   webMcpController = new AbortController();
   const tool = {
     name: 'set_shipping_detail_live_scroll',
-    title: '设置明细实时滚动',
-    description: '启用或暂停出货扫码明细的实时滚动，并同步更新看板上的可见状态。',
+    title: translateMessage('scada.auto.setRealTimeScrolling_49514d'),
+    description: translateMessage('scada.auto.enableOrPauseThe_a93b55'),
     inputSchema: {
       type: 'object',
-      properties: { enabled: { type: 'boolean', description: 'true 启用实时滚动，false 暂停实时滚动' } },
+      properties: { enabled: { type: 'boolean', description: translateMessage('scada.auto.trueToEnableReal_f9a6ba') } },
       required: ['enabled'],
       additionalProperties: false
     },
     annotations: { readOnlyHint: false, untrustedContentHint: false },
     async execute(input: unknown) {
       if (!input || typeof input !== 'object' || typeof (input as { enabled?: unknown }).enabled !== 'boolean') {
-        throw new TypeError('enabled 必须是布尔值');
+        throw new TypeError(translateMessage('scada.auto.enabledMustBeA_9b834c'));
       }
       settingsForm.enableScroll = (input as { enabled: boolean }).enabled;
       saveScrollSetting();

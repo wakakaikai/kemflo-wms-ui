@@ -10,13 +10,11 @@
                 <div class="flex items-center min-w-[80px]">
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[95px]">
-                    <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon>
-                    工作岗位:
-                  </span>
+                    <el-icon class="mr-1.5 text-purple-500"><Operation /></el-icon> {{ $t('mes.auto.jobPosition_89fa16') }} </span>
                 </div>
                 <div class="flex items-center gap-1">
                   <el-button @click="openWorkStationDialog" class="dashed-blue-btn min-w-[120px]" size="small">
-                    {{ podConfig.resourceType || '点击选择工作岗位' }}
+                    {{ podConfig.resourceType || $t('mes.auto.clickToSelectA_93d630') }}
                   </el-button>
                   <el-button v-if="podConfig.resourceType" @click="clearSelection('abnormalCallSite')" text size="small" class="!text-gray-400 hover:!text-red-500">
                     <el-icon>
@@ -31,13 +29,11 @@
                 <div class="flex items-center min-w-[80px]">
                   <span class="text-red-500 mr-1.5">*</span>
                   <span class="text-sm font-medium text-gray-600 flex items-center min-w-[95px]">
-                    <el-icon class="mr-1.5 text-green-500"><HomeFilled /></el-icon>
-                    工作中心:
-                  </span>
+                    <el-icon class="mr-1.5 text-green-500"><HomeFilled /></el-icon> {{ $t('mes.auto.workCenter_909dcf') }} </span>
                 </div>
                 <div class="flex items-center gap-1">
                   <el-button @click="openWorkCenterDialog" class="dashed-blue-btn min-w-[120px]" size="small">
-                    {{ podConfig.workCenter || '点击选择工作中心' }}
+                    {{ podConfig.workCenter || $t('mes.auto.clickToSelectA_636988') }}
                   </el-button>
                   <el-button v-if="podConfig.workCenter" @click="clearSelection('workCenter')" text size="small" class="!text-gray-400 hover:!text-red-500">
                     <el-icon>
@@ -56,7 +52,7 @@
                 <el-icon class="mr-1">
                   <Box />
                 </el-icon>
-                {{ $t('fields.material') }}
+                {{ $t('common.fields.material') }}
                 <div class="indicator-bar"></div>
               </el-button>
 
@@ -65,7 +61,7 @@
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="equipment" />
                 </div>
-                {{ $t('fields.device') }}
+                {{ $t('common.fields.device') }}
                 <div class="indicator-bar"></div>
               </el-button>
 
@@ -73,36 +69,28 @@
               <el-button type="danger" class="call-btn quality-call relative" @click="confirmQualityCall" v-hasPermi="['mes:messageCall:quality']">
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="quality" />
-                </div>
-                品质
-                <div class="indicator-bar"></div>
+                </div> {{ $t('mes.auto.quality_8c6c3f') }} <div class="indicator-bar"></div>
               </el-button>
 
               <!-- 制程呼叫 -->
               <el-button type="danger" class="call-btn product-call relative" @click="confirmProductCall" v-hasPermi="['mes:messageCall:process']">
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="process" />
-                </div>
-                制程
-                <div class="indicator-bar"></div>
+                </div> {{ $t('mes.auto.process_f95554') }} <div class="indicator-bar"></div>
               </el-button>
 
               <!-- 动力呼叫按钮 -->
               <el-button type="success" class="call-btn power-call relative" @click="confirmPowerCall" v-hasPermi="['mes:messageCall:power']">
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="power" />
-                </div>
-                动力
-                <div class="indicator-bar"></div>
+                </div> {{ $t('mes.auto.motivation_811b0f') }} <div class="indicator-bar"></div>
               </el-button>
 
               <!-- 治具呼叫按钮 -->
               <el-button type="info" class="call-btn fixture-call relative" @click="confirmFixtureCall" v-hasPermi="['mes:messageCall:fixture']">
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="fixture" />
-                </div>
-                治具
-                <div class="indicator-bar"></div>
+                </div> {{ $t('mes.auto.jig_960f6b') }} <div class="indicator-bar"></div>
               </el-button>
 
               <!-- 其他呼叫 (紫色) -->
@@ -110,7 +98,7 @@
                 <div class="lang-select--style mr-1">
                   <svg-icon icon-class="other" />
                 </div>
-                {{ $t('pageLabels.other') }}
+                {{ $t('common.label.other') }}
                 <div class="indicator-bar"></div>
               </el-button>
             </div>
@@ -325,15 +313,15 @@ const removeWorkCenterInLocalStorage = () => {
 // 物料呼叫确认
 const confirmMaterialCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkstation'));
     return;
   }
   ElMessageBox({
-    title: '物料呼叫',
+    title: translateMessage('mes.auto.materialCall_3537a1'),
     message: h('div', null, [
       h('p', null, [
         h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
@@ -350,8 +338,8 @@ const confirmMaterialCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: translateMessage('common.call'),
-    cancelButtonText: translateMessage('common.cancel'),
+    confirmButtonText: translateMessage('common.action.call'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -372,15 +360,15 @@ const confirmMaterialCall = () => {
 // 设备呼叫确认
 const confirmEquipmentCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkstation'));
     return;
   }
   ElMessageBox({
-    title: '设备呼叫',
+    title: translateMessage('mes.auto.deviceCall_0bf121'),
     message: h('div', null, [
       h('p', null, [
         h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
@@ -397,8 +385,8 @@ const confirmEquipmentCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: translateMessage('common.call'),
-    cancelButtonText: translateMessage('common.cancel'),
+    confirmButtonText: translateMessage('common.action.call'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -419,15 +407,15 @@ const confirmEquipmentCall = () => {
 // 品质呼叫确认
 const confirmQualityCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkstation'));
     return;
   }
   ElMessageBox({
-    title: '品质呼叫',
+    title: translateMessage('mes.auto.qualityCall_92f677'),
     message: h('div', null, [
       h('p', null, [
         h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
@@ -444,8 +432,8 @@ const confirmQualityCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: translateMessage('common.call'),
-    cancelButtonText: translateMessage('common.cancel'),
+    confirmButtonText: translateMessage('common.action.call'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -466,15 +454,15 @@ const confirmQualityCall = () => {
 // 制程呼叫确认
 const confirmProductCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkstation'));
     return;
   }
   ElMessageBox({
-    title: '制程呼叫',
+    title: translateMessage('mes.auto.processCall_a79068'),
     message: h('div', null, [
       h('p', null, [
         h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
@@ -491,8 +479,8 @@ const confirmProductCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: translateMessage('common.call'),
-    cancelButtonText: translateMessage('common.cancel'),
+    confirmButtonText: translateMessage('common.action.call'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -513,15 +501,15 @@ const confirmProductCall = () => {
 // 动力呼叫
 const confirmPowerCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkstation'));
     return;
   }
   ElMessageBox({
-    title: '动力呼叫',
+    title: translateMessage('mes.auto.powerCall_22eaff'),
     message: h('div', null, [
       h('p', null, [
         h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }),
@@ -538,8 +526,8 @@ const confirmPowerCall = () => {
     showClose: true,
     closeOnClickModal: false,
     closeOnPressEscape: false,
-    confirmButtonText: translateMessage('common.call'),
-    cancelButtonText: translateMessage('common.cancel'),
+    confirmButtonText: translateMessage('common.action.call'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     dangerouslyUseHTMLString: true,
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -560,15 +548,15 @@ const confirmPowerCall = () => {
 // 治具呼叫确认函数
 const confirmFixtureCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkstation'));
     return;
   }
   ElMessageBox({
-    title: '治具呼叫',
+    title: translateMessage('mes.auto.fixtureCall_5bb216'),
     message: h('div', null, [
       h('p', null, [
         h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }),
@@ -585,8 +573,8 @@ const confirmFixtureCall = () => {
     showClose: true,
     closeOnClickModal: false,
     closeOnPressEscape: false,
-    confirmButtonText: translateMessage('common.call'),
-    cancelButtonText: translateMessage('common.cancel'),
+    confirmButtonText: translateMessage('common.action.call'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     dangerouslyUseHTMLString: true,
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -607,15 +595,15 @@ const confirmFixtureCall = () => {
 // 其他呼叫确认
 const confirmOtherCall = () => {
   if (!podConfig.value.workCenter) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkCenter'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkCenter'));
     return;
   }
   if (!podConfig.value.resourceType) {
-    proxy.$modal.msgWarning(translateMessage('feedback.selectAWorkstation'));
+    proxy.$modal.msgWarning(translateMessage('mes.notice.selectAWorkstation'));
     return;
   }
   ElMessageBox({
-    title: '其他呼叫',
+    title: translateMessage('mes.auto.otherCalls_22497b'),
     message: h('div', null, [
       h('p', null, [
         h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
@@ -632,8 +620,8 @@ const confirmOtherCall = () => {
     showClose: true,
     closeOnClickModal: false, // 点击遮罩层不关闭
     closeOnPressEscape: false, // 按ESC键不关闭
-    confirmButtonText: translateMessage('common.call'),
-    cancelButtonText: translateMessage('common.cancel'),
+    confirmButtonText: translateMessage('common.action.call'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     dangerouslyUseHTMLString: true, // 必须设置为 true
     beforeClose: (action, instance, done) => {
       if (action === 'confirm') {
@@ -656,8 +644,8 @@ const handleMaterialCall = async () => {
     workCenter: podConfig.value.workCenter,
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
-    title: '物料呼叫',
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + '呼叫物料问题',
+    title: translateMessage('mes.auto.materialCall_3537a1'),
+    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callForMaterialIssues_47c0c8'),
     messageType: 1,
     priority: 2,
     status: 1
@@ -670,8 +658,8 @@ const handleEquipmentCall = async () => {
     workCenter: podConfig.value.workCenter,
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
-    title: '设备呼叫',
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + '呼叫设备问题',
+    title: translateMessage('mes.auto.deviceCall_0bf121'),
+    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callingEquipmentIssues_35fd91'),
     messageType: 1,
     priority: 3,
     status: 1
@@ -684,8 +672,8 @@ const handleQualityCall = async () => {
     workCenter: podConfig.value.workCenter,
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
-    title: '品质呼叫',
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + '呼叫品质问题',
+    title: translateMessage('mes.auto.qualityCall_92f677'),
+    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callQualityIssues_51399c'),
     messageType: 1,
     priority: 4,
     status: 1
@@ -698,8 +686,8 @@ const handleProductCall = async () => {
     workCenter: podConfig.value.workCenter,
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
-    title: '制程呼叫',
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + '呼叫制程问题',
+    title: translateMessage('mes.auto.processCall_a79068'),
+    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callProcessIssues_c40ebb'),
     messageType: 1,
     priority: 4,
     status: 1
@@ -713,8 +701,8 @@ const handlePowerCall = async () => {
     workCenter: podConfig.value.workCenter,
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
-    title: '动力呼叫',
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + '呼叫动力问题',
+    title: translateMessage('mes.auto.powerCall_22eaff'),
+    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callPowerIssues_ed73c5'),
     messageType: 1,
     priority: 2,
     status: 1
@@ -727,8 +715,8 @@ const handleOtherCall = async () => {
     workCenter: podConfig.value.workCenter,
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
-    title: '其他呼叫',
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + '呼叫生产问题',
+    title: translateMessage('mes.auto.otherCalls_22497b'),
+    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callProductionIssues_6bfbca'),
     messageType: 1,
     priority: 1,
     status: 1
@@ -742,8 +730,8 @@ const handleFixtureCall = async () => {
     workCenter: podConfig.value.workCenter,
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
-    title: '治具呼叫',
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + '呼叫治具问题',
+    title: translateMessage('mes.auto.fixtureCall_5bb216'),
+    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callForFixtureIssues_e8a112'),
     messageType: 1,
     priority: 3,
     status: 1

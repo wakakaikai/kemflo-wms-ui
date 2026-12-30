@@ -1,6 +1,6 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
-import { ShopOrderReportVO, ShopOrderReportForm, ShopOrderReportQuery, ShopOrderReportEmployeeDurationQuery, ShopOrderReportEmployeeDurationSummaryVO, ShopOrderReportEmployeeDurationDetailVO, ShopOrderReportEmployeeDurationDuplicateVO, ShopOrderReportEmployeeDurationChartVO, ImmediateShopOrderQuery, ImmediateShopOrderVO, ImmediateOperationQuery, ImmediateOperationVO, ImmediateSfcQuery, ImmediateSfcVO } from '@/api/mes/shopOrderReport/types';
+import { ShopOrderReportVO, ShopOrderReportForm, ShopOrderReportQuery, ShopOrderReportPanelVO, ShopOrderReportEmployeeDurationQuery, ShopOrderReportEmployeeDurationSummaryVO, ShopOrderReportEmployeeDurationDetailVO, ShopOrderReportEmployeeDurationDuplicateVO, ShopOrderReportEmployeeDurationChartVO, ImmediateShopOrderQuery, ImmediateShopOrderVO, ImmediateOperationQuery, ImmediateOperationVO, ImmediateSfcQuery, ImmediateSfcVO } from '@/api/mes/shopOrderReport/types';
 
 /**
  * 查询工单开工完工-APP列表
@@ -13,6 +13,14 @@ export const listShopOrderReport = (query?: ShopOrderReportQuery): AxiosPromise<
     url: '/mes/shopOrderReport/list',
     method: 'get',
     params: query
+  });
+};
+
+export const getWorkPanelReportPanel = (params: { workCenter?: string; resrce?: string; shopOrder?: string }): AxiosPromise<ShopOrderReportPanelVO> => {
+  return request({
+    url: '/mes/shopOrderReport/panel',
+    method: 'get',
+    params
   });
 };
 

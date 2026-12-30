@@ -4,35 +4,35 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
-              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerCode')" prop="customerCode">
+              <el-input v-model="queryParams.customerCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.customerName')" prop="customerName">
-              <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerName')" prop="customerName">
+              <el-input v-model="queryParams.customerName" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.customerOrderNo')" prop="customerNo">
-              <el-input v-model="queryParams.customerNo" placeholder="请输入客户订单号" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.label.customerOrderNo')" prop="customerNo">
+              <el-input v-model="queryParams.customerNo" :placeholder="$t('common.message.enter', { field: $t('common.label.customerOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.shippingDate')" prop="deliveryTime">
-              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.shippingDate') })" :shortcuts="shortcuts" />
+            <el-form-item :label="$t('common.fields.shippingDate')" prop="deliveryTime">
+              <el-date-picker v-model="queryParams.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.shippingDate') })" :shortcuts="shortcuts" />
             </el-form-item>
-            <el-form-item :label="$t('fields.material')" prop="item">
-              <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.material')" prop="item">
+              <el-input v-model="queryParams.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
-              <el-input v-model="queryParams.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.previousItemNumber')" prop="oldItem">
+              <el-input v-model="queryParams.oldItem" :placeholder="$t('common.message.enter', { field: $t('common.fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialDescription')" prop="itemDesc">
-              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialDescription')" prop="itemDesc">
+              <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="statusList" style="width: 308px">
-              <el-select v-model="queryParams.statusList" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="5">
+            <el-form-item :label="$t('common.label.status')" prop="statusList" style="width: 308px">
+              <el-select v-model="queryParams.statusList" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })" clearable multiple collapse-tags collapse-tags-tooltip :max-collapse-tags="5">
                 <el-option v-for="dict in wms_shipping_notice_status" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -43,14 +43,13 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-dropdown trigger="hover">
-            <el-button type="primary">
-              字段筛选<el-icon class="el-icon--right"><arrow-down /></el-icon>
+            <el-button type="primary"> {{ $t('wms.auto.fieldFiltering_2fafdf') }}<el-icon class="el-icon--right"><arrow-down /></el-icon>
             </el-button>
             <template #dropdown>
               <el-dropdown-menu class="dropdown-menu">
                 <el-row :gutter="20" type="flex" class="row-flex">
                   <el-col :span="12">
-                    <el-checkbox v-model="checkAll" :indeterminate="isIndeterminate" @change="handleCheckAllChange">全选</el-checkbox>
+                    <el-checkbox v-model="checkAll" :indeterminate="isIndeterminate" @change="handleCheckAllChange">{{ $t('mes.lineLeader.clockIn.selectAllOnline') }}</el-checkbox>
                   </el-col>
                   <el-checkbox-group v-model="checkedColumns" @change="handleCheckedColumnChange">
                     <el-col v-for="item in tableColumnList" :key="item.value" :span="12" :offset="2">
@@ -64,7 +63,7 @@
             </template>
           </el-dropdown>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:shippingNotice:print']" color="#626aef" plain icon="Printer" @click="handlePrint"> {{ $t('fields.print') }}</el-button>
+            <el-button v-hasPermi="['wms:shippingNotice:print']" color="#626aef" plain icon="Printer" @click="handlePrint"> {{ $t('common.fields.print') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -86,8 +85,8 @@
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="55" align="center"  />
-        <el-table-column :label="(queryParams.deliveryTime ? parseTime(queryParams.deliveryTime, '{y}-{m}-{d}') : '') + ' 出货单'">
-          <el-table-column :label="$t('common.status')" align="center" prop="status">
+        <el-table-column :label="(queryParams.deliveryTime ? parseTime(queryParams.deliveryTime, '{y}-{m}-{d}') : '') + $t('wms.auto.shippingList_ed3e66')">
+          <el-table-column :label="$t('common.label.status')" align="center" prop="status">
             <template #default="scope">
               <dict-tag :options="wms_shipping_notice_status" :value="scope.row.status" />
             </template>
@@ -107,7 +106,7 @@
           <table cellspacing="0" cellpadding="0" border="1" style="height: auto; width: 100%">
             <caption style="margin-bottom: 10px; font-size: 22px; font-weight: bold">
               {{
-                (queryParams.deliveryTime ? parseTime(queryParams.deliveryTime, '{y}-{m}-{d}') : '') + ' 出货单'
+                (queryParams.deliveryTime ? parseTime(queryParams.deliveryTime, '{y}-{m}-{d}') : '') + $t('wms.auto.shippingList_ed3e66')
               }}
             </caption>
             <thead>
@@ -171,64 +170,64 @@ const checkedColumns = ref([]);
 const defaultTableColumnList = [
   {
     value: 'customerCode',
-    label: '客户代码',
+    label: translateMessage('common.fields.customerCode'),
     disabled: true
   },
   {
     value: 'customerName',
-    label: '客户名称',
+    label: translateMessage('common.fields.customerName'),
     disabled: true
   },
   {
     value: 'qrCode',
-    label: '二维码',
+    label: translateMessage('wms.printDesigner.barcodeTypes.qrcode2d'),
     disabled: true
   }
 ];
 const tableColumnList = [
   {
     value: 'customerCode',
-    label: '客户代码',
+    label: translateMessage('common.fields.customerCode'),
     disabled: true
   },
   {
     value: 'customerName',
-    label: '客户名称',
+    label: translateMessage('common.fields.customerName'),
     disabled: true
   },
   {
     value: 'qrCode',
-    label: '二维码',
+    label: translateMessage('wms.printDesigner.barcodeTypes.qrcode2d'),
     disabled: true
   },
   {
     value: 'customerNo',
-    label: '客户订单号',
+    label: translateMessage('common.label.customerOrderNumber'),
     disabled: false
   },
   {
     value: 'deliveryDestination',
-    label: '目的地',
+    label: translateMessage('common.label.destination'),
     disabled: false
   },
   {
     value: 'item',
-    label: '物料',
+    label: translateMessage('common.entity.material'),
     disabled: false
   },
   {
     value: 'oldItem',
-    label: '旧料号',
+    label: translateMessage('common.fields.previousItemNumber'),
     disabled: false
   },
   {
     value: 'itemDesc',
-    label: '物料描述',
+    label: translateMessage('common.fields.materialDescription'),
     disabled: false
   },
   {
     value: 'qty',
-    label: '出货数量',
+    label: translateMessage('common.label.shipmentQuantity'),
     disabled: false
   },
   // {
@@ -237,7 +236,7 @@ const tableColumnList = [
   // },
   {
     value: 'remark',
-    label: '备注',
+    label: translateMessage('common.fields.remark'),
     disabled: false
   }
 ];
@@ -259,7 +258,7 @@ watch(
 );
 const shortcuts = [
   {
-    text: '前天',
+    text: translateMessage('wms.auto.theDayBeforeYesterday_f25223'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() - 3600 * 1000 * 48);
@@ -267,7 +266,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('wms.auto.yesterday_59c4fc'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() - 3600 * 1000 * 24);
@@ -275,11 +274,11 @@ const shortcuts = [
     }
   },
   {
-    text: '今天',
+    text: translateMessage('wms.auto.today_17e83c'),
     value: new Date()
   },
   {
-    text: '明天',
+    text: translateMessage('wms.auto.tomorrow_b76ce2'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() + 3600 * 1000 * 24);
@@ -287,7 +286,7 @@ const shortcuts = [
     }
   },
   {
-    text: '后天',
+    text: translateMessage('wms.auto.theDayAfterTomorrow_639e8f'),
     value: () => {
       const date = new Date();
       date.setTime(date.getTime() + 3600 * 1000 * 48);
@@ -450,7 +449,7 @@ const handlePrint = () => {
     updateBatchShippingNotice({ shippingNoticeBoList: checkedShippingNoticeList.value });
     handleQuery();
   } else {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectDataToPrint'));
+    proxy?.$modal.msgWarning(translateMessage('wms.shippingNotice.selectDataToPrint'));
   }
 };
 

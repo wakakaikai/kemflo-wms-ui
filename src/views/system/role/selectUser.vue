@@ -1,31 +1,31 @@
 <template>
   <el-row>
-    <el-dialog v-model="visible" :title="$t('pages.selectUser')" width="800px" top="5vh" append-to-body>
+    <el-dialog v-model="visible" :title="$t('system.role.selectUser')" width="800px" top="5vh" append-to-body>
       <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-        <el-form-item :label="$t('fields.accountAlt')" prop="userName">
-          <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.accountAlt')" prop="userName">
+          <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
-          <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.enter', { field: $t('fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.mobilePhone')" prop="phonenumber">
+          <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
         </el-form-item>
       </el-form>
       <el-row>
         <el-table ref="tableRef" border :data="userList" height="260px" @row-click="clickRow" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="55"></el-table-column>
-          <el-table-column :label="$t('fields.accountAlt')" prop="userName" :show-overflow-tooltip="true" />
-          <el-table-column :label="$t('fields.fullName')" prop="nickName" :show-overflow-tooltip="true" />
-          <el-table-column :label="$t('fields.email')" prop="email" :show-overflow-tooltip="true" />
-          <el-table-column :label="$t('pages.mobile')" prop="phonenumber" :show-overflow-tooltip="true" />
-          <el-table-column :label="$t('common.status')" align="center" prop="status">
+          <el-table-column :label="$t('common.fields.accountAlt')" prop="userName" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('common.fields.fullName')" prop="nickName" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('common.fields.email')" prop="email" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('common.label.mobile')" prop="phonenumber" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('common.label.status')" align="center" prop="status">
             <template #default="scope">
               <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
           </el-table-column>
-          <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180">
+          <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180">
             <template #default="scope">
               <span>{{ proxy.parseTime(scope.row.createTime) }}</span>
             </template>
@@ -35,8 +35,8 @@
       </el-row>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="handleSelectUser">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="handleSelectUser">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -116,11 +116,11 @@ const handleSelectUser = async () => {
   const roleId = queryParams.roleId;
   const ids = userIds.value.join(',');
   if (ids == '') {
-    proxy?.$modal.msgError(translateMessage('feedback.selectUsersToAssign'));
+    proxy?.$modal.msgError(translateMessage('system.role.selectUsersToAssign'));
     return;
   }
   await authUserSelectAll({ roleId, userIds: ids });
-  proxy?.$modal.msgSuccess(translateMessage('feedback.assigned'));
+  proxy?.$modal.msgSuccess(translateMessage('system.role.assigned'));
   emit('ok');
   visible.value = false;
 };

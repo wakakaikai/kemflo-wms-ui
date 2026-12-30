@@ -1,22 +1,22 @@
 <template>
   <el-dialog v-model="visible" :title="title" width="520px" append-to-body :close-on-click-modal="false" @closed="onClosed">
     <el-form ref="formRef" :model="form" :rules="rules" label-width="88px">
-      <el-form-item :label="$t('fields.formName')" prop="formName">
-        <el-input v-model="form.formName" :placeholder="$t('common.enter', { field: $t('fields.formName') })" maxlength="64" show-word-limit />
+      <el-form-item :label="$t('common.fields.formName')" prop="formName">
+        <el-input v-model="form.formName" :placeholder="$t('common.message.enter', { field: $t('common.fields.formName') })" maxlength="64" show-word-limit />
       </el-form-item>
-      <el-form-item :label="$t('fields.formCode')" prop="formCode">
-        <el-input v-model="form.formCode" placeholder="请输入表单编码，如 yong_hu" maxlength="64" :disabled="!!form.id" />
+      <el-form-item :label="$t('common.fields.formCode')" prop="formCode">
+        <el-input v-model="form.formCode" :placeholder="$t('lowcode.auto.pleaseEnterTheForm_277868')" maxlength="64" :disabled="!!form.id" />
       </el-form-item>
-      <el-form-item :label="$t('common.status')" prop="status">
+      <el-form-item :label="$t('common.label.status')" prop="status">
         <el-radio-group v-model="form.status">
-          <el-radio value="0">{{ $t('pages.normal') }}</el-radio>
-          <el-radio value="1">停用</el-radio>
+          <el-radio value="0">{{ $t('common.label.normal') }}</el-radio>
+          <el-radio value="1">{{ $t('common.label.disabled') }}</el-radio>
         </el-radio-group>
       </el-form-item>
     </el-form>
     <template #footer>
-      <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-      <el-button type="primary" :loading="submitting" @click="submit">{{ $t('common.confirm') }}</el-button>
+      <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+      <el-button type="primary" :loading="submitting" @click="submit">{{ $t('common.action.confirm') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -46,7 +46,7 @@ const rules: FormRules = {
   formName: [{ required: true, message: requiredFieldMessage('formName', 'enter'), trigger: 'blur' }],
   formCode: [
     { required: true, message: requiredFieldMessage('formCode', 'enter'), trigger: 'blur' },
-    { pattern: /^[a-z][a-z0-9_]*$/, message: validationMessage('validation.startWithALowercaseLetter'), trigger: 'blur' }
+    { pattern: /^[a-z][a-z0-9_]*$/, message: validationMessage('common.validation.startWithALowercaseLetter'), trigger: 'blur' }
   ]
 };
 

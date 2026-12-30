@@ -1,10 +1,7 @@
 <template>
   <div class="spray-result-tab">
     <div class="page-head">
-      <div>
-        <h1>{{ $t('pages.scheduleResults') }}</h1>
-        <p>{{ $t('pages.scheduledStartAndFinishTimesAndEfficiencyByOrder') }}</p>
-      </div>
+      <h1>{{ $t('mes.shopOrderReport.scheduleResults') }}</h1>
     </div>
 
     <div v-if="statCards.length" class="stat-grid">
@@ -17,7 +14,7 @@
     </div>
 
     <div class="card" style="margin-top: 18px">
-      <div class="card-title">{{ $t('pages.timelineGanttChart') }}</div>
+      <div class="card-title">{{ $t('mes.shopOrderReport.timelineGanttChart') }}</div>
       <div v-if="ganttModel" class="gantt">
         <div class="gantt-axis">
           <span class="gantt-axis-spacer"></span>
@@ -32,64 +29,65 @@
           </div>
         </div>
         <div class="gantt-legend">
-          <div class="legend-item"><span class="legend-color" style="background: #16a34a"></span>{{ resultIncludesDefects ? $t('adminText.allUnits') : $t('adminText.goodUnits') }}</div>
-          <div class="legend-item"><span class="legend-color" style="background: #94a3b8"></span>{{ $t('pages.plannedProductionQuantity') }}</div>
-          <div class="legend-item"><span class="legend-color" style="background: #f97316"></span>{{ $t('pages.powderChange') }}</div>
+          <div class="legend-item"><span class="legend-color" style="background: #16a34a"></span>{{ resultIncludesDefects ? $t('report.mesReportHRDifferenceData.allUnits') : $t('report.mesReportHRDifferenceData.goodUnits') }}</div>
+          <div class="legend-item"><span class="legend-color" style="background: #94a3b8"></span>{{ $t('mes.shopOrderReport.plannedProductionQuantity') }}</div>
+          <div class="legend-item"><span class="legend-color" style="background: #f97316"></span>{{ $t('mes.shopOrderReport.powderChange') }}<template v-if="hasPreparation"> / {{ $t('mes.shopOrderReport.preparation') }}</template></div>
         </div>
       </div>
-      <div v-else class="empty">{{ $t('pages.noScheduleResults') }}</div>
+      <div v-else class="empty">{{ $t('mes.shopOrderReport.noScheduleResults') }}</div>
     </div>
 
     <div class="card" style="margin-top: 18px">
       <div class="card-title title-row">
-        <span>{{ $t('pages.scheduleDetails') }}</span>
-        <span v-if="scheduleRows.length && calculatedPayload && !canSubmit && !submitting" class="text-orange-600">{{ $t('sprayReport.recalculate') }}</span>
-        <el-button type="primary" :loading="submitting" :disabled="!scheduleRows.length || !canSubmit" @click="submitReports(scheduleRows)">{{ $t('pages.submitProductionReport') }}</el-button>
+        <span>{{ $t('mes.shopOrderReport.scheduleDetails') }}</span>
+        <span v-if="scheduleRows.length && calculatedPayload && !canSubmit && !submitting" class="text-orange-600">{{ $t('mes.shopOrderReport.sprayReport.recalculate') }}</span>
+        <el-button type="primary" :loading="submitting" :disabled="!scheduleRows.length || !canSubmit" @click="submitReports(scheduleRows)">{{ $t('mes.shopOrderReport.submitProductionReport') }}</el-button>
       </div>
       <div class="table-scroll">
         <table class="schedule-table">
           <thead>
             <tr>
-              <th>{{ $t('pages.noLabel') }}</th>
-              <th>{{ $t('fields.type') }}</th>
-              <th>{{ $t('pages.source') }}</th>
-              <th>{{ $t('fields.workOrderNumber') }}</th>
-              <th>{{ $t('fields.itemNumber') }}</th>
-              <th>{{ $t('pages.powderItem') }}</th>
-              <th>{{ $t('pages.productName') }}</th>
-              <th>{{ $t('fields.goodQuantity') }}</th>
-              <th>{{ $t('pages.defectQuantity') }}</th>
-              <th>{{ $t('pages.scheduledQuantity') }}</th>
-              <th>{{ $t('pages.theoreticalMinutes') }}</th>
-              <th>{{ $t('pages.theoreticalShare') }}</th>
-              <th>{{ $t('pages.standardHeadcount') }}</th>
-              <th>{{ $t('pages.laborShare') }}</th>
-              <th>{{ $t('fields.startTime') }}</th>
-              <th>{{ $t('pages.finishTime') }}</th>
-              <th>{{ $t('pages.machineTimeMin') }}</th>
-              <th>{{ $t('pages.laborTimeMin') }}</th>
-              <th>{{ $t('pages.qualityRate') }}</th>
-              <th>{{ $t('sprayReport.availability') }}</th>
-              <th>{{ $t('pages.performance') }}</th>
+              <th>{{ $t('mes.shopOrderReport.noLabel') }}</th>
+              <th>{{ $t('common.fields.type') }}</th>
+              <th>{{ $t('mes.shopOrderReport.source') }}</th>
+              <th>{{ $t('common.fields.workOrderNumber') }}</th>
+              <th>{{ $t('common.fields.itemNumber') }}</th>
+              <th>{{ $t('mes.shopOrderReport.powderItem') }}</th>
+              <th>{{ $t('mes.shopOrderReport.productName') }}</th>
+              <th>{{ $t('common.fields.goodQuantity') }}</th>
+              <th>{{ $t('mes.shopOrderReport.defectQuantity') }}</th>
+              <th>{{ $t('mes.shopOrderReport.scheduledQuantity') }}</th>
+              <th>{{ $t('common.fields.standardCapacity') }}</th>
+              <th>{{ $t('common.label.standardHeadcount') }}</th>
+              <th>{{ $t('mes.shopOrderReport.theoreticalMinutes') }}</th>
+              <th>{{ $t('mes.shopOrderReport.theoreticalShare') }}</th>
+              <th>{{ $t('mes.shopOrderReport.laborShare') }}</th>
+              <th>{{ $t('common.fields.startTime') }}</th>
+              <th>{{ $t('mes.shopOrderReport.finishTime') }}</th>
+              <th>{{ $t('mes.shopOrderReport.machineTimeMin') }}</th>
+              <th>{{ $t('mes.shopOrderReport.laborTimeMin') }}</th>
+              <th>{{ $t('common.label.qualityRate') }}</th>
+              <th>{{ $t('mes.shopOrderReport.sprayReport.availability') }}</th>
+              <th>{{ $t('common.label.performance') }}</th>
               <th>OEE</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="r in scheduleRows" :key="r.seq">
+            <tr v-for="(r, index) in scheduleRows" :key="r.seq">
               <td>{{ r.seq }}</td>
               <td>
-                <span class="badge" :class="r.kind === 'changeover' ? 'badge-orange' : 'badge-blue'">
-                  {{ r.kind === 'changeover' ? $t('pages.powderChange') : $t('pages.production') }}
+                <span class="badge" :class="r.kind !== 'production' ? 'badge-orange' : 'badge-blue'">
+                  {{ r.kind === 'preparation' ? $t('mes.shopOrderReport.preparation') : r.kind === 'changeover' ? $t('mes.shopOrderReport.powderChange') : $t('mes.shopOrderReport.production') }}
                 </span>
               </td>
               <td>
-                <span v-if="r.kind !== 'changeover'" class="tag" :class="r.is_manual ? 'tag-manual' : 'tag-import'">{{ r.is_manual ? $t('pages.manual') : $t('common.import') }}</span>
+                <span v-if="r.kind === 'production'" class="tag" :class="r.is_manual ? 'tag-manual' : 'tag-import'">{{ r.is_manual ? $t('mes.shopOrderReport.manual') : $t('common.action.import') }}</span>
               </td>
               <td>{{ r.work_order_no || '—' }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : r.material_code || '—' }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : r.powder || '—' }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : r.material_code || '—' }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : r.powder || '—' }}</td>
               <td :title="r.material_name">{{ String(r.material_name || '').slice(0, 18) }}</td>
-              <template v-if="r.kind === 'changeover'">
+              <template v-if="r.kind !== 'production'">
                 <td>—</td>
                 <td>—</td>
               </template>
@@ -98,49 +96,50 @@
                 <td>{{ Number(r.defect_qty ?? r.qty_scrapped ?? 0).toFixed(3) }}</td>
               </template>
               <td>
-                <template v-if="r.kind !== 'changeover'">
+                <template v-if="r.kind === 'production'">
                   {{ Number(r.actual_qty ?? 0).toFixed(3) }}
                   <span class="qty-source" :class="hasActualQuantity(r) ? 'qty-source-actual' : 'qty-source-plan'">
-                    {{ hasActualQuantity(r) ? $t('pages.actual') : $t('pages.planned') }}
+                    {{ hasActualQuantity(r) ? $t('mes.shopOrderReport.actual') : $t('common.label.planned') }}
                   </span>
                 </template>
                 <span v-else>—</span>
               </td>
-              <td>{{ r.kind === 'changeover' ? '—' : theoryMinutes(r).toFixed(3) }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : percent(Number(r.weight || 0)) }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : standardPersonNumber(r).toFixed(3) }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : percent(Number(r.person_weight || 0)) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : sprayCapacity(r).toFixed(3) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : standardPersonNumber(r).toFixed(3) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : theoryMinutes(r).toFixed(3) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : theoryShares[index] }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : laborShares[index] }}</td>
               <td>{{ r.start_time }}</td>
               <td>{{ r.end_time }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : Number(r.effective_duration ?? r.load_duration ?? 0).toFixed(3) }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : Number(r.person_time ?? 0).toFixed(3) }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : percent(Number(r.good_rate || 0) / 100) }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : percent(Number(r.time_rate || 0) / 100) }}</td>
-              <td>{{ r.kind === 'changeover' ? '—' : percent(Number(r.speed_rate || 0) / 100) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : Number(r.effective_duration ?? r.load_duration ?? 0).toFixed(3) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : Number(r.person_time ?? 0).toFixed(3) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : percent(Number(r.good_rate || 0) / 100) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : percent(Number(r.time_rate || 0) / 100) }}</td>
+              <td>{{ r.kind !== 'production' ? '—' : percent(Number(r.speed_rate || 0) / 100) }}</td>
               <td>
-                <span v-if="r.kind !== 'changeover'" class="badge" :class="Number(r.oee || 0) >= 0.8 ? 'badge-green' : 'badge-blue'">{{ percent(Number(r.oee || 0), 1) }}</span>
+                <span v-if="r.kind === 'production'" class="badge" :class="Number(r.oee || 0) >= 0.8 ? 'badge-green' : 'badge-blue'">{{ percent(Number(r.oee || 0), 1) }}</span>
               </td>
             </tr>
             <tr v-if="!scheduleRows.length">
-              <td colspan="22" class="empty">{{ $t('pages.calculateTheScheduleInDailyReportingFirst') }}</td>
+              <td colspan="23" class="empty">{{ $t('mes.shopOrderReport.calculateTheScheduleInDailyReportingFirst') }}</td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
     <div class="card" style="margin-top: 18px" v-if="employeeSchedules.length">
-      <div class="card-title">{{ $t('pages.workCenterAttendance') }}</div>
+      <div class="card-title">{{ $t('mes.shopOrderReport.workCenterAttendance') }}</div>
       <div class="table-scroll employee-table-scroll">
         <table class="schedule-table">
           <thead>
             <tr>
-              <th>{{ $t('fields.employeeNumberAlt') }}</th>
-              <th>{{ $t('fields.fullName') }}</th>
-              <th>{{ $t('fields.workCenter') }}</th>
-              <th>{{ $t('fields.clockInTime') }}</th>
-              <th>{{ $t('fields.clockOutTime') }}</th>
-              <th>{{ $t('pages.breakMin') }}</th>
-              <th>{{ $t('pages.effectiveMinutes') }}</th>
+              <th>{{ $t('common.fields.employeeNumberAlt') }}</th>
+              <th>{{ $t('common.fields.fullName') }}</th>
+              <th>{{ $t('common.fields.workCenter') }}</th>
+              <th>{{ $t('common.fields.clockInTime') }}</th>
+              <th>{{ $t('common.fields.clockOutTime') }}</th>
+              <th>{{ $t('mes.shopOrderReport.breakMin') }}</th>
+              <th>{{ $t('mes.shopOrderReport.effectiveMinutes') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -161,15 +160,23 @@
 </template>
 
 <script setup lang="ts">
-import { inject, onMounted } from 'vue';
+import { computed, inject, onMounted } from 'vue';
+import { sprayCapacity } from './sprayCapacity';
+import { displayShares } from './sprayOee';
 import { SPRAY_SCHEDULE_CONTEXT } from './sprayScheduleContext';
 
 const state = inject(SPRAY_SCHEDULE_CONTEXT);
 if (!state) throw new Error('spray schedule context is not provided');
 const { resultIncludesDefects, calculatedPayload, loadResultReports, statCards, ganttModel, scheduleRows, employeeSchedules, standardPersonNumberOf, hasActualQuantity, submitReports, submitting, canSubmit } = state;
 
+const sharesFor = (field: 'weight' | 'person_weight') =>
+  computed(() => displayShares(scheduleRows.value.map((row: any) => (row.kind === 'production' ? row[field] : 0))));
+const theoryShares = sharesFor('weight');
+const laborShares = sharesFor('person_weight');
+
 // 使用计算快照，避免草稿修改后显示值和提交的工时、OEE 不一致。
-const standardPersonNumber = (row: any) => Number(row.personNumber ?? row.person_number ?? standardPersonNumberOf(row) ?? 0);
+const hasPreparation = computed(() => scheduleRows.value.some((row: any) => row.kind === 'preparation'));
+const standardPersonNumber = (row: any) => Number(row.standardPersonNumber ?? row.standard_person_number ?? row.personNumber ?? row.person_number ?? standardPersonNumberOf(row) ?? 0);
 const theoryMinutes = (row: any) => Number(row.theory_time || 0) * 60;
 const percent = (value: number, digits = 2) => `${(Math.max(0, Number(value) || 0) * 100).toFixed(digits)}%`;
 onMounted(() => loadResultReports());
@@ -177,20 +184,14 @@ onMounted(() => loadResultReports());
 
 <style scoped>
 .spray-result-tab .page-head {
-  padding: 12px 4px 18px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid #e5edf7;
+  padding: 4px 4px 0;
+  margin-bottom: 10px;
 }
 
 .spray-result-tab .page-head h1 {
   color: #123b68;
   font-size: 24px;
   letter-spacing: 0.5px;
-}
-
-.spray-result-tab .page-head p {
-  color: #7890aa;
-  margin-top: 6px;
 }
 
 .spray-result-tab .card {

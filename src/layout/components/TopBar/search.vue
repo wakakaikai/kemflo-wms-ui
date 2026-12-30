@@ -7,7 +7,7 @@
           v-model="state.menuQuery"
           class="layout-search-dialog__autocomplete"
           :fetch-suggestions="menuSearch"
-          :placeholder="$t('fields.searchAlt')"
+          :placeholder="$t('common.fields.searchAlt')"
           :fit-input-width="true"
           @select="onHandleSelect"
         >

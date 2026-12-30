@@ -3,15 +3,15 @@
     <el-card>
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item :label="$t('fields.customerCode')" prop="customerCode">
-            <HistoryInput v-model="queryParams.customerCode" :config="customerCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.customerCode')" prop="customerCode">
+            <HistoryInput v-model="queryParams.customerCode" :config="customerCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.customerName')" prop="customerName">
-            <el-input v-model="queryParams.customerName" :placeholder="$t('common.enter', { field: $t('fields.customerName') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.customerName')" prop="customerName">
+            <el-input v-model="queryParams.customerName" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerName') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -23,25 +23,26 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.customerCode')" align="left" prop="customerCode" />
-        <el-table-column :label="$t('fields.customerName')" align="left" prop="customerName" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.customerCode')" align="left" prop="customerCode" />
+        <el-table-column :label="$t('common.fields.customerName')" align="left" prop="customerName" show-overflow-tooltip />
 <!--        <el-table-column label="联系人" align="center" prop="contactPerson" />-->
 <!--        <el-table-column label="电话" align="center" prop="phone" />-->
-        <el-table-column :label="$t('fields.address')" align="left" prop="address" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.address')" align="left" prop="address" show-overflow-tooltip />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="Customer" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listCustomer } from '@/api/wms/customer';
 import { CustomerVO, CustomerQuery, CustomerForm } from '@/api/wms/customer/types';
 import useDialog from '@/hooks/useDialog';
@@ -87,7 +88,7 @@ const data = reactive<PageData<CustomerForm, CustomerQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 const emit = defineEmits(['customerSelectCallBack']);
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择客户'
+  title: translateMessage('wms.auto.selectCustomer_302216')
 });
 
 /** 客户代码搜索历史缓存 */

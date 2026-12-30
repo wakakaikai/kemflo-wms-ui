@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderReport:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderReport:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderReport:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderReport:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderReport:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderReport:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderReport:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderReport:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,53 +40,53 @@
 
       <el-table v-loading="loading" :data="shopOrderReportList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('fields.shift')" align="center" prop="productionShift" />
-        <el-table-column :label="$t('fields.workerCount')" align="center" prop="personNumber" />
-        <el-table-column :label="$t('fields.machineCount')" align="center" prop="machineNumber" />
-        <el-table-column :label="$t('fields.modulus')" align="center" prop="moduleNumber" />
-        <el-table-column :label="$t('fields.productionStartTime')" align="center" prop="startDateTime" width="180">
+        <el-table-column :label="$t('common.fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.fields.shift')" align="center" prop="productionShift" />
+        <el-table-column :label="$t('common.fields.workerCount')" align="center" prop="personNumber" />
+        <el-table-column :label="$t('common.fields.machineCount')" align="center" prop="machineNumber" />
+        <el-table-column :label="$t('common.fields.modulus')" align="center" prop="moduleNumber" />
+        <el-table-column :label="$t('common.fields.productionStartTime')" align="center" prop="startDateTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.startDateTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.completionTime')" align="center" prop="endDateTime" width="180">
+        <el-table-column :label="$t('common.fields.completionTime')" align="center" prop="endDateTime" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.endDateTime, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.goodQuantity')" align="center" prop="qtyReport" />
-        <el-table-column :label="$t('fields.scrapQuantity')" align="center" prop="qtyScrapped" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status" />
-        <el-table-column :label="$t('fields.productionReportType')" align="center" prop="businessType" />
-        <el-table-column :label="$t('fields.sapWorkOrder')" align="center" prop="erpShopOrder" />
-        <el-table-column :label="$t('fields.sapOperation')" align="center" prop="erpOperation" />
-        <el-table-column :label="$t('fields.elapsedTime')" align="center" prop="totalDuration" />
-        <el-table-column :label="$t('fields.breakDuration')" align="center" prop="restDuration" />
-        <el-table-column :label="$t('fields.operationDuration')" align="center" prop="operationDuration" />
-        <el-table-column :label="$t('fields.stopTime')" align="center" prop="stopDuration" />
-        <el-table-column :label="$t('fields.loadTime')" align="center" prop="loadDuration" />
-        <el-table-column :label="$t('fields.exceptionTime')" align="center" prop="abnormalDuration" />
-        <el-table-column :label="$t('fields.validityPeriod')" align="center" prop="effectiveDuration" />
-        <el-table-column :label="$t('fields.actualPersonHours')" align="center" prop="personTime" />
-        <el-table-column :label="$t('fields.actualAttendanceDuration')" align="center" prop="employeeTotalDuration" />
-        <el-table-column :label="$t('fields.actualOperatorTime')" align="center" prop="employeeOperationDuration" />
-        <el-table-column :label="$t('fields.reportResult')" align="center" prop="reportResult" />
-        <el-table-column :label="$t('fields.reportResultDescription')" align="center" prop="reportMessage" />
-        <el-table-column :label="$t('fields.reportCount')" align="center" prop="reportCount" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180" />
-        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="180" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.goodQuantity')" align="center" prop="qtyReport" />
+        <el-table-column :label="$t('common.fields.scrapQuantity')" align="center" prop="qtyScrapped" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status" />
+        <el-table-column :label="$t('common.fields.productionReportType')" align="center" prop="businessType" />
+        <el-table-column :label="$t('common.fields.sapWorkOrder')" align="center" prop="erpShopOrder" />
+        <el-table-column :label="$t('common.fields.sapOperation')" align="center" prop="erpOperation" />
+        <el-table-column :label="$t('common.fields.elapsedTime')" align="center" prop="totalDuration" />
+        <el-table-column :label="$t('common.fields.breakDuration')" align="center" prop="restDuration" />
+        <el-table-column :label="$t('common.fields.operationDuration')" align="center" prop="operationDuration" />
+        <el-table-column :label="$t('common.fields.stopTime')" align="center" prop="stopDuration" />
+        <el-table-column :label="$t('common.fields.loadTime')" align="center" prop="loadDuration" />
+        <el-table-column :label="$t('common.fields.exceptionTime')" align="center" prop="abnormalDuration" />
+        <el-table-column :label="$t('common.fields.validityPeriod')" align="center" prop="effectiveDuration" />
+        <el-table-column :label="$t('common.fields.actualPersonHours')" align="center" prop="personTime" />
+        <el-table-column :label="$t('common.fields.actualAttendanceDuration')" align="center" prop="employeeTotalDuration" />
+        <el-table-column :label="$t('common.fields.actualOperatorTime')" align="center" prop="employeeOperationDuration" />
+        <el-table-column :label="$t('common.fields.reportResult')" align="center" prop="reportResult" />
+        <el-table-column :label="$t('common.fields.reportResultDescription')" align="center" prop="reportMessage" />
+        <el-table-column :label="$t('common.fields.reportCount')" align="center" prop="reportCount" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180" />
+        <el-table-column :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" width="180" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:shopOrderReport:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:shopOrderReport:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -98,125 +98,125 @@
     <!-- 添加或修改工单开工完工-APP对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderReportFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.shift')" prop="productionShift">
-          <el-input v-model="form.productionShift" :placeholder="$t('common.enter', { field: $t('fields.shift') })" />
+        <el-form-item :label="$t('common.fields.shift')" prop="productionShift">
+          <el-input v-model="form.productionShift" :placeholder="$t('common.message.enter', { field: $t('common.fields.shift') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workerCount')" prop="personNumber">
-          <el-input v-model="form.personNumber" :placeholder="$t('common.enter', { field: $t('fields.workerCount') })" />
+        <el-form-item :label="$t('common.fields.workerCount')" prop="personNumber">
+          <el-input v-model="form.personNumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.workerCount') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.machineCount')" prop="machineNumber">
-          <el-input v-model="form.machineNumber" :placeholder="$t('common.enter', { field: $t('fields.machineCount') })" />
+        <el-form-item :label="$t('common.fields.machineCount')" prop="machineNumber">
+          <el-input v-model="form.machineNumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.machineCount') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.modulus')" prop="moduleNumber">
-          <el-input v-model="form.moduleNumber" :placeholder="$t('common.enter', { field: $t('fields.modulus') })" />
+        <el-form-item :label="$t('common.fields.modulus')" prop="moduleNumber">
+          <el-input v-model="form.moduleNumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.modulus') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.productionStartTime')" prop="startDateTime">
-          <el-date-picker clearable v-model="form.startDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.productionStartTime') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.productionStartTime')" prop="startDateTime">
+          <el-date-picker clearable v-model="form.startDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.productionStartTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.completionTime')" prop="endDateTime">
-          <el-date-picker clearable v-model="form.endDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.completionTime') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.completionTime')" prop="endDateTime">
+          <el-date-picker clearable v-model="form.endDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.completionTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.goodQuantity')" prop="qtyReport">
-          <el-input v-model="form.qtyReport" :placeholder="$t('common.enter', { field: $t('fields.goodQuantity') })" />
+        <el-form-item :label="$t('common.fields.goodQuantity')" prop="qtyReport">
+          <el-input v-model="form.qtyReport" :placeholder="$t('common.message.enter', { field: $t('common.fields.goodQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.scrapQuantity')" prop="qtyScrapped">
-          <el-input v-model="form.qtyScrapped" :placeholder="$t('common.enter', { field: $t('fields.scrapQuantity') })" />
+        <el-form-item :label="$t('common.fields.scrapQuantity')" prop="qtyScrapped">
+          <el-input v-model="form.qtyScrapped" :placeholder="$t('common.message.enter', { field: $t('common.fields.scrapQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.sapWorkOrder')" prop="erpShopOrder">
-          <el-input v-model="form.erpShopOrder" :placeholder="$t('common.enter', { field: $t('fields.sapWorkOrder') })" />
+        <el-form-item :label="$t('common.fields.sapWorkOrder')" prop="erpShopOrder">
+          <el-input v-model="form.erpShopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.sapWorkOrder') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.sapOperation')" prop="erpOperation">
-          <el-input v-model="form.erpOperation" :placeholder="$t('common.enter', { field: $t('fields.sapOperation') })" />
+        <el-form-item :label="$t('common.fields.sapOperation')" prop="erpOperation">
+          <el-input v-model="form.erpOperation" :placeholder="$t('common.message.enter', { field: $t('common.fields.sapOperation') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.elapsedTime')" prop="totalDuration">
-          <el-input v-model="form.totalDuration" :placeholder="$t('common.enter', { field: $t('fields.elapsedTime') })" />
+        <el-form-item :label="$t('common.fields.elapsedTime')" prop="totalDuration">
+          <el-input v-model="form.totalDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.elapsedTime') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.breakDuration')" prop="restDuration">
-          <el-input v-model="form.restDuration" :placeholder="$t('common.enter', { field: $t('fields.breakDuration') })" />
+        <el-form-item :label="$t('common.fields.breakDuration')" prop="restDuration">
+          <el-input v-model="form.restDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.breakDuration') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.operationDuration')" prop="operationDuration">
-          <el-input v-model="form.operationDuration" :placeholder="$t('common.enter', { field: $t('fields.operationDuration') })" />
+        <el-form-item :label="$t('common.fields.operationDuration')" prop="operationDuration">
+          <el-input v-model="form.operationDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.operationDuration') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.stopTime')" prop="stopDuration">
-          <el-input v-model="form.stopDuration" :placeholder="$t('common.enter', { field: $t('fields.stopTime') })" />
+        <el-form-item :label="$t('common.fields.stopTime')" prop="stopDuration">
+          <el-input v-model="form.stopDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.stopTime') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.loadTime')" prop="loadDuration">
-          <el-input v-model="form.loadDuration" :placeholder="$t('common.enter', { field: $t('fields.loadTime') })" />
+        <el-form-item :label="$t('common.fields.loadTime')" prop="loadDuration">
+          <el-input v-model="form.loadDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.loadTime') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.exceptionTime')" prop="abnormalDuration">
-          <el-input v-model="form.abnormalDuration" :placeholder="$t('common.enter', { field: $t('fields.exceptionTime') })" />
+        <el-form-item :label="$t('common.fields.exceptionTime')" prop="abnormalDuration">
+          <el-input v-model="form.abnormalDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.exceptionTime') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.validityPeriod')" prop="effectiveDuration">
-          <el-input v-model="form.effectiveDuration" :placeholder="$t('common.enter', { field: $t('fields.validityPeriod') })" />
+        <el-form-item :label="$t('common.fields.validityPeriod')" prop="effectiveDuration">
+          <el-input v-model="form.effectiveDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.validityPeriod') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.actualPersonHours')" prop="personTime">
-          <el-input v-model="form.personTime" :placeholder="$t('common.enter', { field: $t('fields.actualPersonHours') })" />
+        <el-form-item :label="$t('common.fields.actualPersonHours')" prop="personTime">
+          <el-input v-model="form.personTime" :placeholder="$t('common.message.enter', { field: $t('common.fields.actualPersonHours') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.reportResult')" prop="reportResult">
-          <el-input v-model="form.reportResult" :placeholder="$t('common.enter', { field: $t('fields.reportResult') })" />
+        <el-form-item :label="$t('common.fields.reportResult')" prop="reportResult">
+          <el-input v-model="form.reportResult" :placeholder="$t('common.message.enter', { field: $t('common.fields.reportResult') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.reportResultDescription')" prop="reportMessage">
-          <el-input v-model="form.reportMessage" :placeholder="$t('common.enter', { field: $t('fields.reportResultDescription') })" />
+        <el-form-item :label="$t('common.fields.reportResultDescription')" prop="reportMessage">
+          <el-input v-model="form.reportMessage" :placeholder="$t('common.message.enter', { field: $t('common.fields.reportResultDescription') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.reportCount')" prop="reportCount">
-          <el-input v-model="form.reportCount" :placeholder="$t('common.enter', { field: $t('fields.reportCount') })" />
+        <el-form-item :label="$t('common.fields.reportCount')" prop="reportCount">
+          <el-input v-model="form.reportCount" :placeholder="$t('common.message.enter', { field: $t('common.fields.reportCount') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.organizationId')" prop="belongOrgId">
-          <el-input v-model="form.belongOrgId" :placeholder="$t('common.enter', { field: $t('fields.organizationId') })" />
+        <el-form-item :label="$t('common.fields.organizationId')" prop="belongOrgId">
+          <el-input v-model="form.belongOrgId" :placeholder="$t('common.message.enter', { field: $t('common.fields.organizationId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.tenantOrganizationId')" prop="tenantOrgId">
-          <el-input v-model="form.tenantOrgId" :placeholder="$t('common.enter', { field: $t('fields.tenantOrganizationId') })" />
+        <el-form-item :label="$t('common.fields.tenantOrganizationId')" prop="tenantOrgId">
+          <el-input v-model="form.tenantOrgId" :placeholder="$t('common.message.enter', { field: $t('common.fields.tenantOrganizationId') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.creatorId')" prop="createUserId">
-          <el-input v-model="form.createUserId" :placeholder="$t('common.enter', { field: $t('fields.creatorId') })" />
+        <el-form-item :label="$t('common.fields.creatorId')" prop="createUserId">
+          <el-input v-model="form.createUserId" :placeholder="$t('common.message.enter', { field: $t('common.fields.creatorId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.recordCreator')" prop="creator">
-          <el-input v-model="form.creator" :placeholder="$t('common.enter', { field: $t('fields.recordCreator') })" />
+        <el-form-item :label="$t('common.fields.recordCreator')" prop="creator">
+          <el-input v-model="form.creator" :placeholder="$t('common.message.enter', { field: $t('common.fields.recordCreator') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lastEditorId')" prop="modifyUserId">
-          <el-input v-model="form.modifyUserId" :placeholder="$t('common.enter', { field: $t('fields.lastEditorId') })" />
+        <el-form-item :label="$t('common.fields.lastEditorId')" prop="modifyUserId">
+          <el-input v-model="form.modifyUserId" :placeholder="$t('common.message.enter', { field: $t('common.fields.lastEditorId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lastEditor')" prop="updater">
-          <el-input v-model="form.updater" :placeholder="$t('common.enter', { field: $t('fields.lastEditor') })" />
+        <el-form-item :label="$t('common.fields.lastEditor')" prop="updater">
+          <el-input v-model="form.updater" :placeholder="$t('common.message.enter', { field: $t('common.fields.lastEditor') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lastUpdateTime')" prop="modifyTime">
-          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.lastUpdateTime') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.lastUpdateTime')" prop="modifyTime">
+          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.lastUpdateTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.deletionFlagField')" prop="deleteFlag">
-          <el-input v-model="form.deleteFlag" :placeholder="$t('common.enter', { field: $t('fields.deletionFlagField') })" />
+        <el-form-item :label="$t('common.fields.deletionFlagField')" prop="deleteFlag">
+          <el-input v-model="form.deleteFlag" :placeholder="$t('common.message.enter', { field: $t('common.fields.deletionFlagField') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lockVersion')" prop="auditDataVersion">
-          <el-input v-model="form.auditDataVersion" :placeholder="$t('common.enter', { field: $t('fields.lockVersion') })" />
+        <el-form-item :label="$t('common.fields.lockVersion')" prop="auditDataVersion">
+          <el-input v-model="form.auditDataVersion" :placeholder="$t('common.message.enter', { field: $t('common.fields.lockVersion') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.ownerOrganizationId')" prop="secBuId">
-          <el-input v-model="form.secBuId" :placeholder="$t('common.enter', { field: $t('fields.ownerOrganizationId') })" />
+        <el-form-item :label="$t('common.fields.ownerOrganizationId')" prop="secBuId">
+          <el-input v-model="form.secBuId" :placeholder="$t('common.message.enter', { field: $t('common.fields.ownerOrganizationId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.ownerEmployeeId')" prop="secUserId">
-          <el-input v-model="form.secUserId" :placeholder="$t('common.enter', { field: $t('fields.ownerEmployeeId') })" />
+        <el-form-item :label="$t('common.fields.ownerEmployeeId')" prop="secUserId">
+          <el-input v-model="form.secUserId" :placeholder="$t('common.message.enter', { field: $t('common.fields.ownerEmployeeId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.ownerCompanyId')" prop="secOuId">
-          <el-input v-model="form.secOuId" :placeholder="$t('common.enter', { field: $t('fields.ownerCompanyId') })" />
+        <el-form-item :label="$t('common.fields.ownerCompanyId')" prop="secOuId">
+          <el-input v-model="form.secOuId" :placeholder="$t('common.message.enter', { field: $t('common.fields.ownerCompanyId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.actualAttendanceDuration')" prop="employeeTotalDuration">
-          <el-input v-model="form.employeeTotalDuration" :placeholder="$t('common.enter', { field: $t('fields.actualAttendanceDuration') })" />
+        <el-form-item :label="$t('common.fields.actualAttendanceDuration')" prop="employeeTotalDuration">
+          <el-input v-model="form.employeeTotalDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.actualAttendanceDuration') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.actualOperatorTime')" prop="employeeOperationDuration">
-          <el-input v-model="form.employeeOperationDuration" :placeholder="$t('common.enter', { field: $t('fields.actualOperatorTime') })" />
+        <el-form-item :label="$t('common.fields.actualOperatorTime')" prop="employeeOperationDuration">
+          <el-input v-model="form.employeeOperationDuration" :placeholder="$t('common.message.enter', { field: $t('common.fields.actualOperatorTime') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -450,7 +450,7 @@ const submitForm = () => {
       } else {
         await addShopOrderReport(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -462,7 +462,7 @@ const handleDelete = async (row?: ShopOrderReportVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('appStartAndFinishRecord', _ids)).finally(() => (loading.value = false));
   await delShopOrderReport(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

@@ -1,11 +1,11 @@
 <template>
-  <el-form-item :label="$t('pages.sortOrder')" class="inv-sort-form-item">
+  <el-form-item :label="$t('common.label.sortOrder')" class="inv-sort-form-item">
     <div class="inv-sort-bar">
       <div v-for="(field, index) in fields" :key="field.key" class="inv-sort-item">
         <el-checkbox v-model="field.enabled" @change="emitChange">{{ field.label }}</el-checkbox>
         <el-select v-model="field.order" size="small" style="width: 78px" :disabled="!field.enabled" @change="emitChange">
-          <el-option label="升序" value="asc" />
-          <el-option label="降序" value="desc" />
+          <el-option :label="$t('wms.common.ascending')" value="asc" />
+          <el-option :label="$t('wms.common.descending')" value="desc" />
         </el-select>
         <el-button-group>
           <el-button size="small" :disabled="index === 0" @click="move(index, -1)">↑</el-button>

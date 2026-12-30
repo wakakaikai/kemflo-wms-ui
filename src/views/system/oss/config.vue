@@ -4,21 +4,21 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.configurationKey')" prop="configKey">
-              <el-input v-model="queryParams.configKey" :placeholder="$t('fields.configurationKey')" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.configurationKey')" prop="configKey">
+              <el-input v-model="queryParams.configKey" :placeholder="$t('common.fields.configurationKey')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.bucketName')" prop="bucketName">
-              <el-input v-model="queryParams.bucketName" :placeholder="$t('common.enter', { field: $t('fields.bucketName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.bucketName')" prop="bucketName">
+              <el-input v-model="queryParams.bucketName" :placeholder="$t('common.message.enter', { field: $t('common.fields.bucketName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="是否默认" prop="status">
-              <el-select v-model="queryParams.status" :placeholder="$t('common.choose', { field: $t('fields.status') })" clearable>
-                <el-option key="0" :label="$t('pages.yes')" value="0" />
-                <el-option key="1" :label="$t('pages.no')" value="1" />
+            <el-form-item :label="$t('system.auto.defaultOrNot_8f91be')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })" clearable>
+                <el-option key="0" :label="$t('common.label.yes')" value="0" />
+                <el-option key="1" :label="$t('common.label.no')" value="1" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,16 +29,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:ossConfig:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['system:ossConfig:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:ossConfig:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"
-              >{{ $t('common.edit') }}</el-button
+              >{{ $t('common.action.edit') }}</el-button
             >
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:ossConfig:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              {{ $t('common.delete') }}
+              {{ $t('common.action.delete') }}
             </el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList"></right-toolbar>
@@ -47,31 +47,31 @@
 
       <el-table v-loading="loading" border :data="ossConfigList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" label="主建" align="center" prop="ossConfigId" />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.configurationKey')" align="center" prop="configKey" />
-        <el-table-column v-if="columns[2].visible" :label="$t('fields.site')" align="center" prop="endpoint" width="200" />
-        <el-table-column v-if="columns[3].visible" label="自定义域名" align="center" prop="domain" width="200" />
-        <el-table-column v-if="columns[4].visible" :label="$t('fields.bucketName')" align="center" prop="bucketName" />
-        <el-table-column v-if="columns[5].visible" label="前缀" align="center" prop="prefix" />
-        <el-table-column v-if="columns[6].visible" label="域" align="center" prop="region" />
-        <el-table-column v-if="columns[7].visible" :label="$t('fields.bucketPermissionType')" align="center" prop="accessPolicy">
+        <el-table-column v-if="columns[0].visible" :label="$t('system.auto.primaryKey_611fe5')" align="center" prop="ossConfigId" />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.configurationKey')" align="center" prop="configKey" />
+        <el-table-column v-if="columns[2].visible" :label="$t('common.fields.site')" align="center" prop="endpoint" width="200" />
+        <el-table-column v-if="columns[3].visible" :label="$t('system.auto.customDomainName_5e1973')" align="center" prop="domain" width="200" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.fields.bucketName')" align="center" prop="bucketName" />
+        <el-table-column v-if="columns[5].visible" :label="$t('system.auto.prefix_969de5')" align="center" prop="prefix" />
+        <el-table-column v-if="columns[6].visible" :label="$t('system.auto.domain_e7083a')" align="center" prop="region" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.fields.bucketPermissionType')" align="center" prop="accessPolicy">
           <template #default="scope">
             <el-tag v-if="scope.row.accessPolicy === '0'" type="warning">private</el-tag>
             <el-tag v-if="scope.row.accessPolicy === '1'" type="success">public</el-tag>
             <el-tag v-if="scope.row.accessPolicy === '2'" type="info">custom</el-tag>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[8].visible" label="是否默认" align="center" prop="status">
+        <el-table-column v-if="columns[8].visible" :label="$t('system.auto.defaultOrNot_8f91be')" align="center" prop="status">
           <template #default="scope">
             <el-switch v-model="scope.row.status" active-value="0" inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" fixed="right" align="center" width="150" class-name="small-padding">
+        <el-table-column :label="$t('common.label.operations')" fixed="right" align="center" width="150" class-name="small-padding">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button v-hasPermi="['system:ossConfig:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['system:ossConfig:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -83,58 +83,58 @@
     <!-- 添加或修改对象存储配置对话框 -->
     <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="800px" append-to-body>
       <el-form ref="ossConfigFormRef" :model="form" :rules="rules" label-width="120px">
-        <el-form-item :label="$t('fields.configurationKey')" prop="configKey">
-          <el-input v-model="form.configKey" :placeholder="$t('common.enter', { field: $t('fields.configurationKey') })" />
+        <el-form-item :label="$t('common.fields.configurationKey')" prop="configKey">
+          <el-input v-model="form.configKey" :placeholder="$t('common.message.enter', { field: $t('common.fields.configurationKey') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.site')" prop="endpoint">
-          <el-input v-model="form.endpoint" :placeholder="$t('common.enter', { field: $t('fields.site') })">
+        <el-form-item :label="$t('common.fields.site')" prop="endpoint">
+          <el-input v-model="form.endpoint" :placeholder="$t('common.message.enter', { field: $t('common.fields.site') })">
             <template #prefix>
               <span style="color: #999">{{ protocol }}</span>
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item label="自定义域名" prop="domain">
-          <el-input v-model="form.domain" placeholder="请输入自定义域名">
+        <el-form-item :label="$t('system.auto.customDomainName_5e1973')" prop="domain">
+          <el-input v-model="form.domain" :placeholder="$t('system.auto.pleaseEnterACustom_4f3685')">
             <template #prefix>
               <span style="color: #999">{{ protocol }}</span>
             </template>
           </el-input>
         </el-form-item>
         <el-form-item label="accessKey" prop="accessKey">
-          <el-input v-model="form.accessKey" :placeholder="$t('common.enter', { field: $t('fields.accesskey') })" />
+          <el-input v-model="form.accessKey" :placeholder="$t('common.message.enter', { field: $t('common.fields.accesskey') })" />
         </el-form-item>
         <el-form-item label="secretKey" prop="secretKey">
-          <el-input v-model="form.secretKey" placeholder="请输入秘钥" show-password />
+          <el-input v-model="form.secretKey" :placeholder="$t('system.auto.pleaseEnterTheSecret_0ef0e8')" show-password />
         </el-form-item>
-        <el-form-item :label="$t('fields.bucketName')" prop="bucketName">
-          <el-input v-model="form.bucketName" :placeholder="$t('common.enter', { field: $t('fields.bucketName') })" />
+        <el-form-item :label="$t('common.fields.bucketName')" prop="bucketName">
+          <el-input v-model="form.bucketName" :placeholder="$t('common.message.enter', { field: $t('common.fields.bucketName') })" />
         </el-form-item>
-        <el-form-item label="前缀" prop="prefix">
-          <el-input v-model="form.prefix" placeholder="请输入前缀" />
+        <el-form-item :label="$t('system.auto.prefix_969de5')" prop="prefix">
+          <el-input v-model="form.prefix" :placeholder="$t('system.auto.pleaseEnterThePrefix_6a42c3')" />
         </el-form-item>
-        <el-form-item label="是否HTTPS">
+        <el-form-item :label="$t('system.auto.isItHttps_09c2ac')">
           <el-radio-group v-model="form.isHttps">
             <el-radio v-for="dict in sys_yes_no" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item :label="$t('fields.bucketPermissionType')">
+        <el-form-item :label="$t('common.fields.bucketPermissionType')">
           <el-radio-group v-model="form.accessPolicy">
             <el-radio value="0">private</el-radio>
             <el-radio value="1">public</el-radio>
             <el-radio value="2">custom</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="域" prop="region">
-          <el-input v-model="form.region" placeholder="请输入域" />
+        <el-form-item :label="$t('system.auto.domain_e7083a')" prop="region">
+          <el-input v-model="form.region" :placeholder="$t('system.auto.pleaseEnterTheDomain_63d034')" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -168,15 +168,15 @@ const dialog = reactive<DialogOption>({
 
 // 列显隐信息
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `主建`, visible: false },
-  { key: 1, label: `配置key`, visible: true },
-  { key: 2, label: `访问站点`, visible: true },
-  { key: 3, label: `自定义域名`, visible: true },
-  { key: 4, label: `桶名称`, visible: true },
-  { key: 5, label: `前缀`, visible: true },
-  { key: 6, label: `域`, visible: true },
-  { key: 7, label: `桶权限类型`, visible: true },
-  { key: 8, label: `状态`, visible: true }
+  { key: 0, label: translateMessage('system.auto.primaryKey_611fe5'), visible: false },
+  { key: 1, label: translateMessage('common.fields.configurationKey'), visible: true },
+  { key: 2, label: translateMessage('common.fields.site'), visible: true },
+  { key: 3, label: translateMessage('system.auto.customDomainName_5e1973'), visible: true },
+  { key: 4, label: translateMessage('common.fields.bucketName'), visible: true },
+  { key: 5, label: translateMessage('system.auto.prefix_969de5'), visible: true },
+  { key: 6, label: translateMessage('system.auto.domain_e7083a'), visible: true },
+  { key: 7, label: translateMessage('common.fields.bucketPermissionType'), visible: true },
+  { key: 8, label: translateMessage('common.fields.status'), visible: true }
 ]);
 
 const initFormData: OssConfigForm = {
@@ -211,7 +211,7 @@ const data = reactive<PageData<OssConfigForm, OssConfigQuery>>({
       {
         min: 2,
         max: 200,
-        message: validationMessage('validation.accesskeyMustBe2To'),
+        message: validationMessage('common.validation.accesskeyMustBe2To'),
         trigger: 'blur'
       }
     ],
@@ -220,7 +220,7 @@ const data = reactive<PageData<OssConfigForm, OssConfigQuery>>({
       {
         min: 2,
         max: 100,
-        message: validationMessage('validation.secretkeyMustBe2To'),
+        message: validationMessage('common.validation.secretkeyMustBe2To'),
         trigger: 'blur'
       }
     ],
@@ -229,7 +229,7 @@ const data = reactive<PageData<OssConfigForm, OssConfigQuery>>({
       {
         min: 2,
         max: 100,
-        message: validationMessage('validation.bucketnameMustBe2To'),
+        message: validationMessage('common.validation.bucketnameMustBe2To'),
         trigger: 'blur'
       }
     ],
@@ -238,7 +238,7 @@ const data = reactive<PageData<OssConfigForm, OssConfigQuery>>({
       {
         min: 2,
         max: 100,
-        message: validationMessage('validation.endpointMustBe2To'),
+        message: validationMessage('common.validation.endpointMustBe2To'),
         trigger: 'blur'
       }
     ],
@@ -309,7 +309,7 @@ const submitForm = () => {
       } else {
         await addOssConfig(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.added'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.added'));
       dialog.visible = false;
       await getList();
     }
@@ -336,7 +336,7 @@ const handleDelete = async (row?: OssConfigVO) => {
   loading.value = true;
   await delOssConfig(ossConfigIds).finally(() => (loading.value = false));
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 
 onMounted(() => {

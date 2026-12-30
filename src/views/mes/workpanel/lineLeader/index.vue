@@ -5,32 +5,32 @@
         <div class="panel-hero">
           <div class="info-card-grid" :class="{ 'is-empty': !podConfig.shopOrder }">
             <button type="button" class="info-card info-card--action" @click="openResourceDialog">
-              <span>{{ $t('fields.resource') }}</span>
-              <strong>{{ podConfig.resource || '点击选择' }}</strong>
-              <em>{{ podConfig.resourceDesc || '选择资源后可加载工单' }}</em>
+              <span>{{ $t('common.fields.resource') }}</span>
+              <strong>{{ podConfig.resource || $t('mes.lineLeader.select') }}</strong>
+              <em>{{ podConfig.resourceDesc || $t('mes.lineLeader.resourceFirst') }}</em>
             </button>
             <button type="button" class="info-card info-card--action" @click="openShopOrderDialog">
-              <span>{{ $t('fields.workOrder') }}</span>
-              <strong>{{ podConfig.shopOrder || '点击选择' }}</strong>
+              <span>{{ $t('common.fields.workOrder') }}</span>
+              <strong>{{ podConfig.shopOrder || $t('mes.lineLeader.select') }}</strong>
             </button>
             <div class="info-card">
-              <span>{{ $t('fields.materialCode') }}</span>
+              <span>{{ $t('common.fields.materialCode') }}</span>
               <strong>{{ podConfig.plannedItem || '-' }}</strong>
             </div>
             <div class="info-card info-card--wide">
-              <span>{{ $t('fields.materialDescription') }}</span>
+              <span>{{ $t('common.fields.materialDescription') }}</span>
               <strong>{{ podConfig.shopOrderDesc || '-' }}</strong>
             </div>
             <div class="info-card">
-              <span>{{ $t('fields.plannedQuantity') }}</span>
+              <span>{{ $t('common.fields.plannedQuantity') }}</span>
               <strong>{{ formatIntegerValue(podConfig.qtyToBuild) }}</strong>
             </div>
             <div class="info-card">
-              <span>{{ $t('fields.releaseQuantity') }}</span>
+              <span>{{ $t('common.fields.releaseQuantity') }}</span>
               <strong>{{ formatIntegerValue(podConfig.qtyReleased) }}</strong>
             </div>
             <div class="info-card">
-              <span>{{ $t('fields.completedQuantity') }}</span>
+              <span>{{ $t('common.fields.completedQuantity') }}</span>
               <strong>{{ formatIntegerValue(podConfig.qtyDone) }}</strong>
             </div>
           </div>
@@ -40,70 +40,70 @@
               <el-icon>
                 <DocumentAdd />
               </el-icon>
-              {{ $t('orderRelease.title') }}
+              {{ $t('mes.orderRelease.title') }}
             </el-button>
             <el-button color="#3b82f6" class="text-white" @click="openWorkStartPage">
               <el-icon>
                 <VideoPlay />
               </el-icon>
-              {{ $t('pages.startProduction') }}
+              {{ $t('mes.lineLeader.startProduction') }}
             </el-button>
             <el-button color="#22c55e" class="text-white" @click="openWorkCompletePage()">
               <el-icon>
                 <CircleCheck />
               </el-icon>
-              {{ $t('pages.reportCompletion') }}
+              {{ $t('mes.lineLeader.reportCompletion') }}
             </el-button>
             <el-button color="#10b981" class="text-white" @click="handleStaffOnline">
               <el-icon>
                 <User />
               </el-icon>
-              {{ $t('clockIn.swipeIn') }}
+              {{ $t('mes.lineLeader.clockIn.swipeIn') }}
             </el-button>
             <el-button color="#ef4444" class="text-white" @click="handleStaffOffline">
               <el-icon>
                 <UserFilled />
               </el-icon>
-              {{ $t('clockIn.swipeOut') }}
+              {{ $t('mes.lineLeader.clockIn.swipeOut') }}
             </el-button>
             <el-button color="#0f766e" class="text-white" @click="openWorkCenterEmployeeDialog">
               <el-icon>
                 <User />
               </el-icon>
-              {{ $t('clockIn.centerTitle') }}
+              {{ $t('mes.lineLeader.clockIn.centerTitle') }}
             </el-button>
             <el-button plain type="primary" @click="openEmployeeFavoriteDialog">
               <el-icon>
                 <Star />
               </el-icon>
-              {{ $t('clockIn.favorites') }}
+              {{ $t('mes.lineLeader.clockIn.favorites') }}
             </el-button>
           </div>
         </div>
 
         <div class="records-section">
           <div class="detail-header">
-            <span>开工/完工记录</span>
+            <span>{{ $t('mes.lineLeader.startAndCompletionRecords') }}</span>
             <div class="records-actions">
-              <el-button v-if="selectedReport?.status === 0" type="primary" @click="openWorkCompletePage(selectedReport)">完工登记</el-button>
-              <el-button v-if="selectedReport?.status === 4 || selectedReport?.status === 7" type="warning" @click="openWorkCompletePage(selectedReport)">重新报工</el-button>
-              <el-button v-if="selectedReport?.status === 8" type="warning" @click="handleRetryCancelReport(selectedReport)">重新取消SAP报工</el-button>
-              <el-button v-if="selectedReport?.status === 0" type="danger" @click="handleReplayReport(selectedReport)">删除开工</el-button>
-              <el-button v-if="selectedReport?.status === 1 || selectedReport?.status === 4 || selectedReport?.status === 7" type="danger" @click="handleReplayReport(selectedReport)">取消完工状态</el-button>
-              <el-button v-if="selectedReport?.status === 3" type="danger" @click="handleReplayReport(selectedReport)">取消SAP报工</el-button>
-              <el-button v-if="selectedReport?.status === 8" type="primary" @click="handleReplayReport(selectedReport)">恢复报工</el-button>
-              <el-button link type="primary" icon="Refresh" :disabled="!podConfig.shopOrder" @click="() => loadPanelData()">{{ $t('common.refresh') }}</el-button>
+              <el-button v-if="selectedReport?.status === 0" type="primary" @click="openWorkCompletePage(selectedReport)">{{ $t('mes.lineLeader.recordCompletion') }}</el-button>
+              <el-button v-if="selectedReport?.status === 4 || selectedReport?.status === 7" type="warning" @click="openWorkCompletePage(selectedReport)">{{ $t('mes.lineLeader.resubmitReport') }}</el-button>
+              <el-button v-if="selectedReport?.status === 8" type="warning" @click="handleRetryCancelReport(selectedReport)">{{ $t('mes.lineLeader.retrySapReportCancellation') }}</el-button>
+              <el-button v-if="selectedReport?.status === 0" type="danger" @click="handleReplayReport(selectedReport)">{{ $t('mes.shopOrderReport.sprayReport.deleteStart') }}</el-button>
+              <el-button v-if="selectedReport?.status === 1 || selectedReport?.status === 4 || selectedReport?.status === 7" type="danger" @click="handleReplayReport(selectedReport)">{{ $t('mes.lineLeader.undoCompletion') }}</el-button>
+              <el-button v-if="selectedReport?.status === 3" type="danger" @click="handleReplayReport(selectedReport)">{{ $t('mes.lineLeader.cancelSapReport') }}</el-button>
+              <el-button v-if="selectedReport?.status === 8" type="primary" @click="handleReplayReport(selectedReport)">{{ $t('mes.lineLeader.restoreReport') }}</el-button>
+              <el-button link type="primary" icon="Refresh" :disabled="!podConfig.shopOrder" @click="() => loadPanelData()">{{ $t('common.action.refresh') }}</el-button>
             </div>
           </div>
           <div class="records-body" :class="{ 'is-empty': !reportList.length && !loading }">
-            <el-empty v-if="!reportList.length && !loading" description="暂无开工/完工记录" :image-size="72" />
+            <el-empty v-if="!reportList.length && !loading" :description="$t('mes.lineLeader.noStartOrCompletionRecords')" :image-size="72" />
             <el-table v-else ref="reportTableRef" v-loading="loading" :data="reportList" highlight-current-row height="100%" class="records-table" :row-class-name="reportRowClassName" @row-click="handleReportRowClick">
               <el-table-column width="48" align="center">
                 <template #default="{ row }">
                   <el-radio :model-value="selectedReport?.id" :value="row.id" :disabled="!isReportSelectable(row.status)" class="report-row-radio" />
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('common.status')" min-width="100">
+              <el-table-column :label="$t('common.label.status')" min-width="100">
                 <template #default="{ row }">
                   <div class="status-cell">
                     <small>{{ statusLabel(row.status) }}</small>
@@ -111,17 +111,17 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.productionStartTime')" prop="startDateTime" min-width="155" align="center" />
-              <el-table-column :label="$t('fields.completionTime')" prop="endDateTime" min-width="155" align="center" />
-              <el-table-column :label="$t('fields.shift')" prop="productionShift" min-width="90" align="center" />
-              <el-table-column label="人数" prop="personNumber" width="60" align="center" />
-              <el-table-column :label="$t('fields.goodQuantity')" prop="qtyReport" width="90" align="center">
+              <el-table-column :label="$t('common.fields.productionStartTime')" prop="startDateTime" min-width="155" align="center" />
+              <el-table-column :label="$t('common.fields.completionTime')" prop="endDateTime" min-width="155" align="center" />
+              <el-table-column :label="$t('common.fields.shift')" prop="productionShift" min-width="90" align="center" />
+              <el-table-column :label="$t('mes.lineLeader.headcount')" prop="personNumber" width="60" align="center" />
+              <el-table-column :label="$t('common.fields.goodQuantity')" prop="qtyReport" width="90" align="center">
                 <template #default="{ row }">{{ formatIntegerValue(row.qtyReport) }}</template>
               </el-table-column>
-              <el-table-column label="不良数量" prop="qtyScrapped" width="90" align="center">
+              <el-table-column :label="$t('common.label.defectQuantity')" prop="qtyScrapped" width="90" align="center">
                 <template #default="{ row }">{{ formatIntegerValue(row.qtyScrapped) }}</template>
               </el-table-column>
-              <el-table-column :label="$t('fields.reportResult')" min-width="180" show-overflow-tooltip>
+              <el-table-column :label="$t('common.fields.reportResult')" min-width="180" show-overflow-tooltip>
                 <template #default="{ row }">
                   <span v-if="row.reportResult" :class="reportMessageClass(row.reportResult)">{{ row.reportMessage || '' }}</span>
                   <span v-else class="text-gray">-</span>
@@ -152,7 +152,7 @@
         :shift-loading="productionShiftLoading"
         :start-date-time="employeeDialogStartTime"
         :action-date-time="employeeForm.dateTime"
-        :action-time-label="employeeDialog.mode === 'offline' ? $t('fields.clockOutTime') : $t('fields.clockInTime')"
+        :action-time-label="employeeDialog.mode === 'offline' ? $t('common.fields.clockOutTime') : $t('common.fields.clockInTime')"
         :shop-order-online-employees="shopOrderOnlineEmployeeList"
         :work-center-online-employees="workCenterOnlineEmployeeList"
         :report-employee-list="reportEmployeeList"
@@ -177,48 +177,48 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="employeeDialogVisible = false">{{ $t('common.close') }}</el-button>
-        <el-button type="primary" :loading="submitLoading" @click="submitEmployee">{{ employeeDialog.mode === 'offline' ? $t('clockIn.out') : $t('clockIn.in') }}</el-button>
+        <el-button @click="employeeDialogVisible = false">{{ $t('common.action.close') }}</el-button>
+        <el-button type="primary" :loading="submitLoading" @click="submitEmployee">{{ employeeDialog.mode === 'offline' ? $t('mes.lineLeader.clockIn.out') : $t('mes.lineLeader.clockIn.in') }}</el-button>
       </template>
     </el-dialog>
 
-    <el-dialog v-model="favoriteDialogVisible" :title="$t('clockIn.favorites')" width="640px" class="workpanel-action-dialog" append-to-body destroy-on-close>
+    <el-dialog v-model="favoriteDialogVisible" :title="$t('mes.lineLeader.clockIn.favorites')" width="640px" class="workpanel-action-dialog" append-to-body destroy-on-close>
       <div class="favorite-toolbar">
-        <el-input v-model.trim="favoriteForm.employeeId" :placeholder="$t('fields.employeeNumberAlt')" clearable />
-        <el-input v-model.trim="favoriteForm.employeeName" :placeholder="$t('fields.fullName')" clearable />
-        <el-button type="primary" @click="addFavoriteFromForm">添加</el-button>
+        <el-input v-model.trim="favoriteForm.employeeId" :placeholder="$t('common.fields.employeeNumberAlt')" clearable />
+        <el-input v-model.trim="favoriteForm.employeeName" :placeholder="$t('common.fields.fullName')" clearable />
+        <el-button type="primary" @click="addFavoriteFromForm">{{ $t('common.label.add') }}</el-button>
       </div>
       <el-table :data="employeeFavoriteList" max-height="360">
-        <el-table-column :label="$t('fields.employeeNumberAlt')" prop="employeeId" />
-        <el-table-column :label="$t('fields.fullName')" prop="employeeName" />
-        <el-table-column :label="$t('common.operations')" width="90">
+        <el-table-column :label="$t('common.fields.employeeNumberAlt')" prop="employeeId" />
+        <el-table-column :label="$t('common.fields.fullName')" prop="employeeName" />
+        <el-table-column :label="$t('common.label.operations')" width="90">
           <template #default="{ row }">
-            <el-button link type="danger" @click="removeFavorite(row)">{{ $t('pages.remove') }}</el-button>
+            <el-button link type="danger" @click="removeFavorite(row)">{{ $t('common.label.remove') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
     </el-dialog>
 
-    <el-dialog v-model="employeeConflictDialog.visible" :title="$t('clockIn.conflict')" width="760px" append-to-body :close-on-click-modal="false">
-      <el-alert type="warning" :closable="false" show-icon class="mb-[12px]" :title="employeeConflictDialog.status?.message || $t('clockIn.conflictHint')" />
+    <el-dialog v-model="employeeConflictDialog.visible" :title="$t('mes.lineLeader.clockIn.conflict')" width="760px" append-to-body :close-on-click-modal="false">
+      <el-alert type="warning" :closable="false" show-icon class="mb-[12px]" :title="employeeConflictDialog.status?.message || $t('mes.lineLeader.clockIn.conflictHint')" />
       <el-table ref="employeeConflictTableRef" :data="employeeConflictDialog.status?.onlineBindingList || []" max-height="320" @selection-change="handleConflictSelectionChange">
         <el-table-column type="selection" width="48" />
-        <el-table-column :label="$t('clockIn.details')" min-width="420">
+        <el-table-column :label="$t('mes.lineLeader.clockIn.details')" min-width="420">
           <template #default="{ row }">
             {{ formatOnlineBindingDesc(row) }}
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.workCenter')" prop="workCenter" width="120" />
-        <el-table-column :label="$t('fields.workOrderNumber')" prop="shopOrder" width="140" />
-        <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" min-width="170" />
+        <el-table-column :label="$t('common.fields.workCenter')" prop="workCenter" width="120" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" prop="shopOrder" width="140" />
+        <el-table-column :label="$t('common.fields.clockInTime')" prop="onLineTime" min-width="170" />
       </el-table>
       <template #footer>
-        <el-button @click="employeeConflictDialog.visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :loading="submitLoading" @click="confirmEmployeeConflictOnline">{{ $t('clockIn.transferOrder') }}</el-button>
+        <el-button @click="employeeConflictDialog.visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :loading="submitLoading" @click="confirmEmployeeConflictOnline">{{ $t('mes.lineLeader.clockIn.transferOrder') }}</el-button>
       </template>
     </el-dialog>
 
-    <WorkCenterEmployeeDialog v-model="workCenterEmployeeDialogVisible" :work-center="podConfig.workCenter" :resrce="podConfig.resource" @changed="handleWorkCenterEmployeeChanged" />
+    <WorkCenterEmployeeDialog v-model="workCenterEmployeeDialogVisible" :work-center="podConfig.workCenter" :resrce="podConfig.resource" />
     <ReleaseShopOrderDialog ref="releaseShopOrderDialogRef" :pod-config="podConfig" @closed="handleReleaseClosed" />
     <ResourceDialog ref="resourceDialogRef" @resource-call-back="resourceCallBack" />
     <ShopOrderDialog ref="shopOrderDialogRef" :podConfig="podConfig" @shop-order-call-back="shopOrderCallBack" />
@@ -232,7 +232,9 @@ import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'elem
 import { useRouter } from 'vue-router';
 import type { ShopOrderReportVO } from '@/api/mes/shopOrderReport/types';
 import type { ShopOrderReportEmployeeVO } from '@/api/mes/shopOrderReportEmployee/types';
-import { cancelWorkReport, checkEmployeeOnlineStatus, deleteEmployeeFavorite, employeeOffline, employeeOnline, getProductionShiftList, getShopOrderRouterStep, getWorkPanelData, listEmployeeFavorite, retryCancelWorkReport, saveEmployeeFavorite } from '@/api/mes/workpanel';
+import { cancelWorkReport, checkEmployeeOnlineStatus, deleteEmployeeFavorite, employeeOffline, employeeOnline, getProductionShiftList, getShopOrderRouterStep, listEmployeeFavorite, listWorkPanelOnlineBindings, retryCancelWorkReport, saveEmployeeFavorite } from '@/api/mes/workpanel';
+import { getWorkPanelReportPanel } from '@/api/mes/shopOrderReport';
+import { listWorkPanelReportEmployees } from '@/api/mes/shopOrderReportEmployee';
 import type { WorkCenterEmployeeBindingVO, WorkPanelEmployeeFavoriteVO, WorkPanelEmployeeForm, WorkPanelEmployeeOnlineStatusVO, WorkPanelProductionShiftVO, WorkPanelRouterStepVO } from '@/api/mes/workpanel/types';
 
 import ResourceDialog from '@/views/mes/workpanel/components/resourceDialog.vue';
@@ -293,7 +295,6 @@ const productionShiftLoading = ref(false);
 const employeeDialogVisible = ref(false);
 const workCenterEmployeeDialogVisible = ref(false);
 const favoriteDialogVisible = ref(false);
-const onlineEmployeeList = ref<WorkCenterEmployeeBindingVO[]>([]);
 const workCenterOnlineEmployeeList = ref<WorkCenterEmployeeBindingVO[]>([]);
 const reportEmployeeList = ref<ShopOrderReportEmployeeVO[]>([]);
 const routeStepList = ref<WorkPanelRouterStepVO[]>([]);
@@ -301,7 +302,7 @@ const selectedReport = ref<ShopOrderReportVO>();
 const employeeCardInput = ref('');
 const employeePanelTab = ref<'shopOrder' | 'workCenter' | 'history'>('shopOrder');
 const employeeFavoriteList = ref<EmployeeFavorite[]>([]);
-const employeeDialogTitle = computed(() => (employeeDialog.mode === 'offline' ? translateMessage('clockIn.swipeOut') : translateMessage('clockIn.swipeIn')));
+const employeeDialogTitle = computed(() => (employeeDialog.mode === 'offline' ? translateMessage('mes.lineLeader.clockIn.swipeOut') : translateMessage('mes.lineLeader.clockIn.swipeIn')));
 
 const quickForm = reactive({
   productionShift: '',
@@ -309,7 +310,7 @@ const quickForm = reactive({
 });
 
 const employeeDialog = reactive<{ title: string; mode: 'online' | 'offline' }>({
-  title: translateMessage('clockIn.swipeIn'),
+  title: translateMessage('mes.lineLeader.clockIn.swipeIn'),
   mode: 'online'
 });
 
@@ -355,58 +356,55 @@ const formatIntegerValue = (value?: number | string) => {
 
 const requirePanelSelection = () => {
   if (!podConfig.value.resource) {
-    ElMessage.warning(translateMessage('feedback.selectAResourceFirst'));
+    ElMessage.warning(translateMessage('mes.common.selectAResourceFirst'));
     return false;
   }
   if (!podConfig.value.shopOrder) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderNumberFirst'));
+    ElMessage.warning(translateMessage('common.message.selectAWorkOrderNumberFirst'));
     return false;
   }
   return true;
 };
 
+let panelRequest = 0;
 const loadPanelData = async (options?: { keepSelection?: boolean }) => {
-  if (!podConfig.value.shopOrder) {
-    reportList.value = [];
-    onlineEmployeeList.value = [];
-    reportEmployeeList.value = [];
-    selectedReport.value = undefined;
-    return;
-  }
+  const requestId = ++panelRequest;
+  const { resource: resrce, shopOrder } = podConfig.value;
   const keepId = options?.keepSelection ? selectedReport.value?.id : undefined;
-  loading.value = true;
+  if (!options?.keepSelection || !shopOrder) {
+    selectedReport.value = undefined;
+    reportList.value = [];
+    workCenterOnlineEmployeeList.value = [];
+    reportEmployeeList.value = [];
+  }
+  loading.value = Boolean(shopOrder);
+  if (!shopOrder) return;
   try {
-    const res = await getWorkPanelData({
-      workCenter: podConfig.value.workCenter,
-      resrce: podConfig.value.resource,
-      shopOrder: podConfig.value.shopOrder,
-      reportId: selectedReport.value?.id
-    });
-    reportList.value = res.data?.reportList || [];
-    onlineEmployeeList.value = res.data?.onlineEmployeeList || [];
-    reportEmployeeList.value = res.data?.reportEmployeeList || [];
-    if (keepId !== undefined && keepId !== null) {
-      const matched = reportList.value.find((item) => item.id === keepId);
+    const { data } = await getWorkPanelReportPanel({ resrce, shopOrder, workCenter: podConfig.value.workCenter });
+    if (requestId !== panelRequest) return;
+    podConfig.value.workCenter = data?.workCenter || '';
+    reportList.value = data?.reportList || [];
+    if (keepId != null) {
+      const matched = reportList.value.find((item) => String(item.id) === String(keepId));
       selectedReport.value = matched && isReportSelectable(matched.status) ? matched : undefined;
       nextTick(() => reportTableRef.value?.setCurrentRow?.(selectedReport.value));
-    } else if (!options?.keepSelection) {
-      selectedReport.value = undefined;
     }
   } finally {
-    loading.value = false;
+    if (requestId === panelRequest) loading.value = false;
   }
 };
 
 const openResourceDialog = () => resourceDialogRef.value?.openDialog();
 const openShopOrderDialog = () => {
   if (!podConfig.value.resource) {
-    ElMessage.warning(translateMessage('feedback.selectAResourceFirst'));
+    ElMessage.warning(translateMessage('mes.common.selectAResourceFirst'));
     return;
   }
   shopOrderDialogRef.value?.openDialog();
 };
 
 const resourceCallBack = (data: any) => {
+  podConfig.value.workCenter = '';
   podConfig.value.resource = data.resrce;
   podConfig.value.resourceBo = data.handle;
   podConfig.value.resourceDesc = data.description;
@@ -455,7 +453,7 @@ const currentWorkOrderSnapshot = (): WorkOrderSnapshot => ({
 
 const handleQueryRoute = async () => {
   if (!podConfig.value.shopOrder) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderNumberFirst'));
+    ElMessage.warning(translateMessage('common.message.selectAWorkOrderNumberFirst'));
     return;
   }
   routeLoading.value = true;
@@ -494,8 +492,7 @@ const activeEmployeeReport = computed(() => {
 
 const shopOrderOnlineEmployeeList = computed(() => {
   const shopOrder = podConfig.value.shopOrder;
-  if (!shopOrder) return onlineEmployeeList.value;
-  return onlineEmployeeList.value.filter((item) => item.shopOrder === shopOrder);
+  return workCenterOnlineEmployeeList.value.filter((item) => item.shopOrder === shopOrder);
 });
 
 const employeeDialogShopOrder = computed(() => employeeForm.shopOrder || podConfig.value.shopOrder);
@@ -532,27 +529,17 @@ const syncEmployeeDialogContext = () => {
 };
 
 const refreshEmployeeDialogData = async () => {
-  if (!podConfig.value.shopOrder) {
-    onlineEmployeeList.value = [];
-    reportEmployeeList.value = [];
-    workCenterOnlineEmployeeList.value = [];
-    return;
-  }
-  const [shopOrderRes, workCenterRes] = await Promise.all([
-    getWorkPanelData({
-      workCenter: podConfig.value.workCenter,
-      resrce: podConfig.value.resource,
-      shopOrder: podConfig.value.shopOrder
-    }),
-    getWorkPanelData({
-      workCenter: podConfig.value.workCenter,
-      resrce: podConfig.value.resource
-    })
+  const { workCenter, resource: resrce, shopOrder } = podConfig.value;
+  if (!shopOrder) return;
+  const center = { workCenter, resrce };
+  const order = { ...center, shopOrder };
+  const [workCenterRes, reportEmployeeRes] = await Promise.all([
+    listWorkPanelOnlineBindings(center),
+    listWorkPanelReportEmployees(order)
   ]);
-  onlineEmployeeList.value = shopOrderRes.data?.onlineEmployeeList || [];
-  workCenterOnlineEmployeeList.value = workCenterRes.data?.onlineEmployeeList || [];
-  reportEmployeeList.value = shopOrderRes.data?.reportEmployeeList || [];
-  reportList.value = shopOrderRes.data?.reportList || reportList.value;
+  if (shopOrder !== podConfig.value.shopOrder || resrce !== podConfig.value.resource) return;
+  workCenterOnlineEmployeeList.value = workCenterRes.data || [];
+  reportEmployeeList.value = reportEmployeeRes.data || [];
   syncEmployeeDialogContext();
 };
 
@@ -600,7 +587,7 @@ const findCurrentShopOrderStartReport = () => reportList.value.find((item) => it
 const openWorkCompletePage = async (targetReport?: ShopOrderReportVO) => {
   if (targetReport) {
     if (!canCompleteOrRetryReport(targetReport.status)) {
-      ElMessage.warning(translateMessage('feedback.currentStatusPreventsCompletionOrResubmission'));
+      ElMessage.warning(translateMessage('mes.lineLeader.currentStatusPreventsCompletionOrResubmission'));
       return;
     }
     saveRouteCache('workPanelShopOrder', currentWorkOrderSnapshot());
@@ -618,7 +605,7 @@ const openWorkCompletePage = async (targetReport?: ShopOrderReportVO) => {
   await loadPanelData({ keepSelection: true });
   const report = findCurrentShopOrderStartReport();
   if (!report) {
-    ElMessage.warning(translateMessage('feedback.noEligibleStartRecordsOnThisWorkOrder'));
+    ElMessage.warning(translateMessage('mes.lineLeader.noEligibleStartRecordsOnThisWorkOrder'));
     return;
   }
   router.push({
@@ -635,7 +622,7 @@ const handleStaffOffline = () => openEmployeeDialog('offline');
 
 const requireResourceSelection = () => {
   if (!podConfig.value.resource) {
-    ElMessage.warning(translateMessage('feedback.selectAResourceFirst'));
+    ElMessage.warning(translateMessage('mes.common.selectAResourceFirst'));
     return false;
   }
   return true;
@@ -644,10 +631,6 @@ const requireResourceSelection = () => {
 const openWorkCenterEmployeeDialog = () => {
   if (!requireResourceSelection()) return;
   workCenterEmployeeDialogVisible.value = true;
-};
-
-const handleWorkCenterEmployeeChanged = async () => {
-  await loadPanelData({ keepSelection: true });
 };
 
 const openEmployeeDialog = async (mode: 'online' | 'offline') => {
@@ -696,8 +679,8 @@ const formatOnlineBindingDesc = (binding: WorkCenterEmployeeBindingVO) => {
   const employeeId = binding.employeeId || employeeForm.employeeId;
   const params = { id: employeeId, time: binding.onLineTime || '-', center: binding.workCenter || '-' };
   return binding.shopOrder
-    ? translateMessage('clockIn.onOrder', { ...params, order: binding.shopOrder })
-    : translateMessage('clockIn.onCenter', params);
+    ? translateMessage('mes.lineLeader.clockIn.onOrder', { ...params, order: binding.shopOrder })
+    : translateMessage('mes.lineLeader.clockIn.onCenter', params);
 };
 
 const handleConflictSelectionChange = (rows: WorkCenterEmployeeBindingVO[]) => {
@@ -717,7 +700,7 @@ const openEmployeeConflictDialog = (status: WorkPanelEmployeeOnlineStatusVO, pay
 const finishEmployeeAction = async (successMessage: string) => {
   ElMessage.success(successMessage);
   employeeConflictDialog.visible = false;
-  await Promise.all([loadPanelData({ keepSelection: true }), refreshEmployeeDialogData(), loadEmployeeFavorites()]);
+  await Promise.all([refreshEmployeeDialogData(), loadEmployeeFavorites()]);
   resetEmployeeSwipeState();
 };
 
@@ -731,7 +714,7 @@ const performEmployeeOnline = async (payload: WorkPanelEmployeeForm) => {
   } catch {
     /* 收藏失败不阻断上线 */
   }
-  await finishEmployeeAction(translateMessage('clockIn.success', { id: payload.employeeId }));
+  await finishEmployeeAction(translateMessage('mes.lineLeader.clockIn.success', { id: payload.employeeId }));
 };
 
 const submitEmployeeOnline = async () => {
@@ -741,7 +724,7 @@ const submitEmployeeOnline = async () => {
   payload.employeeName = status.employeeName || payload.employeeName;
 
   if (status.onlineStatus === 1 || status.onlineStatus === 2) {
-    ElMessage.warning(status.message || translateMessage('clockIn.already', { id: payload.employeeId }));
+    ElMessage.warning(status.message || translateMessage('mes.lineLeader.clockIn.already', { id: payload.employeeId }));
     resetEmployeeSwipeState();
     return;
   }
@@ -757,7 +740,7 @@ const submitEmployeeOnline = async () => {
 const confirmEmployeeConflictOnline = async () => {
   if (!employeeConflictDialog.payload) return;
   if (!selectedConflictBindingIds.value.length) {
-    ElMessage.warning(translateMessage('feedback.selectRecordsToClockOut'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectRecordsToClockOut'));
     return;
   }
   submitLoading.value = true;
@@ -786,7 +769,7 @@ const submitEmployee = () => {
       } else {
         const payload = buildEmployeePayload();
         await employeeOffline(payload);
-        await finishEmployeeAction(translateMessage('clockIn.outSuccess', { id: payload.employeeId }));
+        await finishEmployeeAction(translateMessage('mes.lineLeader.clockIn.outSuccess', { id: payload.employeeId }));
       }
     } finally {
       submitLoading.value = false;
@@ -833,7 +816,7 @@ const addFavorite = async (employee: EmployeeFavorite) => {
 const addFavoriteFromInput = async () => {
   const employeeId = employeeCardInput.value || employeeForm.employeeId;
   if (!employeeId) {
-    ElMessage.warning(translateMessage('feedback.enterEmployeeNumberFirst'));
+    ElMessage.warning(translateMessage('mes.lineLeader.enterEmployeeNumberFirst'));
     return;
   }
   try {
@@ -841,7 +824,7 @@ const addFavoriteFromInput = async () => {
       employeeId,
       employeeName: employeeForm.employeeName || ''
     });
-    ElMessage.success(translateMessage('feedback.addedToFavorites'));
+    ElMessage.success(translateMessage('mes.lineLeader.addedToFavorites'));
   } catch {
     /* request 拦截器已提示 */
   }
@@ -849,14 +832,14 @@ const addFavoriteFromInput = async () => {
 
 const addFavoriteFromForm = async () => {
   if (!favoriteForm.employeeId) {
-    ElMessage.warning(translateMessage('feedback.enterEmployeeNumberFirst'));
+    ElMessage.warning(translateMessage('mes.lineLeader.enterEmployeeNumberFirst'));
     return;
   }
   try {
     await addFavorite({ ...favoriteForm });
     favoriteForm.employeeId = '';
     favoriteForm.employeeName = '';
-    ElMessage.success(translateMessage('feedback.added'));
+    ElMessage.success(translateMessage('common.message.addSuccess'));
   } catch {
     /* request 拦截器已提示 */
   }
@@ -866,7 +849,7 @@ const removeFavorite = async (row: EmployeeFavorite) => {
   if (!row.id) return;
   await deleteEmployeeFavorite(row.id);
   await loadEmployeeFavorites();
-  ElMessage.success(translateMessage('feedback.removedFromFavorites'));
+  ElMessage.success(translateMessage('mes.lineLeader.removedFromFavorites'));
 };
 
 const applyFavoriteToEmployee = (row?: EmployeeFavorite) => {
@@ -885,7 +868,7 @@ const reportTableRef = ref();
 
 const selectReport = (row?: ShopOrderReportVO) => {
   if (row && !isReportSelectable(row.status)) {
-    ElMessage.warning(translateMessage('feedback.cannotSelectInCurrentStatus'));
+    ElMessage.warning(translateMessage('mes.lineLeader.cannotSelectInCurrentStatus'));
     return;
   }
   selectedReport.value = row;
@@ -903,21 +886,21 @@ const reportRowClassName = ({ row }: { row: ShopOrderReportVO }) => (isReportSel
 /** 按状态回退 */
 const handleReplayReport = async (row?: ShopOrderReportVO) => {
   if (!row) {
-    ElMessage.warning(translateMessage('feedback.selectOneCompletionRecordToCancel'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectOneCompletionRecordToCancel'));
     return;
   }
   const tipMap: Record<number, string> = {
-    0: '确定删除开工登记吗？',
-    1: '确定取消完工状态，恢复到开工状态吗？',
-    3: '确定取消SAP报工吗？',
-    4: '确定取消完工状态，恢复到开工状态吗？',
-    7: '确定取消完工状态，恢复到开工状态吗？',
-    8: '确定恢复报工吗？'
+    0: translateMessage('mes.lineLeader.deleteStart'),
+    1: translateMessage('mes.lineLeader.undo'),
+    3: translateMessage('mes.lineLeader.cancel'),
+    4: translateMessage('mes.lineLeader.undo'),
+    7: translateMessage('mes.lineLeader.undo'),
+    8: translateMessage('mes.lineLeader.restore')
   };
-  const tip = tipMap[row.status] || '确定执行该操作吗？';
-  await ElMessageBox.confirm(tip, translateMessage('common.prompt'), { type: 'warning' });
+  const tip = tipMap[row.status] || translateMessage('mes.lineLeader.confirm');
+  await ElMessageBox.confirm(tip, translateMessage('common.message.prompt'), { type: 'warning' });
   await cancelWorkReport(row.id);
-  ElMessage.success(translateMessage('common.success'));
+  ElMessage.success(translateMessage('common.message.success'));
   selectedReport.value = undefined;
   await loadPanelData();
 };
@@ -925,12 +908,12 @@ const handleReplayReport = async (row?: ShopOrderReportVO) => {
 /** SAP撤销失败(8)：重新取消 SAP 报工 */
 const handleRetryCancelReport = async (row?: ShopOrderReportVO) => {
   if (!row) {
-    ElMessage.warning(translateMessage('feedback.selectAtLeastOnePendingReport'));
+    ElMessage.warning(translateMessage('mes.lineLeader.selectAtLeastOnePendingReport'));
     return;
   }
-  await ElMessageBox.confirm(translateMessage('feedback.retryCancellingSapProductionReport'), translateMessage('common.prompt'), { type: 'warning' });
+  await ElMessageBox.confirm(translateMessage('mes.lineLeader.retryCancellingSapProductionReport'), translateMessage('common.message.prompt'), { type: 'warning' });
   await retryCancelWorkReport(row.id);
-  ElMessage.success(translateMessage('feedback.sapCancellationRetrySubmitted'));
+  ElMessage.success(translateMessage('mes.lineLeader.sapCancellationRetrySubmitted'));
   selectedReport.value = undefined;
   await loadPanelData();
 };
@@ -938,16 +921,16 @@ const handleRetryCancelReport = async (row?: ShopOrderReportVO) => {
 /** 主状态文案 */
 const statusLabel = (status: number) => {
   const map: Record<number, string> = {
-    [-1]: 'MES已删除',
-    0: 'MES已开工',
-    1: 'MES已报工',
-    2: 'MES上传锁定',
-    3: 'SAP报工完成',
-    4: 'SAP报工失败',
-    5: 'MES撤销',
-    6: 'MES撤销锁定',
-    7: 'SAP已撤销',
-    8: 'SAP撤销失败'
+    [-1]: translateMessage('mes.lineLeader.deleted'),
+    0: translateMessage('mes.lineLeader.started'),
+    1: translateMessage('mes.lineLeader.reported'),
+    2: translateMessage('mes.lineLeader.locked'),
+    3: translateMessage('mes.lineLeader.finished'),
+    4: translateMessage('mes.lineLeader.failed'),
+    5: translateMessage('mes.lineLeader.revoked'),
+    6: translateMessage('mes.lineLeader.reverseLock'),
+    7: translateMessage('mes.lineLeader.sapReversed'),
+    8: translateMessage('mes.lineLeader.reverseFailed')
   };
   return map[status] || `${status}`;
 };
@@ -955,16 +938,16 @@ const statusLabel = (status: number) => {
 /** 副状态文案 */
 const statusSubLabel = (status: number) => {
   const map: Record<number, string> = {
-    [-1]: '不可操作',
-    0: '待MES报工',
-    1: '待上传SAP',
-    2: '待SAP回馈',
-    3: '任务结案',
-    4: '待MES处理',
-    5: '待SAP处理',
-    6: '待SAP回馈',
-    7: '待MES处理',
-    8: '待MES处理'
+    [-1]: translateMessage('mes.lineLeader.unavailable'),
+    0: translateMessage('mes.lineLeader.pendingMes'),
+    1: translateMessage('mes.lineLeader.pendingUpload'),
+    2: translateMessage('mes.lineLeader.pendingResponse'),
+    3: translateMessage('mes.lineLeader.closed'),
+    4: translateMessage('mes.lineLeader.waitMes'),
+    5: translateMessage('mes.lineLeader.waitSap'),
+    6: translateMessage('mes.lineLeader.pendingResponse'),
+    7: translateMessage('mes.lineLeader.waitMes'),
+    8: translateMessage('mes.lineLeader.waitMes')
   };
   return map[status] || '';
 };
@@ -995,10 +978,9 @@ const findPodConfig = () => {
   Object.assign(podConfig.value, getRouteCache('workPanelShopOrder'));
 };
 
-onMounted(async () => {
+let firstActivation = true;
+onMounted(() => {
   findPodConfig();
-  await loadEmployeeFavorites();
-  await loadProductionShiftList();
   loadPanelData();
   if (podConfig.value.shopOrder) {
     handleQueryRoute();
@@ -1006,6 +988,10 @@ onMounted(async () => {
 });
 
 onActivated(() => {
+  if (firstActivation) {
+    firstActivation = false;
+    return;
+  }
   loadPanelData();
 });
 </script>

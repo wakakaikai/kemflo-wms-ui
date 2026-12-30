@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px] search-container">
         <el-card shadow="hover" class="search-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.movementType')" prop="moveType">
-              <HistoryInput v-model="queryParams.moveType" :config="moveTypeConfig" :placeholder="$t('common.enter', { field: $t('fields.movementType') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.movementType')" prop="moveType">
+              <HistoryInput v-model="queryParams.moveType" :config="moveTypeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.movementType') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.movementReason')" prop="moveReasonCode">
-              <HistoryInput v-model="queryParams.moveReasonCode" :config="moveReasonCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.movementReason') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.movementReason')" prop="moveReasonCode">
+              <HistoryInput v-model="queryParams.moveReasonCode" :config="moveReasonCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.movementReason') })" @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:moveTypeReason:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:moveTypeReason:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:moveTypeReason:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:moveTypeReason:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:moveTypeReason:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:moveTypeReason:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:moveTypeReason:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:moveTypeReason:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -41,17 +41,17 @@
       <el-table v-loading="loading" :data="moveTypeReasonList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
 <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column :label="$t('fields.movementType')" align="center" prop="moveType" />
-        <el-table-column :label="$t('fields.movementReason')" align="center" prop="moveReasonCode" />
-        <el-table-column label="移动原因描述" align="center" prop="moveReasonDesc" />
+        <el-table-column :label="$t('common.fields.movementType')" align="center" prop="moveType" />
+        <el-table-column :label="$t('common.fields.movementReason')" align="center" prop="moveReasonCode" />
+        <el-table-column :label="$t('wms.common.movementReasonDescription')" align="center" prop="moveReasonDesc" />
 <!--        <el-table-column label="状态" align="center" prop="status" />-->
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:moveTypeReason:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:moveTypeReason:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -63,20 +63,20 @@
     <!-- 添加或修改移动原因对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="moveTypeReasonFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.movementReason')" prop="moveReasonCode">
-          <el-input v-model="form.moveReasonCode" :placeholder="$t('common.enter', { field: $t('fields.movementReason') })" />
+        <el-form-item :label="$t('common.fields.movementReason')" prop="moveReasonCode">
+          <el-input v-model="form.moveReasonCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.movementReason') })" />
         </el-form-item>
-        <el-form-item label="移动原因描述" prop="moveReasonDesc">
-          <el-input v-model="form.moveReasonDesc" placeholder="请输入移动原因描述" />
+        <el-form-item :label="$t('wms.common.movementReasonDescription')" prop="moveReasonDesc">
+          <el-input v-model="form.moveReasonDesc" :placeholder="$t('common.message.enter', { field: $t('wms.common.movementReasonDescription') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -236,7 +236,7 @@ const submitForm = () => {
       } else {
         await addMoveTypeReason(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -248,7 +248,7 @@ const handleDelete = async (row?: MoveTypeReasonVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('movementReason', _ids)).finally(() => loading.value = false);
   await delMoveTypeReason(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 }
 

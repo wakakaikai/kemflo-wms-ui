@@ -2,20 +2,20 @@
   <div :id="printId" class="print-host">
     <article v-if="printOrder" class="delivery-sheet">
       <div class="title-row">
-        <div><h1>供应商送货单</h1><p>送货单号：{{ printOrder.deliveryOrderNo }}</p><p>预计到货：{{ printOrder.plannedArrivalDate || '-' }}</p></div>
-        <img :src="qrCode" class="document-qr" alt="送货单二维码" />
+        <div><h1>{{ $t('srm.auto.supplierDeliveryNote_3e88a2') }}</h1><p>{{ $t('srm.auto.deliveryNoteNumber_7544a9') }}{{ printOrder.deliveryOrderNo }}</p><p>{{ $t('srm.auto.estimatedArrivalDate_f260be') }}{{ printOrder.plannedArrivalDate || '-' }}</p></div>
+        <img :src="qrCode" class="document-qr" :alt="$t('srm.auto.deliveryNoteQrCode_212d59')" />
       </div>
       <div class="summary">
-        <span>供应商：{{ printOrder.supplierCode }} {{ printOrder.supplierName }}</span><span>发货日期：{{ printOrder.shippingDate || '-' }}</span>
-        <span>联系人：{{ printOrder.contactPerson || '-' }} {{ printOrder.contactPhone || '' }}</span><span>物流：{{ printOrder.carrier || '-' }} / {{ printOrder.trackingNo || '-' }}</span>
-        <span>车牌号：{{ printOrder.vehicleNo || '-' }}</span><span>包装总数：{{ printOrder.totalPackages || printOrder.details.length }}</span>
+        <span>{{ $t('srm.auto.supplier_c8536b') }}{{ printOrder.supplierCode }} {{ printOrder.supplierName }}</span><span>{{ $t('srm.auto.shipmentDate_058020') }}{{ printOrder.shippingDate || '-' }}</span>
+        <span>{{ $t('srm.auto.contactPerson_76c1db') }}{{ printOrder.contactPerson || '-' }} {{ printOrder.contactPhone || '' }}</span><span>{{ $t('srm.auto.freight_03a8e7') }}{{ printOrder.carrier || '-' }} / {{ printOrder.trackingNo || '-' }}</span>
+        <span>{{ $t('srm.auto.licensePlateNumber_2212d4') }}{{ printOrder.vehicleNo || '-' }}</span><span>{{ $t('srm.auto.totalNumberOfPackages_a80a9a') }}{{ printOrder.totalPackages || printOrder.details.length }}</span>
       </div>
       <table>
-        <thead><tr><th>标签行</th><th>{{ $t('entity.purchaseOrder') }}</th><th>项次/计划行</th><th>{{ $t('fields.material') }}</th><th>{{ $t('fields.supplierBatch') }}</th><th>{{ $t('fields.quantity') }}</th><th>箱号</th></tr></thead>
+        <thead><tr><th>{{ $t('srm.auto.labelRow_ce0551') }}</th><th>{{ $t('common.entity.purchaseOrder') }}</th><th>{{ $t('srm.auto.itemPlannedLine_f18de4') }}</th><th>{{ $t('common.fields.material') }}</th><th>{{ $t('common.fields.supplierBatch') }}</th><th>{{ $t('common.fields.quantity') }}</th><th>{{ $t('srm.common.cartonNumber') }}</th></tr></thead>
         <tbody><tr v-for="line in printOrder.details" :key="line.labelCode"><td>{{ line.lineNo }}</td><td>{{ line.poNumber }}</td><td>{{ line.itemNumber }}/{{ line.scheduleNumber || '-' }}</td><td>{{ line.materialCode }}<br />{{ line.materialDesc }}</td><td>{{ line.batchCode }}</td><td>{{ line.quantity }} {{ line.unit }}</td><td>{{ line.packageNo }}/{{ line.packageCount }}</td></tr></tbody>
       </table>
-      <div class="signatures"><span>送货人：</span><span>承运人：</span><span>供应商盖章：</span><span>日期：</span></div>
-      <p class="hint">收货模式一：到货后请先扫描右上角送货单二维码，再逐箱扫描97×84供应商标签。</p>
+      <div class="signatures"><span>{{ $t('srm.auto.consignor_b9bba6') }}</span><span>{{ $t('srm.auto.carrier_7cbe54') }}</span><span>{{ $t('srm.auto.supplierSSeal_44b619') }}</span><span>{{ $t('srm.auto.date_b2778a') }}</span></div>
+      <p class="hint">{{ $t('srm.auto.receivingModeUponArrival_96e9f1') }}</p>
     </article>
   </div>
 </template>

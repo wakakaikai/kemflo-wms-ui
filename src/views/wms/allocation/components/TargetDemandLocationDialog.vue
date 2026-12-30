@@ -1,8 +1,6 @@
 <template>
   <el-dialog v-model="visible" :title="title" width="640px" destroy-on-close append-to-body @close="handleClose">
-    <el-alert type="info" :closable="false" show-icon class="summary-tip">
-      平面仓备料需指定目标需求库位，请从需求人负责的库位中选择。
-    </el-alert>
+    <el-alert type="info" :closable="false" show-icon class="summary-tip"> {{ $t('wms.auto.theTargetDemandStorage_3d446f') }} </el-alert>
     <div v-loading="loading" class="location-list">
       <el-table
         ref="tableRef"
@@ -18,17 +16,17 @@
             <el-radio v-model="selectedId" :value="rowKey(row)">&nbsp;</el-radio>
           </template>
         </el-table-column>
-        <el-table-column prop="locationCode" :label="$t('fields.locationCode')" min-width="120" />
-        <el-table-column :label="$t('fields.locationName')" min-width="200" show-overflow-tooltip>
+        <el-table-column prop="locationCode" :label="$t('common.fields.locationCode')" min-width="120" />
+        <el-table-column :label="$t('common.fields.locationName')" min-width="200" show-overflow-tooltip>
           <template #default="{ row }">{{ row.locationName || '-' }}</template>
         </el-table-column>
-        <el-table-column prop="warehouseCode" label="仓别代码" min-width="100" show-overflow-tooltip />
+        <el-table-column prop="warehouseCode" :label="$t('wms.auto.warehouseCode_9c2043')" min-width="100" show-overflow-tooltip />
       </el-table>
-      <el-empty v-if="!loading && !locationList.length" description="当前需求人暂无负责库位" :image-size="72" />
+      <el-empty v-if="!loading && !locationList.length" :description="$t('wms.auto.theCurrentRequesterIs_fb8e48')" :image-size="72" />
     </div>
     <template #footer>
-      <el-button @click="handleClose">{{ $t('common.cancel') }}</el-button>
-      <el-button type="primary" :loading="submitting" :disabled="!selectedRow" @click="handleConfirm">确认生成</el-button>
+      <el-button @click="handleClose">{{ $t('common.action.cancel') }}</el-button>
+      <el-button type="primary" :loading="submitting" :disabled="!selectedRow" @click="handleConfirm">{{ $t('wms.allocation.confirmGeneration') }}</el-button>
     </template>
   </el-dialog>
 </template>
@@ -90,7 +88,7 @@ const loadLocations = async () => {
     locationList.value = rows.filter((row) => String(row.locationCode || '').trim());
   } catch {
     locationList.value = [];
-    ElMessage.error(translateMessage('feedback.cannotLoadAssignedLocations'));
+    ElMessage.error(translateMessage('wms.allocation.cannotLoadAssignedLocations'));
   } finally {
     loading.value = false;
   }
@@ -124,7 +122,7 @@ const handleConfirm = () => {
   const row = selectedRow.value;
   const locationCode = String(row?.locationCode || '').trim();
   if (!locationCode) {
-    ElMessage.warning(translateMessage('feedback.selectTargetLocation'));
+    ElMessage.warning(translateMessage('wms.allocation.selectTargetLocation'));
     return;
   }
   emit('confirm', {

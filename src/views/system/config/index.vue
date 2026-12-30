@@ -4,31 +4,31 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.parameterName')" prop="configName">
-              <el-input v-model="queryParams.configName" :placeholder="$t('common.enter', { field: $t('fields.parameterName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.parameterName')" prop="configName">
+              <el-input v-model="queryParams.configName" :placeholder="$t('common.message.enter', { field: $t('common.fields.parameterName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.parameterKey')" prop="configKey">
-              <el-input v-model="queryParams.configKey" :placeholder="$t('common.enter', { field: $t('fields.parameterKey') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.parameterKey')" prop="configKey">
+              <el-input v-model="queryParams.configKey" :placeholder="$t('common.message.enter', { field: $t('common.fields.parameterKey') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.builtIn')" prop="configType">
-              <el-select v-model="queryParams.configType" :placeholder="$t('pageLabels.builtIn')" clearable>
+            <el-form-item :label="$t('system.config.builtIn')" prop="configType">
+              <el-select v-model="queryParams.configType" :placeholder="$t('system.config.builtIn')" clearable>
                 <el-option v-for="dict in sys_yes_no" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('common.createdAt')" style="width: 308px">
+            <el-form-item :label="$t('common.label.createdAt')" style="width: 308px">
               <el-date-picker
                 v-model="dateRange"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 type="daterange"
                 range-separator="-"
-                :start-placeholder="$t('pages.startDate')"
-                :end-placeholder="$t('pages.endDate')"
+                :start-placeholder="$t('common.label.startDate')"
+                :end-placeholder="$t('common.label.endDate')"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               ></el-date-picker>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -38,23 +38,23 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:config:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['system:config:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:config:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">
-              {{ $t('common.edit') }}
+              {{ $t('common.action.edit') }}
             </el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button v-hasPermi="['system:config:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">
-              {{ $t('common.delete') }}
+              {{ $t('common.action.delete') }}
             </el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:config:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['system:config:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['system:config:remove']" type="danger" plain icon="Refresh" @click="handleRefreshCache">{{ $t('pageLabels.refreshCache') }}</el-button>
+            <el-button v-hasPermi="['system:config:remove']" type="danger" plain icon="Refresh" @click="handleRefreshCache">{{ $t('system.common.refreshCache') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
@@ -62,26 +62,26 @@
 
       <el-table v-loading="loading" border :data="configList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="false" label="参数主键" align="center" prop="configId" />
-        <el-table-column :label="$t('fields.parameterName')" align="center" prop="configName" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('fields.parameterKey')" align="center" prop="configKey" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('fields.parameterValue')" align="center" prop="configValue" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('pageLabels.builtIn')" align="center" prop="configType">
+        <el-table-column v-if="false" :label="$t('system.auto.parameterPrimaryKey_308867')" align="center" prop="configId" />
+        <el-table-column :label="$t('common.fields.parameterName')" align="center" prop="configName" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.fields.parameterKey')" align="center" prop="configKey" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.fields.parameterValue')" align="center" prop="configValue" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('system.config.builtIn')" align="center" prop="configType">
           <template #default="scope">
             <dict-tag :options="sys_yes_no" :value="scope.row.configType" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" :show-overflow-tooltip="true" />
-        <el-table-column :label="$t('common.createdAt')" prop="createTime" align="center" />
-        <el-table-column :label="$t('fields.createdByAlt')" prop="createByName" align="center" />
-        <el-table-column :label="$t('pages.updatedAt')" prop="updateTime" align="center" />
-        <el-table-column :label="$t('pages.updatedBy')" prop="updateByName" align="center" />
-        <el-table-column :label="$t('common.operations')" align="center" width="150" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" :show-overflow-tooltip="true" />
+        <el-table-column :label="$t('common.label.createdAt')" prop="createTime" align="center" />
+        <el-table-column :label="$t('common.fields.createdByAlt')" prop="createByName" align="center" />
+        <el-table-column :label="$t('common.label.modifiedAt')" prop="updateTime" align="center" />
+        <el-table-column :label="$t('common.label.updatedBy')" prop="updateByName" align="center" />
+        <el-table-column :label="$t('common.label.operations')" align="center" width="150" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button v-hasPermi="['system:config:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['system:config:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -93,28 +93,28 @@
     <!-- 添加或修改参数配置对话框 -->
     <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="500px" append-to-body>
       <el-form ref="configFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.parameterName')" prop="configName">
-          <el-input v-model="form.configName" :placeholder="$t('common.enter', { field: $t('fields.parameterName') })" />
+        <el-form-item :label="$t('common.fields.parameterName')" prop="configName">
+          <el-input v-model="form.configName" :placeholder="$t('common.message.enter', { field: $t('common.fields.parameterName') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.parameterKey')" prop="configKey">
-          <el-input v-model="form.configKey" :placeholder="$t('common.enter', { field: $t('fields.parameterKey') })" />
+        <el-form-item :label="$t('common.fields.parameterKey')" prop="configKey">
+          <el-input v-model="form.configKey" :placeholder="$t('common.message.enter', { field: $t('common.fields.parameterKey') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.parameterValue')" prop="configValue">
-          <el-input v-model="form.configValue" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.parameterValue') })" />
+        <el-form-item :label="$t('common.fields.parameterValue')" prop="configValue">
+          <el-input v-model="form.configValue" type="textarea" :placeholder="$t('common.message.enter', { field: $t('common.fields.parameterValue') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.builtIn')" prop="configType">
+        <el-form-item :label="$t('system.config.builtIn')" prop="configType">
           <el-radio-group v-model="form.configType">
             <el-radio v-for="dict in sys_yes_no" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -225,7 +225,7 @@ const submitForm = () => {
   configFormRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       form.value.configId ? await updateConfig(form.value) : await addConfig(form.value);
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -237,7 +237,7 @@ const handleDelete = async (row?: ConfigVO) => {
   await proxy?.$modal.confirm(confirmDeleteMessage('parameter', configIds));
   await delConfig(configIds);
   await getList();
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 /** 导出按钮操作 */
 const handleExport = () => {
@@ -252,7 +252,7 @@ const handleExport = () => {
 /** 刷新缓存按钮操作 */
 const handleRefreshCache = async () => {
   await refreshCache();
-  proxy?.$modal.msgSuccess(translateMessage('feedback.cacheRefreshed'));
+  proxy?.$modal.msgSuccess(translateMessage('system.config.cacheRefreshed'));
 };
 
 onMounted(() => {

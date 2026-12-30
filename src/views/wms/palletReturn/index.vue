@@ -7,7 +7,7 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="history-header-title">{{ $t('entity.packingLine') }}</span>
+            <span class="history-header-title">{{ $t('common.entity.packingLine') }}</span>
           </div>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList" />
         </div>
@@ -17,34 +17,34 @@
         <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" label-width="auto" class="packing-return-search-form">
           <el-row :gutter="16">
             <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-              <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
-                <HistoryInput v-model="queryParams.palletCode" :config="palletCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.palletNumber')" prop="palletCode">
+                <HistoryInput v-model="queryParams.palletCode" :config="palletCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.palletNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-              <el-form-item :label="$t('fields.packingNumber')" prop="packingCode">
-                <HistoryInput v-model="queryParams.packingCode" :config="packingCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.packingNumber') })" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.packingNumber')" prop="packingCode">
+                <HistoryInput v-model="queryParams.packingCode" :config="packingCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.packingNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-              <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-                <HistoryInput v-model="queryParams.workOrderNo" :config="workOrderNoConfig" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+                <HistoryInput v-model="queryParams.workOrderNo" :config="workOrderNoConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-              <el-form-item :label="$t('fields.labelCode')" prop="sn">
-                <HistoryInput v-model="queryParams.sn" :config="snConfig" :placeholder="$t('common.enter', { field: $t('fields.labelCode') })" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.labelCode')" prop="sn">
+                <HistoryInput v-model="queryParams.sn" :config="snConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.labelCode') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
-              <el-form-item :label="$t('fields.itemNumber')" prop="item">
-                <HistoryInput v-model="queryParams.item" :config="itemConfig" :placeholder="$t('common.enter', { field: $t('fields.itemNumber') })" @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.itemNumber')" prop="item">
+                <HistoryInput v-model="queryParams.item" :config="itemConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.itemNumber') })" @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="8" :lg="4" :xl="2">
               <el-form-item class="search-actions">
-                <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" :loading="loading" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -53,15 +53,15 @@
         <div class="search-result">
           <el-table ref="packingTableRef" v-loading="loading" :data="packingDetailList" height="300" border @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="55" align="center" :selectable="isRowSelectable" />
-            <el-table-column v-if="columns[0].visible" :label="$t('fields.packingNumber')" align="center" prop="packingCode" min-width="140" />
-            <el-table-column v-if="columns[1].visible" :label="$t('fields.palletNumber')" align="center" prop="palletCode" min-width="120" />
-            <el-table-column v-if="columns[2].visible" :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" />
-            <el-table-column v-if="columns[3].visible" :label="$t('fields.labelCode')" align="center" prop="sn" min-width="130" />
-            <el-table-column v-if="columns[4].visible" :label="$t('fields.itemNumber')" align="center" prop="item" min-width="140" />
-            <el-table-column v-if="columns[5].visible" :label="$t('fields.quantity')" align="center" prop="packingQty" width="100" />
-            <el-table-column v-if="columns[6].visible" :label="$t('fields.materialDocumentNumber')" align="center" prop="materialOrderNo" min-width="120" />
-            <el-table-column v-if="columns[7].visible" :label="$t('fields.documentItem')" align="center" prop="materialItem" width="90" />
-            <el-table-column v-if="columns[8].visible" :label="$t('fields.documentYear')" align="center" prop="materialDocYear" width="90" />
+            <el-table-column v-if="columns[0].visible" :label="$t('common.fields.packingNumber')" align="center" prop="packingCode" min-width="140" />
+            <el-table-column v-if="columns[1].visible" :label="$t('common.fields.palletNumber')" align="center" prop="palletCode" min-width="120" />
+            <el-table-column v-if="columns[2].visible" :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" />
+            <el-table-column v-if="columns[3].visible" :label="$t('common.fields.labelCode')" align="center" prop="sn" min-width="130" />
+            <el-table-column v-if="columns[4].visible" :label="$t('common.fields.itemNumber')" align="center" prop="item" min-width="140" />
+            <el-table-column v-if="columns[5].visible" :label="$t('common.fields.quantity')" align="center" prop="packingQty" width="100" />
+            <el-table-column v-if="columns[6].visible" :label="$t('common.fields.materialDocumentNumber')" align="center" prop="materialOrderNo" min-width="120" />
+            <el-table-column v-if="columns[7].visible" :label="$t('common.fields.documentItem')" align="center" prop="materialItem" width="90" />
+            <el-table-column v-if="columns[8].visible" :label="$t('common.fields.documentYear')" align="center" prop="materialDocYear" width="90" />
           </el-table>
           <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
         </div>
@@ -81,10 +81,10 @@
             <el-icon class="history-collapse-icon" :class="{ 'is-expanded': transferExpanded }">
               <ArrowRight />
             </el-icon>
-            <span class="header-title">退货列表</span>
+            <span class="header-title">{{ $t('wms.common.returns') }}</span>
           </div>
           <div class="header-actions" @click.stop>
-            <el-button type="danger" :disabled="returnList.length === 0" @click="clearReturnList">{{ $t('pages.clearList') }}</el-button>
+            <el-button type="danger" :disabled="returnList.length === 0" @click="clearReturnList">{{ $t('wms.common.clearList') }}</el-button>
           </div>
         </div>
       </template>
@@ -96,15 +96,15 @@
 
         <el-table :data="returnList" border max-height="400" style="width: 100%">
           <el-table-column type="index" width="50" align="center" />
-          <el-table-column :label="$t('fields.packingNumber')" align="center" prop="packingCode" min-width="140" />
-          <el-table-column :label="$t('fields.palletNumber')" align="center" prop="palletCode" min-width="120" />
-          <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" />
-          <el-table-column :label="$t('fields.labelCode')" align="center" prop="sn" min-width="130" />
-          <el-table-column :label="$t('fields.itemNumber')" align="center" prop="item" min-width="140" />
-          <el-table-column :label="$t('fields.quantity')" align="center" prop="packingQty" width="100" />
-          <el-table-column :label="$t('fields.materialDocumentNumber')" align="center" prop="materialOrderNo" min-width="120" />
-          <el-table-column :label="$t('fields.documentItem')" align="center" prop="materialItem" width="90" />
-          <el-table-column :label="$t('common.operations')" width="80" align="center" fixed="right">
+          <el-table-column :label="$t('common.fields.packingNumber')" align="center" prop="packingCode" min-width="140" />
+          <el-table-column :label="$t('common.fields.palletNumber')" align="center" prop="palletCode" min-width="120" />
+          <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="120" />
+          <el-table-column :label="$t('common.fields.labelCode')" align="center" prop="sn" min-width="130" />
+          <el-table-column :label="$t('common.fields.itemNumber')" align="center" prop="item" min-width="140" />
+          <el-table-column :label="$t('common.fields.quantity')" align="center" prop="packingQty" width="100" />
+          <el-table-column :label="$t('common.fields.materialDocumentNumber')" align="center" prop="materialOrderNo" min-width="120" />
+          <el-table-column :label="$t('common.fields.documentItem')" align="center" prop="materialItem" width="90" />
+          <el-table-column :label="$t('common.label.operations')" width="80" align="center" fixed="right">
             <template #default="scope">
               <el-button type="danger" link icon="Delete" @click="removeFromReturnList(scope.$index)" />
             </template>
@@ -112,7 +112,7 @@
         </el-table>
 
         <div class="submit-bar">
-          <el-button v-hasPermi="['wms:packingDetail:return']" type="primary" :loading="buttonLoading" :disabled="returnList.length === 0" @click="submitReturn"> 提交退货 </el-button>
+          <el-button v-hasPermi="['wms:packingDetail:return']" type="primary" :loading="buttonLoading" :disabled="returnList.length === 0" @click="submitReturn"> {{ $t('wms.common.submitReturn') }} </el-button>
         </div>
       </div>
     </el-card>
@@ -220,15 +220,15 @@ const itemConfig: HistoryConfig = {
 };
 
 const columns = ref<FieldOption[]>([
-  { key: 0, label: '打包编号', visible: true, children: [] },
-  { key: 1, label: '栈板编号', visible: true, children: [] },
-  { key: 2, label: '工单号', visible: true, children: [] },
-  { key: 3, label: '标签码', visible: true, children: [] },
-  { key: 4, label: '料号', visible: true, children: [] },
-  { key: 5, label: '数量', visible: true, children: [] },
-  { key: 6, label: '物料凭证号', visible: true, children: [] },
-  { key: 7, label: '凭证项次', visible: true, children: [] },
-  { key: 8, label: '凭证年度', visible: true, children: [] }
+  { key: 0, label: translateMessage('common.fields.packingNumber'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.palletNumber'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.workOrderNumber'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.labelCode'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.itemNumber'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.quantity'), visible: true, children: [] },
+  { key: 6, label: translateMessage('common.fields.materialDocumentNumber'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.fields.documentItem'), visible: true, children: [] },
+  { key: 8, label: translateMessage('common.fields.documentYear'), visible: true, children: [] }
 ]);
 
 const isRowSelectable = (row: PackingDetailVO) => Number(row.packingQty) > 0;
@@ -264,7 +264,7 @@ const handleSelectionChange = (selection: PackingDetailVO[]) => {
 
 const addSelectedToReturnList = () => {
   if (selectedItems.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectPackingLinesToReturn'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.selectPackingLinesToReturn'));
     return;
   }
 
@@ -282,7 +282,7 @@ const addSelectedToReturnList = () => {
     packingTableRef.value?.clearSelection();
     selectedItems.value = [];
   } else {
-    proxy?.$modal.msgWarning(translateMessage('feedback.recordAlreadyInReturnList'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.recordAlreadyInReturnList'));
   }
 };
 
@@ -298,7 +298,7 @@ const clearReturnList = () => {
 
 const submitReturn = async () => {
   if (returnList.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.addPackingLinesToReturnListFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.addPackingLinesToReturnListFirst'));
     return;
   }
 

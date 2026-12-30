@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" label-width="auto" :inline="true">
-            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.description')" prop="description">
-              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.description')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workCenterCategory')" prop="wcCategory">
-              <el-input v-model="queryParams.wcCategory" :placeholder="$t('common.enter', { field: $t('fields.workCenterCategory') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workCenterCategory')" prop="wcCategory">
+              <el-input v-model="queryParams.wcCategory" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenterCategory') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:workCenter:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:workCenter:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:workCenter:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:workCenter:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:workCenter:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:workCenter:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:workCenter:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:workCenter:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -43,23 +43,23 @@
 
       <el-table v-loading="loading" :data="workCenterList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('fields.description')" align="center" prop="description" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status" />
-        <el-table-column :label="$t('fields.workCenterCategory')" align="center" prop="wcCategory" />
-        <el-table-column label="末级工作中心" align="center" prop="isLastWorkCenter" />
-        <el-table-column :label="$t('fields.erpWorkCenter')" align="center" prop="isErpWorkCenter" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('fields.createdBy')" align="center" prop="creator" />
-        <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180" />
-        <el-table-column :label="$t('fields.updatedBy')" align="center" prop="updater" />
-        <el-table-column :label="$t('common.updatedAt')" align="center" prop="modifyTime" width="180" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.fields.description')" align="center" prop="description" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status" />
+        <el-table-column :label="$t('common.fields.workCenterCategory')" align="center" prop="wcCategory" />
+        <el-table-column :label="$t('mes.workCenter.lowestLevelWorkCenter')" align="center" prop="isLastWorkCenter" />
+        <el-table-column :label="$t('common.fields.erpWorkCenter')" align="center" prop="isErpWorkCenter" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.fields.createdBy')" align="center" prop="creator" />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180" />
+        <el-table-column :label="$t('common.fields.updatedBy')" align="center" prop="updater" />
+        <el-table-column :label="$t('common.label.updatedAt')" align="center" prop="modifyTime" width="180" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:workCenter:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:workCenter:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -71,41 +71,41 @@
     <!-- 添加或修改工作中心档案对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="workCenterFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
-          <el-input v-model="form.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" />
+        <el-form-item :label="$t('common.fields.dataRowIndex')" prop="handle">
+          <el-input v-model="form.handle" :placeholder="$t('common.message.enter', { field: $t('common.fields.dataRowIndex') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.description')" prop="description">
-          <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.description') })" />
+        <el-form-item :label="$t('common.fields.description')" prop="description">
+          <el-input v-model="form.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workCenterCategory')" prop="wcCategory">
-          <el-input v-model="form.wcCategory" :placeholder="$t('common.enter', { field: $t('fields.workCenterCategory') })" />
+        <el-form-item :label="$t('common.fields.workCenterCategory')" prop="wcCategory">
+          <el-input v-model="form.wcCategory" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenterCategory') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.routing')" prop="routerBo">
-          <el-input v-model="form.routerBo" :placeholder="$t('common.enter', { field: $t('fields.routing') })" />
+        <el-form-item :label="$t('common.fields.routing')" prop="routerBo">
+          <el-input v-model="form.routerBo" :placeholder="$t('common.message.enter', { field: $t('common.fields.routing') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.leafWorkCenterFlagTrue')" prop="isLastWorkCenter">
-          <el-input v-model="form.isLastWorkCenter" :placeholder="$t('common.enter', { field: $t('fields.leafWorkCenterFlagTrue') })" />
+        <el-form-item :label="$t('common.fields.leafWorkCenterFlagTrue')" prop="isLastWorkCenter">
+          <el-input v-model="form.isLastWorkCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.leafWorkCenterFlagTrue') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.erpWorkCenterFlagTrue')" prop="isErpWorkCenter">
-          <el-input v-model="form.isErpWorkCenter" :placeholder="$t('common.enter', { field: $t('fields.erpWorkCenterFlagTrue') })" />
+        <el-form-item :label="$t('common.fields.erpWorkCenterFlagTrue')" prop="isErpWorkCenter">
+          <el-input v-model="form.isErpWorkCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.erpWorkCenterFlagTrue') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.erpWorkCenter')" prop="erpWorkCenter">
-          <el-input v-model="form.erpWorkCenter" :placeholder="$t('common.enter', { field: $t('fields.erpWorkCenter') })" />
+        <el-form-item :label="$t('common.fields.erpWorkCenter')" prop="erpWorkCenter">
+          <el-input v-model="form.erpWorkCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.erpWorkCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.productionSupplyArea')" prop="productionSupplyArea">
-          <el-input v-model="form.productionSupplyArea" :placeholder="$t('common.enter', { field: $t('fields.productionSupplyArea') })" />
+        <el-form-item :label="$t('common.fields.productionSupplyArea')" prop="productionSupplyArea">
+          <el-input v-model="form.productionSupplyArea" :placeholder="$t('common.message.enter', { field: $t('common.fields.productionSupplyArea') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -269,7 +269,7 @@ const submitForm = () => {
       } else {
         await addWorkCenter(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -281,7 +281,7 @@ const handleDelete = async (row?: WorkCenterVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('workCenterRecord', _ids)).finally(() => (loading.value = false));
   await delWorkCenter(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

@@ -1,10 +1,10 @@
 <template>
   <div class="workbench-panel">
     <el-steps :active="stepsActive" finish-status="success" align-center class="workbench-steps">
-      <el-step :title="$t('pageLabels.confirmOperator')" :description="demandUserStepDesc" />
-      <el-step :title="$t('pageLabels.selectOrderAndMaterials')" :description="prepStepDesc" />
-      <el-step :title="$t('pageLabels.warehouseClassification')" :description="$t('pageLabels.groupByWarehouseCodeOfTheAssignedLocation')" />
-      <el-step :title="$t('pageLabels.processTasks')" :description="$t('pageLabels.useTaskCardsToIssueMaterialsOrTrackPreparationAndShortages')" />
+      <el-step :title="$t('wms.common.confirmOperator')" :description="demandUserStepDesc" />
+      <el-step :title="$t('wms.common.selectOrderAndMaterials')" :description="prepStepDesc" />
+      <el-step :title="$t('wms.common.warehouseClassification')" :description="$t('wms.common.groupByWarehouseCodeOfTheAssignedLocation')" />
+      <el-step :title="$t('wms.common.processTasks')" :description="$t('wms.common.useTaskCardsToIssueMaterialsOrTrackPreparationAndShortages')" />
     </el-steps>
     <div v-if="activeStep === 0" class="step-body demand-user-step">
       <el-card shadow="never" class="demand-user-card">
@@ -13,26 +13,26 @@
             ><el-icon><UserFilled /></el-icon
           ></span>
           <div>
-            <div class="demand-user-title">确认本轮备料操作人员</div>
-            <div class="demand-user-desc">操作人员将用于备料计划、领料任务及后续进度跟踪</div>
+            <div class="demand-user-title">{{ $t('wms.auto.confirmTheOperatorsFor_7f7944') }}</div>
+            <div class="demand-user-desc">{{ $t('wms.auto.theOperatorWillBe_6c509d') }}</div>
           </div>
         </div>
         <el-form label-width="96px" class="demand-user-form">
-          <el-form-item :label="$t('pageLabels.operator')">
+          <el-form-item :label="$t('common.label.operator')">
             <el-radio-group v-model="demandUserMode">
-              <el-radio-button value="self">本人（{{ currentUserDisplay || '-' }}）</el-radio-button>
-              <el-radio-button value="other">{{ $t('pageLabels.otherStaff') }}</el-radio-button>
+              <el-radio-button value="self">{{ $t('wms.auto.i_0567ed') }}{{ currentUserDisplay || '-' }}）</el-radio-button>
+              <el-radio-button value="other">{{ $t('wms.common.otherStaff') }}</el-radio-button>
             </el-radio-group>
           </el-form-item>
-          <el-form-item v-if="demandUserMode === 'other'" :label="$t('pageLabels.otherStaff')">
-            <el-select v-model="otherUserCode" :placeholder="$t('pageLabels.selectAnotherOperator')" filterable clearable style="width: 320px">
+          <el-form-item v-if="demandUserMode === 'other'" :label="$t('wms.common.otherStaff')">
+            <el-select v-model="otherUserCode" :placeholder="$t('wms.common.selectAnotherOperator')" filterable clearable style="width: 320px">
               <el-option v-for="dict in otherUserOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
         </el-form>
         <div class="demand-user-actions">
           <el-button type="primary" class="primary-step-button" @click="confirmDemandUser">
-            {{ $t('pageLabels.confirmOperator') }}
+            {{ $t('wms.common.confirmOperator') }}
             <el-icon><ArrowRight /></el-icon>
           </el-button>
         </div>
@@ -43,61 +43,61 @@
         <div class="prep-action-summary">
           <el-button link class="back-button" @click="goToDemandUserStep">
             <el-icon><ArrowLeft /></el-icon>
-            {{ $t('pageLabels.previousStep') }}
+            {{ $t('wms.common.previousStep') }}
           </el-button>
           <span class="prep-action-divider"></span>
           <div>
-            <div class="prep-action-title">选择工单并填写备料清单</div>
+            <div class="prep-action-title">{{ $t('wms.auto.selectAWorkOrder_74c6f6') }}</div>
             <div class="prep-action-desc">
-              <template v-if="selectedOrders.length">{{ $t('pages.selected') }} {{ selectedOrders.length }} 个工单，合并备料 {{ totalPrepLineCount }} {{ $t('pages.records') }}</template>
-              <template v-else>先选择工单，再统一填写备料清单并确认分类</template>
+              <template v-if="selectedOrders.length">{{ $t('common.label.selected') }} {{ selectedOrders.length }} {{ $t('wms.auto.workOrdersConsolidatedFor_989576') }} {{ totalPrepLineCount }} {{ $t('common.label.records') }}</template>
+              <template v-else>{{ $t('wms.auto.firstSelectTheWork_cae42a') }}</template>
             </div>
           </div>
         </div>
         <div class="prep-action-buttons">
           <el-button :type="selectedOrders.length ? undefined : 'primary'" @click="showOrderDialog = true">
             <el-icon><Plus /></el-icon>
-            {{ selectedOrders.length ? '调整工单选择' : '选择工单' }}
+            {{ selectedOrders.length ? $t('wms.auto.adjustWorkOrderSelection_c71222') : $t('wms.auto.selectWorkOrder_7a8fe2') }}
           </el-button>
-          <el-button v-if="selectedOrders.length" type="primary" plain @click="openMergedPrepBom">填写合并备料清单</el-button>
+          <el-button v-if="selectedOrders.length" type="primary" plain @click="openMergedPrepBom">{{ $t('wms.allocation.fillCombinedMaterialList') }}</el-button>
           <el-button v-if="selectedOrders.length" type="primary" class="primary-workflow-button" :disabled="!canClassify" :loading="classifying" @click="confirmClassify">
             <el-icon><Sort /></el-icon>
-            {{ $t('pageLabels.confirmPreparationAndClassify') }}
+            {{ $t('wms.common.confirmPreparationAndClassify') }}
           </el-button>
         </div>
       </div>
       <el-table v-if="selectedOrders.length" :data="selectedOrders" border stripe size="small" height="100%" class="prep-order-table">
-        <el-table-column :label="$t('fields.sequenceNumber')" width="56" align="center">
+        <el-table-column :label="$t('common.fields.sequenceNumber')" width="56" align="center">
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
-        <el-table-column prop="workOrderNo" :label="$t('fields.workOrderNumber')" min-width="120" />
-        <el-table-column prop="item" :label="$t('fields.productItemNumber')" min-width="160" show-overflow-tooltip />
-        <el-table-column prop="itemDesc" :label="$t('fields.productDescription')" min-width="160" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.plannedQuantity')" width="120">
+        <el-table-column prop="workOrderNo" :label="$t('common.fields.workOrderNumber')" min-width="120" />
+        <el-table-column prop="item" :label="$t('common.fields.productItemNumber')" min-width="160" show-overflow-tooltip />
+        <el-table-column prop="itemDesc" :label="$t('common.fields.productDescription')" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.plannedQuantity')" width="120">
           <template #default="{ row }">{{ row.plannedQty }} {{ row.unit }}</template>
         </el-table-column>
-        <el-table-column label="备料清单" width="110" align="center">
+        <el-table-column :label="$t('wms.auto.materialPreparationList_ef5c63')" width="110" align="center">
           <template #default="{ row }">
-            <el-tag v-if="getLineCount(row) > 0" type="success" size="small">{{ getLineCount(row) }} 种</el-tag>
-            <el-tag v-else type="warning" size="small">未勾选</el-tag>
+            <el-tag v-if="getLineCount(row) > 0" type="success" size="small">{{ getLineCount(row) }} {{ $t('wms.auto.type_f09a89') }}</el-tag>
+            <el-tag v-else type="warning" size="small">{{ $t('wms.auto.notSelected_cddf70') }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="plannedStartDate" label="计划开始" width="110" />
-        <el-table-column :label="$t('pages.sortOrder')" width="100" align="center" fixed="right">
+        <el-table-column prop="plannedStartDate" :label="$t('wms.auto.scheduledStart_dbecc7')" width="110" />
+        <el-table-column :label="$t('common.label.sortOrder')" width="100" align="center" fixed="right">
           <template #default="{ $index }">
-            <el-button type="primary" link size="small" :disabled="$index === 0" @click="moveOrderUp($index)">上移</el-button>
-            <el-button type="primary" link size="small" :disabled="$index === selectedOrders.length - 1" @click="moveOrderDown($index)">下移</el-button>
+            <el-button type="primary" link size="small" :disabled="$index === 0" @click="moveOrderUp($index)">{{ $t('wms.allocation.moveUp') }}</el-button>
+            <el-button type="primary" link size="small" :disabled="$index === selectedOrders.length - 1" @click="moveOrderDown($index)">{{ $t('wms.allocation.moveDown') }}</el-button>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" width="80" fixed="right">
+        <el-table-column :label="$t('common.label.operations')" width="80" fixed="right">
           <template #default="{ row }">
-            <el-button type="danger" link size="small" @click="removeOrder(row.workOrderNo)">{{ $t('pages.remove') }}</el-button>
+            <el-button type="danger" link size="small" @click="removeOrder(row.workOrderNo)">{{ $t('common.label.remove') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
-      <el-empty v-else class="prep-empty" description="尚未选择工单">
+      <el-empty v-else class="prep-empty" :description="$t('wms.auto.noWorkOrderSelected_89b8ad')">
         <template #description>
-          <p>请点击右上方“选择工单”，之后可统一勾选物料、分配库位并进行仓别分类</p>
+          <p>{{ $t('wms.auto.pleaseClickSelectWork_93ad48') }}</p>
         </template>
       </el-empty>
     </div>
@@ -106,24 +106,24 @@
         <div class="prep-action-summary">
           <el-button link class="back-button" @click="backToPrepStep">
             <el-icon><ArrowLeft /></el-icon>
-            {{ $t('pageLabels.previousStep') }}
+            {{ $t('wms.common.previousStep') }}
           </el-button>
           <span class="prep-action-divider"></span>
           <div>
-            <div class="prep-action-title">{{ $t('pageLabels.confirmWarehouseClassification') }}</div>
-            <div class="prep-action-desc">自动仓 {{ autoMaterialRows.length }} 条 · 线边仓 {{ lineMaterialRows.length }} 条 · 平面仓 {{ flatMaterialRows.length }} 条 · 缺料 {{ shortageMaterialRows.length }} {{ $t('pages.records') }}</div>
+            <div class="prep-action-title">{{ $t('wms.common.confirmWarehouseClassification') }}</div>
+            <div class="prep-action-desc">{{ $t('wms.auto.automatedWarehouse_34fd68') }} {{ autoMaterialRows.length }} {{ $t('wms.auto.itemSLineSide_d9d669') }} {{ lineMaterialRows.length }} {{ $t('wms.auto.itemSFlatWarehouse_0d6695') }} {{ flatMaterialRows.length }} {{ $t('wms.auto.itemSMaterialShortage_df7c5e') }} {{ shortageMaterialRows.length }} {{ $t('common.label.records') }}</div>
           </div>
         </div>
         <div class="prep-action-buttons">
-          <el-tag type="info" effect="plain">{{ $t('pages.total') }} {{ planRowCount }} {{ $t('pages.records') }}</el-tag>
+          <el-tag type="info" effect="plain">{{ $t('common.label.total') }} {{ planRowCount }} {{ $t('common.label.records') }}</el-tag>
           <el-button v-if="planRowCount" type="primary" class="primary-workflow-button" :loading="generatingPrep" @click="generateDemandPlan">
             <el-icon><MagicStick /></el-icon>
-            {{ $t('pages.generateMaterialRequests') }}
+            {{ $t('wms.common.generateMaterialRequests') }}
           </el-button>
         </div>
       </div>
       <classified-material-table v-if="isClassified" :rows="classifiedMaterialRows" @adjust="openPrepBomByNo($event.workOrderNo, $event.materialCode)" />
-      <el-empty v-else description="请返回上一步完成备料并分类" />
+      <el-empty v-else :description="$t('wms.auto.pleaseGoBackTo_8f5ebe')" />
     </div>
     <div v-if="activeStep === 3" class="step-body adaptive-step">
       <div v-if="resultMessage" class="result-alert">
@@ -136,40 +136,40 @@
       <div v-if="currentDemand" class="execution-module">
         <div class="workflow-action-bar execution-overview">
           <span class="execution-section-label"
-            ><el-icon><Tickets /></el-icon>{{ $t('pageLabels.requestSummary') }}</span
+            ><el-icon><Tickets /></el-icon>{{ $t('wms.common.requestSummary') }}</span
           >
           <div class="plan-meta">
             <span class="plan-meta-item"
-              ><span>{{ $t('fields.demandNumber') }}</span><strong>{{ currentDemand.demandNo }}</strong></span
+              ><span>{{ $t('common.fields.demandNumber') }}</span><strong>{{ currentDemand.demandNo }}</strong></span
             >
             <span class="plan-meta-item"
-              ><span>{{ $t('pageLabels.orderCount') }}</span><strong>{{ currentDemand.workOrderCount }} {{ $t('pages.items') }}</strong></span
+              ><span>{{ $t('wms.common.orderCount') }}</span><strong>{{ currentDemand.workOrderCount }} {{ $t('common.label.items') }}</strong></span
             >
             <span class="plan-meta-item"
-              ><span>{{ $t('pageLabels.shortageLines') }}</span><strong>{{ executionShortageCount }} {{ $t('pages.records') }}</strong></span
+              ><span>{{ $t('wms.common.shortageLines') }}</span><strong>{{ executionShortageCount }} {{ $t('common.label.records') }}</strong></span
             >
             <span class="plan-meta-item"
-              ><span>{{ $t('pages.kitCompletionRate') }}</span><strong>{{ formatKitRate(currentDemand.kitRate) }}%</strong></span
+              ><span>{{ $t('wms.common.kitCompletionRate') }}</span><strong>{{ formatKitRate(currentDemand.kitRate) }}%</strong></span
             >
           </div>
           <div class="execution-header-actions">
-            <el-tag v-if="taskExecutionFinished" type="success">{{ $t('pageLabels.tasksSubmitted') }}</el-tag>
-            <el-button v-if="currentDemand.issueId && !taskExecutionFinished" type="primary" size="small" @click="goToMaterialIssue">{{ $t('pageLabels.issueMaterials') }}</el-button>
+            <el-tag v-if="taskExecutionFinished" type="success">{{ $t('wms.common.tasksSubmitted') }}</el-tag>
+            <el-button v-if="currentDemand.issueId && !taskExecutionFinished" type="primary" size="small" @click="goToMaterialIssue">{{ $t('wms.common.issueMaterials') }}</el-button>
             <el-button type="primary" size="default" class="next-round-button" @click="resetForNextPrepRound">
               <el-icon><RefreshRight /></el-icon>
-              {{ $t('pageLabels.startNextPreparation') }}
+              {{ $t('wms.common.startNextPreparation') }}
             </el-button>
           </div>
         </div>
         <div v-if="hasWarehouse261Tasks && !taskExecutionFinished" class="execution-operation-row">
-          <span class="warehouse261-label">{{ $t('pageLabels.post261Issue') }}</span>
-          <el-button v-if="prep261AutoRows.length" type="success" size="small" :loading="submittingAuto" @click="submitAutoIssue">自动仓 · 261 扣账（{{ prep261AutoRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
-          <el-button v-if="prep261LineRows.length" type="warning" size="small" :loading="submittingLine" @click="submitLineIssue">线边仓 · 待物料员 261 扣料（{{ prep261LineRows.length }}{{ $t('pages.recordsLabel') }}</el-button>
-          <el-button v-if="canSubmitCombined261" type="primary" size="small" :loading="submittingCombined" @click="submitCombinedIssue">自动仓+线边仓 · 261 合并扣料（{{ combined261RowCount }}{{ $t('pages.recordsLabel') }}</el-button>
+          <span class="warehouse261-label">{{ $t('wms.common.post261Issue') }}</span>
+          <el-button v-if="prep261AutoRows.length" type="success" size="small" :loading="submittingAuto" @click="submitAutoIssue">{{ $t('wms.common.automatedWarehouse261Posting') }}{{ prep261AutoRows.length }}{{ $t('common.label.recordsLabel') }}</el-button>
+          <el-button v-if="prep261LineRows.length" type="warning" size="small" :loading="submittingLine" @click="submitLineIssue">{{ $t('wms.common.lineSideStockAwaiting261Issue') }}{{ prep261LineRows.length }}{{ $t('common.label.recordsLabel') }}</el-button>
+          <el-button v-if="canSubmitCombined261" type="primary" size="small" :loading="submittingCombined" @click="submitCombinedIssue">{{ $t('wms.common.automatedAndLineSideStockCombined261Issue') }}{{ combined261RowCount }}{{ $t('common.label.recordsLabel') }}</el-button>
         </div>
         <prep-demand-execution-table :rows="prepDisplayRows" />
       </div>
-      <el-empty v-else :description="$t('pageLabels.createAMaterialRequestInThePreviousStep')" />
+      <el-empty v-else :description="$t('wms.common.createAMaterialRequestInThePreviousStep')" />
     </div>
     <work-order-selection-dialog :key="orderSelectionRoundKey" v-model="showOrderDialog" :selected-orders="selectedOrders" :show-bom-action="false" @confirm="handleOrderSelection" />
     <work-order-prep-demand-dialog v-model="showPrepBomDialog" :work-orders="prepBomOrders" :material-issues-by-work-order="prepMaterialIssuesMap" :demand-user-no="materialDemandUserCode" :initial-material-code="prepBomFilterMaterialCode" @save="onBomSave" />
@@ -347,7 +347,7 @@ const applyDemandUserSelection = (): boolean => {
 
 const confirmDemandUser = () => {
   if (!applyDemandUserSelection()) {
-    ElMessage.warning(demandUserMode.value === 'other' ? '请选择其他操作人员' : '无法获取登录工号（userName）');
+    ElMessage.warning(demandUserMode.value === 'other' ? translateMessage('wms.common.selectAnotherOperator') : translateMessage('wms.auto.unableToRetrieveLogin_f4c26e'));
     return;
   }
   activeStep.value = 1;
@@ -406,13 +406,13 @@ const handleOrderSelection = (orders: WorkOrderVO[]) => {
 
 const confirmClassify = async () => {
   if (!materialDemandUserCode.value) {
-    ElMessage.warning(translateMessage('feedback.confirmOperatorFirst'));
+    ElMessage.warning(translateMessage('wms.allocation.confirmOperatorFirst'));
     activeStep.value = 0;
     return;
   }
   if (!canClassify.value) {
     const missing = selectedOrders.value.filter((o) => !hasPrepLines(o)).map((o) => o.workOrderNo);
-    ElMessage.warning(missing.length ? `请为工单 ${missing.join('、')} 勾选备料清单` : '请先选择工单');
+    ElMessage.warning(missing.length ? `${translateMessage('wms.auto.pleaseSelectAWork_dca176')} ${missing.join('、')} ${translateMessage('wms.auto.selectTheMaterialPreparation_b60a42')}` : translateMessage('wms.common.selectAWorkOrderFirst'));
     return;
   }
   classifying.value = true;
@@ -423,9 +423,9 @@ const confirmClassify = async () => {
     lineSideWarehouseCodes.value = result.lineSideWarehouseCodes;
     isClassified.value = true;
     activeStep.value = 2;
-    ElMessage.success(`已按库位拆分：自动仓 ${autoMaterialRows.value.length} 条，线边仓 ${lineMaterialRows.value.length} 条，平面仓 ${flatMaterialRows.value.length} 条，缺料 ${shortageMaterialRows.value.length} 条`);
+    ElMessage.success(`${translateMessage('wms.auto.splitByStorageLocation_a703c4')} ${autoMaterialRows.value.length} ${translateMessage('wms.auto.itemsLineSideWarehouse_20b382')} ${lineMaterialRows.value.length} ${translateMessage('wms.auto.itemsFlatStorage_ad04b5')} ${flatMaterialRows.value.length} ${translateMessage('wms.auto.itemsMaterialShortage_8e414a')} ${shortageMaterialRows.value.length} ${translateMessage('common.label.records')}`);
   } catch {
-    ElMessage.error(translateMessage('feedback.materialWarehouseClassificationFailed'));
+    ElMessage.error(translateMessage('wms.allocation.materialWarehouseClassificationFailed'));
   } finally {
     classifying.value = false;
   }
@@ -453,11 +453,11 @@ const removeOrder = (workOrderNo: string) => {
 };
 const openMergedPrepBom = () => {
   if (!selectedOrders.value.length) {
-    ElMessage.warning(translateMessage('feedback.selectAWorkOrderFirst'));
+    ElMessage.warning(translateMessage('wms.common.selectAWorkOrderFirst'));
     return;
   }
   if (!materialDemandUserCode.value) {
-    ElMessage.warning(translateMessage('feedback.confirmOperatorFirst'));
+    ElMessage.warning(translateMessage('wms.allocation.confirmOperatorFirst'));
     activeStep.value = 0;
     return;
   }
@@ -471,7 +471,7 @@ const openPrepBomByNo = (workOrderNo: string, materialCode?: string) => {
   const order = selectedOrders.value.find((o) => o.workOrderNo === workOrderNo);
   if (!order) return;
   if (!materialDemandUserCode.value) {
-    ElMessage.warning(translateMessage('feedback.confirmOperatorFirst'));
+    ElMessage.warning(translateMessage('wms.allocation.confirmOperatorFirst'));
     activeStep.value = 0;
     return;
   }
@@ -573,7 +573,7 @@ const submitPrep261Issue = async (routeLabel: string, routes: PrepDemand261Route
     return;
   }
   try {
-    await ElMessageBox.confirm(`将对 ${issueOutBoList.length} 条${routeLabel}库位需求执行 ${movementType.value} 扣料，是否继续？`, `确认 ${movementType.value} 扣料`, { type: 'warning' });
+    await ElMessageBox.confirm(`${translateMessage('wms.auto.willExecute_5f5b32')} ${issueOutBoList.length} ${translateMessage('common.label.records')}${routeLabel}${translateMessage('wms.auto.storageLocationDemandExecution_9ce5d3')} ${movementType.value} ${translateMessage('wms.auto.materialDeductionDoYou_059d74')}`, `${translateMessage('common.fields.confirm')} ${movementType.value} ${translateMessage('wms.auto.materialDeduction_99475a')}`, { type: 'warning' });
     const res = await prepLocationRecIssueOut({ issueOutBoList });
     if (res.code !== HttpStatus.SUCCESS) {
       resultStatus.value = false;
@@ -631,7 +631,7 @@ const submitCombinedIssue = async () => {
   }
   submittingCombined.value = true;
   try {
-    await ElMessageBox.confirm(`将对 ${issueOutBoList.length} 条自动仓+线边仓需求合并执行 ${movementType.value} 扣料，是否继续？`, `确认 ${movementType.value} 扣料`, { type: 'warning' });
+    await ElMessageBox.confirm(`${translateMessage('wms.auto.willExecute_5f5b32')} ${issueOutBoList.length} ${translateMessage('wms.auto.combinedExecutionOfAutomated_eb2613')} ${movementType.value} ${translateMessage('wms.auto.materialDeductionDoYou_059d74')}`, `${translateMessage('common.fields.confirm')} ${movementType.value} ${translateMessage('wms.auto.materialDeduction_99475a')}`, { type: 'warning' });
     const res = await prepLocationRecIssueOut({ issueOutBoList });
     if (res.code !== HttpStatus.SUCCESS) {
       resultStatus.value = false;
@@ -697,19 +697,19 @@ const generatePrepPlan = async (prepItems: PrepDemandLineItem[], emptyHint: stri
     targetDemandWarehouseCode: targetDemand.targetDemandWarehouseCode
   });
   if (response.code !== 200) {
-    ElMessage.error(response.msg || '生成需求失败');
+    ElMessage.error(response.msg || translateMessage('wms.auto.failedToGenerateDemand_4f16df'));
     return;
   }
   const result = response.data as AllocationGenerateResult | undefined;
   if (result?.success === false) {
-    ElMessage.error(result.message || '生成需求失败');
+    ElMessage.error(result.message || translateMessage('wms.auto.failedToGenerateDemand_4f16df'));
     return;
   }
   if (!result?.demand?.id) {
-    ElMessage.warning(translateMessage('feedback.noDemandGenerated'));
+    ElMessage.warning(translateMessage('wms.allocation.noDemandGenerated'));
     return;
   }
-  ElMessage.success(translateMessage('feedback.preparationDemandGenerated'));
+  ElMessage.success(translateMessage('wms.allocation.preparationDemandGenerated'));
   taskExecutionFinished.value = false;
   resultMessage.value = '';
   resultStatus.value = false;
@@ -722,7 +722,7 @@ const executeGenerateDemandPlan = async () => {
   try {
     await generatePrepPlan(buildPrepDemandItems(selectedOrders.value), '没有备料需求');
   } catch {
-    ElMessage.error(translateMessage('feedback.preparationDemandGenerationFailed'));
+    ElMessage.error(translateMessage('wms.allocation.preparationDemandGenerationFailed'));
   } finally {
     generatingPrep.value = false;
   }
@@ -730,7 +730,7 @@ const executeGenerateDemandPlan = async () => {
 
 const generateDemandPlan = async () => {
   if (!planRowCount.value) {
-    ElMessage.warning(translateMessage('feedback.noPreparationDemand'));
+    ElMessage.warning(translateMessage('wms.allocation.noPreparationDemand'));
     return;
   }
   showTargetLocationDialog.value = true;
@@ -746,7 +746,7 @@ const goToMaterialIssue = () => {
   if (currentDemand.value?.issueId) {
     currentIssueId.value = currentDemand.value.issueId;
     issueDrawerVisible.value = true;
-  } else ElMessage.info(translateMessage('feedback.noIssueDocumentLinked'));
+  } else ElMessage.info(translateMessage('wms.common.noIssueDocumentLinked'));
 };
 </script>
 <style scoped>

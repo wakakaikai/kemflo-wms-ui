@@ -3,15 +3,15 @@
     <el-card>
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-          <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
-            <HistoryInput v-model="queryParams.supplierCode" :config="supplierCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })" @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.supplierCode')" prop="supplierCode">
+            <HistoryInput v-model="queryParams.supplierCode" :config="supplierCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierCode') })" @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.supplierName')" prop="supplierName">
-            <el-input v-model="queryParams.supplierName" :placeholder="$t('common.enter', { field: $t('fields.supplierName') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.supplierName')" prop="supplierName">
+            <el-input v-model="queryParams.supplierName" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierName') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -23,25 +23,26 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.supplierCode')" align="left" prop="supplierCode" />
-        <el-table-column :label="$t('fields.supplierName')" align="left" prop="supplierName" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.supplierCode')" align="left" prop="supplierCode" />
+        <el-table-column :label="$t('common.fields.supplierName')" align="left" prop="supplierName" show-overflow-tooltip />
 <!--        <el-table-column label="联系人" align="center" prop="contactPerson" />-->
 <!--        <el-table-column label="电话" align="center" prop="phone" />-->
-        <el-table-column :label="$t('fields.address')" align="left" prop="address" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.address')" align="left" prop="address" show-overflow-tooltip />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="Supplier" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { listSupplier } from '@/api/wms/supplier';
 import { SupplierVO, SupplierQuery, SupplierForm } from '@/api/wms/supplier/types';
 import useDialog from '@/hooks/useDialog';
@@ -87,7 +88,7 @@ const data = reactive<PageData<SupplierForm, SupplierQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 const emit = defineEmits(['supplierSelectCallBack']);
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择供应商'
+  title: translateMessage('wms.auto.selectSupplier_df922f')
 });
 
 /** 供应商代码搜索历史缓存 */

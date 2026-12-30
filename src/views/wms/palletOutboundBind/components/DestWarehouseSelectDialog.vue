@@ -1,32 +1,32 @@
 <template>
   <div class="dest-warehouse-select" :style="{ width: fieldWidth }">
-    <el-input :model-value="displayText" readonly :placeholder="placeholder || $t('feedback.selectDestinationWarehouse')" @click="openPicker">
+    <el-input :model-value="displayText" readonly :placeholder="placeholder || $t('wms.common.selectDestinationWarehouse')" @click="openPicker">
       <template #append>
-        <el-button icon="Search" :aria-label="$t('warehousePicker.select')" @click="openPicker" />
+        <el-button icon="Search" :aria-label="$t('wms.warehousePicker.select')" @click="openPicker" />
       </template>
     </el-input>
-    <el-button v-if="clearable && warehouseCode" link type="primary" class="dest-warehouse-clear" @click="clearSelection">{{ $t('fields.clear') }}</el-button>
+    <el-button v-if="clearable && warehouseCode" link type="primary" class="dest-warehouse-clear" @click="clearSelection">{{ $t('common.fields.clear') }}</el-button>
 
-    <el-dialog v-model="pickerVisible" :title="dialogTitle || $t('warehousePicker.select')" width="560px" append-to-body destroy-on-close @open="onPickerOpen">
+    <el-dialog v-model="pickerVisible" :title="dialogTitle || $t('wms.warehousePicker.select')" width="560px" append-to-body destroy-on-close @open="onPickerOpen">
       <div class="picker-search-bar" @submit.prevent>
-        <span class="picker-search-label">{{ $t('pageLabels.destinationWarehouse') }}</span>
-        <el-input v-model="keyword" clearable :placeholder="$t('warehousePicker.search')" class="picker-search-input" @keyup.enter="filterList" />
-        <el-button type="primary" icon="Search" @click="filterList">{{ $t('common.search') }}</el-button>
-        <el-button icon="Refresh" @click="resetKeyword">{{ $t('common.reset') }}</el-button>
+        <span class="picker-search-label">{{ $t('wms.palletOutboundBind.destinationWarehouse') }}</span>
+        <el-input v-model="keyword" clearable :placeholder="$t('wms.warehousePicker.search')" class="picker-search-input" @keyup.enter="filterList" />
+        <el-button type="primary" icon="Search" @click="filterList">{{ $t('common.action.search') }}</el-button>
+        <el-button icon="Refresh" @click="resetKeyword">{{ $t('common.action.reset') }}</el-button>
       </div>
-      <el-table ref="tableRef" :data="filteredOptions" border stripe highlight-current-row max-height="360" :empty-text="$t('warehousePicker.empty')" class="picker-table" @row-click="selectRow" @row-dblclick="confirmPick">
+      <el-table ref="tableRef" :data="filteredOptions" border stripe highlight-current-row max-height="360" :empty-text="$t('wms.warehousePicker.empty')" class="picker-table" @row-click="selectRow" @row-dblclick="confirmPick">
         <el-table-column width="52" align="center">
           <template #default="{ row }">
             <el-radio v-model="selectedCode" :value="row.dictValue" @click.stop="selectRow(row)" />
           </template>
         </el-table-column>
-        <el-table-column prop="dictLabel" :label="$t('pageLabels.destinationWarehouse')" min-width="280" show-overflow-tooltip>
+        <el-table-column prop="dictLabel" :label="$t('wms.palletOutboundBind.destinationWarehouse')" min-width="280" show-overflow-tooltip>
           <template #default="{ row }">{{ translateDictLabel(row.dictLabel) }}</template>
         </el-table-column>
       </el-table>
       <template #footer>
-        <el-button @click="pickerVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" :disabled="!pendingRow" @click="confirmPick">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="pickerVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" :disabled="!pendingRow" @click="confirmPick">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>

@@ -91,7 +91,7 @@ const options = ref<any>({
       }
     }
   },
-  placeholder: '请输入内容',
+  placeholder: translateMessage('common.label.enterText'),
   readOnly: props.readOnly
 });
 
@@ -131,7 +131,7 @@ const handleUploadSuccess = (res: any) => {
     quill.setSelection(length + 1);
     proxy?.$modal.closeLoading();
   } else {
-    proxy?.$modal.msgError(translateMessage('feedback.cannotInsertImage'));
+    proxy?.$modal.msgError(translateMessage('common.components.editor.cannotInsertImage'));
     proxy?.$modal.closeLoading();
   }
 };
@@ -159,7 +159,7 @@ const handleBeforeUpload = (file: any) => {
 
 // 图片失败拦截
 const handleUploadError = (err: any) => {
-  proxy?.$modal.msgError(translateMessage('feedback.uploadFailed'));
+  proxy?.$modal.msgError(translateMessage('common.message.uploadFailed'));
 };
 </script>
 

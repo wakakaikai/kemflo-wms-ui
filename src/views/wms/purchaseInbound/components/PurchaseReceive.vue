@@ -8,7 +8,7 @@
               <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
                 <ArrowRight />
               </el-icon>
-              <span class="history-header-title">{{ $t('entity.purchaseOrderLine') }}</span>
+              <span class="history-header-title">{{ $t('common.entity.purchaseOrderLine') }}</span>
             </div>
             <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
           </div>
@@ -18,18 +18,18 @@
           <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :rules="queryRules" label-width="auto" class="po-search-form">
             <el-row :gutter="16">
               <el-col :xs="24" :sm="6" :md="6" :lg="6" :xl="4">
-                <el-form-item :label="$t('pages.purchaseOrder')" prop="poNumber">
-                  <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.enter', { field: $t('pages.purchaseOrder') })" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('wms.common.purchaseOrder')" prop="poNumber">
+                  <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.message.enter', { field: $t('wms.common.purchaseOrder') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="5" :md="5" :lg="5" :xl="4">
-                <el-form-item :label="$t('fields.lineItem')" prop="itemNumber">
-                  <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.enter', { field: $t('fields.lineItem') })" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.lineItem')" prop="itemNumber">
+                  <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.lineItem') })" @keyup.enter="handleQuery" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="6" :md="6" :lg="6" :xl="4">
-                <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
-                  <el-input :model-value="supplierQueryLabel" :placeholder="$t('common.choose', { field: $t('fields.supplier') })" readonly clearable @clear="clearSupplierQuery">
+                <el-form-item :label="$t('common.fields.supplierCode')" prop="supplierCode">
+                  <el-input :model-value="supplierQueryLabel" :placeholder="$t('common.message.choose', { field: $t('common.fields.supplier') })" readonly clearable @clear="clearSupplierQuery">
                     <template #append>
                       <el-button icon="Search" @click="openSupplierDialog" />
                     </template>
@@ -37,21 +37,21 @@
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="4" :md="4" :lg="4" :xl="4">
-                <el-form-item :label="$t('pageLabels.purchasingCategory')" prop="poCategory">
-                  <el-select v-model="queryParams.poCategory" :placeholder="$t('common.choose', { field: $t('pageLabels.purchasingCategory') })" clearable>
+                <el-form-item :label="$t('wms.common.purchasingCategory')" prop="poCategory">
+                  <el-select v-model="queryParams.poCategory" :placeholder="$t('common.message.choose', { field: $t('wms.common.purchasingCategory') })" clearable>
                     <el-option v-for="dict in wms_purchase_category" :key="dict.value" :label="dict.value + ' ' + dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="4" :md="4" :lg="4" :xl="2">
-                <el-form-item label="显示已收货" prop="showOpenQuantityZero">
+                <el-form-item :label="$t('wms.auto.showReceived_fe53b3')" prop="showOpenQuantityZero">
                   <el-checkbox v-model="queryParams.showOpenQuantityZero" @change="handleShowReceivedChange" />
                 </el-form-item>
               </el-col>
               <el-col :xs="24" :sm="5" :md="5" :lg="5" :xl="4">
                 <el-form-item class="po-search-actions">
-                  <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.search') }}</el-button>
-                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                  <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.action.search') }}</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -60,7 +60,7 @@
           <div class="search-result">
             <PurchaseOrderDetailTreeTable ref="purchaseTableRef" :rows="purchaseOrderDetailList" mode="history" :columns="columns" :loading="loading" height="300" show-move-type :row-selectable="isPurchaseDetailSelectable" :wms_purchase_category="wms_purchase_category" @selection-change="handleSelectionChange">
               <template #after-category>
-                <el-table-column label="交货状态" align="center" width="100">
+                <el-table-column :label="$t('wms.auto.deliveryStatus_bea9f6')" align="center" width="100">
                   <template #default="scope">
                     <template v-if="isPoDetailParentRow(scope.row)">
                       <el-tooltip :content="getEarlyDeliveryTooltip(scope.row)" placement="top">
@@ -73,7 +73,7 @@
                 </el-table-column>
               </template>
               <template #after-order-unit>
-                <el-table-column label="默认库位" align="center" prop="defaultPurchaseWarehouseCode" min-width="150" show-overflow-tooltip />
+                <el-table-column :label="$t('wms.auto.defaultStorageLocation_401ad9')" align="center" prop="defaultPurchaseWarehouseCode" min-width="150" show-overflow-tooltip />
               </template>
             </PurchaseOrderDetailTreeTable>
             <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
@@ -98,15 +98,15 @@
               <el-icon class="history-collapse-icon" :class="{ 'is-expanded': transferExpanded }">
                 <ArrowRight />
               </el-icon>
-              <span class="header-title">入库列表</span>
+              <span class="header-title">{{ $t('wms.auto.inboundList_fd752d') }}</span>
             </div>
             <div class="header-actions" @click.stop>
               <el-radio-group v-model="inboundMode">
-                <el-radio-button label="fixed">{{ $t('pages.fixedLocation') }}</el-radio-button>
-                <el-radio-button label="multiple">{{ $t('pages.multipleLocations') }}</el-radio-button>
+                <el-radio-button label="fixed">{{ $t('wms.common.fixedLocation') }}</el-radio-button>
+                <el-radio-button label="multiple">{{ $t('wms.common.multipleLocations') }}</el-radio-button>
               </el-radio-group>
-              <el-button @click="openStagingDialog">持有数据{{ stagingSummaries.length ? `(${stagingSummaries.length})` : '' }}</el-button>
-              <el-button type="danger" @click="clearInboundList" :disabled="inboundList.length === 0">{{ $t('pages.clearList') }}</el-button>
+              <el-button @click="openStagingDialog">{{ $t('wms.auto.holdingData_88722c') }}{{ stagingSummaries.length ? `(${stagingSummaries.length})` : '' }}</el-button>
+              <el-button type="danger" @click="clearInboundList" :disabled="inboundList.length === 0">{{ $t('wms.common.clearList') }}</el-button>
             </div>
           </div>
         </template>
@@ -115,8 +115,8 @@
           <el-form :model="fixedInboundForm" ref="fixedInboundFormRef" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="6" :xl="4" v-if="inboundMode === 'fixed'">
-                <el-form-item :label="$t('fields.destinationLocation')" prop="locationCode" :rules="[{ required: true, message: $t('common.enterTargetLocation'), trigger: 'blur' }]">
-                  <HistoryInput v-model="fixedInboundForm.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enterTargetLocation')" @keydown.tab.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)">
+                <el-form-item :label="$t('common.fields.destinationLocation')" prop="locationCode" :rules="[{ required: true, message: $t('wms.common.enterTargetLocation'), trigger: 'blur' }]">
+                  <HistoryInput v-model="fixedInboundForm.locationCode" :config="locationCodeConfig" :placeholder="$t('wms.common.enterTargetLocation')" @keydown.tab.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(fixedInboundForm.locationCode)">
                     <template #append>
                       <el-button icon="Search" @click="showStorageLocationDialog(-1)"></el-button>
                     </template>
@@ -124,18 +124,18 @@
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="6" :xl="4">
-                <el-form-item label="交货单">
-                  <HistoryInput v-model="fixedInboundForm.lfsnr" :config="lfsnrConfig" placeholder="请输入交货单" />
+                <el-form-item :label="$t('wms.auto.deliveryNote_fbe452')">
+                  <HistoryInput v-model="fixedInboundForm.lfsnr" :config="lfsnrConfig" :placeholder="$t('wms.auto.pleaseEnterTheDelivery_1a186b')" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="6" :xl="4">
-                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
-                  <HistoryInput v-model="fixedInboundForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
+                <el-form-item :label="$t('common.fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedInboundForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="4" :xl="4">
-                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedInboundForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.receiptDate') })" />
+                <el-form-item :label="$t('common.fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedInboundForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.fields.receiptDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -162,26 +162,26 @@
 
           <PurchaseOrderDetailTreeTable :rows="inboundList" mode="operation" :selectable="false" :default-expand-all="true" max-height="400" :loading="tableLoading">
             <template #columns>
-              <el-table-column :label="$t('fields.sequenceNumber')" width="80" align="center">
+              <el-table-column :label="$t('common.fields.sequenceNumber')" width="80" align="center">
                 <template #default="scope">
                   {{ inboundList.findIndex((item) => item.inboundRowKey === (isPoDetailParentRow(scope.row) ? scope.row.inboundRowKey : scope.row.parentInboundRowKey)) + 1 || '' }}
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.movementType')" prop="moveType" width="88" align="center" />
-              <el-table-column :label="$t('pages.purchaseOrder')" prop="poNumber" min-width="120" />
-              <el-table-column :label="$t('fields.lineItem')" prop="itemNumber" width="70">
+              <el-table-column :label="$t('common.fields.movementType')" prop="moveType" width="88" align="center" />
+              <el-table-column :label="$t('wms.common.purchaseOrder')" prop="poNumber" min-width="120" />
+              <el-table-column :label="$t('common.fields.lineItem')" prop="itemNumber" width="70">
                 <template #default="scope">
                   <span>{{ scope.row.itemNumber ?? '' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('pageLabels.purchasingCategory')" prop="poCategory" align="center" width="100">
+              <el-table-column :label="$t('wms.common.purchasingCategory')" prop="poCategory" align="center" width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_purchase_category" :value="scope.row.poCategory" />
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.itemNumber')" prop="materialCode" min-width="135" />
-              <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" min-width="160" show-overflow-tooltip />
-              <el-table-column label="未清/未发数量" min-width="150" align="right">
+              <el-table-column :label="$t('common.fields.itemNumber')" prop="materialCode" min-width="135" />
+              <el-table-column :label="$t('common.fields.materialDescription')" prop="materialDesc" min-width="160" show-overflow-tooltip />
+              <el-table-column :label="$t('wms.auto.outstandingUnshippedQuantity_5dd88c')" min-width="150" align="right">
                 <template #default="scope">
                   <div class="qty-display-cell">
                     <span class="qty-display-value">{{ formatQty(scope.row.openQuantity) || '-' }}</span>
@@ -189,25 +189,25 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('entity.batch')" min-width="160">
+              <el-table-column :label="$t('common.entity.batch')" min-width="160">
                 <template #default="scope">
                   <div v-if="!isPoDetailParentRow(scope.row)" class="inventory-source-cell">
                     <span v-if="scope.row.batchCode" class="batch-code-text">{{ scope.row.batchCode }}</span>
-                    <el-tag v-else type="warning" size="small">未选择批次</el-tag>
-                    <el-button type="primary" link icon="Search" title="调整批次" @click="openBomInventoryDialog(findOperationParentRow(inboundList, scope.row), scope.row)" />
+                    <el-tag v-else type="warning" size="small">{{ $t('wms.auto.noBatchSelected_1fe274') }}</el-tag>
+                    <el-button type="primary" link icon="Search" :title="$t('wms.auto.adjustBatch_078c1b')" @click="openBomInventoryDialog(findOperationParentRow(inboundList, scope.row), scope.row)" />
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.destinationLocation')" width="220" v-if="inboundMode === 'multiple'">
+              <el-table-column :label="$t('common.fields.destinationLocation')" width="220" v-if="inboundMode === 'multiple'">
                 <template #default="scope">
-                  <el-input v-if="isPoDetailParentRow(scope.row)" v-model.trim="scope.row.locationCode" :placeholder="$t('common.enterTargetLocation')" clearable @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
+                  <el-input v-if="isPoDetailParentRow(scope.row)" v-model.trim="scope.row.locationCode" :placeholder="$t('wms.common.enterTargetLocation')" clearable @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.locationCode)" @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.locationCode)">
                     <template #append>
                       <el-button icon="Search" @click="showStorageLocationDialog(inboundList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                     </template>
                   </el-input>
                 </template>
               </el-table-column>
-              <el-table-column label="收货/扣料数量" align="right" width="210">
+              <el-table-column :label="$t('wms.auto.quantityReceivedDeducted_bd2814')" align="right" width="210">
                 <template #default="scope">
                   <template v-if="isPoDetailParentRow(scope.row)">
                     <div class="qty-convert-cell">
@@ -223,7 +223,7 @@
                   </template>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('pageLabels.stockQuantity')" min-width="140" align="right">
+              <el-table-column :label="$t('wms.common.stockQuantity')" min-width="140" align="right">
                 <template #default="scope">
                   <div class="qty-display-cell">
                     <span class="qty-display-value">{{ formatQty(scope.row.inventoryQuantity) || '-' }}</span>
@@ -231,7 +231,7 @@
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('common.operations')" width="80" align="center">
+              <el-table-column :label="$t('common.label.operations')" width="80" align="center">
                 <template #default="scope">
                   <el-button v-if="isPoDetailParentRow(scope.row)" type="danger" link icon="Delete" @click="removeFromInboundList(inboundList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                 </template>
@@ -240,8 +240,8 @@
           </PurchaseOrderDetailTreeTable>
 
           <div style="margin-top: 20px; text-align: center" class="inbound-submit-bar">
-            <el-button :loading="stagingLoading" :disabled="inboundList.length === 0" @click="handleSaveStaging">暂存</el-button>
-            <el-button :loading="buttonLoading" type="primary" @click="submitForm" :disabled="inboundList.length === 0">采购收货</el-button>
+            <el-button :loading="stagingLoading" :disabled="inboundList.length === 0" @click="handleSaveStaging">{{ $t('common.label.saveDraft') }}</el-button>
+            <el-button :loading="buttonLoading" type="primary" @click="submitForm" :disabled="inboundList.length === 0">{{ $t('wms.purchaseInbound.receivePurchase') }}</el-button>
           </div>
         </div>
       </el-card>
@@ -253,19 +253,19 @@
   <UserCollectionsDialog ref="userCollectionsDialogRef" @user-collections-call-back="userCollectionsSelectCallBack" />
   <InventorySelectionDialog v-model="bomInventoryDialog.visible" :material-code="bomInventoryDialog.materialCode" :material-desc="bomInventoryDialog.materialDesc" :issue-qty="bomInventoryDialog.issueQty" :unit="bomInventoryDialog.unit" :general-only="false" special-inventory-flag="O" :business-code="bomInventoryDialog.supplierCode" :initial-picks="bomInventoryDialog.initialPicks" :reserved-picks="bomInventoryDialog.reservedPicks" :show-warehouse-location="false" auto-recommend-fifo @confirm="applyBomInventorySelection" />
 
-  <el-dialog v-model="stagingDialogVisible" title="持有数据（供应商编码 + 过账日期）" width="80%" append-to-body destroy-on-close>
-    <el-table :data="stagingSummaries" border max-height="360" empty-text="暂无暂存数据">
-      <el-table-column :label="$t('fields.supplierCodeField')" prop="supplierCode" min-width="120" />
-      <el-table-column :label="$t('fields.supplierName')" prop="supplierName" min-width="160" show-overflow-tooltip />
-      <el-table-column :label="$t('fields.postingDate')" prop="postingDate" width="110" align="center" />
-      <el-table-column label="行数" prop="lineCount" width="70" align="center" />
-      <el-table-column label="暂存时间" min-width="160" align="center">
+  <el-dialog v-model="stagingDialogVisible" :title="$t('wms.auto.holdingDataSupplierCode_a359c4')" width="80%" append-to-body destroy-on-close>
+    <el-table :data="stagingSummaries" border max-height="360" :empty-text="$t('wms.auto.noTemporaryStorageData_de26d4')">
+      <el-table-column :label="$t('common.fields.supplierCodeField')" prop="supplierCode" min-width="120" />
+      <el-table-column :label="$t('common.fields.supplierName')" prop="supplierName" min-width="160" show-overflow-tooltip />
+      <el-table-column :label="$t('common.fields.postingDate')" prop="postingDate" width="110" align="center" />
+      <el-table-column :label="$t('wms.common.rowCount')" prop="lineCount" width="70" align="center" />
+      <el-table-column :label="$t('wms.auto.temporaryStorageTime_1b27f7')" min-width="160" align="center">
         <template #default="scope">{{ parseTime(scope.row.savedAt) }}</template>
       </el-table-column>
-      <el-table-column :label="$t('common.operations')" width="140" align="center" fixed="right">
+      <el-table-column :label="$t('common.label.operations')" width="140" align="center" fixed="right">
         <template #default="scope">
-          <el-button type="primary" link @click="handleLoadStaging(scope.row)">加载</el-button>
-          <el-button type="danger" link @click="handleDeleteStaging(scope.row)">{{ $t('common.delete') }}</el-button>
+          <el-button type="primary" link @click="handleLoadStaging(scope.row)">{{ $t('wms.purchaseInbound.load') }}</el-button>
+          <el-button type="danger" link @click="handleDeleteStaging(scope.row)">{{ $t('common.action.delete') }}</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -424,7 +424,7 @@ const clearSupplierQuery = () => {
 const supplierSelectCallBack = (record: { supplierCode?: string; supplierName?: string }) => {
   const supplierCode = String(record?.supplierCode || '').trim();
   if (!supplierCode) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.supplierCodeRequired'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.supplierCodeRequired'));
     return;
   }
   queryParams.value.supplierCode = supplierCode;
@@ -474,24 +474,24 @@ const itemNoConfig: HistoryConfig = {
 };
 
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `采购单`, visible: true, children: [] },
-  { key: 1, label: `项次`, visible: true, children: [] },
-  { key: 2, label: `排程`, visible: true, children: [] },
-  { key: 3, label: `交货日期`, visible: true, children: [] },
-  { key: 4, label: `料号`, visible: true, children: [] },
-  { key: 5, label: `旧料号`, visible: false, children: [] },
-  { key: 6, label: `物料描述`, visible: true, children: [] },
-  { key: 7, label: `订单数量`, visible: true, children: [] },
-  { key: 8, label: `已收数量`, visible: true, children: [] },
-  { key: 9, label: `未清数量`, visible: true, children: [] },
-  { key: 10, label: `订单单位`, visible: true, children: [] },
-  { key: 11, label: `需质检`, visible: false, children: [] },
-  { key: 12, label: `库存单位数量`, visible: false, children: [] },
-  { key: 13, label: `库存单位`, visible: false, children: [] },
-  { key: 14, label: `换算比例`, visible: false, children: [] },
-  { key: 15, label: `供应商代码`, visible: true, children: [] },
-  { key: 16, label: `供应商名称`, visible: true, children: [] },
-  { key: 17, label: `采购类别`, visible: true, children: [] }
+  { key: 0, label: translateMessage('wms.common.purchaseOrder'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.lineItem'), visible: true, children: [] },
+  { key: 2, label: translateMessage('wms.auto.scheduling_76d6bc'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.deliveryDate'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.itemNumber'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.previousItemNumber'), visible: false, children: [] },
+  { key: 6, label: translateMessage('common.fields.materialDescription'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.fields.orderQuantity'), visible: true, children: [] },
+  { key: 8, label: translateMessage('wms.common.receivedQuantity'), visible: true, children: [] },
+  { key: 9, label: translateMessage('wms.common.openQuantity'), visible: true, children: [] },
+  { key: 10, label: translateMessage('common.fields.orderUnit'), visible: true, children: [] },
+  { key: 11, label: translateMessage('wms.auto.qualityInspectionRequired_8db6cb'), visible: false, children: [] },
+  { key: 12, label: translateMessage('wms.auto.quantityOfInventoryUnits_f3d86a'), visible: false, children: [] },
+  { key: 13, label: translateMessage('common.fields.stockUnit'), visible: false, children: [] },
+  { key: 14, label: translateMessage('common.fields.conversionRatio'), visible: false, children: [] },
+  { key: 15, label: translateMessage('common.fields.supplierCode'), visible: true, children: [] },
+  { key: 16, label: translateMessage('common.fields.supplierName'), visible: true, children: [] },
+  { key: 17, label: translateMessage('wms.common.purchasingCategory'), visible: true, children: [] }
 ]);
 
 const disabledFutureDate = (time: Date) => {
@@ -664,11 +664,11 @@ const openBomInventoryDialog = (parentRow: any, bomRow: PurchaseOrderBomVO) => {
     return;
   }
   if (!String(bomRow.componentMaterial || '').trim()) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.confirmComponentNumberFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseInbound.confirmComponentNumberFirst'));
     return;
   }
   if (!String(parentRow.supplierCode || '').trim()) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.supplierCodeRequiredForSubcontractStock'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseInbound.supplierCodeRequiredForSubcontractStock'));
     return;
   }
   bomInventoryDialog.inboundIndex = inboundIndex;
@@ -741,7 +741,7 @@ const applyBomInventorySelection = ({ locations }: { locations: any[] }) => {
     .filter((row) => toNumber(row.inventoryQuantity) > 0);
 
   if (!splitRows.length) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.deductionQuantityMustBePositive'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseInbound.deductionQuantityMustBePositive'));
     return;
   }
 
@@ -829,7 +829,7 @@ const isPurchaseDetailSelectable = (item: PoDetailTreeRow) => {
 
 const addSelectedToInboundList = async () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectPurchaseOrderLinesToAdd'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseInbound.selectPurchaseOrderLinesToAdd'));
     return;
   }
   const existingKeys = inboundPurchaseScheduleKeys.value;
@@ -973,12 +973,12 @@ const applyStagingPayload = (payload: PurchaseInboundStagingPayload | null) => {
 
 const handleSaveStaging = async () => {
   if (inboundList.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.cannotSaveAnEmptyReceiptList'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseInbound.cannotSaveAnEmptyReceiptList'));
     return;
   }
   const supplier = resolveInboundStagingSupplier(inboundList.value);
   if (!supplier) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.receiptDraftsRequireASingleSupplierCode'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseInbound.receiptDraftsRequireASingleSupplierCode'));
     return;
   }
   const postingDate = normalizeStagingPostingDate(fixedInboundForm.value.postingDate);
@@ -1000,7 +1000,7 @@ const handleSaveStaging = async () => {
     await refreshStagingSummaries();
     resultStatus.value = true;
     resultMessage.value = `已暂存：${summary.supplierCode} / ${summary.postingDate}（${summary.lineCount} 行）`;
-    proxy?.$modal.msgSuccess(translateMessage('feedback.draftSaved'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.draftSaved'));
   } finally {
     stagingLoading.value = false;
   }
@@ -1009,7 +1009,7 @@ const handleSaveStaging = async () => {
 const handleLoadStaging = async (row: PurchaseInboundStagingSummary) => {
   const payload = await loadPurchaseInboundStaging(row.storageKey);
   if (!payload) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.draftMissingOrCorrupted'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseInbound.draftMissingOrCorrupted'));
     await refreshStagingSummaries();
     return;
   }
@@ -1023,7 +1023,7 @@ const handleLoadStaging = async (row: PurchaseInboundStagingSummary) => {
   applyStagingPayload(payload);
   stagingDialogVisible.value = false;
   transferExpanded.value = true;
-  proxy?.$modal.msgSuccess(translateMessage('feedback.draftLoaded'));
+  proxy?.$modal.msgSuccess(translateMessage('wms.purchaseInbound.draftLoaded'));
   warnBatchShortages(await allocatePendingBomBatches());
 };
 
@@ -1035,7 +1035,7 @@ const handleDeleteStaging = async (row: PurchaseInboundStagingSummary) => {
   }
   await removePurchaseInboundStaging(row.storageKey);
   await refreshStagingSummaries();
-  proxy?.$modal.msgSuccess(translateMessage('feedback.draftDeleted'));
+  proxy?.$modal.msgSuccess(translateMessage('wms.purchaseInbound.draftDeleted'));
 };
 
 const clearCurrentStagingIfPosted = async () => {
@@ -1069,7 +1069,7 @@ const submitForm = async () => {
 
   if (inboundMode.value === 'fixed') {
     if (!fixedInboundForm.value.locationCode) {
-      resultMessage.value = translateMessage('common.enterTargetLocation');
+      resultMessage.value = translateMessage('wms.common.enterTargetLocation');
       resultStatus.value = false;
       return;
     }

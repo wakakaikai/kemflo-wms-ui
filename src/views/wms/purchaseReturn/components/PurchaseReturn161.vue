@@ -8,7 +8,7 @@
               <el-icon class="history-collapse-icon" :class="{ 'is-expanded': historyExpanded }">
                 <ArrowRight />
               </el-icon>
-              <span class="history-header-title">采购订单明细（退货）</span>
+              <span class="history-header-title">{{ $t('wms.auto.purchaseOrderDetailsReturns_5a8d1e') }}</span>
             </div>
             <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
           </div>
@@ -16,34 +16,34 @@
 
         <div v-show="historyExpanded" class="history-card-body">
           <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('pages.purchaseOrder')" prop="poNumber">
-              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.enter', { field: $t('pages.purchaseOrder') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.purchaseOrder')" prop="poNumber">
+              <HistoryInput v-model="queryParams.poNumber" :config="poNumberConfig" :placeholder="$t('common.message.enter', { field: $t('wms.common.purchaseOrder') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.lineItem')" prop="itemNumber">
-              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.enter', { field: $t('fields.lineItem') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.lineItem')" prop="itemNumber">
+              <HistoryInput v-model="queryParams.itemNumber" :config="itemNoConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.lineItem') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.supplierCode')" prop="supplierCode">
-              <el-input v-model="queryParams.supplierCode" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.supplierCode')" prop="supplierCode">
+              <el-input v-model="queryParams.supplierCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.supplierName')" prop="supplierName">
-              <el-input v-model="queryParams.supplierName" :placeholder="$t('common.enter', { field: $t('fields.supplierName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.supplierName')" prop="supplierName">
+              <el-input v-model="queryParams.supplierName" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.purchasingCategory')" prop="poCategory">
-              <el-select v-model="queryParams.poCategory" :placeholder="$t('common.choose', { field: $t('pageLabels.purchasingCategory') })" clearable>
+            <el-form-item :label="$t('wms.common.purchasingCategory')" prop="poCategory">
+              <el-select v-model="queryParams.poCategory" :placeholder="$t('common.message.choose', { field: $t('wms.common.purchasingCategory') })" clearable>
                 <el-option v-for="dict in wms_purchase_category" :key="dict.value" :label="dict.value + ' - ' + dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item label="显示已退货" prop="showOpenQuantityZero">
+            <el-form-item :label="$t('wms.auto.showReturnedItems_83064c')" prop="showOpenQuantityZero">
               <el-checkbox v-model="queryParams.showOpenQuantityZero" @change="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
 
           <div class="search-result">
-            <PurchaseOrderDetailTreeTable ref="purchaseTableRef" :rows="purchaseOrderDetailList" mode="history" :columns="columns" :loading="loading" height="300" received-quantity-label="已退数量" show-move-type :default-expand-all="false" :wms_purchase_category="wms_purchase_category" @selection-change="handleSelectionChange" />
+            <PurchaseOrderDetailTreeTable ref="purchaseTableRef" :rows="purchaseOrderDetailList" mode="history" :columns="columns" :loading="loading" height="300" :received-quantity-label="$t('wms.auto.quantityReturned_a190cf')" show-move-type :default-expand-all="false" :wms_purchase_category="wms_purchase_category" @selection-change="handleSelectionChange" />
             <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
           </div>
         </div>
@@ -66,10 +66,10 @@
               <el-icon class="history-collapse-icon" :class="{ 'is-expanded': transferExpanded }">
                 <ArrowRight />
               </el-icon>
-              <span class="header-title">退货列表</span>
+              <span class="header-title">{{ $t('wms.common.returns') }}</span>
             </div>
             <div class="header-actions" @click.stop>
-              <el-button type="danger" @click="clearReturnList" :disabled="returnList.length === 0">{{ $t('pages.clearList') }}</el-button>
+              <el-button type="danger" @click="clearReturnList" :disabled="returnList.length === 0">{{ $t('wms.common.clearList') }}</el-button>
             </div>
           </div>
         </template>
@@ -78,18 +78,18 @@
           <el-form :model="fixedReturnForm" ref="fixedReturnFormRef" label-width="auto" :inline="true">
             <el-row :gutter="20">
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item label="交货单">
-                  <HistoryInput v-model="fixedReturnForm.lfsnr" :config="lfsnrConfig" placeholder="请输入交货单" />
+                <el-form-item :label="$t('wms.auto.deliveryNote_fbe452')">
+                  <HistoryInput v-model="fixedReturnForm.lfsnr" :config="lfsnrConfig" :placeholder="$t('wms.auto.pleaseEnterTheDelivery_1a186b')" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.headerText')" prop="bktxt">
-                  <HistoryInput v-model="fixedReturnForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.enter', { field: $t('fields.headerText') })" />
+                <el-form-item :label="$t('common.fields.headerText')" prop="bktxt">
+                  <HistoryInput v-model="fixedReturnForm.bktxt" :config="bktxtConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.headerText') })" />
                 </el-form-item>
               </el-col>
               <el-col :sm="24" :md="8" :lg="8">
-                <el-form-item :label="$t('fields.postingDate')" prop="postingDate">
-                  <el-date-picker clearable v-model="fixedReturnForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('fields.postingDate') })" />
+                <el-form-item :label="$t('common.fields.postingDate')" prop="postingDate">
+                  <el-date-picker clearable v-model="fixedReturnForm.postingDate" type="date" :disabled-date="disabledFutureDate" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.fields.postingDate') })" />
                 </el-form-item>
               </el-col>
             </el-row>
@@ -105,26 +105,26 @@
 
           <PurchaseOrderDetailTreeTable :rows="returnList" mode="operation" :selectable="false" :default-expand-all="true" max-height="400" :loading="tableLoading">
             <template #columns>
-              <el-table-column :label="$t('fields.sequenceNumber')" width="60" align="center">
+              <el-table-column :label="$t('common.fields.sequenceNumber')" width="60" align="center">
                 <template #default="scope">
                   <span v-if="isPoDetailParentRow(scope.row)">{{ returnList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey) + 1 || '' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.movementType')" prop="moveType" width="88" align="center" />
-              <el-table-column :label="$t('pages.purchaseOrder')" prop="poNumber" min-width="120" />
-              <el-table-column :label="$t('fields.lineItem')" prop="itemNumber" width="70">
+              <el-table-column :label="$t('common.fields.movementType')" prop="moveType" width="88" align="center" />
+              <el-table-column :label="$t('wms.common.purchaseOrder')" prop="poNumber" min-width="120" />
+              <el-table-column :label="$t('common.fields.lineItem')" prop="itemNumber" width="70">
                 <template #default="scope">
                   <span>{{ scope.row.itemNumber ?? '' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('pageLabels.purchasingCategory')" prop="poCategory" align="center" width="100">
+              <el-table-column :label="$t('wms.common.purchasingCategory')" prop="poCategory" align="center" width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_purchase_category" :value="scope.row.poCategory" />
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.itemNumber')" prop="materialCode" min-width="135" />
-              <el-table-column :label="$t('fields.materialDescription')" prop="materialDesc" min-width="160" show-overflow-tooltip />
-              <el-table-column :label="$t('pages.openQuantity')" min-width="120" align="center">
+              <el-table-column :label="$t('common.fields.itemNumber')" prop="materialCode" min-width="135" />
+              <el-table-column :label="$t('common.fields.materialDescription')" prop="materialDesc" min-width="160" show-overflow-tooltip />
+              <el-table-column :label="$t('wms.common.openQuantity')" min-width="120" align="center">
                 <template #default="scope">
                   <template v-if="isPoDetailParentRow(scope.row)">
                     {{ formatQtyWithUnit(scope.row.openQuantity, scope.row.orderUnit) }}
@@ -134,35 +134,35 @@
                   </template>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.sourceLocationInformation')" min-width="180">
+              <el-table-column :label="$t('common.fields.sourceLocationInformation')" min-width="180">
                 <template #default="scope">
                   <div v-if="isPoDetailParentRow(scope.row)" class="source-location-cell">
                     <div>
-                      <div>{{ $t('pages.warehouse') }} {{ scope.row.sourceWarehouseCode || '-' }}</div>
-                      <div>{{ $t('pages.zone') }} {{ scope.row.sourceAreaCode || '-' }}</div>
-                      <div>{{ $t('pages.location') }} {{ scope.row.sourceLocationCode || '-' }}</div>
+                      <div>{{ $t('wms.common.warehouse') }} {{ scope.row.sourceWarehouseCode || '-' }}</div>
+                      <div>{{ $t('wms.common.zone') }} {{ scope.row.sourceAreaCode || '-' }}</div>
+                      <div>{{ $t('wms.common.location') }} {{ scope.row.sourceLocationCode || '-' }}</div>
                     </div>
                     <el-button link type="primary" icon="Search" @click="openInventoryDialog(scope.row)"></el-button>
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.batchNumber')" prop="batchCode" min-width="120" show-overflow-tooltip />
-              <el-table-column :label="$t('pages.stockId')" align="center" prop="specialInventoryFlag" min-width="100">
+              <el-table-column :label="$t('common.fields.batchNumber')" prop="batchCode" min-width="120" show-overflow-tooltip />
+              <el-table-column :label="$t('wms.common.stockId')" align="center" prop="specialInventoryFlag" min-width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.businessPartner')" align="center" min-width="120" show-overflow-tooltip>
+              <el-table-column :label="$t('common.fields.businessPartner')" align="center" min-width="120" show-overflow-tooltip>
                 <template #default="scope">
                   <span v-if="isPoDetailParentRow(scope.row)">{{ scope.row.businessCode || '-' }}</span>
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('fields.stockType')" prop="inventoryType" align="center" min-width="100">
+              <el-table-column :label="$t('common.fields.stockType')" prop="inventoryType" align="center" min-width="100">
                 <template #default="scope">
                   <dict-tag v-if="isPoDetailParentRow(scope.row)" :options="wms_inventory_type" :value="scope.row.inventoryType" />
                 </template>
               </el-table-column>
-              <el-table-column label="退货数量" align="center" width="180">
+              <el-table-column :label="$t('wms.common.returnQuantity')" align="center" width="180">
                 <template #default="scope">
                   <template v-if="isPoDetailParentRow(scope.row)">
                     <el-input-number v-model="scope.row.returnQuantity" :min="0" :max="getReturnQuantityMax(scope.row)" :precision="3" size="small" controls-position="right" @change="handleParentReturnQuantityChange(scope.row)" />
@@ -174,12 +174,12 @@
                   </template>
                 </template>
               </el-table-column>
-              <el-table-column label="库存单位数量" min-width="110" align="center">
+              <el-table-column :label="$t('wms.auto.quantityOfInventoryUnits_f3d86a')" min-width="110" align="center">
                 <template #default="scope">
                   {{ formatQtyWithUnit(scope.row.inventoryQuantity, scope.row.inventoryUnit || scope.row.orderUnit) }}
                 </template>
               </el-table-column>
-              <el-table-column :label="$t('common.operations')" width="80" align="center">
+              <el-table-column :label="$t('common.label.operations')" width="80" align="center">
                 <template #default="scope">
                   <el-button v-if="isPoDetailParentRow(scope.row)" type="danger" link icon="Delete" @click="removeFromReturnList(returnList.findIndex((item) => item.inboundRowKey === scope.row.inboundRowKey))"></el-button>
                 </template>
@@ -188,9 +188,7 @@
           </PurchaseOrderDetailTreeTable>
 
           <div style="margin-top: 20px; text-align: center">
-            <el-button :loading="buttonLoading" type="primary" @click="submitForm" :disabled="returnList.length === 0">
-              采购退货161
-              <el-tooltip content="主要用于跨月向供应商退货的业务" placement="top">
+            <el-button :loading="buttonLoading" type="primary" @click="submitForm" :disabled="returnList.length === 0"> {{ $t('wms.auto.purchaseReturn_2a2c47') }} <el-tooltip :content="$t('wms.auto.mainlyUsedForReturns_16035d')" placement="top">
                 <el-icon class="ml-1">
                   <QuestionFilled />
                 </el-icon>
@@ -342,24 +340,24 @@ const itemNoConfig: HistoryConfig = {
 };
 
 const columns = ref<FieldOption[]>([
-  { key: 0, label: '采购单', visible: true, children: [] },
-  { key: 1, label: '项次', visible: true, children: [] },
-  { key: 2, label: '排程', visible: true, children: [] },
-  { key: 3, label: '交货日期', visible: true, children: [] },
-  { key: 4, label: '料号', visible: true, children: [] },
-  { key: 5, label: '旧料号', visible: false, children: [] },
-  { key: 6, label: '物料描述', visible: true, children: [] },
-  { key: 7, label: '订单数量', visible: true, children: [] },
-  { key: 8, label: '已退数量', visible: true, children: [] },
-  { key: 9, label: '未清数量', visible: true, children: [] },
-  { key: 10, label: '订单单位', visible: true, children: [] },
-  { key: 11, label: '需质检', visible: false, children: [] },
-  { key: 12, label: '库存单位数量', visible: false, children: [] },
-  { key: 13, label: '库存单位', visible: false, children: [] },
-  { key: 14, label: '换算比例', visible: false, children: [] },
-  { key: 15, label: '供应商代码', visible: true, children: [] },
-  { key: 16, label: '供应商名称', visible: true, children: [] },
-  { key: 17, label: '采购类别', visible: true, children: [] }
+  { key: 0, label: translateMessage('wms.common.purchaseOrder'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.lineItem'), visible: true, children: [] },
+  { key: 2, label: translateMessage('wms.auto.scheduling_76d6bc'), visible: true, children: [] },
+  { key: 3, label: translateMessage('common.fields.deliveryDate'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.itemNumber'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.previousItemNumber'), visible: false, children: [] },
+  { key: 6, label: translateMessage('common.fields.materialDescription'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.fields.orderQuantity'), visible: true, children: [] },
+  { key: 8, label: translateMessage('wms.auto.quantityReturned_a190cf'), visible: true, children: [] },
+  { key: 9, label: translateMessage('wms.common.openQuantity'), visible: true, children: [] },
+  { key: 10, label: translateMessage('common.fields.orderUnit'), visible: true, children: [] },
+  { key: 11, label: translateMessage('wms.auto.qualityInspectionRequired_8db6cb'), visible: false, children: [] },
+  { key: 12, label: translateMessage('wms.auto.quantityOfInventoryUnits_f3d86a'), visible: false, children: [] },
+  { key: 13, label: translateMessage('common.fields.stockUnit'), visible: false, children: [] },
+  { key: 14, label: translateMessage('common.fields.conversionRatio'), visible: false, children: [] },
+  { key: 15, label: translateMessage('common.fields.supplierCode'), visible: true, children: [] },
+  { key: 16, label: translateMessage('common.fields.supplierName'), visible: true, children: [] },
+  { key: 17, label: translateMessage('wms.common.purchasingCategory'), visible: true, children: [] }
 ]);
 
 const disabledFutureDate = (time: Date) => {
@@ -470,7 +468,7 @@ const handleSelectionChange = (selection: PoDetailTreeRow[]) => {
 
 const addSelectedToReturnList = () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectPurchaseOrderLinesToReturn'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseReturn.selectPurchaseOrderLinesToReturn'));
     return;
   }
   const newItems = selectedSearchItems.value.map((item) => {
@@ -536,7 +534,7 @@ const openInventoryDialog = (row: any) => {
     return;
   }
   if (!String(row.materialCode || '').trim()) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.enterItemNumberFirst'));
+    proxy?.$modal.msgWarning(translateMessage('wms.purchaseReturn.enterItemNumberFirst'));
     return;
   }
   inventoryDialog.visible = true;

@@ -1,49 +1,49 @@
 <template>
   <div class="node-settings-panel loop-settings">
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.inputVariables') }}</div>
+      <div class="section-title">{{ $t('automation.designer.inputVariables') }}</div>
       <InputMappingEditor v-model="inputMapping" :node="node" @change="emitChange" />
     </section>
 
     <section class="settings-section">
-      <div class="section-title">循环类型</div>
+      <div class="section-title">{{ $t('automation.auto.loopType_e5318b') }}</div>
       <el-radio-group v-model="form.loopType" class="loop-type-group" @change="emitChange">
-        <el-radio value="infinite">无限循环</el-radio>
-        <el-radio value="counted">次数循环</el-radio>
-        <el-radio value="array">迭代循环</el-radio>
+        <el-radio value="infinite">{{ $t('automation.auto.infiniteLoop_fbf8fa') }}</el-radio>
+        <el-radio value="counted">{{ $t('automation.auto.timesLoop_cff7fd') }}</el-radio>
+        <el-radio value="array">{{ $t('automation.auto.iterativeLoop_48378e') }}</el-radio>
       </el-radio-group>
       <div v-if="form.loopType === 'counted'" class="loop-extra">
-        <label class="field-label">循环次数（1-1000）</label>
+        <label class="field-label">{{ $t('automation.auto.numberOfCycles_1037bc') }}</label>
         <el-input-number v-model="form.maxLoopTimes" :min="1" :max="1000" controls-position="right" class="full-width" @change="emitChange" />
       </div>
       <div v-if="form.loopType === 'array'" class="loop-extra">
-        <label class="field-label">迭代数组变量</label>
-        <el-select v-model="form.collectionExpression" filterable allow-create clearable placeholder="选择 object[] 变量" class="full-width" @change="emitChange">
+        <label class="field-label">{{ $t('automation.auto.iterateOverArrayVariables_006586') }}</label>
+        <el-select v-model="form.collectionExpression" filterable allow-create clearable :placeholder="$t('automation.auto.selectObjectVariable_37d281')" class="full-width" @change="emitChange">
           <el-option v-for="opt in arrayOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
       </div>
-      <p v-if="form.loopType === 'infinite'" class="section-desc">无限循环需在循环体内放置「终止循环」节点，且受 1000 次上限保护。</p>
+      <p v-if="form.loopType === 'infinite'" class="section-desc">{{ $t('automation.auto.infiniteLoopsRequirePlacing_a3331c') }}</p>
     </section>
 
     <section class="settings-section">
-      <div class="section-title">循环变量</div>
-      <p class="section-desc">系统变量 currentLoopTimes、currentLoopItem（迭代时）可在循环体内引用。</p>
+      <div class="section-title">{{ $t('automation.auto.loopVariable_55dc63') }}</div>
+      <p class="section-desc">{{ $t('automation.auto.systemVariablesCurrentlooptimesAnd_d19ef2') }}</p>
       <KeyValueListEditor
         v-model="loopParamsList"
-        key-placeholder="变量名"
-        value-placeholder="变量值或 {{引用}}"
-        add-label="+ 添加循环变量"
+        :key-placeholder="$t('automation.designer.variableName')"
+        :value-placeholder="$t('automation.auto.variableValueOr_e15e9b')"
+        :add-label="$t('automation.auto.addLoopVariable_cd24cf')"
         show-header
         key-column-label="变量名"
-        value-column-label="变量值"
+        :value-column-label="$t('common.label.variableValue')"
         @change="emitChange"
       />
     </section>
 
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
+      <div class="section-title">{{ $t('automation.designer.outputVariables') }}</div>
       <el-input v-model="form.outputVar" placeholder="loopResult" @change="emitChange" />
-      <p class="section-desc">循环结束后需要保留的变量请在此配置，否则会被清理。</p>
+      <p class="section-desc">{{ $t('automation.auto.pleaseConfigureTheVariables_6e65ac') }}</p>
     </section>
   </div>
 </template>

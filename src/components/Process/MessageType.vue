@@ -1,21 +1,21 @@
 <template>
   <el-dialog v-model="visible" :title="props.title" width="50%" draggable :before-close="cancel" center :close-on-click-modal="false">
     <el-form v-loading="loading" ref="ruleFormRef" :model="form" :rules="rules" label-width="120px">
-      <el-form-item label="消息提醒" prop="messageType">
+      <el-form-item :label="$t('workflow.process.notifications')" prop="messageType">
         <el-checkbox-group v-model="form.messageType">
-          <el-checkbox value="1" name="type" disabled>站内信</el-checkbox>
-          <el-checkbox value="2" name="type">邮件</el-checkbox>
-          <el-checkbox value="3" name="type">短信</el-checkbox>
+          <el-checkbox value="1" name="type" disabled>{{ $t('workflow.process.inbox') }}</el-checkbox>
+          <el-checkbox value="2" name="type">{{ $t('workflow.process.email') }}</el-checkbox>
+          <el-checkbox value="3" name="type">{{ $t('workflow.process.sms') }}</el-checkbox>
         </el-checkbox-group>
       </el-form-item>
-      <el-form-item :label="$t('fields.messageContent')" prop="message">
+      <el-form-item :label="$t('common.fields.messageContent')" prop="message">
         <el-input v-model="form.message" type="textarea" resize="none" />
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer" style="float: right; padding-bottom: 20px">
-        <el-button :disabled="buttonDisabled" type="primary" @click="submit(ruleFormRef)">{{ $t('fields.confirm') }}</el-button>
-        <el-button :disabled="buttonDisabled" @click="cancel">{{ $t('common.cancel') }}</el-button>
+        <el-button :disabled="buttonDisabled" type="primary" @click="submit(ruleFormRef)">{{ $t('common.fields.confirm') }}</el-button>
+        <el-button :disabled="buttonDisabled" @click="cancel">{{ $t('common.action.cancel') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -46,7 +46,7 @@ const rules = reactive<Record<string, any>>({
   messageType: [
     {
       required: true,
-      message: validationMessage('validation.selectMessageNotification'),
+      message: validationMessage('common.validation.selectMessageNotification'),
       trigger: 'change'
     }
   ],

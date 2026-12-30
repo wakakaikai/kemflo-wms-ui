@@ -1,15 +1,15 @@
 <template>
   <el-dialog v-model="visible" :title="title" width="70%" append-to-body>
     <el-form ref="packingFormRef" :model="form" :rules="rules" label-width="80px">
-      <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
-        <el-input v-model="form.palletCode" clearable placeholder="请输入栈板编号或点击选择">
+      <el-form-item :label="$t('common.fields.palletNumber')" prop="palletCode">
+        <el-input v-model="form.palletCode" clearable :placeholder="$t('wms.common.enterAPalletNumberOrClickToSelect')">
           <template #append>
             <el-button icon="Search" type="primary" @click="showPalletDialog" />
           </template>
         </el-input>
       </el-form-item>
-      <el-form-item :label="$t('fields.destinationWarehouse')" prop="warehouseCode">
-        <el-select v-model="form.warehouseCode" :placeholder="$t('common.choose', { field: $t('fields.destinationWarehouse') })" clearable filterable>
+      <el-form-item :label="$t('common.fields.destinationWarehouse')" prop="warehouseCode">
+        <el-select v-model="form.warehouseCode" :placeholder="$t('common.message.choose', { field: $t('common.fields.destinationWarehouse') })" clearable filterable>
           <el-option v-for="warehouse in warehouseLocationList" :key="warehouse.warehouseCode" :label="`${warehouse.warehouseCode}-${warehouse.warehouseName}`" :value="warehouse.warehouseCode" />
         </el-select>
       </el-form-item>
@@ -25,30 +25,30 @@
       <div class="material-record-container">
         <el-row :gutter="24">
           <el-col :lg="12" :md="12" :sm="24">
-            <h3>栈板物料记录表</h3>
+            <h3>{{ $t('wms.auto.palletMaterialRecordForm_e18331') }}</h3>
           </el-col>
           <el-col :lg="12" :md="12" :sm="24">
-            <el-button type="primary" class="mt-[12px] float-right" @click="showWorkOrderDialog">新增记录</el-button>
+            <el-button type="primary" class="mt-[12px] float-right" @click="showWorkOrderDialog">{{ $t('wms.packing.addRecord') }}</el-button>
           </el-col>
         </el-row>
-        <el-table :data="filteredData" border style="width: 100%" :empty-text="$t('pages.noData')">
-          <el-table-column :label="$t('fields.workOrderNumber')" align="center" width="130" prop="workOrderNo">
+        <el-table :data="filteredData" border style="width: 100%" :empty-text="$t('common.label.noData')">
+          <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" width="130" prop="workOrderNo">
             <template #header>
               <div class="filter-header">
                 <div class="collapse__title">
-                  <span>{{ $t('fields.workOrderNumber') }}</span>
+                  <span>{{ $t('common.fields.workOrderNumber') }}</span>
                   <el-icon>
                     <Filter />
                   </el-icon>
                 </div>
-                <el-input v-model="workOrderFilter" size="small" placeholder="搜索工单号" clearable @clear="workOrderFilter = ''" />
+                <el-input v-model="workOrderFilter" size="small" :placeholder="$t('wms.auto.searchWorkOrderNumber_a2fca5')" clearable @clear="workOrderFilter = ''" />
               </div>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('fields.productItemNumber')" align="center" width="150" prop="item" />
-          <el-table-column :label="$t('fields.productDescription')" align="left" prop="itemDesc" :show-overflow-tooltip="true" />
-          <el-table-column :label="$t('fields.plannedQuantity')" align="center" prop="plannedQty" />
-          <el-table-column :label="$t('fields.packingQuantity')" align="center" min-width="120" prop="packingQty">
+          <el-table-column :label="$t('common.fields.productItemNumber')" align="center" width="150" prop="item" />
+          <el-table-column :label="$t('common.fields.productDescription')" align="left" prop="itemDesc" :show-overflow-tooltip="true" />
+          <el-table-column :label="$t('common.fields.plannedQuantity')" align="center" prop="plannedQty" />
+          <el-table-column :label="$t('common.fields.packingQuantity')" align="center" min-width="120" prop="packingQty">
             <template #default="scope">
               <div @dblclick="enableEditing(scope.row)" style="cursor: pointer">
                 <div v-if="!scope.row.isEditing">
@@ -56,14 +56,14 @@
                 </div>
                 <div v-else>
                   <el-input-number :min="1" v-model="scope.row.packingQty" @blur="savePackingQty(scope.row)" @keyup.enter="savePackingQty(scope.row)" autofocus size="small" style="width: 100px" />
-                  <div class="el-form-item__tip">当前最大可入打包数量: {{ scope.row.maxInboundQty || 0 }}</div>
+                  <div class="el-form-item__tip">{{ $t('wms.auto.currentMaximumNumberOf_d21612') }} {{ scope.row.maxInboundQty || 0 }}</div>
                 </div>
               </div>
             </template>
           </el-table-column>
-          <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+          <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
             <template #default="{ $index }">
-              <el-tooltip :content="$t('common.delete')" placement="top">
+              <el-tooltip :content="$t('common.action.delete')" placement="top">
                 <el-button link type="danger" icon="Delete" @click="deleteRecord($index)"></el-button>
               </el-tooltip>
             </template>
@@ -73,8 +73,8 @@
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -151,12 +151,12 @@ const data = reactive<PageData<WorkOrderForm, WorkOrderQuery>>({
     palletCode: [{ required: true, message: requiredFieldMessage('palletNumber'), trigger: 'change' }],
     locationCode: [{ required: true, message: requiredFieldMessage('targetLocation'), trigger: 'change' }],
     packingQty: [
-      { required: true, message: validationMessage('validation.enterWorkOrderPackingQuantity'), trigger: 'blur' },
+      { required: true, message: validationMessage('common.validation.enterWorkOrderPackingQuantity'), trigger: 'blur' },
       {
         validator: (rule, value, callback) => {
           const maxInboundQty = Math.max(form.value.plannedQty - form.value.deliveredQty, 0);
           if (value > maxInboundQty) {
-            callback(new Error(`工单打包数量不能超过${maxInboundQty}`));
+            callback(new Error(`${translateMessage('wms.auto.thePackingQuantityOf_51995e')}${maxInboundQty}`));
           } else {
             callback();
           }
@@ -215,7 +215,7 @@ const submitForm = () => {
       const invalidItem = packingDetailBoList.value.find((item) => item.packingQty === null || item.packingQty === undefined || isNaN(Number(item.packingQty)) || Number(item.packingQty) <= 0);
 
       if (invalidItem) {
-        proxy?.$modal.msgError(translateMessage('feedback.enterAValidPackingQuantity'));
+        proxy?.$modal.msgError(translateMessage('wms.packing.enterAValidPackingQuantity'));
         buttonLoading.value = false;
         return;
       }
@@ -239,7 +239,7 @@ const submitForm = () => {
         await addPacking(submitData).finally(() => (buttonLoading.value = false));
       }
 
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       visible.value = false;
       emit('packingCallBack');
     }
@@ -280,7 +280,7 @@ const locationCodeKeyDownTab = async () => {
       form.value.areaCode = res.data.areaCode;
       form.value.locationCode = res.data.locationCode;
     } else {
-      ElMessage.error(translateMessage('feedback.locationAndWarehouseInformationMissing'));
+      ElMessage.error(translateMessage('wms.packing.locationAndWarehouseInformationMissing'));
       return;
     }
   }
@@ -296,14 +296,14 @@ const resetForm = () => {
 
 // 删除记录
 const deleteRecord = (index: any) => {
-  ElMessageBox.confirm(translateMessage('feedback.deleteThisRecord'), translateMessage('common.prompt'), {
-    confirmButtonText: translateMessage('common.confirm'),
-    cancelButtonText: translateMessage('common.cancel'),
+  ElMessageBox.confirm(translateMessage('wms.packing.deleteThisRecord'), translateMessage('common.message.prompt'), {
+    confirmButtonText: translateMessage('common.action.confirm'),
+    cancelButtonText: translateMessage('common.action.cancel'),
     type: 'warning'
   })
     .then(() => {
       packingDetailBoList.value.splice(index, 1);
-      proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
     })
     .catch(() => {
       // 取消操作
@@ -340,7 +340,7 @@ const enableEditing = async (row: WorkOrderForm) => {
 // 保存打包数量
 const savePackingQty = async (row: WorkOrderForm) => {
   if (row.packingQty === null || row.packingQty === undefined) {
-    proxy?.$modal.msgError(translateMessage('feedback.packingQuantityRequired'));
+    proxy?.$modal.msgError(translateMessage('wms.packing.packingQuantityRequired'));
     return;
   }
 

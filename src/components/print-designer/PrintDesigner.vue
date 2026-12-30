@@ -4,23 +4,23 @@
       <el-aside width="268px" class="pd-aside pd-sidebar-left">
         <el-scrollbar max-height="calc(100vh - 140px)" class="pd-sidebar-scroll">
           <el-collapse v-model="leftCollapse" class="pd-collapse pd-sidebar-collapse">
-            <el-collapse-item :title="t('printDesigner.canvas.paletteTitle')" name="widgets">
+            <el-collapse-item :title="t('wms.printDesigner.canvas.paletteTitle')" name="widgets">
               <WidgetPanel :options="palette" />
             </el-collapse-item>
 
-            <el-collapse-item :title="t('printDesigner.tabs.page')" name="page">
+            <el-collapse-item :title="t('wms.printDesigner.tabs.page')" name="page">
               <el-form label-position="top" size="small" class="pd-section-form">
-                <el-form-item :label="t('printDesigner.canvas.templateTitle')">
+                <el-form-item :label="t('wms.printDesigner.canvas.templateTitle')">
                   <el-input v-model="template.title" />
                 </el-form-item>
-                <el-form-item :label="t('printDesigner.canvas.paperPreset')">
-                  <el-select v-model="paperPresetSelection" class="w100" :placeholder="t('printDesigner.canvas.selectPlaceholder')">
-                    <el-option value="custom" :label="t('printDesigner.canvas.paperPresetCustom')" />
+                <el-form-item :label="t('wms.printDesigner.canvas.paperPreset')">
+                  <el-select v-model="paperPresetSelection" class="w100" :placeholder="t('wms.printDesigner.canvas.selectPlaceholder')">
+                    <el-option value="custom" :label="t('wms.printDesigner.canvas.paperPresetCustom')" />
                     <el-option v-for="p in PAPER_QUICK_PRESETS" :key="p.id" :value="p.id" :label="paperPresetLabel(p.id)" />
                   </el-select>
-                  <div class="pd-form-hint">{{ t('printDesigner.canvas.paperPresetHint') }}</div>
+                  <div class="pd-form-hint">{{ t('wms.printDesigner.canvas.paperPresetHint') }}</div>
                 </el-form-item>
-                <el-form-item :label="t('printDesigner.canvas.paperSizeMm')">
+                <el-form-item :label="t('wms.printDesigner.canvas.paperSizeMm')">
                   <el-row :gutter="8">
                     <el-col :span="12">
                       <el-input-number v-model="template.pageWidth" :min="10" :step="1" controls-position="right" class="w100" />
@@ -29,18 +29,18 @@
                       <el-input-number v-model="template.pageHeight" :min="10" :step="1" controls-position="right" class="w100" />
                     </el-col>
                   </el-row>
-                  <div class="pd-form-hint">{{ t('printDesigner.canvas.paperSizeSummary', { w: template.pageWidth, h: template.pageHeight, cw: template.width, ch: template.height }) }}</div>
+                  <div class="pd-form-hint">{{ t('wms.printDesigner.canvas.paperSizeSummary', { w: template.pageWidth, h: template.pageHeight, cw: template.width, ch: template.height }) }}</div>
                 </el-form-item>
               </el-form>
             </el-collapse-item>
 
-            <el-collapse-item :title="t('printDesigner.collapse.layers')" name="layers">
+            <el-collapse-item :title="t('wms.printDesigner.collapse.layers')" name="layers">
               <div v-if="sortedItems.length" class="layer-tags">
                 <el-tag v-for="item in sortedItems" :key="item.id" :type="selectedId === item.id ? 'primary' : 'info'" :effect="selectedId === item.id ? 'dark' : 'plain'" closable class="layer-tag" @click="selectedId = item.id" @close.stop="removeItemById(item.id)">
                   {{ itemTitle(item) }}
                 </el-tag>
               </div>
-              <el-empty v-else :description="t('printDesigner.canvas.layersEmpty')" :image-size="56" />
+              <el-empty v-else :description="t('wms.printDesigner.canvas.layersEmpty')" :image-size="56" />
             </el-collapse-item>
           </el-collapse>
         </el-scrollbar>
@@ -48,32 +48,32 @@
 
       <el-main class="pd-main">
         <div class="pd-toolbar">
-          <el-tooltip :content="t('printDesigner.canvas.preview')" placement="bottom" :show-after="300">
+          <el-tooltip :content="t('wms.printDesigner.canvas.preview')" placement="bottom" :show-after="300">
             <button type="button" class="pd-tool-btn" @click="handlePreview">
               <el-icon><View /></el-icon>
             </button>
           </el-tooltip>
-          <el-tooltip :content="t('printDesigner.canvas.save')" placement="bottom" :show-after="300">
+          <el-tooltip :content="t('wms.printDesigner.canvas.save')" placement="bottom" :show-after="300">
             <button type="button" class="pd-tool-btn pd-tool-btn--primary" @click="emit('save', template)">
               <el-icon><Document /></el-icon>
             </button>
           </el-tooltip>
-          <el-tooltip :content="t('printDesigner.canvas.undo')" placement="bottom" :show-after="300">
+          <el-tooltip :content="t('wms.printDesigner.canvas.undo')" placement="bottom" :show-after="300">
             <button type="button" class="pd-tool-btn" :disabled="!canUndo" @click="performUndo">
               <el-icon><RefreshLeft /></el-icon>
             </button>
           </el-tooltip>
-          <el-tooltip :content="t('printDesigner.canvas.redo')" placement="bottom" :show-after="300">
+          <el-tooltip :content="t('wms.printDesigner.canvas.redo')" placement="bottom" :show-after="300">
             <button type="button" class="pd-tool-btn" :disabled="!canRedo" @click="performRedo">
               <el-icon><RefreshRight /></el-icon>
             </button>
           </el-tooltip>
-          <el-tooltip :content="t('printDesigner.canvas.print')" placement="bottom" :show-after="300">
+          <el-tooltip :content="t('wms.printDesigner.canvas.print')" placement="bottom" :show-after="300">
             <button type="button" class="pd-tool-btn pd-tool-btn--success" @click="handlePrint">
               <el-icon><Printer /></el-icon>
             </button>
           </el-tooltip>
-          <el-tooltip v-if="selected" :content="t('printDesigner.canvas.deleteSelected')" placement="bottom" :show-after="300">
+          <el-tooltip v-if="selected" :content="t('wms.printDesigner.canvas.deleteSelected')" placement="bottom" :show-after="300">
             <button type="button" class="pd-tool-btn pd-tool-btn--danger" @click="removeSelected">
               <el-icon><Delete /></el-icon>
             </button>
@@ -82,36 +82,36 @@
           <template v-if="supportsTextFontStyle">
             <span class="pd-toolbar-sep" />
             <div class="pd-text-format-bar">
-              <el-select v-model="fontNameProxy" class="pd-font-select pd-font-select--toolbar" filterable allow-create default-first-option clearable size="small" :placeholder="t('printDesigner.canvas.fontFamilyPh')">
+              <el-select v-model="fontNameProxy" class="pd-font-select pd-font-select--toolbar" filterable allow-create default-first-option clearable size="small" :placeholder="t('wms.printDesigner.canvas.fontFamilyPh')">
                 <el-option v-for="opt in mergedFontOptions" :key="fontOptionKey(opt)" :label="opt.label" :value="opt.value" />
               </el-select>
-              <el-tooltip :content="t('printDesigner.canvas.loadLocalFonts')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.loadLocalFonts')" placement="bottom" :show-after="300">
                 <button type="button" class="pd-fmt-btn" :disabled="loadingLocalFonts" @click="loadInstalledFonts">
                   <el-icon class="pd-fmt-icon"><Refresh /></el-icon>
                 </button>
               </el-tooltip>
-              <el-select v-model="fontSizeProxy" class="pd-font-size-select" filterable allow-create default-first-option size="small" :placeholder="t('printDesigner.canvas.fontPt')">
+              <el-select v-model="fontSizeProxy" class="pd-font-size-select" filterable allow-create default-first-option size="small" :placeholder="t('wms.printDesigner.canvas.fontPt')">
                 <el-option v-for="sz in fontSizePresets" :key="sz" :label="String(sz)" :value="sz" />
               </el-select>
               <span class="pd-fmt-divider" />
-              <el-tooltip :content="t('printDesigner.canvas.bold')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.bold')" placement="bottom" :show-after="300">
                 <button type="button" class="pd-fmt-btn pd-fmt-btn--bold" :class="{ active: boldProxy }" @click="boldProxy = !boldProxy">B</button>
               </el-tooltip>
-              <el-tooltip :content="t('printDesigner.canvas.italic')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.italic')" placement="bottom" :show-after="300">
                 <button type="button" class="pd-fmt-btn pd-fmt-btn--italic" :class="{ active: italicProxy }" @click="italicProxy = !italicProxy">I</button>
               </el-tooltip>
-              <el-tooltip :content="t('printDesigner.canvas.underline')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.underline')" placement="bottom" :show-after="300">
                 <button type="button" class="pd-fmt-btn pd-fmt-btn--underline" :class="{ active: underlineProxy }" @click="underlineProxy = !underlineProxy">U</button>
               </el-tooltip>
-              <el-tooltip :content="t('printDesigner.canvas.strikethrough')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.strikethrough')" placement="bottom" :show-after="300">
                 <button type="button" class="pd-fmt-btn pd-fmt-btn--strike" :class="{ active: strikeoutProxy }" @click="strikeoutProxy = !strikeoutProxy">S</button>
               </el-tooltip>
-              <el-tooltip :content="t('printDesigner.canvas.fontColor')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.fontColor')" placement="bottom" :show-after="300">
                 <span class="pd-fmt-color">
                   <PrintColorPicker v-model="fontColorProxy" compact-icon="font" />
                 </span>
               </el-tooltip>
-              <el-tooltip :content="t('printDesigner.canvas.highlightColor')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.highlightColor')" placement="bottom" :show-after="300">
                 <span class="pd-fmt-color">
                   <PrintColorPicker v-model="highlightColorProxy" compact-icon="highlight" show-transparent />
                 </span>
@@ -122,13 +122,13 @@
           <template v-if="supportsLineStyleBar">
             <span class="pd-toolbar-sep" />
             <div class="pd-text-format-bar">
-              <el-tooltip :content="t('printDesigner.canvas.lineColor')" placement="bottom" :show-after="300">
+              <el-tooltip :content="t('wms.printDesigner.canvas.lineColor')" placement="bottom" :show-after="300">
                 <span class="pd-fmt-color">
                   <PrintColorPicker v-model="borderColorProxy" compact-icon="pencil" />
                 </span>
               </el-tooltip>
               <el-dropdown trigger="click" placement="bottom" :teleported="false" popper-class="pd-line-style-dropdown" @command="lineStyleProxy = $event">
-                <el-tooltip :content="t('printDesigner.canvas.lineStyle')" placement="bottom" :show-after="300">
+                <el-tooltip :content="t('wms.printDesigner.canvas.lineStyle')" placement="bottom" :show-after="300">
                   <button type="button" class="pd-fmt-btn pd-fmt-line-btn">
                     <span class="pd-fmt-line-btn__preview">
                       <span v-for="(_, i) in 3" :key="i" class="pd-line-style-preview" :class="`pd-line-style-preview--${currentLineStyleKey}`" />
@@ -228,50 +228,50 @@
       <el-aside width="320px" class="pd-aside pd-sidebar-right">
         <el-scrollbar max-height="calc(100vh - 140px)" class="pd-sidebar-scroll">
           <el-collapse v-model="rightCollapse" class="pd-collapse pd-sidebar-collapse">
-            <el-collapse-item :title="t('printDesigner.tabs.style')" name="style">
+            <el-collapse-item :title="t('wms.printDesigner.tabs.style')" name="style">
               <template v-if="selected">
                 <el-form label-position="top" size="small" class="pd-section-form">
-                  <el-divider content-position="left">{{ t('printDesigner.canvas.sectionContent') }}</el-divider>
-                  <el-form-item :label="t('printDesigner.canvas.itemTitle')">
+                  <el-divider content-position="left">{{ t('wms.printDesigner.canvas.sectionContent') }}</el-divider>
+                  <el-form-item :label="t('wms.printDesigner.canvas.itemTitle')">
                     <el-input v-model="selected.title" />
                   </el-form-item>
-                  <el-form-item :label="t('printDesigner.canvas.dataField')">
-                    <el-input v-model="selected.name" :placeholder="t('printDesigner.canvas.dataFieldPh')" clearable />
+                  <el-form-item :label="t('wms.printDesigner.canvas.dataField')">
+                    <el-input v-model="selected.name" :placeholder="t('wms.printDesigner.canvas.dataFieldPh')" clearable />
                   </el-form-item>
-                  <el-form-item v-if="selected.type === 'braid-txt' || selected.type === 'bar-code' || (selected.type === 'braid-html' && !isLineItem(selected))" :label="t('printDesigner.canvas.value')">
+                  <el-form-item v-if="selected.type === 'braid-txt' || selected.type === 'bar-code' || (selected.type === 'braid-html' && !isLineItem(selected))" :label="t('wms.printDesigner.canvas.value')">
                     <el-input v-model="selected.value" type="textarea" :rows="3" />
-                    <div v-if="selected.type === 'bar-code'" class="pd-form-hint">{{ t('printDesigner.canvas.barcodeValueHint', { fieldName: '{fieldName}' }) }}</div>
+                    <div v-if="selected.type === 'bar-code'" class="pd-form-hint">{{ t('wms.printDesigner.canvas.barcodeValueHint', { fieldName: '{fieldName}' }) }}</div>
                   </el-form-item>
-                  <el-form-item v-if="selected.type === 'braid-image'" :label="t('printDesigner.canvas.imageUrl')">
+                  <el-form-item v-if="selected.type === 'braid-image'" :label="t('wms.printDesigner.canvas.imageUrl')">
                     <el-input v-model="selected.value" type="textarea" :rows="2" />
                   </el-form-item>
 
                   <template v-if="selected.type === 'braid-ellipse' || isBorderFrameItem(selected)">
-                    <el-divider content-position="left">{{ t('printDesigner.canvas.sectionShape') }}</el-divider>
-                    <el-form-item :label="t('printDesigner.canvas.shapeFill')">
+                    <el-divider content-position="left">{{ t('wms.printDesigner.canvas.sectionShape') }}</el-divider>
+                    <el-form-item :label="t('wms.printDesigner.canvas.shapeFill')">
                       <PrintColorPicker v-model="fillColorProxy" show-transparent />
                     </el-form-item>
                   </template>
 
-                  <el-divider content-position="left">{{ t('printDesigner.canvas.sectionGeometry') }}</el-divider>
+                  <el-divider content-position="left">{{ t('wms.printDesigner.canvas.sectionGeometry') }}</el-divider>
                   <el-row :gutter="8">
                     <el-col :span="12">
-                      <el-form-item :label="t('printDesigner.canvas.width')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.width')">
                         <el-input-number v-model="selected.width" :min="20" controls-position="right" class="w100" />
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <el-form-item :label="t('printDesigner.canvas.height')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.height')">
                         <el-input-number v-model="selected.height" :min="20" controls-position="right" class="w100" />
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <el-form-item :label="t('printDesigner.canvas.coordX')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.coordX')">
                         <el-input-number v-model="selected.left" :min="0" controls-position="right" class="w100" />
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <el-form-item :label="t('printDesigner.canvas.coordY')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.coordY')">
                         <el-input-number v-model="selected.top" :min="0" controls-position="right" class="w100" />
                       </el-form-item>
                     </el-col>
@@ -281,56 +281,56 @@
                     <el-form-item label-width="0" class="pd-border-form-item">
                       <PrintBorderPanel v-model:border-preset="borderPresetProxy" v-model:border-color="borderColorProxy" v-model:line-style="lineStyleProxy" v-model:line-width="lineWidthProxy" table-mode />
                     </el-form-item>
-                    <el-divider content-position="left">{{ t('printDesigner.canvas.sectionPagination') }}</el-divider>
-                    <el-form-item :label="t('printDesigner.canvas.paginateAuto')">
+                    <el-divider content-position="left">{{ t('wms.printDesigner.canvas.sectionPagination') }}</el-divider>
+                    <el-form-item :label="t('wms.printDesigner.canvas.paginateAuto')">
                       <el-switch v-model="paginateProxy" />
-                      <span class="pd-form-hint pd-form-hint--inline">{{ t('printDesigner.canvas.paginateAutoHint') }}</span>
+                      <span class="pd-form-hint pd-form-hint--inline">{{ t('wms.printDesigner.canvas.paginateAutoHint') }}</span>
                     </el-form-item>
-                    <el-form-item v-if="paginateProxy" :label="t('printDesigner.canvas.pageRows')">
+                    <el-form-item v-if="paginateProxy" :label="t('wms.printDesigner.canvas.pageRows')">
                       <el-input-number v-model="pageRowsProxy" :min="1" :max="500" :step="1" controls-position="right" class="w100" />
-                      <div class="pd-form-hint">{{ t('printDesigner.canvas.pageRowsHint') }}</div>
+                      <div class="pd-form-hint">{{ t('wms.printDesigner.canvas.pageRowsHint') }}</div>
                     </el-form-item>
                   </template>
                   <template v-if="selected.type === 'bar-code'">
                     <el-divider content-position="left">{{ selectedBarcodeSectionTitle }}</el-divider>
-                    <el-form-item :label="t('printDesigner.canvas.barcodeType')">
-                      <el-select v-model="codeTypeProxy" class="w100" filterable :placeholder="t('printDesigner.canvas.selectPlaceholder')">
-                        <el-option-group v-for="group in activeBarcodeTypeGroups" :key="group.groupKey" :label="t(`printDesigner.barcodeTypes.${group.groupKey}`)">
+                    <el-form-item :label="t('wms.printDesigner.canvas.barcodeType')">
+                      <el-select v-model="codeTypeProxy" class="w100" filterable :placeholder="t('wms.printDesigner.canvas.selectPlaceholder')">
+                        <el-option-group v-for="group in activeBarcodeTypeGroups" :key="group.groupKey" :label="t(`wms.printDesigner.barcodeTypes.${group.groupKey}`)">
                           <el-option v-for="opt in group.options" :key="opt.value" :label="opt.value" :value="opt.value" />
                         </el-option-group>
                       </el-select>
                     </el-form-item>
-                    <el-form-item :label="t('printDesigner.canvas.barcodeShowValue')">
+                    <el-form-item :label="t('wms.printDesigner.canvas.barcodeShowValue')">
                       <el-switch v-model="showBarTextProxy" />
                     </el-form-item>
-                    <el-form-item v-if="showBarTextProxy" :label="t('printDesigner.canvas.barcodeTextPosition')">
+                    <el-form-item v-if="showBarTextProxy" :label="t('wms.printDesigner.canvas.barcodeTextPosition')">
                       <el-select v-model="barCodeTextPositionProxy" class="w100">
-                        <el-option :label="t('printDesigner.canvas.barcodeTextPosBottom')" :value="0" />
-                        <el-option :label="t('printDesigner.canvas.barcodeTextPosTop')" :value="1" />
-                        <el-option :label="t('printDesigner.canvas.barcodeTextPosLeft')" :value="2" />
-                        <el-option :label="t('printDesigner.canvas.barcodeTextPosRight')" :value="3" />
+                        <el-option :label="t('wms.printDesigner.canvas.barcodeTextPosBottom')" :value="0" />
+                        <el-option :label="t('wms.printDesigner.canvas.barcodeTextPosTop')" :value="1" />
+                        <el-option :label="t('wms.printDesigner.canvas.barcodeTextPosLeft')" :value="2" />
+                        <el-option :label="t('wms.printDesigner.canvas.barcodeTextPosRight')" :value="3" />
                       </el-select>
                     </el-form-item>
-                    <el-divider content-position="left">{{ t('printDesigner.canvas.sectionBarcodeLodop') }}</el-divider>
-                    <el-form-item :label="t('printDesigner.canvas.barcodeBgColor')">
+                    <el-divider content-position="left">{{ t('wms.printDesigner.canvas.sectionBarcodeLodop') }}</el-divider>
+                    <el-form-item :label="t('wms.printDesigner.canvas.barcodeBgColor')">
                       <div class="pd-barcode-bg-row">
                         <PrintColorPicker v-model="barcodeBgColorProxy" :disabled="barcodeBgTransparentProxy" />
-                        <el-checkbox v-model="barcodeBgTransparentProxy">{{ t('printDesigner.canvas.barcodeBgTransparent') }}</el-checkbox>
+                        <el-checkbox v-model="barcodeBgTransparentProxy">{{ t('wms.printDesigner.canvas.barcodeBgTransparent') }}</el-checkbox>
                       </div>
                     </el-form-item>
-                    <el-form-item :label="t('printDesigner.canvas.dataCharset')">
-                      <el-select v-model="dataCharsetProxy" class="w100" filterable clearable :placeholder="t('printDesigner.canvas.selectPlaceholder')">
+                    <el-form-item :label="t('wms.printDesigner.canvas.dataCharset')">
+                      <el-select v-model="dataCharsetProxy" class="w100" filterable clearable :placeholder="t('wms.printDesigner.canvas.selectPlaceholder')">
                         <el-option v-for="cs in LODOP_DATA_CHARSETS" :key="cs" :label="cs" :value="cs" />
                       </el-select>
                     </el-form-item>
                     <template v-if="isSelectedBarcode2d">
-                      <el-form-item :label="t('printDesigner.canvas.qrCodeVersion')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.qrCodeVersion')">
                         <el-select v-model="qrCodeVersionProxy" class="w100">
-                          <el-option :label="t('printDesigner.canvas.qrCodeVersionAuto')" value="" />
+                          <el-option :label="t('wms.printDesigner.canvas.qrCodeVersionAuto')" value="" />
                           <el-option v-for="ver in QR_CODE_VERSIONS" :key="ver" :label="`V${ver}`" :value="String(ver)" />
                         </el-select>
                       </el-form-item>
-                      <el-form-item :label="t('printDesigner.canvas.qrCodeErrorLevel')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.qrCodeErrorLevel')">
                         <el-select v-model="qrCodeErrorLevelProxy" class="w100">
                           <el-option label="L (7%)" value="L" />
                           <el-option label="M (15%)" value="M" />
@@ -341,57 +341,57 @@
                     </template>
                   </template>
 
-                  <el-divider content-position="left">{{ t('printDesigner.canvas.sectionLayout') }}</el-divider>
-                  <el-form-item :label="t('printDesigner.canvas.printType')">
+                  <el-divider content-position="left">{{ t('wms.printDesigner.canvas.sectionLayout') }}</el-divider>
+                  <el-form-item :label="t('wms.printDesigner.canvas.printType')">
                     <el-select v-model="itemTypeSelectProxy" class="w100">
-                      <el-option :label="t('printDesigner.canvas.printTypeDefault')" value="" />
-                      <el-option :label="t('printDesigner.canvas.printTypeNormal')" value="0" />
-                      <el-option :label="t('printDesigner.canvas.printTypePageHeader')" value="1" />
-                      <el-option :label="t('printDesigner.canvas.printTypePageNo')" value="2" />
+                      <el-option :label="t('wms.printDesigner.canvas.printTypeDefault')" value="" />
+                      <el-option :label="t('wms.printDesigner.canvas.printTypeNormal')" value="0" />
+                      <el-option :label="t('wms.printDesigner.canvas.printTypePageHeader')" value="1" />
+                      <el-option :label="t('wms.printDesigner.canvas.printTypePageNo')" value="2" />
                     </el-select>
                   </el-form-item>
-                  <el-form-item :label="t('printDesigner.canvas.hOrient')">
+                  <el-form-item :label="t('wms.printDesigner.canvas.hOrient')">
                     <el-select v-model="hOrientProxy" class="w100">
-                      <el-option :label="t('printDesigner.canvas.anchorLeft')" :value="0" />
-                      <el-option :label="t('printDesigner.canvas.anchorRight')" :value="1" />
-                      <el-option :label="t('printDesigner.canvas.anchorHCenter')" :value="2" />
-                      <el-option :label="t('printDesigner.canvas.anchorHStretch')" :value="3" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorLeft')" :value="0" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorRight')" :value="1" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorHCenter')" :value="2" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorHStretch')" :value="3" />
                     </el-select>
                   </el-form-item>
-                  <el-form-item :label="t('printDesigner.canvas.vOrient')">
+                  <el-form-item :label="t('wms.printDesigner.canvas.vOrient')">
                     <el-select v-model="vOrientProxy" class="w100">
-                      <el-option :label="t('printDesigner.canvas.anchorTop')" :value="0" />
-                      <el-option :label="t('printDesigner.canvas.anchorBottom')" :value="1" />
-                      <el-option :label="t('printDesigner.canvas.anchorVCenter')" :value="2" />
-                      <el-option :label="t('printDesigner.canvas.anchorVStretch')" :value="3" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorTop')" :value="0" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorBottom')" :value="1" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorVCenter')" :value="2" />
+                      <el-option :label="t('wms.printDesigner.canvas.anchorVStretch')" :value="3" />
                     </el-select>
                   </el-form-item>
                   <el-row :gutter="8">
                     <el-col :span="12">
-                      <el-form-item :label="t('printDesigner.canvas.scalX')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.scalX')">
                         <el-input-number v-model="scalXProxy" :min="0.1" :max="3" :step="0.01" :precision="2" controls-position="right" class="w100" />
                       </el-form-item>
                     </el-col>
                     <el-col :span="12">
-                      <el-form-item :label="t('printDesigner.canvas.scalY')">
+                      <el-form-item :label="t('wms.printDesigner.canvas.scalY')">
                         <el-input-number v-model="scalYProxy" :min="0.1" :max="3" :step="0.01" :precision="2" controls-position="right" class="w100" />
                       </el-form-item>
                     </el-col>
                   </el-row>
-                  <el-form-item :label="t('printDesigner.canvas.linkedItem')">
-                    <el-input v-model="linkedItemProxy" :placeholder="t('printDesigner.canvas.linkedItemPh')" clearable />
+                  <el-form-item :label="t('wms.printDesigner.canvas.linkedItem')">
+                    <el-input v-model="linkedItemProxy" :placeholder="t('wms.printDesigner.canvas.linkedItemPh')" clearable />
                   </el-form-item>
-                  <el-form-item :label="t('printDesigner.canvas.align')">
+                  <el-form-item :label="t('wms.printDesigner.canvas.align')">
                     <el-select v-model="alignProxy" class="w100">
-                      <el-option :label="t('printDesigner.canvas.alignLeft')" value="left" />
-                      <el-option :label="t('printDesigner.canvas.alignCenter')" value="center" />
-                      <el-option :label="t('printDesigner.canvas.alignRight')" value="right" />
+                      <el-option :label="t('wms.printDesigner.canvas.alignLeft')" value="left" />
+                      <el-option :label="t('wms.printDesigner.canvas.alignCenter')" value="center" />
+                      <el-option :label="t('wms.printDesigner.canvas.alignRight')" value="right" />
                     </el-select>
                   </el-form-item>
-                  <el-form-item :label="t('printDesigner.canvas.autoHeight')">
+                  <el-form-item :label="t('wms.printDesigner.canvas.autoHeight')">
                     <el-switch v-model="autoHeightProxy" />
                   </el-form-item>
-                  <el-form-item :label="t('printDesigner.canvas.bottomMargin')">
+                  <el-form-item :label="t('wms.printDesigner.canvas.bottomMargin')">
                     <el-input-number v-model="bottomMarginProxy" :min="0" :step="1" controls-position="right" class="w100" />
                   </el-form-item>
                   <el-form-item label="zIndex">
@@ -399,7 +399,7 @@
                   </el-form-item>
                 </el-form>
               </template>
-              <el-empty v-else :description="t('printDesigner.canvas.selectItem')" :image-size="64" />
+              <el-empty v-else :description="t('wms.printDesigner.canvas.selectItem')" :image-size="64" />
             </el-collapse-item>
           </el-collapse>
         </el-scrollbar>
@@ -435,7 +435,7 @@ import { getLineOrientation, isLineItem, linePreviewStyle, normalizeLineTemplate
 const { t, locale } = useI18n();
 
 function paperPresetLabel(id: string) {
-  return t(`printDesigner.paperPresets.${id}`);
+  return t(`wms.printDesigner.paperPresets.${id}`);
 }
 
 /** Left: widgets / page / layers; right: style */
@@ -567,7 +567,7 @@ const canRedo = computed(() => redoStack.value.length > 0);
 
 function performUndo() {
   if (!canUndo.value) {
-    ElMessage.info(t('printDesigner.canvas.undoEmpty'));
+    ElMessage.info(t('wms.printDesigner.canvas.undoEmpty'));
     return;
   }
   const prev = undoStack.value.pop();
@@ -578,7 +578,7 @@ function performUndo() {
 
 function performRedo() {
   if (!canRedo.value) {
-    ElMessage.info(t('printDesigner.canvas.redoEmpty'));
+    ElMessage.info(t('wms.printDesigner.canvas.redoEmpty'));
     return;
   }
   const next = redoStack.value.pop();
@@ -630,19 +630,19 @@ async function loadInstalledFonts() {
     loadedLocalFamilies.value = merged;
 
     if (!merged.length) {
-      ElMessage.info(t('printDesigner.canvas.localFontsNone'));
+      ElMessage.info(t('wms.printDesigner.canvas.localFontsNone'));
       return;
     }
 
     ElMessage.success(
-      t('printDesigner.canvas.localFontsLoadedDetail', {
+      t('wms.printDesigner.canvas.localFontsLoadedDetail', {
         count: merged.length,
         lodop: fromLodop.length,
         browser: fromBrowser.length
       })
     );
   } catch {
-    ElMessage.error(t('printDesigner.canvas.localFontsFailed'));
+    ElMessage.error(t('wms.printDesigner.canvas.localFontsFailed'));
   } finally {
     loadingLocalFonts.value = false;
   }
@@ -730,7 +730,7 @@ watch(
   }
 );
 
-const selectedBarcodeSectionTitle = computed(() => (isSelectedBarcode2d.value ? t('printDesigner.canvas.sectionBarcode2d') : t('printDesigner.canvas.sectionBarcode1d')));
+const selectedBarcodeSectionTitle = computed(() => (isSelectedBarcode2d.value ? t('wms.printDesigner.canvas.sectionBarcode2d') : t('wms.printDesigner.canvas.sectionBarcode1d')));
 
 const activeBarcodeTypeGroups = computed(() => (isSelectedBarcode2d.value ? LODOP_BARCODE_2D_GROUPS : LODOP_BARCODE_1D_GROUPS));
 
@@ -981,9 +981,9 @@ const lineStyleProxy = computed({
 });
 
 const lineStyleSelectOptions = computed(() => [
-  { value: 0, key: 'solid', label: t('printDesigner.canvas.lineStyleSolid') },
-  { value: 1, key: 'dash', label: t('printDesigner.canvas.lineStyleDash') },
-  { value: 2, key: 'dot', label: t('printDesigner.canvas.lineStyleDot') }
+  { value: 0, key: 'solid', label: t('wms.printDesigner.canvas.lineStyleSolid') },
+  { value: 1, key: 'dash', label: t('wms.printDesigner.canvas.lineStyleDash') },
+  { value: 2, key: 'dot', label: t('wms.printDesigner.canvas.lineStyleDot') }
 ]);
 
 const currentLineStyleKey = computed(() => lineStyleSelectOptions.value.find((o) => o.value === lineStyleProxy.value)?.key ?? 'solid');
@@ -1076,7 +1076,7 @@ function normalizeDemoPlaceholders(row: Record<string, unknown>): Record<string,
     ...row,
     details: details.map((r: Record<string, unknown>) => ({
       ...r,
-      productName: r.productName === '__demoA__' ? t('printDesigner.demoProductA') : r.productName === '__demoB__' ? t('printDesigner.demoProductB') : r.productName
+      productName: r.productName === '__demoA__' ? t('wms.printDesigner.demoProductA') : r.productName === '__demoB__' ? t('wms.printDesigner.demoProductB') : r.productName
     }))
   };
 }
@@ -1113,14 +1113,14 @@ function itemTitle(item: PrintTemplateItem) {
   const plain = item.title?.trim();
   if (plain) return plain;
   if (item.titleKey) return t(item.titleKey);
-  return t('printDesigner.unnamedItem');
+  return t('wms.printDesigner.unnamedItem');
 }
 
 function previewText(item: PrintTemplateItem) {
   const row = demoData.value[0] || {};
   if (isShapeItem(item) || isLineItem(item)) return '';
   if (item.type === 'bar-code') return resolveBarcodeItemValue(item, row);
-  if (item.type === 'braid-html') return String(t('printDesigner.canvas.htmlPreview'));
+  if (item.type === 'braid-html') return String(t('wms.printDesigner.canvas.htmlPreview'));
   return resolveTextItemValue(item, row);
 }
 
@@ -1192,7 +1192,7 @@ function addFromWidget(w: WidgetOption, dropPosition?: { x: number; y: number })
     left = Math.max(0, Math.min(left, template.value.width - iw));
     top = Math.max(0, Math.min(top, template.value.height - ih));
   }
-  const resolvedTitle = w.title?.trim() || (w.titleKey ? t(w.titleKey) : t('printDesigner.unnamedItem'));
+  const resolvedTitle = w.title?.trim() || (w.titleKey ? t(w.titleKey) : t('wms.printDesigner.unnamedItem'));
   const item: PrintTemplateItem = {
     id: newId(),
     type: w.type,
@@ -1463,13 +1463,13 @@ async function handlePrint() {
   try {
     const ready = await waitForLodopReady();
     if (!ready) {
-      ElMessage.error(t('printDesigner.lodopMissing'));
+      ElMessage.error(t('wms.printDesigner.lodopMissing'));
       return;
     }
     lodopPrint.print(template.value, demoData.value);
   } catch (err) {
     console.error(err);
-    ElMessage.error((err as Error).message || t('printDesigner.lodopMissing'));
+    ElMessage.error((err as Error).message || t('wms.printDesigner.lodopMissing'));
   }
 }
 </script>

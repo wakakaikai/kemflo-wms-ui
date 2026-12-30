@@ -1,36 +1,36 @@
 <template>
-  <el-dialog title="容器入库" v-model="visible" width="500px" append-to-body @closed="handleClosed">
+  <el-dialog :title="$t('wms.containerInOut.receiveContainer')" v-model="visible" width="500px" append-to-body @closed="handleClosed">
     <el-form ref="formRef" :model="form" :rules="rules" label-width="auto">
-      <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
-        <el-select v-model="form.itemCode" placeholder="请选择容器物料" filterable clearable style="width: 100%">
+      <el-form-item :label="$t('common.fields.materialCode')" prop="itemCode">
+        <el-select v-model="form.itemCode" :placeholder="$t('wms.auto.pleaseSelectContainerMaterials_dedb8c')" filterable clearable style="width: 100%">
           <el-option v-for="dict in containerMaterialCodeDict" :key="dict.value" :label="dict.label" :value="dict.value" />
         </el-select>
       </el-form-item>
-      <el-form-item :label="$t('fields.quantity')" prop="quantity">
-        <el-input-number v-model="form.quantity" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" :precision="3" style="width: 100%" />
+      <el-form-item :label="$t('common.fields.quantity')" prop="quantity">
+        <el-input-number v-model="form.quantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.quantity') })" :precision="3" style="width: 100%" />
       </el-form-item>
-      <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-        <HistoryInput v-model="form.locationCode" :config="locationCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })">
+      <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+        <HistoryInput v-model="form.locationCode" :config="locationCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })">
           <template #append>
             <el-button icon="Search" @click="showStorageLocationDialog()" />
           </template>
         </HistoryInput>
       </el-form-item>
-      <el-form-item :label="$t('fields.supplier')" prop="businessCode">
-        <HistoryInput v-model="form.businessCode" :config="supplierCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.supplierCode') })">
+      <el-form-item :label="$t('common.fields.supplier')" prop="businessCode">
+        <HistoryInput v-model="form.businessCode" :config="supplierCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.supplierCode') })">
           <template #append>
             <el-button icon="Search" @click="showSupplierDialog()" />
           </template>
         </HistoryInput>
       </el-form-item>
-      <el-form-item :label="$t('common.remark')" prop="remark">
-        <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+      <el-form-item :label="$t('common.label.remark')" prop="remark">
+        <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
       </el-form-item>
     </el-form>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="visible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="visible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
     <StorageLocationDialog ref="storageLocationDialogRef" @storage-location-select-call-back="storageLocationSelectCallBack" />
@@ -176,7 +176,7 @@ const submitForm = () => {
         } as InventoryDetailForm).finally(() => {
           buttonLoading.value = false;
         });
-        proxy?.$modal.msgSuccess(translateMessage('feedback.containerReceived'));
+        proxy?.$modal.msgSuccess(translateMessage('wms.containerInOut.containerReceived'));
         visible.value = false;
         emit('success');
       } catch {

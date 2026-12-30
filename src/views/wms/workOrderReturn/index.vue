@@ -1,13 +1,13 @@
 <template>
   <div class="p-2">
     <el-tabs v-model="activeTab" :tab-position="'top'" @tab-click="handleTabClick">
-      <el-tab-pane name="work-order-return" label="工单退货">
+      <el-tab-pane name="work-order-return" :label="$t('wms.auto.workOrderReturn_1653ad')">
         <WorkOrderReturn />
       </el-tab-pane>
-      <el-tab-pane name="work-order-return-material" label="工单退料">
+      <el-tab-pane name="work-order-return-material" :label="$t('wms.auto.workOrderMaterialReturn_292513')">
         <WorkOrderReturnMaterial />
       </el-tab-pane>
-      <el-tab-pane name="work-order-reverse" label="工单冲销">
+      <el-tab-pane name="work-order-reverse" :label="$t('wms.auto.workOrderWriteOff_4b9b4e')">
         <WorkOrderReverse />
       </el-tab-pane>
     </el-tabs>

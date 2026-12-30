@@ -1,10 +1,10 @@
 <template>
   <div v-loading="state.loading" class="layout-navbars-breadcrumb-user-news">
     <div class="head-box">
-      <div class="head-box-title">{{ $t('pages.announcements') }}</div>
+      <div class="head-box-title">{{ $t('layout.notice.announcements') }}</div>
       <div v-if="newsList.length > 0" class="head-box-actions">
-        <div class="head-box-btn" @click="readAll">{{ $t('pages.markAllAsRead') }}</div>
-        <div class="head-box-btn danger" @click="clearAll">{{ $t('pages.clearMessages') }}</div>
+        <div class="head-box-btn" @click="readAll">{{ $t('layout.notice.markAllAsRead') }}</div>
+        <div class="head-box-btn danger" @click="clearAll">{{ $t('layout.notice.clearMessages') }}</div>
       </div>
     </div>
     <div v-loading="state.loading" class="content-box">
@@ -16,13 +16,13 @@
             <div class="content-box-time">{{ v.time }}</div>
           </div>
           <!-- 已读/未读 -->
-          <span v-if="v.read" class="el-tag el-tag--success el-tag--mini read">{{ $t('pages.read') }}</span>
-          <span v-else class="el-tag el-tag--danger el-tag--mini read">{{ $t('pages.unread') }}</span>
+          <span v-if="v.read" class="el-tag el-tag--success el-tag--mini read">{{ $t('common.label.read') }}</span>
+          <span v-else class="el-tag el-tag--danger el-tag--mini read">{{ $t('common.label.unread') }}</span>
         </div>
       </template>
-      <el-empty v-else :description="$t('adminText.noMessages')"></el-empty>
+      <el-empty v-else :description="$t('common.label.noMessages')"></el-empty>
     </div>
-    <div v-if="newsList.length > 0" class="foot-box" @click="onGoToGiteeClick">{{ $t('pages.openCallDashboard') }}</div>
+    <div v-if="newsList.length > 0" class="foot-box" @click="onGoToGiteeClick">{{ $t('layout.notice.openCallDashboard') }}</div>
   </div>
 </template>
 
@@ -76,9 +76,9 @@ const readAll = async () => {
 // 清空全部消息
 const clearAll = async () => {
   try {
-    await ElMessageBox.confirm(translateMessage('feedback.permanentlyClearAllMessagesThisCannotBeUndone'), translateMessage('common.prompt'), {
-      confirmButtonText: translateMessage('common.clearAll'),
-      cancelButtonText: translateMessage('common.cancel'),
+    await ElMessageBox.confirm(translateMessage('layout.notice.permanentlyClearAllMessagesThisCannotBeUndone'), translateMessage('common.message.prompt'), {
+      confirmButtonText: translateMessage('common.action.clearAll'),
+      cancelButtonText: translateMessage('common.action.cancel'),
       type: 'warning'
     });
   } catch {
@@ -89,7 +89,7 @@ const clearAll = async () => {
     state.loading = true;
     await noticeStore.removeAllNotices();
     newsList.value = [...noticeStore.state.notices];
-    ElMessage.success(translateMessage('feedback.messagesCleared'));
+    ElMessage.success(translateMessage('layout.notice.messagesCleared'));
   } finally {
     state.loading = false;
   }

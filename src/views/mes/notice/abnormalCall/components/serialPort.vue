@@ -3,30 +3,30 @@
     <el-card shadow="never" class="mt-2">
       <template #header>
         <div class="card-header">
-          <span>呼叫器数据</span>
+          <span>{{ $t('mes.auto.pagerData_3d706b') }}</span>
           <el-tag :type="isConnected ? 'success' : 'info'" size="small">
-            {{ isConnected ? `已连接` : '未连接' }}
+            {{ isConnected ? $t('mes.auto.connected_65fe35') : $t('mes.auto.notConnected_f2f3e9') }}
           </el-tag>
           <div>
             <el-button :type="isConnected ? 'success' : 'info'" size="small" @click="handleConnect" :loading="connecting">
-              {{ isConnected ? '关闭串口' : '打开串口' }}
+              {{ isConnected ? $t('mes.auto.closeSerialPort_e4a341') : $t('mes.auto.openSerialPort_7d5ecb') }}
             </el-button>
-            <el-button type="info" size="small" @click="clearHistoryData"> {{ $t('pages.clearHistory') }} </el-button>
+            <el-button type="info" size="small" @click="clearHistoryData"> {{ $t('common.label.clearHistory') }} </el-button>
           </div>
         </div>
       </template>
 
       <el-table :data="paginatedHistoryData" style="width: 100%" size="small">
-        <el-table-column prop="timestamp" :label="$t('fields.time')" />
-        <el-table-column :label="$t('fields.type')">
+        <el-table-column prop="timestamp" :label="$t('common.fields.time')" />
+        <el-table-column :label="$t('common.fields.type')">
           <template #default="scope">
             <el-tag :type="scope.row.type === 'send' ? 'primary' : 'success'">
-              {{ scope.row.type === 'send' ? '发送' : '接收' }}
+              {{ scope.row.type === 'send' ? $t('mes.common.send') : $t('wms.packing.receive') }}
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="data" label="数据内容" />
-        <el-table-column label="上传状态" width="100">
+        <el-table-column prop="data" :label="$t('mes.auto.dataContent_ed697b')" />
+        <el-table-column :label="$t('mes.auto.uploadStatus_afda9d')" width="100">
           <template #default="scope">
             <el-tag :type="getStatusType(scope.row.status)">
               {{ getStatusText(scope.row.status) }}
@@ -181,7 +181,7 @@ onMounted(() => {
 
   // 检查浏览器是否支持Web Serial API
   if (!('serial' in navigator)) {
-    ElMessage.error(translateMessage('feedback.webSerialApiUnavailableUseChrome89Or'));
+    ElMessage.error(translateMessage('mes.common.webSerialApiUnavailableUseChrome89Or'));
   }
 
   // 监听连接状态变化
@@ -209,7 +209,7 @@ onBeforeUnmount(async () => {
 
 // 处理串口连接事件
 const handleSerialConnect = (event: Event) => {
-  ElMessage.success(translateMessage('feedback.serialDeviceDetected'));
+  ElMessage.success(translateMessage('mes.common.serialDeviceDetected'));
   refreshSerialPortVoList();
 };
 
@@ -217,7 +217,7 @@ const handleSerialConnect = (event: Event) => {
 const handleSerialDisconnect = (event: Event) => {
   if (isConnected.value) {
     disconnect();
-    ElMessage.warning(translateMessage('feedback.serialDeviceDisconnected'));
+    ElMessage.warning(translateMessage('mes.common.serialDeviceDisconnected'));
   }
 };
 
@@ -226,10 +226,10 @@ const refreshSerialPortVoList = async () => {
   try {
     // Web Serial API不提供列出所有可用端口的功能
     // 用户需要通过requestPort手动选择
-    ElMessage.info(translateMessage('feedback.clickOpenSerialPortToSelectADevice'));
+    ElMessage.info(translateMessage('mes.common.clickOpenSerialPortToSelectADevice'));
     serialPortVoList.value = []; // 清空列表
   } catch (error) {
-    ElMessage.error(translateMessage('feedback.cannotListSerialPorts'));
+    ElMessage.error(translateMessage('mes.common.cannotListSerialPorts'));
   }
 };
 
@@ -288,12 +288,12 @@ const connect = async () => {
 
     // 启动数据读取
     readSerialData();
-    ElMessage.success(translateMessage('feedback.serialPortConnected'));
+    ElMessage.success(translateMessage('mes.common.serialPortConnected'));
   } catch (error: any) {
     if (error.name === 'NotFoundError') {
-      ElMessage.warning(translateMessage('feedback.noSerialDeviceSelected'));
+      ElMessage.warning(translateMessage('mes.common.noSerialDeviceSelected'));
     } else {
-      ElMessage.error('串口连接失败: ' + (error.message || error));
+      ElMessage.error(translateMessage('mes.auto.serialConnectionFailed_1493d9') + (error.message || error));
     }
   } finally {
     connecting.value = false;
@@ -397,7 +397,7 @@ const readSerialData = async () => {
     }
   } catch (error: any) {
     if (keepReading) {
-      ElMessage.error('读取串口数据出错: ' + (error.message || error));
+      ElMessage.error(translateMessage('mes.auto.errorReadingSerialPort_c44f03') + (error.message || error));
     }
   } finally {
     // 释放读取器锁
@@ -462,9 +462,9 @@ const disconnect = async () => {
     serialPort.value = null;
     dataBuffer = []; // 清空数据缓冲区
 
-    ElMessage.info(translateMessage('feedback.serialPortDisconnected'));
+    ElMessage.info(translateMessage('mes.common.serialPortDisconnected'));
   } catch (error: any) {
-    ElMessage.error('断开串口失败: ' + (error.message || error));
+    ElMessage.error(translateMessage('mes.auto.failedToDisconnectSerial_745830') + (error.message || error));
   }
 };
 
@@ -477,7 +477,7 @@ const clearReceivedData = () => {
 // 保存接收数据到文件
 const saveReceivedData = () => {
   if (!receivedText.value) {
-    ElMessage.warning(translateMessage('feedback.nothingToSave'));
+    ElMessage.warning(translateMessage('mes.common.nothingToSave'));
     return;
   }
 
@@ -491,7 +491,7 @@ const saveReceivedData = () => {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 
-  ElMessage.success(translateMessage('feedback.dataSaved'));
+  ElMessage.success(translateMessage('mes.common.dataSaved'));
 };
 
 // 计算分页后的数据

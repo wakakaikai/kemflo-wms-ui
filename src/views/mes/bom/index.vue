@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.billOfMaterials')" prop="bom">
-              <el-input v-model="queryParams.bom" :placeholder="$t('common.enter', { field: $t('fields.billOfMaterials') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.billOfMaterials')" prop="bom">
+              <el-input v-model="queryParams.bom" :placeholder="$t('common.message.enter', { field: $t('common.fields.billOfMaterials') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.resourceDescription')" prop="description">
-              <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('fields.resourceDescription') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.resourceDescription')" prop="description">
+              <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.resourceDescription') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:bom:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:bom:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:bom:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:bom:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:bom:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:bom:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:bom:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:bom:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -40,32 +40,32 @@
 
       <el-table v-loading="loading" :data="bomList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.dataRowIndex')" align="center" prop="handle" />
-        <el-table-column :label="$t('fields.billOfMaterials')" align="center" prop="bom" />
-        <el-table-column :label="$t('fields.bomType')" align="center" prop="bomType" />
-        <el-table-column :label="$t('fields.resourceDescription')" align="center" prop="description" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status" />
-        <el-table-column :label="$t('fields.version')" align="center" prop="revision" />
-        <el-table-column :label="$t('fields.currentVersion')" align="center" prop="currentRevision" />
-        <el-table-column :label="$t('fields.validFrom')" align="center" prop="validFrom" width="180">
+        <el-table-column :label="$t('common.fields.uniqueRecordId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('common.fields.dataRowIndex')" align="center" prop="handle" />
+        <el-table-column :label="$t('common.fields.billOfMaterials')" align="center" prop="bom" />
+        <el-table-column :label="$t('common.fields.bomType')" align="center" prop="bomType" />
+        <el-table-column :label="$t('common.fields.resourceDescription')" align="center" prop="description" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status" />
+        <el-table-column :label="$t('common.fields.version')" align="center" prop="revision" />
+        <el-table-column :label="$t('common.fields.currentVersion')" align="center" prop="currentRevision" />
+        <el-table-column :label="$t('common.fields.validFrom')" align="center" prop="validFrom" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.validFrom, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.validUntil')" align="center" prop="validTo" width="180">
+        <el-table-column :label="$t('common.fields.validUntil')" align="center" prop="validTo" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.validTo, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.usageStatus')" align="center" prop="hasBeenUsed" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.usageStatus')" align="center" prop="hasBeenUsed" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:bom:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:bom:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -77,74 +77,74 @@
     <!-- 添加或修改物料清单对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="bomFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.dataRowIndex')" prop="handle">
-          <el-input v-model="form.handle" :placeholder="$t('common.enter', { field: $t('fields.dataRowIndex') })" />
+        <el-form-item :label="$t('common.fields.dataRowIndex')" prop="handle">
+          <el-input v-model="form.handle" :placeholder="$t('common.message.enter', { field: $t('common.fields.dataRowIndex') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.billOfMaterials')" prop="bom">
-          <el-input v-model="form.bom" :placeholder="$t('common.enter', { field: $t('fields.billOfMaterials') })" />
+        <el-form-item :label="$t('common.fields.billOfMaterials')" prop="bom">
+          <el-input v-model="form.bom" :placeholder="$t('common.message.enter', { field: $t('common.fields.billOfMaterials') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.resourceDescription')" prop="description">
-          <el-input v-model="form.description" :placeholder="$t('common.enter', { field: $t('fields.resourceDescription') })" />
+        <el-form-item :label="$t('common.fields.resourceDescription')" prop="description">
+          <el-input v-model="form.description" :placeholder="$t('common.message.enter', { field: $t('common.fields.resourceDescription') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.version')" prop="revision">
-          <el-input v-model="form.revision" :placeholder="$t('common.enter', { field: $t('fields.version') })" />
+        <el-form-item :label="$t('common.fields.version')" prop="revision">
+          <el-input v-model="form.revision" :placeholder="$t('common.message.enter', { field: $t('common.fields.version') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.currentVersion')" prop="currentRevision">
-          <el-input v-model="form.currentRevision" :placeholder="$t('common.enter', { field: $t('fields.currentVersion') })" />
+        <el-form-item :label="$t('common.fields.currentVersion')" prop="currentRevision">
+          <el-input v-model="form.currentRevision" :placeholder="$t('common.message.enter', { field: $t('common.fields.currentVersion') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.validFrom')" prop="validFrom">
-          <el-date-picker clearable v-model="form.validFrom" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.validFrom') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.validFrom')" prop="validFrom">
+          <el-date-picker clearable v-model="form.validFrom" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.validFrom') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.validUntil')" prop="validTo">
-          <el-date-picker clearable v-model="form.validTo" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.validUntil') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.validUntil')" prop="validTo">
+          <el-date-picker clearable v-model="form.validTo" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.validUntil') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.usageStatus')" prop="hasBeenUsed">
-          <el-input v-model="form.hasBeenUsed" :placeholder="$t('common.enter', { field: $t('fields.usageStatus') })" />
+        <el-form-item :label="$t('common.fields.usageStatus')" prop="hasBeenUsed">
+          <el-input v-model="form.hasBeenUsed" :placeholder="$t('common.message.enter', { field: $t('common.fields.usageStatus') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.creatorId')" prop="createUserId">
-          <el-input v-model="form.createUserId" :placeholder="$t('common.enter', { field: $t('fields.creatorId') })" />
+        <el-form-item :label="$t('common.fields.creatorId')" prop="createUserId">
+          <el-input v-model="form.createUserId" :placeholder="$t('common.message.enter', { field: $t('common.fields.creatorId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.recordCreator')" prop="creator">
-          <el-input v-model="form.creator" :placeholder="$t('common.enter', { field: $t('fields.recordCreator') })" />
+        <el-form-item :label="$t('common.fields.recordCreator')" prop="creator">
+          <el-input v-model="form.creator" :placeholder="$t('common.message.enter', { field: $t('common.fields.recordCreator') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lastEditorId')" prop="modifyUserId">
-          <el-input v-model="form.modifyUserId" :placeholder="$t('common.enter', { field: $t('fields.lastEditorId') })" />
+        <el-form-item :label="$t('common.fields.lastEditorId')" prop="modifyUserId">
+          <el-input v-model="form.modifyUserId" :placeholder="$t('common.message.enter', { field: $t('common.fields.lastEditorId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lastEditor')" prop="updater">
-          <el-input v-model="form.updater" :placeholder="$t('common.enter', { field: $t('fields.lastEditor') })" />
+        <el-form-item :label="$t('common.fields.lastEditor')" prop="updater">
+          <el-input v-model="form.updater" :placeholder="$t('common.message.enter', { field: $t('common.fields.lastEditor') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lastUpdateTime')" prop="modifyTime">
-          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.lastUpdateTime') })"> </el-date-picker>
+        <el-form-item :label="$t('common.fields.lastUpdateTime')" prop="modifyTime">
+          <el-date-picker clearable v-model="form.modifyTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.lastUpdateTime') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.deletionFlagField')" prop="deleteFlag">
-          <el-input v-model="form.deleteFlag" :placeholder="$t('common.enter', { field: $t('fields.deletionFlagField') })" />
+        <el-form-item :label="$t('common.fields.deletionFlagField')" prop="deleteFlag">
+          <el-input v-model="form.deleteFlag" :placeholder="$t('common.message.enter', { field: $t('common.fields.deletionFlagField') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.lockVersion')" prop="auditDataVersion">
-          <el-input v-model="form.auditDataVersion" :placeholder="$t('common.enter', { field: $t('fields.lockVersion') })" />
+        <el-form-item :label="$t('common.fields.lockVersion')" prop="auditDataVersion">
+          <el-input v-model="form.auditDataVersion" :placeholder="$t('common.message.enter', { field: $t('common.fields.lockVersion') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.ownerOrganizationId')" prop="secBuId">
-          <el-input v-model="form.secBuId" :placeholder="$t('common.enter', { field: $t('fields.ownerOrganizationId') })" />
+        <el-form-item :label="$t('common.fields.ownerOrganizationId')" prop="secBuId">
+          <el-input v-model="form.secBuId" :placeholder="$t('common.message.enter', { field: $t('common.fields.ownerOrganizationId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.ownerEmployeeId')" prop="secUserId">
-          <el-input v-model="form.secUserId" :placeholder="$t('common.enter', { field: $t('fields.ownerEmployeeId') })" />
+        <el-form-item :label="$t('common.fields.ownerEmployeeId')" prop="secUserId">
+          <el-input v-model="form.secUserId" :placeholder="$t('common.message.enter', { field: $t('common.fields.ownerEmployeeId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.ownerCompanyId')" prop="secOuId">
-          <el-input v-model="form.secOuId" :placeholder="$t('common.enter', { field: $t('fields.ownerCompanyId') })" />
+        <el-form-item :label="$t('common.fields.ownerCompanyId')" prop="secOuId">
+          <el-input v-model="form.secOuId" :placeholder="$t('common.message.enter', { field: $t('common.fields.ownerCompanyId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.organizationId')" prop="belongOrgId">
-          <el-input v-model="form.belongOrgId" :placeholder="$t('common.enter', { field: $t('fields.organizationId') })" />
+        <el-form-item :label="$t('common.fields.organizationId')" prop="belongOrgId">
+          <el-input v-model="form.belongOrgId" :placeholder="$t('common.message.enter', { field: $t('common.fields.organizationId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.tenantOrganizationId')" prop="tenantOrgId">
-          <el-input v-model="form.tenantOrgId" :placeholder="$t('common.enter', { field: $t('fields.tenantOrganizationId') })" />
+        <el-form-item :label="$t('common.fields.tenantOrganizationId')" prop="tenantOrgId">
+          <el-input v-model="form.tenantOrgId" :placeholder="$t('common.message.enter', { field: $t('common.fields.tenantOrganizationId') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -327,7 +327,7 @@ const submitForm = () => {
       } else {
         await addBom(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -339,7 +339,7 @@ const handleDelete = async (row?: BomVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('billOfMaterials', _ids)).finally(() => (loading.value = false));
   await delBom(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

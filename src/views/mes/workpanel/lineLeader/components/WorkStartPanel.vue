@@ -2,52 +2,52 @@
   <div class="android-panel-dialog" :class="{ 'is-page-layout': layout === 'page' }">
     <aside class="android-panel-left">
       <div class="info-row">
-        <span class="info-label">工单单号</span>
+        <span class="info-label">{{ $t('mes.lineLeader.workOrderNumber') }}</span>
         <span class="info-value">{{ shopOrder || '-' }}</span>
       </div>
       <div class="info-row">
-        <span class="info-label">{{ $t('fields.operationDescription') }}</span>
+        <span class="info-label">{{ $t('common.fields.operationDescription') }}</span>
         <span class="info-value">{{ operationDesc || '-' }}</span>
       </div>
       <div class="info-row">
-        <span class="info-label">{{ $t('pages.productNumber') }}</span>
+        <span class="info-label">{{ $t('common.label.productNumber') }}</span>
         <span class="info-value">{{ plannedItem || '-' }}</span>
       </div>
       <div class="info-row">
-        <span class="info-label">{{ $t('fields.productDescription') }}</span>
+        <span class="info-label">{{ $t('common.fields.productDescription') }}</span>
         <span class="info-value info-value-multiline">{{ productDesc || '-' }}</span>
       </div>
       <div class="info-row info-row-split">
         <div class="info-split-item">
-          <span class="info-label">{{ $t('fields.plannedQuantity') }}</span>
+          <span class="info-label">{{ $t('common.fields.plannedQuantity') }}</span>
           <span class="info-value">{{ formatIntegerQty(qtyToBuild) }}</span>
         </div>
         <div class="info-split-item">
-          <span class="info-label">已报工数量</span>
+          <span class="info-label">{{ $t('mes.lineLeader.reportedQuantity') }}</span>
           <span class="info-value">{{ formatIntegerQty(qtyDone) }}</span>
         </div>
       </div>
       <div class="info-row info-row-split">
         <div class="info-split-item">
-          <span class="info-label">{{ $t('pages.standardHeadcount') }}</span>
+          <span class="info-label">{{ $t('common.label.standardHeadcount') }}</span>
           <span class="info-value">{{ formatCount(standardPersonNumber) }}</span>
         </div>
         <div class="info-split-item">
-          <span class="info-label">实际人数</span>
+          <span class="info-label">{{ $t('mes.lineLeader.actualHeadcount') }}</span>
           <span class="info-value">{{ formatCount(actualPersonNumber) }}</span>
         </div>
       </div>
       <div class="info-row">
-        <span class="info-label">班别班次</span>
+        <span class="info-label">{{ $t('mes.lineLeader.shift') }}</span>
         <div class="info-value info-value-block">
-          <el-select v-if="editableShift" :model-value="productionShift" placeholder="请选择班别班次" clearable filterable :loading="shiftLoading" class="shift-select-full" @update:model-value="emit('update:productionShift', $event)">
+          <el-select v-if="editableShift" :model-value="productionShift" :placeholder="$t('common.message.choose', { field: $t('mes.lineLeader.shift') })" clearable filterable :loading="shiftLoading" class="shift-select-full" @update:model-value="emit('update:productionShift', $event)">
             <el-option v-for="shift in productionShiftList" :key="shift.shiftId" :label="formatShiftDetail(shift)" :value="shift.shiftId" />
           </el-select>
           <span v-else class="shift-display">{{ shiftDisplayText }}</span>
         </div>
       </div>
       <div class="info-row">
-        <span class="info-label">{{ $t('fields.productionStartTime') }}</span>
+        <span class="info-label">{{ $t('common.fields.productionStartTime') }}</span>
         <div class="info-value info-value-inline">
           <el-date-picker v-if="editableStartTime" :model-value="startDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" :disabled-date="disabledStartDate" class="start-time-picker" @update:model-value="emit('update:startDateTime', $event)" />
           <span v-else>{{ startDateTime || '-' }}</span>
@@ -57,40 +57,40 @@
 
     <section class="android-panel-right">
       <el-tabs v-model="innerTab" class="employee-tabs">
-        <el-tab-pane :label="`依工单在线 (${shopOrderOnlineCount})`" name="shopOrder" />
-        <el-tab-pane :label="`依工作中心在线 (${workCenterOnlineCount})`" name="workCenter" />
-        <el-tab-pane v-if="showHistoryTab" label="员工上下线情况" name="history" />
+        <el-tab-pane :label="`${$t('mes.lineLeader.byOrder')} (${shopOrderOnlineCount})`" name="shopOrder" />
+        <el-tab-pane :label="`${$t('mes.lineLeader.byCenter')} (${workCenterOnlineCount})`" name="workCenter" />
+        <el-tab-pane v-if="showHistoryTab" :label="$t('mes.lineLeader.employeeClockInsAndClockOuts')" name="history" />
       </el-tabs>
 
       <div v-if="innerTab !== 'history'" class="employee-work-area">
         <div class="employee-main">
           <div v-if="editableActionTime" class="employee-time-row">
-            <span class="employee-time-label">{{ actionTimeLabel }}</span>
+            <span class="employee-time-label">{{ actionTimeLabel || $t('common.fields.clockInTime') }}</span>
             <el-date-picker :model-value="actionDateTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :clearable="false" :shortcuts="workPanelDateTimeShortcuts" class="action-time-picker" @update:model-value="emit('update:actionDateTime', $event)" />
-            <el-button link type="primary" @click="emit('reset-action-time')">现在</el-button>
+            <el-button link type="primary" @click="emit('reset-action-time')">{{ $t('mes.lineLeader.clockIn.now') }}</el-button>
           </div>
           <div class="employee-input-row">
-            <el-input ref="cardInputRef" :model-value="employeeCardInput" placeholder="刷卡或输入员工工号后回车" clearable @update:model-value="emit('update:employeeCardInput', $event)" @keyup.enter="emit('swipe-employee')">
-              <template #prepend>{{ $t('fields.employeeNumberAlt') }}</template>
+            <el-input ref="cardInputRef" :model-value="employeeCardInput" :placeholder="$t('mes.lineLeader.swipeACardOrEnterAnEmployeeIdAndPressEnter')" clearable @update:model-value="emit('update:employeeCardInput', $event)" @keyup.enter="emit('swipe-employee')">
+              <template #prepend>{{ $t('common.fields.employeeNumberAlt') }}</template>
             </el-input>
             <div v-if="showModeToggle" class="mode-toggle">
-              <button type="button" class="mode-btn" :class="{ 'is-active': employeeMode === 'online' }" title="上线模式" @click="emit('update:employeeMode', 'online')">
+              <button type="button" class="mode-btn" :class="{ 'is-active': employeeMode === 'online' }" :title="$t('mes.lineLeader.clockInMode')" @click="emit('update:employeeMode', 'online')">
                 <el-icon>
                   <CirclePlusFilled />
                 </el-icon>
-                <span>上线</span>
+                <span>{{ $t('mes.lineLeader.clockIn.in') }}</span>
               </button>
-              <button type="button" class="mode-btn mode-btn-offline" :class="{ 'is-active': employeeMode === 'offline' }" title="下线模式" @click="emit('update:employeeMode', 'offline')">
+              <button type="button" class="mode-btn mode-btn-offline" :class="{ 'is-active': employeeMode === 'offline' }" :title="$t('mes.lineLeader.clockOutMode')" @click="emit('update:employeeMode', 'offline')">
                 <el-icon>
                   <RemoveFilled />
                 </el-icon>
-                <span>下线</span>
+                <span>{{ $t('mes.lineLeader.clockIn.out') }}</span>
               </button>
             </div>
           </div>
 
           <div class="online-employee-list">
-            <el-empty v-if="!displayOnlineEmployees.length" description="暂无在线员工" :image-size="48" />
+            <el-empty v-if="!displayOnlineEmployees.length" :description="$t('mes.lineLeader.clockIn.empty')" :image-size="48" />
             <button v-for="item in displayOnlineEmployees" :key="item.id" type="button" class="online-employee-card" :class="{ 'is-pending': item.remark === '待开工上线' }" @click="emit('select-online-employee', item)">
               <el-icon>
                 <UserFilled />
@@ -98,9 +98,9 @@
               <div class="online-employee-meta">
                 <strong>{{ item.employeeId }}</strong>
                 <span>{{ item.employeeName || '-' }}</span>
-                <small>{{ item.remark === '待开工上线' ? item.remark : formatOnlineTime(item.onLineTime) }}</small>
+                <small>{{ item.remark === '待开工上线' ? $t('mes.lineLeader.pending') : formatOnlineTime(item.onLineTime) }}</small>
               </div>
-              <span v-if="showPendingEmployeeRemove && item.remark === '待开工上线'" class="pending-employee-remove" title="移出待上线列表" @click.stop="emit('remove-pending-employee', item)">
+              <span v-if="showPendingEmployeeRemove && item.remark === '待开工上线'" class="pending-employee-remove" :title="$t('mes.lineLeader.remove')" @click.stop="emit('remove-pending-employee', item)">
                 <el-icon><CloseBold /></el-icon>
               </span>
             </button>
@@ -109,10 +109,10 @@
 
         <div class="employee-favorites">
           <div class="panel-title">
-            <span>收藏员工</span>
+            <span>{{ $t('mes.lineLeader.clockIn.favorites') }}</span>
             <div class="favorite-actions">
-              <el-button v-if="favoriteMultiple" link type="primary" :loading="favoriteActionLoading" :disabled="!selectedFavoriteRows.length" @click="emit('favorite-add', selectedFavoriteRows)"> 加入在线</el-button>
-              <el-button link type="primary" icon="Plus" @click="emit('add-favorite')">收藏</el-button>
+              <el-button v-if="favoriteMultiple" link type="primary" :loading="favoriteActionLoading" :disabled="!selectedFavoriteRows.length" @click="emit('favorite-add', selectedFavoriteRows)"> {{ $t('mes.lineLeader.clockIn') }}</el-button>
+              <el-button link type="primary" icon="Plus" @click="emit('add-favorite')">{{ $t('mes.lineLeader.clockIn.addFavorite') }}</el-button>
             </div>
           </div>
           <el-table :data="employeeFavoriteList" :height="favoriteTableHeight" :highlight-current-row="!favoriteMultiple" @current-change="handleFavoriteCurrentChange" @selection-change="handleFavoriteSelectionChange">
@@ -122,20 +122,20 @@
                 <el-radio :model-value="selectedEmployeeId" :label="row.employeeId" @change="emit('favorite-select', row)">&nbsp;</el-radio>
               </template>
             </el-table-column>
-            <el-table-column :label="$t('fields.employeeNumberAlt')" prop="employeeId" min-width="100" />
-            <el-table-column :label="$t('fields.fullName')" prop="employeeName" min-width="80" />
+            <el-table-column :label="$t('common.fields.employeeNumberAlt')" prop="employeeId" min-width="100" />
+            <el-table-column :label="$t('common.fields.fullName')" prop="employeeName" min-width="80" />
           </el-table>
         </div>
       </div>
 
       <div v-else class="employee-history-panel">
         <el-table :data="reportEmployeeList" height="360">
-          <el-table-column :label="$t('fields.employeeNumber')" prop="employeeId" width="110" />
-          <el-table-column :label="$t('fields.fullName')" prop="employeeName" width="100" />
-          <el-table-column :label="$t('fields.clockInTime')" prop="onLineTime" min-width="150" />
-          <el-table-column :label="$t('fields.clockOutTime')" prop="offLineTime" min-width="150" />
-          <el-table-column label="操作时长(分钟)" prop="operationDuration" width="130" />
-          <el-table-column label="有效时长(分钟)" prop="effectiveDuration" width="130" />
+          <el-table-column :label="$t('common.fields.employeeNumber')" prop="employeeId" width="110" />
+          <el-table-column :label="$t('common.fields.fullName')" prop="employeeName" width="100" />
+          <el-table-column :label="$t('common.fields.clockInTime')" prop="onLineTime" min-width="150" />
+          <el-table-column :label="$t('common.fields.clockOutTime')" prop="offLineTime" min-width="150" />
+          <el-table-column :label="$t('mes.lineLeader.operatingTimeMin')" prop="operationDuration" width="130" />
+          <el-table-column :label="$t('mes.lineLeader.effectiveTimeMin')" prop="effectiveDuration" width="130" />
         </el-table>
       </div>
     </section>
@@ -217,7 +217,7 @@ const props = withDefaults(
     showHistoryTab: true,
     editableActionTime: false,
     actionDateTime: '',
-    actionTimeLabel: '上线时间',
+    actionTimeLabel: '',
     activeTab: 'shopOrder',
     shiftLoading: false,
     layout: 'dialog'

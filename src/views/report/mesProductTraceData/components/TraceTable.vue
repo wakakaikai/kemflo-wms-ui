@@ -1,7 +1,7 @@
 <template>
   <div class="trace-table-wrap">
     <el-table :data="data" :border="bordered" size="small" stripe :header-cell-style="headerStyle" class="trace-table">
-      <el-table-column type="index" :label="$t('fields.sequenceNumber')" width="55" align="center" />
+      <el-table-column type="index" :label="$t('common.fields.sequenceNumber')" width="55" align="center" />
       <el-table-column v-for="col in columns" :key="col.prop" :label="col.label" :prop="col.prop" align="center">
         <template v-if="col.slot" #default="scope">
           <slot :name="col.slot" :row="scope.row" />

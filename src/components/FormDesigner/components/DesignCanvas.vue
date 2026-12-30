@@ -1,7 +1,7 @@
 <template>
   <div class="design-canvas" :style="{ '--form-theme': schema.formProps.themeColor }" @dragover.prevent @drop="onCanvasDrop">
     <div class="canvas-paper" :class="`is-${deviceType || 'adaptive'}`">
-      <div v-if="!schema.widgets.length" class="canvas-empty">从左侧拖拽或点击字段，开始设计表单</div>
+      <div v-if="!schema.widgets.length" class="canvas-empty">{{ $t('lowcode.auto.dragOrClickFields_04d2b7') }}</div>
 
       <el-row :gutter="schema.formProps.gutter" class="canvas-list">
         <el-col v-for="(widget, index) in schema.widgets" :key="widget.id" :span="Math.min(Math.max(Number(widget.span || 24), 1), 24)">

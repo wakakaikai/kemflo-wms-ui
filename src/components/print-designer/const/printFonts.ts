@@ -143,8 +143,8 @@ export function formatFontOptionLabel(
   if (isZhLocale(locale) && t) {
     const i18nKey = FONT_PRESET_I18N_KEYS[v];
     if (i18nKey) {
-      const zh = t(`printDesigner.fontPresets.${i18nKey}`);
-      if (zh && !isGarbledFontLabel(zh) && !zh.startsWith('printDesigner.')) {
+      const zh = t(`wms.printDesigner.fontPresets.${i18nKey}`);
+      if (zh && !isGarbledFontLabel(zh) && !zh.startsWith('wms.printDesigner.')) {
         return `${zh} (${v})`;
       }
     }

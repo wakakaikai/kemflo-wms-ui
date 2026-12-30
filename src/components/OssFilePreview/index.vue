@@ -21,8 +21,8 @@
       />
     </div>
     <template #footer>
-      <el-button @click="visible = false">{{ $t('common.close') }}</el-button>
-      <el-button type="primary" :loading="downloading" @click="handleDownload">{{ $t('fields.download') }}</el-button>
+      <el-button @click="visible = false">{{ $t('common.action.close') }}</el-button>
+      <el-button type="primary" :loading="downloading" @click="handleDownload">{{ $t('common.fields.download') }}</el-button>
     </template>
   </el-dialog>
 
@@ -212,7 +212,7 @@ const downloadDirect = (file: OssPreviewFile) => {
 /** 预览 WMS sys_oss 文件（需 system:oss:download 权限）。 */
 const open = async (file: OssPreviewFile, imageGroup?: OssPreviewFile[]) => {
   if (file?.ossId === null || file?.ossId === undefined || file?.ossId === '') {
-    proxy?.$modal.msgWarning(translateMessage('feedback.fileUnavailable'));
+    proxy?.$modal.msgWarning(translateMessage('common.message.fileUnavailable'));
     return;
   }
   resetState();

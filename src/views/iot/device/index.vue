@@ -4,35 +4,35 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover" class="search-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.deviceCode')" prop="deviceCode">
-              <el-input v-model="queryParams.deviceCode" :placeholder="$t('fields.deviceCode')" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.deviceCode')" prop="deviceCode">
+              <el-input v-model="queryParams.deviceCode" :placeholder="$t('common.fields.deviceCode')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.deviceName')" prop="deviceName">
-              <el-input v-model="queryParams.deviceName" :placeholder="$t('fields.deviceName')" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.deviceName')" prop="deviceName">
+              <el-input v-model="queryParams.deviceName" :placeholder="$t('common.fields.deviceName')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.deviceBrand')" prop="deviceBrand">
-              <el-select v-model="queryParams.deviceBrand" :placeholder="$t('pageLabels.deviceBrand')" clearable filterable style="width: 140px">
+            <el-form-item :label="$t('iot.device.deviceBrand')" prop="deviceBrand">
+              <el-select v-model="queryParams.deviceBrand" :placeholder="$t('iot.device.deviceBrand')" clearable filterable style="width: 140px">
                 <el-option v-for="dict in iot_device_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('pageLabels.systemBrand')" prop="systemBrand">
-              <el-select v-model="queryParams.systemBrand" :placeholder="$t('pageLabels.systemBrand')" clearable filterable style="width: 140px">
+            <el-form-item :label="$t('iot.device.systemBrand')" prop="systemBrand">
+              <el-select v-model="queryParams.systemBrand" :placeholder="$t('iot.device.systemBrand')" clearable filterable style="width: 140px">
                 <el-option v-for="dict in iot_device_system_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('fields.protocol')" prop="protocol">
-              <el-select v-model="queryParams.protocol" :placeholder="$t('fields.protocol')" clearable style="width: 150px">
+            <el-form-item :label="$t('common.fields.protocol')" prop="protocol">
+              <el-select v-model="queryParams.protocol" :placeholder="$t('common.fields.protocol')" clearable style="width: 150px">
                 <el-option v-for="item in IOT_PROTOCOL_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('pages.onlineSessions')" prop="onlineStatus">
-              <el-select v-model="queryParams.onlineStatus" :placeholder="$t('pageLabels.connectionStatusLabel')" clearable style="width: 120px">
+            <el-form-item :label="$t('common.label.onlineSessions')" prop="onlineStatus">
+              <el-select v-model="queryParams.onlineStatus" :placeholder="$t('iot.device.connectionStatusLabel')" clearable style="width: 120px">
                 <el-option v-for="item in IOT_ONLINE_STATUS_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -43,16 +43,16 @@
       <template #header>
         <div class="list-toolbar">
           <div class="toolbar-left">
-            <el-button v-hasPermi="['iot:device:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
-            <el-button v-hasPermi="['iot:device:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
-            <span class="toolbar-stat">{{ $t('pages.total') }} {{ total }} 台设备</span>
-            <span class="toolbar-stat online">{{ $t('pages.onlineSessions') }} {{ pageOnlineCount }}</span>
-            <span class="toolbar-stat offline">离线 {{ pageOfflineCount }}</span>
+            <el-button v-hasPermi="['iot:device:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
+            <el-button v-hasPermi="['iot:device:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
+            <span class="toolbar-stat">{{ $t('common.label.total') }} {{ total }} {{ $t('iot.auto.equipment_e431f5') }}</span>
+            <span class="toolbar-stat online">{{ $t('common.label.onlineSessions') }} {{ pageOnlineCount }}</span>
+            <span class="toolbar-stat offline">{{ $t('iot.auto.offline_211357') }} {{ pageOfflineCount }}</span>
           </div>
           <div class="toolbar-right">
             <el-radio-group v-model="viewMode" size="small">
-              <el-radio-button value="card">{{ $t('pageLabels.cards') }}</el-radio-button>
-              <el-radio-button value="table">{{ $t('pageLabels.table') }}</el-radio-button>
+              <el-radio-button value="card">{{ $t('common.label.cards') }}</el-radio-button>
+              <el-radio-button value="table">{{ $t('common.label.table') }}</el-radio-button>
             </el-radio-group>
             <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
           </div>
@@ -89,26 +89,26 @@
 
             <div class="device-card__meta">
               <div class="meta-row">
-                <span class="meta-label">{{ $t('fields.protocol') }}</span>
+                <span class="meta-label">{{ $t('common.fields.protocol') }}</span>
                 <el-tag size="small" effect="plain" type="primary">{{ protocolLabel(row.protocol) }}</el-tag>
               </div>
               <div class="meta-row">
-                <span class="meta-label">{{ $t('pageLabels.brand') }}</span>
+                <span class="meta-label">{{ $t('iot.device.brand') }}</span>
                 <span class="meta-value">
                   <dict-tag :options="iot_device_brand" :value="row.deviceBrand" />
                   <span v-if="!row.deviceBrand">—</span>
                 </span>
               </div>
               <div class="meta-row">
-                <span class="meta-label">{{ $t('fields.address') }}</span>
+                <span class="meta-label">{{ $t('common.fields.address') }}</span>
                 <span class="meta-value mono" :title="formatEndpoint(row)">{{ formatEndpoint(row) }}</span>
               </div>
               <div class="meta-row">
-                <span class="meta-label">{{ $t('pageLabels.location') }}</span>
+                <span class="meta-label">{{ $t('iot.device.location') }}</span>
                 <span class="meta-value" :title="row.deviceLocation || ''">{{ row.deviceLocation || '—' }}</span>
               </div>
               <div class="meta-row">
-                <span class="meta-label">{{ $t('pageLabels.frequency') }}</span>
+                <span class="meta-label">{{ $t('iot.device.frequency') }}</span>
                 <span class="meta-value">{{ row.collectInterval != null ? `${row.collectInterval} ms` : '—' }}</span>
               </div>
             </div>
@@ -118,83 +118,83 @@
                 <dict-tag :options="sys_normal_disable" :value="row.status" />
               </div>
               <div class="device-card__actions">
-                <el-tooltip :content="$t('pageLabels.readData')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.common.readData')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:query']" link type="success" icon="DataLine" :loading="readingId === row.id" @click="handleReadCollect(row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.testConnection')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.testConnection')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:query']" link type="primary" icon="Connection" :loading="actionId === row.id && actionType === 'test'" @click="handleTest(row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.dataDisplay')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.dataDisplay')" placement="top" effect="dark" :show-after="200">
                   <el-button link type="warning" icon="Monitor" @click="goInjectionDisplay(row)" />
                 </el-tooltip>
-                <el-tooltip :content="isTcpClientRow(row) ? '数据解析' : '点位配置'" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="isTcpClientRow(row) ? $t('iot.point.dataParsing') : $t('iot.auto.pointConfiguration_88f68f')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:point:list']" link type="primary" icon="Coin" @click="goPoints(row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.editDevice')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.editDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:edit']" link type="primary" icon="Edit" @click="handleUpdate(row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.copyDevice')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.copyDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:add']" link type="primary" icon="CopyDocument" @click="handleCopy(row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.deleteDevice')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.deleteDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:remove']" link type="danger" icon="Delete" @click="handleDelete(row)" />
                 </el-tooltip>
               </div>
             </div>
           </div>
-          <el-empty v-if="!deviceList.length" :description="$t('pageLabels.noCollectionDevices')" />
+          <el-empty v-if="!deviceList.length" :description="$t('iot.device.noCollectionDevices')" />
         </div>
 
         <el-table v-else :data="deviceList" border stripe class="device-table" @selection-change="handleSelectionChange">
           <el-table-column type="selection" width="50" align="center" />
-          <el-table-column :label="$t('fields.deviceCode')" prop="deviceCode" min-width="130" />
-          <el-table-column :label="$t('fields.deviceName')" prop="deviceName" min-width="140" />
-          <el-table-column :label="$t('pageLabels.deviceBrand')" align="center" width="110">
+          <el-table-column :label="$t('common.fields.deviceCode')" prop="deviceCode" min-width="130" />
+          <el-table-column :label="$t('common.fields.deviceName')" prop="deviceName" min-width="140" />
+          <el-table-column :label="$t('iot.device.deviceBrand')" align="center" width="110">
             <template #default="scope">
               <dict-tag :options="iot_device_brand" :value="scope.row.deviceBrand" />
             </template>
           </el-table-column>
-          <el-table-column :label="$t('pageLabels.systemBrand')" align="center" width="120">
+          <el-table-column :label="$t('iot.device.systemBrand')" align="center" width="120">
             <template #default="scope">
               <dict-tag :options="iot_device_system_brand" :value="scope.row.systemBrand" />
             </template>
           </el-table-column>
-          <el-table-column :label="$t('fields.protocol')" align="center" width="120">
+          <el-table-column :label="$t('common.fields.protocol')" align="center" width="120">
             <template #default="scope">
               <dict-tag :options="IOT_PROTOCOL_OPTIONS" :value="scope.row.protocol" />
             </template>
           </el-table-column>
-          <el-table-column :label="$t('pageLabels.host')" prop="host" min-width="130" />
-          <el-table-column :label="$t('pageLabels.port')" prop="port" width="80" align="center" />
-          <el-table-column :label="$t('pages.onlineSessions')" align="center" width="90">
+          <el-table-column :label="$t('common.label.host')" prop="host" min-width="130" />
+          <el-table-column :label="$t('common.label.port')" prop="port" width="80" align="center" />
+          <el-table-column :label="$t('common.label.onlineSessions')" align="center" width="90">
             <template #default="scope">
               <dict-tag :options="IOT_ONLINE_STATUS_OPTIONS" :value="scope.row.onlineStatus" />
             </template>
           </el-table-column>
-          <el-table-column :label="$t('common.status')" align="center" width="90">
+          <el-table-column :label="$t('common.label.status')" align="center" width="90">
             <template #default="scope">
               <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
             </template>
           </el-table-column>
-          <el-table-column :label="$t('common.operations')" fixed="right" align="center" width="200">
+          <el-table-column :label="$t('common.label.operations')" fixed="right" align="center" width="200">
             <template #default="scope">
               <div class="device-ops">
-                <el-tooltip :content="$t('pageLabels.testConnection')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.testConnection')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:query']" link type="primary" icon="Connection" :loading="actionId === scope.row.id && actionType === 'test'" @click="handleTest(scope.row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.dataDisplay')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.dataDisplay')" placement="top" effect="dark" :show-after="200">
                   <el-button link type="warning" icon="Monitor" @click="goInjectionDisplay(scope.row)" />
                 </el-tooltip>
-                <el-tooltip :content="isTcpClientRow(scope.row) ? '数据解析' : '点位配置'" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="isTcpClientRow(scope.row) ? $t('iot.point.dataParsing') : $t('iot.auto.pointConfiguration_88f68f')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:point:list']" link type="primary" icon="Coin" @click="goPoints(scope.row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.editDevice')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.editDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.copyDevice')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.copyDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:add']" link type="primary" icon="CopyDocument" @click="handleCopy(scope.row)" />
                 </el-tooltip>
-                <el-tooltip :content="$t('pageLabels.deleteDevice')" placement="top" effect="dark" :show-after="200">
+                <el-tooltip :content="$t('iot.device.deleteDevice')" placement="top" effect="dark" :show-after="200">
                   <el-button v-hasPermi="['iot:device:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)" />
                 </el-tooltip>
               </div>
@@ -211,7 +211,7 @@
       :title="readDialog.title"
       :rows="readDialog.rows"
       :refreshing="!!readingId"
-      :empty-text="$t('pageLabels.configureDataPointsFirst')"
+      :empty-text="$t('iot.common.configureDataPointsFirst')"
       @refresh="handleReadCollect()"
     />
     <TcpCollectDialog
@@ -228,91 +228,91 @@
       <el-form ref="formRef" :model="form" :rules="rules" label-width="120px">
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item :label="$t('fields.deviceCode')" prop="deviceCode">
-              <el-input v-model="form.deviceCode" :placeholder="$t('pageLabels.uniqueCode')" />
+            <el-form-item :label="$t('common.fields.deviceCode')" prop="deviceCode">
+              <el-input v-model="form.deviceCode" :placeholder="$t('iot.device.uniqueCode')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.deviceName')" prop="deviceName">
-              <el-input v-model="form.deviceName" :placeholder="$t('fields.deviceName')" />
+            <el-form-item :label="$t('common.fields.deviceName')" prop="deviceName">
+              <el-input v-model="form.deviceName" :placeholder="$t('common.fields.deviceName')" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('pageLabels.deviceBrand')" prop="deviceBrand">
-              <el-select v-model="form.deviceBrand" clearable filterable :placeholder="$t('common.choose', { field: $t('pageLabels.deviceBrand') })" style="width: 100%">
+            <el-form-item :label="$t('iot.device.deviceBrand')" prop="deviceBrand">
+              <el-select v-model="form.deviceBrand" clearable filterable :placeholder="$t('common.message.choose', { field: $t('iot.device.deviceBrand') })" style="width: 100%">
                 <el-option v-for="dict in iot_device_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('pageLabels.systemBrand')" prop="systemBrand">
-              <el-select v-model="form.systemBrand" clearable filterable :placeholder="$t('common.choose', { field: $t('pageLabels.systemBrand') })" style="width: 100%">
+            <el-form-item :label="$t('iot.device.systemBrand')" prop="systemBrand">
+              <el-select v-model="form.systemBrand" clearable filterable :placeholder="$t('common.message.choose', { field: $t('iot.device.systemBrand') })" style="width: 100%">
                 <el-option v-for="dict in iot_device_system_brand" :key="dict.value" :label="dict.label" :value="dict.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item :label="$t('fields.protocol')" prop="protocol">
+            <el-form-item :label="$t('common.fields.protocol')" prop="protocol">
               <el-select v-model="form.protocol" style="width: 100%" @change="onProtocolChange">
                 <el-option v-for="item in IOT_PROTOCOL_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="isSerialLink ? '串口名' : '主机'" prop="host">
+            <el-form-item :label="isSerialLink ? $t('iot.auto.serialPortName_ae7888') : $t('common.label.host')" prop="host">
               <el-input v-model="form.host" :placeholder="hostPlaceholder" />
             </el-form-item>
           </el-col>
           <el-col v-if="!isSerialLink" :span="12">
-            <el-form-item :label="$t('pageLabels.port')" prop="port">
+            <el-form-item :label="$t('common.label.port')" prop="port">
               <el-input-number v-model="form.port" :min="1" :max="65535" controls-position="right" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item :label="isTcpClient ? '采集频率(ms)' : '采集频率(ms)'" prop="collectInterval">
+            <el-form-item :label="isTcpClient ? $t('iot.auto.acquisitionFrequencyMs_a6a91a') : $t('iot.auto.acquisitionFrequencyMs_a6a91a')" prop="collectInterval">
               <el-input-number v-model="form.collectInterval" :min="100" :step="100" controls-position="right" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item :label="$t('pageLabels.timeoutMs')" prop="connectTimeout">
+            <el-form-item :label="$t('iot.device.timeoutMs')" prop="connectTimeout">
               <el-input-number v-model="form.connectTimeout" :min="500" :step="500" controls-position="right" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :span="8">
-            <el-form-item :label="$t('pageLabels.reconnectMs')" prop="reconnectInterval">
+            <el-form-item :label="$t('iot.device.reconnectMs')" prop="reconnectInterval">
               <el-input-number v-model="form.reconnectInterval" :min="1000" :step="1000" controls-position="right" style="width: 100%" />
             </el-form-item>
           </el-col>
 
           <template v-if="isTcpClient">
             <el-col :span="8">
-              <el-form-item :label="$t('pageLabels.autoReplyToHeartbeat')">
+              <el-form-item :label="$t('iot.device.autoReplyToHeartbeat')">
                 <el-switch v-model="tcpHeartbeat.heartbeatEnable" />
               </el-form-item>
             </el-col>
             <el-col :span="24">
-              <el-form-item :label="$t('pageLabels.heartbeatRequest')">
-                <el-input v-model="tcpHeartbeat.heartbeat" :disabled="!tcpHeartbeat.heartbeatEnable" placeholder='设备发送内容，例如 {"Heart":"Ask"}' />
-                <div class="form-tip">{{ $t('pageLabels.theTcpClientTreatsThisMessageAsAHeartbeatAndExcludesItFromCollectedData') }}</div>
+              <el-form-item :label="$t('iot.device.heartbeatRequest')">
+                <el-input v-model="tcpHeartbeat.heartbeat" :disabled="!tcpHeartbeat.heartbeatEnable" :placeholder="$t('iot.auto.theDeviceSendsContent_f16e25')" />
+                <div class="form-tip">{{ $t('iot.device.theTcpClientTreatsThisMessageAsAHeartbeatAndExcludesItFromCollectedData') }}</div>
               </el-form-item>
             </el-col>
             <el-col :span="24">
-              <el-form-item :label="$t('pageLabels.heartbeatResponse')">
-                <el-input v-model="tcpHeartbeat.heartbeatReply" :disabled="!tcpHeartbeat.heartbeatEnable" placeholder='回复设备内容，例如 {"Back":"OK"}' />
-                <div class="form-tip">{{ $t('pageLabels.replyImmediatelyOverTheCurrentConnection') }}</div>
+              <el-form-item :label="$t('iot.device.heartbeatResponse')">
+                <el-input v-model="tcpHeartbeat.heartbeatReply" :disabled="!tcpHeartbeat.heartbeatEnable" :placeholder="$t('iot.auto.replyDeviceContentFor_f92c69')" />
+                <div class="form-tip">{{ $t('iot.device.replyImmediatelyOverTheCurrentConnection') }}</div>
               </el-form-item>
             </el-col>
             <el-col v-if="form.id" :span="12">
-              <el-form-item :label="$t('pageLabels.connectionStatus')">
+              <el-form-item :label="$t('iot.device.connectionStatus')">
                 <dict-tag :options="IOT_ONLINE_STATUS_OPTIONS" :value="formOnlineStatus" />
-                <span v-if="formOnlineStatus === '1' && formLastOnlineTime" class="form-tip inline">最近在线 {{ formLastOnlineTime }}</span>
-                <span v-else-if="formLastOfflineTime" class="form-tip inline">最近离线 {{ formLastOfflineTime }}</span>
+                <span v-if="formOnlineStatus === '1' && formLastOnlineTime" class="form-tip inline">{{ $t('iot.auto.recentlyOnline_714e30') }} {{ formLastOnlineTime }}</span>
+                <span v-else-if="formLastOfflineTime" class="form-tip inline">{{ $t('iot.auto.recentlyOffline_45bed0') }} {{ formLastOfflineTime }}</span>
               </el-form-item>
             </el-col>
           </template>
 
           <el-col v-if="isModbus && !isTcpClient" :span="24">
-            <el-form-item :label="$t('pageLabels.addressNumber')">
+            <el-form-item :label="$t('iot.device.addressNumber')">
               <el-select v-model="modbusAddressBase" style="width: 100%">
                 <el-option v-for="item in IOT_MODBUS_ADDRESS_BASE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
@@ -320,31 +320,31 @@
           </el-col>
           <template v-if="isOpcUa">
             <el-col :span="8">
-              <el-form-item :label="$t('pageLabels.authenticationMethod')">
+              <el-form-item :label="$t('iot.device.authenticationMethod')">
                 <el-select v-model="opcUaAuth.authType" style="width: 100%" @change="applyOpcUaAuthToForm">
                   <el-option v-for="item in IOT_OPCUA_AUTH_TYPE_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item :label="$t('fields.username')">
-                <el-input v-model="opcUaAuth.username" :disabled="opcUaAuth.authType === 'anonymous'" :placeholder="$t('pageLabels.opcUaUsername')" @change="applyOpcUaAuthToForm" />
+              <el-form-item :label="$t('common.fields.username')">
+                <el-input v-model="opcUaAuth.username" :disabled="opcUaAuth.authType === 'anonymous'" :placeholder="$t('iot.device.opcUaUsername')" @change="applyOpcUaAuthToForm" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item :label="$t('fields.password')">
-                <el-input v-model="opcUaAuth.password" :disabled="opcUaAuth.authType === 'anonymous'" type="password" show-password :placeholder="$t('pageLabels.opcUaPassword')" @change="applyOpcUaAuthToForm" />
+              <el-form-item :label="$t('common.fields.password')">
+                <el-input v-model="opcUaAuth.password" :disabled="opcUaAuth.authType === 'anonymous'" type="password" show-password :placeholder="$t('iot.device.opcUaPassword')" @change="applyOpcUaAuthToForm" />
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item :label="$t('pageLabels.securityPolicy')">
+              <el-form-item :label="$t('iot.device.securityPolicy')">
                 <el-select v-model="opcUaAuth.securityPolicy" style="width: 100%" @change="onOpcUaSecurityPolicyChange">
                   <el-option v-for="item in IOT_OPCUA_SECURITY_POLICY_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="8">
-              <el-form-item :label="$t('pageLabels.securityMode')">
+              <el-form-item :label="$t('iot.device.securityMode')">
                 <el-select v-model="opcUaAuth.messageSecurity" style="width: 100%" @change="applyOpcUaAuthToForm">
                   <el-option v-for="item in IOT_OPCUA_MESSAGE_SECURITY_OPTIONS" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
@@ -357,36 +357,36 @@
             </el-col>
           </template>
           <el-col v-if="isMc" :span="24">
-            <el-alert :title="$t('pageLabels.mitsubishiMcSupportsAQnaQLAndIqRAFx3uUses1eOtherSeriesUse3eBinaryTcp')" type="info" :closable="false" show-icon />
+            <el-alert :title="$t('iot.device.mitsubishiMcSupportsAQnaQLAndIqRAFx3uUses1eOtherSeriesUse3eBinaryTcp')" type="info" :closable="false" show-icon />
           </el-col>
           <el-col :span="24">
-            <el-form-item :label="$t('pageLabels.connectionParametersJson')" prop="connectionParamsJson">
+            <el-form-item :label="$t('iot.device.connectionParametersJson')" prop="connectionParamsJson">
               <el-input v-model="form.connectionParamsJson" type="textarea" :rows="isTcpClient || isSerialLink || isOpcUa || isMc ? 5 : 3" :placeholder="connectionParamsPlaceholder" @change="onConnectionParamsJsonChange" />
-              <div v-if="isTcpClient" class="form-tip">{{ $t('pageLabels.syncedWithKeepaliveSettingsJsonEditsApplyWhenYouLeaveTheField') }}</div>
-              <div v-if="isOpcUa" class="form-tip">{{ $t('pageLabels.syncedWithAuthenticationSettingsJsonEditsApplyWhenYouLeaveTheField') }}</div>
+              <div v-if="isTcpClient" class="form-tip">{{ $t('iot.device.syncedWithKeepaliveSettingsJsonEditsApplyWhenYouLeaveTheField') }}</div>
+              <div v-if="isOpcUa" class="form-tip">{{ $t('iot.device.syncedWithAuthenticationSettingsJsonEditsApplyWhenYouLeaveTheField') }}</div>
               <div v-if="isMc" class="form-tip">series：A/FX3U、QnA、Q_L（Q/L/FX5U/iQ-F）、IQ_R。</div>
             </el-form-item>
           </el-col>
           <el-col v-if="!isTcpClient" :span="24">
-            <el-form-item :label="$t('pageLabels.fullConnectionString')" prop="connectionUrl">
+            <el-form-item :label="$t('iot.device.fullConnectionString')" prop="connectionUrl">
               <el-input v-model="form.connectionUrl" :placeholder="connectionUrlPlaceholder" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item :label="$t('common.status')" prop="status">
+            <el-form-item :label="$t('common.label.status')" prop="status">
               <el-radio-group v-model="form.status">
                 <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item :label="$t('pageLabels.location')" prop="deviceLocation">
+            <el-form-item :label="$t('iot.device.location')" prop="deviceLocation">
               <el-input v-model="form.deviceLocation" />
             </el-form-item>
           </el-col>
           <el-col :span="24">
-            <el-form-item :label="$t('pageLabels.displayView')" prop="displayView">
-              <el-select v-model="form.displayView" clearable :placeholder="$t('pageLabels.defaultPropertiesDashboard')" style="width: 100%">
+            <el-form-item :label="$t('iot.device.displayView')" prop="displayView">
+              <el-select v-model="form.displayView" clearable :placeholder="$t('iot.device.defaultPropertiesDashboard')" style="width: 100%">
                 <el-option v-for="item in INJECTION_VIEW_OPTIONS" :key="item.value" :label="item.label" :value="item.value">
                   <div class="display-view-option">
                     <span>{{ item.label }}</span>
@@ -394,35 +394,35 @@
                   </div>
                 </el-option>
               </el-select>
-              <div class="form-tip">{{ $t('pageLabels.dataDisplayLoadsTheViewAssignedToEachDeviceModel') }}</div>
+              <div class="form-tip">{{ $t('iot.device.dataDisplayLoadsTheViewAssignedToEachDeviceModel') }}</div>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
-        <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-        <el-button @click="dialog.visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+        <el-button @click="dialog.visible = false">{{ $t('common.action.cancel') }}</el-button>
       </template>
     </el-dialog>
 
     <el-dialog v-model="copyDialog.visible" :title="copyDialog.title" width="520px" destroy-on-close append-to-body>
       <el-form ref="copyFormRef" :model="copyForm" :rules="copyRules" label-width="110px">
-        <el-form-item :label="$t('pageLabels.sourceDevice')">
+        <el-form-item :label="$t('iot.device.sourceDevice')">
           <el-input :model-value="copySourceText" disabled />
         </el-form-item>
-        <el-form-item :label="$t('fields.newDeviceCode')" prop="deviceCode">
-          <el-input v-model="copyForm.deviceCode" :placeholder="$t('common.enter', { field: $t('fields.newDeviceCode') })" />
+        <el-form-item :label="$t('common.fields.newDeviceCode')" prop="deviceCode">
+          <el-input v-model="copyForm.deviceCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.newDeviceCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.newDeviceName')" prop="deviceName">
-          <el-input v-model="copyForm.deviceName" :placeholder="$t('common.enter', { field: $t('fields.newDeviceName') })" />
+        <el-form-item :label="$t('common.fields.newDeviceName')" prop="deviceName">
+          <el-input v-model="copyForm.deviceName" :placeholder="$t('common.message.enter', { field: $t('common.fields.newDeviceName') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.collectionParameters')">
-          <el-checkbox v-model="copyForm.copyPoints">{{ $t('pageLabels.copyPointSettingsAndViewConfiguration') }}</el-checkbox>
+        <el-form-item :label="$t('iot.device.collectionParameters')">
+          <el-checkbox v-model="copyForm.copyPoints">{{ $t('iot.device.copyPointSettingsAndViewConfiguration') }}</el-checkbox>
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button type="primary" :loading="copySubmitting" @click="submitCopy">{{ $t('common.confirm') }}</el-button>
-        <el-button @click="copyDialog.visible = false">{{ $t('common.cancel') }}</el-button>
+        <el-button type="primary" :loading="copySubmitting" @click="submitCopy">{{ $t('common.action.confirm') }}</el-button>
+        <el-button @click="copyDialog.visible = false">{{ $t('common.action.cancel') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -497,19 +497,19 @@ function isSerialTransport(value?: string): boolean {
 }
 
 const IOT_ONLINE_STATUS_OPTIONS: IotOption[] = [
-  { label: '离线', value: '0', elTagType: 'info' },
-  { label: '在线', value: '1', elTagType: 'success' }
+  { label: translateMessage('iot.auto.offline_211357'), value: '0', elTagType: 'info' },
+  { label: translateMessage('common.label.onlineSessions'), value: '1', elTagType: 'success' }
 ];
 
 const IOT_DATA_TYPE_OPTIONS: IotOption[] = [
-  { label: 'INT(16位有符号)', value: 'INT' },
-  { label: 'UINT(16位无符号)', value: 'UINT' },
-  { label: 'DINT(32位有符号)', value: 'DINT' },
-  { label: 'UDINT(32位无符号)', value: 'UDINT' },
-  { label: 'FLOAT/REAL(32位浮点)', value: 'FLOAT' },
-  { label: 'DOUBLE/LREAL(64位浮点)', value: 'DOUBLE' },
-  { label: '布尔', value: 'BOOL' },
-  { label: '字符串', value: 'STRING' }
+  { label: translateMessage('iot.auto.intBitSigned_28b8b6'), value: 'INT' },
+  { label: translateMessage('iot.auto.uintBitUnsigned_58fe22'), value: 'UINT' },
+  { label: translateMessage('iot.auto.dintBitSigned_1a5930'), value: 'DINT' },
+  { label: translateMessage('iot.auto.udintBitUnsigned_aeb2a1'), value: 'UDINT' },
+  { label: translateMessage('iot.auto.floatRealBitFloating_b5a2d3'), value: 'FLOAT' },
+  { label: translateMessage('iot.auto.doubleLrealBitFloating_ae5ec9'), value: 'DOUBLE' },
+  { label: translateMessage('iot.auto.boolean_a091ff'), value: 'BOOL' },
+  { label: translateMessage('iot.auto.string_4dc962'), value: 'STRING' }
 ];
 
 /** 数值类型（可乘系数换算） */
@@ -542,11 +542,11 @@ function applyNumericScale(raw: unknown, dataType?: string, scaleFactor?: number
 
 /** 显示格式（对齐 Modbus Poll） */
 const IOT_DISPLAY_FORMAT_OPTIONS: IotOption[] = [
-  { label: '有符号', value: 'SIGNED' },
-  { label: '无符号', value: 'UNSIGNED' },
-  { label: '十六进制', value: 'HEX' },
+  { label: translateMessage('iot.auto.signed_c636ba'), value: 'SIGNED' },
+  { label: translateMessage('iot.auto.unsigned_6ad22a'), value: 'UNSIGNED' },
+  { label: translateMessage('iot.auto.hexadecimal_8e35f2'), value: 'HEX' },
   { label: 'ASCII - Hex', value: 'ASCII_HEX' },
-  { label: '二进制', value: 'BINARY' }
+  { label: translateMessage('iot.auto.binary_78ff74'), value: 'BINARY' }
 ];
 
 /** Modbus Poll Format（数据类型 + 格式 + 字节序合一，选项英文） */
@@ -633,14 +633,14 @@ const POLL_UNIFIED_FORMAT_OPTIONS: IotPlcFormatOption[] = [
 /** Poll 完整 Format 分组（选项英文，与 Modbus Poll 菜单一致） */
 function resolvePollUnifiedFormatGroups(): IotPlcFormatGroup[] {
   return [
-    { label: '16 位寄存器', options: POLL_FMT_INT_OPTIONS },
-    { label: '32 位有符号', options: POLL_FMT_LONG_OPTIONS },
-    { label: '32 位无符号', options: POLL_FMT_ULONG_OPTIONS },
-    { label: '32 位浮点', options: POLL_FMT_FLOAT_OPTIONS },
-    { label: '64 位有符号', options: POLL_FMT_LINT_OPTIONS },
-    { label: '64 位无符号', options: POLL_FMT_ULINT_OPTIONS },
-    { label: '64 位双精度', options: POLL_FMT_DOUBLE_OPTIONS },
-    { label: '字符串 (STRING)', options: POLL_FMT_STRING_OPTIONS }
+    { label: translateMessage('iot.auto.bitRegister_04d344'), options: POLL_FMT_INT_OPTIONS },
+    { label: translateMessage('iot.auto.bitSigned_8902da'), options: POLL_FMT_LONG_OPTIONS },
+    { label: translateMessage('iot.auto.bitUnsigned_d34d34'), options: POLL_FMT_ULONG_OPTIONS },
+    { label: translateMessage('iot.auto.bitFloatingPoint_d08dde'), options: POLL_FMT_FLOAT_OPTIONS },
+    { label: translateMessage('iot.auto.bitSigned_d43d07'), options: POLL_FMT_LINT_OPTIONS },
+    { label: translateMessage('iot.auto.bitUnsigned_cc21d5'), options: POLL_FMT_ULINT_OPTIONS },
+    { label: translateMessage('iot.auto.bitDoublePrecision_9cf221'), options: POLL_FMT_DOUBLE_OPTIONS },
+    { label: translateMessage('iot.auto.string_137ee7'), options: POLL_FMT_STRING_OPTIONS }
   ];
 }
 
@@ -738,8 +738,8 @@ const IOT_BYTE_ORDER_32_OPTIONS: IotOption[] = [
 
 /** 16 位寄存器字节序 */
 const IOT_BYTE_ORDER_16_OPTIONS: IotOption[] = [
-  { label: 'AB（默认）', value: 'ABCD' },
-  { label: 'BA（字节交换）', value: 'BA' }
+  { label: translateMessage('iot.auto.abDefault_314ad6'), value: 'ABCD' },
+  { label: translateMessage('iot.auto.baByteExchange_18977e'), value: 'BA' }
 ];
 
 /** 64 位双精度字节序 */
@@ -774,15 +774,15 @@ function defaultByteOrder(dataType?: string): string {
 }
 
 const IOT_READ_WRITE_OPTIONS: IotOption[] = [
-  { label: '只读', value: 'R' },
-  { label: '只写', value: 'W' },
-  { label: '读写', value: 'RW' }
+  { label: translateMessage('iot.auto.readOnly_ffc1d0'), value: 'R' },
+  { label: translateMessage('iot.auto.writeOnly_203f66'), value: 'W' },
+  { label: translateMessage('iot.point.readWrite'), value: 'RW' }
 ];
 
 const IOT_QUALITY_OPTIONS: IotOption[] = [
-  { label: '良好', value: 'GOOD', elTagType: 'success' },
-  { label: '不确定', value: 'UNCERTAIN', elTagType: 'warning' },
-  { label: '不良', value: 'BAD', elTagType: 'danger' }
+  { label: translateMessage('iot.auto.good_9d2c3d'), value: 'GOOD', elTagType: 'success' },
+  { label: translateMessage('iot.auto.notSure_aa253a'), value: 'UNCERTAIN', elTagType: 'warning' },
+  { label: translateMessage('iot.auto.bad_fb3284'), value: 'BAD', elTagType: 'danger' }
 ];
 
 /** Modbus 功能码（Poll 英文 + 中文说明） */
@@ -795,10 +795,10 @@ interface IotModbusFunctionOption {
 }
 
 const IOT_MODBUS_FUNCTION_OPTIONS: IotModbusFunctionOption[] = [
-  { label: '01 Read Coils (0x)', hint: '读线圈，位地址 0x 区', value: 'coil' },
-  { label: '02 Read Discrete Inputs (1x)', hint: '读离散输入，位地址 1x 区', value: 'discrete-input' },
-  { label: '03 Read Holding Registers (4x)', hint: '读保持寄存器，4x 区（最常用）', value: 'holding-register' },
-  { label: '04 Read Input Registers (3x)', hint: '读输入寄存器，3x 区', value: 'input-register' }
+  { label: '01 Read Coils (0x)', hint: translateMessage('iot.auto.readCoilBitAddress_62013e'), value: 'coil' },
+  { label: '02 Read Discrete Inputs (1x)', hint: translateMessage('iot.auto.readDiscreteInputBit_cc5f67'), value: 'discrete-input' },
+  { label: '03 Read Holding Registers (4x)', hint: translateMessage('iot.auto.readHoldingRegisterZone_c16ca4'), value: 'holding-register' },
+  { label: '04 Read Input Registers (3x)', hint: translateMessage('iot.auto.readInputRegisterArea_086627'), value: 'input-register' }
 ];
 
 function modbusFunctionHint(value?: string): string {
@@ -857,18 +857,18 @@ function modbusHumanAddress(protocolAddress: number): string {
 
 /** Modbus 地址区类型 */
 const IOT_MODBUS_AREA_OPTIONS: IotOption[] = [
-  { label: '保持寄存器 (4x)', value: 'holding-register' },
-  { label: '输入寄存器 (3x)', value: 'input-register' },
-  { label: '线圈 (0x)', value: 'coil' },
-  { label: '离散输入 (1x)', value: 'discrete-input' }
+  { label: translateMessage('iot.auto.holdingRegisters4x_98f3f6'), value: 'holding-register' },
+  { label: translateMessage('iot.auto.inputRegister3x_92fed8'), value: 'input-register' },
+  { label: translateMessage('iot.auto.coil0x_d1d7f5'), value: 'coil' },
+  { label: translateMessage('iot.auto.discreteInput1x_79ab98'), value: 'discrete-input' }
 ];
 
 /** Siemens S7 地址区类型 */
 const IOT_S7_AREA_OPTIONS: IotOption[] = [
-  { label: '数据块 DB', value: 'DB' },
-  { label: '输入 I', value: 'I' },
-  { label: '输出 Q', value: 'Q' },
-  { label: '标志位 M', value: 'M' }
+  { label: translateMessage('iot.auto.dataBlockDb_fe529c'), value: 'DB' },
+  { label: translateMessage('iot.auto.enterI_d9d312'), value: 'I' },
+  { label: translateMessage('iot.auto.outputQ_4341c2'), value: 'Q' },
+  { label: translateMessage('iot.auto.flagM_3ee509'), value: 'M' }
 ];
 
 type IotAddressProtocolGroup = 'modbus' | 's7' | 'tcp' | 'other';
@@ -1153,8 +1153,8 @@ function parsePlcTagAddress(protocol: string | undefined, tagAddress?: string, d
 
 /** Modbus 地址编号（对齐 Poll Display） */
 const IOT_MODBUS_ADDRESS_BASE_OPTIONS: IotOption[] = [
-  { label: 'PLC地址（从1开始）', value: '1' },
-  { label: '协议地址（从0开始）', value: '0' }
+  { label: translateMessage('iot.auto.plcAddressStartingFrom_eeccb1'), value: '1' },
+  { label: translateMessage('iot.auto.protocolAddressStartingFrom_c9838f'), value: '0' }
 ];
 
 function parseModbusAddressBase(json?: string): string {
@@ -1195,8 +1195,8 @@ const IOT_OPCUA_PARAMS_EXAMPLE = `{
 }`;
 
 const IOT_OPCUA_AUTH_TYPE_OPTIONS: IotOption[] = [
-  { label: '匿名', value: 'anonymous' },
-  { label: '用户名密码', value: 'username' }
+  { label: translateMessage('iot.auto.anonymous_9117f2'), value: 'anonymous' },
+  { label: translateMessage('iot.auto.usernameAndPassword_6bf04b'), value: 'username' }
 ];
 
 const IOT_OPCUA_SECURITY_POLICY_OPTIONS: IotOption[] = [
@@ -1463,11 +1463,11 @@ const formLastOfflineTime = ref<string>('');
 let cleanupDeviceStatusSse: (() => void) | undefined;
 
 const dialog = reactive<DialogOption>({ visible: false, title: '' });
-const copyDialog = reactive<DialogOption>({ visible: false, title: '复制采集设备' });
-const readDialog = reactive({ visible: false, title: '采集结果', rows: [] as PointReadItem[] });
+const copyDialog = reactive<DialogOption>({ visible: false, title: translateMessage('iot.auto.copyCollectionDevice_12f219') });
+const readDialog = reactive({ visible: false, title: translateMessage('iot.auto.collectionResults_c356b6'), rows: [] as PointReadItem[] });
 const tcpReadDialog = reactive({
   visible: false,
-  title: 'TCP 采集结果',
+  title: translateMessage('iot.auto.tcpCollectionResults_56124e'),
   rawPayload: undefined as unknown,
   messages: [] as TcpMessageItem[],
   points: [] as PointReadItem[]
@@ -1536,7 +1536,7 @@ const data = reactive<PageData<DeviceForm, DeviceQuery>>({
     host: [
       {
         validator: (_r, _v, cb) => {
-          if (!form.value.host && !form.value.connectionUrl) cb(new Error('主机与连接串不能同时为空'));
+          if (!form.value.host && !form.value.connectionUrl) cb(new Error(translateMessage('iot.auto.theHostAndConnection_5438d1')));
           else cb();
         },
         trigger: 'blur'
@@ -1872,7 +1872,7 @@ const submitCopy = () => {
     copySubmitting.value = true;
     try {
       await copyDevice(copyForm.value);
-      proxy?.$modal.msgSuccess(translateMessage('feedback.copySuccessful'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.copySuccessful'));
       copyDialog.visible = false;
       await getList();
     } finally {
@@ -1894,7 +1894,7 @@ const handleTest = async (row: DeviceVO) => {
   actionType.value = 'test';
   try {
     const res = await testDeviceConnection(row.id);
-    res.data ? proxy?.$modal.msgSuccess(translateMessage('feedback.connected')) : proxy?.$modal.msgError(translateMessage('feedback.connectionFailed'));
+    res.data ? proxy?.$modal.msgSuccess(translateMessage('common.message.connected')) : proxy?.$modal.msgError(translateMessage('iot.device.connectionFailed'));
     await getList();
   } finally {
     actionId.value = undefined;
@@ -1939,7 +1939,7 @@ const submitForm = () => {
     if (form.value.transportCode) form.value.transportCode = normalizeTransportValue(form.value.transportCode);
     if (isTcpClient.value) {
       if (tcpHeartbeat.heartbeatEnable && (!tcpHeartbeat.heartbeat?.trim() || !tcpHeartbeat.heartbeatReply?.trim())) {
-        proxy?.$modal.msgError(translateMessage('feedback.enterHeartbeatRequestAndResponseWhenEnabled'));
+        proxy?.$modal.msgError(translateMessage('iot.device.enterHeartbeatRequestAndResponseWhenEnabled'));
         return;
       }
       applyTcpHeartbeatToForm();
@@ -1948,7 +1948,7 @@ const submitForm = () => {
     }
     if (isOpcUa.value) {
       if (opcUaAuth.authType === 'username' && !opcUaAuth.username.trim()) {
-        proxy?.$modal.msgError(translateMessage('feedback.opcUaUsernameRequired'));
+        proxy?.$modal.msgError(translateMessage('iot.device.opcUaUsernameRequired'));
         return;
       }
       applyOpcUaAuthToForm();
@@ -1959,7 +1959,7 @@ const submitForm = () => {
     }
     applyModbusAddressBaseToForm();
     form.value.id ? await updateDevice(form.value) : await addDevice(form.value);
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
     dialog.visible = false;
     await getList();
   });
@@ -1967,9 +1967,9 @@ const submitForm = () => {
 
 const handleDelete = async (row?: DeviceVO) => {
   const _ids = row?.id || ids.value;
-  await proxy?.$modal.confirm(translateMessage('feedback.deleteSelectedDevicesAndTheirPoints'));
+  await proxy?.$modal.confirm(translateMessage('iot.device.deleteSelectedDevicesAndTheirPoints'));
   await delDevice(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

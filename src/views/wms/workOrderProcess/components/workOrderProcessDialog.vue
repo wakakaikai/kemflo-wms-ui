@@ -5,19 +5,19 @@
         <el-form ref="workOrderProcessFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('fields.operation')" prop="process">
-                <el-input v-model="queryParams.process" :placeholder="$t('common.enter', { field: $t('fields.operation') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.operation')" prop="process">
+                <el-input v-model="queryParams.process" :placeholder="$t('common.message.enter', { field: $t('common.fields.operation') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('fields.operationDescription')" prop="processShortDesc">
-                <el-input v-model="queryParams.processShortDesc" :placeholder="$t('common.enter', { field: $t('fields.operationDescription') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.operationDescription')" prop="processShortDesc">
+                <el-input v-model="queryParams.processShortDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.operationDescription') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -27,22 +27,22 @@
       <el-table ref="tableRef" v-loading="loading" :data="workOrderProcessList" style="width: 100%" border @selection-change="handleSelectionChange">
         <!-- 多选列 -->
         <el-table-column type="selection" width="55" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" />
-        <el-table-column :label="$t('fields.operation')" align="center" prop="process" />
-        <el-table-column :label="$t('fields.operationDescription')" align="center" prop="processShortDesc" />
-        <el-table-column label="控制码" align="center" prop="controlCode" />
-        <el-table-column :label="$t('fields.routing')" align="center" prop="router" />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('pageLabels.baseQuantity')" align="center" prop="baseQty" />
-        <el-table-column :label="$t('pageLabels.employeeCount')" align="center" prop="personNumber" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" />
+        <el-table-column :label="$t('common.fields.operation')" align="center" prop="process" />
+        <el-table-column :label="$t('common.fields.operationDescription')" align="center" prop="processShortDesc" />
+        <el-table-column :label="$t('wms.common.controlCode')" align="center" prop="controlCode" />
+        <el-table-column :label="$t('common.fields.routing')" align="center" prop="router" />
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('wms.common.baseQuantity')" align="center" prop="baseQty" />
+        <el-table-column :label="$t('wms.common.employeeCount')" align="center" prop="personNumber" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
@@ -66,7 +66,7 @@ const queryFormRef = ref<ElFormInstance>();
 const workOrderProcessFormRef = ref<ElFormInstance>();
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择工单工序'
+  title: translateMessage('wms.auto.selectWorkOrderOperation_b19873')
 });
 
 const props = defineProps({
@@ -170,7 +170,7 @@ const handleSelectionChange = (selection: WorkOrderProcessVO[]) => {
 /** 提交按钮 */
 const submitForm = () => {
   if (selectedRows.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectAtLeastOneRecord'));
+    proxy?.$modal.msgWarning(translateMessage('wms.workOrderProcess.selectAtLeastOneRecord'));
     return;
   }
   emit('workOrderProcessSelectCallBack', selectedRows.value);

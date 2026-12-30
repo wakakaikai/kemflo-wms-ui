@@ -4,48 +4,48 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.reservationNumber')" prop="reservationCode">
-              <el-input v-model="queryParams.reservationCode" :placeholder="$t('common.enter', { field: $t('fields.reservationNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.reservationNumber')" prop="reservationCode">
+              <el-input v-model="queryParams.reservationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.reservationNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
-              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.palletNumber')" prop="palletCode">
+              <el-input v-model="queryParams.palletCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
-              <el-input v-model="queryParams.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialCode')" prop="itemCode">
+              <el-input v-model="queryParams.itemCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.locationCode')" prop="locationCode">
-              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.enter', { field: $t('fields.locationCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.locationCode')" prop="locationCode">
+              <el-input v-model="queryParams.locationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.locationCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.targetLocationCode')" prop="targetLocationCode">
-              <el-input v-model="queryParams.targetLocationCode" :placeholder="$t('common.enterTargetLocation')" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.targetLocationCode')" prop="targetLocationCode">
+              <el-input v-model="queryParams.targetLocationCode" :placeholder="$t('wms.common.enterTargetLocation')" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.reservationTime')" prop="reservationDateTimeRange">
+            <el-form-item :label="$t('common.fields.reservationTime')" prop="reservationDateTimeRange">
               <el-date-picker
                 v-model="queryParams.reservationDateTimeRange"
                 type="datetimerange"
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 range-separator="-"
-                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
-                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
+                :start-placeholder="$t('common.message.choose', { field: $t('common.label.startDate') })"
+                :end-placeholder="$t('common.message.choose', { field: $t('common.label.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
-            <el-form-item label="发货时间" prop="shippedDateTimeRange">
+            <el-form-item :label="$t('wms.auto.shipmentTime_b94f30')" prop="shippedDateTimeRange">
               <el-date-picker
                 v-model="queryParams.shippedDateTimeRange"
                 type="datetimerange"
                 :shortcuts="shortcuts"
                 value-format="YYYY-MM-DD HH:mm:ss"
                 range-separator="-"
-                :start-placeholder="$t('common.choose', { field: $t('pages.startDate') })"
-                :end-placeholder="$t('common.choose', { field: $t('pages.endDate') })"
+                :start-placeholder="$t('common.message.choose', { field: $t('common.label.startDate') })"
+                :end-placeholder="$t('common.message.choose', { field: $t('common.label.endDate') })"
                 :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
               />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -57,7 +57,7 @@
       <el-tab-pane name="">
         <template #label>
           <el-badge :value="allCount" class="item" color="#67c23a" :offset="[10, 0]" :max="9999999999">
-            <span>{{ $t('fields.all') }}</span>
+            <span>{{ $t('common.fields.all') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -65,7 +65,7 @@
       <el-tab-pane name="1">
         <template #label>
           <el-badge :value="reservedCount" class="item" color="#409EFF" :offset="[10, 0]" :max="9999999999">
-            <span>已预约</span>
+            <span>{{ $t('wms.auto.appointmentMade_7eb895') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -73,7 +73,7 @@
       <el-tab-pane name="2">
         <template #label>
           <el-badge :value="shippedCount" class="item" color="#e6a23c" :offset="[10, 0]" :max="9999999999">
-            <span>已发货</span>
+            <span>{{ $t('wms.auto.shipped_434095') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -81,7 +81,7 @@
       <el-tab-pane name="-1">
         <template #label>
           <el-badge :value="cancelledCount" class="item" color="#f56c6c" :offset="[10, 0]" :max="9999999999">
-            <span>{{ $t('feedback.cancelled') }}</span>
+            <span>{{ $t('common.message.cancelled') }}</span>
           </el-badge>
         </template>
       </el-tab-pane>
@@ -91,16 +91,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventoryReservationHistory:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:palletInventoryReservationHistory:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventoryReservationHistory:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:palletInventoryReservationHistory:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventoryReservationHistory:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:palletInventoryReservationHistory:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventoryReservationHistory:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:palletInventoryReservationHistory:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button
@@ -111,7 +111,7 @@
               @click="handleConfirmReceipt"
               :disabled="multiple"
               v-hasPermi="['wms:palletInventoryReservationHistory:confirmReceipt']"
-              >确认收货</el-button
+              >{{ $t('wms.auto.confirmReceipt_7342d4') }}</el-button
             >
           </el-col>
 
@@ -121,47 +121,47 @@
 
       <el-table v-loading="loading" :data="palletInventoryReservationHistoryList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.reservationNumber')" align="center" prop="reservationCode" />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.reservationTime')" align="center" prop="reservationDate" />
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.reservationNumber')" align="center" prop="reservationCode" />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.reservationTime')" align="center" prop="reservationDate" />
 
-        <el-table-column v-if="columns[2].visible" :label="$t('fields.reservationStatus')" align="center" prop="reservationStatus">
+        <el-table-column v-if="columns[2].visible" :label="$t('common.fields.reservationStatus')" align="center" prop="reservationStatus">
           <template #default="scope">
             <dict-tag :options="wms_reservation_status" :value="scope.row.reservationStatus" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[3].visible" :label="$t('fields.reservedQuantity')" align="center" prop="reservationQuantity" />
-        <el-table-column v-if="columns[4].visible" label="发货时间" align="center" prop="shippedDate" />
-        <el-table-column v-if="columns[5].visible" :label="$t('fields.shippedQuantity')" align="center" prop="shippedDate" />
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.palletNumber')" align="center" prop="palletCode" />
-        <el-table-column v-if="columns[7].visible" :label="$t('fields.packingNumber')" align="center" prop="packingCode" />
-        <el-table-column v-if="columns[8].visible" label="物料标识卡SN" align="center" prop="materialSn" />
-        <el-table-column v-if="columns[9].visible" :label="$t('fields.materialCode')" align="center" prop="itemCode" />
-        <el-table-column v-if="columns[10].visible" :label="$t('fields.materialName')" align="center" prop="itemName" show-overflow-tooltip />
-        <el-table-column v-if="columns[11].visible" :label="$t('fields.batchNumber')" align="center" prop="batchCode" />
-        <el-table-column v-if="columns[12].visible" :label="$t('fields.specialStockIndicator')" align="center" prop="specialInventoryFlag">
+        <el-table-column v-if="columns[3].visible" :label="$t('common.fields.reservedQuantity')" align="center" prop="reservationQuantity" />
+        <el-table-column v-if="columns[4].visible" :label="$t('wms.auto.shipmentTime_b94f30')" align="center" prop="shippedDate" />
+        <el-table-column v-if="columns[5].visible" :label="$t('common.fields.shippedQuantity')" align="center" prop="shippedDate" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.palletNumber')" align="center" prop="palletCode" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.fields.packingNumber')" align="center" prop="packingCode" />
+        <el-table-column v-if="columns[8].visible" :label="$t('wms.auto.materialIdentificationCardSn_ca99bc')" align="center" prop="materialSn" />
+        <el-table-column v-if="columns[9].visible" :label="$t('common.fields.materialCode')" align="center" prop="itemCode" />
+        <el-table-column v-if="columns[10].visible" :label="$t('common.fields.materialName')" align="center" prop="itemName" show-overflow-tooltip />
+        <el-table-column v-if="columns[11].visible" :label="$t('common.fields.batchNumber')" align="center" prop="batchCode" />
+        <el-table-column v-if="columns[12].visible" :label="$t('common.fields.specialStockIndicator')" align="center" prop="specialInventoryFlag">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[13].visible" :label="$t('fields.unit')" align="center" prop="unit" />
-        <el-table-column v-if="columns[14].visible" :label="$t('fields.reservedBy')" align="center" prop="reservedName" />
-        <el-table-column v-if="columns[15].visible" :label="$t('fields.documentTypeField')" align="center" prop="sourceDocType" />
-        <el-table-column v-if="columns[16].visible" :label="$t('fields.documentNumber')" align="center" prop="sourceDocCode" />
-        <el-table-column v-if="columns[17].visible" :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
-        <el-table-column v-if="columns[18].visible" :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
-        <el-table-column v-if="columns[19].visible" :label="$t('fields.locationCode')" align="center" prop="locationCode" />
-        <el-table-column v-if="columns[20].visible" :label="$t('fields.targetWarehouseCode')" align="center" prop="targetWarehouseCode" />
-        <el-table-column v-if="columns[21].visible" :label="$t('fields.targetAreaCode')" align="center" prop="targetAreaCode" />
-        <el-table-column v-if="columns[22].visible" :label="$t('fields.targetLocationCode')" align="center" prop="targetLocationCode" />
-        <el-table-column v-if="columns[23].visible" :label="$t('fields.businessPartner')" align="center" prop="businessCode" />
-        <el-table-column v-if="columns[24].visible" :label="$t('fields.businessPartnerName')" align="center" prop="businessName" />
-        <el-table-column v-if="columns[25].visible" :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column v-if="columns[13].visible" :label="$t('common.fields.unit')" align="center" prop="unit" />
+        <el-table-column v-if="columns[14].visible" :label="$t('common.fields.reservedBy')" align="center" prop="reservedName" />
+        <el-table-column v-if="columns[15].visible" :label="$t('common.fields.documentTypeField')" align="center" prop="sourceDocType" />
+        <el-table-column v-if="columns[16].visible" :label="$t('common.fields.documentNumber')" align="center" prop="sourceDocCode" />
+        <el-table-column v-if="columns[17].visible" :label="$t('common.fields.warehouseCode')" align="center" prop="warehouseCode" />
+        <el-table-column v-if="columns[18].visible" :label="$t('common.fields.storageAreaCode')" align="center" prop="areaCode" />
+        <el-table-column v-if="columns[19].visible" :label="$t('common.fields.locationCode')" align="center" prop="locationCode" />
+        <el-table-column v-if="columns[20].visible" :label="$t('common.fields.targetWarehouseCode')" align="center" prop="targetWarehouseCode" />
+        <el-table-column v-if="columns[21].visible" :label="$t('common.fields.targetAreaCode')" align="center" prop="targetAreaCode" />
+        <el-table-column v-if="columns[22].visible" :label="$t('common.fields.targetLocationCode')" align="center" prop="targetLocationCode" />
+        <el-table-column v-if="columns[23].visible" :label="$t('common.fields.businessPartner')" align="center" prop="businessCode" />
+        <el-table-column v-if="columns[24].visible" :label="$t('common.fields.businessPartnerName')" align="center" prop="businessName" />
+        <el-table-column v-if="columns[25].visible" :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:palletInventoryReservationHistory:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:palletInventoryReservationHistory:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -173,8 +173,8 @@
     <!-- 添加或修改栈板库存预约记录对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="700px" append-to-body>
       <el-form ref="palletInventoryReservationHistoryFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.reservationNumber')" prop="reservationCode">
-          <el-input v-model="form.reservationCode" :placeholder="$t('common.enter', { field: $t('fields.reservationNumber') })" />
+        <el-form-item :label="$t('common.fields.reservationNumber')" prop="reservationCode">
+          <el-input v-model="form.reservationCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.reservationNumber') })" />
         </el-form-item>
         <!--        <el-form-item label="预约时间" prop="reservationDate">
           <el-date-picker clearable v-model="form.reservationDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择预约时间"> </el-date-picker>
@@ -182,13 +182,13 @@
         <el-form-item label="已发货时间" prop="shippedDate">
           <el-date-picker clearable v-model="form.shippedDate" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" placeholder="请选择已发货时间"> </el-date-picker>
         </el-form-item>-->
-        <el-form-item :label="$t('fields.reservationStatus')" prop="reservationStatus">
-          <el-select v-model="form.reservationStatus" :placeholder="$t('common.choose', { field: $t('fields.reservationStatus') })">
+        <el-form-item :label="$t('common.fields.reservationStatus')" prop="reservationStatus">
+          <el-select v-model="form.reservationStatus" :placeholder="$t('common.message.choose', { field: $t('common.fields.reservationStatus') })">
             <el-option v-for="dict in wms_reservation_status" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="$t('fields.reservedQuantity')" prop="reservationQuantity">
-          <el-input v-model="form.reservationQuantity" :placeholder="$t('common.enter', { field: $t('fields.reservedQuantity') })" />
+        <el-form-item :label="$t('common.fields.reservedQuantity')" prop="reservationQuantity">
+          <el-input v-model="form.reservationQuantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.reservedQuantity') })" />
         </el-form-item>
         <!--        <el-form-item label="实际数量" prop="actualQuantity">
           <el-input v-model="form.actualQuantity" placeholder="请输入实际数量" />
@@ -243,10 +243,10 @@
         <el-form-item label="目标库区编码" prop="targetAreaCode">
           <el-input v-model="form.targetAreaCode" placeholder="请输入目标库区编码" />
         </el-form-item>-->
-        <el-form-item :label="$t('fields.targetLocationCode')" prop="targetLocationCode">
+        <el-form-item :label="$t('common.fields.targetLocationCode')" prop="targetLocationCode">
           <el-input
             v-model.trim="form.targetLocationCode"
-            :placeholder="$t('common.enterTargetLocation')"
+            :placeholder="$t('wms.common.enterTargetLocation')"
             clearable
             @keydown.tab.prevent="locationCodeKeyDownTab(form.targetLocationCode)"
             @keydown.enter.prevent="locationCodeKeyDownTab(form.targetLocationCode)"
@@ -262,14 +262,14 @@
         <el-form-item label="业务伙伴名称" prop="businessName">
           <el-input v-model="form.businessName" placeholder="请输入业务伙伴名称" />
         </el-form-item>-->
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input type="textarea" v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input type="textarea" v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -421,37 +421,37 @@ const { queryParams, form, rules } = toRefs(data);
 
 // 列显隐信息
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `预约编号`, visible: true, children: [] },
-  { key: 1, label: `预约时间`, visible: true, children: [] },
-  { key: 2, label: `预约状态`, visible: true, children: [] },
-  { key: 4, label: `预约数量`, visible: true, children: [] },
-  { key: 3, label: `发货时间`, visible: true, children: [] },
-  { key: 5, label: `发货数量`, visible: true, children: [] },
-  { key: 6, label: `栈板编号`, visible: true, children: [] },
-  { key: 7, label: `打包编号`, visible: false, children: [] },
-  { key: 8, label: `物料标识卡SN`, visible: false, children: [] },
-  { key: 9, label: `物料编码`, visible: true, children: [] },
-  { key: 10, label: `物料名称`, visible: true, children: [] },
-  { key: 11, label: `批次号`, visible: true, children: [] },
-  { key: 12, label: `特殊库存标识`, visible: false, children: [] },
-  { key: 13, label: `单位`, visible: true, children: [] },
-  { key: 14, label: `预约人`, visible: true, children: [] },
-  { key: 15, label: `单据类型`, visible: false, children: [] },
-  { key: 16, label: `单据编号`, visible: false, children: [] },
-  { key: 17, label: `仓库编码`, visible: false, children: [] },
-  { key: 18, label: `库区编码`, visible: false, children: [] },
-  { key: 19, label: `库位编码`, visible: true, children: [] },
-  { key: 20, label: `目标仓库编码`, visible: false, children: [] },
-  { key: 21, label: `目标库区编码`, visible: false, children: [] },
-  { key: 22, label: `目标库位编码`, visible: true, children: [] },
-  { key: 23, label: `业务伙伴`, visible: false, children: [] },
-  { key: 24, label: `业务伙伴名称`, visible: false, children: [] },
-  { key: 25, label: `备注`, visible: false, children: [] }
+  { key: 0, label: translateMessage('common.fields.reservationNumber'), visible: true, children: [] },
+  { key: 1, label: translateMessage('common.fields.reservationTime'), visible: true, children: [] },
+  { key: 2, label: translateMessage('common.fields.reservationStatus'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.reservedQuantity'), visible: true, children: [] },
+  { key: 3, label: translateMessage('wms.auto.shipmentTime_b94f30'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.shippedQuantity'), visible: true, children: [] },
+  { key: 6, label: translateMessage('common.fields.palletNumber'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.fields.packingNumber'), visible: false, children: [] },
+  { key: 8, label: translateMessage('wms.auto.materialIdentificationCardSn_ca99bc'), visible: false, children: [] },
+  { key: 9, label: translateMessage('common.fields.materialCode'), visible: true, children: [] },
+  { key: 10, label: translateMessage('common.fields.materialName'), visible: true, children: [] },
+  { key: 11, label: translateMessage('common.fields.batchNumber'), visible: true, children: [] },
+  { key: 12, label: translateMessage('common.fields.specialStockIndicator'), visible: false, children: [] },
+  { key: 13, label: translateMessage('common.fields.unit'), visible: true, children: [] },
+  { key: 14, label: translateMessage('common.fields.reservedBy'), visible: true, children: [] },
+  { key: 15, label: translateMessage('common.fields.documentTypeField'), visible: false, children: [] },
+  { key: 16, label: translateMessage('common.fields.documentNumber'), visible: false, children: [] },
+  { key: 17, label: translateMessage('common.fields.warehouseCode'), visible: false, children: [] },
+  { key: 18, label: translateMessage('common.fields.storageAreaCode'), visible: false, children: [] },
+  { key: 19, label: translateMessage('common.fields.locationCode'), visible: true, children: [] },
+  { key: 20, label: translateMessage('common.fields.targetWarehouseCode'), visible: false, children: [] },
+  { key: 21, label: translateMessage('common.fields.targetAreaCode'), visible: false, children: [] },
+  { key: 22, label: translateMessage('common.fields.targetLocationCode'), visible: true, children: [] },
+  { key: 23, label: translateMessage('common.fields.businessPartner'), visible: false, children: [] },
+  { key: 24, label: translateMessage('common.fields.businessPartnerName'), visible: false, children: [] },
+  { key: 25, label: translateMessage('common.fields.remark'), visible: false, children: [] }
 ]);
 
 const shortcuts = [
   {
-    text: '今天',
+    text: translateMessage('wms.auto.today_17e83c'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -462,7 +462,7 @@ const shortcuts = [
     }
   },
   {
-    text: '昨天',
+    text: translateMessage('wms.auto.yesterday_59c4fc'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -474,7 +474,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近两天',
+    text: translateMessage('wms.auto.lastTwoDays_25e5ce'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -485,7 +485,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三天',
+    text: translateMessage('wms.auto.lastThreeDays_a21e40'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -496,7 +496,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一周',
+    text: translateMessage('wms.auto.nearlyAWeek_23d551'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -507,7 +507,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近一月',
+    text: translateMessage('wms.auto.nearlyAMonth_468bc9'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -518,7 +518,7 @@ const shortcuts = [
     }
   },
   {
-    text: '近三月',
+    text: translateMessage('wms.auto.lastThreeMonths_19244f'),
     value: () => {
       const end = new Date();
       const start = new Date();
@@ -627,7 +627,7 @@ const submitForm = () => {
       } else {
         await addPalletInventoryReservationHistory(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -639,7 +639,7 @@ const handleDelete = async (row?: PalletInventoryReservationHistoryVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('palletStockReservation', _ids)).finally(() => (loading.value = false));
   await delPalletInventoryReservationHistory(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

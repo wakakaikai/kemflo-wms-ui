@@ -130,16 +130,16 @@ defineExpose({ graph, fitView });
         <RoutingCanvas ref="canvasRef" @drop="onDrop" @ready="handleCanvasReady">
           <template #toolbar>
             <div class="routing-designer__toolbar">
-              <el-tooltip content="适应画布" placement="top">
+              <el-tooltip :content="$t('mes.auto.adaptToCanvas_3bc70c')" placement="top">
                 <el-button :icon="Aim" circle size="small" @click="fitView" />
               </el-tooltip>
-              <el-tooltip content="放大" placement="top">
+              <el-tooltip :content="$t('common.label.zoomIn')" placement="top">
                 <el-button :icon="ZoomIn" circle size="small" @click="zoomIn" />
               </el-tooltip>
-              <el-tooltip content="缩小" placement="top">
+              <el-tooltip :content="$t('common.label.zoomOut')" placement="top">
                 <el-button :icon="ZoomOut" circle size="small" @click="zoomOut" />
               </el-tooltip>
-              <el-tooltip content="截图" placement="top">
+              <el-tooltip :content="$t('common.label.screenshot')" placement="top">
                 <el-button :icon="Download" circle size="small" @click="exportPng" />
               </el-tooltip>
             </div>

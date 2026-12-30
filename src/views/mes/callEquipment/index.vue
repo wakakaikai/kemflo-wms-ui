@@ -4,21 +4,21 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.deviceCode')" prop="equipmentId">
-              <el-input v-model="queryParams.equipmentId" :placeholder="$t('common.enter', { field: $t('fields.deviceCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.deviceCode')" prop="equipmentId">
+              <el-input v-model="queryParams.equipmentId" :placeholder="$t('common.message.enter', { field: $t('common.fields.deviceCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.accountAlt')" prop="userName">
-              <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.accountAlt')" prop="userName">
+              <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workstation')" prop="workStation">
-              <el-input v-model="queryParams.workStation" :placeholder="$t('common.enter', { field: $t('fields.workstation') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workstation')" prop="workStation">
+              <el-input v-model="queryParams.workStation" :placeholder="$t('common.message.enter', { field: $t('common.fields.workstation') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,16 +29,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:callEquipment:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:callEquipment:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:callEquipment:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:callEquipment:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:callEquipment:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:callEquipment:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:callEquipment:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:callEquipment:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -46,18 +46,18 @@
 
       <el-table v-loading="loading" :data="callEquipmentList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.uniqueId')" align="center" prop="id" v-if="true" />
-        <el-table-column :label="$t('fields.deviceCode')" align="center" prop="equipmentId" />
-        <el-table-column :label="$t('fields.accountAlt')" align="center" prop="userName" />
-        <el-table-column :label="$t('fields.workstation')" align="center" prop="workStation" />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.uniqueId')" align="center" prop="id" v-if="true" />
+        <el-table-column :label="$t('common.fields.deviceCode')" align="center" prop="equipmentId" />
+        <el-table-column :label="$t('common.fields.accountAlt')" align="center" prop="userName" />
+        <el-table-column :label="$t('common.fields.workstation')" align="center" prop="workStation" />
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:callEquipment:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:callEquipment:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -69,26 +69,26 @@
     <!-- 添加或修改异常呼叫设备对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="callEquipmentFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.deviceCode')" prop="equipmentId">
-          <el-input v-model="form.equipmentId" :placeholder="$t('common.enter', { field: $t('fields.deviceCode') })" />
+        <el-form-item :label="$t('common.fields.deviceCode')" prop="equipmentId">
+          <el-input v-model="form.equipmentId" :placeholder="$t('common.message.enter', { field: $t('common.fields.deviceCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.accountAlt')" prop="userName">
-          <el-input v-model="form.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" />
+        <el-form-item :label="$t('common.fields.accountAlt')" prop="userName">
+          <el-input v-model="form.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workstation')" prop="workStation">
-          <el-input v-model="form.workStation" :placeholder="$t('common.enter', { field: $t('fields.workstation') })" />
+        <el-form-item :label="$t('common.fields.workstation')" prop="workStation">
+          <el-input v-model="form.workStation" :placeholder="$t('common.message.enter', { field: $t('common.fields.workstation') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -230,7 +230,7 @@ const submitForm = () => {
       } else {
         await addCallEquipment(form.value).finally(() =>  buttonLoading.value = false);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -242,7 +242,7 @@ const handleDelete = async (row?: CallEquipmentVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('exceptionCallDevice', _ids)).finally(() => loading.value = false);
   await delCallEquipment(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 }
 

@@ -1,7 +1,7 @@
 <template>
   <main class="ro-film-page" v-loading="loading">
     <header class="screen-header">
-      <h2>数据记录画面</h2>
+      <h2>{{ $t('iot.auto.dataRecordingScreen_e25a13') }}</h2>
       <span>{{ clockText }}</span>
     </header>
 
@@ -9,14 +9,14 @@
       <table class="record-table">
         <thead>
           <tr>
-            <th>{{ $t('fields.time') }}</th>
-            <th>{{ $t('fields.date') }}</th>
-            <th>置入序</th>
-            <th>产品型号</th>
-            <th>{{ $t('fields.itemNumber') }}</th>
-            <th>开始值Kpa</th>
-            <th>最终值Kpa</th>
-            <th>压差值Kpa</th>
+            <th>{{ $t('common.fields.time') }}</th>
+            <th>{{ $t('common.fields.date') }}</th>
+            <th>{{ $t('iot.auto.placementOrder_c8e11c') }}</th>
+            <th>{{ $t('iot.auto.productModel_5e22c4') }}</th>
+            <th>{{ $t('common.fields.itemNumber') }}</th>
+            <th>{{ $t('iot.auto.startingValueKpa_aeafd5') }}</th>
+            <th>{{ $t('iot.auto.finalValueKpa_9d14b5') }}</th>
+            <th>{{ $t('iot.auto.pressureDifferenceKpa_82ac30') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -31,7 +31,7 @@
             <td class="num highlight">{{ row.diffKpa || '--' }}</td>
           </tr>
           <tr v-if="!tableRecords.length">
-            <td colspan="8" class="empty-row">{{ $t('pages.noData') }}</td>
+            <td colspan="8" class="empty-row">{{ $t('common.label.noData') }}</td>
           </tr>
         </tbody>
       </table>

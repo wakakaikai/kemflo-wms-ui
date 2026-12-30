@@ -11,7 +11,7 @@
     <div class="sphere">
       <div class="sphere-bg" />
       <div class="sum">
-        <span>缺料总量</span>
+        <span>{{ $t('scada.auto.totalMaterialShortage_01852e') }}</span>
         <p>{{ displayQty(data.totalQty) }}</p>
       </div>
     </div>
@@ -24,19 +24,19 @@
 
     <div class="cicle8">
       <span>{{ data.shortageRate }}%</span>
-      <p>缺料率</p>
+      <p>{{ $t('scada.auto.materialShortageRate_28fa5c') }}</p>
     </div>
     <div class="cicle9">
       <span>{{ data.demandFulfillmentRate }}%</span>
-      <p>需求满足率</p>
+      <p>{{ $t('scada.auto.demandFulfillmentRate_29601f') }}</p>
     </div>
     <div class="cicle10">
       <span>{{ data.zeroStockShortageRate }}%</span>
-      <p>零库存断料占比</p>
+      <p>{{ $t('scada.auto.proportionOfZeroInventory_f2e271') }}</p>
     </div>
     <div class="cicle11">
       <span>{{ data.repeatMaterialRate }}%</span>
-      <p>重复物料占比</p>
+      <p>{{ $t('scada.auto.proportionOfDuplicateMaterials_3c1dcf') }}</p>
     </div>
   </div>
 </template>

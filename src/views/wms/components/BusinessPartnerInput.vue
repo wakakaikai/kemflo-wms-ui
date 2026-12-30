@@ -1,15 +1,15 @@
 <template>
-  <el-input v-if="selectionType === 'salesOrder'" :model-value="businessCode" :placeholder="$t('feedback.selectSalesOrderLines')" readonly clearable @clear="clearBusiness">
+  <el-input v-if="selectionType === 'salesOrder'" :model-value="businessCode" :placeholder="$t('wms.common.selectSalesOrderLines')" readonly clearable @clear="clearBusiness">
     <template #append>
       <el-button icon="Search" @click="openSalesOrderDialog"></el-button>
     </template>
   </el-input>
-  <el-input v-else-if="selectionType === 'customer'" :model-value="businessCode" placeholder="请选择客户" readonly clearable @clear="clearBusiness">
+  <el-input v-else-if="selectionType === 'customer'" :model-value="businessCode" :placeholder="$t('common.message.choose', { field: $t('wms.common.customer') })" readonly clearable @clear="clearBusiness">
     <template #append>
       <el-button icon="Search" @click="openCustomerDialog"></el-button>
     </template>
   </el-input>
-  <el-input v-else-if="selectionType === 'supplier'" :model-value="businessCode" :placeholder="$t('common.choose', { field: $t('fields.supplier') })" readonly clearable @clear="clearBusiness">
+  <el-input v-else-if="selectionType === 'supplier'" :model-value="businessCode" :placeholder="$t('common.message.choose', { field: $t('common.fields.supplier') })" readonly clearable @clear="clearBusiness">
     <template #append>
       <el-button icon="Search" @click="openSupplierDialog"></el-button>
     </template>
@@ -17,7 +17,7 @@
   <el-input
     v-else
     :model-value="businessCode"
-    :placeholder="$t('common.enter', { field: $t('fields.businessPartner') })"
+    :placeholder="$t('common.message.enter', { field: $t('common.fields.businessPartner') })"
     clearable
     :disabled="isManualInputDisabled"
     @input="onManualInput"

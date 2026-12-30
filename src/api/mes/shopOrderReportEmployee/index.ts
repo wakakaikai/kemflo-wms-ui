@@ -16,6 +16,14 @@ export const listShopOrderReportEmployee = (query?: ShopOrderReportEmployeeQuery
   });
 };
 
+export const listWorkPanelReportEmployees = (params: { workCenter?: string; resrce?: string; shopOrder?: string; reportId?: string | number }): AxiosPromise<ShopOrderReportEmployeeVO[]> => {
+  return request({
+    url: '/mes/shopOrderReportEmployee/panel-list',
+    method: 'get',
+    params
+  });
+};
+
 /**
  * 查询工单报工员工在线明细详细
  * @param id

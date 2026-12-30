@@ -4,19 +4,19 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover" class="container-inout-header-card">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.materialCode')" prop="itemCodeStr">
-              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery">
+            <el-form-item :label="$t('common.fields.materialCode')" prop="itemCodeStr">
+              <HistoryInput v-model="queryParams.itemCodeStr" :config="itemCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" @keyup.enter="handleQuery">
                 <template #append>
-                  <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('pages.enterMultipleMaterialCodes')" />
+                  <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('wms.common.enterMultipleMaterialCodes')" />
                 </template>
               </HistoryInput>
             </el-form-item>
-            <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" @save="handleQuery" @select="handleQuery" />
+            <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+              <HistoryInput v-model="queryParams.warehouseCode" :config="warehouseCodeConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" @save="handleQuery" @select="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -27,13 +27,13 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleContainerIn"> 容器入库 </el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleContainerIn"> {{ $t('wms.containerInOut.receiveContainer') }} </el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="TopRight" :disabled="single" @click="handleContainerOut"> 容器出库 </el-button>
+            <el-button type="warning" plain icon="TopRight" :disabled="single" @click="handleContainerOut"> {{ $t('wms.containerInOut.containerDispatch') }} </el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport"> {{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport"> {{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -41,28 +41,28 @@
 
       <el-table v-loading="loading" :data="containerList" @selection-change="handleSelectionChange" border>
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.materialCode')" align="left" prop="itemCode" min-width="150" />
-        <el-table-column :label="$t('fields.materialName')" align="left" prop="itemName" min-width="180" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.batchNumber')" align="center" prop="batchCode" min-width="110" />
-        <el-table-column :label="$t('fields.unrestrictedQuantity')" align="center" prop="availableQuantity" min-width="90" />
-        <el-table-column :label="$t('fields.inspectionQuantity')" align="center" prop="inspectionQuantity" min-width="90" />
-        <el-table-column :label="$t('fields.blockedQuantity')" align="center" prop="blockedQuantity" min-width="90" />
-        <el-table-column :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag" min-width="90">
+        <el-table-column :label="$t('common.fields.materialCode')" align="left" prop="itemCode" min-width="150" />
+        <el-table-column :label="$t('common.fields.materialName')" align="left" prop="itemName" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.batchNumber')" align="center" prop="batchCode" min-width="110" />
+        <el-table-column :label="$t('common.fields.unrestrictedQuantity')" align="center" prop="availableQuantity" min-width="90" />
+        <el-table-column :label="$t('common.fields.inspectionQuantity')" align="center" prop="inspectionQuantity" min-width="90" />
+        <el-table-column :label="$t('common.fields.blockedQuantity')" align="center" prop="blockedQuantity" min-width="90" />
+        <el-table-column :label="$t('common.fields.specialStock')" align="center" prop="specialInventoryFlag" min-width="90">
           <template #default="scope">
             <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" min-width="100" />
-        <el-table-column :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" min-width="100" />
-        <el-table-column :label="$t('fields.locationCode')" align="center" prop="locationCode" min-width="100" />
-        <el-table-column :label="$t('fields.unit')" align="center" prop="unit" min-width="80" />
-        <el-table-column :label="$t('fields.businessPartner')" align="center" prop="businessCode" min-width="100" />
-        <el-table-column :label="$t('fields.partnerName')" align="center" prop="businessName" min-width="100" show-overflow-tooltip />
-        <el-table-column :label="$t('common.remark')" align="center" prop="remark" min-width="120" show-overflow-tooltip />
-        <el-table-column :label="$t('common.operations')" align="center" fixed="right" width="100">
+        <el-table-column :label="$t('common.fields.warehouseCode')" align="center" prop="warehouseCode" min-width="100" />
+        <el-table-column :label="$t('common.fields.storageAreaCode')" align="center" prop="areaCode" min-width="100" />
+        <el-table-column :label="$t('common.fields.locationCode')" align="center" prop="locationCode" min-width="100" />
+        <el-table-column :label="$t('common.fields.unit')" align="center" prop="unit" min-width="80" />
+        <el-table-column :label="$t('common.fields.businessPartner')" align="center" prop="businessCode" min-width="100" />
+        <el-table-column :label="$t('common.fields.partnerName')" align="center" prop="businessName" min-width="100" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.remark')" align="center" prop="remark" min-width="120" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.operations')" align="center" fixed="right" width="100">
           <template #default="scope">
-            <el-tooltip content="容器出库" placement="top">
-              <el-button link type="warning" icon="TopRight" @click="handleContainerOut(scope.row)"> {{ $t('pages.outbound') }} </el-button>
+            <el-tooltip :content="$t('wms.containerInOut.containerDispatch')" placement="top">
+              <el-button link type="warning" icon="TopRight" @click="handleContainerOut(scope.row)"> {{ $t('wms.common.outbound') }} </el-button>
             </el-tooltip>
           </template>
         </el-table-column>
@@ -71,7 +71,7 @@
       <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
     </el-card>
 
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pages.enterMultipleMaterialCodes')" :placeholder="$t('pages.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('wms.common.enterMultipleMaterialCodes')" :placeholder="$t('wms.common.enterMaterialCodesOrPasteMultipleLines')" @confirm="handleBatchInputConfirm" />
     <ContainerInDialog ref="containerInDialogRef" v-model="containerInDialogVisible" :container-material-code-dict="wms_container_material_code" @success="containerInSuccess" />
     <ContainerOutDialog ref="containerOutDialogRef" v-model="containerOutDialogVisible" @success="containerOutSuccess" />
   </div>
@@ -232,7 +232,7 @@ const handleDelete = async (row?: InventoryDetailVO) => {
   await proxy?.$modal.confirm(confirmDeleteMessage('container', _ids));
   const { delInventoryDetail } = await import('@/api/wms/inventoryDetail');
   await delInventoryDetail(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

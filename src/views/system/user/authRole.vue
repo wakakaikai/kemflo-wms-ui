@@ -1,16 +1,16 @@
 <template>
   <div class="p-2">
     <div class="panel">
-      <h4 class="panel-title">{{ $t('pages.basicInformation') }}</h4>
+      <h4 class="panel-title">{{ $t('common.label.basicInformation') }}</h4>
       <el-form :model="form" :inline="true">
         <el-row :gutter="10">
           <el-col :span="2.5">
-            <el-form-item :label="$t('fields.fullName')" prop="nickName">
+            <el-form-item :label="$t('common.fields.fullName')" prop="nickName">
               <el-input v-model="form.nickName" disabled />
             </el-form-item>
           </el-col>
           <el-col :span="2.5">
-            <el-form-item :label="$t('fields.loginAccount')" prop="userName">
+            <el-form-item :label="$t('common.fields.loginAccount')" prop="userName">
               <el-input v-model="form.userName" disabled />
             </el-form-item>
           </el-col>
@@ -18,7 +18,7 @@
       </el-form>
     </div>
     <div class="panel">
-      <h4 class="panel-title">角色信息</h4>
+      <h4 class="panel-title">{{ $t('system.auto.roleInformation_3bb24e') }}</h4>
       <div>
         <el-table
           ref="tableRef"
@@ -29,16 +29,16 @@
           @row-click="clickRow"
           @selection-change="handleSelectionChange"
         >
-          <el-table-column :label="$t('fields.sequenceNumber')" width="55" type="index" align="center">
+          <el-table-column :label="$t('common.fields.sequenceNumber')" width="55" type="index" align="center">
             <template #default="scope">
               <span>{{ (pageNum - 1) * pageSize + scope.$index + 1 }}</span>
             </template>
           </el-table-column>
           <el-table-column type="selection" :reserve-selection="true" :selectable="checkSelectable" width="55"></el-table-column>
-          <el-table-column :label="$t('pages.roleId')" align="center" prop="roleId" />
-          <el-table-column :label="$t('fields.roleName')" align="center" prop="roleName" />
-          <el-table-column :label="$t('fields.permissionString')" align="center" prop="roleKey" />
-          <el-table-column :label="$t('common.createdAt')" align="center" prop="createTime" width="180">
+          <el-table-column :label="$t('common.label.roleId')" align="center" prop="roleId" />
+          <el-table-column :label="$t('common.fields.roleName')" align="center" prop="roleName" />
+          <el-table-column :label="$t('common.fields.permissionString')" align="center" prop="roleKey" />
+          <el-table-column :label="$t('common.label.createdAt')" align="center" prop="createTime" width="180">
             <template #default="scope">
               <span>{{ proxy.parseTime(scope.row.createTime) }}</span>
             </template>
@@ -46,8 +46,8 @@
         </el-table>
         <pagination v-show="total > 0" v-model:page="pageNum" v-model:limit="pageSize" :total="total" />
         <div style="text-align: center; margin-left: -120px; margin-top: 30px">
-          <el-button type="primary" @click="submitForm()">{{ $t('common.submit') }}</el-button>
-          <el-button @click="close()">{{ $t('common.back') }}</el-button>
+          <el-button type="primary" @click="submitForm()">{{ $t('common.action.submit') }}</el-button>
+          <el-button @click="close()">{{ $t('common.action.back') }}</el-button>
         </div>
         <div></div>
       </div>
@@ -119,7 +119,7 @@ const submitForm = async () => {
   const userId = form.value.userId;
   const rIds = roleIds.value.join(',');
   await updateAuthRole({ userId: userId as string, roleIds: rIds });
-  proxy?.$modal.msgSuccess(translateMessage('feedback.authorized'));
+  proxy?.$modal.msgSuccess(translateMessage('system.user.authorized'));
   close();
 };
 

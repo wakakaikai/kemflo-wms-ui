@@ -17,19 +17,13 @@
       v-if="!disabled"
     >
       <!-- 上传按钮 -->
-      <el-button type="primary">选取文件</el-button>
+      <el-button type="primary">{{ $t('common.components.fileUpload.chooseFile') }}</el-button>
     </el-upload>
     <!-- 上传提示 -->
-    <div v-if="showTip && !disabled" class="el-upload__tip">
-      请上传
-      <template v-if="fileSize">
-        大小不超过 <b style="color: #f56c6c">{{ fileSize }}MB</b>
+    <div v-if="showTip && !disabled" class="el-upload__tip"> {{ $t('common.auto.pleaseUpload_fcf322') }} <template v-if="fileSize"> {{ $t('common.auto.sizeDoesNotExceed_74bb41') }} <b style="color: #f56c6c">{{ fileSize }}MB</b>
       </template>
-      <template v-if="fileType">
-        格式为 <b style="color: #f56c6c">{{ fileType.join('/') }}</b>
-      </template>
-      的文件
-    </div>
+      <template v-if="fileType"> {{ $t('common.auto.theFormatIs_062c11') }} <b style="color: #f56c6c">{{ fileType.join('/') }}</b>
+      </template> {{ $t('common.auto.files_7aad5c') }} </div>
     <!-- 文件列表 -->
     <transition-group class="upload-file-list el-upload-list el-upload-list--text" name="el-fade-in-linear" tag="ul">
       <li v-for="(file, index) in fileList" :key="file.uid" class="el-upload-list__item ele-upload-list__item-content">
@@ -37,7 +31,7 @@
           <el-icon><document /></el-icon> {{ getFileName(file.name) }}
         </el-link>
         <div class="ele-upload-list__item-content-action">
-          <el-button type="danger" v-if="!disabled" link @click="handleDelete(index)">{{ $t('common.delete') }}</el-button>
+          <el-button type="danger" v-if="!disabled" link @click="handleDelete(index)">{{ $t('common.action.delete') }}</el-button>
         </div>
       </li>
     </transition-group>
@@ -131,7 +125,7 @@ const handleBeforeUpload = (file: any) => {
   }
   // 校检文件名是否包含特殊字符
   if (file.name.includes(',')) {
-    proxy?.$modal.msgError(translateMessage('feedback.filenameCannotContainCommas'));
+    proxy?.$modal.msgError(translateMessage('common.message.filenameCannotContainCommas'));
     return false;
   }
   // 校检文件大小
@@ -154,7 +148,7 @@ const handleExceed = () => {
 
 // 上传失败
 const handleUploadError = () => {
-  proxy?.$modal.msgError(translateMessage('feedback.uploadFailed'));
+  proxy?.$modal.msgError(translateMessage('common.message.uploadFailed'));
 };
 
 // 上传成功回调

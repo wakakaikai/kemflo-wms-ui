@@ -13,7 +13,7 @@
     <el-card shadow="hover" class="issue-main-card">
       <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
         <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto" class="issue-search-form">
-          <el-form-item label="当前仓别" required class="warehouse-form-item">
+          <el-form-item :label="$t('wms.auto.currentWarehouse_7a5ff7')" required class="warehouse-form-item">
             <div class="warehouse-inline">
               <el-button class="warehouse-picker-btn" size="small" @click="showWarehouseDialog">{{ warehouseDisplayLabel }}</el-button>
               <el-button v-if="queryParams.warehouseCode" text size="small" class="warehouse-clear-btn" @click="clearWarehouseSelection">
@@ -21,44 +21,44 @@
               </el-button>
             </div>
           </el-form-item>
-          <el-form-item label="数据视图">
+          <el-form-item :label="$t('wms.auto.dataView_b03f3c')">
             <el-radio-group v-model="viewMode" @change="onViewModeChange">
-              <el-radio-button value="group">聚合</el-radio-button>
-              <el-radio-button value="detail">明细</el-radio-button>
+              <el-radio-button value="group">{{ $t('wms.auto.aggregation_e0a1d8') }}</el-radio-button>
+              <el-radio-button value="detail">{{ $t('wms.auto.details_a4d2f7') }}</el-radio-button>
             </el-radio-group>
           </el-form-item>
-          <el-form-item label="布局">
+          <el-form-item :label="$t('wms.auto.layout_b0961e')">
             <el-radio-group v-model="activeLayoutMode" @change="onLayoutModeChange">
               <el-radio-button value="card">
                 <el-icon><Grid /></el-icon>
-                <span>{{ $t('pageLabels.cards') }}</span>
+                <span>{{ $t('common.label.cards') }}</span>
               </el-radio-button>
               <el-radio-button value="table">
                 <el-icon><ListIcon /></el-icon>
-                <span>列表</span>
+                <span>{{ $t('wms.printTemplate.viewList') }}</span>
               </el-radio-button>
             </el-radio-group>
           </el-form-item>
-          <el-form-item :label="$t('fields.demandNumber')" prop="demandNo">
-            <el-input v-model="queryParams.demandNo" :placeholder="$t('fields.demandNumber')" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.demandNumber')" prop="demandNo">
+            <el-input v-model="queryParams.demandNo" :placeholder="$t('common.fields.demandNumber')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
-            <el-input v-model="queryParams.workOrderNo" :placeholder="$t('fields.workOrderNumber')" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
+            <el-input v-model="queryParams.workOrderNo" :placeholder="$t('common.fields.workOrderNumber')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item label="需求人姓名" prop="materialUserName">
-            <el-input v-model="queryParams.materialUserName" placeholder="需求人姓名" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('wms.auto.nameOfTheRequester_e3de93')" prop="materialUserName">
+            <el-input v-model="queryParams.materialUserName" :placeholder="$t('wms.auto.nameOfTheRequester_e3de93')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.materialCode')" prop="materialCode">
-            <el-input v-model="queryParams.materialCode" :placeholder="$t('fields.materialCode')" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.materialCode')" prop="materialCode">
+            <el-input v-model="queryParams.materialCode" :placeholder="$t('common.fields.materialCode')" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.specialStock')" prop="specialInventoryFlag">
-            <el-select v-model="queryParams.specialInventoryFlag" :placeholder="$t('fields.specialStock')" clearable style="width: 120px">
+          <el-form-item :label="$t('common.fields.specialStock')" prop="specialInventoryFlag">
+            <el-select v-model="queryParams.specialInventoryFlag" :placeholder="$t('common.fields.specialStock')" clearable style="width: 120px">
               <el-option v-for="dict in wms_inventory_special_flag" :key="dict.value" :label="dict.value + ' - ' + dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </transition>
@@ -72,40 +72,40 @@
       <template v-if="viewMode === 'group'">
         <div v-if="groupLayoutMode === 'card'" v-loading="loading" class="card-grid">
           <issue-task-group-card v-for="row in issueTaskGroupList" :key="row.key" :row="row" @detail="goIssueTaskDetail" />
-          <el-empty v-if="!loading && !issueTaskGroupList.length" description="暂无发料任务" />
+          <el-empty v-if="!loading && !issueTaskGroupList.length" :description="$t('wms.auto.noMaterialDispatchTasks_3796a3')" />
         </div>
         <el-table v-else v-loading="loading" :data="issueTaskGroupList" border stripe row-key="key" class="group-table" @row-dblclick="goIssueTaskDetail">
-          <el-table-column prop="demandNo" :label="$t('fields.demandNumber')" min-width="160" fixed="left" show-overflow-tooltip />
-          <el-table-column :label="$t('fields.type')" width="110" align="center">
+          <el-table-column prop="demandNo" :label="$t('common.fields.demandNumber')" min-width="160" fixed="left" show-overflow-tooltip />
+          <el-table-column :label="$t('common.fields.type')" width="110" align="center">
             <template #default="{ row }"><dict-tag :options="wms_prepare_demand_type" :value="row.demandType" /></template>
           </el-table-column>
-          <el-table-column :label="$t('common.status')" width="110" align="center">
+          <el-table-column :label="$t('common.label.status')" width="110" align="center">
             <template #default="{ row }"><dict-tag :options="wms_prepare_demand_status" :value="row.demandStatus" /></template>
           </el-table-column>
-          <el-table-column :label="$t('pageLabels.requester')" min-width="130" show-overflow-tooltip>
+          <el-table-column :label="$t('wms.common.requester')" min-width="130" show-overflow-tooltip>
             <template #default="{ row }">{{ formatMaterialUser(row) }}</template>
           </el-table-column>
-          <el-table-column prop="workOrderCount" :label="$t('pageLabels.orderCount')" width="82" align="right" />
-          <el-table-column prop="lineCount" label="行数" width="76" align="right" />
-          <el-table-column :label="$t('pages.kitCompletionRate')" width="150">
+          <el-table-column prop="workOrderCount" :label="$t('wms.common.orderCount')" width="82" align="right" />
+          <el-table-column prop="lineCount" :label="$t('wms.common.rowCount')" width="76" align="right" />
+          <el-table-column :label="$t('wms.common.kitCompletionRate')" width="150">
             <template #default="{ row }">
               <el-progress :percentage="groupKitRate(row)" :stroke-width="8" />
             </template>
           </el-table-column>
-          <el-table-column prop="totalRequired" :label="$t('pages.pendingIssue')" width="100" align="right" />
-          <el-table-column prop="totalIssuedQty" :label="$t('pages.issued')" width="100" align="right" />
-          <el-table-column prop="totalShortage" :label="$t('pages.shortage')" width="100" align="right">
+          <el-table-column prop="totalRequired" :label="$t('wms.common.pendingIssue')" width="100" align="right" />
+          <el-table-column prop="totalIssuedQty" :label="$t('wms.common.issued')" width="100" align="right" />
+          <el-table-column prop="totalShortage" :label="$t('wms.common.shortage')" width="100" align="right">
             <template #default="{ row }"><span :class="{ 'shortage-value': Number(row.totalShortage || 0) > 0 }">{{ row.totalShortage ?? 0 }}</span></template>
           </el-table-column>
-          <el-table-column prop="pendingPickCount" label="待拣" width="82" align="right" />
-          <el-table-column :label="$t('pages.urgent')" width="72" align="center">
-            <template #default="{ row }"><el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('pages.urgent') }}</el-tag><span v-else>-</span></template>
+          <el-table-column prop="pendingPickCount" :label="$t('wms.auto.toBePicked_55c1b6')" width="82" align="right" />
+          <el-table-column :label="$t('wms.common.urgent')" width="72" align="center">
+            <template #default="{ row }"><el-tag v-if="row.isEmergency" type="danger" size="small" effect="dark">{{ $t('wms.common.urgent') }}</el-tag><span v-else>-</span></template>
           </el-table-column>
-          <el-table-column prop="createTime" :label="$t('common.createdAt')" width="168" />
-          <el-table-column :label="$t('common.operations')" width="92" align="center" fixed="right">
-            <template #default="{ row }"><el-button link type="primary" @click="goIssueTaskDetail(row)">查看明细</el-button></template>
+          <el-table-column prop="createTime" :label="$t('common.label.createdAt')" width="168" />
+          <el-table-column :label="$t('common.label.operations')" width="92" align="center" fixed="right">
+            <template #default="{ row }"><el-button link type="primary" @click="goIssueTaskDetail(row)">{{ $t('common.label.viewDetails') }}</el-button></template>
           </el-table-column>
-          <template #empty><el-empty description="暂无发料任务" /></template>
+          <template #empty><el-empty :description="$t('wms.auto.noMaterialDispatchTasks_3796a3')" /></template>
         </el-table>
       </template>
 
@@ -220,7 +220,7 @@ const syncSelectedRowsFromList = (rows: IssueTaskLineVO[]) => {
 
 const printLines = async (rows: IssueTaskLineVO[], printMode: 'normal' | 'consignment') => {
   if (!rows.length) {
-    ElMessage.warning(printMode === 'consignment' ? '请选择特殊库存标识为 K 的托售物料' : '请选择要打印的备料明细');
+    ElMessage.warning(printMode === 'consignment' ? translateMessage('wms.auto.pleaseSelectConsignmentMaterials_2ff30d') : translateMessage('wms.auto.pleaseSelectTheMaterial_b9f423'));
     return;
   }
   try {
@@ -231,10 +231,10 @@ const printLines = async (rows: IssueTaskLineVO[], printMode: 'normal' | 'consig
     });
   } catch (error) {
     if (error instanceof Error && error.message === 'PRINT_WINDOW_BLOCKED') {
-      ElMessage.warning(translateMessage('feedback.browserBlockedPrintingAllowPopUpsAndRetry'));
+      ElMessage.warning(translateMessage('wms.common.browserBlockedPrintingAllowPopUpsAndRetry'));
       return;
     }
-    ElMessage.error(translateMessage('feedback.printingFailedRetry'));
+    ElMessage.error(translateMessage('wms.common.printingFailedRetry'));
   }
 };
 
@@ -253,7 +253,7 @@ const printSelectedConsignmentLines = () => {
 const issueSelectedLines = () => {
   const rows = selectedIssueableRows.value;
   if (!rows.length) {
-    ElMessage.warning(translateMessage('feedback.selectEligibleMaterialIssueLines'));
+    ElMessage.warning(translateMessage('wms.issueTask.selectEligibleMaterialIssueLines'));
     return;
   }
   batchIssueRows.value = rows;
@@ -423,7 +423,7 @@ const resetQuery = () => {
 
 const openLineIssueAction = (row: IssueTaskLineVO) => {
   if (!canExecuteIssueTaskLine261(row) || row.demandId == null) {
-    proxy?.$modal?.msgWarning(translateMessage('feedback.cannotIssueWithoutDemandOrLocationInformation'));
+    proxy?.$modal?.msgWarning(translateMessage('wms.issueTask.cannotIssueWithoutDemandOrLocationInformation'));
     return;
   }
   resultMessage.value = '';

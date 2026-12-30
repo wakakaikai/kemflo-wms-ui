@@ -4,14 +4,14 @@
       <div v-if="visible" class="action-picker-mask" @click.self="close">
         <div class="action-picker" role="dialog" aria-modal="true">
           <div class="action-picker-header">
-            <span class="action-picker-title">选择一个动作</span>
-            <button class="action-picker-close" :aria-label="$t('common.close')" @click="close">×</button>
+            <span class="action-picker-title">{{ $t('automation.auto.chooseAnAction_124a74') }}</span>
+            <button class="action-picker-close" :aria-label="$t('common.action.close')" @click="close">×</button>
           </div>
 
           <div class="action-picker-search">
             <el-input
               v-model="searchText"
-              placeholder="搜索动作..."
+              :placeholder="$t('automation.auto.searchAction_612eba')"
               size="default"
               clearable
               prefix-icon="Search"
@@ -43,9 +43,7 @@
                 </button>
               </div>
             </div>
-            <div v-if="filteredGroups.every(g => g.nodes.length === 0)" class="action-empty">
-              未找到匹配的动作
-            </div>
+            <div v-if="filteredGroups.every(g => g.nodes.length === 0)" class="action-empty"> {{ $t('automation.auto.noMatchingActionFound_3d714e') }} </div>
           </div>
         </div>
       </div>

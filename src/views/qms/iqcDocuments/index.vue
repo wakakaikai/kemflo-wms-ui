@@ -4,29 +4,29 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" inline label-width="auto">
-            <el-form-item :label="$t('fields.inspectionOrderNumber')" prop="inspectionNumber">
-              <el-input v-model="queryParams.inspectionNumber" clearable :placeholder="$t('common.enter', { field: $t('fields.inspectionOrderNumber') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.inspectionOrderNumber')" prop="inspectionNumber">
+              <el-input v-model="queryParams.inspectionNumber" clearable :placeholder="$t('common.message.enter', { field: $t('common.fields.inspectionOrderNumber') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.materialCode')" prop="materialNumber">
-              <el-input v-model="queryParams.materialNumber" clearable :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.materialCode')" prop="materialNumber">
+              <el-input v-model="queryParams.materialNumber" clearable :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.supplier')" prop="supplierName">
-              <el-input v-model="queryParams.supplierName" clearable placeholder="名称或关键字" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.supplier')" prop="supplierName">
+              <el-input v-model="queryParams.supplierName" clearable :placeholder="$t('qms.auto.nameOrKeyword_4a5869')" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="IQC结果" prop="iqcResult">
-              <el-input v-model="queryParams.iqcResult" clearable placeholder="判定结果" @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('qms.auto.iqcResults_87c4eb')" prop="iqcResult">
+              <el-input v-model="queryParams.iqcResult" clearable :placeholder="$t('qms.auto.judgmentResult_4b7cb7')" @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="检验时间">
-              <el-date-picker v-model="inspectionTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" start-placeholder="开始" end-placeholder="结束" />
+            <el-form-item :label="$t('qms.iqcDocuments.inspectionTime')">
+              <el-date-picker v-model="inspectionTimeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" range-separator="-" :start-placeholder="$t('qms.auto.start_79cc87')" :end-placeholder="$t('qms.auto.end_76b988')" />
             </el-form-item>
-            <el-form-item :label="$t('pages.pushStatus')" prop="pushStatus">
-              <el-select v-model="queryParams.pushStatus" clearable :placeholder="$t('fields.all')" style="width: 130px">
+            <el-form-item :label="$t('qms.common.pushStatus')" prop="pushStatus">
+              <el-select v-model="queryParams.pushStatus" clearable :placeholder="$t('common.fields.all')" style="width: 130px">
                 <el-option v-for="item in pushStatusOptions" :key="item.value" :label="item.label" :value="item.value" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -41,31 +41,31 @@
       </template>
 
       <el-table v-loading="loading" :data="documentList" border stripe>
-        <el-table-column :label="$t('fields.inspectionOrderNumber')" prop="inspectionNumber" fixed="left" min-width="155" show-overflow-tooltip>
+        <el-table-column :label="$t('common.fields.inspectionOrderNumber')" prop="inspectionNumber" fixed="left" min-width="155" show-overflow-tooltip>
           <template #default="{ row }">
             <el-button v-hasPermi="['qms:iqcDocument:query']" link type="primary" @click="handleDetail(row)">
               {{ display(row.inspectionNumber) }}
             </el-button>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.materialCode')" prop="materialNumber" min-width="130" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.materialName')" prop="materialName" min-width="160" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.supplier')" prop="supplierName" min-width="150" show-overflow-tooltip />
-        <el-table-column label="来料数量" prop="incomingQty" min-width="100" align="right" />
-        <el-table-column label="检验时间" prop="inspectionTime" min-width="170" />
-        <el-table-column label="IQC判定" prop="iqcResult" min-width="100" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.sampleQuantity')" prop="sampleQty" min-width="100" align="right" />
-        <el-table-column :label="$t('pageLabels.systemPlant')" prop="factoryName" min-width="140" show-overflow-tooltip />
-        <el-table-column label="OEM工厂" prop="oemFactoryName" min-width="150" show-overflow-tooltip />
-        <el-table-column label="来源唯一键" prop="sourceUniqueKey" min-width="140" show-overflow-tooltip />
-        <el-table-column :label="$t('pages.pushStatus')" prop="pushStatus" min-width="100" align="center">
+        <el-table-column :label="$t('common.fields.materialCode')" prop="materialNumber" min-width="130" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.materialName')" prop="materialName" min-width="160" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.supplier')" prop="supplierName" min-width="150" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.quantityOfIncomingMaterials_e16903')" prop="incomingQty" min-width="100" align="right" />
+        <el-table-column :label="$t('qms.iqcDocuments.inspectionTime')" prop="inspectionTime" min-width="170" />
+        <el-table-column :label="$t('qms.auto.iqcDetermination_09b669')" prop="iqcResult" min-width="100" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.sampleQuantity')" prop="sampleQty" min-width="100" align="right" />
+        <el-table-column :label="$t('qms.common.systemPlant')" prop="factoryName" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.common.oemPlant')" prop="oemFactoryName" min-width="150" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.auto.sourceUniqueKey_238d2a')" prop="sourceUniqueKey" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('qms.common.pushStatus')" prop="pushStatus" min-width="100" align="center">
           <template #default="{ row }">
             <el-tag :type="pushStatusMeta(row.pushStatus).type">{{ pushStatusMeta(row.pushStatus).label }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" fixed="right" width="90" align="center">
+        <el-table-column :label="$t('common.label.operations')" fixed="right" width="90" align="center">
           <template #default="{ row }">
-            <el-button v-hasPermi="['qms:iqcDocument:query']" link type="primary" @click="handleDetail(row)">{{ $t('fields.details') }}</el-button>
+            <el-button v-hasPermi="['qms:iqcDocument:query']" link type="primary" @click="handleDetail(row)">{{ $t('common.fields.details') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -73,79 +73,79 @@
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
 
-    <el-drawer v-model="detailVisible" title="检验单据详情" size="92%" destroy-on-close class="iqc-detail-drawer">
+    <el-drawer v-model="detailVisible" :title="$t('qms.auto.inspectionDocumentDetails_751dcf')" size="92%" destroy-on-close class="iqc-detail-drawer">
       <div v-loading="detailLoading" class="detail-content">
         <template v-if="detail.id">
           <section class="detail-section">
-            <div class="section-title">{{ $t('pages.basicInformation') }}</div>
+            <div class="section-title">{{ $t('common.label.basicInformation') }}</div>
             <el-descriptions :column="3" border>
-              <el-descriptions-item :label="$t('fields.inspectionOrderNumber')">{{ display(detail.inspectionNumber) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.supplierCodeField')">{{ display(detail.supplierCode) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.supplierName')">{{ display(detail.supplierName) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.materialCode')">{{ display(detail.materialNumber) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.materialName')" :span="2">{{ display(detail.materialName) }}</el-descriptions-item>
-              <el-descriptions-item label="来料数量">{{ display(detail.incomingQty) }}</el-descriptions-item>
-              <el-descriptions-item label="检验时间">{{ display(detail.inspectionTime) }}</el-descriptions-item>
-              <el-descriptions-item label="IQC判定">{{ display(detail.iqcResult) }}</el-descriptions-item>
-              <el-descriptions-item label="免检标识">{{ display(detail.exemptFlag) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('fields.sampleQuantity')">{{ display(detail.sampleQty) }}</el-descriptions-item>
-              <el-descriptions-item label="合格抽样">{{ display(detail.qualifiedSampleQty) }}</el-descriptions-item>
-              <el-descriptions-item label="不合格抽样">{{ display(detail.unqualifiedSampleQty) }}</el-descriptions-item>
-              <el-descriptions-item :label="$t('pageLabels.systemPlant')">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
-              <el-descriptions-item label="OEM工厂">{{ joinCodeName(detail.oemFactoryCode, detail.oemFactoryName) }}</el-descriptions-item>
-              <el-descriptions-item label="数据来源">{{ display(detail.dataSource) }}</el-descriptions-item>
-              <el-descriptions-item label="来源单据号">{{ display(detail.sourceBillNo) }}</el-descriptions-item>
-              <el-descriptions-item label="来源唯一键">{{ display(detail.sourceUniqueKey) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.inspectionOrderNumber')">{{ display(detail.inspectionNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.supplierCodeField')">{{ display(detail.supplierCode) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.supplierName')">{{ display(detail.supplierName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.materialCode')">{{ display(detail.materialNumber) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.materialName')" :span="2">{{ display(detail.materialName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.quantityOfIncomingMaterials_e16903')">{{ display(detail.incomingQty) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.iqcDocuments.inspectionTime')">{{ display(detail.inspectionTime) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.iqcDetermination_09b669')">{{ display(detail.iqcResult) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.exemptionFromInspectionMark_15a0ac')">{{ display(detail.exemptFlag) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('common.fields.sampleQuantity')">{{ display(detail.sampleQty) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.qualifiedSampling_3b78f9')">{{ display(detail.qualifiedSampleQty) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.nonconformingSample_200753')">{{ display(detail.unqualifiedSampleQty) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.common.systemPlant')">{{ joinCodeName(detail.factoryCode, detail.factoryName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.common.oemPlant')">{{ joinCodeName(detail.oemFactoryCode, detail.oemFactoryName) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.dataSource_1f6f90')">{{ display(detail.dataSource) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.sourceDocumentNumber_c14afa')">{{ display(detail.sourceBillNo) }}</el-descriptions-item>
+              <el-descriptions-item :label="$t('qms.auto.sourceUniqueKey_238d2a')">{{ display(detail.sourceUniqueKey) }}</el-descriptions-item>
             </el-descriptions>
           </section>
 
           <section class="detail-section">
             <el-tabs v-model="activeTab" class="detail-tabs">
-              <el-tab-pane label="检验报告" name="regular">
-                <el-table :data="detail.regularItems || []" border stripe empty-text="暂无定性检验明细">
-                  <el-table-column :label="$t('fields.sequenceNumber')" prop="serialNumber" width="70" align="center" />
-                  <el-table-column label="检验项目" prop="inspectionItem" min-width="140" show-overflow-tooltip />
-                  <el-table-column label="检验类型" prop="inspectionType" width="110" show-overflow-tooltip />
-                  <el-table-column label="检验结果" prop="inspectionResult" width="100" />
-                  <el-table-column label="检验数量" prop="inspectionQty" width="100" align="right" />
-                  <el-table-column label="不合格数量" prop="unqualifiedQty" width="110" align="right" />
+              <el-tab-pane :label="$t('qms.auto.inspectionReport_5b6639')" name="regular">
+                <el-table :data="detail.regularItems || []" border stripe :empty-text="$t('qms.auto.noQualitativeInspectionDetails_45fcd2')">
+                  <el-table-column :label="$t('common.fields.sequenceNumber')" prop="serialNumber" width="70" align="center" />
+                  <el-table-column :label="$t('qms.common.inspectionItem')" prop="inspectionItem" min-width="140" show-overflow-tooltip />
+                  <el-table-column :label="$t('qms.auto.inspectionType_14dff5')" prop="inspectionType" width="110" show-overflow-tooltip />
+                  <el-table-column :label="$t('qms.auto.inspectionResults_a48256')" prop="inspectionResult" width="100" />
+                  <el-table-column :label="$t('common.label.inspectedQuantity')" prop="inspectionQty" width="100" align="right" />
+                  <el-table-column :label="$t('qms.common.rejectedQuantity')" prop="unqualifiedQty" width="110" align="right" />
                 </el-table>
               </el-tab-pane>
-              <el-tab-pane label="关键尺寸" name="dim">
-                <el-table :data="detail.dimItems || []" border stripe empty-text="暂无定量检验明细">
-                  <el-table-column :label="$t('fields.sequenceNumber')" prop="serialNumber" width="70" align="center" fixed="left" />
-                  <el-table-column label="测量项目" prop="measureItem" min-width="120" show-overflow-tooltip />
-                  <el-table-column label="标准值" prop="standardValue" width="100" />
-                  <el-table-column :label="$t('pages.upperLimit')" prop="upperLimit" width="90" />
-                  <el-table-column :label="$t('pages.lowerLimit')" prop="lowerLimit" width="90" />
-                  <el-table-column label="关键尺寸" prop="criticalFlag" width="90" />
+              <el-tab-pane :label="$t('qms.auto.criticalDimensions_b60fd9')" name="dim">
+                <el-table :data="detail.dimItems || []" border stripe :empty-text="$t('qms.auto.noQuantitativeInspectionDetails_fe5aae')">
+                  <el-table-column :label="$t('common.fields.sequenceNumber')" prop="serialNumber" width="70" align="center" fixed="left" />
+                  <el-table-column :label="$t('qms.auto.measurementItem_88d256')" prop="measureItem" min-width="120" show-overflow-tooltip />
+                  <el-table-column :label="$t('qms.auto.standardValue_b5132c')" prop="standardValue" width="100" />
+                  <el-table-column :label="$t('common.label.upperLimit')" prop="upperLimit" width="90" />
+                  <el-table-column :label="$t('common.label.lowerLimit')" prop="lowerLimit" width="90" />
+                  <el-table-column :label="$t('qms.auto.criticalDimensions_b60fd9')" prop="criticalFlag" width="90" />
                   <el-table-column v-for="col in measureColumnLabels" :key="col.key" :label="col.label" min-width="100" align="center">
                     <template #default="{ row }">{{ measureCell(row, col.index) }}</template>
                   </el-table-column>
-                  <el-table-column label="检验结果" prop="inspectionResult" width="100" fixed="right" />
+                  <el-table-column :label="$t('qms.auto.inspectionResults_a48256')" prop="inspectionResult" width="100" fixed="right" />
                 </el-table>
               </el-tab-pane>
-              <el-tab-pane label="归档推送" name="push">
+              <el-tab-pane :label="$t('qms.auto.archivePushNotification_73359c')" name="push">
                 <el-descriptions :column="2" border>
-                  <el-descriptions-item :label="$t('pages.pushStatus')">
+                  <el-descriptions-item :label="$t('qms.common.pushStatus')">
                     <el-tag :type="pushStatusMeta(detail.pushStatus).type">{{ pushStatusMeta(detail.pushStatus).label }}</el-tag>
                   </el-descriptions-item>
-                  <el-descriptions-item label="推送时间">{{ display(detail.pushTime) }}</el-descriptions-item>
-                  <el-descriptions-item label="归档时间">{{ display(detail.createTime) }}</el-descriptions-item>
-                  <el-descriptions-item label="单据阶段">{{ display(detail.docPhase) }}</el-descriptions-item>
-                  <el-descriptions-item label="推送说明" :span="2">
+                  <el-descriptions-item :label="$t('qms.auto.pushTime_e79af7')">{{ display(detail.pushTime) }}</el-descriptions-item>
+                  <el-descriptions-item :label="$t('qms.auto.archivingTime_7ac470')">{{ display(detail.createTime) }}</el-descriptions-item>
+                  <el-descriptions-item :label="$t('qms.auto.documentStage_342719')">{{ display(detail.docPhase) }}</el-descriptions-item>
+                  <el-descriptions-item :label="$t('qms.auto.pushNotification_773d06')" :span="2">
                     <pre class="push-message">{{ display(detail.pushMessage) }}</pre>
                   </el-descriptions-item>
                 </el-descriptions>
               </el-tab-pane>
-              <el-tab-pane label="评审过程" name="review" disabled />
-              <el-tab-pane label="物料图纸" name="drawing" disabled />
-              <el-tab-pane label="检验标准" name="standard" disabled />
-              <el-tab-pane label="样品确认书" name="sample" disabled />
-              <el-tab-pane label="样品图片" name="photo" disabled />
-              <el-tab-pane label="以往异常记录" name="exception" disabled />
+              <el-tab-pane :label="$t('qms.auto.reviewProcess_e3b833')" name="review" disabled />
+              <el-tab-pane :label="$t('qms.auto.materialDrawings_fb5d1b')" name="drawing" disabled />
+              <el-tab-pane :label="$t('qms.auto.inspectionStandard_864b29')" name="standard" disabled />
+              <el-tab-pane :label="$t('qms.auto.sampleConfirmationForm_830db4')" name="sample" disabled />
+              <el-tab-pane :label="$t('qms.auto.sampleImages_fa4727')" name="photo" disabled />
+              <el-tab-pane :label="$t('qms.auto.pastExceptionRecords_263cfb')" name="exception" disabled />
             </el-tabs>
-            <p class="tab-hint">带灰色标签页为 QMS 原系统能力，WMS 仅展示 Excel 导入落库的检验报告与关键尺寸。</p>
+            <p class="tab-hint">{{ $t('qms.auto.theGrayTabIndicates_08ab93') }}</p>
           </section>
         </template>
       </div>
@@ -154,15 +154,16 @@
 </template>
 
 <script setup name="QmsIqcDocuments" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { getIqcDocument, listIqcDocument } from '@/api/qms/iqcDocument';
 import type { QmsIqcDocumentDetailVO, QmsIqcDocumentDimVO, QmsIqcDocumentQuery, QmsIqcDocumentVO } from '@/api/qms/iqcDocument/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 
 const pushStatusOptions = [
-  { value: '0', label: '待推送', type: 'info' },
-  { value: '1', label: '成功', type: 'success' },
-  { value: '2', label: '失败', type: 'danger' }
+  { value: '0', label: translateMessage('qms.auto.pendingPush_f7efc0'), type: 'info' },
+  { value: '1', label: translateMessage('common.label.success'), type: 'success' },
+  { value: '2', label: translateMessage('common.label.failed'), type: 'danger' }
 ] as const;
 
 const loading = ref(false);
@@ -196,7 +197,7 @@ const joinCodeName = (code?: string, name?: string) => {
 
 const pushStatusMeta = (value?: string) => {
   const item = pushStatusOptions.find((option) => option.value === value);
-  return item || { label: '未知', type: 'warning' as const };
+  return item || { label: translateMessage('qms.auto.unknown_d9c32a'), type: 'warning' as const };
 };
 
 const measureColumnLabels = computed(() => {

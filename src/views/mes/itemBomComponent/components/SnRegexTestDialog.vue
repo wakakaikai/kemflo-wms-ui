@@ -1,14 +1,14 @@
 <template>
-  <el-dialog v-model="dialogVisible" title="条码规则正则测试" width="600px" append-to-body destroy-on-close class="sn-regex-test-dialog" @closed="handleClosed">
+  <el-dialog v-model="dialogVisible" :title="$t('mes.auto.barcodeRulesRegularTest_50578f')" width="600px" append-to-body destroy-on-close class="sn-regex-test-dialog" @closed="handleClosed">
     <el-alert type="info" :closable="false" show-icon class="mb-4" :title="regexHint" />
     <el-form label-width="88px" @submit.prevent>
-      <el-form-item label="正则规则" :validate-status="regexPattern && regexInvalid ? 'error' : ''">
+      <el-form-item :label="$t('mes.auto.regularRules_2e0ae2')" :validate-status="regexPattern && regexInvalid ? 'error' : ''">
         <el-input v-model="regexPattern" type="textarea" :rows="2" :placeholder="regexPlaceholder" clearable :class="{ 'sn-regex-input--error': regexPattern && regexInvalid }" />
       </el-form-item>
-      <el-form-item label="测试内容">
-        <el-input v-model="testContent" type="textarea" :rows="3" placeholder="输入待匹配的条码或文本" clearable @keyup.enter.ctrl="runTest" />
+      <el-form-item :label="$t('mes.auto.testContent_3faf6b')">
+        <el-input v-model="testContent" type="textarea" :rows="3" :placeholder="$t('mes.auto.enterTheBarcodeOr_8efc91')" clearable @keyup.enter.ctrl="runTest" />
       </el-form-item>
-      <el-form-item v-if="testContent" label="匹配预览">
+      <el-form-item v-if="testContent" :label="$t('mes.auto.matchPreview_04badb')">
         <div class="sn-regex-highlight-box" :class="{ 'is-regex-invalid': regexPattern && regexInvalid }">
           <pre class="sn-regex-highlight-text"><template
             v-for="(segment, index) in highlightSegments"
@@ -16,29 +16,27 @@
           ><span :class="{ 'is-match': segment.matched }">{{ segment.text }}</span></template></pre>
         </div>
         <div v-if="regexPattern && !regexInvalid" class="sn-regex-meta">
-          <span v-if="matchCount > 0">{{ $t('pages.total') }} {{ matchCount }} 处匹配</span>
-          <span v-else>无匹配片段</span>
-          <span v-if="captureGroups.length" class="sn-regex-groups">
-            捕获组：
-            <span v-for="group in captureGroups" :key="group.index" class="sn-regex-group-tag"> ${{ group.index }} = {{ group.display }} </span>
+          <span v-if="matchCount > 0">{{ $t('common.label.total') }} {{ matchCount }} {{ $t('mes.auto.matchEverywhere_a3299c') }}</span>
+          <span v-else>{{ $t('mes.auto.noMatchingFragment_7d1880') }}</span>
+          <span v-if="captureGroups.length" class="sn-regex-groups"> {{ $t('mes.auto.capturingGroup_9cc522') }} <span v-for="group in captureGroups" :key="group.index" class="sn-regex-group-tag"> ${{ group.index }} = {{ group.display }} </span>
           </span>
         </div>
       </el-form-item>
     </el-form>
     <div v-if="showLiveFeedback" class="sn-regex-test-result">
       <el-alert v-if="regexPattern && regexInvalid" type="error" :closable="false" :title="regexError" show-icon />
-      <el-alert v-else-if="regexPattern && regexSyntaxOk && !testContent" type="info" :closable="false" title="正则语法正确，请输入测试内容查看实时匹配高亮" show-icon />
-      <el-alert v-else-if="!regexPattern && testContent" type="info" :closable="false" title="请先输入正则规则" show-icon />
-      <el-alert v-else-if="isMatch" type="success" :closable="false" title="匹配成功" show-icon>
+      <el-alert v-else-if="regexPattern && regexSyntaxOk && !testContent" type="info" :closable="false" :title="$t('mes.auto.theRegularSyntaxIs_1aa757')" show-icon />
+      <el-alert v-else-if="!regexPattern && testContent" type="info" :closable="false" :title="$t('mes.auto.pleaseEnterTheRegular_e2f331')" show-icon />
+      <el-alert v-else-if="isMatch" type="success" :closable="false" :title="$t('mes.auto.matchSuccessful_250620')" show-icon>
         <template #default>
           <div v-if="matchSummary">{{ matchSummary }}</div>
         </template>
       </el-alert>
-      <el-alert v-else-if="regexPattern && testContent" type="warning" :closable="false" title="不匹配" show-icon />
+      <el-alert v-else-if="regexPattern && testContent" type="warning" :closable="false" :title="$t('mes.auto.noMatch_24d6f5')" show-icon />
     </div>
     <template #footer>
-      <el-button @click="dialogVisible = false">{{ $t('common.close') }}</el-button>
-      <el-button type="primary" @click="runTest">验证</el-button>
+      <el-button @click="dialogVisible = false">{{ $t('common.action.close') }}</el-button>
+      <el-button type="primary" @click="runTest">{{ $t('mes.itemBomComponent.validate') }}</el-button>
     </template>
   </el-dialog>
 </template>

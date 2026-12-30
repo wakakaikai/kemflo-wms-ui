@@ -1,16 +1,16 @@
 <template>
-  <el-table-column :label="$t('fields.stockType')" width="100" align="center">
+  <el-table-column :label="$t('common.fields.stockType')" width="100" align="center">
     <template #default="{ row }">
       <dict-tag :options="wms_inventory_special_flag" :value="resolvePrepRowInventoryFlag(row)" />
     </template>
   </el-table-column>
-  <el-table-column v-if="showBusinessCodeColumn" label="业务合作伙伴" min-width="120" show-overflow-tooltip>
+  <el-table-column v-if="showBusinessCodeColumn" :label="$t('wms.auto.businessPartner_32e1a6')" min-width="120" show-overflow-tooltip>
     <template #default="{ row }">
       <span v-if="isPrepRowSpecialInventory(row)">{{ resolvePrepRowBusinessPartner(row).businessCode }}</span>
       <span v-else class="text-muted">-</span>
     </template>
   </el-table-column>
-  <el-table-column v-if="showBusinessNameColumn" label="合作伙伴名称" min-width="120" show-overflow-tooltip>
+  <el-table-column v-if="showBusinessNameColumn" :label="$t('wms.auto.partnerName_d90979')" min-width="120" show-overflow-tooltip>
     <template #default="{ row }">
       <span v-if="isPrepRowSpecialInventory(row)">{{ resolvePrepRowBusinessPartner(row).businessName }}</span>
       <span v-else class="text-muted">-</span>

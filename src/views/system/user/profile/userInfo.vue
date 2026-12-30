@@ -1,23 +1,23 @@
 <template>
   <el-form ref="userRef" :model="userForm" :rules="rules" label-width="80px">
-    <el-form-item :label="$t('fields.fullName')" prop="nickName">
+    <el-form-item :label="$t('common.fields.fullName')" prop="nickName">
       <el-input v-model="userForm.nickName" maxlength="30" />
     </el-form-item>
-    <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
+    <el-form-item :label="$t('common.fields.mobilePhone')" prop="phonenumber">
       <el-input v-model="userForm.phonenumber" maxlength="11" />
     </el-form-item>
-    <el-form-item :label="$t('fields.email')" prop="email">
+    <el-form-item :label="$t('common.fields.email')" prop="email">
       <el-input v-model="userForm.email" maxlength="50" />
     </el-form-item>
-    <el-form-item :label="$t('fields.gender')">
+    <el-form-item :label="$t('common.fields.gender')">
       <el-radio-group v-model="userForm.sex">
-        <el-radio value="0">男</el-radio>
-        <el-radio value="1">女</el-radio>
+        <el-radio value="0">{{ $t('system.auto.male_51625d') }}</el-radio>
+        <el-radio value="1">{{ $t('system.auto.female_26bc84') }}</el-radio>
       </el-radio-group>
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" @click="submit">{{ $t('common.save') }}</el-button>
-      <el-button type="danger" @click="close">{{ $t('common.close') }}</el-button>
+      <el-button type="primary" @click="submit">{{ $t('common.action.save') }}</el-button>
+      <el-button type="danger" @click="close">{{ $t('common.action.close') }}</el-button>
     </el-form-item>
   </el-form>
 </template>
@@ -39,7 +39,7 @@ const rule: ElFormRules = {
     { required: true, message: requiredFieldMessage('emailAddress'), trigger: 'blur' },
     {
       type: 'email',
-      message: validationMessage('validation.enterAValidEmailAddress'),
+      message: validationMessage('common.validation.enterAValidEmailAddress'),
       trigger: ['blur', 'change']
     }
   ],
@@ -49,7 +49,7 @@ const rule: ElFormRules = {
       message: requiredFieldMessage('mobilePhone'),
       trigger: 'blur'
     },
-    { pattern: /^1[3456789][0-9]\d{8}$/, message: validationMessage('validation.enterAValidMobileNumber'), trigger: 'blur' }
+    { pattern: /^1[3456789][0-9]\d{8}$/, message: validationMessage('common.validation.enterAValidMobileNumber'), trigger: 'blur' }
   ]
 };
 const rules = ref<ElFormRules>(rule);
@@ -59,7 +59,7 @@ const submit = () => {
   userRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       await updateUserProfile(props.user);
-      proxy?.$modal.msgSuccess(translateMessage('common.updated'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.updated'));
     }
   });
 };

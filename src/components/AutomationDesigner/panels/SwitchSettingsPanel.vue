@@ -9,18 +9,18 @@
           type="danger"
           @click="removeBranch(index)"
         >
-          {{ $t('common.delete') }}
+          {{ $t('common.action.delete') }}
         </el-button>
       </div>
 
       <div v-for="(rule, ruleIndex) in branch.rules" :key="ruleIndex" class="rule-row">
-        <el-select v-model="rule.variable" filterable allow-create clearable placeholder="选择变量" class="rule-var" @change="emitChange">
+        <el-select v-model="rule.variable" filterable allow-create clearable :placeholder="$t('automation.designer.selectVariable')" class="rule-var" @change="emitChange">
           <el-option v-for="opt in upstreamOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
         </el-select>
         <el-select v-model="rule.operator" class="rule-op" @change="emitChange">
           <el-option v-for="op in OPERATORS" :key="op.value" :label="op.label" :value="op.value" />
         </el-select>
-        <el-input v-model="rule.value" placeholder="匹配值" @change="emitChange" />
+        <el-input v-model="rule.value" :placeholder="$t('automation.auto.matchValue_4cd5b3')" @change="emitChange" />
         <button
           type="button"
           class="rule-remove"
@@ -31,37 +31,38 @@
         </button>
       </div>
 
-      <button v-if="index < branches.length - 1" type="button" class="rule-add" @click="addRule(index)">+ 添加条件</button>
+      <button v-if="index < branches.length - 1" type="button" class="rule-add" @click="addRule(index)">{{ $t('automation.auto.addConditions_9cc8b3') }}</button>
 
       <div v-if="index < branches.length - 1 && branch.rules.length > 1" class="logic-row">
-        <span class="field-label">组合逻辑</span>
+        <span class="field-label">{{ $t('automation.auto.combinationalLogic_55d0bc') }}</span>
         <el-radio-group v-model="branch.logic" @change="emitChange">
-          <el-radio value="AND">与 (AND)</el-radio>
-          <el-radio value="OR">或 (OR)</el-radio>
+          <el-radio value="AND">{{ $t('automation.auto.and_fec6fc') }}</el-radio>
+          <el-radio value="OR">{{ $t('automation.auto.orOr_5aed7e') }}</el-radio>
         </el-radio-group>
       </div>
     </section>
 
     <section class="settings-section">
-      <button type="button" class="branch-add" @click="addBranch">+ 添加分支 (ELIF)</button>
+      <button type="button" class="branch-add" @click="addBranch">{{ $t('automation.auto.addBranchElif_06ec84') }}</button>
     </section>
 
     <section class="settings-section">
       <div class="section-title">ELSE</div>
-      <p class="section-desc">当前面所有 IF / ELIF 条件均不匹配时，流程进入 ELSE 默认分支。</p>
+      <p class="section-desc">{{ $t('automation.auto.whenAllPreviousIf_f861fe') }}</p>
     </section>
 
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
+      <div class="section-title">{{ $t('automation.designer.outputVariables') }}</div>
       <div class="output-vars">
-        <div><strong>index</strong> — 匹配成功的分支编号（从 0 开始）</div>
-        <div><strong>matchedBranch</strong> — 匹配分支标识</div>
+        <div><strong>index</strong> {{ $t('automation.auto.theSuccessfulBranchNumber_3d6756') }}</div>
+        <div><strong>matchedBranch</strong> {{ $t('automation.auto.matchBranchId_f8918c') }}</div>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { computed, ref, watch } from 'vue';
 import { Delete } from '@element-plus/icons-vue';
 import type { Node } from '@antv/x6';
@@ -83,14 +84,14 @@ interface SwitchBranch {
 }
 
 const OPERATORS = [
-  { label: '等于', value: 'eq' },
-  { label: '不等于', value: 'ne' },
-  { label: '包含', value: 'contains' },
-  { label: '不包含', value: 'not_contains' },
-  { label: '大于', value: 'gt' },
-  { label: '小于', value: 'lt' },
-  { label: '大于等于', value: 'gte' },
-  { label: '小于等于', value: 'lte' },
+  { label: translateMessage('automation.auto.equalTo_bd0f30'), value: 'eq' },
+  { label: translateMessage('automation.auto.notEqualTo_3b8d5a'), value: 'ne' },
+  { label: translateMessage('automation.auto.contains_f896fb'), value: 'contains' },
+  { label: translateMessage('automation.auto.notIncluded_82c5d5'), value: 'not_contains' },
+  { label: translateMessage('automation.auto.greaterThan_9e2e25'), value: 'gt' },
+  { label: translateMessage('automation.auto.lessThan_b44532'), value: 'lt' },
+  { label: translateMessage('automation.auto.greaterThanOrEqual_2a2be9'), value: 'gte' },
+  { label: translateMessage('automation.auto.lessThanOrEqual_7701de'), value: 'lte' },
 ];
 
 const props = defineProps<{ node: Node }>();

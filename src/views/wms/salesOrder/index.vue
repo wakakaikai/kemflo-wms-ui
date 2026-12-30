@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
-              <HistoryInput v-model="queryParams.salesOrderNo" :config="salesOrderNoConfig" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.salesOrderNumber')" prop="salesOrderNo">
+              <HistoryInput v-model="queryParams.salesOrderNo" :config="salesOrderNoConfig" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="凭证日期" prop="voucherDate">
-              <el-date-picker clearable v-model="queryParams.voucherDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择凭证日期" />
+            <el-form-item :label="$t('wms.salesOrder.documentDate')" prop="voucherDate">
+              <el-date-picker clearable v-model="queryParams.voucherDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('wms.salesOrder.documentDate') })" />
             </el-form-item>
-            <el-form-item :label="$t('pages.customerReference')" prop="customerRef">
-              <HistoryInput v-model="queryParams.customerRef" :config="customerRefConfig" :placeholder="$t('common.enter', { field: $t('pages.customerReference') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.customerReference')" prop="customerRef">
+              <HistoryInput v-model="queryParams.customerRef" :config="customerRefConfig" :placeholder="$t('common.message.enter', { field: $t('wms.common.customerReference') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -26,16 +26,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:salesOrder:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:salesOrder:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:salesOrder:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:salesOrder:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:salesOrder:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:salesOrder:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:salesOrder:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:salesOrder:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @query-table="getList"></right-toolbar>
         </el-row>
@@ -44,35 +44,35 @@
       <el-table :key="tableKey" v-loading="loading" :data="salesOrderList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.salesOrderNumber')" align="center" prop="salesOrderNo">
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.salesOrderNumber')" align="center" prop="salesOrderNo">
           <template #default="scope">
             <router-link :to="'/basic/warehouse/salesOrderDetail?salesOrderNo=' + scope.row.salesOrderNo" class="link-type">
               <span>{{ scope.row.salesOrderNo }}</span>
             </router-link>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[1].visible" label="凭证日期" align="center" prop="voucherDate" width="180">
+        <el-table-column v-if="columns[1].visible" :label="$t('wms.salesOrder.documentDate')" align="center" prop="voucherDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.voucherDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[2].visible" :label="$t('fields.documentType')" align="center" prop="voucherType" />
-        <el-table-column v-if="columns[3].visible" :label="$t('fields.salesOrganization')" align="center" prop="salesOrg" />
-        <el-table-column v-if="columns[4].visible" label="分销渠道" align="center" prop="salesChannel" />
-        <el-table-column v-if="columns[5].visible" label="产品组" align="center" prop="productGroup" />
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.soldToParty')" align="center" prop="sellerParty" />
-        <el-table-column v-if="columns[7].visible" :label="$t('pages.customerReference')" align="center" prop="customerRef" />
-        <el-table-column v-if="columns[8].visible" label="客户参考日期" align="center" prop="customerRefDate" width="180">
+        <el-table-column v-if="columns[2].visible" :label="$t('common.fields.documentType')" align="center" prop="voucherType" />
+        <el-table-column v-if="columns[3].visible" :label="$t('common.fields.salesOrganization')" align="center" prop="salesOrg" />
+        <el-table-column v-if="columns[4].visible" :label="$t('wms.auto.distributionChannel_9cf012')" align="center" prop="salesChannel" />
+        <el-table-column v-if="columns[5].visible" :label="$t('wms.auto.productGroup_d8324b')" align="center" prop="productGroup" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.soldToParty')" align="center" prop="sellerParty" />
+        <el-table-column v-if="columns[7].visible" :label="$t('wms.common.customerReference')" align="center" prop="customerRef" />
+        <el-table-column v-if="columns[8].visible" :label="$t('wms.auto.customerReferenceDate_5a3f1d')" align="center" prop="customerRefDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.customerRefDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:salesOrder:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:salesOrder:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -84,35 +84,35 @@
     <!-- 添加或修改销售订单对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="salesOrderFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
-          <el-input v-model="form.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.salesOrderNumber')" prop="salesOrderNo">
+          <el-input v-model="form.salesOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrderNumber') })" />
         </el-form-item>
-        <el-form-item label="凭证日期" prop="voucherDate">
-          <el-date-picker clearable v-model="form.voucherDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择凭证日期"> </el-date-picker>
+        <el-form-item :label="$t('wms.salesOrder.documentDate')" prop="voucherDate">
+          <el-date-picker clearable v-model="form.voucherDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('wms.salesOrder.documentDate') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('fields.salesOrganization')" prop="salesOrg">
-          <el-input v-model="form.salesOrg" :placeholder="$t('common.enter', { field: $t('fields.salesOrganization') })" />
+        <el-form-item :label="$t('common.fields.salesOrganization')" prop="salesOrg">
+          <el-input v-model="form.salesOrg" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrganization') })" />
         </el-form-item>
-        <el-form-item label="分销渠道" prop="salesChannel">
-          <el-input v-model="form.salesChannel" placeholder="请输入分销渠道" />
+        <el-form-item :label="$t('wms.auto.distributionChannel_9cf012')" prop="salesChannel">
+          <el-input v-model="form.salesChannel" :placeholder="$t('wms.auto.pleaseEnterTheDistribution_828e90')" />
         </el-form-item>
-        <el-form-item label="产品组" prop="productGroup">
-          <el-input v-model="form.productGroup" placeholder="请输入产品组" />
+        <el-form-item :label="$t('wms.auto.productGroup_d8324b')" prop="productGroup">
+          <el-input v-model="form.productGroup" :placeholder="$t('wms.auto.pleaseEnterTheProduct_990b25')" />
         </el-form-item>
-        <el-form-item :label="$t('fields.soldToParty')" prop="sellerParty">
-          <el-input v-model="form.sellerParty" :placeholder="$t('common.enter', { field: $t('fields.soldToParty') })" />
+        <el-form-item :label="$t('common.fields.soldToParty')" prop="sellerParty">
+          <el-input v-model="form.sellerParty" :placeholder="$t('common.message.enter', { field: $t('common.fields.soldToParty') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.customerReference')" prop="customerRef">
-          <el-input v-model="form.customerRef" :placeholder="$t('common.enter', { field: $t('pages.customerReference') })" />
+        <el-form-item :label="$t('wms.common.customerReference')" prop="customerRef">
+          <el-input v-model="form.customerRef" :placeholder="$t('common.message.enter', { field: $t('wms.common.customerReference') })" />
         </el-form-item>
-        <el-form-item label="客户参考日期" prop="customerRefDate">
-          <el-date-picker clearable v-model="form.customerRefDate" type="date" value-format="YYYY-MM-DD" placeholder="请选择客户参考日期"> </el-date-picker>
+        <el-form-item :label="$t('wms.auto.customerReferenceDate_5a3f1d')" prop="customerRefDate">
+          <el-date-picker clearable v-model="form.customerRefDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('wms.auto.pleaseSelectTheCustomer_f7207a')"> </el-date-picker>
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -143,15 +143,15 @@ const salesOrderFormRef = ref<ElFormInstance>();
 const tableKey = ref(1);
 // 创建响应式数组对象
 const columns = ref<FieldOption[]>([
-  { key: 1, label: '销售订单号', visible: true },
-  { key: 2, label: '凭证日期', visible: true },
-  { key: 3, label: '凭证类型', visible: true },
-  { key: 4, label: '销售组织', visible: true },
-  { key: 5, label: '分销渠道', visible: true },
-  { key: 6, label: '产品组', visible: true },
-  { key: 7, label: '售达方', visible: true },
-  { key: 8, label: '客户参考', visible: true },
-  { key: 9, label: '客户参考日期', visible: true }
+  { key: 1, label: translateMessage('common.fields.salesOrderNumber'), visible: true },
+  { key: 2, label: translateMessage('wms.salesOrder.documentDate'), visible: true },
+  { key: 3, label: translateMessage('common.fields.documentType'), visible: true },
+  { key: 4, label: translateMessage('common.fields.salesOrganization'), visible: true },
+  { key: 5, label: translateMessage('wms.auto.distributionChannel_9cf012'), visible: true },
+  { key: 6, label: translateMessage('wms.auto.productGroup_d8324b'), visible: true },
+  { key: 7, label: translateMessage('common.fields.soldToParty'), visible: true },
+  { key: 8, label: translateMessage('wms.common.customerReference'), visible: true },
+  { key: 9, label: translateMessage('wms.auto.customerReferenceDate_5a3f1d'), visible: true }
 ]);
 watch(
   columns,
@@ -299,7 +299,7 @@ const submitForm = () => {
       } else {
         await addSalesOrder(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -311,7 +311,7 @@ const handleDelete = async (row?: SalesOrderVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('salesOrder', _ids)).finally(() => (loading.value = false));
   await delSalesOrder(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

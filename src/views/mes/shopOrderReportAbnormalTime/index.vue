@@ -4,27 +4,27 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.productionReportId')" prop="reportId">
-              <el-input v-model="queryParams.reportId" :placeholder="$t('common.enter', { field: $t('fields.productionReportId') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.productionReportId')" prop="reportId">
+              <el-input v-model="queryParams.reportId" :placeholder="$t('common.message.enter', { field: $t('common.fields.productionReportId') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+              <el-input v-model="queryParams.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+              <el-input v-model="queryParams.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.downtimeStart')" prop="shutdownStartTime">
-              <el-date-picker clearable v-model="queryParams.shutdownStartTime" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('pages.downtimeStart') })" />
+            <el-form-item :label="$t('common.label.downtimeStart')" prop="shutdownStartTime">
+              <el-date-picker clearable v-model="queryParams.shutdownStartTime" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.label.downtimeStart') })" />
             </el-form-item>
-            <el-form-item :label="$t('pages.downtimeEnd')" prop="shutdownEndTime">
-              <el-date-picker clearable v-model="queryParams.shutdownEndTime" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.choose', { field: $t('pages.downtimeEnd') })" />
+            <el-form-item :label="$t('common.label.downtimeEnd')" prop="shutdownEndTime">
+              <el-date-picker clearable v-model="queryParams.shutdownEndTime" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.message.choose', { field: $t('common.label.downtimeEnd') })" />
             </el-form-item>
-            <el-form-item :label="$t('pages.downtimeReason')" prop="shutdownReason">
-              <el-input v-model="queryParams.shutdownReason" :placeholder="$t('common.enter', { field: $t('pages.downtimeReason') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.label.downtimeReason')" prop="shutdownReason">
+              <el-input v-model="queryParams.shutdownReason" :placeholder="$t('common.message.enter', { field: $t('common.label.downtimeReason') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -35,16 +35,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderReportAbnormalTime:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['mes:shopOrderReportAbnormalTime:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderReportAbnormalTime:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['mes:shopOrderReportAbnormalTime:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderReportAbnormalTime:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:shopOrderReportAbnormalTime:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderReportAbnormalTime:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:shopOrderReportAbnormalTime:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -52,26 +52,26 @@
 
       <el-table v-loading="loading" :data="shopOrderReportAbnormalTimeList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column :label="$t('fields.productionReportId')" align="center" prop="reportId" />
-        <el-table-column :label="$t('fields.workCenter')" align="center" prop="workCenter" />
-        <el-table-column :label="$t('fields.workOrderNumber')" align="center" prop="shopOrder" />
-        <el-table-column :label="$t('pages.downtimeStart')" align="center" prop="shutdownStartTime" width="180" />
-        <el-table-column :label="$t('pages.downtimeEnd')" align="center" prop="shutdownEndTime" width="180" />
-        <el-table-column :label="$t('pages.downtimeCategory')" align="center" prop="abnormalClass" />
-        <el-table-column :label="$t('pages.downtimeType')" align="center" prop="abnormalType" />
-        <el-table-column :label="$t('pages.downtimeReason')" align="center" prop="shutdownReason">
+        <el-table-column :label="$t('common.fields.productionReportId')" align="center" prop="reportId" />
+        <el-table-column :label="$t('common.fields.workCenter')" align="center" prop="workCenter" />
+        <el-table-column :label="$t('common.fields.workOrderNumber')" align="center" prop="shopOrder" />
+        <el-table-column :label="$t('common.label.downtimeStart')" align="center" prop="shutdownStartTime" width="180" />
+        <el-table-column :label="$t('common.label.downtimeEnd')" align="center" prop="shutdownEndTime" width="180" />
+        <el-table-column :label="$t('mes.common.downtimeCategory')" align="center" prop="abnormalClass" />
+        <el-table-column :label="$t('mes.common.downtimeType')" align="center" prop="abnormalType" />
+        <el-table-column :label="$t('common.label.downtimeReason')" align="center" prop="shutdownReason">
           <template #default="scope">
             <dict-tag :options="mes_shutdown_reason" :value="scope.row.shutdownReason" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.downtime')" align="center" prop="shutdownDuration" />
-        <el-table-column :label="$t('pageLabels.netDowntime')" align="center" prop="effectiveShutdownDuration" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.label.downtime')" align="center" prop="shutdownDuration" />
+        <el-table-column :label="$t('common.label.netDowntime')" align="center" prop="effectiveShutdownDuration" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mes:shopOrderReportAbnormalTime:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['mes:shopOrderReportAbnormalTime:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -83,41 +83,41 @@
     <!-- 添加或修改工单报工异常时间明细对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="shopOrderReportAbnormalTimeFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.productionReportId')" prop="reportId">
-          <el-input v-model="form.reportId" :placeholder="$t('common.enter', { field: $t('fields.productionReportId') })" />
+        <el-form-item :label="$t('common.fields.productionReportId')" prop="reportId">
+          <el-input v-model="form.reportId" :placeholder="$t('common.message.enter', { field: $t('common.fields.productionReportId') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workCenter')" prop="workCenter">
-          <el-input v-model="form.workCenter" :placeholder="$t('common.enter', { field: $t('fields.workCenter') })" />
+        <el-form-item :label="$t('common.fields.workCenter')" prop="workCenter">
+          <el-input v-model="form.workCenter" :placeholder="$t('common.message.enter', { field: $t('common.fields.workCenter') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="shopOrder">
-          <el-input v-model="form.shopOrder" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="shopOrder">
+          <el-input v-model="form.shopOrder" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.downtimeStart')" prop="shutdownStartTime">
-          <el-date-picker clearable v-model="form.shutdownStartTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pages.downtimeStart') })"> </el-date-picker>
+        <el-form-item :label="$t('common.label.downtimeStart')" prop="shutdownStartTime">
+          <el-date-picker clearable v-model="form.shutdownStartTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.label.downtimeStart') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('pages.downtimeEnd')" prop="shutdownEndTime">
-          <el-date-picker clearable v-model="form.shutdownEndTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('pages.downtimeEnd') })"> </el-date-picker>
+        <el-form-item :label="$t('common.label.downtimeEnd')" prop="shutdownEndTime">
+          <el-date-picker clearable v-model="form.shutdownEndTime" type="datetime" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.label.downtimeEnd') })"> </el-date-picker>
         </el-form-item>
-        <el-form-item :label="$t('pages.downtimeCategory')" prop="abnormalClass">
-          <el-input v-model="form.abnormalClass" :placeholder="$t('common.enter', { field: $t('pages.downtimeCategory') })" />
+        <el-form-item :label="$t('mes.common.downtimeCategory')" prop="abnormalClass">
+          <el-input v-model="form.abnormalClass" :placeholder="$t('common.message.enter', { field: $t('mes.common.downtimeCategory') })" />
         </el-form-item>
-        <el-form-item :label="$t('pages.downtimeReason')" prop="shutdownReason">
-          <el-input v-model="form.shutdownReason" :placeholder="$t('common.enter', { field: $t('pages.downtimeReason') })" />
+        <el-form-item :label="$t('common.label.downtimeReason')" prop="shutdownReason">
+          <el-input v-model="form.shutdownReason" :placeholder="$t('common.message.enter', { field: $t('common.label.downtimeReason') })" />
         </el-form-item>
-        <el-form-item label="例外时间ID" prop="abnormalId">
-          <el-input v-model="form.abnormalId" placeholder="请输入例外时间ID" />
+        <el-form-item :label="$t('mes.shopOrderReportAbnormalTime.exceptionTimeId')" prop="abnormalId">
+          <el-input v-model="form.abnormalId" :placeholder="$t('common.message.enter', { field: $t('mes.shopOrderReportAbnormalTime.exceptionTimeId') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.downtime')" prop="shutdownDuration">
-          <el-input v-model="form.shutdownDuration" :placeholder="$t('common.enter', { field: $t('pageLabels.downtime') })" />
+        <el-form-item :label="$t('common.label.downtime')" prop="shutdownDuration">
+          <el-input v-model="form.shutdownDuration" :placeholder="$t('common.message.enter', { field: $t('common.label.downtime') })" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.netDowntime')" prop="effectiveShutdownDuration">
-          <el-input v-model="form.effectiveShutdownDuration" :placeholder="$t('common.enter', { field: $t('pageLabels.netDowntime') })" />
+        <el-form-item :label="$t('common.label.netDowntime')" prop="effectiveShutdownDuration">
+          <el-input v-model="form.effectiveShutdownDuration" :placeholder="$t('common.message.enter', { field: $t('common.label.netDowntime') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -260,7 +260,7 @@ const submitForm = () => {
       } else {
         await addShopOrderReportAbnormalTime(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -272,7 +272,7 @@ const handleDelete = async (row?: ShopOrderReportAbnormalTimeVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('productionDowntimeLine', _ids)).finally(() => (loading.value = false));
   await delShopOrderReportAbnormalTime(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

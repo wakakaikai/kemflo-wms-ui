@@ -4,48 +4,48 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.customerCode')" prop="kunnr">
-              <el-input v-model="queryParams.kunnr" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerCode')" prop="kunnr">
+              <el-input v-model="queryParams.kunnr" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.name')" prop="name">
-              <el-input v-model="queryParams.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.name')" prop="name">
+              <el-input v-model="queryParams.name" :placeholder="$t('common.message.enter', { field: $t('common.fields.name') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.company')" prop="bukrs">
-              <el-input v-model="queryParams.bukrs" :placeholder="$t('common.enter', { field: $t('fields.company') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.company')" prop="bukrs">
+              <el-input v-model="queryParams.bukrs" :placeholder="$t('common.message.enter', { field: $t('common.fields.company') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.address')" prop="address">
-              <el-input v-model="queryParams.address" :placeholder="$t('common.enter', { field: $t('fields.address') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.address')" prop="address">
+              <el-input v-model="queryParams.address" :placeholder="$t('common.message.enter', { field: $t('common.fields.address') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.account')" prop="akont">
-              <el-input v-model="queryParams.akont" :placeholder="$t('common.enter', { field: $t('fields.account') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.account')" prop="akont">
+              <el-input v-model="queryParams.akont" :placeholder="$t('common.message.enter', { field: $t('common.fields.account') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.paymentTerms')" prop="zterm">
-              <el-input v-model="queryParams.zterm" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.paymentTerms')" prop="zterm">
+              <el-input v-model="queryParams.zterm" :placeholder="$t('common.message.enter', { field: $t('common.fields.paymentTerms') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.salesRegion')" prop="bzirk">
-              <el-input v-model="queryParams.bzirk" :placeholder="$t('common.enter', { field: $t('fields.salesRegion') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.salesRegion')" prop="bzirk">
+              <el-input v-model="queryParams.bzirk" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesRegion') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.customerGroup')" prop="kdgrp">
-              <el-input v-model="queryParams.kdgrp" :placeholder="$t('common.enter', { field: $t('fields.customerGroup') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.customerGroup')" prop="kdgrp">
+              <el-input v-model="queryParams.kdgrp" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerGroup') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.currency')" prop="waers">
-              <el-input v-model="queryParams.waers" :placeholder="$t('common.enter', { field: $t('fields.currency') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.currency')" prop="waers">
+              <el-input v-model="queryParams.waers" :placeholder="$t('common.message.enter', { field: $t('common.fields.currency') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.tradeTerms1')" prop="inco1">
-              <el-input v-model="queryParams.inco1" :placeholder="$t('common.enter', { field: $t('fields.tradeTerms1') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.tradeTerms1')" prop="inco1">
+              <el-input v-model="queryParams.inco1" :placeholder="$t('common.message.enter', { field: $t('common.fields.tradeTerms1') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.paymentTerms2')" prop="inco2">
-              <el-input v-model="queryParams.inco2" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms2') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.paymentTerms2')" prop="inco2">
+              <el-input v-model="queryParams.inco2" :placeholder="$t('common.message.enter', { field: $t('common.fields.paymentTerms2') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.accountAssignmentGroup')" prop="ktgrd">
-              <el-input v-model="queryParams.ktgrd" :placeholder="$t('common.enter', { field: $t('fields.accountAssignmentGroup') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.accountAssignmentGroup')" prop="ktgrd">
+              <el-input v-model="queryParams.ktgrd" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAssignmentGroup') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.taxClassification')" prop="taxkd">
-              <el-input v-model="queryParams.taxkd" :placeholder="$t('common.enter', { field: $t('fields.taxClassification') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.taxClassification')" prop="taxkd">
+              <el-input v-model="queryParams.taxkd" :placeholder="$t('common.message.enter', { field: $t('common.fields.taxClassification') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -56,16 +56,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.edit') }}</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:customerProfile:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.export') }}</el-button>
+            <el-button v-hasPermi="['wms:customerProfile:export']" type="warning" plain icon="Download" @click="handleExport">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" :columns="columns" @query-table="getList"></right-toolbar>
         </el-row>
@@ -73,30 +73,30 @@
 
       <el-table :key="tableKey" v-loading="loading" :data="customerProfileList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.company')" align="left" prop="bukrs" />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.customerCode')" width="100" align="center" prop="kunnr" />
-        <el-table-column v-if="columns[2].visible" :label="$t('fields.name')" width="240" align="left" prop="name" fixed />
-        <el-table-column v-if="columns[3].visible" :label="$t('fields.address')" width="260" align="left" prop="address" />
-        <el-table-column v-if="columns[4].visible" :label="$t('fields.country')" align="left" prop="country" />
-        <el-table-column v-if="columns[5].visible" :label="$t('fields.city')" align="left" prop="city" />
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.language')" align="left" prop="language" />
-        <el-table-column v-if="columns[7].visible" :label="$t('fields.phoneNumber')" width="150" align="left" prop="telNumber" />
-        <el-table-column v-if="columns[8].visible" :label="$t('fields.emailAddress')" width="200" align="left" prop="smtpAddr" />
-        <el-table-column v-if="columns[9].visible" :label="$t('fields.account')" width="120" align="left" prop="akont" />
-        <el-table-column v-if="columns[10].visible" :label="$t('fields.paymentTerms')" align="left" prop="zterm" />
-        <el-table-column v-if="columns[11].visible" :label="$t('fields.salesRegion')" align="left" prop="bzirk" />
-        <el-table-column v-if="columns[12].visible" :label="$t('fields.customerGroup')" align="left" prop="kdgrp" />
-        <el-table-column v-if="columns[13].visible" :label="$t('fields.currency')" align="left" prop="waers" />
-        <el-table-column v-if="columns[14].visible" :label="$t('fields.tradeTerms1')" width="100" align="left" prop="inco1" />
-        <el-table-column v-if="columns[15].visible" :label="$t('fields.paymentTerms2')" width="100" align="left" prop="inco2" />
-        <el-table-column v-if="columns[16].visible" :label="$t('fields.accountAssignmentGroup')" width="100" align="left" prop="ktgrd" />
-        <el-table-column v-if="columns[17].visible" :label="$t('fields.taxClassification')" align="left" prop="taxkd" />
-        <el-table-column :label="$t('common.operations')" align="left" class-name="small-padding fixed-width" fixed="right">
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.company')" align="left" prop="bukrs" />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.customerCode')" width="100" align="center" prop="kunnr" />
+        <el-table-column v-if="columns[2].visible" :label="$t('common.fields.name')" width="240" align="left" prop="name" fixed />
+        <el-table-column v-if="columns[3].visible" :label="$t('common.fields.address')" width="260" align="left" prop="address" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.fields.country')" align="left" prop="country" />
+        <el-table-column v-if="columns[5].visible" :label="$t('common.fields.city')" align="left" prop="city" />
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.language')" align="left" prop="language" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.fields.phoneNumber')" width="150" align="left" prop="telNumber" />
+        <el-table-column v-if="columns[8].visible" :label="$t('common.fields.emailAddress')" width="200" align="left" prop="smtpAddr" />
+        <el-table-column v-if="columns[9].visible" :label="$t('common.fields.account')" width="120" align="left" prop="akont" />
+        <el-table-column v-if="columns[10].visible" :label="$t('common.fields.paymentTerms')" align="left" prop="zterm" />
+        <el-table-column v-if="columns[11].visible" :label="$t('common.fields.salesRegion')" align="left" prop="bzirk" />
+        <el-table-column v-if="columns[12].visible" :label="$t('common.fields.customerGroup')" align="left" prop="kdgrp" />
+        <el-table-column v-if="columns[13].visible" :label="$t('common.fields.currency')" align="left" prop="waers" />
+        <el-table-column v-if="columns[14].visible" :label="$t('common.fields.tradeTerms1')" width="100" align="left" prop="inco1" />
+        <el-table-column v-if="columns[15].visible" :label="$t('common.fields.paymentTerms2')" width="100" align="left" prop="inco2" />
+        <el-table-column v-if="columns[16].visible" :label="$t('common.fields.accountAssignmentGroup')" width="100" align="left" prop="ktgrd" />
+        <el-table-column v-if="columns[17].visible" :label="$t('common.fields.taxClassification')" align="left" prop="taxkd" />
+        <el-table-column :label="$t('common.label.operations')" align="left" class-name="small-padding fixed-width" fixed="right">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button v-hasPermi="['wms:customerProfile:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button v-hasPermi="['wms:customerProfile:remove']" link type="danger" icon="Delete" @click="handleDelete(scope.row)"></el-button>
             </el-tooltip>
           </template>
@@ -108,65 +108,65 @@
     <!-- 添加或修改客户档案对话框 -->
     <el-dialog v-model="dialog.visible" :title="translateDialogTitle(dialog.title)" width="600px" append-to-body>
       <el-form ref="customerProfileFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.company')" prop="bukrs">
-          <el-input v-model="form.bukrs" :placeholder="$t('common.enter', { field: $t('fields.company') })" />
+        <el-form-item :label="$t('common.fields.company')" prop="bukrs">
+          <el-input v-model="form.bukrs" :placeholder="$t('common.message.enter', { field: $t('common.fields.company') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.customerCode')" prop="kunnr">
-          <el-input v-model="form.kunnr" :placeholder="$t('common.enter', { field: $t('fields.customerCode') })" />
+        <el-form-item :label="$t('common.fields.customerCode')" prop="kunnr">
+          <el-input v-model="form.kunnr" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerCode') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.name')" prop="name">
-          <el-input v-model="form.name" :placeholder="$t('common.enter', { field: $t('fields.name') })" />
+        <el-form-item :label="$t('common.fields.name')" prop="name">
+          <el-input v-model="form.name" :placeholder="$t('common.message.enter', { field: $t('common.fields.name') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.address')" prop="address">
-          <el-input v-model="form.address" :placeholder="$t('common.enter', { field: $t('fields.address') })" />
+        <el-form-item :label="$t('common.fields.address')" prop="address">
+          <el-input v-model="form.address" :placeholder="$t('common.message.enter', { field: $t('common.fields.address') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.country')" prop="country">
-          <el-input v-model="form.country" :placeholder="$t('common.enter', { field: $t('fields.country') })" />
+        <el-form-item :label="$t('common.fields.country')" prop="country">
+          <el-input v-model="form.country" :placeholder="$t('common.message.enter', { field: $t('common.fields.country') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.city')" prop="city">
-          <el-input v-model="form.city" :placeholder="$t('common.enter', { field: $t('fields.city') })" />
+        <el-form-item :label="$t('common.fields.city')" prop="city">
+          <el-input v-model="form.city" :placeholder="$t('common.message.enter', { field: $t('common.fields.city') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.language')" prop="language">
-          <el-input v-model="form.language" :placeholder="$t('common.enter', { field: $t('fields.language') })" />
+        <el-form-item :label="$t('common.fields.language')" prop="language">
+          <el-input v-model="form.language" :placeholder="$t('common.message.enter', { field: $t('common.fields.language') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.phoneNumber')" prop="telNumber">
-          <el-input v-model="form.telNumber" :placeholder="$t('common.enter', { field: $t('fields.phoneNumber') })" />
+        <el-form-item :label="$t('common.fields.phoneNumber')" prop="telNumber">
+          <el-input v-model="form.telNumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.phoneNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.emailAddress')" prop="smtpAddr">
-          <el-input v-model="form.smtpAddr" :placeholder="$t('common.enter', { field: $t('fields.emailAddress') })" />
+        <el-form-item :label="$t('common.fields.emailAddress')" prop="smtpAddr">
+          <el-input v-model="form.smtpAddr" :placeholder="$t('common.message.enter', { field: $t('common.fields.emailAddress') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.account')" prop="akont">
-          <el-input v-model="form.akont" :placeholder="$t('common.enter', { field: $t('fields.account') })" />
+        <el-form-item :label="$t('common.fields.account')" prop="akont">
+          <el-input v-model="form.akont" :placeholder="$t('common.message.enter', { field: $t('common.fields.account') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.paymentTerms')" prop="zterm">
-          <el-input v-model="form.zterm" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms') })" />
+        <el-form-item :label="$t('common.fields.paymentTerms')" prop="zterm">
+          <el-input v-model="form.zterm" :placeholder="$t('common.message.enter', { field: $t('common.fields.paymentTerms') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.salesRegion')" prop="bzirk">
-          <el-input v-model="form.bzirk" :placeholder="$t('common.enter', { field: $t('fields.salesRegion') })" />
+        <el-form-item :label="$t('common.fields.salesRegion')" prop="bzirk">
+          <el-input v-model="form.bzirk" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesRegion') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.customerGroup')" prop="kdgrp">
-          <el-input v-model="form.kdgrp" :placeholder="$t('common.enter', { field: $t('fields.customerGroup') })" />
+        <el-form-item :label="$t('common.fields.customerGroup')" prop="kdgrp">
+          <el-input v-model="form.kdgrp" :placeholder="$t('common.message.enter', { field: $t('common.fields.customerGroup') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.currency')" prop="waers">
-          <el-input v-model="form.waers" :placeholder="$t('common.enter', { field: $t('fields.currency') })" />
+        <el-form-item :label="$t('common.fields.currency')" prop="waers">
+          <el-input v-model="form.waers" :placeholder="$t('common.message.enter', { field: $t('common.fields.currency') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.tradeTerms1')" prop="inco1">
-          <el-input v-model="form.inco1" :placeholder="$t('common.enter', { field: $t('fields.tradeTerms1') })" />
+        <el-form-item :label="$t('common.fields.tradeTerms1')" prop="inco1">
+          <el-input v-model="form.inco1" :placeholder="$t('common.message.enter', { field: $t('common.fields.tradeTerms1') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.paymentTerms2')" prop="inco2">
-          <el-input v-model="form.inco2" :placeholder="$t('common.enter', { field: $t('fields.paymentTerms2') })" />
+        <el-form-item :label="$t('common.fields.paymentTerms2')" prop="inco2">
+          <el-input v-model="form.inco2" :placeholder="$t('common.message.enter', { field: $t('common.fields.paymentTerms2') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.accountAssignmentGroup')" prop="ktgrd">
-          <el-input v-model="form.ktgrd" :placeholder="$t('common.enter', { field: $t('fields.accountAssignmentGroup') })" />
+        <el-form-item :label="$t('common.fields.accountAssignmentGroup')" prop="ktgrd">
+          <el-input v-model="form.ktgrd" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAssignmentGroup') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.taxClassification')" prop="taxkd">
-          <el-input v-model="form.taxkd" :placeholder="$t('common.enter', { field: $t('fields.taxClassification') })" />
+        <el-form-item :label="$t('common.fields.taxClassification')" prop="taxkd">
+          <el-input v-model="form.taxkd" :placeholder="$t('common.message.enter', { field: $t('common.fields.taxClassification') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -183,24 +183,24 @@ const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const tableKey = ref(1);
 // 创建响应式数组对象
 const columns = ref<FieldOption[]>([
-  { key: 1, label: '公司', visible: true },
-  { key: 2, label: '客户代码', visible: true },
-  { key: 3, label: '名称', visible: true },
-  { key: 4, label: '地址', visible: true },
-  { key: 5, label: '国家', visible: true },
-  { key: 6, label: '城市', visible: true },
-  { key: 7, label: '语言', visible: true },
-  { key: 8, label: '电话号码', visible: true },
-  { key: 9, label: '邮箱地址', visible: true },
-  { key: 10, label: '科目', visible: true },
-  { key: 11, label: '付款条件', visible: true },
-  { key: 12, label: '销售地区', visible: true },
-  { key: 13, label: '客户组', visible: true },
-  { key: 14, label: '币别', visible: true },
-  { key: 15, label: '贸易条件1', visible: true },
-  { key: 16, label: '付款条件2', visible: true },
-  { key: 17, label: '账户分配组', visible: true },
-  { key: 18, label: '税分类', visible: true }
+  { key: 1, label: translateMessage('common.fields.company'), visible: true },
+  { key: 2, label: translateMessage('common.fields.customerCode'), visible: true },
+  { key: 3, label: translateMessage('common.fields.name'), visible: true },
+  { key: 4, label: translateMessage('common.fields.address'), visible: true },
+  { key: 5, label: translateMessage('common.fields.country'), visible: true },
+  { key: 6, label: translateMessage('common.fields.city'), visible: true },
+  { key: 7, label: translateMessage('common.fields.language'), visible: true },
+  { key: 8, label: translateMessage('common.fields.phoneNumber'), visible: true },
+  { key: 9, label: translateMessage('common.fields.emailAddress'), visible: true },
+  { key: 10, label: translateMessage('common.fields.account'), visible: true },
+  { key: 11, label: translateMessage('common.fields.paymentTerms'), visible: true },
+  { key: 12, label: translateMessage('common.fields.salesRegion'), visible: true },
+  { key: 13, label: translateMessage('common.fields.customerGroup'), visible: true },
+  { key: 14, label: translateMessage('common.fields.currency'), visible: true },
+  { key: 15, label: translateMessage('common.fields.tradeTerms1'), visible: true },
+  { key: 16, label: translateMessage('common.fields.paymentTerms2'), visible: true },
+  { key: 17, label: translateMessage('common.fields.accountAssignmentGroup'), visible: true },
+  { key: 18, label: translateMessage('common.fields.taxClassification'), visible: true }
 ]);
 watch(
   columns,
@@ -370,7 +370,7 @@ const submitForm = () => {
       } else {
         await addCustomerProfile(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -382,7 +382,7 @@ const handleDelete = async (row?: CustomerProfileVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('customerRecord', _ids)).finally(() => (loading.value = false));
   await delCustomerProfile(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

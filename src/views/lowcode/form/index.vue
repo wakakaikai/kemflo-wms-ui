@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.formName')" prop="formName">
-              <el-input v-model="queryParams.formName" :placeholder="$t('common.enter', { field: $t('fields.formName') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.formName')" prop="formName">
+              <el-input v-model="queryParams.formName" :placeholder="$t('common.message.enter', { field: $t('common.fields.formName') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.formCode')" prop="formCode">
-              <el-input v-model="queryParams.formCode" :placeholder="$t('common.enter', { field: $t('fields.formCode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.formCode')" prop="formCode">
+              <el-input v-model="queryParams.formCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.formCode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,10 +23,10 @@
       <template #header>
         <el-row :gutter="10">
           <el-col :span="1.5">
-            <el-button v-hasPermi="['lowcode:form:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.add') }}</el-button>
+            <el-button v-hasPermi="['lowcode:form:add']" type="primary" plain icon="Plus" @click="handleAdd">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['lowcode:form:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.delete') }}</el-button>
+            <el-button v-hasPermi="['lowcode:form:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
         </el-row>
@@ -34,22 +34,22 @@
 
       <el-table v-loading="loading" :data="formList" border stripe @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="50" align="center" />
-        <el-table-column :label="$t('fields.formName')" prop="formName" min-width="140" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.formCode')" prop="formCode" min-width="140" show-overflow-tooltip />
-        <el-table-column :label="$t('common.createdAt')" prop="createTime" width="170" align="center">
+        <el-table-column :label="$t('common.fields.formName')" prop="formName" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.formCode')" prop="formCode" min-width="140" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.createdAt')" prop="createTime" width="170" align="center">
           <template #default="scope">{{ proxy?.parseTime(scope.row.createTime) }}</template>
         </el-table-column>
-        <el-table-column :label="$t('common.status')" prop="status" width="90" align="center">
+        <el-table-column :label="$t('common.label.status')" prop="status" width="90" align="center">
           <template #default="scope">
             <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.operations')" align="center" width="320" fixed="right">
+        <el-table-column :label="$t('common.label.operations')" align="center" width="320" fixed="right">
           <template #default="scope">
-            <el-button v-hasPermi="['lowcode:form:edit']" link type="primary" icon="Edit" @click="handleEdit(scope.row)">{{ $t('fields.edit') }}</el-button>
-            <el-button v-hasPermi="['lowcode:form:design']" link type="primary" icon="Brush" @click="handleDesign(scope.row)">设计表单</el-button>
-            <el-button v-hasPermi="['lowcode:record:list']" link type="primary" icon="Tickets" @click="handleData(scope.row)">{{ $t('pages.formData') }}</el-button>
-            <el-button link type="primary" icon="Link" @click="handleAccessUrl(scope.row)">配置地址</el-button>
+            <el-button v-hasPermi="['lowcode:form:edit']" link type="primary" icon="Edit" @click="handleEdit(scope.row)">{{ $t('common.fields.edit') }}</el-button>
+            <el-button v-hasPermi="['lowcode:form:design']" link type="primary" icon="Brush" @click="handleDesign(scope.row)">{{ $t('lowcode.form.designForm') }}</el-button>
+            <el-button v-hasPermi="['lowcode:record:list']" link type="primary" icon="Tickets" @click="handleData(scope.row)">{{ $t('lowcode.form.formData') }}</el-button>
+            <el-button link type="primary" icon="Link" @click="handleAccessUrl(scope.row)">{{ $t('lowcode.form.configureAddress') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -59,26 +59,26 @@
 
     <FormMetaDialog ref="metaDialogRef" @success="getList" />
 
-    <el-dialog v-model="accessVisible" title="配置地址" width="560px" append-to-body>
+    <el-dialog v-model="accessVisible" :title="$t('lowcode.form.configureAddress')" width="560px" append-to-body>
       <el-form label-width="88px">
-        <el-form-item label="设计地址">
+        <el-form-item :label="$t('lowcode.auto.designAddress_848f42')">
           <el-input :model-value="designUrl" readonly>
             <template #append>
-              <el-button @click="copyText(designUrl)">{{ $t('fields.copy') }}</el-button>
+              <el-button @click="copyText(designUrl)">{{ $t('common.fields.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item label="填报地址">
+        <el-form-item :label="$t('lowcode.auto.fillInTheAddress_4b9f63')">
           <el-input :model-value="fillUrl" readonly>
             <template #append>
-              <el-button @click="copyText(fillUrl)">{{ $t('fields.copy') }}</el-button>
+              <el-button @click="copyText(fillUrl)">{{ $t('common.fields.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.dataAddress')">
+        <el-form-item :label="$t('common.label.dataAddress')">
           <el-input :model-value="dataUrl" readonly>
             <template #append>
-              <el-button @click="copyText(dataUrl)">{{ $t('fields.copy') }}</el-button>
+              <el-button @click="copyText(dataUrl)">{{ $t('common.fields.copy') }}</el-button>
             </template>
           </el-input>
         </el-form-item>
@@ -171,15 +171,15 @@ function handleAccessUrl(row: FormVO) {
 async function handleDelete(row?: FormVO) {
   const deleteIds = row?.id ? [row.id] : ids.value;
   if (!deleteIds.length) return;
-  await ElMessageBox.confirm(translateMessage('feedback.deleteSelectedForms'), translateMessage('common.prompt'), { type: 'warning' });
+  await ElMessageBox.confirm(translateMessage('lowcode.form.deleteSelectedForms'), translateMessage('common.message.prompt'), { type: 'warning' });
   await delForm(deleteIds.join(','));
-  ElMessage.success(translateMessage('common.deleted'));
+  ElMessage.success(translateMessage('common.message.deleted'));
   getList();
 }
 
 async function copyText(text: string) {
   await navigator.clipboard.writeText(text);
-  ElMessage.success(translateMessage('feedback.copied'));
+  ElMessage.success(translateMessage('common.message.copied'));
 }
 
 getList();

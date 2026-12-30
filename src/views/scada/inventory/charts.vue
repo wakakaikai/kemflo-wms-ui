@@ -6,7 +6,7 @@
         <img src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click="toggleFullscreen" />
       </div>
       <div class="header-center" @click="showSettingDialog">
-        <h2>出货看板</h2>
+        <h2>{{ $t('scada.auto.shipmentDashboard_53a204') }}</h2>
       </div>
       <div class="header-right">
         <div class="current-time">{{ currentDateTime }}</div>
@@ -19,64 +19,64 @@
         <el-col :span="6">
           <div class="top-item-box item-box-one" style="display: flex">
             <div style="flex: 2; height: 100%">
-              <div>今日出货</div>
+              <div>{{ $t('scada.auto.shipmentsToday_9475f7') }}</div>
               <div style="text-align: center; margin-top: 30px">
                 <span style="font-size: 26px; font-weight: bold">{{ stats.today }}</span>
               </div>
             </div>
             <div style="flex: 3; display: flex; flex-direction: column; justify-content: space-evenly">
-              <div>待出货：{{ stats.pending }}</div>
-              <div>昨日出货：{{ stats.yesterday }}</div>
-              <div>本周平均：{{ stats.weekAvg }}</div>
-              <div>本月累计：{{ stats.monthTotal }}</div>
+              <div>{{ $t('scada.auto.pendingShipment_f56064') }}{{ stats.pending }}</div>
+              <div>{{ $t('scada.auto.yesterdaySShipments_1b5847') }}{{ stats.yesterday }}</div>
+              <div>{{ $t('scada.auto.thisWeekSAverage_7f2e18') }}{{ stats.weekAvg }}</div>
+              <div>{{ $t('scada.auto.cumulativeForThisMonth_7b948c') }}{{ stats.monthTotal }}</div>
             </div>
           </div>
         </el-col>
         <el-col :span="6">
           <div class="top-item-box item-box-two" style="display: flex">
             <div style="flex: 2; height: 100%">
-              <div>紧急订单</div>
+              <div>{{ $t('scada.auto.rushOrder_147ade') }}</div>
               <div style="text-align: center; margin-top: 30px">
                 <span style="font-size: 26px; font-weight: bold">{{ stats.urgent }}</span>
               </div>
             </div>
             <div style="flex: 3; display: flex; flex-direction: column; justify-content: space-evenly">
-              <div>今日紧急：{{ stats.urgentToday }}</div>
-              <div>昨日紧急：{{ stats.urgentYesterday }}</div>
-              <div>超时订单：{{ stats.overdue }}</div>
-              <div>准时率：{{ stats.onTimeRate }}%</div>
+              <div>{{ $t('scada.auto.urgentToday_db1a6a') }}{{ stats.urgentToday }}</div>
+              <div>{{ $t('scada.auto.urgentOrdersYesterday_0a8027') }}{{ stats.urgentYesterday }}</div>
+              <div>{{ $t('scada.auto.overdueOrders_e6d7b7') }}{{ stats.overdue }}</div>
+              <div>{{ $t('scada.auto.onTimeRate_6a4078') }}{{ stats.onTimeRate }}%</div>
             </div>
           </div>
         </el-col>
         <el-col :span="6">
           <div class="top-item-box item-box-three" style="display: flex">
             <div style="flex: 2; height: 100%">
-              <div>运输方式</div>
+              <div>{{ $t('scada.auto.shippingMethod_a8c519') }}</div>
               <div style="text-align: center; margin-top: 30px">
                 <span style="font-size: 26px; font-weight: bold">{{ stats.transportType }}</span>
               </div>
             </div>
             <div style="flex: 3; display: flex; flex-direction: column; justify-content: space-evenly">
-              <div>快递：{{ stats.express }}</div>
-              <div>物流：{{ stats.logistics }}</div>
-              <div>自提：{{ stats.selfPickup }}</div>
-              <div>其他：{{ stats.other }}</div>
+              <div>{{ $t('scada.auto.expressDelivery_1f8d29') }}{{ stats.express }}</div>
+              <div>{{ $t('scada.auto.freight_03a8e7') }}{{ stats.logistics }}</div>
+              <div>{{ $t('scada.auto.customerPickup_0acc4e') }}{{ stats.selfPickup }}</div>
+              <div>{{ $t('scada.auto.other_e6b975') }}{{ stats.other }}</div>
             </div>
           </div>
         </el-col>
         <el-col :span="6">
           <div class="top-item-box item-box-four" style="display: flex">
             <div style="flex: 2; height: 100%">
-              <div>异常</div>
+              <div>{{ $t('common.label.exception') }}</div>
               <div style="text-align: center; margin-top: 30px">
                 <span style="font-size: 26px; font-weight: bold">{{ stats.exception }}</span>
               </div>
             </div>
             <div style="flex: 3; display: flex; flex-direction: column; justify-content: space-evenly">
-              <div>今日异常：{{ stats.exceptionToday }}</div>
-              <div>昨日异常：{{ stats.exceptionYesterday }}</div>
-              <div>破损：{{ stats.damaged }}</div>
-              <div>缺货：{{ stats.shortage }}</div>
+              <div>{{ $t('scada.auto.todaySExceptions_1c5721') }}{{ stats.exceptionToday }}</div>
+              <div>{{ $t('scada.auto.yesterdaySExceptions_d04030') }}{{ stats.exceptionYesterday }}</div>
+              <div>{{ $t('scada.auto.damaged_c7f918') }}{{ stats.damaged }}</div>
+              <div>{{ $t('scada.auto.outOfStock_c6c373') }}{{ stats.shortage }}</div>
             </div>
           </div>
         </el-col>
@@ -87,7 +87,7 @@
     <div class="station-middle">
       <el-card class="box-card" shadow="never">
         <div class="card-header" v-show="!isFullscreen">
-          <div class="card-title">今日出货明细</div>
+          <div class="card-title">{{ $t('scada.auto.todaySShipmentDetails_46e748') }}</div>
         </div>
         <div class="scroll-wrapper">
           <div class="scroll-container">
@@ -127,7 +127,7 @@
       <el-row :gutter="12">
         <el-col :span="12">
           <el-card class="box-card" shadow="never">
-            <div class="card-title" v-show="!isFullscreen">出货趋势</div>
+            <div class="card-title" v-show="!isFullscreen">{{ $t('scada.auto.shipmentTrend_80caf8') }}</div>
             <div style="height: calc(100% - 30px)">
               <div ref="trendChart" style="height: 100%"></div>
             </div>
@@ -135,7 +135,7 @@
         </el-col>
         <el-col :span="12">
           <el-card class="box-card" shadow="never">
-            <div class="card-title" v-show="!isFullscreen">出货客户</div>
+            <div class="card-title" v-show="!isFullscreen">{{ $t('scada.auto.shipmentCustomer_597c68') }}</div>
             <div style="height: calc(100% - 30px)">
               <div ref="customerChart" style="height: 100%"></div>
             </div>
@@ -145,44 +145,44 @@
     </div>
 
     <!-- 出货详情对话框 -->
-    <el-dialog v-model="detailVisible" title="出货详情" width="60%">
+    <el-dialog v-model="detailVisible" :title="$t('scada.auto.shipmentDetails_f48505')" width="60%">
       <el-descriptions :column="2" border>
-        <el-descriptions-item :label="$t('fields.orderNumber')">{{ currentShipment.orderNo }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('fields.customerName')">{{ currentShipment.customerName }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('pages.productCode')">{{ currentShipment.productCode }}</el-descriptions-item>
-        <el-descriptions-item label="产品名称">{{ currentShipment.productName }}</el-descriptions-item>
-        <el-descriptions-item label="规格型号">{{ currentShipment.specification }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('fields.batchNumber')">{{ currentShipment.batchNo }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('pageLabels.shipmentQuantity')">{{ currentShipment.quantity }} {{ currentShipment.unit }}</el-descriptions-item>
-        <el-descriptions-item label="运输方式">{{ currentShipment.transportType }}</el-descriptions-item>
-        <el-descriptions-item label="物流单号">{{ currentShipment.trackingNo || '暂无' }}</el-descriptions-item>
-        <el-descriptions-item label="计划时间">{{ currentShipment.planTime }}</el-descriptions-item>
-        <el-descriptions-item label="实际时间">{{ currentShipment.actualTime || '未完成' }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('common.status')">{{ currentShipment.status }}</el-descriptions-item>
-        <el-descriptions-item :label="$t('common.remark')">{{ currentShipment.remark || '无' }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.fields.orderNumber')">{{ currentShipment.orderNo }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.fields.customerName')">{{ currentShipment.customerName }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.productCode')">{{ currentShipment.productCode }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('scada.auto.productName_abc0ac')">{{ currentShipment.productName }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.specificationAndModel')">{{ currentShipment.specification }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.fields.batchNumber')">{{ currentShipment.batchNo }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.shipmentQuantity')">{{ currentShipment.quantity }} {{ currentShipment.unit }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('scada.auto.shippingMethod_a8c519')">{{ currentShipment.transportType }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('scada.auto.shippingTrackingNumber_c2ece8')">{{ currentShipment.trackingNo || $t('scada.auto.noneAtPresent_5dbd01') }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('scada.auto.scheduledTime_be81ea')">{{ currentShipment.planTime }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.actualTime')">{{ currentShipment.actualTime || $t('scada.auto.incomplete_b61b08') }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.status')">{{ currentShipment.status }}</el-descriptions-item>
+        <el-descriptions-item :label="$t('common.label.remark')">{{ currentShipment.remark || $t('workflow.common.none') }}</el-descriptions-item>
       </el-descriptions>
       <template #footer>
-        <el-button @click="detailVisible = false">{{ $t('common.close') }}</el-button>
-        <el-button type="primary" @click="printShipment">打印出货单</el-button>
+        <el-button @click="detailVisible = false">{{ $t('common.action.close') }}</el-button>
+        <el-button type="primary" @click="printShipment">{{ $t('scada.inventory.printDispatchNote') }}</el-button>
       </template>
     </el-dialog>
 
     <!-- 设置对话框 -->
-    <el-dialog v-model="settingVisible" title="看板设置" width="500px">
+    <el-dialog v-model="settingVisible" :title="$t('scada.common.dashboardSettings')" width="500px">
       <el-form :model="settingForm" label-width="120px">
-        <el-form-item label="查询日期">
-          <el-date-picker v-model="settingForm.queryDate" type="date" value-format="YYYY-MM-DD" placeholder="选择日期" style="width: 100%" />
+        <el-form-item :label="$t('scada.auto.queryDate_40ae08')">
+          <el-date-picker v-model="settingForm.queryDate" type="date" value-format="YYYY-MM-DD" :placeholder="$t('common.label.selectDate')" style="width: 100%" />
         </el-form-item>
-        <el-form-item label="启用滚动">
+        <el-form-item :label="$t('scada.auto.enableScrolling_dd4c67')">
           <el-switch v-model="settingForm.enableScroll" />
         </el-form-item>
-        <el-form-item :label="$t('pageLabels.scrollSpeed')">
+        <el-form-item :label="$t('scada.common.scrollSpeed')">
           <el-slider v-model="settingForm.scrollSpeed" :min="0.1" :max="2" :step="0.1" show-input :disabled="!settingForm.enableScroll" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="settingVisible = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSettings">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="settingVisible = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.action.confirm') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -229,7 +229,7 @@ const shipmentList = ref([
     productName: '智能控制器',
     specification: 'V2.0',
     quantity: 120,
-    unit: '个',
+    unit: translateMessage('common.label.items'),
     batchNo: 'B20230801',
     transportType: '快递',
     status: '已发货',
@@ -245,7 +245,7 @@ const shipmentList = ref([
     productName: '温度传感器',
     specification: 'T-100',
     quantity: 300,
-    unit: '个',
+    unit: translateMessage('common.label.items'),
     batchNo: 'B20230802',
     transportType: '物流',
     status: '待发货',
@@ -261,7 +261,7 @@ const shipmentList = ref([
     productName: '压力传感器',
     specification: 'P-200',
     quantity: 150,
-    unit: '个',
+    unit: translateMessage('common.label.items'),
     batchNo: 'B20230803',
     transportType: '快递',
     status: '已发货',
@@ -277,7 +277,7 @@ const shipmentList = ref([
     productName: '智能控制器',
     specification: 'V2.0',
     quantity: 80,
-    unit: '个',
+    unit: translateMessage('common.label.items'),
     batchNo: 'B20230801',
     transportType: '自提',
     status: '待发货',
@@ -293,7 +293,7 @@ const shipmentList = ref([
     productName: '流量计',
     specification: 'F-150',
     quantity: 45,
-    unit: '台',
+    unit: translateMessage('scada.auto.unitS_dda4f8'),
     batchNo: 'B20230804',
     transportType: '物流',
     status: '已发货',
@@ -309,7 +309,7 @@ const shipmentList = ref([
     productName: '温度传感器',
     specification: 'T-100',
     quantity: 200,
-    unit: '个',
+    unit: translateMessage('common.label.items'),
     batchNo: 'B20230802',
     transportType: '快递',
     status: '紧急',
@@ -325,7 +325,7 @@ const shipmentList = ref([
     productName: '压力传感器',
     specification: 'P-200',
     quantity: 90,
-    unit: '个',
+    unit: translateMessage('common.label.items'),
     batchNo: 'B20230803',
     transportType: '快递',
     status: '已发货',
@@ -341,7 +341,7 @@ const shipmentList = ref([
     productName: '液位计',
     specification: 'L-200',
     quantity: 30,
-    unit: '台',
+    unit: translateMessage('scada.auto.unitS_dda4f8'),
     batchNo: 'B20230805',
     transportType: '快递',
     status: '已发货',
@@ -357,7 +357,7 @@ const shipmentList = ref([
     productName: '智能控制器',
     specification: 'V2.0',
     quantity: 60,
-    unit: '个',
+    unit: translateMessage('common.label.items'),
     batchNo: 'B20230801',
     transportType: '物流',
     status: '待发货',
@@ -516,7 +516,7 @@ const initTrendChart = () => {
     },
     series: [
       {
-        name: '计划出货',
+        name: translateMessage('scada.auto.plannedShipment_b964cf'),
         type: 'line',
         smooth: true,
         data: [65, 72, 78, 82, 89, 86, 92],
@@ -547,7 +547,7 @@ const initTrendChart = () => {
         }
       },
       {
-        name: '实际出货',
+        name: translateMessage('scada.auto.actualShipment_24a0b4'),
         type: 'line',
         smooth: true,
         data: [60, 70, 75, 80, 85, 86, 88],
@@ -578,7 +578,7 @@ const initTrendChart = () => {
         }
       },
       {
-        name: '紧急订单',
+        name: translateMessage('scada.auto.rushOrder_147ade'),
         type: 'bar',
         barWidth: '30%',
         data: [2, 1, 3, 2, 4, 3, 5],
@@ -613,7 +613,7 @@ const initCustomerChart = () => {
     },
     series: [
       {
-        name: '客户出货',
+        name: translateMessage('scada.auto.customerShipment_8be62e'),
         type: 'pie',
         radius: ['50%', '70%'],
         avoidLabelOverlap: false,
@@ -638,11 +638,11 @@ const initCustomerChart = () => {
           show: false
         },
         data: [
-          { value: 35, name: '客户A' },
-          { value: 25, name: '客户B' },
-          { value: 18, name: '客户C' },
-          { value: 12, name: '客户D' },
-          { value: 10, name: '其他' }
+          { value: 35, name: translateMessage('scada.auto.customerA_b4c9cf') },
+          { value: 25, name: translateMessage('scada.auto.customerB_b7e13f') },
+          { value: 18, name: translateMessage('scada.auto.customerC_1de6f6') },
+          { value: 12, name: translateMessage('scada.auto.customerD_b75a04') },
+          { value: 10, name: translateMessage('common.label.other') }
         ]
       }
     ]
@@ -727,7 +727,7 @@ const saveSettings = () => {
 // 全屏切换
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
+    ElMessage.warning(translateMessage('scada.common.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

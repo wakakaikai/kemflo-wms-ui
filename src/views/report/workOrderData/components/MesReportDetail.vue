@@ -2,12 +2,10 @@
   <div class="mes-report-detail">
     <el-tabs v-model="activeTab" @tab-click="handleTabClick">
       <!-- 员工上线情况 -->
-      <el-tab-pane label="员工打卡明细" name="employee">
+      <el-tab-pane :label="$t('report.auto.employeeClockInOut_1074eb')" name="employee">
         <template #label>
           <span class="tab-label">
-            <el-icon><User /></el-icon>
-            员工打卡明细
-            <el-badge :value="employeeTotal" :max="999" class="tab-badge" v-if="employeeTotal > 0" />
+            <el-icon><User /></el-icon> {{ $t('report.auto.employeeClockInOut_1074eb') }} <el-badge :value="employeeTotal" :max="999" class="tab-badge" v-if="employeeTotal > 0" />
           </span>
         </template>
         <div v-if="activeTab === 'employee'" class="tab-content-wrapper">
@@ -16,12 +14,10 @@
       </el-tab-pane>
 
       <!-- 异常工时明细 -->
-      <el-tab-pane label="异常时间明细" name="abnormal">
+      <el-tab-pane :label="$t('report.auto.detailsOfAbnormalTime_f82abb')" name="abnormal">
         <template #label>
           <span class="tab-label">
-            <el-icon><Warning /></el-icon>
-            异常时间明细
-            <el-badge :value="abnormalTotal" :max="999" class="tab-badge" v-if="abnormalTotal > 0" />
+            <el-icon><Warning /></el-icon> {{ $t('report.auto.detailsOfAbnormalTime_f82abb') }} <el-badge :value="abnormalTotal" :max="999" class="tab-badge" v-if="abnormalTotal > 0" />
           </span>
         </template>
         <div v-if="activeTab === 'abnormal'" class="tab-content-wrapper">

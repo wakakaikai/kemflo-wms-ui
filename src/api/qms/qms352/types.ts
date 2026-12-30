@@ -19,7 +19,7 @@ export type Qms352ExcelBizType =
   | 'faiArchive'
   | 'patArchive'
   | 'fqcArchive'
-  | 'ortArchive'
+  | 'processIssue'
   | 'bftArchive'
   | 'productSnTrace'
   | 'repairRecord'

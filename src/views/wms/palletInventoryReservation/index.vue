@@ -9,7 +9,7 @@ NEW_FILE_CODE
             <template #header>
               <el-row :gutter="10" class="mb8">
                 <el-col :span="1.5">
-                  <span>{{ $t('entity.palletStockDetail') }}</span>
+                  <span>{{ $t('common.entity.palletStockDetail') }}</span>
                 </el-col>
                 <right-toolbar v-model:showSearch="showSearch" :columns="columns" @queryTable="getList"></right-toolbar>
               </el-row>
@@ -17,22 +17,22 @@ NEW_FILE_CODE
 
             <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
               <!-- 默认显示的搜索项 -->
-              <el-form-item :label="$t('fields.warehouseCode')" prop="warehouseCode">
-                <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.enter', { field: $t('fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.warehouseCode')" prop="warehouseCode">
+                <el-input v-model="queryParams.warehouseCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.warehouseCode') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
 
-              <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNoStr">
-                <el-input v-model="queryParams.workOrderNoStr" :placeholder="$t('common.enter', { field: $t('fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" readonly>
+              <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNoStr">
+                <el-input v-model="queryParams.workOrderNoStr" :placeholder="$t('common.message.enter', { field: $t('common.fields.workOrderNumber') })" clearable @keyup.enter="handleQuery" readonly>
                   <template #append>
-                    <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('pageLabels.enterMultipleWorkOrders')" />
+                    <el-button icon="CopyDocument" @click="openBatchInputDialog" :title="$t('wms.common.enterMultipleWorkOrders')" />
                   </template>
                 </el-input>
               </el-form-item>
 
               <!-- 高级搜索项，默认隐藏 -->
               <div v-show="showAdvancedSearch">
-                <el-form-item :label="$t('fields.materialCode')" prop="itemCode">
-                  <el-input v-model="queryParams.itemCode" :placeholder="$t('common.enter', { field: $t('fields.materialCode') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.materialCode')" prop="itemCode">
+                  <el-input v-model="queryParams.itemCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialCode') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
 <!--                <el-form-item label="工单号" prop="workOrderNo">
                   <el-input v-model="queryParams.workOrderNo" placeholder="请输入工单号" clearable @keyup.enter="handleQuery" />
@@ -51,10 +51,10 @@ NEW_FILE_CODE
               </div>
 
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery" :loading="loading">{{ $t('common.action.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
                 <el-button link type="primary" @click="toggleAdvancedSearch">
-                  {{ showAdvancedSearch ? '收起' : '高级搜索' }}
+                  {{ showAdvancedSearch ? $t('wms.auto.close_5d5815') : $t('wms.auto.advancedSearch_83af44') }}
                   <el-icon class="el-icon--right">
                     <ArrowDown v-if="!showAdvancedSearch" />
                     <ArrowUp v-else />
@@ -67,34 +67,34 @@ NEW_FILE_CODE
             <div class="search-result">
               <el-table ref="inventoryTableRef" :data="palletInventoryList" height="300" border v-loading="loading" @selection-change="handleSelectionChange">
                 <el-table-column type="selection" width="55" align="center" />
-                <el-table-column v-if="columns[0].visible" :label="$t('fields.palletNumber')" align="center" prop="palletCode" fixed="left" />
-                <el-table-column v-if="columns[1].visible" :label="$t('fields.materialCode')" align="left" prop="itemCode" />
-                <el-table-column v-if="columns[2].visible" :label="$t('fields.materialName')" align="center" prop="itemName" max-width="200" show-overflow-tooltip />
-                <el-table-column v-if="columns[3].visible" :label="$t('fields.batchNumber')" align="center" prop="batchCode" />
-                <el-table-column v-if="columns[4].visible" :label="$t('pageLabels.nextProcessLabel')" align="center" prop="nextStepOrderNo">
+                <el-table-column v-if="columns[0].visible" :label="$t('common.fields.palletNumber')" align="center" prop="palletCode" fixed="left" />
+                <el-table-column v-if="columns[1].visible" :label="$t('common.fields.materialCode')" align="left" prop="itemCode" />
+                <el-table-column v-if="columns[2].visible" :label="$t('common.fields.materialName')" align="center" prop="itemName" max-width="200" show-overflow-tooltip />
+                <el-table-column v-if="columns[3].visible" :label="$t('common.fields.batchNumber')" align="center" prop="batchCode" />
+                <el-table-column v-if="columns[4].visible" :label="$t('common.label.nextProcessLabel')" align="center" prop="nextStepOrderNo">
                   <template #default="scope">
                     <span>{{ scope.row.nextStepOrderNo || '-' }} {{ scope.row.nextStepWorkCenter || '' }}</span>
                   </template>
                 </el-table-column>
-                <el-table-column v-if="columns[5].visible" label="下制程单位" align="center" prop="nextStepOrderNo">
+                <el-table-column v-if="columns[5].visible" :label="$t('common.label.nextOperationUnit')" align="center" prop="nextStepOrderNo">
                   <template #default="scope">
                     <span>{{ scope.row.nextStepOrderNo ? scope.row.nextStepDeptName : '-' }}</span>
                   </template>
                 </el-table-column>
-                <el-table-column v-if="columns[6].visible" :label="$t('fields.unrestrictedQuantity')" align="center" prop="availableQuantity" min-width="90" />
-                <el-table-column v-if="columns[7].visible" :label="$t('fields.inspectionQuantity')" align="center" prop="inspectionQuantity" />
-                <el-table-column v-if="columns[8].visible" :label="$t('fields.blockedQuantity')" align="center" prop="blockedQuantity" />
-                <el-table-column v-if="columns[9].visible" :label="$t('fields.specialStock')" align="center" prop="specialInventoryFlag">
+                <el-table-column v-if="columns[6].visible" :label="$t('common.fields.unrestrictedQuantity')" align="center" prop="availableQuantity" min-width="90" />
+                <el-table-column v-if="columns[7].visible" :label="$t('common.fields.inspectionQuantity')" align="center" prop="inspectionQuantity" />
+                <el-table-column v-if="columns[8].visible" :label="$t('common.fields.blockedQuantity')" align="center" prop="blockedQuantity" />
+                <el-table-column v-if="columns[9].visible" :label="$t('common.fields.specialStock')" align="center" prop="specialInventoryFlag">
                   <template #default="scope">
                     <dict-tag :options="wms_inventory_special_flag" :value="scope.row.specialInventoryFlag" />
                   </template>
                 </el-table-column>
-                <el-table-column v-if="columns[10].visible" :label="$t('fields.businessPartner')" align="center" prop="businessCode" />
-                <el-table-column v-if="columns[11].visible" :label="$t('fields.partnerName')" align="center" prop="businessName" show-overflow-tooltip />
-                <el-table-column v-if="columns[12].visible" :label="$t('fields.unit')" align="center" prop="unit" />
-                <el-table-column v-if="columns[13].visible" :label="$t('fields.warehouseCode')" align="center" prop="warehouseCode" />
-                <el-table-column v-if="columns[14].visible" :label="$t('fields.storageAreaCode')" align="center" prop="areaCode" />
-                <el-table-column v-if="columns[15].visible" :label="$t('fields.locationCode')" align="center" prop="locationCode" />
+                <el-table-column v-if="columns[10].visible" :label="$t('common.fields.businessPartner')" align="center" prop="businessCode" />
+                <el-table-column v-if="columns[11].visible" :label="$t('common.fields.partnerName')" align="center" prop="businessName" show-overflow-tooltip />
+                <el-table-column v-if="columns[12].visible" :label="$t('common.fields.unit')" align="center" prop="unit" />
+                <el-table-column v-if="columns[13].visible" :label="$t('common.fields.warehouseCode')" align="center" prop="warehouseCode" />
+                <el-table-column v-if="columns[14].visible" :label="$t('common.fields.storageAreaCode')" align="center" prop="areaCode" />
+                <el-table-column v-if="columns[15].visible" :label="$t('common.fields.locationCode')" align="center" prop="locationCode" />
               </el-table>
 
               <pagination v-show="total > 0" :total="total" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" @pagination="getList" />
@@ -113,13 +113,13 @@ NEW_FILE_CODE
           <el-card shadow="never">
             <template #header>
               <div class="reservation-header">
-                <span class="header-title">预约列表</span>
+                <span class="header-title">{{ $t('wms.auto.appointmentList_89f59c') }}</span>
                 <div class="header-actions">
                   <el-radio-group v-model="reservationMode" @change="handleReservationModeChange">
-                    <el-radio-button label="fixed">{{ $t('pages.fixedLocation') }}</el-radio-button>
-                    <el-radio-button label="multiple">{{ $t('pages.multipleLocations') }}</el-radio-button>
+                    <el-radio-button label="fixed">{{ $t('wms.common.fixedLocation') }}</el-radio-button>
+                    <el-radio-button label="multiple">{{ $t('wms.common.multipleLocations') }}</el-radio-button>
                   </el-radio-group>
-                  <el-button type="danger" @click="clearReservationList" :disabled="reservationList.length === 0">{{ $t('pages.clearList') }}</el-button>
+                  <el-button type="danger" @click="clearReservationList" :disabled="reservationList.length === 0">{{ $t('wms.common.clearList') }}</el-button>
                 </div>
               </div>
             </template>
@@ -129,10 +129,10 @@ NEW_FILE_CODE
               <el-form :model="fixedReservationForm" ref="fixedReservationFormRef" label-width="auto" :inline="true">
                 <el-row :gutter="20">
                   <el-col :sm="24" :md="8" :lg="8" v-if="reservationMode === 'fixed'">
-                    <el-form-item :label="$t('fields.destinationLocation')" prop="targetLocationCode" :rules="[{ required: true, message: $t('common.enterTargetLocation'), trigger: 'blur' }]">
+                    <el-form-item :label="$t('common.fields.destinationLocation')" prop="targetLocationCode" :rules="[{ required: true, message: $t('wms.common.enterTargetLocation'), trigger: 'blur' }]">
                       <el-input
                         v-model.trim="fixedReservationForm.targetLocationCode"
-                        :placeholder="$t('common.enterTargetLocation')"
+                        :placeholder="$t('wms.common.enterTargetLocation')"
                         clearable
                         @keydown.tab.prevent="locationCodeKeyDownTab(fixedReservationForm.targetLocationCode)"
                         @keydown.enter.prevent="locationCodeKeyDownTab(fixedReservationForm.targetLocationCode)"
@@ -162,29 +162,29 @@ NEW_FILE_CODE
 
             <el-table :data="reservationList" border style="width: 100%" v-loading="tableLoading" max-height="400">
               <el-table-column type="index" width="50" align="center" />
-              <el-table-column :label="$t('fields.palletNumber')" prop="palletCode" />
+              <el-table-column :label="$t('common.fields.palletNumber')" prop="palletCode" />
               <!--              <el-table-column label="工单号" prop="workOrderNo" />-->
-              <el-table-column :label="$t('fields.materialCode')" prop="itemCode" />
-              <el-table-column :label="$t('fields.materialName')" prop="itemName" show-overflow-tooltip />
-              <el-table-column :label="$t('fields.batchNumber')" prop="batchCode" show-overflow-tooltip />
-              <el-table-column :label="$t('fields.sourceLocationInformation')" width="200">
+              <el-table-column :label="$t('common.fields.materialCode')" prop="itemCode" />
+              <el-table-column :label="$t('common.fields.materialName')" prop="itemName" show-overflow-tooltip />
+              <el-table-column :label="$t('common.fields.batchNumber')" prop="batchCode" show-overflow-tooltip />
+              <el-table-column :label="$t('common.fields.sourceLocationInformation')" width="200">
                 <template #default="scope">
                   <div>
-                    <div>仓库：{{ scope.row.warehouseCode }}</div>
-                    <div>库区：{{ scope.row.areaCode }}</div>
-                    <div>库位：{{ scope.row.locationCode }}</div>
+                    <div>{{ $t('wms.auto.warehouse_2a9fcc') }}{{ scope.row.warehouseCode }}</div>
+                    <div>{{ $t('wms.auto.warehouseArea_e48de8') }}{{ scope.row.areaCode }}</div>
+                    <div>{{ $t('wms.auto.storageLocation_a064b5') }}{{ scope.row.locationCode }}</div>
                   </div>
                 </template>
               </el-table-column>
-              <el-table-column label="可用数量" prop="availableQuantity" align="center" min-width="90" />
-              <el-table-column :label="$t('fields.unit')" prop="unit" align="center" />
+              <el-table-column :label="$t('wms.common.availableQuantity')" prop="availableQuantity" align="center" min-width="90" />
+              <el-table-column :label="$t('common.fields.unit')" prop="unit" align="center" />
 
               <!-- 多库位模式下显示独立的目标库位设置 -->
-              <el-table-column :label="$t('fields.destinationLocation')" width="220" v-if="reservationMode === 'multiple'">
+              <el-table-column :label="$t('common.fields.destinationLocation')" width="220" v-if="reservationMode === 'multiple'">
                 <template #default="scope">
                   <el-input
                     v-model.trim="scope.row.targetLocationCode"
-                    :placeholder="$t('common.enterTargetLocation')"
+                    :placeholder="$t('wms.common.enterTargetLocation')"
                     clearable
                     @keydown.tab.prevent="locationCodeKeyDownTab(scope.row.targetLocationCode)"
                     @keydown.enter.prevent="locationCodeKeyDownTab(scope.row.targetLocationCode)"
@@ -196,13 +196,13 @@ NEW_FILE_CODE
                 </template>
               </el-table-column>
 
-              <el-table-column :label="$t('fields.reservedQuantity')" width="130">
+              <el-table-column :label="$t('common.fields.reservedQuantity')" width="130">
                 <template #default="scope">
                   <el-input-number v-model="scope.row.reservationQuantity" :min="0" :max="scope.row.availableQuantity" :precision="3" controls-position="right" style="width: 100%" />
                 </template>
               </el-table-column>
               <!--              <el-table-column label="备注" prop="remark" show-overflow-tooltip />-->
-              <el-table-column :label="$t('common.operations')" width="80" align="center">
+              <el-table-column :label="$t('common.label.operations')" width="80" align="center">
                 <template #default="scope">
                   <el-button type="danger" link icon="Delete" @click="removeFromReservationList(scope.$index)"></el-button>
                 </template>
@@ -210,7 +210,7 @@ NEW_FILE_CODE
             </el-table>
 
             <div style="margin-top: 20px; text-align: center">
-              <el-button :loading="buttonLoading" type="primary" @click="submitReservation" :disabled="reservationList.length === 0">提交预约</el-button>
+              <el-button :loading="buttonLoading" type="primary" @click="submitReservation" :disabled="reservationList.length === 0">{{ $t('wms.palletInventoryReservation.submitBooking') }}</el-button>
             </div>
           </el-card>
         </el-col>
@@ -218,7 +218,7 @@ NEW_FILE_CODE
     </el-card>
 
     <!-- 批量输入对话框 -->
-    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('pageLabels.enterMultipleWorkOrders')" placeholder="请输入工单号，支持多行粘贴" @confirm="handleBatchInputConfirm" />
+    <BatchInputDialog ref="batchInputDialogRef" v-model="batchInputDialogVisible" :title="$t('wms.common.enterMultipleWorkOrders')" :placeholder="$t('wms.auto.pleaseEnterTheWork_5830e1')" @confirm="handleBatchInputConfirm" />
 
     <!-- 库位选择对话框 -->
     <StorageLocationDialog ref="storageLocationDialogRef" @storage-location-select-call-back="storageLocationSelectCallBack" />
@@ -338,22 +338,22 @@ const { queryParams, form, rules } = toRefs(data);
 
 // 列显隐信息
 const columns = ref<FieldOption[]>([
-  { key: 1, label: '栈板编号', visible: true },
-  { key: 2, label: '物料编码', visible: true },
-  { key: 3, label: '物料名称', visible: true },
-  { key: 4, label: '批次号', visible: true },
-  { key: 5, label: '下制程', visible: true },
-  { key: 6, label: '下制程单位', visible: true },
-  { key: 7, label: '非限制数量', visible: true },
-  { key: 8, label: '质检数量', visible: false },
-  { key: 9, label: '冻结数量', visible: false },
-  { key: 10, label: '特殊库存', visible: true },
-  { key: 11, label: '业务伙伴', visible: true },
-  { key: 12, label: '伙伴名称', visible: false },
-  { key: 13, label: '单位', visible: false },
-  { key: 14, label: '仓库编码', visible: false },
-  { key: 15, label: '库区编码', visible: false },
-  { key: 16, label: '库位编码', visible: true }
+  { key: 1, label: translateMessage('common.fields.palletNumber'), visible: true },
+  { key: 2, label: translateMessage('common.fields.materialCode'), visible: true },
+  { key: 3, label: translateMessage('common.fields.materialName'), visible: true },
+  { key: 4, label: translateMessage('common.fields.batchNumber'), visible: true },
+  { key: 5, label: translateMessage('common.label.nextProcessLabel'), visible: true },
+  { key: 6, label: translateMessage('common.label.nextOperationUnit'), visible: true },
+  { key: 7, label: translateMessage('common.fields.unrestrictedQuantity'), visible: true },
+  { key: 8, label: translateMessage('common.fields.inspectionQuantity'), visible: false },
+  { key: 9, label: translateMessage('common.fields.blockedQuantity'), visible: false },
+  { key: 10, label: translateMessage('common.fields.specialStock'), visible: true },
+  { key: 11, label: translateMessage('common.fields.businessPartner'), visible: true },
+  { key: 12, label: translateMessage('common.fields.partnerName'), visible: false },
+  { key: 13, label: translateMessage('common.fields.unit'), visible: false },
+  { key: 14, label: translateMessage('common.fields.warehouseCode'), visible: false },
+  { key: 15, label: translateMessage('common.fields.storageAreaCode'), visible: false },
+  { key: 16, label: translateMessage('common.fields.locationCode'), visible: true }
 ]);
 
 /** 切换高级搜索显示状态 */
@@ -373,7 +373,7 @@ const getList = async () => {
     total.value = res.total;
   } catch (error) {
     console.error(error);
-    proxy?.$modal.msgError(translateMessage('feedback.stockQueryFailed'));
+    proxy?.$modal.msgError(translateMessage('wms.common.stockQueryFailed'));
   } finally {
     loading.value = false;
   }
@@ -403,7 +403,7 @@ const handleSelectionChange = (selection: PalletInventoryVO[]) => {
 /** 添加选中项到预约列表 */
 const addSelectedToReservationList = () => {
   if (selectedSearchItems.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectStockToAdd'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.selectStockToAdd'));
     return;
   }
 
@@ -508,7 +508,7 @@ const submitReservation = async () => {
   if (reservationMode.value === 'fixed') {
     // 固定库位模式验证
     if (!fixedReservationForm.value.targetLocationCode) {
-      resultMessage.value = translateMessage('common.enterTargetLocation');
+      resultMessage.value = translateMessage('wms.common.enterTargetLocation');
       resultStatus.value = false;
       return;
     }

@@ -8,8 +8,8 @@
               ><el-icon><CircleCheck /></el-icon
             ></span>
             <div>
-              <h3 class="heading-title">小米栈板SN出货验证</h3>
-              <p class="heading-desc">先扫描栈板号加载绑定明细，再逐一扫描SN完成出货核验</p>
+              <h3 class="heading-title">{{ $t('mes.auto.xiaomiPalletSnShipment_d08728') }}</h3>
+              <p class="heading-desc">{{ $t('mes.auto.firstScanThePallet_801f56') }}</p>
             </div>
           </div>
           <div v-if="resultMessage" class="status-alert">
@@ -21,20 +21,20 @@
           </div>
         </div>
       </template>
-      <el-alert class="hint-alert" title="扫描提示" description="验证通过的SN将在下方列表中高亮；全部SN验证完成后系统自动提交核验结果。" type="info" show-icon :closable="false" />
+      <el-alert class="hint-alert" :title="$t('mes.auto.scanningPrompt_9e35d1')" :description="$t('mes.auto.snsThatPassVerification_71acc4')" type="info" show-icon :closable="false" />
       <el-form :model="queryParams" label-width="70px" class="work-form scan-form">
         <el-row :gutter="18">
           <el-col :xs="24" :sm="24" :md="12">
             <div class="scan-field">
-              <el-form-item :label="$t('fields.palletNumberAlt')">
-                <el-input ref="palletNoRef" v-model.trim="queryParams.palletNo" class="w-full" placeholder="请输入或扫描栈板号" clearable @keyup.enter="handlePalletNoScan" />
+              <el-form-item :label="$t('common.fields.palletNumberAlt')">
+                <el-input ref="palletNoRef" v-model.trim="queryParams.palletNo" class="w-full" :placeholder="$t('mes.auto.pleaseEnterOrScan_c36ad3')" clearable @keyup.enter="handlePalletNoScan" />
               </el-form-item>
             </div>
           </el-col>
           <el-col :xs="24" :sm="24" :md="12">
             <div class="scan-field">
               <el-form-item label="SN">
-                <el-input ref="snRef" v-model.trim="scanSn" class="w-full" placeholder="请扫描SN" clearable @keyup.enter="handleSnScan" />
+                <el-input ref="snRef" v-model.trim="scanSn" class="w-full" :placeholder="$t('mes.pallet.scanSn')" clearable @keyup.enter="handleSnScan" />
               </el-form-item>
             </div>
           </el-col>
@@ -43,7 +43,7 @@
           <el-col :xs="24" :sm="8">
             <div class="metric-card">
               <div>
-                <div class="metric-label">待验证数量</div>
+                <div class="metric-label">{{ $t('mes.auto.quantityToBeVerified_593366') }}</div>
                 <div class="metric-value">{{ total }}</div>
               </div>
             </div>
@@ -51,7 +51,7 @@
           <el-col :xs="24" :sm="8">
             <div class="metric-card success-metric">
               <div>
-                <div class="metric-label">验证通过</div>
+                <div class="metric-label">{{ $t('mes.auto.verificationPassed_2e1012') }}</div>
                 <div class="metric-value">{{ verifyTotal }}</div>
               </div>
             </div>
@@ -59,7 +59,7 @@
           <el-col :xs="24" :sm="8">
             <div class="metric-card pending-metric">
               <div>
-                <div class="metric-label">剩余数量</div>
+                <div class="metric-label">{{ $t('mes.auto.remainingQuantity_0ca280') }}</div>
                 <div class="metric-value">{{ Math.max(total - verifyTotal, 0) }}</div>
               </div>
             </div>
@@ -68,9 +68,9 @@
       </el-form>
 
       <div class="table-shell">
-        <el-table :data="palletSnList" stripe style="width: 100%" v-loading="loading" :row-class-name="tableRowClassName" empty-text="请先扫描栈板号加载SN明细">
-          <el-table-column prop="sequence" :label="$t('fields.sequenceNumber')" width="70" align="center" />
-          <el-table-column prop="palletNo" :label="$t('fields.palletNumberAlt')" min-width="200" show-overflow-tooltip />
+        <el-table :data="palletSnList" stripe style="width: 100%" v-loading="loading" :row-class-name="tableRowClassName" :empty-text="$t('mes.auto.pleaseScanThePallet_2283b0')">
+          <el-table-column prop="sequence" :label="$t('common.fields.sequenceNumber')" width="70" align="center" />
+          <el-table-column prop="palletNo" :label="$t('common.fields.palletNumberAlt')" min-width="200" show-overflow-tooltip />
           <el-table-column prop="sfc" label="SN" min-width="220" show-overflow-tooltip />
           <!--        <el-table-column prop="produceTime" label="生产时间" width="180">
           <template #default="{ row }">

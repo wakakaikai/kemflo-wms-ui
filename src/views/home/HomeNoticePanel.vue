@@ -12,7 +12,7 @@
         </div>
         <div class="notice-panel-actions">
           <button type="button" class="notice-text-btn" :disabled="!siteUnreadCount" @click="markSiteAllRead">{{ t('home.markAllRead') }}</button>
-          <button type="button" class="notice-text-btn" @click="refreshSite">{{ t('common.refresh') }}</button>
+          <button type="button" class="notice-text-btn" @click="refreshSite">{{ t('common.action.refresh') }}</button>
         </div>
       </header>
 
@@ -48,7 +48,7 @@
         </div>
         <div class="notice-panel-actions">
           <button type="button" class="notice-text-btn" @click="goAbnormalBoard">{{ t('home.callBoard') }}</button>
-          <button type="button" class="notice-text-btn" @click="refreshCall">{{ t('common.refresh') }}</button>
+          <button type="button" class="notice-text-btn" @click="refreshCall">{{ t('common.action.refresh') }}</button>
         </div>
       </header>
 
@@ -84,7 +84,7 @@
         <div class="notice-detail-content" v-html="detailContent" />
       </div>
       <template #footer>
-        <el-button @click="detailVisible = false">{{ t('common.close') }}</el-button>
+        <el-button @click="detailVisible = false">{{ t('common.action.close') }}</el-button>
         <el-button v-if="detailKind === 'call'" type="primary" @click="goAbnormalBoard">{{ t('home.goCallBoard') }}</el-button>
       </template>
     </el-dialog>

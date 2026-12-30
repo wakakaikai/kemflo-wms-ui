@@ -1,7 +1,24 @@
 import request from '@/utils/request';
 import type { AxiosPromise } from 'axios';
-import type { WorkCenterEmployeeBindingVO, WorkPanelCompleteForm, WorkPanelCompletePrepareForm, WorkPanelCompletePrepareVO, WorkPanelDataVO, WorkPanelEmployeeBatchCancelOnlineForm, WorkPanelEmployeeBatchOfflineForm, WorkPanelEmployeeBatchOnlineForm, WorkPanelEmployeeBatchOnlineVO, WorkPanelEmployeeForm, WorkPanelEmployeeFavoriteForm, WorkPanelEmployeeFavoriteVO, WorkPanelEmployeeOnlineStatusVO, WorkPanelProductionShiftVO, WorkPanelRouterStepVO, WorkPanelStartForm, WorkPanelStartTimeLimitVO } from '@/api/mes/workpanel/types';
+import type { WorkCenterEmployeeBindingVO, WorkPanelCompleteForm, WorkPanelCompletePrepareForm, WorkPanelCompletePrepareVO, WorkPanelEmployeeBatchCancelOnlineForm, WorkPanelEmployeeBatchOfflineForm, WorkPanelEmployeeBatchOnlineForm, WorkPanelEmployeeBatchOnlineVO, WorkPanelEmployeeForm, WorkPanelEmployeeFavoriteForm, WorkPanelEmployeeFavoriteVO, WorkPanelEmployeeOnlineStatusVO, WorkPanelProductionShiftVO, WorkPanelRouterStepVO, WorkPanelStartForm } from '@/api/mes/workpanel/types';
 import type { ShopOrderReportVO } from '@/api/mes/shopOrderReport/types';
+
+export interface EmployeeHistoryQuery {
+  workCenter?: string;
+  resrce?: string;
+  startTime: string;
+  endTime: string;
+  employeeId?: string;
+  pageNum: number;
+  pageSize: number;
+}
+
+export const listEmployeeHistory = (data: EmployeeHistoryQuery) =>
+  request.post<unknown, { rows: WorkCenterEmployeeBindingVO[]; total: number; msg?: string }>('/mes/workCenterEmployeeBinding/list', data, {
+    headers: { repeatSubmit: false }
+  });
+
+export const cancelEmployeeHistory = (data: EmployeeHistoryQuery & { bindingIdList: Array<string | number> }) => request.post<unknown, { data: number; msg?: string }>('/mes/workCenterEmployeeBinding/cancel', data);
 
 export const replaceSfcComponent = (data: any) => {
   return request('/yst/mes-service/mng/sfcAssembly/custom/replaceComponent', {
@@ -136,23 +153,17 @@ export const dataCollectPassSfc = (data: any) => {
   });
 };
 
-export const getProductionShiftList = (): AxiosPromise<WorkPanelProductionShiftVO[]> => {
+export const getProductionShiftList = (showError = true): AxiosPromise<WorkPanelProductionShiftVO[]> => {
   return request({
-    url: '/mes/workpanel/shift-list',
+    url: '/mes/productionShift/shift-list',
+    headers: showError ? undefined : { isShowError: false },
     method: 'get'
   });
 };
 
-export const getWorkPanelStartTimeLimit = (): AxiosPromise<WorkPanelStartTimeLimitVO> => {
+export const listWorkPanelOnlineBindings = (params: { workCenter?: string; resrce?: string; shopOrder?: string; reportId?: string | number }): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
-    url: '/mes/workpanel/start-time-limit',
-    method: 'get'
-  });
-};
-
-export const getWorkPanelData = (params: { workCenter?: string; resrce?: string; shopOrder?: string; reportId?: string | number }): AxiosPromise<WorkPanelDataVO> => {
-  return request({
-    url: '/mes/workpanel/data',
+    url: '/mes/workCenterEmployeeBinding/online-list',
     method: 'get',
     params
   });
@@ -160,7 +171,7 @@ export const getWorkPanelData = (params: { workCenter?: string; resrce?: string;
 
 export const getShopOrderRouterStep = (shopOrder: string): AxiosPromise<WorkPanelRouterStepVO[]> => {
   return request({
-    url: '/mes/workpanel/router-step',
+    url: '/mes/shopOrder/router-step',
     method: 'get',
     params: { shopOrder }
   });
@@ -168,7 +179,7 @@ export const getShopOrderRouterStep = (shopOrder: string): AxiosPromise<WorkPane
 
 export const startWork = (data: WorkPanelStartForm): AxiosPromise<ShopOrderReportVO> => {
   return request({
-    url: '/mes/workpanel/start',
+    url: '/mes/shopOrderReport/start',
     method: 'post',
     data
   });
@@ -176,14 +187,14 @@ export const startWork = (data: WorkPanelStartForm): AxiosPromise<ShopOrderRepor
 
 export const deleteEmployeeFavorite = (id: string | number) => {
   return request({
-    url: `/mes/workpanel/employee/favorite/${id}`,
+    url: `/mes/employeeFavorite/${id}`,
     method: 'delete'
   });
 };
 
 export const saveEmployeeFavorite = (data: WorkPanelEmployeeFavoriteForm): AxiosPromise<WorkPanelEmployeeFavoriteVO> => {
   return request({
-    url: '/mes/workpanel/employee/favorite',
+    url: '/mes/employeeFavorite',
     method: 'post',
     data
   });
@@ -191,7 +202,7 @@ export const saveEmployeeFavorite = (data: WorkPanelEmployeeFavoriteForm): Axios
 
 export const listEmployeeFavorite = (type = 1): AxiosPromise<WorkPanelEmployeeFavoriteVO[]> => {
   return request({
-    url: '/mes/workpanel/employee/favorite/list',
+    url: '/mes/employeeFavorite/list',
     method: 'get',
     params: { type }
   });
@@ -199,7 +210,7 @@ export const listEmployeeFavorite = (type = 1): AxiosPromise<WorkPanelEmployeeFa
 
 export const prepareCompleteWork = (data: WorkPanelCompletePrepareForm): AxiosPromise<WorkPanelCompletePrepareVO> => {
   return request({
-    url: '/mes/workpanel/complete/prepare',
+    url: '/mes/shopOrderReport/complete/prepare',
     method: 'post',
     data,
     headers: {
@@ -210,7 +221,7 @@ export const prepareCompleteWork = (data: WorkPanelCompletePrepareForm): AxiosPr
 
 export const completeWork = (data: WorkPanelCompleteForm): AxiosPromise<ShopOrderReportVO> => {
   return request({
-    url: '/mes/workpanel/complete',
+    url: '/mes/shopOrderReport/complete',
     method: 'post',
     data
   });
@@ -218,7 +229,7 @@ export const completeWork = (data: WorkPanelCompleteForm): AxiosPromise<ShopOrde
 
 export const cancelWorkReport = (reportId: string | number): AxiosPromise<ShopOrderReportVO> => {
   return request({
-    url: `/mes/workpanel/cancel/${reportId}`,
+    url: `/mes/shopOrderReport/cancel/${reportId}`,
     method: 'post'
   });
 };
@@ -226,7 +237,7 @@ export const cancelWorkReport = (reportId: string | number): AxiosPromise<ShopOr
 /** SAP报工失败 / SAP已撤销后重新报工 */
 export const retryWorkReport = (reportId: string | number): AxiosPromise<ShopOrderReportVO> => {
   return request({
-    url: `/mes/workpanel/retry-report/${reportId}`,
+    url: `/mes/shopOrderReport/retry-report/${reportId}`,
     method: 'post'
   });
 };
@@ -234,14 +245,14 @@ export const retryWorkReport = (reportId: string | number): AxiosPromise<ShopOrd
 /** SAP撤销失败后重新取消 SAP 报工 */
 export const retryCancelWorkReport = (reportId: string | number): AxiosPromise<ShopOrderReportVO> => {
   return request({
-    url: `/mes/workpanel/retry-cancel/${reportId}`,
+    url: `/mes/shopOrderReport/retry-cancel/${reportId}`,
     method: 'post'
   });
 };
 
 export const checkEmployeeOnlineStatus = (data: WorkPanelEmployeeForm): AxiosPromise<WorkPanelEmployeeOnlineStatusVO> => {
   return request({
-    url: '/mes/workpanel/employee/online/check',
+    url: '/mes/workCenterEmployeeBinding/online/check',
     method: 'post',
     data
   });
@@ -249,7 +260,7 @@ export const checkEmployeeOnlineStatus = (data: WorkPanelEmployeeForm): AxiosPro
 
 export const employeeOnline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCenterEmployeeBindingVO> => {
   return request({
-    url: '/mes/workpanel/employee/online',
+    url: '/mes/workCenterEmployeeBinding/online',
     method: 'post',
     data
   });
@@ -257,7 +268,7 @@ export const employeeOnline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCe
 
 export const employeeBatchOnline = (data: WorkPanelEmployeeBatchOnlineForm): AxiosPromise<WorkPanelEmployeeBatchOnlineVO> => {
   return request({
-    url: '/mes/workpanel/employee/online/batch',
+    url: '/mes/workCenterEmployeeBinding/online/batch',
     method: 'post',
     data
   });
@@ -265,7 +276,7 @@ export const employeeBatchOnline = (data: WorkPanelEmployeeBatchOnlineForm): Axi
 
 export const employeeOffline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
-    url: '/mes/workpanel/employee/offline',
+    url: '/mes/workCenterEmployeeBinding/offline',
     method: 'post',
     data
   });
@@ -273,7 +284,7 @@ export const employeeOffline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkC
 
 export const employeeBatchOffline = (data: WorkPanelEmployeeBatchOfflineForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
-    url: '/mes/workpanel/employee/offline/batch',
+    url: '/mes/workCenterEmployeeBinding/offline/batch',
     method: 'post',
     data
   });
@@ -281,7 +292,7 @@ export const employeeBatchOffline = (data: WorkPanelEmployeeBatchOfflineForm): A
 
 export const employeeCancelOnline = (data: WorkPanelEmployeeForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
-    url: '/mes/workpanel/employee/online/cancel',
+    url: '/mes/workCenterEmployeeBinding/online/cancel',
     method: 'post',
     data
   });
@@ -289,7 +300,7 @@ export const employeeCancelOnline = (data: WorkPanelEmployeeForm): AxiosPromise<
 
 export const employeeBatchCancelOnline = (data: WorkPanelEmployeeBatchCancelOnlineForm): AxiosPromise<WorkCenterEmployeeBindingVO[]> => {
   return request({
-    url: '/mes/workpanel/employee/online/cancel/batch',
+    url: '/mes/workCenterEmployeeBinding/online/cancel/batch',
     method: 'post',
     data
   });

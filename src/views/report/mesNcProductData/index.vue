@@ -2,39 +2,39 @@
   <div class="p-2 nc-product-report">
     <el-card v-show="showSearch" shadow="never" class="mb-2">
       <el-form :model="form" inline label-width="auto" @submit.prevent="handleQuery">
-        <el-form-item :label="$t('fields.workOrder')">
-          <el-input v-model="form.shopOrder" placeholder="工单号，支持模糊查询" clearable @keyup.enter="handleQuery" />
+        <el-form-item :label="$t('common.fields.workOrder')">
+          <el-input v-model="form.shopOrder" :placeholder="$t('report.auto.workOrderNumberSupports_93b801')" clearable @keyup.enter="handleQuery" />
         </el-form-item>
-        <el-form-item :label="isOrder ? '计划物料' : '物料'">
-          <el-select v-model="form.itemBo" filterable remote clearable :remote-method="searchItems" :loading="itemsLoading" placeholder="输入物料编码或描述选择" @visible-change="(open: boolean) => open && searchItems('')">
+        <el-form-item :label="isOrder ? $t('common.fields.plannedMaterial') : $t('common.entity.material')">
+          <el-select v-model="form.itemBo" filterable remote clearable :remote-method="searchItems" :loading="itemsLoading" :placeholder="$t('report.auto.enterMaterialCodeOr_7bccb0')" @visible-change="(open: boolean) => open && searchItems('')">
             <el-option v-for="option in itemOptions" :key="option.handle" :value="option.handle" :label="optionLabel(option)" />
           </el-select>
         </el-form-item>
-        <el-form-item :label="isOrder ? '计划工作中心' : '工作中心'">
-          <el-select v-model="form.workCenterBo" filterable remote clearable :remote-method="searchWorkCenters" :loading="workCentersLoading" placeholder="输入工作中心编码或描述" @visible-change="(open: boolean) => open && searchWorkCenters('')">
+        <el-form-item :label="isOrder ? $t('common.fields.plannedWorkCenter') : $t('common.entity.workCenter')">
+          <el-select v-model="form.workCenterBo" filterable remote clearable :remote-method="searchWorkCenters" :loading="workCentersLoading" :placeholder="$t('report.auto.enterWorkCenterCode_189b58')" @visible-change="(open: boolean) => open && searchWorkCenters('')">
             <el-option v-for="option in workCenterOptions" :key="option.handle" :value="option.handle" :label="optionLabel(option)" />
           </el-select>
         </el-form-item>
-        <el-form-item label="生产/记录时间" required>
-          <el-date-picker v-model="form.timeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('pages.to')" :start-placeholder="$t('fields.startTime')" :end-placeholder="$t('fields.endTime')" :default-time="defaultTime" :shortcuts="shortcuts" />
+        <el-form-item :label="$t('report.auto.productionRecordingTime_d2e45a')" required>
+          <el-date-picker v-model="form.timeRange" type="datetimerange" value-format="YYYY-MM-DD HH:mm:ss" :range-separator="$t('common.label.to')" :start-placeholder="$t('common.fields.startTime')" :end-placeholder="$t('common.fields.endTime')" :default-time="defaultTime" :shortcuts="shortcuts" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('fields.search') }}</el-button>
-          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
-          <el-button link type="primary" @click="advanced = !advanced">{{ advanced ? '收起筛选' : '更多筛选' }}</el-button>
+          <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.fields.search') }}</el-button>
+          <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
+          <el-button link type="primary" @click="advanced = !advanced">{{ advanced ? $t('report.auto.collapseFilters_71b0cb') : $t('report.auto.moreFilters_194b82') }}</el-button>
         </el-form-item>
         <div v-show="advanced">
-          <el-form-item :label="$t('fields.operation')"><el-input v-model="form.operation" :placeholder="$t('fields.operationCode')" clearable @keyup.enter="handleQuery" /></el-form-item>
-          <el-form-item :label="$t('pages.nonconformanceCodes')"><el-input v-model="form.ncCode" :placeholder="$t('pages.nonconformanceCodes')" clearable @keyup.enter="handleQuery" /></el-form-item>
-          <el-form-item :label="$t('fields.nonconformanceGroup')"><el-input v-model="form.ncGroup" :placeholder="$t('fields.nonconformanceGroup')" clearable @keyup.enter="handleQuery" /></el-form-item>
-          <el-form-item label="不合格状态"
-            ><el-select v-model="form.ncState" clearable :placeholder="$t('fields.all')"><el-option v-for="(label, value) in ncStates" :key="value" :label="label" :value="value" /></el-select
+          <el-form-item :label="$t('common.fields.operation')"><el-input v-model="form.operation" :placeholder="$t('common.fields.operationCode')" clearable @keyup.enter="handleQuery" /></el-form-item>
+          <el-form-item :label="$t('common.label.nonconformanceCodes')"><el-input v-model="form.ncCode" :placeholder="$t('common.label.nonconformanceCodes')" clearable @keyup.enter="handleQuery" /></el-form-item>
+          <el-form-item :label="$t('common.fields.nonconformanceGroup')"><el-input v-model="form.ncGroup" :placeholder="$t('common.fields.nonconformanceGroup')" clearable @keyup.enter="handleQuery" /></el-form-item>
+          <el-form-item :label="$t('report.auto.nonCompliantStatus_f375c8')"
+            ><el-select v-model="form.ncState" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in ncStates" :key="value" :label="label" :value="value" /></el-select
           ></el-form-item>
-          <el-form-item :label="$t('fields.workOrderStatus')"
-            ><el-select v-model="form.status" clearable :placeholder="$t('fields.all')"><el-option v-for="(label, value) in orderStatuses" :key="value" :label="label" :value="value" /></el-select
+          <el-form-item :label="$t('common.fields.workOrderStatus')"
+            ><el-select v-model="form.status" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in orderStatuses" :key="value" :label="label" :value="value" /></el-select
           ></el-form-item>
-          <el-form-item :label="$t('fields.workOrderType')"
-            ><el-select v-model="form.shopOrderType" clearable :placeholder="$t('fields.all')"><el-option v-for="(label, value) in orderTypes" :key="value" :label="label" :value="value" /></el-select
+          <el-form-item :label="$t('common.fields.workOrderType')"
+            ><el-select v-model="form.shopOrderType" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in orderTypes" :key="value" :label="label" :value="value" /></el-select
           ></el-form-item>
         </div>
       </el-form>
@@ -44,21 +44,21 @@
         <el-tab-pane v-for="tab in tabs" :key="tab.name" :label="tab.label" :name="tab.name" />
       </el-tabs>
       <div class="report-toolbar">
-        <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="loading || !loaded" @click="handleExport">{{ $t('common.export') }}</el-button>
+        <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="loading || !loaded" @click="handleExport">{{ $t('common.action.export') }}</el-button>
         <span class="report-hint">{{ timeHint }}</span>
         <right-toolbar v-model:showSearch="showSearch" @query-table="retryList" />
       </div>
-      <el-alert v-if="failed" type="error" title="报表加载失败，请重新查询或刷新。" :closable="false" class="mb-2" />
+      <el-alert v-if="failed" type="error" :title="$t('report.auto.reportLoadingFailedPlease_d28f8c')" :closable="false" class="mb-2" />
       <ReportTable :dimension="dimension" :rows="rows" :loading="loading" :page="pageNum" :page-size="pageSize" @drill="openDetail" />
       <pagination v-if="total > 0" v-model:page="pageNum" v-model:limit="pageSize" :total="total" @pagination="loadList(appliedQuery!)" />
-      <div class="report-footnote">不良数量：同一工单、同一不合格对象的记录取最大数量后汇总；不合格记录数和缺陷数量分别统计。排除拆分复制记录，同一对象跨工序或代码的汇总不能直接相加。</div>
+      <div class="report-footnote">{{ $t('report.auto.numberOfNonconformitiesRecords_c697fb') }}</div>
     </el-card>
     <el-dialog v-model="detailVisible" :title="detailTitle" width="90%" append-to-body @closed="clearDetail">
       <div class="report-toolbar">
-        <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="detailLoading || !detailLoaded" @click="exportDetail">导出明细</el-button>
-        <span class="report-hint">沿用来源查询的时间和筛选条件</span>
+        <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="detailLoading || !detailLoaded" @click="exportDetail">{{ $t('report.mesNcProductData.exportDetails') }}</el-button>
+        <span class="report-hint">{{ $t('report.auto.useTheTimeAnd_7d4548') }}</span>
       </div>
-      <el-alert v-if="detailFailed" type="error" title="明细加载失败，请重试。" :closable="false" class="mb-2"><el-button link type="primary" @click="loadDetail">{{ $t('pageLabels.retry') }}</el-button></el-alert>
+      <el-alert v-if="detailFailed" type="error" :title="$t('report.auto.failedToLoadDetails_dbe7ce')" :closable="false" class="mb-2"><el-button link type="primary" @click="loadDetail">{{ $t('common.label.retry') }}</el-button></el-alert>
       <ReportTable dimension="DETAIL" :rows="detailRows" :loading="detailLoading" :page="detailPageNum" :page-size="detailPageSize" />
       <pagination v-if="detailTotal > 0" v-model:page="detailPageNum" v-model:limit="detailPageSize" :total="detailTotal" @pagination="loadDetail" />
     </el-dialog>
@@ -87,7 +87,7 @@ const rangeFor = (days: number): [string, string] => [
     .format('YYYY-MM-DD HH:mm:ss'),
   moment().endOf('day').format('YYYY-MM-DD HH:mm:ss')
 ];
-const shortcuts = [1, 7, 30, 90].map((days) => ({ text: days === 1 ? '今天' : `最近${days}天`, value: () => rangeFor(days).map((date) => moment(date).toDate()) }));
+const shortcuts = [1, 7, 30, 90].map((days) => ({ text: days === 1 ? translateMessage('report.auto.today_17e83c') : `最近${days}天`, value: () => rangeFor(days).map((date) => moment(date).toDate()) }));
 const createForm = () => ({ shopOrder: '', itemBo: '', workCenterBo: '', timeRange: rangeFor(30), operation: '', ncCode: '', ncGroup: '', ncState: '', status: '', shopOrderType: '' });
 const form = reactive(createForm());
 const rows = ref<NcReportRow[]>([]);
@@ -143,7 +143,7 @@ function buildQuery(): NcReportQuery | undefined {
   const start = moment(beginTime, 'YYYY-MM-DD HH:mm:ss', true);
   const end = moment(endTime, 'YYYY-MM-DD HH:mm:ss', true);
   if (!beginTime || !endTime || !start.isValid() || !end.isValid() || end.isBefore(start) || end.diff(start, 'days', true) > 366) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectAValidPeriodOfUpTo366'));
+    proxy?.$modal.msgWarning(translateMessage('report.mesNcProductData.selectAValidPeriodOfUpTo366'));
     return;
   }
   const { timeRange, ...filters } = form;

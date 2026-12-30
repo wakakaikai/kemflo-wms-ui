@@ -8,7 +8,7 @@
       </div>
       <div class="header-center" @click="showSettings = true">
         <!--        <h2>异常呼叫看板（ {{ currentDateTime }}）</h2>-->
-        <h2>异常呼叫看板（{{ userSettingsForm.startTime }}~{{ userSettingsForm.endTime ? userSettingsForm.endTime : currentDateTime }}）</h2>
+        <h2>{{ $t('scada.abnormalCall.incidentDashboard') }}{{ userSettingsForm.startTime }}~{{ userSettingsForm.endTime ? userSettingsForm.endTime : currentDateTime }}）</h2>
       </div>
       <div class="header-right" @click="showSettings = true">
         <!--        <el-button type="primary" circle >
@@ -24,16 +24,16 @@
         <template #header>
           <div class="card-header">
             <div class="call-title">{{ titles[key] }}</div>
-            <div class="call-count">合计：{{ value.total }}</div>
+            <div class="call-count">{{ $t('scada.abnormalCall.total') }}{{ value.total }}</div>
           </div>
         </template>
         <div class="stats-row">
           <div class="stat-box">
-            <div class="stat-label">平均响应时间(分)</div>
+            <div class="stat-label">{{ $t('scada.abnormalCall.averageResponseMin') }}</div>
             <div class="stat-value">{{ value.avgTime }}</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">异常关闭率</div>
+            <div class="stat-label">{{ $t('scada.abnormalCall.incidentClosureRate') }}</div>
             <div
               class="stat-value"
               :class="{
@@ -77,51 +77,51 @@
       <div v-else class="empty-state">
         <div class="empty-content">
           <el-icon class="empty-icon"><Warning /></el-icon>
-          <h3 class="empty-title">当前无异常呼叫数据</h3>
-          <p class="empty-subtitle">请检查以下可能原因：</p>
+          <h3 class="empty-title">{{ $t('scada.auto.noAbnormalCallData_471a14') }}</h3>
+          <p class="empty-subtitle">{{ $t('scada.auto.pleaseCheckTheFollowing_66abb4') }}</p>
           <ul class="empty-tips">
-            <li>时间范围设置是否正确</li>
-            <li>是否所有异常都已处理</li>
-            <li>系统数据是否正常同步</li>
+            <li>{{ $t('scada.auto.isTheTimeRange_886305') }}</li>
+            <li>{{ $t('scada.auto.haveAllExceptionsBeen_477664') }}</li>
+            <li>{{ $t('scada.auto.isTheSystemData_cef457') }}</li>
           </ul>
           <el-button type="primary" @click="showSettings = true" class="empty-action">
             <el-icon><Setting /></el-icon>
-            <span>检查显示设置</span>
+            <span>{{ $t('scada.auto.checkDisplaySettings_11f691') }}</span>
           </el-button>
         </div>
       </div>
     </div>
 
-    <el-dialog v-model="showSettings" title="显示设置" width="40%">
+    <el-dialog v-model="showSettings" :title="$t('scada.common.displaySettings')" width="40%">
       <div class="settings-content">
         <el-form ref="queryFormRef" :model="userSettingsForm" :inline="true" label-width="auto">
           <el-row :gutter="20">
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="展示行数" prop="showOperationLine">
+              <el-form-item :label="$t('scada.auto.numberOfRowsTo_de475b')" prop="showOperationLine">
                 <el-input-number v-model="userSettingsForm.showOperationLine" :min="1" :max="100" :step="1">
                   <template #suffix>
-                    <span>{{ $t('pages.rows') }}</span>
+                    <span>{{ $t('common.label.rows') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="展示列数" prop="showOperationPerRow">
+              <el-form-item :label="$t('scada.auto.numberOfColumnsTo_a157a0')" prop="showOperationPerRow">
                 <el-input-number v-model="userSettingsForm.showOperationPerRow" :min="1" :max="100" :step="1">
                   <template #suffix>
-                    <span>列</span>
+                    <span>{{ $t('scada.auto.column_ad3ee6') }}</span>
                   </template>
                 </el-input-number>
-                <div class="form-tip">注意：不包括首列的线体名称</div>
+                <div class="form-tip">{{ $t('scada.auto.noteTheLineName_518762') }}</div>
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item :label="$t('fields.startTime')" prop="startTime">
+              <el-form-item :label="$t('common.fields.startTime')" prop="startTime">
                 <el-date-picker
                   v-model="userSettingsForm.startTime"
                   type="datetime"
                   value-format="YYYY-MM-DD HH:mm:ss"
-                  :placeholder="$t('common.choose', { field: $t('fields.startTime') })"
+                  :placeholder="$t('common.message.choose', { field: $t('common.fields.startTime') })"
                   clearable
                   :disabled-date="disabledFutureDate"
                   :shortcuts="dateShortcuts"
@@ -129,42 +129,42 @@
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item :label="$t('fields.endTime')" prop="endTime">
+              <el-form-item :label="$t('common.fields.endTime')" prop="endTime">
                 <el-date-picker
                   v-model="userSettingsForm.endTime"
                   type="datetime"
                   value-format="YYYY-MM-DD HH:mm:ss"
-                  :placeholder="$t('common.choose', { field: $t('fields.endTime') })"
+                  :placeholder="$t('common.message.choose', { field: $t('common.fields.endTime') })"
                   clearable
                   :disabled-date="disabledFutureDate"
                   :shortcuts="dateShortcuts"
                 />
-                <div class="form-tip">如果不填写，则默认为系统当前时间。如果填写，则展示该时间段内的数据。</div>
+                <div class="form-tip">{{ $t('scada.auto.ifLeftBlankThe_cbe0ae') }}</div>
               </el-form-item>
             </el-col>
 
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="自动轮播" prop="autoPlayCarousel">
+              <el-form-item :label="$t('scada.auto.autoRotate_bbcfab')" prop="autoPlayCarousel">
                 <el-radio-group v-model="userSettingsForm.autoPlayCarousel">
-                  <el-radio value="1" border>{{ $t('pages.yes') }}</el-radio>
-                  <el-radio value="0" border>{{ $t('pages.no') }}</el-radio>
+                  <el-radio value="1" border>{{ $t('common.label.yes') }}</el-radio>
+                  <el-radio value="0" border>{{ $t('common.label.no') }}</el-radio>
                 </el-radio-group>
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item label="轮播间隔" prop="autoPlayInterval">
+              <el-form-item :label="$t('scada.auto.carouselInterval_629780')" prop="autoPlayInterval">
                 <el-input-number v-model="userSettingsForm.autoPlayInterval" :min="1" :max="100" :step="1">
                   <template #suffix>
-                    <span>{{ $t('pages.sec') }}</span>
+                    <span>{{ $t('common.label.sec') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
             </el-col>
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
+              <el-form-item :label="$t('scada.common.refreshData')" prop="freshScadaData">
                 <el-input-number v-model="userSettingsForm.freshScadaData" :min="1" :step="1">
                   <template #suffix>
-                    <span>{{ $t('pages.sec') }}</span>
+                    <span>{{ $t('common.label.sec') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
@@ -174,8 +174,8 @@
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -369,7 +369,7 @@ const { run, cancel } = useRequest(loadAbnormalCallScadaData, {
 
 const dateShortcuts = [
   {
-    text: '今天早上0点',
+    text: translateMessage('scada.auto.amToday_c2060b'),
     value: () => {
       const date = new Date();
       date.setHours(0, 0, 0, 0);
@@ -377,7 +377,7 @@ const dateShortcuts = [
     }
   },
   {
-    text: '今天晚上24点',
+    text: translateMessage('scada.auto.amTonight_3fbc24'),
     value: () => {
       const now = new Date();
       const target = new Date();
@@ -387,7 +387,7 @@ const dateShortcuts = [
     }
   },
   {
-    text: '昨天早上0点',
+    text: translateMessage('scada.auto.yesterdayAtMidnight_f7e71b'),
     value: () => {
       const date = new Date();
       date.setDate(date.getDate() - 1);
@@ -396,7 +396,7 @@ const dateShortcuts = [
     }
   },
   {
-    text: '昨天晚上24点',
+    text: translateMessage('scada.auto.amYesterday_6c81ad'),
     value: () => {
       const date = new Date();
       date.setDate(date.getDate() - 1);
@@ -405,7 +405,7 @@ const dateShortcuts = [
     }
   },
   {
-    text: '当前时间',
+    text: translateMessage('scada.auto.currentTime_626e5b'),
     value: () => new Date()
   }
 ];
@@ -534,7 +534,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
+    ElMessage.warning(translateMessage('scada.common.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {

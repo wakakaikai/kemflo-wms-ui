@@ -3,18 +3,18 @@
     <el-card>
       <template #header>
         <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-          <el-form-item :label="$t('fields.material')" prop="item">
-            <el-input v-model="queryParams.item" :placeholder="$t('common.enter', { field: $t('fields.material') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.material')" prop="item">
+            <el-input v-model="queryParams.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.description')" prop="itemDesc">
-            <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.enter', { field: $t('fields.description') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.description')" prop="itemDesc">
+            <el-input v-model="queryParams.itemDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.description') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
-          <el-form-item :label="$t('fields.previousItemNumber')" prop="oldItem">
-            <el-input v-model="queryParams.oldItem" :placeholder="$t('common.enter', { field: $t('fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
+          <el-form-item :label="$t('common.fields.previousItemNumber')" prop="oldItem">
+            <el-input v-model="queryParams.oldItem" :placeholder="$t('common.message.enter', { field: $t('common.fields.previousItemNumber') })" clearable @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+            <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+            <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
           </el-form-item>
         </el-form>
       </template>
@@ -27,25 +27,26 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.material')" align="center" prop="item" />
-        <el-table-column :label="$t('fields.description')" align="center" prop="itemDesc" />
-        <el-table-column :label="$t('fields.previousItemNumber')" align="center" prop="oldItem" />
-        <el-table-column :label="$t('fields.materialGroup')" align="center" prop="itemGroup" />
-        <el-table-column :label="$t('fields.unit')" align="center" prop="unit" />
+        <el-table-column :label="$t('common.fields.material')" align="center" prop="item" />
+        <el-table-column :label="$t('common.fields.description')" align="center" prop="itemDesc" />
+        <el-table-column :label="$t('common.fields.previousItemNumber')" align="center" prop="oldItem" />
+        <el-table-column :label="$t('common.fields.materialGroup')" align="center" prop="itemGroup" />
+        <el-table-column :label="$t('common.fields.unit')" align="center" prop="unit" />
       </el-table>
 
       <pagination v-show="total > 0" v-model:page="queryParams.pageNum" v-model:limit="queryParams.pageSize" :total="total" @pagination="getList" />
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="Item" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import { requiredFieldMessage } from '@/utils/i18n';
 import { listItem } from '@/api/wms/item';
 import { ItemVO, ItemQuery, ItemForm } from '@/api/wms/item/types';
@@ -107,7 +108,7 @@ const data = reactive<PageData<ItemForm, ItemQuery>>({
 const { queryParams, form, rules } = toRefs(data);
 const emit = defineEmits(['itemSelectCallBack']);
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择物料'
+  title: translateMessage('wms.auto.selectMaterials_384f68')
 });
 
 /** 查询物料列表 */

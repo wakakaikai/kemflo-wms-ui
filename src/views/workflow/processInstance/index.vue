@@ -4,7 +4,7 @@
       <!-- 流程分类树 -->
       <el-col :lg="4" :xs="24" style="">
         <el-card shadow="hover">
-          <el-input v-model="categoryName" placeholder="请输入流程分类名" prefix-icon="Search" clearable />
+          <el-input v-model="categoryName" :placeholder="$t('workflow.auto.pleaseEnterTheProcess_88416e')" prefix-icon="Search" clearable />
           <el-tree
             ref="categoryTreeRef"
             class="mt-2"
@@ -26,21 +26,21 @@
               <el-form v-show="showSearch" ref="queryFormRef" :model="queryParams" :inline="true">
                 <el-form-item>
                   <el-badge :value="userSelectCount" :max="10" class="item">
-                    <el-button type="primary" @click="openUserSelect">选择申请人</el-button>
+                    <el-button type="primary" @click="openUserSelect">{{ $t('workflow.common.selectApplicant') }}</el-button>
                   </el-badge>
                 </el-form-item>
-                <el-form-item :label="$t('fields.taskName')" prop="nodeName">
-                  <el-input v-model="queryParams.nodeName" :placeholder="$t('common.enter', { field: $t('fields.taskName') })" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.taskName')" prop="nodeName">
+                  <el-input v-model="queryParams.nodeName" :placeholder="$t('common.message.enter', { field: $t('common.fields.taskName') })" @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item :label="$t('fields.workflowDefinitionName')" label-width="100" prop="flowName">
-                  <el-input v-model="queryParams.flowName" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionName') })" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.workflowDefinitionName')" label-width="100" prop="flowName">
+                  <el-input v-model="queryParams.flowName" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowDefinitionName') })" @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item :label="$t('fields.workflowDefinitionCode')" label-width="100" prop="flowCode">
-                  <el-input v-model="queryParams.flowCode" :placeholder="$t('common.enter', { field: $t('fields.workflowDefinitionCode') })" @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.workflowDefinitionCode')" label-width="100" prop="flowCode">
+                  <el-input v-model="queryParams.flowCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.workflowDefinitionCode') })" @keyup.enter="handleQuery" />
                 </el-form-item>
                 <el-form-item>
-                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
                 </el-form-item>
               </el-form>
             </el-card>
@@ -50,69 +50,69 @@
           <template #header>
             <el-row :gutter="10" class="mb8">
               <el-col :span="1.5">
-                <el-button v-hasPermi="['workflow:instance:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete">{{ $t('common.delete') }}</el-button>
+                <el-button v-hasPermi="['workflow:instance:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete">{{ $t('common.action.delete') }}</el-button>
               </el-col>
               <right-toolbar v-model:show-search="showSearch" @query-table="handleQuery"></right-toolbar>
             </el-row>
           </template>
           <el-tabs v-model="tab" @tab-click="changeTab">
-            <el-tab-pane name="running" :label="$t('pageLabels.running')"></el-tab-pane>
-            <el-tab-pane name="finish" :label="$t('feedback.completed')"></el-tab-pane>
+            <el-tab-pane name="running" :label="$t('common.label.running')"></el-tab-pane>
+            <el-tab-pane name="finish" :label="$t('common.message.completed')"></el-tab-pane>
             <el-table v-loading="loading" border :data="processInstanceList" @selection-change="handleSelectionChange">
               <el-table-column type="selection" width="55" align="center" />
-              <el-table-column align="center" type="index" :label="$t('fields.sequenceNumber')" width="60"></el-table-column>
-              <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" :label="$t('pages.businessCode')"></el-table-column>
-              <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" :label="$t('pageLabels.businessTitle')"></el-table-column>
-              <el-table-column :show-overflow-tooltip="true" align="center" width="120" :label="$t('fields.workflowDefinitionName')">
+              <el-table-column align="center" type="index" :label="$t('common.fields.sequenceNumber')" width="60"></el-table-column>
+              <el-table-column :show-overflow-tooltip="true" prop="businessCode" align="center" :label="$t('common.label.businessCode')"></el-table-column>
+              <el-table-column :show-overflow-tooltip="true" prop="businessTitle" align="center" :label="$t('workflow.common.businessTitle')"></el-table-column>
+              <el-table-column :show-overflow-tooltip="true" align="center" width="120" :label="$t('common.fields.workflowDefinitionName')">
                 <template #default="scope">
                   <span>{{ scope.row.flowName }}v{{ scope.row.version }}</span>
                 </template>
               </el-table-column>
-              <el-table-column align="center" prop="flowCode" width="120" :label="$t('fields.workflowDefinitionCode')"></el-table-column>
-              <el-table-column align="center" prop="categoryName" :label="$t('pages.workflowCategories')"></el-table-column>
-              <el-table-column align="center" prop="nodeName" :label="$t('fields.taskName')"></el-table-column>
-              <el-table-column align="center" prop="createByName" :show-overflow-tooltip="true" label="申请人"></el-table-column>
-              <el-table-column align="center" prop="version" :label="$t('fields.versionNumber')" width="90">
+              <el-table-column align="center" prop="flowCode" width="120" :label="$t('common.fields.workflowDefinitionCode')"></el-table-column>
+              <el-table-column align="center" prop="categoryName" :label="$t('workflow.common.workflowCategories')"></el-table-column>
+              <el-table-column align="center" prop="nodeName" :label="$t('common.fields.taskName')"></el-table-column>
+              <el-table-column align="center" prop="createByName" :show-overflow-tooltip="true" :label="$t('workflow.common.applicant')"></el-table-column>
+              <el-table-column align="center" prop="version" :label="$t('common.fields.versionNumber')" width="90">
                 <template #default="scope"> v{{ scope.row.version }}.0</template>
               </el-table-column>
-              <el-table-column v-if="tab === 'running'" v-hasPermi="['workflow:instance:active']" align="center" prop="isSuspended" :label="$t('common.status')" min-width="70">
+              <el-table-column v-if="tab === 'running'" v-hasPermi="['workflow:instance:active']" align="center" prop="isSuspended" :label="$t('common.label.status')" min-width="70">
                 <template #default="scope">
-                  <el-tag v-if="!scope.row.isSuspended" type="success">激活</el-tag>
-                  <el-tag v-else type="danger">挂起</el-tag>
+                  <el-tag v-if="!scope.row.isSuspended" type="success">{{ $t('workflow.common.activate') }}</el-tag>
+                  <el-tag v-else type="danger">{{ $t('workflow.common.suspend') }}</el-tag>
                 </template>
               </el-table-column>
-              <el-table-column align="center" :label="$t('pages.workflowStatus')" min-width="80">
+              <el-table-column align="center" :label="$t('workflow.common.workflowStatus')" min-width="80">
                 <template #default="scope">
                   <dict-tag :options="wf_business_status" :value="scope.row.flowStatus"></dict-tag>
                 </template>
               </el-table-column>
-              <el-table-column align="center" prop="createTime" label="启动时间" width="160"></el-table-column>
-              <el-table-column v-if="tab === 'finish'" align="center" prop="updateTime" :label="$t('fields.endTime')" width="160"></el-table-column>
-              <el-table-column :label="$t('common.operations')" align="center" :width="165" fixed="right">
+              <el-table-column align="center" prop="createTime" :label="$t('workflow.auto.startTime_201a1c')" width="160"></el-table-column>
+              <el-table-column v-if="tab === 'finish'" align="center" prop="updateTime" :label="$t('common.fields.endTime')" width="160"></el-table-column>
+              <el-table-column :label="$t('common.label.operations')" align="center" :width="165" fixed="right">
                 <template #default="scope">
                   <el-row v-if="tab === 'running'" :gutter="10" class="mb8">
                     <el-col :span="1.5">
                       <el-popover :ref="`popoverRef${scope.$index}`" trigger="click" placement="left" :width="300">
-                        <el-input v-model="deleteReason" resize="none" :rows="3" type="textarea" placeholder="请输入作废原因" />
+                        <el-input v-model="deleteReason" resize="none" :rows="3" type="textarea" :placeholder="$t('workflow.auto.pleaseEnterTheReason_88c89d')" />
                         <div style="text-align: right; margin: 5px 0px 0px 0px">
-                          <el-button size="small" text @click="cancelPopover(scope.$index)">{{ $t('common.cancel') }}</el-button>
-                          <el-button size="small" type="primary" @click="handleInvalid(scope.row)">{{ $t('fields.confirm') }}</el-button>
+                          <el-button size="small" text @click="cancelPopover(scope.$index)">{{ $t('common.action.cancel') }}</el-button>
+                          <el-button size="small" type="primary" @click="handleInvalid(scope.row)">{{ $t('common.fields.confirm') }}</el-button>
                         </div>
                         <template #reference>
-                          <el-button type="danger" size="small" icon="CircleClose">作废</el-button>
+                          <el-button type="danger" size="small" icon="CircleClose">{{ $t('workflow.processInstance.void') }}</el-button>
                         </template>
                       </el-popover>
                     </el-col>
                     <el-col :span="1.5">
-                      <el-button v-hasPermi="['workflow:instance:remove']" type="danger" size="small" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.delete') }}</el-button>
+                      <el-button v-hasPermi="['workflow:instance:remove']" type="danger" size="small" icon="Delete" @click="handleDelete(scope.row)">{{ $t('common.action.delete') }}</el-button>
                     </el-col>
                   </el-row>
                   <el-row :gutter="10" class="mb8">
                     <el-col :span="1.5">
-                      <el-button v-hasPermi="['workflow:instance:query']" type="primary" size="small" icon="View" @click="handleView(scope.row)">{{ $t('fields.view') }}</el-button>
+                      <el-button v-hasPermi="['workflow:instance:query']" type="primary" size="small" icon="View" @click="handleView(scope.row)">{{ $t('common.fields.view') }}</el-button>
                     </el-col>
                     <el-col :span="1.5">
-                      <el-button v-hasPermi="['workflow:instance:variableQuery']" type="primary" size="small" icon="Document" @click="handleInstanceVariable(scope.row)"> 变量 </el-button>
+                      <el-button v-hasPermi="['workflow:instance:variableQuery']" type="primary" size="small" icon="Document" @click="handleInstanceVariable(scope.row)"> {{ $t('workflow.processInstance.variable') }} </el-button>
                     </el-col>
                   </el-row>
                 </template>
@@ -131,29 +131,29 @@
     </el-row>
     <el-dialog v-if="processDefinitionDialog.visible" v-model="processDefinitionDialog.visible" :title="processDefinitionDialog.title" width="70%">
       <el-table v-loading="loading" :data="processDefinitionHistoryList">
-        <el-table-column fixed align="center" type="index" :label="$t('fields.sequenceNumber')" width="60"></el-table-column>
-        <el-table-column fixed align="center" prop="name" :label="$t('fields.workflowDefinitionName')"></el-table-column>
-        <el-table-column fixed align="center" prop="nodeName" :label="$t('fields.taskName')"></el-table-column>
-        <el-table-column align="center" prop="key" label="标识Key"></el-table-column>
-        <el-table-column align="center" prop="version" :label="$t('fields.versionNumber')" width="90">
+        <el-table-column fixed align="center" type="index" :label="$t('common.fields.sequenceNumber')" width="60"></el-table-column>
+        <el-table-column fixed align="center" prop="name" :label="$t('common.fields.workflowDefinitionName')"></el-table-column>
+        <el-table-column fixed align="center" prop="nodeName" :label="$t('common.fields.taskName')"></el-table-column>
+        <el-table-column align="center" prop="key" :label="$t('workflow.auto.identificationKey_d96636')"></el-table-column>
+        <el-table-column align="center" prop="version" :label="$t('common.fields.versionNumber')" width="90">
           <template #default="scope"> v{{ scope.row.version }}.0</template>
         </el-table-column>
-        <el-table-column v-hasPermi="['workflow:instance:active']" align="center" prop="suspensionState" :label="$t('common.status')" min-width="70">
+        <el-table-column v-hasPermi="['workflow:instance:active']" align="center" prop="suspensionState" :label="$t('common.label.status')" min-width="70">
           <template #default="scope">
-            <el-tag v-if="scope.row.suspensionState == 1" type="success">激活</el-tag>
-            <el-tag v-else type="danger">挂起</el-tag>
+            <el-tag v-if="scope.row.suspensionState == 1" type="success">{{ $t('workflow.common.activate') }}</el-tag>
+            <el-tag v-else type="danger">{{ $t('workflow.common.suspend') }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column align="center" prop="deploymentTime" label="部署时间" :show-overflow-tooltip="true"></el-table-column>
+        <el-table-column align="center" prop="deploymentTime" :label="$t('workflow.auto.deploymentTime_18a6de')" :show-overflow-tooltip="true"></el-table-column>
       </el-table>
     </el-dialog>
     <!-- 流程变量开始 -->
-    <el-dialog v-model="variableVisible" v-if="variableVisible" draggable title="流程变量" width="60%" :close-on-click-modal="false">
+    <el-dialog v-model="variableVisible" v-if="variableVisible" draggable :title="$t('workflow.auto.processVariables_5e16f3')" width="60%" :close-on-click-modal="false">
       <el-card v-loading="variableLoading">
         <template #header>
           <div class="clearfix">
             <span
-              >流程定义名称：<el-tag>{{ processDefinitionName }}</el-tag></span
+              >{{ $t('workflow.auto.processDefinitionName_7db73a') }}<el-tag>{{ processDefinitionName }}</el-tag></span
             >
           </div>
         </template>
@@ -163,14 +163,14 @@
       </el-card>
       <el-card v-loading="variableLoading">
         <el-form ref="ruleFormRef" :model="form" :inline="true" :rules="rules" label-width="120px">
-          <el-form-item label="变量KEY" prop="key">
-            <el-input v-model="form.key" placeholder="请输入变量KEY" />
+          <el-form-item :label="$t('workflow.auto.variableKey_0cf2ce')" prop="key">
+            <el-input v-model="form.key" :placeholder="$t('workflow.auto.pleaseEnterTheVariable_fca5b0')" />
           </el-form-item>
-          <el-form-item label="变量值" prop="value">
-            <el-input v-model="form.value" placeholder="请输入变量值" />
+          <el-form-item :label="$t('common.label.variableValue')" prop="value">
+            <el-input v-model="form.value" :placeholder="$t('common.validation.enterVariableValue')" />
           </el-form-item>
           <el-form-item>
-            <el-button v-hasPermi="['workflow:instance:variable']" type="primary" @click="handleVariable(ruleFormRef)">{{ $t('fields.confirm') }}</el-button>
+            <el-button v-hasPermi="['workflow:instance:variable']" type="primary" @click="handleVariable(ruleFormRef)">{{ $t('common.fields.confirm') }}</el-button>
           </el-form-item>
         </el-form>
       </el-card>
@@ -247,7 +247,7 @@ const categoryName = ref('');
 
 const processDefinitionDialog = reactive<DialogOption>({
   visible: false,
-  title: '流程定义'
+  title: translateMessage('common.label.workflowDefinitions')
 });
 
 type CategoryOption = {
@@ -351,7 +351,7 @@ const getProcessInstanceFinishList = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row: FlowInstanceVO) => {
   const instanceIdList = row.id || instanceIds.value;
-  await proxy?.$modal.confirm(translateMessage('feedback.confirmDeletion'));
+  await proxy?.$modal.confirm(translateMessage('workflow.common.confirmDeletion'));
   loading.value = true;
   if ('running' === tab.value) {
     await deleteByInstanceIds(instanceIdList).finally(() => (loading.value = false));
@@ -360,7 +360,7 @@ const handleDelete = async (row: FlowInstanceVO) => {
     await deleteHisByInstanceIds(instanceIdList).finally(() => (loading.value = false));
     getProcessInstanceFinishList();
   }
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
 };
 const changeTab = async (data: string) => {
   processInstanceList.value = [];
@@ -373,7 +373,7 @@ const changeTab = async (data: string) => {
 };
 /** 作废按钮操作 */
 const handleInvalid = async (row: FlowInstanceVO) => {
-  await proxy?.$modal.confirm(translateMessage('feedback.voidThisDocument'));
+  await proxy?.$modal.confirm(translateMessage('workflow.processInstance.voidThisDocument'));
   loading.value = true;
   if ('running' === tab.value) {
     const param = {
@@ -382,7 +382,7 @@ const handleInvalid = async (row: FlowInstanceVO) => {
     };
     await invalid(param).finally(() => (loading.value = false));
     getProcessInstanceRunningList();
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
   }
 };
 const cancelPopover = async (index: any) => {
@@ -446,14 +446,14 @@ const rules = reactive<Record<string, any>>({
   key: [
     {
       required: true,
-      message: validationMessage('validation.enterKey'),
+      message: validationMessage('common.validation.enterKey'),
       trigger: 'blur'
     }
   ],
   value: [
     {
       required: true,
-      message: validationMessage('validation.enterVariableValue'),
+      message: validationMessage('common.validation.enterVariableValue'),
       trigger: 'blur'
     }
   ]
@@ -463,9 +463,9 @@ const handleVariable = async (formEl: FormInstance | undefined) => {
   await formEl.validate(async (valid, fields) => {
     if (valid) {
       form.value.instanceId = instanceId.value;
-      await proxy?.$modal.confirm(translateMessage('feedback.submitNow'));
+      await proxy?.$modal.confirm(translateMessage('workflow.common.submitNow'));
       await updateVariable(form.value);
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       const data = await instanceVariable(instanceId.value);
       variables.value = data.data.variable;
     }

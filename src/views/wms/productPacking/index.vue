@@ -5,12 +5,12 @@
       <el-row :gutter="20">
         <el-col :span="24">
           <el-form :model="formData" label-width="auto">
-            <el-form-item :label="$t('fields.palletNumberAlt')" required>
+            <el-form-item :label="$t('common.fields.palletNumberAlt')" required>
               <el-input
                 ref="palletInputRef"
                 v-model="formData.palletCode"
                 clearable
-                placeholder="请输入栈板编号或点击选择"
+                :placeholder="$t('wms.common.enterAPalletNumberOrClickToSelect')"
                 @keydown.enter.prevent="handlePalletScan"
                 @keydown.tab.prevent="handlePalletScan"
               >
@@ -27,12 +27,12 @@
       <el-card v-if="palletStatusNormal" class="scan-area">
         <template #header>
           <div class="card-header">
-            <span>SN码扫描 ({{ totalSnCount }})</span>
-            <el-button v-if="formData.id" v-hasPermi="['wms:packingData:edit']" type="success" plain icon="Edit" :disabled="!canGenerateEntries" @click="generateStorageDialog()">修改入库单</el-button>
-            <el-button v-else v-hasPermi="['wms:packingData:add']" type="primary" plain icon="Plus" :disabled="!canGenerateEntries" @click="generateStorageDialog">生成入库单</el-button>
+            <span>{{ $t('wms.auto.snCodeScan_a03e26') }}{{ totalSnCount }})</span>
+            <el-button v-if="formData.id" v-hasPermi="['wms:packingData:edit']" type="success" plain icon="Edit" :disabled="!canGenerateEntries" @click="generateStorageDialog()">{{ $t('wms.productPacking.editReceipt') }}</el-button>
+            <el-button v-else v-hasPermi="['wms:packingData:add']" type="primary" plain icon="Plus" :disabled="!canGenerateEntries" @click="generateStorageDialog">{{ $t('wms.productPacking.createReceipt') }}</el-button>
           </div>
         </template>
-        <el-input ref="snInput" v-model="currentSn" placeholder="请扫描SN码" clearable @keydown.tab.prevent="handleSnScan" @keydown.enter.prevent="handleSnScan" />
+        <el-input ref="snInput" v-model="currentSn" :placeholder="$t('wms.auto.pleaseScanTheSn_cb7547')" clearable @keydown.tab.prevent="handleSnScan" @keydown.enter.prevent="handleSnScan" />
       </el-card>
 
       <!-- 工单-SN列表 -->
@@ -40,26 +40,26 @@
         <el-card v-for="[shopOrder, snList] in orderSnMap" :key="shopOrder" class="order-card">
           <template #header>
             <div class="order-header">
-              <span>工&nbsp;&nbsp;单&nbsp;&nbsp;号: {{ shopOrder }}</span>
-              <span>标签数量: {{ snList.length }}</span>
-              <span>产品数量: {{ getOrderTotalQty(shopOrder) }}</span>
+              <span>{{ $t('wms.auto.workOrderNo_ff27db') }} {{ shopOrder }}</span>
+              <span>{{ $t('wms.auto.numberOfLabels_aa269d') }} {{ snList.length }}</span>
+              <span>{{ $t('wms.auto.numberOfProducts_e061c2') }} {{ getOrderTotalQty(shopOrder) }}</span>
               <el-button type="danger" size="small" @click="removeAllSn(shopOrder)" :icon="Delete" circle />
             </div>
             <div class="order-header">
-              <span>产品料号: {{ snList[0].item }}</span>
+              <span>{{ $t('common.label.productCodeLabel') }} {{ snList[0].item }}</span>
             </div>
             <div class="order-header">
-              <span>产品描述: {{ snList[0].itemDesc }}</span>
+              <span>{{ $t('common.label.productDescription') }} {{ snList[0].itemDesc }}</span>
             </div>
           </template>
 
           <el-table :data="snList" border height="300">
-            <el-table-column :label="$t('fields.sequenceNumber')" width="55" type="index" align="center" />
-            <el-table-column prop="sfc" :label="$t('fields.serialNumber')" align="center" />
-            <el-table-column prop="productDate" label="生产时间" align="center" />
-            <el-table-column :label="$t('common.operations')" width="80" align="center">
+            <el-table-column :label="$t('common.fields.sequenceNumber')" width="55" type="index" align="center" />
+            <el-table-column prop="sfc" :label="$t('common.fields.serialNumber')" align="center" />
+            <el-table-column prop="productDate" :label="$t('common.label.productionTime')" align="center" />
+            <el-table-column :label="$t('common.label.operations')" width="80" align="center">
               <template #default="{ $index }">
-                <el-button size="small" type="danger" @click="removeSn(shopOrder, $index)"> {{ $t('common.delete') }}</el-button>
+                <el-button size="small" type="danger" @click="removeSn(shopOrder, $index)"> {{ $t('common.action.delete') }}</el-button>
               </template>
             </el-table-column>
           </el-table>
@@ -67,35 +67,35 @@
       </div>
 
       <!-- 入库单确认对话框 -->
-      <el-dialog v-model="confirmDialogVisible" title="入库单确认" width="70%">
+      <el-dialog v-model="confirmDialogVisible" :title="$t('wms.auto.inboundOrderConfirmation_d81386')" width="70%">
         <el-form ref="packingFormRef" :model="formData" :rules="rules" label-width="80px">
-          <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
-            <el-input v-model="formData.palletCode" clearable placeholder="请输入栈板编号或点击选择">
+          <el-form-item :label="$t('common.fields.palletNumber')" prop="palletCode">
+            <el-input v-model="formData.palletCode" clearable :placeholder="$t('wms.common.enterAPalletNumberOrClickToSelect')">
               <template #append>
                 <el-button icon="Search" type="primary" @click="showPalletDialog" />
               </template>
             </el-input>
           </el-form-item>
-          <el-form-item :label="$t('fields.destinationWarehouse')" prop="warehouseCode">
-            <el-select v-model="formData.warehouseCode" :placeholder="$t('common.choose', { field: $t('fields.destinationWarehouse') })" clearable filterable>
+          <el-form-item :label="$t('common.fields.destinationWarehouse')" prop="warehouseCode">
+            <el-select v-model="formData.warehouseCode" :placeholder="$t('common.message.choose', { field: $t('common.fields.destinationWarehouse') })" clearable filterable>
               <el-option v-for="warehouse in warehouseLocationList" :key="warehouse.warehouseCode" :label="`${warehouse.warehouseCode}-${warehouse.warehouseName}`" :value="warehouse.warehouseCode" />
             </el-select>
           </el-form-item>
         </el-form>
         <el-table :data="confirmData" border>
-          <el-table-column prop="shopOrder" :label="$t('fields.workOrderNumber')" align="center">
+          <el-table-column prop="shopOrder" :label="$t('common.fields.workOrderNumber')" align="center">
             <template #default="scope">
               <span>{{ scope.row.shopOrder.split('-')[0] || scope.row.shopOrder }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop="item" :label="$t('fields.productItemNumber')" align="center" />
-          <el-table-column prop="itemDesc" :label="$t('fields.productDescription')" align="center" />
-          <el-table-column prop="plannedQty" :label="$t('fields.plannedQuantity')" align="center" />
-          <el-table-column prop="totalQty" :label="$t('fields.inboundQuantity')" align="center" />
+          <el-table-column prop="item" :label="$t('common.fields.productItemNumber')" align="center" />
+          <el-table-column prop="itemDesc" :label="$t('common.fields.productDescription')" align="center" />
+          <el-table-column prop="plannedQty" :label="$t('common.fields.plannedQuantity')" align="center" />
+          <el-table-column prop="totalQty" :label="$t('common.fields.inboundQuantity')" align="center" />
         </el-table>
         <template #footer>
-          <el-button @click="confirmDialogVisible = false">{{ $t('common.cancel') }}</el-button>
-          <el-button :loading="buttonLoading" type="primary" @click="confirmStorage">确认入库</el-button>
+          <el-button @click="confirmDialogVisible = false">{{ $t('common.action.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="confirmStorage">{{ $t('wms.productPacking.confirmReceipt') }}</el-button>
         </template>
       </el-dialog>
 
@@ -236,7 +236,7 @@ const palletSelectCallBack = (record) => {
 /** 栈板号扫码 */
 const handlePalletScan = async () => {
   if (!formData.value.palletCode) {
-    proxy.$modal.msgWarning(translateMessage('feedback.enterPalletNumber'));
+    proxy.$modal.msgWarning(translateMessage('wms.productPacking.enterPalletNumber'));
     warnVoice();
     return;
   }
@@ -250,7 +250,7 @@ const handlePalletScan = async () => {
     if (res.data) {
       // res.data.status 如果是0 1 4可以正常绑定
       if (res.data.status === 0 || res.data.status === 1 || res.data.status === 4) {
-        proxy.$modal.msgSuccess(translateMessage('feedback.palletVerifiedStartScanningSerialNumbers'));
+        proxy.$modal.msgSuccess(translateMessage('wms.productPacking.palletVerifiedStartScanningSerialNumbers'));
         successVoice();
         palletStatusNormal.value = true;
         nextTick(() => {
@@ -258,11 +258,11 @@ const handlePalletScan = async () => {
           snInput.value.focus();
         });
       } else {
-        proxy.$modal.msgError(`栈板号${formData.value.palletCode}状态为${res.data.statusDesc}，请重新选择栈板`);
+        proxy.$modal.msgError(`${translateMessage('common.fields.palletNumberAlt')}${formData.value.palletCode}${translateMessage('wms.auto.statusIs_247e90')}${res.data.statusDesc}${translateMessage('wms.auto.pleaseSelectThePallet_c50b73')}`);
         warnVoice();
       }
     } else {
-      proxy.$modal.msgError(`栈板号${formData.value.palletCode}不存在`);
+      proxy.$modal.msgError(`${translateMessage('common.fields.palletNumberAlt')}${formData.value.palletCode}${translateMessage('wms.auto.doesNotExist_0d864b')}`);
       warnVoice();
     }
     if (res.data && res.data.packingDetailSnVoList) {
@@ -319,7 +319,7 @@ const handlePalletScan = async () => {
       formData.value.packingCode = packingVo.packingCode;
     }
   } catch (error) {
-    proxy.$modal.msgError(translateMessage('feedback.palletVerificationFailed'));
+    proxy.$modal.msgError(translateMessage('wms.productPacking.palletVerificationFailed'));
     palletInputRef.value?.select();
     palletInputRef.value?.focus();
     warnVoice();
@@ -329,7 +329,7 @@ const handlePalletScan = async () => {
 /** SN码扫码 */
 const handleSnScan = async () => {
   if (!currentSn.value) {
-    proxy.$modal.msgWarning(translateMessage('feedback.enterSerialNumber'));
+    proxy.$modal.msgWarning(translateMessage('wms.productPacking.enterSerialNumber'));
     warnVoice();
     return;
   }
@@ -338,7 +338,7 @@ const handleSnScan = async () => {
     queryParams.value.sfc = currentSn.value;
     const { success, data, msg } = await getBoxOrPalletSn(queryParams.value);
     if (!success || !data?.sfcVoList?.length) {
-      proxy.$modal.msgError(msg || `条码${currentSn.value}在MES中不存在`);
+      proxy.$modal.msgError(msg || `${translateMessage('common.fields.barcode')}${currentSn.value}${translateMessage('wms.auto.doesNotExistIn_4d5e6d')}`);
       warnVoice();
       snInput.value.select();
       snInput.value.focus();
@@ -405,7 +405,7 @@ const handleSnScan = async () => {
     });
     // 显示处理结果反馈
     if (duplicateSns.length > 0) {
-      proxy.$modal.msgWarning(`以下SN码已存在: ${duplicateSns.join(', ')}`);
+      proxy.$modal.msgWarning(`${translateMessage('wms.auto.theFollowingSnCodes_9a7c86')} ${duplicateSns.join(', ')}`);
       snInput.value.select();
       snInput.value.focus();
       warnVoice();
@@ -415,14 +415,14 @@ const handleSnScan = async () => {
     const addedOrders = Object.keys(newSnCountByOrder);
     if (addedOrders.length > 0) {
       const successMsg = addedOrders.map((order) => `工单 ${order} 新增 ${newSnCountByOrder[order]} 个SN`).join('; ');
-      proxy.$modal.msgSuccess(`扫描成功: ${successMsg}`);
+      proxy.$modal.msgSuccess(`${translateMessage('wms.auto.scanSuccessful_5c58b8')} ${successMsg}`);
       successVoice();
     }
 
     currentSn.value = '';
     nextTick(() => snInput.value?.focus());
   } catch (error) {
-    proxy.$modal.msgError(translateMessage('feedback.serialNumberLookupFailedRetryLater'));
+    proxy.$modal.msgError(translateMessage('wms.productPacking.serialNumberLookupFailedRetryLater'));
     warnVoice();
     snInput.value.select();
     snInput.value.focus();
@@ -430,14 +430,14 @@ const handleSnScan = async () => {
   }
 };
 const removeAllSn = (shopOrder: string) => {
-  ElMessageBox.confirm(`确定要删除工单 ${shopOrder} 的所有SN码吗？此操作不可恢复。`, '确认删除', {
+  ElMessageBox.confirm(`${translateMessage('wms.auto.areYouSureYou_7b3e99')} ${shopOrder} ${translateMessage('wms.auto.allSnCodesThis_be40a3')}`, translateMessage('wms.auto.confirmDeletion_3c06ab'), {
     type: 'warning'
   })
     .then(() => {
       // 删除该工单的所有SN码
       orderSnMap.value.delete(shopOrder);
       delete storageEntries.value[shopOrder];
-      proxy.$modal.msgSuccess(`已删除工单 ${shopOrder} 的所有SN码`);
+      proxy.$modal.msgSuccess(`${translateMessage('wms.auto.workOrderDeleted_5f1ee1')} ${shopOrder} ${translateMessage('wms.auto.allSnCodesOf_80c328')}`);
     })
     .catch(() => {
       // 用户取消删除
@@ -450,7 +450,7 @@ const removeSn = (shopOrder: string, index: number) => {
   if (snList) {
     const removedSn = snList[index].sfc;
     snList.splice(index, 1);
-    proxy.$modal.msgSuccess(`已移除SN码 ${removedSn}`);
+    proxy.$modal.msgSuccess(`${translateMessage('wms.auto.snCodeRemoved_61196e')} ${removedSn}`);
 
     // 如果工单没有SN了，移除工单条目
     if (snList.length === 0) {
@@ -524,7 +524,7 @@ const confirmStorage = async () => {
       });
       const res = await updatePacking(submitData).finally(() => (buttonLoading.value = false));
       if (res.code == HttpStatus.SUCCESS) {
-        proxy?.$modal.msgSuccess(translateMessage('common.success'));
+        proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
         successVoice();
       }
     } else {
@@ -534,7 +534,7 @@ const confirmStorage = async () => {
       });
       const res = await addPacking(submitData).finally(() => (buttonLoading.value = false));
       if (res.code == HttpStatus.SUCCESS) {
-        proxy?.$modal.msgSuccess(translateMessage('common.success'));
+        proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
         successVoice();
       }
     }

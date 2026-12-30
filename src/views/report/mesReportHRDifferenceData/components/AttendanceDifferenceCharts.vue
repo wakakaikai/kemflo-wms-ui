@@ -3,108 +3,109 @@
     <!-- 汇总指标基于完整图表数据计算，不受明细分页影响。 -->
     <div class="chart-summary">
       <div class="summary-item hr-employee">
-        <span>HR员工数</span><strong>{{ formatCount(hrEmployeeCount) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.hrHeadcount') }}</span><strong>{{ formatCount(hrEmployeeCount) }}</strong>
       </div>
       <div class="summary-item mes-employee">
-        <span>MES报工人数</span><strong>{{ formatCount(mesReportEmployeeCount) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.mesReportingStaff') }}</span><strong>{{ formatCount(mesReportEmployeeCount) }}</strong>
       </div>
       <div class="summary-item schedule">
-        <span>排班工时</span><strong>{{ formatHours(summaryStats.scheduleHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.scheduledHours') }}</span><strong>{{ formatHours(summaryStats.scheduleHours) }}</strong>
       </div>
       <div class="summary-item leave">
-        <span>请假工时</span><strong>{{ formatHours(summaryStats.leaveHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.leaveHours') }}</span><strong>{{ formatHours(summaryStats.leaveHours) }}</strong>
       </div>
       <div class="summary-item overtime">
-        <span>加班工时</span><strong>{{ formatHours(summaryStats.overtimeHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.overtimeHours') }}</span><strong>{{ formatHours(summaryStats.overtimeHours) }}</strong>
       </div>
       <div class="summary-item attendance">
-        <span>HR应计工时</span><strong>{{ formatHours(summaryStats.attendanceHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.expectedHrHours') }}</span><strong>{{ formatHours(summaryStats.attendanceHours) }}</strong>
       </div>
       <div class="summary-item report">
-        <span>MES报工工时</span><strong>{{ formatHours(summaryStats.reportHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.mesReportedHours') }}</span><strong>{{ formatHours(summaryStats.reportHours) }}</strong>
       </div>
       <div class="summary-item difference">
-        <span>净差异工时</span><strong>{{ signedHours(summaryStats.differenceHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.netDifferenceInHours') }}</span><strong>{{ signedHours(summaryStats.differenceHours) }}</strong>
       </div>
       <div class="summary-item achievement">
-        <span>考勤达成率</span><strong>{{ formatPercent(attendanceAchievementRate) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.attendanceRate') }}</span><strong>{{ formatPercent(attendanceAchievementRate) }}</strong>
       </div>
       <div class="summary-item exception">
-        <span>非直接报工工时</span><strong>{{ formatHours(nonDirectMesReportHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.indirectHoursReported') }}</span><strong>{{ formatHours(nonDirectMesReportHours) }}</strong>
       </div>
       <div class="summary-item exception">
-        <span>人员报工覆盖率</span><strong>{{ formatPercent(auditStats.employeeCoverageRate) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.staffReportingCoverage') }}</span><strong>{{ formatPercent(auditStats.employeeCoverageRate) }}</strong>
       </div>
       <div class="summary-item exception">
-        <span>总异常工时</span><strong>{{ formatHours(effectiveShutdownDuration) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.totalExceptionHours') }}</span><strong>{{ formatHours(effectiveShutdownDuration) }}</strong>
       </div>
       <div class="summary-item operation">
-        <span>员工操作工时</span><strong>{{ formatHours(employeeOperationHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.employeeOperatingHours') }}</span><strong>{{ formatHours(employeeOperationHours) }}</strong>
       </div>
       <div class="summary-item person-time">
-        <span>员工时间</span><strong>{{ formatHours(personHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.employeeTime') }}</span><strong>{{ formatHours(personHours) }}</strong>
       </div>
       <div class="summary-item operation-exception">
-        <span>操作-员工异常</span><strong>{{ signedHours(operationExceptionHours) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.operatingTimeMinusEmployeeExceptions') }}</span><strong>{{ signedHours(operationExceptionHours) }}</strong>
       </div>
       <div class="summary-item operation-exception">
-        <span>操作异常占比</span><strong>{{ formatPercent(operationExceptionRate) }}</strong>
+        <span>{{ $t('report.mesReportHRDifferenceData.operatingExceptionShare') }}</span><strong>{{ formatPercent(operationExceptionRate) }}</strong>
       </div>
     </div>
 
     <!-- HR工时构成：便于观察排班、请假、加班对应计工时的影响。 -->
     <section class="chart-panel">
-      <div class="chart-title">HR每日工时构成</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.dailyHrHoursBreakdown') }}</div>
       <div ref="hrCompositionRef" class="chart-box"></div>
     </section>
 
     <!-- 对账趋势：直接对比HR应计工时和MES实际报工工时。 -->
     <section class="chart-panel">
-      <div class="chart-title">HR应计与MES报工趋势</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.expectedHrVsReportedMesHours') }}</div>
       <div ref="attendanceCompareRef" class="chart-box"></div>
     </section>
 
     <section class="chart-panel chart-panel--wide">
-      <div class="chart-title">成本中心报工与考勤分析</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.reportingAndAttendanceByCostCenter') }}</div>
       <div ref="costCenterAttendanceRef" class="chart-box"></div>
     </section>
 
     <section class="chart-panel">
-      <div class="chart-title">稽核异常构成</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.auditExceptionBreakdown') }}</div>
       <div ref="auditIssueRef" class="chart-box"></div>
     </section>
 
     <section class="chart-panel">
-      <div class="chart-title">工单类别异常工时占比</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.exceptionHoursByOrderType') }}</div>
       <div ref="workOrderCategoryAbnormalRef" class="chart-box"></div>
     </section>
 
     <section class="chart-panel">
-      <div class="chart-title">每日稽核异常趋势</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.dailyAuditExceptions') }}</div>
       <div ref="dailyAuditRef" class="chart-box"></div>
     </section>
 
     <!-- 异常原因：按成功工单有效异常小时汇总前十名。 -->
     <section class="chart-panel">
-      <div class="chart-title">异常原因 TOP10</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.top10ExceptionCauses') }}</div>
       <div ref="abnormalReasonRef" class="chart-box"></div>
     </section>
 
     <!-- 部门差异：按照员工当前部门汇总净差异工时，展示绝对差异最大的十个部门。 -->
     <section class="chart-panel">
-      <div class="chart-title">部门差异 TOP10</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.top10DepartmentDifferences') }}</div>
       <div ref="departmentDifferenceRef" class="chart-box"></div>
     </section>
 
     <!-- 员工差异：展示累计绝对差异最大的员工，便于HR直接核查个人考勤。 -->
     <section class="chart-panel">
-      <div class="chart-title">员工稽核风险 TOP10</div>
+      <div class="chart-title">{{ $t('report.mesReportHRDifferenceData.top10EmployeeAuditRisks') }}</div>
       <div ref="employeeDifferenceRef" class="chart-box"></div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import * as echarts from 'echarts';
 import type { AttendanceAbnormalTimeVO, AttendanceShopOrderAnalysisVO, MesReportHRDifferenceDataVO } from '@/api/report/mesReportHRDifferenceData/types';
 
@@ -287,7 +288,7 @@ const emptyGraphic = (show: boolean) => ({
   top: 'middle',
   silent: true,
   invisible: !show,
-  style: { text: '暂无图表数据', fill: '#94a3b8', fontSize: 14 }
+  style: { text: translateMessage('report.auto.noChartDataAvailable_66d040'), fill: '#94a3b8', fontSize: 14 }
 });
 
 /**
@@ -490,12 +491,12 @@ const renderHrComposition = () => {
       grid: { left: 18, right: 24, top: 48, bottom: 20, containLabel: true },
       graphic: emptyGraphic(!rows.length),
       xAxis: { type: 'category', data: rows.map((item) => item.date), axisLabel: { color: colors.subText, hideOverlap: true } },
-      yAxis: { type: 'value', name: '小时', splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
+      yAxis: { type: 'value', name: translateMessage('report.workOrderData.hours'), splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
       series: [
-        { name: '排班', type: 'bar', data: rows.map((item) => item.scheduleHours), itemStyle: { color: colors.schedule } },
-        { name: '请假', type: 'bar', data: rows.map((item) => item.leaveHours), itemStyle: { color: colors.leave } },
-        { name: '加班', type: 'bar', data: rows.map((item) => item.overtimeHours), itemStyle: { color: colors.overtime } },
-        { name: 'HR应计', type: 'line', smooth: true, data: rows.map((item) => item.attendanceHours), itemStyle: { color: colors.attendance }, lineStyle: { width: 3 } }
+        { name: translateMessage('report.auto.scheduling_faf61b'), type: 'bar', data: rows.map((item) => item.scheduleHours), itemStyle: { color: colors.schedule } },
+        { name: translateMessage('common.entity.leaveRequest'), type: 'bar', data: rows.map((item) => item.leaveHours), itemStyle: { color: colors.leave } },
+        { name: translateMessage('report.auto.overtime_bb5d0e'), type: 'bar', data: rows.map((item) => item.overtimeHours), itemStyle: { color: colors.overtime } },
+        { name: translateMessage('report.auto.hrAccruals_1e1cf5'), type: 'line', smooth: true, data: rows.map((item) => item.attendanceHours), itemStyle: { color: colors.attendance }, lineStyle: { width: 3 } }
       ]
     },
     true
@@ -512,11 +513,11 @@ const renderAttendanceCompare = () => {
       grid: { left: 18, right: 24, top: 48, bottom: 20, containLabel: true },
       graphic: emptyGraphic(!rows.length),
       xAxis: { type: 'category', data: rows.map((item) => item.date), axisLabel: { color: colors.subText, hideOverlap: true } },
-      yAxis: { type: 'value', name: '小时', splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
+      yAxis: { type: 'value', name: translateMessage('report.workOrderData.hours'), splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
       series: [
-        { name: 'HR应计', type: 'bar', data: rows.map((item) => item.attendanceHours), itemStyle: { color: colors.attendance } },
-        { name: 'MES报工', type: 'bar', data: rows.map((item) => item.reportHours), itemStyle: { color: colors.report } },
-        { name: '差异', type: 'line', smooth: true, data: rows.map((item) => item.differenceHours), itemStyle: { color: colors.shortage }, lineStyle: { width: 2 } }
+        { name: translateMessage('report.auto.hrAccruals_1e1cf5'), type: 'bar', data: rows.map((item) => item.attendanceHours), itemStyle: { color: colors.attendance } },
+        { name: translateMessage('report.auto.mesLaborReporting_aa66d6'), type: 'bar', data: rows.map((item) => item.reportHours), itemStyle: { color: colors.report } },
+        { name: translateMessage('report.auto.difference_aaa58c'), type: 'line', smooth: true, data: rows.map((item) => item.differenceHours), itemStyle: { color: colors.shortage }, lineStyle: { width: 2 } }
       ]
     },
     true
@@ -554,27 +555,27 @@ const renderCostCenterAttendance = () => {
         axisTick: { alignWithLabel: true }
       },
       yAxis: [
-        { type: 'value', name: '工时(h)', min: 0, splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
-        { type: 'value', name: '达成率(%)', min: 0, splitLine: { show: false }, axisLabel: { color: colors.subText, formatter: '{value}%' } }
+        { type: 'value', name: translateMessage('report.auto.laborHoursH_3dda5f'), min: 0, splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
+        { type: 'value', name: translateMessage('report.auto.achievementRate_844fab'), min: 0, splitLine: { show: false }, axisLabel: { color: colors.subText, formatter: '{value}%' } }
       ],
       dataZoom: rows.length > 10 ? [{ type: 'slider', height: 18, bottom: 4, start: 0, end: Math.min(100, (10 / rows.length) * 100) }] : [],
       series: [
         {
-          name: 'HR应计工时',
+          name: translateMessage('report.mesReportHRDifferenceData.expectedHrHours'),
           type: 'bar',
           barMaxWidth: 30,
           data: rows.map((item) => Number(item.attendanceHours.toFixed(2))),
           itemStyle: { color: colors.attendance }
         },
         {
-          name: 'MES报工工时',
+          name: translateMessage('report.mesReportHRDifferenceData.mesReportedHours'),
           type: 'bar',
           barMaxWidth: 30,
           data: rows.map((item) => Number(item.reportHours.toFixed(2))),
           itemStyle: { color: colors.report }
         },
         {
-          name: '考勤达成率',
+          name: translateMessage('report.mesReportHRDifferenceData.attendanceRate'),
           type: 'line',
           yAxisIndex: 1,
           smooth: true,
@@ -599,7 +600,7 @@ const renderAuditIssue = () => {
       graphic: emptyGraphic(!rows.length),
       series: [
         {
-          name: '稽核问题',
+          name: translateMessage('report.mesReportHRDifferenceData.auditFindings'),
           type: 'pie',
           radius: ['42%', '68%'],
           center: ['38%', '52%'],
@@ -639,7 +640,7 @@ const renderWorkOrderCategoryAbnormal = () => {
       graphic: emptyGraphic(!rows.length),
       series: [
         {
-          name: '工单类别异常工时',
+          name: translateMessage('report.auto.workOrderCategoryAbnormal_acb4ce'),
           type: 'pie',
           radius: ['42%', '68%'],
           center: ['36%', '52%'],
@@ -665,11 +666,11 @@ const renderDailyAudit = () => {
       grid: { left: 18, right: 24, top: 48, bottom: 20, containLabel: true },
       graphic: emptyGraphic(!rows.length),
       xAxis: { type: 'category', data: rows.map((item) => item.date), axisLabel: { color: colors.subText, hideOverlap: true } },
-      yAxis: { type: 'value', name: '条数', minInterval: 1, splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
+      yAxis: { type: 'value', name: translateMessage('report.auto.numberOfEntries_d67cef'), minInterval: 1, splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
       series: [
-        { name: '报工不足', type: 'bar', stack: 'audit', data: rows.map((item) => item.shortage), itemStyle: { color: colors.shortage } },
-        { name: '报工超出', type: 'bar', stack: 'audit', data: rows.map((item) => item.excess), itemStyle: { color: colors.excess } },
-        { name: '时段差异', type: 'bar', stack: 'audit', data: rows.map((item) => item.timeRange), itemStyle: { color: '#0ea5e9' } }
+        { name: translateMessage('report.auto.insufficientLaborReporting_ed334f'), type: 'bar', stack: 'audit', data: rows.map((item) => item.shortage), itemStyle: { color: colors.shortage } },
+        { name: translateMessage('report.auto.laborReportingExceeded_a55c90'), type: 'bar', stack: 'audit', data: rows.map((item) => item.excess), itemStyle: { color: colors.excess } },
+        { name: translateMessage('report.auto.timePeriodDifference_22e5c4'), type: 'bar', stack: 'audit', data: rows.map((item) => item.timeRange), itemStyle: { color: '#0ea5e9' } }
       ]
     },
     true
@@ -695,7 +696,7 @@ const renderDepartmentDifference = () => {
       },
       series: [
         {
-          name: '差异工时',
+          name: translateMessage('report.auto.differenceInWorkingHours_5fb199'),
           type: 'bar',
           data: differenceBarData(differenceValues)
         }
@@ -713,7 +714,7 @@ const renderAbnormalReason = () => {
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (value: number) => `${Number(value || 0).toFixed(2)} 小时` },
       grid: { left: 20, right: 78, top: 18, bottom: 18, containLabel: true },
       graphic: emptyGraphic(!rows.length),
-      xAxis: { type: 'value', name: '小时', min: 0, splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
+      xAxis: { type: 'value', name: translateMessage('report.workOrderData.hours'), min: 0, splitLine: { lineStyle: { color: colors.split } }, axisLabel: { color: colors.subText } },
       yAxis: {
         type: 'category',
         data: rows.map((item) => `${item.reason}（${item.count}条）`),
@@ -723,7 +724,7 @@ const renderAbnormalReason = () => {
       },
       series: [
         {
-          name: '有效异常时长',
+          name: translateMessage('report.auto.validAnomalyDuration_2c9cea'),
           type: 'bar',
           barMaxWidth: 42,
           data: rows.map((item) => ({
@@ -757,7 +758,7 @@ const renderEmployeeDifference = () => {
       },
       series: [
         {
-          name: '差异工时',
+          name: translateMessage('report.auto.differenceInWorkingHours_5fb199'),
           type: 'bar',
           data: differenceBarData(differenceValues)
         }

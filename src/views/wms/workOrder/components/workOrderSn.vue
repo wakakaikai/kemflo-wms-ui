@@ -4,18 +4,18 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item :label="$t('fields.barcode')" prop="sn">
-              <el-input v-model="queryParams.sn" :placeholder="$t('common.enter', { field: $t('fields.barcode') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.barcode')" prop="sn">
+              <el-input v-model="queryParams.sn" :placeholder="$t('common.message.enter', { field: $t('common.fields.barcode') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('pages.productionLine')" prop="productLine">
-              <el-input v-model="queryParams.productLine" :placeholder="$t('common.enter', { field: $t('pages.productionLine') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('wms.common.productionLine')" prop="productLine">
+              <el-input v-model="queryParams.productLine" :placeholder="$t('common.message.enter', { field: $t('wms.common.productionLine') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item :label="$t('fields.productionDate')" prop="productDate">
-              <el-date-picker clearable v-model="queryParams.productDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.choose', { field: $t('fields.productionDate') })" />
+            <el-form-item :label="$t('common.fields.productionDate')" prop="productDate">
+              <el-date-picker clearable v-model="queryParams.productDate" type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.productionDate') })" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -29,16 +29,16 @@
             <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:workOrderSn:add']">新增</el-button>
           </el-col>-->
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderSn:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:workOrderSn:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderSn:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:workOrderSn:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderSn:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:workOrderSn:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button v-hasPermi="['wms:workOrderSn:print']" color="#626aef" plain icon="Printer" @click="handlePrintDialog" :disabled="multiple">补打印</el-button>
+            <el-button v-hasPermi="['wms:workOrderSn:print']" color="#626aef" plain icon="Printer" @click="handlePrintDialog" :disabled="multiple">{{ $t('wms.common.reprint') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList" :columns="columns"></right-toolbar>
         </el-row>
@@ -46,37 +46,37 @@
 
       <el-table v-loading="loading" :data="workOrderSnList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
-        <el-table-column v-if="columns[0].visible" :label="$t('fields.companyName')" align="left" prop="companyName" show-overflow-tooltip />
-        <el-table-column v-if="columns[1].visible" :label="$t('fields.palletNumberAlt')" align="center" prop="palletCode" />
-        <el-table-column v-if="columns[2].visible" label="打包号" align="center" prop="packingCode" />
-        <el-table-column v-if="columns[3].visible" :label="$t('fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="130" />
-        <el-table-column v-if="columns[4].visible" :label="$t('fields.labelCode')" align="center" prop="sn" min-width="130" />
-        <el-table-column v-if="columns[5].visible" :label="$t('fields.version')" align="center" prop="version">
+        <el-table-column v-if="columns[0].visible" :label="$t('common.fields.companyName')" align="left" prop="companyName" show-overflow-tooltip />
+        <el-table-column v-if="columns[1].visible" :label="$t('common.fields.palletNumberAlt')" align="center" prop="palletCode" />
+        <el-table-column v-if="columns[2].visible" :label="$t('wms.auto.packingNumber_4b5255')" align="center" prop="packingCode" />
+        <el-table-column v-if="columns[3].visible" :label="$t('common.fields.workOrderNumber')" align="center" prop="workOrderNo" min-width="130" />
+        <el-table-column v-if="columns[4].visible" :label="$t('common.fields.labelCode')" align="center" prop="sn" min-width="130" />
+        <el-table-column v-if="columns[5].visible" :label="$t('common.fields.version')" align="center" prop="version">
           <template #default="scope">
             <el-tag v-if="scope.row.version" type="success">V{{ scope.row.version }}</el-tag>
             <el-tag v-else>--</el-tag>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[6].visible" :label="$t('fields.quantity')" align="center" prop="qty" />
-        <el-table-column v-if="columns[7].visible" :label="$t('pages.productNumber')" align="center" prop="item" min-width="150" />
-        <el-table-column v-if="columns[8].visible" :label="$t('fields.productDescription')" align="left" prop="itemDesc" show-overflow-tooltip min-width="300" />
-        <el-table-column v-if="columns[9].visible" :label="$t('pages.productionLine')" align="center" prop="productLine" />
-        <el-table-column v-if="columns[10].visible" :label="$t('fields.productionDate')" align="center" prop="productDate" width="180">
+        <el-table-column v-if="columns[6].visible" :label="$t('common.fields.quantity')" align="center" prop="qty" />
+        <el-table-column v-if="columns[7].visible" :label="$t('common.label.productNumber')" align="center" prop="item" min-width="150" />
+        <el-table-column v-if="columns[8].visible" :label="$t('common.fields.productDescription')" align="left" prop="itemDesc" show-overflow-tooltip min-width="300" />
+        <el-table-column v-if="columns[9].visible" :label="$t('wms.common.productionLine')" align="center" prop="productLine" />
+        <el-table-column v-if="columns[10].visible" :label="$t('common.fields.productionDate')" align="center" prop="productDate" width="180">
           <template #default="scope">
             <span>{{ parseTime(scope.row.productDate, '{y}-{m}-{d}') }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="columns[11].visible" :label="$t('common.createdAt')" align="center" prop="createTime" />
-        <el-table-column v-if="columns[12].visible" :label="$t('fields.createdBy')" align="center" prop="createByName" />
-        <el-table-column v-if="columns[13].visible" :label="$t('common.updatedAt')" align="center" prop="updateTime" />
-        <el-table-column v-if="columns[14].visible" :label="$t('fields.updatedBy')" align="center" prop="updateByName" />
-        <el-table-column v-if="columns[15].visible" :label="$t('common.remark')" align="center" prop="remark" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column v-if="columns[11].visible" :label="$t('common.label.createdAt')" align="center" prop="createTime" />
+        <el-table-column v-if="columns[12].visible" :label="$t('common.fields.createdBy')" align="center" prop="createByName" />
+        <el-table-column v-if="columns[13].visible" :label="$t('common.label.updatedAt')" align="center" prop="updateTime" />
+        <el-table-column v-if="columns[14].visible" :label="$t('common.fields.updatedBy')" align="center" prop="updateByName" />
+        <el-table-column v-if="columns[15].visible" :label="$t('common.label.remark')" align="center" prop="remark" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:workOrderSn:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:workOrderSn:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -89,27 +89,27 @@
     <!-- 添加或修改工单条码对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="workOrderSnFormRef" :model="form" :rules="rules" label-width="80px">
-        <el-form-item :label="$t('fields.companyName')" prop="companyName">
+        <el-form-item :label="$t('common.fields.companyName')" prop="companyName">
           <span>{{ form.companyName }}</span>
         </el-form-item>
-        <el-form-item :label="$t('fields.workOrderNumber')" prop="workOrderNo">
+        <el-form-item :label="$t('common.fields.workOrderNumber')" prop="workOrderNo">
           <span>{{ form.workOrderNo }}</span>
         </el-form-item>
-        <el-form-item :label="$t('fields.labelCode')" prop="sn">
+        <el-form-item :label="$t('common.fields.labelCode')" prop="sn">
           <span>{{ form.sn }}</span>
         </el-form-item>
-        <el-form-item :label="$t('fields.quantity')" prop="qty">
-          <el-input-number v-model="form.qty" :precision="3" :max="form.plannedQty" :placeholder="$t('common.enter', { field: $t('fields.quantity') })" />
+        <el-form-item :label="$t('common.fields.quantity')" prop="qty">
+          <el-input-number v-model="form.qty" :precision="3" :max="form.plannedQty" :placeholder="$t('common.message.enter', { field: $t('common.fields.quantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('common.remark')" prop="remark">
-          <span>10*6+1*3(10整箱*6PCS 1尾箱*3PCS)</span>
-          <el-input v-model="form.remark" :placeholder="$t('common.enter', { field: $t('fields.remark') })" />
+        <el-form-item :label="$t('common.label.remark')" prop="remark">
+          <span>{{ $t('wms.auto.fullBoxesPcsPartial_fbeb53') }}</span>
+          <el-input v-model="form.remark" :placeholder="$t('common.message.enter', { field: $t('common.fields.remark') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -190,22 +190,22 @@ const data = reactive<PageData<WorkOrderSnForm, WorkOrderSnQuery>>({
 
 // 列显隐信息
 const columns = ref<FieldOption[]>([
-  { key: 0, label: `公司名称`, visible: false, children: [] },
-  { key: 1, label: `栈板号`, visible: false, children: [] },
-  { key: 2, label: `打包号`, visible: false, children: [] },
-  { key: 3, label: `工单号`, visible: true, children: [] },
-  { key: 4, label: `标签码`, visible: true, children: [] },
-  { key: 5, label: `版本`, visible: true, children: [] },
-  { key: 6, label: `数量`, visible: true, children: [] },
-  { key: 7, label: `产品品号`, visible: true, children: [] },
-  { key: 8, label: `产品描述`, visible: true, children: [] },
-  { key: 9, label: `生产线别`, visible: true, children: [] },
-  { key: 10, label: `生产日期`, visible: true, children: [] },
-  { key: 11, label: `创建时间`, visible: false, children: [] },
-  { key: 12, label: `创建者`, visible: false, children: [] },
-  { key: 13, label: `更新时间`, visible: false, children: [] },
-  { key: 14, label: `更新者`, visible: false, children: [] },
-  { key: 15, label: `备注`, visible: true, children: [] }
+  { key: 0, label: translateMessage('common.fields.companyName'), visible: false, children: [] },
+  { key: 1, label: translateMessage('common.fields.palletNumberAlt'), visible: false, children: [] },
+  { key: 2, label: translateMessage('wms.auto.packingNumber_4b5255'), visible: false, children: [] },
+  { key: 3, label: translateMessage('common.fields.workOrderNumber'), visible: true, children: [] },
+  { key: 4, label: translateMessage('common.fields.labelCode'), visible: true, children: [] },
+  { key: 5, label: translateMessage('common.fields.version'), visible: true, children: [] },
+  { key: 6, label: translateMessage('common.fields.quantity'), visible: true, children: [] },
+  { key: 7, label: translateMessage('common.label.productNumber'), visible: true, children: [] },
+  { key: 8, label: translateMessage('common.fields.productDescription'), visible: true, children: [] },
+  { key: 9, label: translateMessage('wms.common.productionLine'), visible: true, children: [] },
+  { key: 10, label: translateMessage('common.fields.productionDate'), visible: true, children: [] },
+  { key: 11, label: translateMessage('common.label.createdAt'), visible: false, children: [] },
+  { key: 12, label: translateMessage('common.fields.createdBy'), visible: false, children: [] },
+  { key: 13, label: translateMessage('common.label.updatedAt'), visible: false, children: [] },
+  { key: 14, label: translateMessage('common.fields.updatedBy'), visible: false, children: [] },
+  { key: 15, label: translateMessage('common.fields.remark'), visible: true, children: [] }
 ]);
 
 const { queryParams, form, rules } = toRefs(data);
@@ -279,7 +279,7 @@ const submitForm = () => {
       } else {
         await addWorkOrderSn(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -291,7 +291,7 @@ const handleDelete = async (row?: WorkOrderSnVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('workOrderBarcode', _ids)).finally(() => (loading.value = false));
   await delWorkOrderSn(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
@@ -309,7 +309,7 @@ const handleExport = () => {
 // 显示打印对话框
 const handlePrintDialog = () => {
   if (selectedRecords.value.length === 0) {
-    proxy?.$modal.msgWarning(translateMessage('feedback.selectAtLeastOneRecordToPrint'));
+    proxy?.$modal.msgWarning(translateMessage('wms.common.selectAtLeastOneRecordToPrint'));
     return;
   }
   printDialogVisible.value = true;

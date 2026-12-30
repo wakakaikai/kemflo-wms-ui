@@ -2,7 +2,7 @@
   <div class="app-container home">
     <el-row :gutter="20">
       <el-col :sm="24" :lg="12" style="padding-left: 20px">
-        <h2>{{ $t('login.title') }}</h2>
+        <h2>{{ $t('auth.login.title') }}</h2>
         <p><b>{{ $t('home.version') }}</b> <span>v1.0.0</span></p>
       </el-col>
     </el-row>

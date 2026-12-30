@@ -6,7 +6,7 @@ export const SHAPE_WIDGET_OPTIONS: WidgetOption[] = [
     category: 'layout',
     type: 'braid-ellipse',
     title: '',
-    titleKey: 'printDesigner.widgets.ellipse',
+    titleKey: 'wms.printDesigner.widgets.ellipse',
     value: '',
     defaultValue: '',
     width: 100,
@@ -21,7 +21,7 @@ export const BORDER_FRAME_WIDGET: WidgetOption = {
   category: 'layout',
   type: 'braid-border',
   title: '',
-  titleKey: 'printDesigner.widgets.borderFrame',
+  titleKey: 'wms.printDesigner.widgets.borderFrame',
   value: '',
   defaultValue: '',
   width: 200,
@@ -42,7 +42,7 @@ export const LINE_WIDGET_OPTIONS: WidgetOption[] = [
     category: 'layout',
     type: 'braid-hline',
     title: '',
-    titleKey: 'printDesigner.widgets.horizontalRule',
+    titleKey: 'wms.printDesigner.widgets.horizontalRule',
     value: '',
     defaultValue: '',
     width: 220,
@@ -54,7 +54,7 @@ export const LINE_WIDGET_OPTIONS: WidgetOption[] = [
     category: 'layout',
     type: 'braid-vline',
     title: '',
-    titleKey: 'printDesigner.widgets.verticalRule',
+    titleKey: 'wms.printDesigner.widgets.verticalRule',
     value: '',
     defaultValue: '',
     width: 8,
@@ -121,7 +121,7 @@ export function ensureShapePaletteWidgets(options: WidgetOption[]): WidgetOption
   if (!hasVline) out.push({ ...LINE_WIDGET_OPTIONS[1] });
   if (!hasEllipse) out.push({ ...SHAPE_WIDGET_OPTIONS[0] });
   if (!hasBorder) out.push({ ...BORDER_FRAME_WIDGET });
-  return out.filter((w) => w.name !== 'companyName' && w.titleKey !== 'printDesigner.widgets.companyName');
+  return out.filter((w) => w.name !== 'companyName' && w.titleKey !== 'wms.printDesigner.widgets.companyName');
 }
 
 /** Default palette entries; API may replace via `widgetOptions`. Labels use `titleKey` + vue-i18n. */
@@ -131,7 +131,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     type: 'braid-txt',
     isEdit: true,
     title: '',
-    titleKey: 'printDesigner.widgets.customText',
+    titleKey: 'wms.printDesigner.widgets.customText',
     value: '???',
     defaultValue: '???',
     width: 160,
@@ -141,7 +141,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'common',
     type: 'braid-txt',
     title: '',
-    titleKey: 'printDesigner.widgets.dateField',
+    titleKey: 'wms.printDesigner.widgets.dateField',
     value: '{printDate}',
     defaultValue: '2026-05-20',
     name: 'printDate',
@@ -153,7 +153,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'barcode',
     type: 'bar-code',
     title: '',
-    titleKey: 'printDesigner.widgets.barcode128',
+    titleKey: 'wms.printDesigner.widgets.barcode128',
     value: '{orderNo}',
     defaultValue: 'ORDER-001',
     name: 'orderNo',
@@ -165,7 +165,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'barcode',
     type: 'bar-code',
     title: '',
-    titleKey: 'printDesigner.widgets.barcodeCode39',
+    titleKey: 'wms.printDesigner.widgets.barcodeCode39',
     value: '{barcode}',
     defaultValue: 'CODE39-001',
     name: 'barcode',
@@ -177,7 +177,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'barcode',
     type: 'bar-code',
     title: '',
-    titleKey: 'printDesigner.widgets.barcodeEan13',
+    titleKey: 'wms.printDesigner.widgets.barcodeEan13',
     value: '{ean13}',
     defaultValue: '6901234567890',
     name: 'ean13',
@@ -189,7 +189,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'barcode',
     type: 'bar-code',
     title: '',
-    titleKey: 'printDesigner.widgets.qrCode',
+    titleKey: 'wms.printDesigner.widgets.qrCode',
     value: '{qrCode}',
     defaultValue: 'SN-DEMO-001',
     name: 'qrCode',
@@ -201,7 +201,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'barcode',
     type: 'bar-code',
     title: '',
-    titleKey: 'printDesigner.widgets.pdf417',
+    titleKey: 'wms.printDesigner.widgets.pdf417',
     value: '{pdf417}',
     defaultValue: 'PDF417-DEMO',
     name: 'pdf417',
@@ -213,7 +213,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'barcode',
     type: 'bar-code',
     title: '',
-    titleKey: 'printDesigner.widgets.dataMatrix',
+    titleKey: 'wms.printDesigner.widgets.dataMatrix',
     value: '{dataMatrix}',
     defaultValue: 'DM-DEMO',
     name: 'dataMatrix',
@@ -225,7 +225,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'common',
     type: 'braid-image',
     title: '',
-    titleKey: 'printDesigner.widgets.image',
+    titleKey: 'wms.printDesigner.widgets.image',
     value: '',
     defaultValue: '',
     name: 'logoUrl',
@@ -236,7 +236,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'common',
     type: 'braid-html',
     title: '',
-    titleKey: 'printDesigner.widgets.pageNoLodop',
+    titleKey: 'wms.printDesigner.widgets.pageNoLodop',
     value: '{pageInfo}',
     defaultValue:
       '<span style="font-size:9pt"><span tdata="pageNO">##</span> / <span tdata="pageCount">##</span></span>',
@@ -248,7 +248,7 @@ export const defaultWidgetOptions: WidgetOption[] = [
     category: 'common',
     type: 'braid-table',
     title: '',
-    titleKey: 'printDesigner.widgets.table',
+    titleKey: 'wms.printDesigner.widgets.table',
     name: 'details',
     value: '{details}',
     defaultValue: [
@@ -258,10 +258,10 @@ export const defaultWidgetOptions: WidgetOption[] = [
     width: 480,
     height: 120,
     columnsAttr: [
-      { title: '', titleKey: 'printDesigner.widgets.colProduct', value: '{productName}', name: 'productName' },
-      { title: '', titleKey: 'printDesigner.widgets.colSku', value: '{skuName}', name: 'skuName' },
-      { title: '', titleKey: 'printDesigner.widgets.colQty', value: '{quantity}', name: 'quantity' },
-      { title: '', titleKey: 'printDesigner.widgets.colPrice', value: '{price}', name: 'price' }
+      { title: '', titleKey: 'wms.printDesigner.widgets.colProduct', value: '{productName}', name: 'productName' },
+      { title: '', titleKey: 'wms.printDesigner.widgets.colSku', value: '{skuName}', name: 'skuName' },
+      { title: '', titleKey: 'wms.printDesigner.widgets.colQty', value: '{quantity}', name: 'quantity' },
+      { title: '', titleKey: 'wms.printDesigner.widgets.colPrice', value: '{price}', name: 'price' }
     ],
     style: { FontSize: 9, BorderColor: '#000000' }
   },

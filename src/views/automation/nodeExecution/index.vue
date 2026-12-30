@@ -4,30 +4,30 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-            <el-form-item label="节点类型" prop="nodeType">
-              <el-select v-model="queryParams.nodeType" placeholder="节点类型" clearable style="width: 160px">
-                <el-option label="条件判断" value="CONDITION" />
-                <el-option label="数据查询" value="DATA_QUERY" />
-                <el-option label="数据新增" value="DATA_CREATE" />
-                <el-option label="HTTP调用" value="HTTP_CALL" />
-                <el-option label="设备读取" value="DEVICE_READ" />
-                <el-option label="审批发起" value="APPROVAL_START" />
+            <el-form-item :label="$t('automation.nodeExecution.nodeType')" prop="nodeType">
+              <el-select v-model="queryParams.nodeType" :placeholder="$t('automation.nodeExecution.nodeType')" clearable style="width: 160px">
+                <el-option :label="$t('automation.nodeExecution.condition')" value="CONDITION" />
+                <el-option :label="$t('automation.nodeExecution.queryData')" value="DATA_QUERY" />
+                <el-option :label="$t('automation.nodeExecution.addData')" value="DATA_CREATE" />
+                <el-option :label="$t('automation.auto.httpCall_50c978')" value="HTTP_CALL" />
+                <el-option :label="$t('automation.nodeExecution.readDevice')" value="DEVICE_READ" />
+                <el-option :label="$t('automation.nodeExecution.requestApproval')" value="APPROVAL_START" />
               </el-select>
             </el-form-item>
-            <el-form-item :label="$t('common.status')" prop="status">
-              <el-select v-model="queryParams.status" placeholder="执行状态" clearable style="width: 140px">
-                <el-option :label="$t('pages.pendingExecution')" value="PENDING" />
-                <el-option :label="$t('pageLabels.running')" value="RUNNING" />
-                <el-option label="等待中" value="WAITING" />
-                <el-option :label="$t('pages.success')" value="SUCCESS" />
-                <el-option :label="$t('pages.failed')" value="FAILED" />
-                <el-option label="已跳过" value="SKIPPED" />
-                <el-option :label="$t('feedback.cancelled')" value="CANCELLED" />
+            <el-form-item :label="$t('common.label.status')" prop="status">
+              <el-select v-model="queryParams.status" :placeholder="$t('automation.auto.executionStatus_141ab8')" clearable style="width: 140px">
+                <el-option :label="$t('common.label.pendingExecution')" value="PENDING" />
+                <el-option :label="$t('common.label.running')" value="RUNNING" />
+                <el-option :label="$t('automation.common.waiting')" value="WAITING" />
+                <el-option :label="$t('common.label.success')" value="SUCCESS" />
+                <el-option :label="$t('common.label.failed')" value="FAILED" />
+                <el-option :label="$t('automation.nodeExecution.skipped')" value="SKIPPED" />
+                <el-option :label="$t('common.message.cancelled')" value="CANCELLED" />
               </el-select>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -38,59 +38,59 @@
       <template #header>
         <el-row :gutter="10" align="middle">
           <el-col :span="12">
-            <span class="text-md font-bold">节点执行日志</span>
-            <span v-if="route.query.instanceNo" class="ml-2 text-gray-400">- 实例: {{ route.query.instanceNo }}</span>
+            <span class="text-md font-bold">{{ $t('automation.auto.nodeExecutionLog_6bd247') }}</span>
+            <span v-if="route.query.instanceNo" class="ml-2 text-gray-400">{{ $t('automation.auto.example_12e51d') }} {{ route.query.instanceNo }}</span>
           </el-col>
           <el-col :span="12" class="text-right">
-            <el-button icon="Back" @click="goBack">{{ $t('common.back') }}</el-button>
+            <el-button icon="Back" @click="goBack">{{ $t('common.action.back') }}</el-button>
             <right-toolbar v-model:show-search="showSearch" @query-table="getList" />
           </el-col>
         </el-row>
       </template>
 
       <el-table v-loading="loading" :data="nodeExecutionList" border>
-        <el-table-column label="节点名称" prop="nodeName" min-width="150" />
-        <el-table-column label="节点类型" align="center" width="120" prop="nodeType" />
-        <el-table-column label="执行次数" align="center" width="90" prop="executionNo">
+        <el-table-column :label="$t('automation.auto.nodeName_3de90b')" prop="nodeName" min-width="150" />
+        <el-table-column :label="$t('automation.nodeExecution.nodeType')" align="center" width="120" prop="nodeType" />
+        <el-table-column :label="$t('automation.auto.numberOfExecutions_d7c9b8')" align="center" width="90" prop="executionNo">
           <template #default="scope">
             <span>{{ scope.row.executionNo || 0 }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.retryCount')" align="center" width="80" prop="retryCount">
+        <el-table-column :label="$t('automation.common.retryCount')" align="center" width="80" prop="retryCount">
           <template #default="scope">
             <span>{{ scope.row.retryCount || 0 }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('common.status')" align="center" width="100">
+        <el-table-column :label="$t('common.label.status')" align="center" width="100">
           <template #default="scope">
             <dict-tag :options="nodeStatusOptions" :value="scope.row.status" />
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.startTime')" align="center" width="170" prop="startTime">
+        <el-table-column :label="$t('common.fields.startTime')" align="center" width="170" prop="startTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.startTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.endTime')" align="center" width="170" prop="endTime">
+        <el-table-column :label="$t('common.fields.endTime')" align="center" width="170" prop="endTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.endTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('pageLabels.elapsedMs')" align="center" width="100" prop="durationMs" />
-        <el-table-column label="错误信息" prop="errorMessage" min-width="180" show-overflow-tooltip />
-        <el-table-column :label="$t('common.createdAt')" align="center" width="170" prop="createTime">
+        <el-table-column :label="$t('automation.common.elapsedMs')" align="center" width="100" prop="durationMs" />
+        <el-table-column :label="$t('automation.common.errorMessage')" prop="errorMessage" min-width="180" show-overflow-tooltip />
+        <el-table-column :label="$t('common.label.createdAt')" align="center" width="170" prop="createTime">
           <template #default="scope">
             <span>{{ proxy?.parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column fixed="right" align="center" :label="$t('common.operations')" width="160">
+        <el-table-column fixed="right" align="center" :label="$t('common.label.operations')" width="160">
           <template #default="scope">
-            <el-button link type="primary" icon="View" @click="handleViewIO(scope.row)">查看I/O</el-button>
+            <el-button link type="primary" icon="View" @click="handleViewIO(scope.row)">{{ $t('automation.nodeExecution.viewIo') }}</el-button>
             <el-button
               v-if="scope.row.status === 'FAILED'"
               link type="primary" icon="Refresh"
               @click="handleRetry(scope.row)"
-            >{{ $t('pageLabels.retry') }}</el-button>
+            >{{ $t('common.label.retry') }}</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -105,18 +105,18 @@
     </el-card>
 
     <!-- 查看输入输出对话框 -->
-    <el-dialog v-model="ioDialog.visible" title="节点输入/输出" destroy-on-close append-to-body width="800px">
+    <el-dialog v-model="ioDialog.visible" :title="$t('automation.auto.nodeInputOutput_e7fa7e')" destroy-on-close append-to-body width="800px">
       <el-tabs type="border-card">
-        <el-tab-pane label="输入">
-          <el-input v-model="ioContent.input" type="textarea" :rows="15" readonly placeholder="无输入数据" />
+        <el-tab-pane :label="$t('automation.auto.input_e88504')">
+          <el-input v-model="ioContent.input" type="textarea" :rows="15" readonly :placeholder="$t('automation.auto.noInputData_ce3625')" />
         </el-tab-pane>
-        <el-tab-pane label="输出">
-          <el-input v-model="ioContent.output" type="textarea" :rows="15" readonly placeholder="无输出数据" />
+        <el-tab-pane :label="$t('automation.auto.output_ded698')">
+          <el-input v-model="ioContent.output" type="textarea" :rows="15" readonly :placeholder="$t('automation.auto.noOutputData_85fe3a')" />
         </el-tab-pane>
       </el-tabs>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="ioDialog.visible = false">{{ $t('common.close') }}</el-button>
+          <el-button @click="ioDialog.visible = false">{{ $t('common.action.close') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -213,7 +213,7 @@ const handleViewIO = async (row: AutoNodeExecutionVo) => {
 const handleRetry = async (row: AutoNodeExecutionVo) => {
   await proxy?.$modal.confirm('确认重试节点"' + (row.nodeName || row.id) + '"?');
   await retryNodeExecution(row.id);
-  proxy?.$modal.msgSuccess(translateMessage('feedback.retryTriggered'));
+  proxy?.$modal.msgSuccess(translateMessage('automation.common.retryTriggered'));
   await getList();
 };
 

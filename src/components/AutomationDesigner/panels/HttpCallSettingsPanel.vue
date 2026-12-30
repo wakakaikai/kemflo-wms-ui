@@ -1,18 +1,18 @@
 <template>
   <div class="http-settings node-settings-panel">
     <section class="settings-section">
-      <div class="section-title">{{ $t('fields.description') }}</div>
+      <div class="section-title">{{ $t('common.fields.description') }}</div>
       <el-input
         v-model="form.description"
         type="textarea"
         :rows="2"
-        placeholder="请输入节点描述"
+        :placeholder="$t('automation.auto.pleaseEnterANode_980853')"
         @change="emitChange"
       />
     </section>
 
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.inputVariables') }}</div>
+      <div class="section-title">{{ $t('automation.designer.inputVariables') }}</div>
       <InputMappingEditor v-model="inputMapping" :node="node" @change="emitChange" />
     </section>
 
@@ -24,7 +24,7 @@
         </el-select>
         <VariableAwareInput
           v-model="form.url"
-          placeholder="请输入API地址。按下 “/” 可以选择变量"
+          :placeholder="$t('automation.auto.pleaseEnterTheApi_8e22c6')"
           :options="upstreamOptions"
           @change="emitChange"
         />
@@ -32,15 +32,15 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">请求参数</div>
+      <div class="section-title">{{ $t('automation.auto.requestParameters_1f9ac5') }}</div>
       <KeyValueListEditor
         v-model="form.queryList"
-        key-placeholder="参数名"
-        value-placeholder='参数值，按下 "/" 可以选择变量'
-        add-label="+ 添加参数"
+        :key-placeholder="$t('wms.printDesigner.apiDataset.paramName')"
+        :value-placeholder="$t('automation.auto.parameterValuePressTo_2e726c')"
+        :add-label="$t('automation.auto.addParameter_56ca60')"
         show-header
         key-column-label="参数名"
-        value-column-label="参数值"
+        :value-column-label="$t('automation.auto.parameterValue_b9e8f6')"
         enable-variable-picker
         :variable-options="upstreamOptions"
         :min-rows="0"
@@ -49,15 +49,15 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">请求头</div>
+      <div class="section-title">{{ $t('automation.auto.requestHeader_7cabf2') }}</div>
       <KeyValueListEditor
         v-model="form.headersList"
-        key-placeholder="参数名"
-        value-placeholder='参数值，按下 "/" 可以选择变量'
-        add-label="+ 添加参数"
+        :key-placeholder="$t('wms.printDesigner.apiDataset.paramName')"
+        :value-placeholder="$t('automation.auto.parameterValuePressTo_2e726c')"
+        :add-label="$t('automation.auto.addParameter_56ca60')"
         show-header
         key-column-label="参数名"
-        value-column-label="参数值"
+        :value-column-label="$t('automation.auto.parameterValue_b9e8f6')"
         enable-variable-picker
         :variable-options="upstreamOptions"
         :min-rows="0"
@@ -66,7 +66,7 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">请求体</div>
+      <div class="section-title">{{ $t('automation.auto.requestBody_a526db') }}</div>
       <el-select v-model="form.bodyType" class="full-width body-type-select" @change="onBodyTypeChange">
         <el-option label="none" value="none" />
         <el-option label="JSON" value="json" />
@@ -79,12 +79,12 @@
         v-if="form.bodyType === 'form' || form.bodyType === 'form-data'"
         v-model="form.formBodyList"
         class="body-editor"
-        key-placeholder="字段名"
-        value-placeholder='字段值，按下 "/" 可以选择变量'
-        add-label="+ 添加字段"
+        :key-placeholder="$t('wms.printDesigner.apiDataset.colFieldName')"
+        :value-placeholder="$t('automation.auto.fieldValuePressTo_0e4b86')"
+        :add-label="$t('automation.auto.addField_40e675')"
         show-header
         key-column-label="字段名"
-        value-column-label="字段值"
+        :value-column-label="$t('automation.auto.fieldValue_81235c')"
         enable-variable-picker
         :variable-options="upstreamOptions"
         :min-rows="0"
@@ -98,7 +98,7 @@
         type="textarea"
         :rows="8"
         :disabled="form.bodyType === 'none'"
-        placeholder='请输入请求体。按下 "/" 可以选择变量'
+        :placeholder="$t('automation.auto.pleaseEnterTheRequest_d6627b')"
         :options="upstreamOptions"
         @change="emitChange"
       />
@@ -106,20 +106,20 @@
 
     <section class="settings-section settings-inline">
       <div class="inline-field">
-        <div class="section-title">超时时间</div>
+        <div class="section-title">{{ $t('automation.auto.timeout_49f3e4') }}</div>
         <div class="inline-input">
           <el-input-number v-model="timeoutSeconds" :min="1" :max="600" controls-position="right" @change="onTimeoutSecondsChange" />
-          <span class="unit">{{ $t('pages.sec') }}</span>
+          <span class="unit">{{ $t('common.label.sec') }}</span>
         </div>
       </div>
       <div class="inline-field">
-        <div class="section-title">{{ $t('pageLabels.retryCount') }}</div>
+        <div class="section-title">{{ $t('automation.common.retryCount') }}</div>
         <el-input-number
           v-model="retry.maxRetryCount"
           :min="0"
           :max="10"
           controls-position="right"
-          :placeholder="$t('common.enter', { field: $t('pageLabels.retryCount') })"
+          :placeholder="$t('common.message.enter', { field: $t('automation.common.retryCount') })"
           class="full-width"
           @change="emitChange"
         />
@@ -127,7 +127,7 @@
     </section>
 
     <section class="settings-section">
-      <div class="section-title">{{ $t('pageLabels.outputVariables') }}</div>
+      <div class="section-title">{{ $t('automation.designer.outputVariables') }}</div>
       <HttpOutputVariableList
         :variables="outputVariables"
         @add="openOutputDialog"

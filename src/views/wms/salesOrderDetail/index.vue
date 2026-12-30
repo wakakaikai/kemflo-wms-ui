@@ -4,15 +4,15 @@
       <div v-show="showSearch" class="mb-[10px]">
         <el-card shadow="hover">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="auto">
-            <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
-              <el-input v-model="queryParams.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.fields.salesOrderNumber')" prop="salesOrderNo">
+              <el-input v-model="queryParams.salesOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrderNumber') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
-            <el-form-item label="订单项次" prop="salesItemNo">
-              <el-input v-model="queryParams.salesItemNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderItem') })" clearable @keyup.enter="handleQuery" />
+            <el-form-item :label="$t('common.label.orderLine')" prop="salesItemNo">
+              <el-input v-model="queryParams.salesItemNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrderItem') })" clearable @keyup.enter="handleQuery" />
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+              <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+              <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
             </el-form-item>
           </el-form>
         </el-card>
@@ -23,16 +23,16 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:salesOrderDetail:add']">{{ $t('common.add') }}</el-button>
+            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['wms:salesOrderDetail:add']">{{ $t('common.action.add') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:salesOrderDetail:edit']">{{ $t('common.edit') }}</el-button>
+            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['wms:salesOrderDetail:edit']">{{ $t('common.action.edit') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:salesOrderDetail:remove']">{{ $t('common.delete') }}</el-button>
+            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['wms:salesOrderDetail:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:salesOrderDetail:export']">{{ $t('common.export') }}</el-button>
+            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['wms:salesOrderDetail:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
         </el-row>
@@ -41,18 +41,18 @@
       <el-table v-loading="loading" :data="salesOrderDetailList" @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center" />
         <!--        <el-table-column label="唯一ID" align="center" prop="id" v-if="true" />-->
-        <el-table-column :label="$t('fields.salesOrderNumber')" align="center" prop="salesOrderNo" />
-        <el-table-column :label="$t('fields.salesOrderItem')" align="center" prop="salesItemNo" />
-        <el-table-column :label="$t('fields.materialNumber')" align="center" prop="materialCode" />
-        <el-table-column :label="$t('fields.materialDescription')" align="center" prop="materialDesc" show-overflow-tooltip />
-        <el-table-column :label="$t('fields.orderQuantity')" align="center" prop="orderQuantity" />
-        <el-table-column :label="$t('fields.orderUnit')" align="center" prop="orderUnit" />
-        <el-table-column :label="$t('common.operations')" align="center" class-name="small-padding fixed-width">
+        <el-table-column :label="$t('common.fields.salesOrderNumber')" align="center" prop="salesOrderNo" />
+        <el-table-column :label="$t('common.fields.salesOrderItem')" align="center" prop="salesItemNo" />
+        <el-table-column :label="$t('common.fields.materialNumber')" align="center" prop="materialCode" />
+        <el-table-column :label="$t('common.fields.materialDescription')" align="center" prop="materialDesc" show-overflow-tooltip />
+        <el-table-column :label="$t('common.fields.orderQuantity')" align="center" prop="orderQuantity" />
+        <el-table-column :label="$t('common.fields.orderUnit')" align="center" prop="orderUnit" />
+        <el-table-column :label="$t('common.label.operations')" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip :content="$t('common.edit')" placement="top">
+            <el-tooltip :content="$t('common.action.edit')" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['wms:salesOrderDetail:edit']"></el-button>
             </el-tooltip>
-            <el-tooltip :content="$t('common.delete')" placement="top">
+            <el-tooltip :content="$t('common.action.delete')" placement="top">
               <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['wms:salesOrderDetail:remove']"></el-button>
             </el-tooltip>
           </template>
@@ -64,29 +64,29 @@
     <!-- 添加或修改销售订单明细对话框 -->
     <el-dialog :title="translateDialogTitle(dialog.title)" v-model="dialog.visible" width="500px" append-to-body>
       <el-form ref="salesOrderDetailFormRef" :model="form" :rules="rules" label-width="auto">
-        <el-form-item :label="$t('fields.salesOrderNumber')" prop="salesOrderNo">
-          <el-input v-model="form.salesOrderNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderNumber') })" />
+        <el-form-item :label="$t('common.fields.salesOrderNumber')" prop="salesOrderNo">
+          <el-input v-model="form.salesOrderNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrderNumber') })" />
         </el-form-item>
-        <el-form-item label="订单项次" prop="salesItemNo">
-          <el-input v-model="form.salesItemNo" :placeholder="$t('common.enter', { field: $t('fields.salesOrderItem') })" />
+        <el-form-item :label="$t('common.label.orderLine')" prop="salesItemNo">
+          <el-input v-model="form.salesItemNo" :placeholder="$t('common.message.enter', { field: $t('common.fields.salesOrderItem') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialNumber')" prop="materialCode">
-          <el-input v-model="form.materialCode" :placeholder="$t('common.enter', { field: $t('fields.materialNumber') })" />
+        <el-form-item :label="$t('common.fields.materialNumber')" prop="materialCode">
+          <el-input v-model="form.materialCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialNumber') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.materialDescription')" prop="materialDesc">
-          <el-input v-model="form.materialDesc" :placeholder="$t('common.enter', { field: $t('fields.materialDescription') })" />
+        <el-form-item :label="$t('common.fields.materialDescription')" prop="materialDesc">
+          <el-input v-model="form.materialDesc" :placeholder="$t('common.message.enter', { field: $t('common.fields.materialDescription') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.orderQuantity')" prop="orderQuantity">
-          <el-input v-model="form.orderQuantity" :placeholder="$t('common.enter', { field: $t('fields.orderQuantity') })" />
+        <el-form-item :label="$t('common.fields.orderQuantity')" prop="orderQuantity">
+          <el-input v-model="form.orderQuantity" :placeholder="$t('common.message.enter', { field: $t('common.fields.orderQuantity') })" />
         </el-form-item>
-        <el-form-item :label="$t('fields.orderUnit')" prop="orderUnit">
-          <el-input v-model="form.orderUnit" :placeholder="$t('common.enter', { field: $t('fields.orderUnit') })" />
+        <el-form-item :label="$t('common.fields.orderUnit')" prop="orderUnit">
+          <el-input v-model="form.orderUnit" :placeholder="$t('common.message.enter', { field: $t('common.fields.orderUnit') })" />
         </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
+          <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -213,7 +213,7 @@ const submitForm = () => {
       } else {
         await addSalesOrderDetail(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
@@ -225,7 +225,7 @@ const handleDelete = async (row?: SalesOrderDetailVO) => {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm(confirmDeleteMessage('salesOrderLine', _ids)).finally(() => (loading.value = false));
   await delSalesOrderDetail(_ids);
-  proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+  proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 

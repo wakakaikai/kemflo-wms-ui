@@ -7,7 +7,7 @@
         <img v-else src="@/assets/logo/kemflo-logo.jpg" alt="Logo" class="logo" @click="toggleFullscreen" />
       </div>
       <div class="header-center" @click="showSettings = true">
-        <h2>{{ $t('pages.packingDashboard') }}</h2>
+        <h2>{{ $t('scada.packing.packingDashboard') }}</h2>
       </div>
       <div class="header-right">
         <div class="current-time">{{ currentDateTime }}</div>
@@ -21,7 +21,7 @@
           <div class="card-wrapper">
             <div class="top-item-box item-box-one">
               <div class="card-content">
-                <div class="card-title-large">打包</div>
+                <div class="card-title-large">{{ $t('scada.auto.packing_aa2221') }}</div>
                 <div class="card-main">
                   <div class="card-value-wrapper">
                     <div class="card-value">{{ packingData.totalInQueuePackedQty }}</div>
@@ -29,27 +29,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.today') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalPackedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalPackedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgPackedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalPackedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalPackedQty }}</span>
                       </div>
                     </div>
@@ -61,7 +61,7 @@
           <div class="card-wrapper">
             <div class="top-item-box item-box-two">
               <div class="card-content">
-                <div class="card-title-large">待入库</div>
+                <div class="card-title-large">{{ $t('scada.auto.pendingWarehousing_bf7447') }}</div>
                 <div class="card-main">
                   <div class="card-value-wrapper">
                     <div class="card-value">{{ packingData.totalInQueueInboundPendingQty }}</div>
@@ -69,27 +69,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.today') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalInboundPendingQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalInboundPendingQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgInboundPendingQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalInboundPendingQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalInboundPendingQty }}</span>
                       </div>
                     </div>
@@ -101,7 +101,7 @@
           <div class="card-wrapper">
             <div class="top-item-box item-box-three">
               <div class="card-content">
-                <div class="card-title-large">已接收</div>
+                <div class="card-title-large">{{ $t('common.label.receivedAlt') }}</div>
                 <div class="card-main">
                   <div class="card-value-wrapper">
                     <div class="card-value">{{ packingData.todayTotalReceivedQty }}</div>
@@ -109,27 +109,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.today') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalReceivedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalReceivedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgReceivedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalReceivedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalReceivedQty }}</span>
                       </div>
                     </div>
@@ -141,7 +141,7 @@
           <div class="card-wrapper">
             <div class="top-item-box item-box-four">
               <div class="card-content">
-                <div class="card-title-large">已退回</div>
+                <div class="card-title-large">{{ $t('common.label.returned') }}</div>
                 <div class="card-main">
                   <div class="card-value-wrapper">
                     <div class="card-value">{{ packingData.totalInQueueRejectedQty }}</div>
@@ -149,27 +149,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.today') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalRejectedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalRejectedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgRejectedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalRejectedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalRejectedQty }}</span>
                       </div>
                     </div>
@@ -181,7 +181,7 @@
           <div class="card-wrapper">
             <div class="top-item-box item-box-five">
               <div class="card-content">
-                <div class="card-title-large">接收失败</div>
+                <div class="card-title-large">{{ $t('common.label.receiptFailed') }}</div>
                 <div class="card-main">
                   <div class="card-value-wrapper">
                     <div class="card-value">{{ packingData.totalInQueueReceivedFailedQty }}</div>
@@ -189,27 +189,27 @@
                   <div class="card-details">
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.today') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.today') }}</span>
                         <span class="detail-value">{{ packingData.todayTotalReceivedFailedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.yesterday') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.yesterday') }}</span>
                         <span class="detail-value">{{ packingData.yesterdayTotalReceivedFailedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyAverage') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyAverage') }}</span>
                         <span class="detail-value">{{ packingData.weekAvgReceivedFailedQty }}</span>
                       </div>
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.weeklyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.weeklyTotal') }}</span>
                         <span class="detail-value">{{ packingData.weekTotalReceivedFailedQty }}</span>
                       </div>
                     </div>
                     <div class="detail-row">
                       <div class="detail-item">
-                        <span class="detail-label">{{ $t('pages.monthlyTotal') }}</span>
+                        <span class="detail-label">{{ $t('scada.packing.monthlyTotal') }}</span>
                         <span class="detail-value">{{ packingData.monthTotalReceivedFailedQty }}</span>
                       </div>
                     </div>
@@ -226,7 +226,7 @@
         <el-row :gutter="12" class="chart-row">
           <el-col :span="6">
             <el-card class="box-card" shadow="never">
-              <div class="card-title">仓库接收占比</div>
+              <div class="card-title">{{ $t('scada.auto.proportionOfWarehouseReceipts_68979f') }}</div>
               <div class="chart-container">
                 <div ref="pieChart" class="chart"></div>
               </div>
@@ -235,10 +235,10 @@
           <el-col :span="18">
             <el-card class="box-card" shadow="never">
               <div style="display: flex; justify-content: space-between; align-items: center">
-                <div class="card-title">打包入库趋势</div>
+                <div class="card-title">{{ $t('scada.auto.packagingAndWarehousingTrend_76483e') }}</div>
                 <el-radio-group v-model="tabPosition" @change="dateChange">
-                  <el-radio-button label="week">近一周</el-radio-button>
-                  <el-radio-button label="month">本月</el-radio-button>
+                  <el-radio-button label="week">{{ $t('scada.auto.nearlyAWeek_23d551') }}</el-radio-button>
+                  <el-radio-button label="month">{{ $t('scada.auto.thisMonth_389f00') }}</el-radio-button>
                 </el-radio-group>
               </div>
               <div class="chart-container">
@@ -254,7 +254,7 @@
         <div class="line-charts-container">
           <div class="chart-wrapper">
             <el-card class="box-card" shadow="never">
-              <div class="card-title">近7日打包数</div>
+              <div class="card-title">{{ $t('scada.auto.numberOfPackagesIn_e3d142') }}</div>
               <div class="chart-container">
                 <div ref="lineChart1" class="chart"></div>
               </div>
@@ -262,7 +262,7 @@
           </div>
           <div class="chart-wrapper">
             <el-card class="box-card" shadow="never">
-              <div class="card-title">近7日送仓数</div>
+              <div class="card-title">{{ $t('scada.auto.numberOfItemsSent_fdcde0') }}</div>
               <div class="chart-container">
                 <div ref="lineChart2" class="chart"></div>
               </div>
@@ -270,7 +270,7 @@
           </div>
           <div class="chart-wrapper">
             <el-card class="box-card" shadow="never">
-              <div class="card-title">近7日接收数</div>
+              <div class="card-title">{{ $t('scada.auto.numberOfItemsReceived_866430') }}</div>
               <div class="chart-container">
                 <div ref="lineChart3" class="chart"></div>
               </div>
@@ -278,7 +278,7 @@
           </div>
           <div class="chart-wrapper">
             <el-card class="box-card" shadow="never">
-              <div class="card-title">近7日退回数</div>
+              <div class="card-title">{{ $t('scada.auto.numberOfReturnsIn_ec0a0b') }}</div>
               <div class="chart-container">
                 <div ref="lineChart4" class="chart"></div>
               </div>
@@ -286,7 +286,7 @@
           </div>
           <div class="chart-wrapper">
             <el-card class="box-card" shadow="never">
-              <div class="card-title">近7日接收失败</div>
+              <div class="card-title">{{ $t('scada.auto.failedReceptionsInThe_06225f') }}</div>
               <div class="chart-container">
                 <div ref="lineChart5" class="chart"></div>
               </div>
@@ -296,15 +296,15 @@
       </div>
     </div>
 
-    <el-dialog v-model="showSettings" title="显示设置" width="40%">
+    <el-dialog v-model="showSettings" :title="$t('scada.common.displaySettings')" width="40%">
       <div class="settings-content">
         <el-form ref="queryFormRef" :model="userSettingsForm" :inline="true" label-width="auto">
           <el-row :gutter="20">
             <el-col :sm="24" :md="24" :lg="24">
-              <el-form-item :label="$t('pageLabels.refreshData')" prop="freshScadaData">
+              <el-form-item :label="$t('scada.common.refreshData')" prop="freshScadaData">
                 <el-input-number v-model="userSettingsForm.freshScadaData" :min="5" :step="1">
                   <template #suffix>
-                    <span>{{ $t('pages.sec') }}</span>
+                    <span>{{ $t('common.label.sec') }}</span>
                   </template>
                 </el-input-number>
               </el-form-item>
@@ -314,8 +314,8 @@
       </div>
 
       <template #footer>
-        <el-button @click="showSettings = false">{{ $t('common.cancel') }}</el-button>
-        <el-button type="primary" @click="saveSettings">{{ $t('common.save') }}</el-button>
+        <el-button @click="showSettings = false">{{ $t('common.action.cancel') }}</el-button>
+        <el-button type="primary" @click="saveSettings">{{ $t('common.action.save') }}</el-button>
       </template>
     </el-dialog>
   </div>
@@ -392,7 +392,7 @@ const updateDateTime = () => {
 // 切换全屏
 const toggleFullscreen = () => {
   if (!document.fullscreenEnabled) {
-    ElMessage.warning(translateMessage('feedback.browserDoesNotSupportFullScreen'));
+    ElMessage.warning(translateMessage('scada.common.browserDoesNotSupportFullScreen'));
     return;
   }
   if (!isFullscreen.value) {
@@ -463,7 +463,7 @@ const initPieChart = () => {
     },
     series: [
       {
-        name: '接收状态',
+        name: translateMessage('scada.auto.receptionStatus_6eafa9'),
         type: 'pie',
         radius: ['50%', '70%'],
         avoidLabelOverlap: false,
@@ -494,10 +494,10 @@ const initPieChart = () => {
           }
         },
         data: [
-          { value: packingData.value.totalInQueueInboundPendingQty, name: '待入库', itemStyle: { color: '#9a8a4a' } },
-          { value: packingData.value.todayTotalReceivedQty, name: '已接收', itemStyle: { color: '#4a9a6a' } },
-          { value: packingData.value.totalInQueueRejectedQty, name: '已退回', itemStyle: { color: '#ff6b6b' } },
-          { value: packingData.value.totalInQueueReceivedFailedQty, name: '接收失败', itemStyle: { color: '#9a4a4a' } }
+          { value: packingData.value.totalInQueueInboundPendingQty, name: translateMessage('scada.auto.pendingWarehousing_bf7447'), itemStyle: { color: '#9a8a4a' } },
+          { value: packingData.value.todayTotalReceivedQty, name: translateMessage('common.label.receivedAlt'), itemStyle: { color: '#4a9a6a' } },
+          { value: packingData.value.totalInQueueRejectedQty, name: translateMessage('common.label.returned'), itemStyle: { color: '#ff6b6b' } },
+          { value: packingData.value.totalInQueueReceivedFailedQty, name: translateMessage('common.label.receiptFailed'), itemStyle: { color: '#9a4a4a' } }
         ]
       }
     ]
@@ -593,7 +593,7 @@ const getLineChartOption = (xData, yData, color) => {
     },
     series: [
       {
-        name: '数量',
+        name: translateMessage('common.fields.quantity'),
         type: 'line',
         smooth: true,
         symbol: 'circle',
@@ -728,7 +728,7 @@ const dateChange = (value) => {
     },
     series: [
       {
-        name: '打包数',
+        name: translateMessage('scada.auto.numberOfPackages_c20103'),
         type: 'bar',
         data: packedData,
         itemStyle: {
@@ -746,7 +746,7 @@ const dateChange = (value) => {
           data: [
             {
               type: 'average',
-              name: '打包平均',
+              name: translateMessage('scada.auto.averageNumberOfPackages_52f2cf'),
               label: {
                 position: 'end',
                 formatter: '{c}',
@@ -761,7 +761,7 @@ const dateChange = (value) => {
         }
       },
       {
-        name: '接收数',
+        name: translateMessage('scada.auto.numberOfItemsReceived_5cba8d'),
         type: 'bar',
         data: receivedData,
         itemStyle: {
@@ -779,7 +779,7 @@ const dateChange = (value) => {
           data: [
             {
               type: 'average',
-              name: '接收平均',
+              name: translateMessage('scada.auto.averageReceived_13aba7'),
               label: {
                 position: 'end',
                 formatter: '{c}',

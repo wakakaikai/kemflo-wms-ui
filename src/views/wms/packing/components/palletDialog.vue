@@ -5,19 +5,19 @@
         <el-form ref="palletFormRef" :model="queryParams" :inline="true" label-width="auto" class="mt-[18px]">
           <el-row>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('fields.palletNumber')" prop="palletCode">
-                <el-input v-model="queryParams.palletCode" :placeholder="$t('common.enter', { field: $t('fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('common.fields.palletNumber')" prop="palletCode">
+                <el-input v-model="queryParams.palletCode" :placeholder="$t('common.message.enter', { field: $t('common.fields.palletNumber') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
-              <el-form-item :label="$t('pageLabels.palletDescription')" prop="description">
-                <el-input v-model="queryParams.description" :placeholder="$t('common.enter', { field: $t('pageLabels.palletDescription') })" clearable @keyup.enter="handleQuery" />
+              <el-form-item :label="$t('wms.common.palletDescription')" prop="description">
+                <el-input v-model="queryParams.description" :placeholder="$t('common.message.enter', { field: $t('wms.common.palletDescription') })" clearable @keyup.enter="handleQuery" />
               </el-form-item>
             </el-col>
             <el-col :lg="8" :md="8" :sm="24">
               <el-form-item>
-                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
               </el-form-item>
             </el-col>
           </el-row>
@@ -33,9 +33,9 @@
             </el-radio>
           </template>
         </el-table-column>
-        <el-table-column :label="$t('fields.palletNumber')" align="center" prop="palletCode" />
-        <el-table-column :label="$t('pageLabels.palletDescription')" align="center" prop="description" />
-        <el-table-column :label="$t('common.status')" align="center" prop="status">
+        <el-table-column :label="$t('common.fields.palletNumber')" align="center" prop="palletCode" />
+        <el-table-column :label="$t('wms.common.palletDescription')" align="center" prop="description" />
+        <el-table-column :label="$t('common.label.status')" align="center" prop="status">
           <template #default="scope">
             <dict-tag :options="wms_pallet_status" :value="scope.row.status" />
           </template>
@@ -46,14 +46,15 @@
     </el-card>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="cancel">{{ $t('common.cancel') }}</el-button>
-        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
+        <el-button @click="cancel">{{ $t('common.action.cancel') }}</el-button>
+        <el-button :loading="buttonLoading" type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
       </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup name="PalletDialog" lang="ts">
+import { translateMessage } from '@/utils/i18n';
 import useDialog from '@/hooks/useDialog';
 import { pagePallet } from '@/api/wms/pallet';
 import { PalletForm, PalletQuery, PalletVO } from '@/api/wms/pallet/types';
@@ -73,7 +74,7 @@ const queryFormRef = ref<ElFormInstance>();
 const palletFormRef = ref<ElFormInstance>();
 
 const { title, visible, openDialog, closeDialog } = useDialog({
-  title: '选择栈板'
+  title: translateMessage('wms.auto.selectPallet_5ce5cd')
 });
 
 const emit = defineEmits(['palletSelectCallBack']);

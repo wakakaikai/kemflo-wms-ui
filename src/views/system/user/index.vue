@@ -4,7 +4,7 @@
       <!-- 部门树 -->
       <el-col :lg="4" :xs="24" style="">
         <el-card shadow="hover">
-          <el-input v-model="deptName" :placeholder="$t('common.enter', { field: $t('fields.departmentName') })" prefix-icon="Search" clearable />
+          <el-input v-model="deptName" :placeholder="$t('common.message.enter', { field: $t('common.fields.departmentName') })" prefix-icon="Search" clearable />
           <el-tree
             ref="deptTreeRef"
             class="mt-2"
@@ -24,35 +24,35 @@
           <div v-show="showSearch" class="mb-[10px]">
             <el-card shadow="hover">
               <el-form ref="queryFormRef" :model="queryParams" :inline="true">
-                <el-form-item :label="$t('fields.accountAlt')" prop="userName">
-                  <el-input v-model="queryParams.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.accountAlt')" prop="userName">
+                  <el-input v-model="queryParams.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item :label="$t('fields.fullName')" prop="nickName">
-                  <el-input v-model="queryParams.nickName" :placeholder="$t('common.enter', { field: $t('fields.fullName') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.fullName')" prop="nickName">
+                  <el-input v-model="queryParams.nickName" :placeholder="$t('common.message.enter', { field: $t('common.fields.fullName') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
-                <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
-                  <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.enter', { field: $t('fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
+                <el-form-item :label="$t('common.fields.mobilePhone')" prop="phonenumber">
+                  <el-input v-model="queryParams.phonenumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.mobilePhone') })" clearable @keyup.enter="handleQuery" />
                 </el-form-item>
 
-                <el-form-item :label="$t('common.status')" prop="status">
-                  <el-select v-model="queryParams.status" :placeholder="$t('pageLabels.userStatus')" clearable>
+                <el-form-item :label="$t('common.label.status')" prop="status">
+                  <el-select v-model="queryParams.status" :placeholder="$t('system.user.userStatus')" clearable>
                     <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value" />
                   </el-select>
                 </el-form-item>
-                <el-form-item :label="$t('common.createdAt')" style="width: 308px">
+                <el-form-item :label="$t('common.label.createdAt')" style="width: 308px">
                   <el-date-picker
                     v-model="dateRange"
                     value-format="YYYY-MM-DD HH:mm:ss"
                     type="daterange"
                     range-separator="-"
-                    :start-placeholder="$t('pages.startDate')"
-                    :end-placeholder="$t('pages.endDate')"
+                    :start-placeholder="$t('common.label.startDate')"
+                    :end-placeholder="$t('common.label.endDate')"
                     :default-time="[new Date(2000, 1, 1, 0, 0, 0), new Date(2000, 1, 1, 23, 59, 59)]"
                   ></el-date-picker>
                 </el-form-item>
                 <el-form-item>
-                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.search') }}</el-button>
-                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.reset') }}</el-button>
+                  <el-button type="primary" icon="Search" @click="handleQuery">{{ $t('common.action.search') }}</el-button>
+                  <el-button icon="Refresh" @click="resetQuery">{{ $t('common.action.reset') }}</el-button>
                 </el-form-item>
               </el-form>
             </el-card>
@@ -63,30 +63,30 @@
           <template #header>
             <el-row :gutter="10">
               <el-col :span="1.5">
-                <el-button v-has-permi="['system:user:add']" type="primary" plain icon="Plus" @click="handleAdd()">{{ $t('common.add') }}</el-button>
+                <el-button v-has-permi="['system:user:add']" type="primary" plain icon="Plus" @click="handleAdd()">{{ $t('common.action.add') }}</el-button>
               </el-col>
               <el-col :span="1.5">
                 <el-button v-has-permi="['system:user:edit']" type="success" plain :disabled="single" icon="Edit" @click="handleUpdate()">
-                  {{ $t('common.edit') }}
+                  {{ $t('common.action.edit') }}
                 </el-button>
               </el-col>
               <el-col :span="1.5">
                 <el-button v-has-permi="['system:user:remove']" type="danger" plain :disabled="multiple" icon="Delete" @click="handleDelete()">
-                  {{ $t('common.delete') }}
+                  {{ $t('common.action.delete') }}
                 </el-button>
               </el-col>
               <el-col :span="1.5">
                 <el-dropdown class="mt-[1px]">
                   <el-button plain type="info">
-                    {{ $t('pageLabels.more') }}
+                    {{ $t('common.label.more') }}
                     <el-icon class="el-icon--right"><arrow-down /></el-icon
                   ></el-button>
                   <template #dropdown>
                     <el-dropdown-menu>
-                      <el-dropdown-item icon="Download" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-dropdown-item>
+                      <el-dropdown-item icon="Download" @click="importTemplate">{{ $t('common.label.downloadTemplate') }}</el-dropdown-item>
                       <!-- 注意 由于el-dropdown-item标签是延迟加载的 所以v-has-permi自定义标签不生效 需要使用v-if调用方法执行 -->
-                      <el-dropdown-item v-if="checkPermi(['system:user:import'])" icon="Top" @click="handleImport">{{ $t('pageLabels.importData') }}</el-dropdown-item>
-                      <el-dropdown-item v-if="checkPermi(['system:user:export'])" icon="Download" @click="handleExport">{{ $t('pageLabels.exportData') }}</el-dropdown-item>
+                      <el-dropdown-item v-if="checkPermi(['system:user:import'])" icon="Top" @click="handleImport">{{ $t('system.user.importData') }}</el-dropdown-item>
+                      <el-dropdown-item v-if="checkPermi(['system:user:export'])" icon="Download" @click="handleExport">{{ $t('system.user.exportData') }}</el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
                 </el-dropdown>
@@ -97,37 +97,37 @@
 
           <el-table v-loading="loading" border :data="userList" @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="50" align="center" />
-            <el-table-column v-if="columns[0].visible" key="userId" :label="$t('pageLabels.userId')" align="center" prop="userId" />
-            <el-table-column v-if="columns[1].visible" key="userName" :label="$t('fields.accountAlt')" align="center" prop="userName" :show-overflow-tooltip="true" />
-            <el-table-column v-if="columns[2].visible" key="nickName" :label="$t('fields.fullName')" align="center" prop="nickName" :show-overflow-tooltip="true" />
-            <el-table-column v-if="columns[3].visible" key="deptName" :label="$t('fields.department')" align="center" prop="deptName" :show-overflow-tooltip="true" />
-            <el-table-column v-if="columns[4].visible" key="phonenumber" :label="$t('fields.mobilePhone')" align="center" prop="phonenumber" width="120" />
-            <el-table-column v-if="columns[5].visible" key="status" :label="$t('common.status')" align="center">
+            <el-table-column v-if="columns[0].visible" key="userId" :label="$t('common.label.userId')" align="center" prop="userId" />
+            <el-table-column v-if="columns[1].visible" key="userName" :label="$t('common.fields.accountAlt')" align="center" prop="userName" :show-overflow-tooltip="true" />
+            <el-table-column v-if="columns[2].visible" key="nickName" :label="$t('common.fields.fullName')" align="center" prop="nickName" :show-overflow-tooltip="true" />
+            <el-table-column v-if="columns[3].visible" key="deptName" :label="$t('common.fields.department')" align="center" prop="deptName" :show-overflow-tooltip="true" />
+            <el-table-column v-if="columns[4].visible" key="phonenumber" :label="$t('common.fields.mobilePhone')" align="center" prop="phonenumber" width="120" />
+            <el-table-column v-if="columns[5].visible" key="status" :label="$t('common.label.status')" align="center">
               <template #default="scope">
                 <el-switch v-model="scope.row.status" active-value="0" inactive-value="1" @change="handleStatusChange(scope.row)"></el-switch>
               </template>
             </el-table-column>
 
-            <el-table-column v-if="columns[6].visible" :label="$t('common.createdAt')" align="center" prop="createTime" width="160">
+            <el-table-column v-if="columns[6].visible" :label="$t('common.label.createdAt')" align="center" prop="createTime" width="160">
               <template #default="scope">
                 <span>{{ scope.row.createTime }}</span>
               </template>
             </el-table-column>
 
-            <el-table-column :label="$t('common.operations')" fixed="right" width="180" class-name="small-padding fixed-width">
+            <el-table-column :label="$t('common.label.operations')" fixed="right" width="180" class-name="small-padding fixed-width">
               <template #default="scope">
-                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('common.edit')" placement="top">
+                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('common.action.edit')" placement="top">
                   <el-button v-hasPermi="['system:user:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
                 </el-tooltip>
-                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('common.delete')" placement="top">
+                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('common.action.delete')" placement="top">
                   <el-button v-hasPermi="['system:user:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
                 </el-tooltip>
 
-                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('pages.resetPassword')" placement="top">
+                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('system.user.resetPassword')" placement="top">
                   <el-button v-hasPermi="['system:user:resetPwd']" link type="primary" icon="Key" @click="handleResetPwd(scope.row)"></el-button>
                 </el-tooltip>
 
-                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('pages.assignRoles')" placement="top">
+                <el-tooltip v-if="scope.row.userId !== 1" :content="$t('system.user.assignRoles')" placement="top">
                   <el-button v-hasPermi="['system:user:edit']" link type="primary" icon="CircleCheck" @click="handleAuthRole(scope.row)"></el-button>
                 </el-tooltip>
               </template>
@@ -150,18 +150,18 @@
       <el-form ref="userFormRef" :model="form" :rules="rules" label-width="80px">
         <el-row>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.fullName')" prop="nickName">
-              <el-input v-model="form.nickName" :placeholder="$t('common.enter', { field: $t('fields.fullName') })" maxlength="30" />
+            <el-form-item :label="$t('common.fields.fullName')" prop="nickName">
+              <el-input v-model="form.nickName" :placeholder="$t('common.message.enter', { field: $t('common.fields.fullName') })" maxlength="30" />
             </el-form-item>
           </el-col>
           <el-col :span="12" v-if="form.userId == null || form.userId != useUserStore().userId">
-            <el-form-item :label="$t('pageLabels.assignedDepartment')" prop="deptId">
+            <el-form-item :label="$t('system.user.assignedDepartment')" prop="deptId">
               <el-tree-select
                 v-model="form.deptId"
                 :data="enabledDeptOptions"
                 :props="{ value: 'id', label: 'label', children: 'children' } as any"
                 value-key="id"
-                :placeholder="$t('common.choose', { field: $t('pageLabels.assignedDepartment') })"
+                :placeholder="$t('common.message.choose', { field: $t('system.user.assignedDepartment') })"
                 check-strictly
                 @change="handleDeptChange"
               />
@@ -170,38 +170,38 @@
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.mobilePhone')" prop="phonenumber">
-              <el-input v-model="form.phonenumber" :placeholder="$t('common.enter', { field: $t('fields.mobilePhone') })" maxlength="11" />
+            <el-form-item :label="$t('common.fields.mobilePhone')" prop="phonenumber">
+              <el-input v-model="form.phonenumber" :placeholder="$t('common.message.enter', { field: $t('common.fields.mobilePhone') })" maxlength="11" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.email')" prop="email">
-              <el-input v-model="form.email" :placeholder="$t('common.enter', { field: $t('fields.email') })" maxlength="50" />
-            </el-form-item>
-          </el-col>
-        </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item v-if="form.userId == undefined" :label="$t('fields.accountAlt')" prop="userName">
-              <el-input v-model="form.userName" :placeholder="$t('common.enter', { field: $t('fields.accountAlt') })" maxlength="30" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item v-if="form.userId == undefined" :label="$t('fields.password')" prop="password">
-              <el-input v-model="form.password" :placeholder="$t('common.enter', { field: $t('fields.password') })" type="password" maxlength="20" show-password />
+            <el-form-item :label="$t('common.fields.email')" prop="email">
+              <el-input v-model="form.email" :placeholder="$t('common.message.enter', { field: $t('common.fields.email') })" maxlength="50" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item :label="$t('fields.gender')">
-              <el-select v-model="form.sex" :placeholder="$t('common.select')">
+            <el-form-item v-if="form.userId == undefined" :label="$t('common.fields.accountAlt')" prop="userName">
+              <el-input v-model="form.userName" :placeholder="$t('common.message.enter', { field: $t('common.fields.accountAlt') })" maxlength="30" />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item v-if="form.userId == undefined" :label="$t('common.fields.password')" prop="password">
+              <el-input v-model="form.password" :placeholder="$t('common.message.enter', { field: $t('common.fields.password') })" type="password" maxlength="20" show-password />
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item :label="$t('common.fields.gender')">
+              <el-select v-model="form.sex" :placeholder="$t('common.label.select')">
                 <el-option v-for="dict in sys_user_sex" :key="dict.value" :label="dict.label" :value="dict.value"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
-            <el-form-item :label="$t('common.status')">
+            <el-form-item :label="$t('common.label.status')">
               <el-radio-group v-model="form.status">
                 <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :value="dict.value">{{ dict.label }}</el-radio>
               </el-radio-group>
@@ -210,8 +210,8 @@
         </el-row>
         <el-row>
           <el-col :span="12" v-if="form.userId == null || form.userId != useUserStore().userId">
-            <el-form-item :label="$t('entity.position')">
-              <el-select v-model="form.postIds" multiple :placeholder="$t('common.select')">
+            <el-form-item :label="$t('common.entity.position')">
+              <el-select v-model="form.postIds" multiple :placeholder="$t('common.label.select')">
                 <el-option
                   v-for="item in postOptions"
                   :key="item.postId"
@@ -223,8 +223,8 @@
             </el-form-item>
           </el-col>
           <el-col :span="12" v-if="form.userId == null || form.userId != useUserStore().userId">
-            <el-form-item :label="$t('entity.role')" prop="roleIds">
-              <el-select v-model="form.roleIds" filterable multiple :placeholder="$t('common.select')">
+            <el-form-item :label="$t('common.entity.role')" prop="roleIds">
+              <el-select v-model="form.roleIds" filterable multiple :placeholder="$t('common.label.select')">
                 <el-option
                   v-for="item in roleOptions"
                   :key="item.roleId"
@@ -238,16 +238,16 @@
         </el-row>
         <el-row>
           <el-col :span="24">
-            <el-form-item :label="$t('common.remark')">
-              <el-input v-model="form.remark" type="textarea" :placeholder="$t('pages.enterText')"></el-input>
+            <el-form-item :label="$t('common.label.remark')">
+              <el-input v-model="form.remark" type="textarea" :placeholder="$t('common.label.enterText')"></el-input>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="cancel()">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="cancel()">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -269,19 +269,19 @@
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">{{ $t('pages.dropAFileHereOr') }}<em>{{ $t('pages.clickToUpload') }}</em></div>
+        <div class="el-upload__text">{{ $t('common.label.dropAFileHereOr') }}<em>{{ $t('common.label.clickToUpload') }}</em></div>
         <template #tip>
           <div class="text-center el-upload__tip">
-            <div class="el-upload__tip"><el-checkbox v-model="upload.updateSupport" />{{ $t('pageLabels.updateExistingUsers') }}</div>
-            <span>{{ $t('pageLabels.onlyXlsAndXlsxFilesAreSupported') }}</span>
-            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('pages.downloadTemplate') }}</el-link>
+            <div class="el-upload__tip"><el-checkbox v-model="upload.updateSupport" />{{ $t('system.user.updateExistingUsers') }}</div>
+            <span>{{ $t('common.label.onlyXlsAndXlsxFilesAreSupported') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('common.label.downloadTemplate') }}</el-link>
           </div>
         </template>
       </el-upload>
       <template #footer>
         <div class="dialog-footer">
-          <el-button type="primary" @click="submitFileForm">{{ $t('common.confirm') }}</el-button>
-          <el-button @click="upload.open = false">{{ $t('common.cancel') }}</el-button>
+          <el-button type="primary" @click="submitFileForm">{{ $t('common.action.confirm') }}</el-button>
+          <el-button @click="upload.open = false">{{ $t('common.action.cancel') }}</el-button>
         </div>
       </template>
     </el-dialog>
@@ -335,13 +335,13 @@ const upload = reactive<ImportOption>({
 });
 // 列显隐信息
 const columns = ref<FieldOption[]>([
-  { key: 0, get label() { return translateMessage('pageLabels.userId'); }, visible: false, children: [] },
-  { key: 1, get label() { return translateMessage('fields.accountAlt'); }, visible: true, children: [] },
-  { key: 2, get label() { return translateMessage('fields.fullName'); }, visible: true, children: [] },
-  { key: 3, get label() { return translateMessage('fields.department'); }, visible: true, children: [] },
-  { key: 4, get label() { return translateMessage('fields.mobilePhone'); }, visible: true, children: [] },
-  { key: 5, get label() { return translateMessage('common.status'); }, visible: true, children: [] },
-  { key: 6, get label() { return translateMessage('common.createdAt'); }, visible: true, children: [] }
+  { key: 0, get label() { return translateMessage('common.label.userId'); }, visible: false, children: [] },
+  { key: 1, get label() { return translateMessage('common.fields.accountAlt'); }, visible: true, children: [] },
+  { key: 2, get label() { return translateMessage('common.fields.fullName'); }, visible: true, children: [] },
+  { key: 3, get label() { return translateMessage('common.fields.department'); }, visible: true, children: [] },
+  { key: 4, get label() { return translateMessage('common.fields.mobilePhone'); }, visible: true, children: [] },
+  { key: 5, get label() { return translateMessage('common.label.status'); }, visible: true, children: [] },
+  { key: 6, get label() { return translateMessage('common.label.createdAt'); }, visible: true, children: [] }
 ]);
 
 const deptTreeRef = ref<ElTreeInstance>();
@@ -387,7 +387,7 @@ const initData: PageData<UserForm, UserQuery> = {
       {
         min: 2,
         max: 20,
-        message: validationMessage('validation.accountLengthMustBe2'),
+        message: validationMessage('common.validation.accountLengthMustBe2'),
         trigger: 'blur'
       }
     ],
@@ -397,22 +397,22 @@ const initData: PageData<UserForm, UserQuery> = {
       {
         min: 5,
         max: 20,
-        message: validationMessage('validation.passwordMustBe5To'),
+        message: validationMessage('common.validation.passwordMustBe5To'),
         trigger: 'blur'
       },
-      { pattern: /^[^<>"'|\\]+$/, message: validationMessage('register.rule.password.pattern', { strings: "< > \" ' \\ |" }), trigger: 'blur' }
+      { pattern: /^[^<>"'|\\]+$/, message: validationMessage('auth.register.rule.password.pattern', { strings: "< > \" ' \\ |" }), trigger: 'blur' }
     ],
     email: [
       {
         type: 'email',
-        message: validationMessage('validation.enterAValidEmailAddress'),
+        message: validationMessage('common.validation.enterAValidEmailAddress'),
         trigger: ['blur', 'change']
       }
     ],
     phonenumber: [
       {
         pattern: /^1[3456789][0-9]\d{8}$/,
-        message: validationMessage('validation.enterAValidMobileNumber'),
+        message: validationMessage('common.validation.enterAValidMobileNumber'),
         trigger: 'blur'
       }
     ],
@@ -495,7 +495,7 @@ const handleDelete = async (row?: UserVO) => {
   if (!err) {
     await api.delUser(userIds);
     await getList();
-    proxy?.$modal.msgSuccess(translateMessage('common.deleted'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   }
 };
 
@@ -503,9 +503,9 @@ const handleDelete = async (row?: UserVO) => {
 const handleStatusChange = async (row: UserVO) => {
   const text = translateRouteTitle(row.status === '0' ? '启用' : '停用');
   try {
-    await proxy?.$modal.confirm(translateMessage('adminText.toggleUser', { action: text, name: row.userName }));
+    await proxy?.$modal.confirm(translateMessage('system.user.toggleUser', { action: text, name: row.userName }));
     await api.changeUserStatus(row.userId, row.status);
-    proxy?.$modal.msgSuccess(translateMessage('common.success'));
+    proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
   } catch (err) {
     row.status = row.status === '0' ? '1' : '0';
   }
@@ -519,22 +519,22 @@ const handleAuthRole = (row: UserVO) => {
 /** 重置密码按钮操作 */
 const handleResetPwd = async (row: UserVO) => {
   const [err, res] = await to(
-    ElMessageBox.prompt(translateMessage('adminText.resetPassword', { name: row.userName }), translateMessage('common.prompt'), {
-      confirmButtonText: translateMessage('common.confirm'),
-      cancelButtonText: translateMessage('common.cancel'),
+    ElMessageBox.prompt(translateMessage('system.user.resetPasswordPrompt', { name: row.userName }), translateMessage('common.message.prompt'), {
+      confirmButtonText: translateMessage('common.action.confirm'),
+      cancelButtonText: translateMessage('common.action.cancel'),
       closeOnClickModal: false,
       inputPattern: /^.{5,20}$/,
-      inputErrorMessage: translateMessage('validation.passwordMustBe5To'),
+      inputErrorMessage: translateMessage('common.validation.passwordMustBe5To'),
       inputValidator: (value) => {
         if (/<|>|"|'|\||\\/.test(value)) {
-          return translateMessage('register.rule.password.pattern', { strings: '< > " \' \\ |' });
+          return translateMessage('auth.register.rule.password.pattern', { strings: '< > " \' \\ |' });
         }
       }
     })
   );
   if (!err && res) {
     await api.resetUserPwd(row.userId, res.value);
-    proxy?.$modal.msgSuccess(translateMessage('adminText.passwordChanged', { password: res.value }));
+    proxy?.$modal.msgSuccess(translateMessage('system.user.passwordChanged', { password: res.value }));
   }
 };
 
@@ -574,7 +574,7 @@ const handleFileSuccess = (response: any, file: UploadFile) => {
   upload.open = false;
   upload.isUploading = false;
   uploadRef.value?.handleRemove(file);
-  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + '</div>', translateMessage('adminText.importResult'), {
+  ElMessageBox.alert("<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>" + response.msg + '</div>', translateMessage('common.label.importResult'), {
     dangerouslyUseHTMLString: true
   });
   getList();
@@ -639,7 +639,7 @@ const submitForm = () => {
       } else {
         await api.addUser(form.value);
       }
-      proxy?.$modal.msgSuccess(translateMessage('common.success'));
+      proxy?.$modal.msgSuccess(translateMessage('common.message.success'));
       dialog.visible = false;
       await getList();
     }
