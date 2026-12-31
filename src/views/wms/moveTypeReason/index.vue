@@ -84,6 +84,7 @@
 </template>
 
 <script setup name="MoveTypeReason" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listMoveTypeReason, getMoveTypeReason, delMoveTypeReason, addMoveTypeReason, updateMoveTypeReason } from '@/api/wms/moveTypeReason';
 import { MoveTypeReasonVO, MoveTypeReasonQuery, MoveTypeReasonForm } from '@/api/wms/moveTypeReason/types';
@@ -256,7 +257,7 @@ const handleDelete = async (row?: MoveTypeReasonVO) => {
 const handleExport = () => {
   proxy?.download('wms/moveTypeReason/export', {
     ...queryParams.value
-  }, `moveTypeReason_${new Date().getTime()}.xlsx`)
+  }, `moveTypeReason_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

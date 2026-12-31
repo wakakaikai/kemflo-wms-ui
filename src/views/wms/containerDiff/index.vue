@@ -61,6 +61,7 @@
 </template>
 
 <script setup name="ContainerDiff" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { listContainerDiff } from '@/api/wms/containerDiff';
 import { ContainerDiffVO, ContainerDiffQuery } from '@/api/wms/containerDiff/types';
@@ -190,7 +191,7 @@ const handleBatchInputConfirm = (values: string[]) => {
 
 /** 导出按钮操作 */
 const handleExport = () => {
-  proxy?.download('wms/inventoryMovement/container/diff/export', { ...queryParams.value }, `container_diff_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/inventoryMovement/container/diff/export', { ...queryParams.value }, `container_diff_${getExportTimestamp()}.xlsx`);
 };
 
 onMounted(() => {

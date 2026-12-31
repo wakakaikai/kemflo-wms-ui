@@ -119,6 +119,7 @@
 </template>
 
 <script setup name="ShopOrderSfcReprintAuthorizeHistory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listShopOrderSfcReprintAuthorizeHistory,
@@ -296,7 +297,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderSfcReprintAuthorizeHistory_${new Date().getTime()}.xlsx`
+    `shopOrderSfcReprintAuthorizeHistory_${getExportTimestamp()}.xlsx`
   );
 };
 

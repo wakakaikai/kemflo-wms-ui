@@ -202,6 +202,7 @@
 </template>
 
 <script setup name="ItemBomComponent" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { addBatchItemBomComponent, addItemBomComponent, getItemBomComponent, listItemBomComponent, updateItemBomComponent } from '@/api/mes/itemBomComponent';
 import { ItemBomComponentForm, ItemBomComponentQuery, ItemBomComponentVO } from '@/api/mes/itemBomComponent/types';
@@ -735,7 +736,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `itemBomComponent_${new Date().getTime()}.xlsx`
+    `itemBomComponent_${getExportTimestamp()}.xlsx`
   );
 };
 

@@ -111,7 +111,7 @@
           <div class="panel-title">
             <span>{{ $t('mes.lineLeader.clockIn.favorites') }}</span>
             <div class="favorite-actions">
-              <el-button v-if="favoriteMultiple" link type="primary" :loading="favoriteActionLoading" :disabled="!selectedFavoriteRows.length" @click="emit('favorite-add', selectedFavoriteRows)"> {{ $t('mes.lineLeader.clockIn') }}</el-button>
+              <el-button v-if="favoriteMultiple" link type="primary" :loading="favoriteActionLoading" :disabled="!selectedFavoriteRows.length" @click="emit('favorite-add', selectedFavoriteRows)"> {{ $t('mes.lineLeader.clockIn.addSelectedFavorites') }}</el-button>
               <el-button link type="primary" icon="Plus" @click="emit('add-favorite')">{{ $t('mes.lineLeader.clockIn.addFavorite') }}</el-button>
             </div>
           </div>

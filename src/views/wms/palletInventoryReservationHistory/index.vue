@@ -280,6 +280,7 @@
 </template>
 
 <script setup name="PalletInventoryReservationHistory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listPalletInventoryReservationHistory,
@@ -650,7 +651,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `palletInventoryReservationHistory_${new Date().getTime()}.xlsx`
+    `palletInventoryReservationHistory_${getExportTimestamp()}.xlsx`
   );
 };
 
@@ -669,7 +670,7 @@ const handleConfirmReceipt = async (row?: PalletInventoryReservationHistoryVO) =
     palletInventoryReservationIdList: _ids
   });
 
-  proxy?.$modal.msgSuccess(res.msg || '确认收货成功');
+  proxy?.$modal.msgSuccess(res.msg || translateMessage('common.message.receiptConfirmed'));
   await getList();
 };
 
@@ -687,7 +688,7 @@ const locationCodeKeyDownTab = async (locationCode: any) => {
       locationCode: locationCode
     });
     if ((res.rows || []).length == 0) {
-      proxy?.$modal.msgError(`库位${locationCode}已存在`);
+      proxy?.$modal.msgError(translateMessage('common.message.locationAlreadyExists', { code: locationCode }));
     }
   }
 };

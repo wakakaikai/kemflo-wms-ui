@@ -253,18 +253,18 @@ const submitForm = () => {
 
       // 校验总打包数量
       if (totalAfterSubmit > maxAllowed) {
-        proxy?.$modal.msgError(`工单${form.value.workOrderNo}的总打包数量(${totalAfterSubmit})不能超过计划数量(${maxAllowed})`);
+        proxy?.$modal.msgError(translateMessage('common.message.packingQtyExceedsPlan', { order: form.value.workOrderNo, total: totalAfterSubmit, max: maxAllowed }));
         return;
       }
 
       if (Number(form.value.packingQty) == 0) {
-        proxy?.$modal.msgError(`工单${form.value.workOrderNo}的打包数量(${form.value.packingQty})不能为0)`);
+        proxy?.$modal.msgError(translateMessage('common.message.packingQtyCannotBeZero', { order: form.value.workOrderNo, qty: form.value.packingQty }));
         return;
       }
 
       // 添加新记录（不合并）
       records.value.push({ ...form.value });
-      proxy?.$modal.msgSuccess(`新增工单${form.value.workOrderNo}打包记录，数量：${form.value.packingQty}`);
+      proxy?.$modal.msgSuccess(translateMessage('common.message.addedWorkOrderPacking', { order: form.value.workOrderNo, qty: form.value.packingQty }));
 
       inboundDialogVisible.value = false;
       resetForm();

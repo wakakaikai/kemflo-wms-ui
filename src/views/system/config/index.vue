@@ -122,6 +122,7 @@
 </template>
 
 <script setup name="Config" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listConfig, getConfig, delConfig, addConfig, updateConfig, refreshCache } from '@/api/system/config';
 import { ConfigForm, ConfigQuery, ConfigVO } from '@/api/system/config/types';
@@ -246,7 +247,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `config_${new Date().getTime()}.xlsx`
+    `config_${getExportTimestamp()}.xlsx`
   );
 };
 /** 刷新缓存按钮操作 */

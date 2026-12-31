@@ -28,20 +28,20 @@
           <el-form-item :label="$t('common.label.nonconformanceCodes')"><el-input v-model="form.ncCode" :placeholder="$t('common.label.nonconformanceCodes')" clearable @keyup.enter="handleQuery" /></el-form-item>
           <el-form-item :label="$t('common.fields.nonconformanceGroup')"><el-input v-model="form.ncGroup" :placeholder="$t('common.fields.nonconformanceGroup')" clearable @keyup.enter="handleQuery" /></el-form-item>
           <el-form-item :label="$t('report.auto.nonCompliantStatus_f375c8')"
-            ><el-select v-model="form.ncState" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in ncStates" :key="value" :label="label" :value="value" /></el-select
+            ><el-select v-model="form.ncState" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in ncStates" :key="value" :label="$t(label)" :value="value" /></el-select
           ></el-form-item>
           <el-form-item :label="$t('common.fields.workOrderStatus')"
-            ><el-select v-model="form.status" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in orderStatuses" :key="value" :label="label" :value="value" /></el-select
+            ><el-select v-model="form.status" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in orderStatuses" :key="value" :label="$t(label)" :value="value" /></el-select
           ></el-form-item>
           <el-form-item :label="$t('common.fields.workOrderType')"
-            ><el-select v-model="form.shopOrderType" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in orderTypes" :key="value" :label="label" :value="value" /></el-select
+            ><el-select v-model="form.shopOrderType" clearable :placeholder="$t('common.fields.all')"><el-option v-for="(label, value) in orderTypes" :key="value" :label="$t(label)" :value="value" /></el-select
           ></el-form-item>
         </div>
       </el-form>
     </el-card>
     <el-card shadow="never">
       <el-tabs v-model="dimension" @tab-change="handleQuery">
-        <el-tab-pane v-for="tab in tabs" :key="tab.name" :label="tab.label" :name="tab.name" />
+        <el-tab-pane v-for="tab in tabs" :key="tab.name" :label="$t(tab.labelKey)" :name="tab.name" />
       </el-tabs>
       <div class="report-toolbar">
         <el-button type="warning" plain icon="Download" :loading="exporting" :disabled="loading || !loaded" @click="handleExport">{{ $t('common.action.export') }}</el-button>
@@ -66,6 +66,7 @@
 </template>
 
 <script setup name="NcProductDataReport" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import moment from 'moment';
 import { download } from '@/utils/request';
@@ -87,7 +88,10 @@ const rangeFor = (days: number): [string, string] => [
     .format('YYYY-MM-DD HH:mm:ss'),
   moment().endOf('day').format('YYYY-MM-DD HH:mm:ss')
 ];
-const shortcuts = [1, 7, 30, 90].map((days) => ({ text: days === 1 ? translateMessage('report.auto.today_17e83c') : `最近${days}天`, value: () => rangeFor(days).map((date) => moment(date).toDate()) }));
+const shortcuts = [1, 7, 30, 90].map((days) => ({
+  text: days === 1 ? translateMessage('report.auto.today_17e83c') : translateMessage('report.mesNcProductData.recentDays', { days }),
+  value: () => rangeFor(days).map((date) => moment(date).toDate())
+}));
 const createForm = () => ({ shopOrder: '', itemBo: '', workCenterBo: '', timeRange: rangeFor(30), operation: '', ncCode: '', ncGroup: '', ncState: '', status: '', shopOrderType: '' });
 const form = reactive(createForm());
 const rows = ref<NcReportRow[]>([]);
@@ -101,7 +105,15 @@ const exporting = ref(false);
 const appliedQuery = ref<NcReportQuery>();
 let pendingQuery: NcReportQuery | undefined;
 let requestId = 0;
-const timeHint = computed(() => (dimension.value === 'STARTED_ORDER' ? '按生产开工时间筛选；不良数量统计所选期间的记录。' : dimension.value === 'ALL_ORDER' ? '包含所选期间计划开始、生产开工或有不合格记录的工单（含不良数量为0的工单）。' : '按不合格记录时间统计。点击工单或汇总编码查看明细。'));
+const timeHint = computed(() =>
+  translateMessage(
+    dimension.value === 'STARTED_ORDER'
+      ? 'report.mesNcProductData.hint.startedOrder'
+      : dimension.value === 'ALL_ORDER'
+        ? 'report.mesNcProductData.hint.allOrder'
+        : 'report.mesNcProductData.hint.default'
+  )
+);
 
 const itemOptions = ref<NcReportOption[]>([]);
 const workCenterOptions = ref<NcReportOption[]>([]);
@@ -192,15 +204,18 @@ const resetQuery = () => {
 async function exportQuery(query: NcReportQuery, title: string) {
   exporting.value = true;
   try {
-    await download('/wms/report/ncProductData/export', { ...query }, `${title}_${moment().format('YYYYMMDD_HHmmss')}.xlsx`);
+    await download('/wms/report/ncProductData/export', { ...query }, `${title}_${getExportTimestamp()}.xlsx`);
   } finally {
     exporting.value = false;
   }
 }
-const handleExport = () => (loaded.value && appliedQuery.value ? exportQuery(appliedQuery.value, tabs.find((tab) => tab.name === appliedQuery.value?.dimension)!.label) : undefined);
+const handleExport = () =>
+  loaded.value && appliedQuery.value
+    ? exportQuery(appliedQuery.value, translateMessage(tabs.find((tab) => tab.name === appliedQuery.value?.dimension)!.labelKey))
+    : undefined;
 
 const detailVisible = ref(false);
-const detailTitle = ref('不合格明细');
+const detailTitle = ref('');
 const detailQuery = ref<NcReportQuery>();
 const detailRows = ref<NcReportRow[]>([]);
 const detailTotal = ref(0);
@@ -215,7 +230,7 @@ function openDetail(row: NcReportRow) {
   const source = appliedQuery.value;
   const byOrder = orderDimensions.includes(source.dimension);
   detailQuery.value = { ...source, dimension: 'DETAIL', drillDimension: source.dimension, ...(byOrder ? { shopOrderBo: row.shopOrderBo } : { groupKey: row.groupKey || '__UNASSIGNED__' }) };
-  detailTitle.value = `${byOrder ? row.shopOrder : row.groupName} · 不合格明细`;
+  detailTitle.value = translateMessage('report.mesNcProductData.detailTitle', { name: String(byOrder ? row.shopOrder : row.groupName) });
   detailPageNum.value = 1;
   detailVisible.value = true;
   loadDetail();
@@ -246,7 +261,10 @@ function clearDetail() {
   detailRows.value = [];
   detailLoaded.value = false;
 }
-const exportDetail = () => (detailLoaded.value && detailQuery.value ? exportQuery(detailQuery.value, '不合格产品明细') : undefined);
+const exportDetail = () =>
+  detailLoaded.value && detailQuery.value
+    ? exportQuery(detailQuery.value, translateMessage('report.mesNcProductData.detailExportTitle'))
+    : undefined;
 onMounted(handleQuery);
 onBeforeUnmount(() => {
   requestId++;

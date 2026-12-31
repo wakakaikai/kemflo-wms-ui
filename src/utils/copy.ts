@@ -8,6 +8,7 @@
  *   // 模板：<el-button @click="copyText(formData.sfc)">条码</el-button>
  */
 import { ElMessage } from 'element-plus';
+import { translateMessage } from '@/utils/i18n';
 
 export type Copyable = string | number | undefined | null;
 
@@ -78,9 +79,9 @@ export async function copyText(input: Copyable, message?: string): Promise<boole
   }
   const ok = await copyToClipboard(text);
   if (ok) {
-    ElMessage.success(message || '已复制');
+    ElMessage.success(message || translateMessage('common.message.copied'));
   } else {
-    ElMessage.error('复制失败');
+    ElMessage.error(translateMessage('common.message.copyFailed'));
   }
   return ok;
 }

@@ -118,6 +118,7 @@
 </template>
 
 <script setup name="ShippingCustomerNotice" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listShippingCustomerNotice,
@@ -312,7 +313,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shippingCustomerNotice_${new Date().getTime()}.xlsx`
+    `shippingCustomerNotice_${getExportTimestamp()}.xlsx`
   );
 };
 

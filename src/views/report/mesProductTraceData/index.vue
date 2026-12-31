@@ -12,12 +12,7 @@
           </el-form-item>
         </el-form>
 
-        <div
-          v-loading="loading"
-          :element-loading-text="$t('report.auto.loadingData_de357c')"
-          class="trace-result-area"
-          :class="{ 'is-loading': loading }"
-        >
+        <div v-loading="loading" :element-loading-text="$t('report.auto.loadingData_de357c')" class="trace-result-area" :class="{ 'is-loading': loading }">
           <template v-if="hasTraceData">
             <div v-for="(item, index) in resultData" :key="index" class="trace-result-block">
               <el-divider content-position="left">{{ $t('common.label.basicInformation') }}</el-divider>
@@ -91,14 +86,20 @@
                       <el-divider content-position="left">{{ $t('report.mesProductTraceData.keyComponentRecords') }}</el-divider>
                       <trace-table :columns="componentColumns" :data="getOperAssyList(item, operActivityLogItem)" :bordered="false">
                         <template #removed="{ row }">
-                          <el-icon v-if="row.removed === 'true'" color="#f56c6c"><CircleCloseFilled /></el-icon>
-                          <el-icon v-else color="#67c23a"><CircleCheckFilled /></el-icon>
+                          <el-icon v-if="row.removed === 'true'" color="#f56c6c">
+                            <CircleCloseFilled />
+                          </el-icon>
+                          <el-icon v-else color="#67c23a">
+                            <CircleCheckFilled />
+                          </el-icon>
                         </template>
                       </trace-table>
                     </template>
                     <template v-for="(operTestDataItem, testIdx) in getOperTestDataList(item, operActivityLogItem)" :key="testIdx">
                       <el-divider content-position="left">{{ $t('report.auto.testRecord_69b0f7') }}</el-divider>
-                      <div class="trace-test-status" :class="getTotalTestStatus(operTestDataItem) === 'PASS' ? 'is-pass' : 'is-fail'"> {{ $t('report.auto.overallTestResults_32e89c') }} <trace-status-tag :status="getTotalTestStatus(operTestDataItem)" :label="getTotalTestStatus(operTestDataItem) === 'PASS' ? $t('report.auto.pass_dcc423') : $t('common.label.failed')" />
+                      <div class="trace-test-status" :class="getTotalTestStatus(operTestDataItem) === 'PASS' ? 'is-pass' : 'is-fail'">
+                        {{ $t('report.auto.overallTestResults_32e89c') }}
+                        <trace-status-tag :status="getTotalTestStatus(operTestDataItem)" :label="getTotalTestStatus(operTestDataItem) === 'PASS' ? $t('report.auto.pass_dcc423') : $t('common.label.failed')" />
                       </div>
                       <trace-table :columns="testDataColumns" :data="operTestDataItem" :bordered="false">
                         <template #measureStatus="{ row }">
@@ -125,8 +126,12 @@
             <el-divider content-position="left">{{ $t('report.mesProductTraceData.keyComponentRecords') }}</el-divider>
             <trace-table v-for="(item, idx) in resultData" :key="idx" :columns="componentColumns" :data="item.sfcAssyVoList || []">
               <template #removed="{ row }">
-                <el-icon v-if="row.removed === 'true'" color="#f56c6c"><CircleCloseFilled /></el-icon>
-                <el-icon v-else color="#67c23a"><CircleCheckFilled /></el-icon>
+                <el-icon v-if="row.removed === 'true'" color="#f56c6c">
+                  <CircleCloseFilled />
+                </el-icon>
+                <el-icon v-else color="#67c23a">
+                  <CircleCheckFilled />
+                </el-icon>
               </template>
             </trace-table>
           </template>
@@ -142,8 +147,12 @@
       <el-dialog v-model="componentVisible" :title="$t('report.mesProductTraceData.keyComponentRecords')" width="92%" destroy-on-close append-to-body>
         <trace-table :columns="componentColumns" :data="currentItem?.sfcAssyVoList || []" bordered>
           <template #removed="{ row }">
-            <el-icon v-if="row.removed === 'true'" color="#f56c6c"><CircleCloseFilled /></el-icon>
-            <el-icon v-else color="#67c23a"><CircleCheckFilled /></el-icon>
+            <el-icon v-if="row.removed === 'true'" color="#f56c6c">
+              <CircleCloseFilled />
+            </el-icon>
+            <el-icon v-else color="#67c23a">
+              <CircleCheckFilled />
+            </el-icon>
           </template>
         </trace-table>
       </el-dialog>
@@ -221,29 +230,16 @@ function waitFrames(times = 2) {
 }
 
 /**
- * �Բɼ��������������ͼ����ʱչ���������򣬱���ֻ�ص���������
+ * 截取长截图
  */
-async function captureReadResultScreenshot(options: {
-  root: HTMLElement;
-  fileName?: string;
-  scale?: number;
-  onclone?: (clonedRoot: HTMLElement) => void;
-}): Promise<void> {
-  const { root, fileName = `�ɼ����_${Date.now()}.png`, scale = 2, onclone } = options;
+async function captureReadResultScreenshot(options: { root: HTMLElement; fileName?: string; scale?: number; onclone?: (clonedRoot: HTMLElement) => void }): Promise<void> {
+  const { root, fileName = `采集结果_${Date.now()}.png`, scale = 2, onclone } = options;
   const snapshots: StyleSnapshot[] = [];
   const dialog = (root.closest('.el-dialog') as HTMLElement) || root;
 
   dialog.classList.add('is-capturing');
 
-  const targets = [
-    dialog,
-    root,
-    ...Array.from(
-      root.querySelectorAll<HTMLElement>(
-        '.el-dialog__body, .el-table, .el-table__inner-wrapper, .el-table__body-wrapper, .el-table__header-wrapper, .el-scrollbar, .el-scrollbar__wrap, .el-scrollbar__view'
-      )
-    )
-  ];
+  const targets = [dialog, root, ...Array.from(root.querySelectorAll<HTMLElement>('.el-dialog__body, .el-table, .el-table__inner-wrapper, .el-table__body-wrapper, .el-table__header-wrapper, .el-scrollbar, .el-scrollbar__wrap, .el-scrollbar__view'))];
 
   Array.from(new Set(targets)).forEach((el) => snapshots.push(snapshotAndExpand(el)));
   await waitFrames(2);
@@ -266,7 +262,7 @@ async function captureReadResultScreenshot(options: {
     await new Promise<void>((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (!blob) {
-          reject(new Error('��ͼ����ʧ��'));
+          reject(new Error('截图保存失败'));
           return;
         }
         FileSaver.saveAs(blob, fileName);
@@ -279,11 +275,6 @@ async function captureReadResultScreenshot(options: {
   }
 }
 
-function buildReadResultFileName(title?: string) {
-  const safeTitle = (title || '�ɼ����').replace(/[\\/:*?"<>|]/g, '_');
-  const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-  return `${safeTitle}_${stamp}.png`;
-}
 // ===== end captureReadResult =====
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -539,7 +530,7 @@ const handleQuery = async () => {
       await hydrateTraceFiles(resultData.value);
     } else {
       resultData.value = [];
-      proxy?.$modal.msgError(res.msg || res.message || '查询异常');
+      proxy?.$modal.msgError(res.msg || res.message || translateMessage('common.message.queryError'));
     }
   } catch {
     resultData.value = [];
@@ -664,21 +655,21 @@ const handleCapture = async () => {
   }
 
   .trace-query-form {
-  .trace-query-sfc {
-    flex: 1 1 520px;
-    min-width: 420px;
-    max-width: 720px;
-    margin-right: 12px;
+    .trace-query-sfc {
+      flex: 1 1 520px;
+      min-width: 420px;
+      max-width: 720px;
+      margin-right: 12px;
 
-    :deep(.el-form-item__content) {
-      width: 100%;
-    }
+      :deep(.el-form-item__content) {
+        width: 100%;
+      }
 
-    :deep(.el-input),
-    :deep(.history-input-container) {
-      width: 100%;
+      :deep(.el-input),
+      :deep(.history-input-container) {
+        width: 100%;
+      }
     }
-  }
   }
 
   .trace-result-area {

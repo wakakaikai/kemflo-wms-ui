@@ -38,7 +38,7 @@
             <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['mes:sprayWorkOrderPlan:remove']">{{ $t('common.action.delete') }}</el-button>
           </el-col>
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Upload" @click="openImportDialog" v-hasPermi="['mes:sprayWorkOrderPlan:add']">{{ $t('mes.sprayWorkOrderPlan.importExcel') }}</el-button>
+            <el-button type="primary" plain icon="Upload" @click="openImportDialog" v-hasPermi="['mes:sprayWorkOrderPlan:add']">{{ $t('common.action.import') }}</el-button>
             <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['mes:sprayWorkOrderPlan:export']">{{ $t('common.action.export') }}</el-button>
           </el-col>
           <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -107,7 +107,10 @@
         </el-icon>
         <div class="el-upload__text">{{ $t('mes.sprayWorkOrderPlan.clickToSelectAnExcelFileOrDragItHere') }}</div>
         <template #tip>
-          <div class="el-upload__tip">{{ $t('mes.sprayWorkOrderPlan.theFirstSheetIsUsedDateTeamAndWorkOrderDetailsAreRequiredRemoveTheSelectedFileToChooseAnother') }}</div>
+          <div class="text-center el-upload__tip">
+            <span>{{ $t('common.label.onlyXlsAndXlsxFilesAreSupported') }}</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">{{ $t('common.label.downloadTemplate') }}</el-link>
+          </div>
         </template>
       </el-upload>
       <template #footer>
@@ -119,6 +122,7 @@
 </template>
 
 <script setup name="SprayWorkOrderPlan" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { addSprayWorkOrderPlan, delSprayWorkOrderPlan, getSprayWorkOrderPlan, importSprayWorkOrderPlanExcel, listSprayWorkOrderPlan, updateSprayWorkOrderPlan } from '@/api/mes/sprayWorkOrderPlan';
 import { SprayWorkOrderPlanForm, SprayWorkOrderPlanQuery, SprayWorkOrderPlanVO } from '@/api/mes/sprayWorkOrderPlan/types';
@@ -278,8 +282,14 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `sprayWorkOrderPlan_${new Date().getTime()}.xlsx`
+    `sprayWorkOrderPlan_${getExportTimestamp()}.xlsx`
   );
+};
+
+/** 下载导入模板。 */
+const importTemplate = () => {
+  const name = translateMessage('mes.sprayWorkOrderPlan.importTemplateName');
+  proxy?.download('mes/sprayWorkOrderPlan/importTemplate', {}, `${name}_${getExportTimestamp()}.xlsx`);
 };
 
 /** 打开 Excel 导入弹窗。 */
@@ -323,7 +333,7 @@ const submitImport = async () => {
   importDialog.loading = true;
   importDialog.errorMessage = '';
   try {
-    const res: any = await importSprayWorkOrderPlanExcel(importDialog.file, true);
+    const res: any = await importSprayWorkOrderPlanExcel(importDialog.file);
     if (res?.code !== undefined && Number(res.code) !== 200) {
       importDialog.errorMessage = formatApiErrorMessage(res?.msg) || translateMessage('common.message.failed');
       return;

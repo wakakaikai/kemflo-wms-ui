@@ -161,7 +161,7 @@ const handleBatchRedeliver = async () => {
     proxy?.$modal.msgWarning(translateMessage('automation.eventOutbox.selectEventsToRedeliver'));
     return;
   }
-  await proxy?.$modal.confirm('确认重新投递选中的 ' + selectedIds.value.length + ' 个事件?');
+  await proxy?.$modal.confirm(translateMessage('automation.eventOutbox.confirmBatchRedeliver', { count: selectedIds.value.length }));
   for (const id of selectedIds.value) {
     await redeliverEventOutbox(id);
   }

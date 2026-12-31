@@ -107,6 +107,7 @@
 </template>
 
 <script setup name="PalletSnCheck" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPalletSnCheck, getPalletSnCheck, delPalletSnCheck, addPalletSnCheck, updatePalletSnCheck } from '@/api/mes/palletSnCheck';
 import { PalletSnCheckVO, PalletSnCheckQuery, PalletSnCheckForm } from '@/api/mes/palletSnCheck/types';
@@ -245,7 +246,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `palletSnCheck_${new Date().getTime()}.xlsx`
+    `palletSnCheck_${getExportTimestamp()}.xlsx`
   );
 };
 

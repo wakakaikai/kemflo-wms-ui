@@ -190,6 +190,7 @@
 </template>
 
 <script setup name="WarehouseLocation" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { pageWarehouseLocation, getWarehouseLocation, delWarehouseLocation, addWarehouseLocation, updateWarehouseLocation } from '@/api/wms/warehouseLocation';
 import { WarehouseLocationVO, WarehouseLocationQuery, WarehouseLocationForm } from '@/api/wms/warehouseLocation/types';
@@ -412,7 +413,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `warehouseLocation_${new Date().getTime()}.xlsx`
+    `warehouseLocation_${getExportTimestamp()}.xlsx`
   );
 };
 /** 获取路由数据 */

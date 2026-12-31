@@ -243,7 +243,7 @@ function waitFrames(times = 2) {
 }
 
 /**
- * �Բɼ��������������ͼ����ʱչ���������򣬱���ֻ�ص���������
+ * 对采集结果进行长截图，截图时临时展开滚动区域，避免只截取到可视区域
  */
 async function captureReadResultScreenshot(options: {
   root: HTMLElement;
@@ -251,7 +251,7 @@ async function captureReadResultScreenshot(options: {
   scale?: number;
   onclone?: (clonedRoot: HTMLElement) => void;
 }): Promise<void> {
-  const { root, fileName = `�ɼ����_${Date.now()}.png`, scale = 2, onclone } = options;
+  const { root, fileName = `采集结果_${Date.now()}.png`, scale = 2, onclone } = options;
   const snapshots: StyleSnapshot[] = [];
   const dialog = (root.closest('.el-dialog') as HTMLElement) || root;
 
@@ -288,7 +288,7 @@ async function captureReadResultScreenshot(options: {
     await new Promise<void>((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (!blob) {
-          reject(new Error('��ͼ����ʧ��'));
+          reject(new Error('截图保存失败'));
           return;
         }
         FileSaver.saveAs(blob, fileName);
@@ -302,7 +302,7 @@ async function captureReadResultScreenshot(options: {
 }
 
 function buildReadResultFileName(title?: string) {
-  const safeTitle = (title || '�ɼ����').replace(/[\\/:*?"<>|]/g, '_');
+  const safeTitle = (title || '采集结果').replace(/[\\/:*?"<>|]/g, '_');
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   return `${safeTitle}_${stamp}.png`;
 }

@@ -31,8 +31,8 @@
         :class="{ active: activeCategory === item }"
         @click="activeCategory = item"
       >
-        {{ item }}
-        <b v-if="item !== '全部'">{{ categoryCardCount(item) }}</b>
+        {{ categoryLabel(item) }}
+        <b v-if="item !== allCategory">{{ categoryCardCount(item) }}</b>
       </button>
     </div>
 
@@ -49,7 +49,7 @@
         :class="[`tone-${categoryTone(card.category)}`, { alarm: card.warn, active: card.active && card.kind === 'indicator' }]"
       >
         <div class="metric-card__top">
-          <span class="metric-card__category">{{ card.category || $t('common.label.other') }}</span>
+          <span class="metric-card__category">{{ categoryLabel(card.category) }}</span>
           <span class="metric-card__badge" :class="{ warn: card.warn }">{{ card.warn ? $t('common.label.exception') : card.kind === 'indicator' ? $t('common.fields.status') : $t('iot.auto.numericalValue_521523') }}</span>
         </div>
 
@@ -78,7 +78,7 @@
 import { computed, ref, toRef } from 'vue';
 import { Monitor, WarningFilled } from '@element-plus/icons-vue';
 import type { DeviceVO } from '@/api/iot/device/types';
-import { useInjectionDisplay } from '../composables/useInjectionDisplay';
+import { ALL_CATEGORY, useInjectionDisplay } from '../composables/useInjectionDisplay';
 
 const props = defineProps<{
   deviceId: string;
@@ -87,14 +87,15 @@ const props = defineProps<{
 
 const deviceIdRef = toRef(props, 'deviceId');
 const deviceRef = computed(() => props.device);
-const activeCategory = ref('全部');
+const allCategory = ALL_CATEGORY;
+const activeCategory = ref(ALL_CATEGORY);
 
-const { loading, allDisplayCards, cardCategories, isOnline, refreshData } = useInjectionDisplay(deviceIdRef, deviceRef);
+const { loading, allDisplayCards, cardCategories, isOnline, categoryLabel, refreshData } = useInjectionDisplay(deviceIdRef, deviceRef);
 
 const warnCountAll = computed(() => allDisplayCards.value.filter((card) => card.warn).length);
 
 const filteredCards = computed(() => {
-  if (activeCategory.value === '全部') return allDisplayCards.value;
+  if (activeCategory.value === ALL_CATEGORY) return allDisplayCards.value;
   return allDisplayCards.value.filter((card) => card.category === activeCategory.value);
 });
 
@@ -102,18 +103,18 @@ const categoryCardCount = (category: string) => allDisplayCards.value.filter((ca
 
 const categoryTone = (category?: string) => {
   const map: Record<string, string> = {
-    状态: 'blue',
-    合模: 'cyan',
-    射胶: 'orange',
-    温度: 'red',
-    保压: 'purple',
-    储料: 'green',
-    开模: 'teal',
-    座台: 'indigo',
-    顶出: 'amber',
-    其他: 'slate'
+    status: 'blue',
+    clamping: 'cyan',
+    injection: 'orange',
+    temperature: 'red',
+    holding: 'purple',
+    charging: 'green',
+    moldOpening: 'teal',
+    carriage: 'indigo',
+    ejection: 'amber',
+    other: 'slate'
   };
-  return map[category || '其他'] || 'slate';
+  return map[category || 'other'] || 'slate';
 };
 
 defineExpose({

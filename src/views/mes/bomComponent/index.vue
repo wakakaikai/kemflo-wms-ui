@@ -118,6 +118,7 @@
 </template>
 
 <script setup name="BomComponent" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listBomComponent, getBomComponent, delBomComponent, addBomComponent, updateBomComponent } from '@/api/mes/bomComponent';
 import { BomComponentVO, BomComponentQuery, BomComponentForm } from '@/api/mes/bomComponent/types';
@@ -319,7 +320,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `bomComponent_${new Date().getTime()}.xlsx`
+    `bomComponent_${getExportTimestamp()}.xlsx`
   );
 };
 

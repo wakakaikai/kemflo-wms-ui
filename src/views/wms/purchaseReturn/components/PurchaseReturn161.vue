@@ -514,7 +514,7 @@ const addSelectedToReturnList = () => {
     };
   });
   returnList.value.push(...newItems);
-  proxy?.$modal.msgSuccess(`成功添加${newItems.length}条记录到退货列表`);
+  proxy?.$modal.msgSuccess(translateMessage('common.message.addedRecordsToReturnList', { count: newItems.length }));
   purchaseTableRef.value?.clearSelection();
 };
 

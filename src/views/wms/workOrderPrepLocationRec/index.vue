@@ -197,6 +197,7 @@
 </template>
 
 <script setup name="WorkOrderPrepLocationRec" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderPrepLocationRec, getWorkOrderPrepLocationRec, delWorkOrderPrepLocationRec, addWorkOrderPrepLocationRec, updateWorkOrderPrepLocationRec } from '@/api/wms/workOrderPrepLocationRec';
 import { WorkOrderPrepLocationRecVO, WorkOrderPrepLocationRecQuery, WorkOrderPrepLocationRecForm } from '@/api/wms/workOrderPrepLocationRec/types';
@@ -389,7 +390,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrderPrepLocationRec_${new Date().getTime()}.xlsx`
+    `workOrderPrepLocationRec_${getExportTimestamp()}.xlsx`
   );
 };
 

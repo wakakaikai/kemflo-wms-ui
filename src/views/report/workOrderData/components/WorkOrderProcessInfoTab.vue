@@ -152,6 +152,7 @@
 </template>
 
 <script setup name="WorkOrderProcess" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { listWorkOrderProcess } from '@/api/report/workOrder';
 import { WorkOrderProcessVO, WorkOrderProcessQuery, WorkOrderProcessForm } from '@/api/wms/workOrderProcess/types';
 import { parseTime } from '@/utils/ruoyi';
@@ -287,7 +288,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrderProcess_${new Date().getTime()}.xlsx`
+    `workOrderProcess_${getExportTimestamp()}.xlsx`
   );
 };
 

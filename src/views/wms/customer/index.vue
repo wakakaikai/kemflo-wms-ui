@@ -130,6 +130,7 @@
 </template>
 
 <script setup name="Customer" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCustomer, getCustomer, delCustomer, addCustomer, updateCustomer } from '@/api/wms/customer';
 import { CustomerVO, CustomerQuery, CustomerForm } from '@/api/wms/customer/types';
@@ -297,7 +298,7 @@ const handleDelete = async (row?: CustomerVO) => {
 const handleExport = () => {
   proxy?.download('wms/customer/export', {
     ...queryParams.value
-  }, `customer_${new Date().getTime()}.xlsx`)
+  }, `customer_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

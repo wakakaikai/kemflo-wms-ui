@@ -157,6 +157,7 @@
 </template>
 
 <script setup name="Role" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, menuTreeLabel, translateDialogTitle, translateRouteTitle } from '@/utils/i18n';
 import { addRole, changeRoleStatus, dataScope, delRole, getRole, listRole, updateRole, deptTreeSelect } from '@/api/system/role';
 import { roleMenuTreeselect, treeselect as menuTreeselect } from '@/api/system/menu/index';
@@ -279,7 +280,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `role_${new Date().getTime()}.xlsx`
+    `role_${getExportTimestamp()}.xlsx`
   );
 };
 /** 多选框选中数据 */

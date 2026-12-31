@@ -87,7 +87,7 @@ export function localCopyPrintTemplate(sourceCode: string, newCode: string, newN
     ...src,
     id: code,
     templateCode: code,
-    templateName: (newName || `${src.templateName || sourceCode} (����)`).trim(),
+    templateName: (newName || `${src.templateName || sourceCode} (副本)`).trim(),
     templateContent: content,
     widgetOptions:
       typeof src.widgetOptions === 'string' ? src.widgetOptions : src.widgetOptions ? JSON.stringify(src.widgetOptions) : undefined

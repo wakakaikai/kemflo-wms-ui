@@ -40,7 +40,7 @@
         <el-icon class="mr-1">
           <Close />
         </el-icon>
-        取消
+        {{ $t('common.action.cancel') }}
         <div class="indicator-bar"></div>
       </el-button>-->
     </div>
@@ -86,7 +86,7 @@ const handleEquipmentCall = () => {
 const handleQualityCall = () => {
   services.sendMesWebSocket({
     sessionKeys: [1, '1831986097686552578'],
-    message: '品质呼叫'
+    message: translateMessage('mes.auto.qualityCall_92f677')
   });
   emit('quality-call');
   // 处理品质呼叫逻辑
@@ -95,7 +95,7 @@ const handleQualityCall = () => {
 const handleOtherCall = () => {
   services.sendMesWebSocket({
     sessionKeys: [1, '1831986097686552578'],
-    message: '其他呼叫'
+    message: translateMessage('mes.auto.otherCalls_22497b')
   });
   emit('other-call');
 };
@@ -103,7 +103,7 @@ const handleOtherCall = () => {
 const handleCancel = () => {
   services.sendMesWebSocket({
     sessionKeys: [1, '1831986097686552578'],
-    message: '取消呼叫'
+    message: translateMessage('mes.notice.cancelCall')
   });
   emit('cancel');
   // 处理取消逻辑

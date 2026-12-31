@@ -103,6 +103,7 @@
 </template>
 
 <script setup name="Operlog" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, translateMessage } from '@/utils/i18n';
 import { list, delOperlog, cleanOperlog } from '@/api/monitor/operlog';
 import { OperLogForm, OperLogQuery, OperLogVO } from '@/api/monitor/operlog/types';
@@ -228,7 +229,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `config_${new Date().getTime()}.xlsx`
+    `config_${getExportTimestamp()}.xlsx`
   );
 };
 onMounted(() => {

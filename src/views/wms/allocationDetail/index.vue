@@ -178,6 +178,7 @@
 </template>
 
 <script setup name="AllocationDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listAllocationDetail, getAllocationDetail, delAllocationDetail, addAllocationDetail, updateAllocationDetail } from '@/api/wms/allocationDetail';
 import { AllocationDetailVO, AllocationDetailQuery, AllocationDetailForm } from '@/api/wms/allocationDetail/types';
@@ -393,7 +394,7 @@ const handleDelete = async (row?: AllocationDetailVO) => {
 const handleExport = () => {
   proxy?.download('wms/allocationDetail/export', {
     ...queryParams.value
-  }, `allocationDetail_${new Date().getTime()}.xlsx`)
+  }, `allocationDetail_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

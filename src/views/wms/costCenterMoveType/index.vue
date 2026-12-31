@@ -85,6 +85,7 @@
 </template>
 
 <script setup name="CostCenterMoveType" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCostCenterMoveType, getCostCenterMoveType, delCostCenterMoveType, addCostCenterMoveType, updateCostCenterMoveType } from '@/api/wms/costCenterMoveType';
 import { CostCenterMoveTypeVO, CostCenterMoveTypeQuery, CostCenterMoveTypeForm } from '@/api/wms/costCenterMoveType/types';
@@ -248,7 +249,7 @@ const handleExport = () => {
   proxy?.download('wms/costCenterMoveType/export', {
     ...queryParams.value,
     costCenterName: isCostCenterScoped.value ? undefined : queryParams.value.costCenterName
-  }, `costCenterMoveType_${new Date().getTime()}.xlsx`)
+  }, `costCenterMoveType_${getExportTimestamp()}.xlsx`)
 }
 
 watch(

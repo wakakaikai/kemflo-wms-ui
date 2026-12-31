@@ -404,6 +404,7 @@
 </template>
 
 <script setup name="WorkOrder" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import WorkOrderProcessDialog from '@/views/wms/workOrderProcess/components/workOrderProcessDialog.vue';
 import { listWorkOrder, getWorkOrder, delWorkOrder, addWorkOrder, updateWorkOrder } from '@/api/wms/workOrder';
@@ -620,7 +621,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrder_${new Date().getTime()}.xlsx`
+    `workOrder_${getExportTimestamp()}.xlsx`
   );
 };
 
@@ -895,7 +896,7 @@ const saveBatchPrintLog = async (processList = []) => {
   try {
     await addBatchWorkOrderScadaPrintHistory({ workOrderScadaPrintHistoryList: requestParams });
   } catch (error) {
-    proxy?.$modal.msgError(`保存工序 ${process.process} 的打印历史时出错: ${error.message}`);
+    proxy?.$modal.msgError(translateMessage('common.message.printHistorySaveError', { process: process.process, message: error.message }));
   }
 };
 

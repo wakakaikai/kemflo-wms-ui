@@ -1,6 +1,14 @@
 import { parseTime } from '@/utils/ruoyi';
 
 /**
+ * 导出文件时间戳格式化：yyyyMMddHHmmss
+ */
+export const getExportTimestamp = (date: Date = new Date()): string => {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+};
+
+/**
  * 表格时间格式化
  */
 export const formatDate = (cellValue: string) => {

@@ -157,7 +157,7 @@ const handleBatchRetry = async () => {
     proxy?.$modal.msgWarning(translateMessage('automation.task.selectTasksToRetry'));
     return;
   }
-  await proxy?.$modal.confirm('确认重试选中的 ' + selectedIds.value.length + ' 个任务?');
+  await proxy?.$modal.confirm(translateMessage('automation.task.confirmBatchRetry', { count: selectedIds.value.length }));
   for (const id of selectedIds.value) {
     await retryTask(id);
   }

@@ -86,6 +86,7 @@ export default {
     capacityAndLaborHours: 'Capacity and labor hours',
     clockIn: {
       addFavorite: 'Add to favorites',
+      addSelectedFavorites: 'Add selected',
       already: '{id} is already clocked in',
       batchCancel: 'Batch cancel clock-in',
       batchCancelSuccess: 'Clock-in canceled for {count} employees',
@@ -222,21 +223,29 @@ export default {
     workOrderNumber: 'Work order number'
   },
   ncCode: {
+    assignedGroups: 'Assigned nonconformance groups',
+    availableGroups: 'Available nonconformance groups',
     category: 'Category',
     deleteSelectedNonconformanceCodes: 'Delete selected nonconformance codes?',
     enterStatusClassificationCategoryAndSeverity: 'Enter status, classification, category and severity'
   },
   ncGroup: {
     applyToAllOperations: 'Apply to all operations',
+    assignedCodes: 'Assigned nonconformance codes',
+    availableCodes: 'Available nonconformance codes',
     deleteSelectedGroupsAndMembershipsTheCodesWill: 'Delete selected groups and memberships? The codes will be retained.'
   },
   notice: {
     announcementLoopComplete: 'Announcement loop complete',
+    callContent: 'Line {workCenter} at workstation {workStation} {issue}',
+    cancelCall: 'Cancel call',
     cannotMarkAsRead: 'Cannot mark as read',
     cannotPauseAnnouncement: 'Cannot pause announcement',
     cannotResumeAnnouncement: 'Cannot resume announcement',
     cannotStopAnnouncement: 'Cannot stop announcement',
     deleteThisMessage: 'Delete this message?',
+    lineLabel: 'Line: ',
+    stationLabel: 'Station: ',
     manualAnnouncementComplete: 'Manual announcement complete',
     markAsRead: 'Mark as read',
     noMessagesToAnnounce: 'No messages to announce',
@@ -367,7 +376,29 @@ export default {
     selectWorkOrderNumber: 'Select work order number',
     source: 'Source',
     sprayReport: {
+      actionFailedItem: '{item}: {message}',
       actualRequired: 'Enter a good or defective quantity for {order}.',
+      autoSaveFailed: 'Autosave failed',
+      autoSaved: 'Autosaved at {time}',
+      confirmBatchAction: 'Apply "{action}" to {count} selected reports?',
+      confirmRecordCompletion: 'Record completion?',
+      confirmResubmitReport: 'Resubmit the report?',
+      currentOrderRowRemoved: 'Current work order row removed',
+      draftNotSaved: 'Not saved',
+      footStatsHtml: 'Imported <b>{importCount}</b> + Manual <b>{manualCount}</b> + Powder change <b>{changeCount}</b> · Selected <b>{selectedCount}</b> · Total good <b>{totalGood}</b> · Total defects <b>{totalDefect}</b> · Total (good + defects) <b>{totalQty}</b>',
+      loadReportDetailsFailed: 'Failed to load report details',
+      localDraftDetected: 'Local draft found. Click "Load draft".',
+      localDraftNotFound: 'Local draft not found',
+      manualOrderRemoved: 'Manual work order removed',
+      mesStarted: 'Started in MES',
+      notOperable: 'Unavailable',
+      orderCountSummary: '(Imported {importCount} + Manual {manualCount} + Powder change {changeCount})',
+      pendingMesProcessing: 'Pending MES processing',
+      pendingSapProcessing: 'Pending SAP processing',
+      restoredFromLocal: 'Restored from local draft {time}',
+      statusPair: '{first}, {second}',
+      taskFallback: 'Task {id}',
+      windowHint: 'Window {hours} h · {mode} · Defects: {defect} · Powder change per frontend setting ({minutes} min/time)',
       availability: 'Availability',
       batchCompleted: 'Completed: {count}',
       batchSummary: 'Succeeded: {success}. Failed: {failed}.',
@@ -409,9 +440,8 @@ export default {
     clickToSelectAnExcelFileOrDragItHere: 'Click to select an Excel file or drag it here',
     confirmImport: 'Confirm import',
     importCoatingWorkOrderPlan: 'Import coating work order plan',
-    importExcel: 'Import Excel',
     importedOrders: 'Imported {count} work orders',
-    theFirstSheetIsUsedDateTeamAndWorkOrderDetailsAreRequiredRemoveTheSelectedFileToChooseAnother: 'The first sheet is used. Date, team and work order details are required. Remove the selected file to choose another.'
+    importTemplateName: 'Coating work order plan import template'
   },
   sprayWorkOrderPlanDetail: {
     actualHours: 'Actual hours',

@@ -8,6 +8,9 @@ export default {
     waiting: '等待中'
   },
   definition: {
+    confirmArchive: '确认归档流程"{name}"？',
+    confirmDelete: '是否确认删除自动化流程"{name}"？',
+    confirmPublish: '确认发布流程"{name}"？',
     disabled: '已停用',
     enabled: '已启用',
     off: '停',
@@ -17,11 +20,13 @@ export default {
   designer: {
     addVariable: '+ 添加变量',
     aiWorkflowDraftGenerated: 'AI流程草稿已生成',
+    continueEditing: '继续编辑',
     customCron: '自定义 Cron',
     customValue: '自定义值',
     daily: '每天',
     describeWorkflowRequirements: '请输入编排需求',
     designSaved: '设计已保存',
+    discardChanges: '放弃修改',
     everyMinute: '每分钟',
     executionFailed: '执行失败',
     executionStarted: '已启动执行',
@@ -31,16 +36,24 @@ export default {
     image: '图片',
     inputVariables: '输入变量',
     inputVariablesMustFormAValidJsonObject: '输入变量必须是合法 JSON 对象',
+    nameSaved: '名称已保存',
     notEnabled: '未启用',
     number: '数字',
     outputVariables: '输出变量',
     publishingCreatesAnExecutableVersionContinue: '发布后将生成可执行版本，确定继续吗？',
+    renameFlowPrompt: '请输入流程名称',
+    restoreHistoryConfirm: '将 v{version} 的设计恢复为当前草稿？现有草稿内容会被替换，历史发布版本不会改变。',
+    restoreHistoryTitle: '恢复历史版本',
+    restoreSuccess: '已将 v{version} 恢复为草稿',
+    restoreToDraft: '恢复为草稿',
     saveBasicWorkflowSettingsFirst: '请先保存流程基本配置',
     saveWorkflowDefinitionFirst: '请先保存流程定义',
     selectVariable: '选择变量',
     skipAndContinue: '跳过继续',
     startExecution: '开始执行',
     text: '文本',
+    unsavedChanges: '尚未保存',
+    unsavedChangesCloseConfirm: '流程有尚未保存的修改，确定要关闭吗？',
     validationFailedSeeLogs: '校验失败，请查看日志',
     validationPassed: '校验通过',
     variableName: '变量名',
@@ -49,6 +62,7 @@ export default {
   },
   eventOutbox: {
     batchReDeliverySuccessful: '批量重新投递成功',
+    confirmBatchRedeliver: '确认重新投递选中的 {count} 个事件？',
     consumed: '已消费',
     consuming: '消费中',
     pendingConsumption: '待消费',
@@ -60,6 +74,8 @@ export default {
   },
   instance: {
     batchTerminationSuccessful: '批量终止成功',
+    confirmBatchTerminate: '确认终止选中的 {count} 个实例？',
+    confirmTerminate: '确认终止实例"{name}"？',
     created: '已创建',
     dataTrigger: '数据触发',
     instanceNumber: '实例编号',
@@ -72,6 +88,7 @@ export default {
   nodeExecution: {
     addData: '数据新增',
     condition: '条件判断',
+    confirmRetry: '确认重试节点"{name}"？',
     nodeType: '节点类型',
     queryData: '数据查询',
     readDevice: '设备读取',
@@ -81,6 +98,7 @@ export default {
   },
   task: {
     batchRetrySuccessful: '批量重试成功',
+    confirmBatchRetry: '确认重试选中的 {count} 个任务？',
     deviceCommand: '设备命令',
     integrationCall: '集成调用',
     nodeExecution: '节点执行',
@@ -90,6 +108,7 @@ export default {
     taskType: '任务类型'
   },
   version: {
+    confirmPublish: '确认发布版本 v{version}？',
     exportSuccessful: '导出成功',
     runDefinition: '运行定义',
     viewOrchestration: '查看编排'
@@ -350,7 +369,7 @@ export default {
     parameterValue_b9e8f6: '参数值',
     fieldValuePressTo_0e4b86: '字段值，按下 "/" 可以选择变量',
     fieldValue_81235c: '字段值',
-    variableValueOr_e15e9b: '变量值或 {{引用}}',
+    variableValueOr_e15e9b: '变量值或 {{reference}}',
     addLoopVariable_cd24cf: '+ 添加循环变量'
   }
 };

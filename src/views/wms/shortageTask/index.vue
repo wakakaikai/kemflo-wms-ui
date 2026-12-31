@@ -117,6 +117,7 @@
 </template>
 
 <script setup name="ShortageTask" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { computed, onMounted, ref, toRefs } from 'vue';
 import { applyShortageFulfillmentLocationSelection, applyTargetDemandLocationToShortagePrepItems, buildShortageLineBomMaterial, buildShortageLineInventoryMaterial, buildShortageGeneratePrepItems, canGenerateShortagePrep, findShortagePrepItemsMissingTargetLocation, generateShortagePrep, lineStatusLabel, lineStatusTag, listShortageTaskDetail, loadShortageFulfillmentSimulation, normalizeShortageTaskLineListResponse, resolveShortageDemandMetaForLine, resolveShortageLineAllocatedQty, resolveShortageLineDisplayAvailableQty, resolveShortageLineDisplayRemainingQty, resolveShortageLineFulfillment, type ShortageFulfillmentLineResult, type ShortageFulfillmentSimulationResult, type ShortageTaskLineVO, type ShortageTaskQuery } from '@/api/wms/shortageTask';
@@ -324,14 +325,14 @@ const submitGeneratePrep = async (row: ShortageTaskLineVO, prepItems: PrepDemand
       prepItems
     });
     if (res.code !== 200) {
-      proxy?.$modal.msgError(res.msg || '生成备料需求失败');
+      proxy?.$modal.msgError(res.msg || translateMessage('common.message.generatePrepDemandFailed'));
       return;
     }
     if (res.data?.success === false) {
-      proxy?.$modal.msgError(res.data.message || '生成备料需求失败');
+      proxy?.$modal.msgError(res.data.message || translateMessage('common.message.generatePrepDemandFailed'));
       return;
     }
-    proxy?.$modal.msgSuccess(res.data?.message || '备料需求已生成');
+    proxy?.$modal.msgSuccess(res.data?.message || translateMessage('common.message.prepDemandGenerated'));
     await getShortageList();
     if (lineList.value.length) {
       await analyzeInventory();
@@ -358,7 +359,7 @@ const handleGeneratePrep = async (row: ShortageTaskLineVO) => {
   }
   const allocatedQty = resolveShortageLineAllocatedQty(fulfillment);
   try {
-    await proxy?.$modal.confirm(`确认为该缺料行生成库位备料？分配数量 ${formatQty(allocatedQty)}`);
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmGenerateLocationPrep', { qty: formatQty(allocatedQty) }));
   } catch {
     return;
   }
@@ -386,7 +387,7 @@ const onTargetLocationConfirm = async (selection: TargetDemandLocationSelection)
 };
 
 const handleExport = () => {
-  proxy?.download('wms/shortageTask/export', { ...queryParams.value }, `shortageTask_detail_${Date.now()}.xlsx`);
+  proxy?.download('wms/shortageTask/export', { ...queryParams.value }, `shortageTask_detail_${getExportTimestamp()}.xlsx`);
 };
 
 onMounted(() => {

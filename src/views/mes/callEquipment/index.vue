@@ -96,6 +96,7 @@
 </template>
 
 <script setup name="CallEquipment" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCallEquipment, getCallEquipment, delCallEquipment, addCallEquipment, updateCallEquipment } from '@/api/mes/callEquipment';
 import { CallEquipmentVO, CallEquipmentQuery, CallEquipmentForm } from '@/api/mes/callEquipment/types';
@@ -250,7 +251,7 @@ const handleDelete = async (row?: CallEquipmentVO) => {
 const handleExport = () => {
   proxy?.download('mes/callEquipment/export', {
     ...queryParams.value
-  }, `callEquipment_${new Date().getTime()}.xlsx`)
+  }, `callEquipment_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

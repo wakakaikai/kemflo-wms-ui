@@ -212,6 +212,7 @@
 </template>
 
 <script setup name="PalletInventorySnMovement" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listPalletInventorySnMovement,
@@ -432,7 +433,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `palletInventorySnMovement_${new Date().getTime()}.xlsx`
+    `palletInventorySnMovement_${getExportTimestamp()}.xlsx`
   );
 };
 

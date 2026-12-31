@@ -120,7 +120,7 @@ const handleBeforeUpload = (file: any) => {
     isImg = file.type.indexOf('image') > -1;
   }
   if (!isImg) {
-    proxy?.$modal.msgError(`文件格式不正确, 请上传${props.fileType.join('/')}图片格式文件!`);
+    proxy?.$modal.msgError(translateMessage('common.message.invalidImageFormat', { types: props.fileType.join('/') }));
     return false;
   }
   if (file.name.includes(',')) {
@@ -130,7 +130,7 @@ const handleBeforeUpload = (file: any) => {
   if (props.fileSize) {
     const isLt = file.size / 1024 / 1024 < props.fileSize;
     if (!isLt) {
-      proxy?.$modal.msgError(`上传头像图片大小不能超过 ${props.fileSize} MB!`);
+      proxy?.$modal.msgError(translateMessage('common.message.avatarSizeExceeded', { size: props.fileSize }));
       return false;
     }
   }
@@ -148,7 +148,7 @@ const handleBeforeUpload = (file: any) => {
 
 // 文件个数超出
 const handleExceed = () => {
-  proxy?.$modal.msgError(`上传文件数量不能超过 ${props.limit} 个!`);
+  proxy?.$modal.msgError(translateMessage('common.message.fileCountExceeded', { limit: props.limit }));
 };
 
 // 上传成功回调

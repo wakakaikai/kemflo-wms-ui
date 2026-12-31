@@ -120,6 +120,7 @@
 </template>
 
 <script setup name="WorkOrderSn" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderSn, getWorkOrderSn, delWorkOrderSn, addWorkOrderSn, updateWorkOrderSn } from '@/api/wms/workOrderSn';
 import { WorkOrderSnVO, WorkOrderSnQuery, WorkOrderSnForm } from '@/api/wms/workOrderSn/types';
@@ -287,7 +288,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrderSn_${new Date().getTime()}.xlsx`
+    `workOrderSn_${getExportTimestamp()}.xlsx`
   );
 };
 

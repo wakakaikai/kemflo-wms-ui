@@ -91,6 +91,7 @@
 </template>
 
 <script setup lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { download } from '@/utils/request';
 import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { listShopOrder } from '@/api/mes/shopOrder';
@@ -163,7 +164,7 @@ const sfcPreviewCallBack = async () => {
   if (request.shopOrder !== queryParams.value.shopOrder?.trim() || request.releaseQty !== Number(queryParams.value.releaseQty)) return;
   loading.value = true;
   try {
-    const success = await download('/mes/shopOrder/releaseAndDownload', request, 'shopOrderSfc_' + Date.now() + '.xlsx');
+    const success = await download('/mes/shopOrder/releaseAndDownload', request, 'shopOrderSfc_' + getExportTimestamp() + '.xlsx');
     if (!success) return;
     emit('shopOrderCallBack', { ...queryParams.value, ...request });
     closeDialog();

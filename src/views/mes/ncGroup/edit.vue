@@ -28,7 +28,7 @@
       <el-card shadow="never" class="section-card">
         <template #header><div class="section-title">{{ $t('common.label.nonconformanceCodes') }}</div></template>
         <div class="member-panel" :class="{ 'is-saving': saving }">
-          <el-transfer v-model="form.ncCodeBoList" :data="transferOptions" :titles="['可用不合格代码', '已分配不合格代码']" filterable :filter-placeholder="$t('mes.auto.searchCodeOrDescription_379732')" target-order="push">
+          <el-transfer v-model="form.ncCodeBoList" :data="transferOptions" :titles="[$t('mes.ncGroup.availableCodes'), $t('mes.ncGroup.assignedCodes')]" filterable :filter-placeholder="$t('mes.auto.searchCodeOrDescription_379732')" target-order="push">
             <template #default="{ option }"
               ><span :title="option.label">{{ option.label }}</span></template
             >

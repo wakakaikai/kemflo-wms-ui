@@ -89,8 +89,8 @@
               <el-button>{{ widget.props?.buttonText || $t('lowcode.auto.getPositioning_46ba4d') }}</el-button>
             </template>
           </el-input>
-          <SignatureInput v-else-if="widget.type === 'signature'" v-model="model[widget.field]" :button-text="String(widget.props?.buttonText || '添加签名')" :disabled="isDisabled(widget) || isReadonly(widget)" />
-          <OcrInput v-else-if="widget.type === 'ocr'" v-model="model[widget.field]" :button-text="String(widget.props?.buttonText || '识别文本')" :disabled="isDisabled(widget)" :readonly="isReadonly(widget)" />
+          <SignatureInput v-else-if="widget.type === 'signature'" v-model="model[widget.field]" :button-text="String(widget.props?.buttonText || $t('lowcode.auto.addSignature_82e67e'))" :disabled="isDisabled(widget) || isReadonly(widget)" />
+          <OcrInput v-else-if="widget.type === 'ocr'" v-model="model[widget.field]" :button-text="String(widget.props?.buttonText || $t('lowcode.auto.recognizeText_e601e7'))" :disabled="isDisabled(widget)" :readonly="isReadonly(widget)" />
         </el-form-item>
       </el-col>
     </template>

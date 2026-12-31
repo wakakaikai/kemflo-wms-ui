@@ -18,7 +18,7 @@
       <el-card v-for="(value, key) in summary" :key="key" shadow="hover" class="call-card">
         <template #header>
           <div class="card-header">
-            <div class="call-title">{{ titles[key] }}</div>
+            <div class="call-title">{{ $t(`scada.abnormalCall.${key}`) }}</div>
             <div class="call-count">{{ $t('scada.abnormalCall.total') }}{{ value.total }}</div>
           </div>
         </template>
@@ -111,13 +111,6 @@ const processNameMap = {
   'TRSF-PROD': '转码',
   'WGT-PACK': '包装称重',
   'REPAIR': '维修'
-};
-
-const titles = {
-  material: '物料呼叫',
-  equipment: '设备呼叫',
-  quality: '品质呼叫',
-  other: '其他呼叫'
 };
 
 const summary = ref<Record<string, SummaryItem>>({

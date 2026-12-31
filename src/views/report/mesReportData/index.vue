@@ -99,6 +99,7 @@
 </template>
 
 <script setup name="MesReportData" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage, validationMessage } from '@/utils/i18n';
 import { getEmployeeDurationChart, listEmployeeDurationDetail, listEmployeeDurationDuplicate, listEmployeeDurationSummary } from '@/api/mes/shopOrderReport';
 import type { ShopOrderReportEmployeeDurationChartVO, ShopOrderReportEmployeeDurationDetailVO, ShopOrderReportEmployeeDurationDuplicateVO, ShopOrderReportEmployeeDurationQuery, ShopOrderReportEmployeeDurationSummaryVO } from '@/api/mes/shopOrderReport/types';
@@ -425,7 +426,7 @@ const handleExport = () => {
     return;
   }
   syncEmployeeIdFilter();
-  proxy?.download('wms/report/employeeDuration/export', buildQuery(), `报工成功员工报表统计_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/report/employeeDuration/export', buildQuery(), `报工成功员工报表统计_${getExportTimestamp()}.xlsx`);
 };
 
 const toggleFullscreen = async () => {

@@ -184,7 +184,7 @@ const handleOrderScan = async (code: string) => {
   if (!order.deliveryOrderNo) throw new Error(translateMessage('srm.auto.theReceivingSlipNumber_27bce8'));
   orderMap.set(order.deliveryOrderNo, order);
   verifiedOrders.add(order.deliveryOrderNo);
-  proxy?.$modal.msgSuccess(`已加载收货单 ${order.deliveryOrderNo}（${order.supplierName || order.supplierCode}）`);
+  proxy?.$modal.msgSuccess(translateMessage('common.message.loadedReceiveOrder', { no: order.deliveryOrderNo, name: order.supplierName || order.supplierCode }));
 };
 const handleLabelScan = async (code: string) => {
   if (stagedRows.value.some((line) => line.labelCode === code)) throw new Error(translateMessage('srm.auto.thisLabelHasAlready_e13b8d'));
@@ -195,7 +195,7 @@ const handleLabelScan = async (code: string) => {
   if (line.status !== 1) throw new Error(translateMessage('srm.auto.theDeliveryOrderCorresponding_f1a92a'));
   if (!orderMap.has(order.deliveryOrderNo!)) orderMap.set(order.deliveryOrderNo!, order);
   stagedRows.value.push({ ...line, supplierCode: order.supplierCode, supplierName: order.supplierName, locationCode: defaultLocation.value });
-  proxy?.$modal.msgSuccess(`标签已加入：${order.supplierCode} / ${line.materialCode} / ${line.quantity}${line.unit || ''}`);
+  proxy?.$modal.msgSuccess(translateMessage('common.message.labelAdded', { code: order.supplierCode, material: line.materialCode, qty: line.quantity, unit: line.unit || '' }));
 };
 const handleScan = async () => {
   const code = scanCode.value.trim(); if (!code) return;
@@ -214,7 +214,7 @@ const handleScan = async () => {
 const confirmReceive = async () => {
   if (!canReceive.value) return;
   const supplierCount = new Set(stagedRows.value.map((line) => line.supplierCode)).size;
-  await proxy?.$modal.confirm(`本次共 ${stagedRows.value.length} 箱、${supplierCount} 家供应商。确认按明细库位正式入库？`);
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmStagedInbound', { boxes: stagedRows.value.length, suppliers: supplierCount }));
   receiving.value = true;
   try {
     const response = await batchScanSupplierDeliveryInbound(stagedRows.value.map((line) => ({ code: line.labelCode!, locationCode: line.locationCode })));

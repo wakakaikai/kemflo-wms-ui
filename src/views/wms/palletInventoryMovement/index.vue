@@ -219,6 +219,7 @@
 </template>
 
 <script setup name="PalletInventoryMovement" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPalletInventoryMovement, getPalletInventoryMovement, delPalletInventoryMovement, addPalletInventoryMovement, updatePalletInventoryMovement } from '@/api/wms/palletInventoryMovement';
 import { PalletInventoryMovementVO, PalletInventoryMovementQuery, PalletInventoryMovementForm } from '@/api/wms/palletInventoryMovement/types';
@@ -431,7 +432,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `palletInventoryMovement_${new Date().getTime()}.xlsx`
+    `palletInventoryMovement_${getExportTimestamp()}.xlsx`
   );
 };
 

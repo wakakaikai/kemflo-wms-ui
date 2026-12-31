@@ -239,7 +239,7 @@ const handlePublish = async (row?: NoticeVO) => {
     proxy?.$modal.msgWarning(translateMessage('system.notice.cannotPublishAClosedNotice'));
     return;
   }
-  await proxy?.$modal.confirm(`是否确认发布公告“${notice?.noticeTitle || noticeId}”？发布后将实时推送给所有在线用户。`);
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmPublishNotice', { title: notice?.noticeTitle || noticeId }));
   await publishNotice(noticeId);
   proxy?.$modal.msgSuccess(translateMessage('system.notice.noticePublished'));
 };

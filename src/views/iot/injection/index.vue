@@ -6,7 +6,7 @@
           <el-icon><ArrowLeft /></el-icon>
         </button>
         <div class="title-group">
-          <span>Injection Data Acquisition</span>
+          <span>{{ $t('iot.injection.title') }}</span>
           <h1>{{ $t('iot.auto.dataAcquisitionBillboard_25bf47') }}</h1>
           <small v-if="activeViewLabel">{{ $t('iot.auto.view_3de5b8') }}{{ activeViewLabel }}</small>
         </div>

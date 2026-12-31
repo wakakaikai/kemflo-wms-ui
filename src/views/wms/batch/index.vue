@@ -187,6 +187,7 @@
 </template>
 
 <script setup name="Batch" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listBatch, getBatch, delBatch, addBatch, updateBatch } from '@/api/wms/batch';
 import { BatchVO, BatchQuery, BatchForm } from '@/api/wms/batch/types';
@@ -388,7 +389,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `batch_${new Date().getTime()}.xlsx`
+    `batch_${getExportTimestamp()}.xlsx`
   );
 };
 

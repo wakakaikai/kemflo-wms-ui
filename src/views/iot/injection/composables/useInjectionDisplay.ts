@@ -4,6 +4,10 @@ import { readDevicePoints, readDeviceTcpPoints, type PointReadItem } from '@/api
 import { listPoint } from '@/api/iot/point';
 import type { DeviceVO } from '@/api/iot/device/types';
 import type { PointVO } from '@/api/iot/point/types';
+import { translateMessage } from '@/utils/i18n';
+import i18n from '@/lang/index';
+
+const compareLocale = () => String(i18n.global.locale.value || 'zh_CN').replace('_', '-');
 
 export type DisplayMode = 'current' | 'setting';
 export type CardKind = 'metric' | 'indicator';
@@ -23,17 +27,67 @@ export interface DisplayCard {
   quality?: string;
 }
 
-export const modeOptions: Array<{ label: string; value: DisplayMode }> = [
-  { label: '状态显示值参数', value: 'current' },
-  { label: '设定值参数', value: 'setting' }
+export const modeOptions: Array<{ labelKey: string; value: DisplayMode }> = [
+  { labelKey: 'iot.injection.mode.current', value: 'current' },
+  { labelKey: 'iot.injection.mode.setting', value: 'setting' }
 ];
 
-export const currentCategories = ['状态', '合模', '射胶', '温度', '储料', '开模', '顶出', '其他'];
-export const settingCategories = ['合模', '射胶', '温度', '保压', '储料', '开模', '座台', '顶出', '其他'];
+export type CategoryId = 'status' | 'clamping' | 'injection' | 'temperature' | 'holding' | 'charging' | 'moldOpening' | 'carriage' | 'ejection' | 'other';
+export const ALL_CATEGORY = 'all';
 
-export const ORDER_PATTERNS: Record<DisplayMode, Record<string, RegExp[]>> = {
+const categoryKeyMap: Record<string, string> = {
+  [ALL_CATEGORY]: 'iot.injection.category.all',
+  status: 'iot.injection.category.status',
+  clamping: 'iot.injection.category.clamping',
+  injection: 'iot.injection.category.injection',
+  temperature: 'iot.injection.category.temperature',
+  holding: 'iot.injection.category.holding',
+  charging: 'iot.injection.category.charging',
+  moldOpening: 'iot.injection.category.moldOpening',
+  carriage: 'iot.injection.category.carriage',
+  ejection: 'iot.injection.category.ejection',
+  other: 'iot.injection.category.other'
+};
+
+const legacyCategoryAlias: Record<string, CategoryId> = {
+  状态: 'status',
+  合模: 'clamping',
+  射胶: 'injection',
+  温度: 'temperature',
+  保压: 'holding',
+  储料: 'charging',
+  开模: 'moldOpening',
+  座台: 'carriage',
+  顶出: 'ejection',
+  其他: 'other'
+};
+
+export const normalizeCategory = (category?: string): string => {
+  const raw = String(category || '').trim();
+  if (!raw) return '';
+  if (raw === ALL_CATEGORY || categoryKeyMap[raw]) return raw;
+  const lower = raw.toLowerCase();
+  if (categoryKeyMap[lower]) return lower;
+  return legacyCategoryAlias[raw] || raw;
+};
+
+export const categoryLabel = (category?: string) => {
+  const normalized = normalizeCategory(category);
+  const key = normalized ? categoryKeyMap[normalized] : '';
+  return key ? translateMessage(key) : normalized || translateMessage('iot.injection.category.other');
+};
+
+export const modeLabel = (value: DisplayMode) => {
+  const item = modeOptions.find((option) => option.value === value);
+  return item ? translateMessage(item.labelKey) : '';
+};
+
+export const currentCategories: CategoryId[] = ['status', 'clamping', 'injection', 'temperature', 'charging', 'moldOpening', 'ejection', 'other'];
+export const settingCategories: CategoryId[] = ['clamping', 'injection', 'temperature', 'holding', 'charging', 'moldOpening', 'carriage', 'ejection', 'other'];
+
+export const ORDER_PATTERNS: Record<DisplayMode, Partial<Record<CategoryId, RegExp[]>>> = {
   current: {
-    状态: [
+    status: [
       /生产数|production/,
       /模穴|模数|mold.*qty|cavity/,
       /总生产模数.*实际|总生产.*实际|total.*good/,
@@ -52,22 +106,22 @@ export const ORDER_PATTERNS: Record<DisplayMode, Record<string, RegExp[]>> = {
       /锁模状态/,
       /开模状态/
     ],
-    合模: [/开锁模实际位置|开模.*实际位置/, /锁模.*实际吨数|吨数/, /锁模动作时间/],
-    射胶: [/射胶.*实际位置/, /射胶.*终点.*实际/, /射出动作时间|射胶动作时间/],
-    温度: [/t1|温度\s*1|温度t1/i, /t2|温度\s*2|温度t2/i, /t3|温度\s*3|温度t3/i, /t4|温度\s*4|温度t4/i, /t5|温度\s*5|温度t5/i, /t6|温度\s*6|温度t6/i, /t7|温度\s*7|温度t7/i, /当前油温|油温/, /射咀温度|喷嘴温度|nozzle/],
-    储料: [/熔胶动作时间|储料动作时间/],
-    开模: [/开模.*实际位置/, /开模动作时间/],
-    顶出: [/顶针.*实际位置|顶出.*实际位置/, /顶针.*终点|顶出.*终点/, /顶出动作时间|顶针动作时间/]
+    clamping: [/开锁模实际位置|开模.*实际位置/, /锁模.*实际吨数|吨数/, /锁模动作时间/],
+    injection: [/射胶.*实际位置/, /射胶.*终点.*实际/, /射出动作时间|射胶动作时间/],
+    temperature: [/t1|温度\s*1|温度t1/i, /t2|温度\s*2|温度t2/i, /t3|温度\s*3|温度t3/i, /t4|温度\s*4|温度t4/i, /t5|温度\s*5|温度t5/i, /t6|温度\s*6|温度t6/i, /t7|温度\s*7|温度t7/i, /当前油温|油温/, /射咀温度|喷嘴温度|nozzle/],
+    charging: [/熔胶动作时间|储料动作时间/],
+    moldOpening: [/开模.*实际位置/, /开模动作时间/],
+    ejection: [/顶针.*实际位置|顶出.*实际位置/, /顶针.*终点|顶出.*终点/, /顶出动作时间|顶针动作时间/]
   },
   setting: {
-    合模: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /低压.*压力/, /确认.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /低压.*速度/, /确认.*速度/, /位置.*1|第1段.*位置/, /位置.*2|第2段.*位置/, /位置.*3|第3段.*位置/, /低压.*位置/, /确认.*位置/],
-    射胶: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /压力.*4|第4段.*压力/, /压力.*5|第5段.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /速度.*4|第4段.*速度/, /速度.*5|第5段.*速度/, /位置.*1|第1段.*位置/, /位置.*2|第2段.*位置/, /位置.*3|第3段.*位置/, /位置.*4|第4段.*位置/, /位置.*5|第5段.*位置/],
-    开模: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /压力.*4|第4段.*压力/, /压力.*5|第5段.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /速度.*4|第4段.*速度/, /速度.*5|第5段.*速度/, /位置.*1|第1段.*位置/, /位置.*2|第2段.*位置/, /位置.*3|第3段.*位置/, /位置.*4|第4段.*位置/, /位置.*5|第5段.*位置/],
-    保压: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /压力.*4|第4段.*压力/, /压力.*5|第5段.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /速度.*4|第4段.*速度/, /速度.*5|第5段.*速度/, /时间.*1|第1段.*时间/, /时间.*2|第2段.*时间/, /时间.*3|第3段.*时间/, /时间.*4|第4段.*时间/, /时间.*5|第5段.*时间/],
-    温度: [/t1|温度\s*1|温度t1/i, /t2|温度\s*2|温度t2/i, /t3|温度\s*3|温度t3/i, /t4|温度\s*4|温度t4/i, /t5|温度\s*5|温度t5/i, /t6|温度\s*6|温度t6/i, /t7|温度\s*7|温度t7/i, /油温/, /射咀|喷嘴|nozzle/],
-    储料: [/熔胶.*时间|储料.*时间/, /背压/, /速度/, /位置/],
-    顶出: [/压力/, /速度/, /位置/, /时间/],
-    座台: [/压力/, /速度/, /位置/, /时间/]
+    clamping: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /低压.*压力/, /确认.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /低压.*速度/, /确认.*速度/, /位置.*1|第1段.*位置/, /位置.*2|第2段.*位置/, /位置.*3|第3段.*位置/, /低压.*位置/, /确认.*位置/],
+    injection: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /压力.*4|第4段.*压力/, /压力.*5|第5段.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /速度.*4|第4段.*速度/, /速度.*5|第5段.*速度/, /位置.*1|第1段.*位置/, /位置.*2|第2段.*位置/, /位置.*3|第3段.*位置/, /位置.*4|第4段.*位置/, /位置.*5|第5段.*位置/],
+    moldOpening: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /压力.*4|第4段.*压力/, /压力.*5|第5段.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /速度.*4|第4段.*速度/, /速度.*5|第5段.*速度/, /位置.*1|第1段.*位置/, /位置.*2|第2段.*位置/, /位置.*3|第3段.*位置/, /位置.*4|第4段.*位置/, /位置.*5|第5段.*位置/],
+    holding: [/压力.*1|第1段.*压力/, /压力.*2|第2段.*压力/, /压力.*3|第3段.*压力/, /压力.*4|第4段.*压力/, /压力.*5|第5段.*压力/, /速度.*1|第1段.*速度/, /速度.*2|第2段.*速度/, /速度.*3|第3段.*速度/, /速度.*4|第4段.*速度/, /速度.*5|第5段.*速度/, /时间.*1|第1段.*时间/, /时间.*2|第2段.*时间/, /时间.*3|第3段.*时间/, /时间.*4|第4段.*时间/, /时间.*5|第5段.*时间/],
+    temperature: [/t1|温度\s*1|温度t1/i, /t2|温度\s*2|温度t2/i, /t3|温度\s*3|温度t3/i, /t4|温度\s*4|温度t4/i, /t5|温度\s*5|温度t5/i, /t6|温度\s*6|温度t6/i, /t7|温度\s*7|温度t7/i, /油温/, /射咀|喷嘴|nozzle/],
+    charging: [/熔胶.*时间|储料.*时间/, /背压/, /速度/, /位置/],
+    ejection: [/压力/, /速度/, /位置/, /时间/],
+    carriage: [/压力/, /速度/, /位置/, /时间/]
   }
 };
 
@@ -76,13 +130,13 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
 
   const pointList = ref<PointVO[]>([]);
   const activeMode = ref<DisplayMode>('current');
-  const activeCategory = ref('状态');
+  const activeCategory = ref<string>('status');
   const loading = ref(false);
   const reading = ref(false);
   const lastRefreshTime = ref<Date | null>(null);
   let refreshTimer: number | undefined;
 
-  const activeModeLabel = computed(() => modeOptions.find((item) => item.value === activeMode.value)?.label || '');
+  const activeModeLabel = computed(() => modeLabel(activeMode.value));
   const visibleCategories = computed(() => {
     const base = activeMode.value === 'current' ? currentCategories : settingCategories;
     const configured = modeCards.value.map((card) => card.category).filter(Boolean);
@@ -95,12 +149,12 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
       const aOrder = Number.isFinite(Number(a.displayOrder)) ? Number(a.displayOrder) : 100000;
       const bOrder = Number.isFinite(Number(b.displayOrder)) ? Number(b.displayOrder) : 100000;
       if (aOrder !== bOrder) return aOrder - bOrder;
-      return a.name.localeCompare(b.name, 'zh-Hans-CN');
+      return a.name.localeCompare(b.name, compareLocale());
     })
   );
   const cardCategories = computed(() => {
     const categories = allDisplayCards.value.map((card) => card.category).filter(Boolean);
-    return ['全部', ...Array.from(new Set(categories))];
+    return [ALL_CATEGORY, ...Array.from(new Set(categories))];
   });
   const modeCards = computed(() => normalizedCards.value.filter((card) => card.setting === (activeMode.value === 'setting')));
   const displayCards = computed(() => modeCards.value.filter((card) => card.category === activeCategory.value).sort((a, b) => sortCards(a, b)));
@@ -115,7 +169,7 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
   watch(deviceId, (id, prev) => {
     if (id === prev) return;
     activeMode.value = 'current';
-    activeCategory.value = '状态';
+    activeCategory.value = 'status';
     loadPoints();
   });
 
@@ -157,7 +211,7 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
       const rows = (isTcpClient(current.protocol) ? res.data?.points : res.data) || [];
       mergeReadRows(rows as PointReadItem[]);
     } catch {
-      proxy?.$modal?.msgWarning?.('读取实时值失败，已显示最近一次采集值');
+      proxy?.$modal?.msgWarning?.(translateMessage('common.message.readRealtimeValueFailedUsingLatest'));
     } finally {
       reading.value = false;
     }
@@ -200,7 +254,7 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
     const source = `${point.pointCode || ''} ${point.pointName || ''} ${point.tagAddress || ''}`.toLowerCase();
     const configuredMode = normalizeConfig(point.displayMode).toLowerCase();
     const setting = configuredMode === 'setting' ? true : configuredMode === 'current' ? false : isSettingPoint(source);
-    const category = normalizeConfig(point.displayCategory) || resolveCategory(source, setting);
+    const category = normalizeCategory(point.displayCategory) || resolveCategory(source, setting);
     const configuredType = normalizeConfig(point.displayType).toLowerCase();
     const kind = configuredType === 'indicator' ? 'indicator' : configuredType === 'metric' ? 'metric' : isIndicatorPoint(point, source) ? 'indicator' : 'metric';
     const active = isActiveValue(point.currentValue);
@@ -224,17 +278,17 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
 
   const isSettingPoint = (source: string) => /设定|设置|目标|参数|set|setting|target|sv/.test(source);
 
-  const resolveCategory = (source: string, setting: boolean) => {
-    if (/合模|锁模|clamp|lock/.test(source)) return '合模';
-    if (/射胶|射出|注射|inject|injection/.test(source)) return '射胶';
-    if (/温度|油温|temp|temperature|t\d/.test(source)) return '温度';
-    if (/保压|hold|holding/.test(source)) return '保压';
-    if (/储料|熔胶|螺杆|charge|plastic|store/.test(source)) return '储料';
-    if (/开模|open/.test(source)) return '开模';
-    if (/座台|射台|carriage|nozzle/.test(source)) return '座台';
-    if (/顶出|顶针|eject/.test(source)) return '顶出';
-    if (!setting && /状态|status|mode|模式|生产|报警|待机|运行|启动|手动|自动/.test(source)) return '状态';
-    return '其他';
+  const resolveCategory = (source: string, setting: boolean): CategoryId => {
+    if (/合模|锁模|clamp|lock/.test(source)) return 'clamping';
+    if (/射胶|射出|注射|inject|injection/.test(source)) return 'injection';
+    if (/温度|油温|temp|temperature|t\d/.test(source)) return 'temperature';
+    if (/保压|hold|holding/.test(source)) return 'holding';
+    if (/储料|熔胶|螺杆|charge|plastic|store/.test(source)) return 'charging';
+    if (/开模|open/.test(source)) return 'moldOpening';
+    if (/座台|射台|carriage|nozzle/.test(source)) return 'carriage';
+    if (/顶出|顶针|eject/.test(source)) return 'ejection';
+    if (!setting && /状态|status|mode|模式|生产|报警|待机|运行|启动|手动|自动/.test(source)) return 'status';
+    return 'other';
   };
 
   const isIndicatorPoint = (point: PointVO, source: string) => {
@@ -276,11 +330,11 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
     const aOrder = resolveDisplayOrder(a);
     const bOrder = resolveDisplayOrder(b);
     if (aOrder !== bOrder) return aOrder - bOrder;
-    return a.name.localeCompare(b.name, 'zh-Hans-CN');
+    return a.name.localeCompare(b.name, compareLocale());
   };
 
   const resolveDisplayOrder = (card: DisplayCard) => {
-    const patterns = ORDER_PATTERNS[activeMode.value]?.[card.category] || [];
+    const patterns = ORDER_PATTERNS[activeMode.value]?.[card.category as CategoryId] || [];
     const hit = patterns.findIndex((pattern) => pattern.test(card.sortText));
     return hit >= 0 ? hit : 1000;
   };
@@ -317,6 +371,8 @@ export function useInjectionDisplay(deviceId: Ref<string>, device: ComputedRef<D
     warnCount,
     isOnline,
     categoryCount,
+    categoryLabel,
+    modeLabel,
     loadPoints,
     refreshData,
     readCurrentValues

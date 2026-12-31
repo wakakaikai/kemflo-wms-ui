@@ -113,6 +113,7 @@
 </template>
 
 <script setup name="WorkCenter" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkCenter, getWorkCenter, delWorkCenter, addWorkCenter, updateWorkCenter } from '@/api/mes/workCenter';
 import { WorkCenterVO, WorkCenterQuery, WorkCenterForm } from '@/api/mes/workCenter/types';
@@ -292,7 +293,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workCenter_${new Date().getTime()}.xlsx`
+    `workCenter_${getExportTimestamp()}.xlsx`
   );
 };
 

@@ -289,7 +289,7 @@ const keyDownTab = async () => {
   });
   // 校验列表中是否有重复的SN码
   if (packingDetailBoList.value.some((item) => item.sn === form.value.sn)) {
-    proxy?.$modal.msgError(`此${form.value.sn}码已存在`);
+    proxy?.$modal.msgError(translateMessage('common.message.snAlreadyExists', { sn: form.value.sn }));
     return;
   }
   const res = await getSnInfo(form.value.sn);

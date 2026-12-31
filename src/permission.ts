@@ -30,11 +30,11 @@ const resolveErrorMessage = (err: any): string => {
   if (typeof err === 'string') return formatApiErrorMessage(err) || err;
   if (err instanceof Error) return formatApiErrorMessage(err.message) || err.message;
   const raw = err?.msg || err?.message;
-  return formatApiErrorMessage(raw) || i18n.global.t('request.unknown');
+  return formatApiErrorMessage(raw) || i18n.global.t('common.request.unknown');
 };
 
 /** 仅识别真正的登录态失效，避免把网络、业务或前端异常误判为会话过期 */
-const isSessionInvalid = (err: any): boolean => err?.code === 401 || err?.status === 401 || err?.response?.status === 401 || err === i18n.global.t('request.invalidSession') || err === i18n.global.t('request.unauthorized');
+const isSessionInvalid = (err: any): boolean => err?.code === 401 || err?.status === 401 || err?.response?.status === 401 || err === i18n.global.t('common.request.invalidSession') || err === i18n.global.t('common.request.unauthorized');
 
 /** 拉取用户信息并注册动态路由；错误由调用方统一处理，避免在此直接触发登出 */
 const loadUserRoutes = async (): Promise<{ ok: true } | { ok: false; error: unknown }> => {
@@ -76,7 +76,7 @@ router.beforeEach(async (to, from, next) => {
           isRelogin.show = false;
           console.error('[permission] 初始化用户会话失败:', result.error);
           if (isSessionInvalid(result.error)) {
-            ElMessage.warning(i18n.global.t('request.invalidSession'));
+            ElMessage.warning(i18n.global.t('common.request.invalidSession'));
           } else {
             ElMessage.error(resolveErrorMessage(result.error));
           }

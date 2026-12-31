@@ -163,6 +163,7 @@
 </template>
 
 <script setup name="WorkOrderScadaPrintHistory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listWorkOrderScadaPrintHistory,
@@ -372,7 +373,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrderScadaPrintHistory_${new Date().getTime()}.xlsx`
+    `workOrderScadaPrintHistory_${getExportTimestamp()}.xlsx`
   );
 };
 

@@ -308,7 +308,7 @@ const submitForm = () => {
 };
 /** 删除按钮操作 */
 const handleDelete = async (row: DeptVO) => {
-  await proxy?.$modal.confirm('是否确认删除名称为"' + row.deptName + '"的数据项?');
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteDept', { name: row.deptName }));
   await delDept(row.deptId);
   await getList();
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));

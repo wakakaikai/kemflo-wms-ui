@@ -194,6 +194,7 @@
 </template>
 
 <script setup name="HiddenCodeDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listHiddenCodeDetail, getHiddenCodeDetail, delHiddenCodeDetail, addHiddenCodeDetail, updateHiddenCodeDetail } from '@/api/mes/hiddenCodeDetail';
 import { HiddenCodeDetailVO, HiddenCodeDetailQuery, HiddenCodeDetailForm } from '@/api/mes/hiddenCodeDetail/types';
@@ -408,7 +409,7 @@ const handleDelete = async (row?: HiddenCodeDetailVO) => {
 const handleExport = () => {
   proxy?.download('mes/hiddenCodeDetail/export', {
     ...queryParams.value
-  }, `hiddenCodeDetail_${new Date().getTime()}.xlsx`)
+  }, `hiddenCodeDetail_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

@@ -125,6 +125,7 @@
 </template>
 
 <script setup name="ReceiptOrder" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listReceiptOrder, getReceiptOrder, delReceiptOrder, addReceiptOrder, updateReceiptOrder } from '@/api/wms/receiptOrder';
 import { ReceiptOrderVO, ReceiptOrderQuery, ReceiptOrderForm } from '@/api/wms/receiptOrder/types';
@@ -276,7 +277,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `receiptOrder_${new Date().getTime()}.xlsx`
+    `receiptOrder_${getExportTimestamp()}.xlsx`
   );
 };
 

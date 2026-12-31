@@ -176,7 +176,7 @@ const submitForm = () => {
   formRef.value?.validate(async (valid: boolean) => {
     if (valid) {
       if (form.quantity > currentStock.value) {
-        proxy?.$modal.msgError(`出库数量不能超过当前库存数量 ${currentStock.value}`);
+        proxy?.$modal.msgError(translateMessage('common.message.outboundQtyExceedsStock', { qty: currentStock.value }));
         return;
       }
       buttonLoading.value = true;

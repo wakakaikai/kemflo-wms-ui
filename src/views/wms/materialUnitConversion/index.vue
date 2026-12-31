@@ -127,6 +127,7 @@
 </template>
 
 <script setup name="MaterialUnitConversion" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listMaterialUnitConversion, getMaterialUnitConversion, delMaterialUnitConversion, addMaterialUnitConversion, updateMaterialUnitConversion } from '@/api/wms/materialUnitConversion';
 import { MaterialUnitConversionVO, MaterialUnitConversionQuery, MaterialUnitConversionForm } from '@/api/wms/materialUnitConversion/types';
@@ -286,7 +287,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `materialUnitConversion_${new Date().getTime()}.xlsx`
+    `materialUnitConversion_${getExportTimestamp()}.xlsx`
   );
 };
 

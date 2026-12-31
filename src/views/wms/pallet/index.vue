@@ -155,6 +155,7 @@
 </template>
 
 <script setup name="Pallet" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { addPallet, delPallet, emptyPallet, getPallet, pagePalletInventory, updatePallet } from '@/api/wms/pallet';
 
@@ -331,7 +332,7 @@ const submitForm = () => {
 const handleDelete = async (row?: PalletVO) => {
   const _ids = row?.id || ids.value;
   const palletCodes = row?.palletCode || palletCodeList.value;
-  await proxy?.$modal.confirm('确认是否删除栈板编号为"' + palletCodes + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeletePallet', { ids: palletCodes })).finally(() => (loading.value = false));
   await delPallet(_ids);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
@@ -341,7 +342,7 @@ const handleDelete = async (row?: PalletVO) => {
 const handleEmpty = async (row?: PalletVO) => {
   const _ids = row?.id || ids.value;
   const palletCodes = row?.palletCode || palletCodeList.value;
-  await proxy?.$modal.confirm('确认是否清空栈板编号为"' + palletCodes + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmClearPallet', { ids: palletCodes })).finally(() => (loading.value = false));
   await emptyPallet(_ids);
   proxy?.$modal.msgSuccess(translateMessage('common.message.cleared'));
   await getList();
@@ -354,7 +355,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `pallet_${new Date().getTime()}.xlsx`
+    `pallet_${getExportTimestamp()}.xlsx`
   );
 };
 /** 确认下达按钮操作 */
@@ -367,7 +368,7 @@ const releasePallet = async (row?: PalletVO) => {
           {
             ...queryParams.value
           },
-          `pallet_${new Date().getTime()}.xlsx`
+          `pallet_${getExportTimestamp()}.xlsx`
         )
         .then((res) => {
           reset();

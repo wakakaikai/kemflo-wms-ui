@@ -14,7 +14,11 @@ import type { NcReportDimension, NcReportRow } from '@/api/report/ncProductData/
 import { formatCell, getColumns, orderDimensions } from '../columns';
 const props = defineProps<{ dimension: NcReportDimension; rows: NcReportRow[]; loading: boolean; page: number; pageSize: number }>();
 const emit = defineEmits<{ drill: [row: NcReportRow] }>();
-const columns = computed(() => getColumns(props.dimension));
+const { locale } = useI18n();
+const columns = computed(() => {
+  locale.value;
+  return getColumns(props.dimension);
+});
 const rowKey = (row: NcReportRow) => (props.dimension === 'DETAIL' ? String(row.id) : orderDimensions.includes(props.dimension) ? row.shopOrderBo! : row.groupKey!);
 </script>
 <style scoped>

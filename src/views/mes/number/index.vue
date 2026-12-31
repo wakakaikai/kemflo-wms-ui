@@ -295,6 +295,7 @@
 </template>
 
 <script setup name="Number" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage, validationMessage } from '@/utils/i18n';
 import { listHiddenCode } from '@/api/mes/hiddenCode';
 import { isDynamicPart, useNumberPreview } from './useNumberPreview';
@@ -612,14 +613,14 @@ const submitForm = () => {
 
 const handleDelete = async (row?: NumberVO) => {
   const deleteIds = row?.id || ids.value;
-  await proxy?.$modal.confirm(`是否确认删除编号规则 ${deleteIds} 的数据项？`);
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteNumberRule', { ids: deleteIds }));
   await delNumber(deleteIds);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
 const handleExport = () => {
-  proxy?.download('mes/number/export', { ...queryParams.value }, `number_${Date.now()}.xlsx`);
+  proxy?.download('mes/number/export', { ...queryParams.value }, `number_${getExportTimestamp()}.xlsx`);
 };
 
 const handleTypeChange = () => {

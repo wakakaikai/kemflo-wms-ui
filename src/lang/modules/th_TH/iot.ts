@@ -7,6 +7,34 @@ export default {
     readData: 'อ่านข้อมูล',
     saveScreenshot: 'บันทึกภาพหน้าจอ'
   },
+  injection: {
+    category: {
+      all: 'ทั้งหมด',
+      carriage: 'แท่นฉีด',
+      charging: 'ป้อนวัสดุ',
+      clamping: 'หนีบแม่พิมพ์',
+      ejection: 'ผลักชิ้นงาน',
+      holding: 'รักษาแรงดัน',
+      injection: 'ฉีดพลาสติก',
+      moldOpening: 'เปิดแม่พิมพ์',
+      other: 'อื่นๆ',
+      status: 'สถานะ',
+      temperature: 'อุณหภูมิ'
+    },
+    mode: {
+      current: 'ค่าสถานะที่แสดง',
+      setting: 'ค่าที่ตั้งไว้'
+    },
+    title: 'ระบบเก็บข้อมูลการฉีดพลาสติก',
+    view: {
+      injection: 'แดชบอร์ดเครื่องฉีดพลาสติก',
+      injectionDesc: 'แถบด้านข้างหมวดหมู่ + พารามิเตอร์สถานะ/ค่าที่ตั้ง เหมาะกับเครื่องฉีดพลาสติก',
+      roFilm: 'บันทึกข้อมูลฟิล์ม RO',
+      roFilmDesc: 'ตารางบันทึกข้อมูลสไตล์ Inovance เหมาะกับอุปกรณ์ตรวจสอบการรั่วของฟิล์ม RO',
+      standard: 'แดชบอร์ดแอตทริบิวต์เริ่มต้น',
+      standardDesc: 'ตารางการ์ดแอตทริบิวต์ทั่วไป เหมาะกับอุปกรณ์เก็บข้อมูลส่วนใหญ่'
+    }
+  },
   device: {
     addressNumber: 'หมายเลขที่อยู่',
     authenticationMethod: 'วิธียืนยันตัวตน',

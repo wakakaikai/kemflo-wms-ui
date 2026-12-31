@@ -362,6 +362,7 @@
 </template>
 
 <script setup name="PalletOutboundBind" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage, translateDictLabel } from '@/utils/i18n';
 import type { ComponentInternalInstance } from 'vue';
 import { computed, getCurrentInstance, nextTick, onMounted, reactive, ref, watch } from 'vue';
@@ -662,7 +663,7 @@ const handleImport = () => {
 };
 
 const importTemplate = () => {
-  proxy?.download('wms/palletOutboundBind/importTemplate', {}, `智米配货单详情_template_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/palletOutboundBind/importTemplate', {}, `智米配货单详情_template_${getExportTimestamp()}.xlsx`);
 };
 
 const handleFileUploadProgress = () => {

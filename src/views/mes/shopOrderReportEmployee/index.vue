@@ -104,6 +104,7 @@
 </template>
 
 <script setup name="ShopOrderReportEmployee" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listShopOrderReportEmployee, getShopOrderReportEmployee, delShopOrderReportEmployee, addShopOrderReportEmployee, updateShopOrderReportEmployee } from '@/api/mes/shopOrderReportEmployee';
 import { ShopOrderReportEmployeeVO, ShopOrderReportEmployeeQuery, ShopOrderReportEmployeeForm } from '@/api/mes/shopOrderReportEmployee/types';
@@ -305,7 +306,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderReportEmployee_${new Date().getTime()}.xlsx`
+    `shopOrderReportEmployee_${getExportTimestamp()}.xlsx`
   );
 };
 

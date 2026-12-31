@@ -39,7 +39,7 @@
         :value-placeholder="$t('automation.auto.parameterValuePressTo_2e726c')"
         :add-label="$t('automation.auto.addParameter_56ca60')"
         show-header
-        key-column-label="参数名"
+        :key-column-label="$t('wms.printDesigner.apiDataset.paramName')"
         :value-column-label="$t('automation.auto.parameterValue_b9e8f6')"
         enable-variable-picker
         :variable-options="upstreamOptions"
@@ -56,7 +56,7 @@
         :value-placeholder="$t('automation.auto.parameterValuePressTo_2e726c')"
         :add-label="$t('automation.auto.addParameter_56ca60')"
         show-header
-        key-column-label="参数名"
+        :key-column-label="$t('wms.printDesigner.apiDataset.paramName')"
         :value-column-label="$t('automation.auto.parameterValue_b9e8f6')"
         enable-variable-picker
         :variable-options="upstreamOptions"
@@ -83,7 +83,7 @@
         :value-placeholder="$t('automation.auto.fieldValuePressTo_0e4b86')"
         :add-label="$t('automation.auto.addField_40e675')"
         show-header
-        key-column-label="字段名"
+        :key-column-label="$t('wms.printDesigner.apiDataset.colFieldName')"
         :value-column-label="$t('automation.auto.fieldValue_81235c')"
         enable-variable-picker
         :variable-options="upstreamOptions"

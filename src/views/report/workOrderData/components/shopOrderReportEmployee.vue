@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { listShopOrderReportEmployee } from '@/api/mes/shopOrderReportEmployee';
 import { ShopOrderReportEmployeeVO, ShopOrderReportEmployeeQuery, ShopOrderReportEmployeeForm } from '@/api/mes/shopOrderReportEmployee/types';
 
@@ -188,7 +189,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderReportEmployee_${new Date().getTime()}.xlsx`
+    `shopOrderReportEmployee_${getExportTimestamp()}.xlsx`
   );
 };
 

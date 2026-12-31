@@ -1,8 +1,15 @@
 export default {
   abnormalCall: {
     averageResponseMin: 'Average response (min)',
+    equipment: 'Equipment call',
+    fixture: 'Fixture call',
     incidentClosureRate: 'Incident closure rate',
     incidentDashboard: 'Incident dashboard (',
+    material: 'Material call',
+    other: 'Other calls',
+    power: 'Power call',
+    process: 'Process call',
+    quality: 'Quality call',
     total: 'Total'
   },
   common: {
@@ -15,7 +22,13 @@ export default {
     scrollSpeed: 'Scroll speed'
   },
   container: {
-    containerDashboard: 'Container dashboard'
+    containerDashboard: 'Container dashboard',
+    customerUnit: 'companies',
+    largePlasticCrate: 'Large plastic crate',
+    largeSteelPallet: 'Large steel pallet',
+    largeTeflonCage: 'Large Teflon cage',
+    mediumPlasticCrate: 'Medium plastic crate',
+    smallPlasticCrate: 'Small plastic crate'
   },
   inboundWaitPick: {
     departmentTransfers: 'Department transfers:',

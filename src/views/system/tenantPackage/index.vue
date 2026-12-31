@@ -100,6 +100,7 @@
 </template>
 
 <script setup name="TenantPackage" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, menuTreeLabel, translateDialogTitle } from '@/utils/i18n';
 import {
   listTenantPackage,
@@ -189,13 +190,13 @@ const getList = async () => {
 
 // 租户套餐状态修改
 const handleStatusChange = async (row: TenantPkgVO) => {
-  const text = row.status === '0' ? '启用' : '停用';
-  const [err] = await to(proxy?.$modal.confirm('确认要"' + text + '""' + row.packageName + '"套餐吗？') as Promise<any>);
+  const text = translateMessage(row.status === '0' ? 'common.action.enable' : 'common.action.disable');
+  const [err] = await to(proxy?.$modal.confirm(translateMessage('common.message.confirmPackageAction', { action: text, name: row.packageName })) as Promise<any>);
   if (err) {
     row.status = row.status === '0' ? '1' : '0';
   } else {
     await changePackageStatus(row.packageId, row.status);
-    proxy?.$modal.msgSuccess(text + '成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.message.actionSuccessful', { action: text }));
   }
 };
 
@@ -320,7 +321,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `tenantPackage_${new Date().getTime()}.xlsx`
+    `tenantPackage_${getExportTimestamp()}.xlsx`
   );
 };
 

@@ -1,6 +1,6 @@
 import type { BorderPreset, PrintTemplateItem } from '../types';
 
-/** 5��2 ����˳���� Excel / ��ľ�߿�˵�һ�£����� 5 �������� 5 ���� */
+/** 5×2 网格顺序与 Excel / 表格边框说明一致，前 5 个是表格边框，后 5 个是单边框 */
 export const TABLE_BORDER_PRESETS: BorderPreset[] = [
   'all',
   'inner',

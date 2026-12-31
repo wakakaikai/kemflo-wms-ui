@@ -109,6 +109,7 @@
 </template>
 
 <script setup name="StorageLocation" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listStorageLocation, getStorageLocation, delStorageLocation, addStorageLocation, updateStorageLocation } from '@/api/wms/storageLocation';
 import { StorageLocationVO, StorageLocationQuery, StorageLocationForm } from '@/api/wms/storageLocation/types';
@@ -266,7 +267,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `storageLocation_${new Date().getTime()}.xlsx`
+    `storageLocation_${getExportTimestamp()}.xlsx`
   );
 };
 

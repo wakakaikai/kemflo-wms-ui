@@ -155,7 +155,7 @@ const handleUpdate = (row?: RouterVO) => {
 
 const handleDelete = async (row?: RouterVO) => {
   const deleteIds = row?.id || ids.value;
-  await proxy?.$modal.confirm(`是否确认删除工艺路线编号为 "${deleteIds}" 的数据项？`).finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteRouter', { ids: deleteIds })).finally(() => (loading.value = false));
   await delRouter(deleteIds);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();

@@ -81,6 +81,7 @@
 </template>
 
 <script setup name="ResourceType" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listResourceType, pageResourceType, getResourceType, delResourceType, addResourceType, updateResourceType } from '@/api/mes/resourceType';
 import { ResourceTypeVO, ResourceTypeQuery, ResourceTypeForm } from '@/api/mes/resourceType/types';
@@ -246,7 +247,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `resourceType_${new Date().getTime()}.xlsx`
+    `resourceType_${getExportTimestamp()}.xlsx`
   );
 };
 

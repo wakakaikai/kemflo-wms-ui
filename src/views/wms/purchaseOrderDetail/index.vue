@@ -173,6 +173,7 @@
 </template>
 
 <script setup name="PurchaseOrderDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPurchaseOrderDetail, getPurchaseOrderDetail, delPurchaseOrderDetail, addPurchaseOrderDetail, updatePurchaseOrderDetail } from '@/api/wms/purchaseOrderDetail';
 import { PurchaseOrderDetailVO, PurchaseOrderDetailQuery, PurchaseOrderDetailForm } from '@/api/wms/purchaseOrderDetail/types';
@@ -465,7 +466,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `purchaseOrderDetail_${new Date().getTime()}.xlsx`
+    `purchaseOrderDetail_${getExportTimestamp()}.xlsx`
   );
 };
 

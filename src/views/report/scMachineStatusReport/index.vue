@@ -128,6 +128,7 @@
 </template>
 
 <script setup name="ScMachineStatusReport" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { computed, getCurrentInstance, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import * as echarts from 'echarts';
@@ -417,7 +418,7 @@ function handleDateRangeChange() {
     dateRange.value = [fallback, fallback];
   } else if (!isDateRangeWithinLimit(dateRange.value[0], dateRange.value[1])) {
     dateRange.value = clampDateRange(dateRange.value);
-    proxy?.$modal.msgWarning(`时间范围最长不超过${MAX_DATE_RANGE_DAYS}天`);
+    proxy?.$modal.msgWarning(translateMessage('common.message.timeRangeMaxDays', { days: MAX_DATE_RANGE_DAYS }));
   }
   syncTimelineDate();
   handleFilterChange();
@@ -702,11 +703,11 @@ async function handlePrint() {
 function handleDownload() {
   const [startDate, endDate] = dateRange.value;
   if (!isDateRangeWithinLimit(startDate, endDate)) {
-    proxy?.$modal.msgWarning(`时间范围最长不超过${MAX_DATE_RANGE_DAYS}天`);
+    proxy?.$modal.msgWarning(translateMessage('common.message.timeRangeMaxDays', { days: MAX_DATE_RANGE_DAYS }));
     return;
   }
   const rangeName = startDate === endDate ? startDate : `${startDate}_${endDate}`;
-  proxy?.download('/inject/machine-status/export', buildQuery(), `机器状态_${rangeName}_${Date.now()}.xlsx`);
+  proxy?.download('/inject/machine-status/export', buildQuery(), `机器状态_${rangeName}_${getExportTimestamp()}.xlsx`);
 }
 
 function handleResize() {

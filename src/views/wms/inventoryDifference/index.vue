@@ -80,6 +80,7 @@
 </template>
 
 <script setup name="InventoryDifference" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage } from '@/utils/i18n';
 import { listInventoryDiff } from '@/api/wms/InventoryDifference';
 import { InventoryDiffVO, InventoryDiffQuery } from '@/api/wms/InventoryDifference/types';
@@ -282,13 +283,13 @@ const exportData = () => {
     {
       ...queryParams.value
     },
-    `inventory_diff_${new Date().getTime()}.xlsx`
+    `inventory_diff_${getExportTimestamp()}.xlsx`
   );
 };
 
 /** 导出差异物料 */
 const exportDiffData = () => {
-  proxy?.download('wms/inventory/difference/export', { ...queryParams.value, diffFlag: true }, `inventory_diff_only_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/inventory/difference/export', { ...queryParams.value, diffFlag: true }, `inventory_diff_only_${getExportTimestamp()}.xlsx`);
 };
 
 onMounted(() => {

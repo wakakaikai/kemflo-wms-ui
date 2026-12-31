@@ -387,10 +387,10 @@
           <el-col :span="24">
             <el-form-item :label="$t('iot.device.displayView')" prop="displayView">
               <el-select v-model="form.displayView" clearable :placeholder="$t('iot.device.defaultPropertiesDashboard')" style="width: 100%">
-                <el-option v-for="item in INJECTION_VIEW_OPTIONS" :key="item.value" :label="item.label" :value="item.value">
+                <el-option v-for="item in INJECTION_VIEW_OPTIONS" :key="item.value" :label="$t(item.labelKey)" :value="item.value">
                   <div class="display-view-option">
-                    <span>{{ item.label }}</span>
-                    <small v-if="item.description">{{ item.description }}</small>
+                    <span>{{ $t(item.labelKey) }}</span>
+                    <small v-if="item.descriptionKey">{{ $t(item.descriptionKey) }}</small>
                   </div>
                 </el-option>
               </el-select>

@@ -88,6 +88,7 @@
 </template>
 
 <script setup name="Leave" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, translateMessage } from '@/utils/i18n';
 import { delLeave, listLeave } from '@/api/workflow/leave';
 import { cancelProcessApply } from '@/api/workflow/instance';
@@ -215,7 +216,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `leave_${new Date().getTime()}.xlsx`
+    `leave_${getExportTimestamp()}.xlsx`
   );
 };
 

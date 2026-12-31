@@ -1,8 +1,15 @@
 export default {
   abnormalCall: {
     averageResponseMin: '平均响应时间(分)',
+    equipment: '设备呼叫',
+    fixture: '治具呼叫',
     incidentClosureRate: '异常关闭率',
     incidentDashboard: '异常呼叫看板（',
+    material: '物料呼叫',
+    other: '其他呼叫',
+    power: '动力呼叫',
+    process: '制程呼叫',
+    quality: '品质呼叫',
     total: '合计：'
   },
   common: {
@@ -15,7 +22,13 @@ export default {
     scrollSpeed: '滚动速度'
   },
   container: {
-    containerDashboard: '容器看板'
+    containerDashboard: '容器看板',
+    customerUnit: '家',
+    largePlasticCrate: '大号胶框',
+    largeSteelPallet: '大号铁栈板',
+    largeTeflonCage: '大号铁氟笼',
+    mediumPlasticCrate: '中号胶框',
+    smallPlasticCrate: '小号胶框'
   },
   inboundWaitPick: {
     departmentTransfers: '部门移转:',

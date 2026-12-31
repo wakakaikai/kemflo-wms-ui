@@ -1,6 +1,7 @@
 import type { Graph } from '@antv/x6';
 import { ElMessage } from 'element-plus';
 import type { Ref } from 'vue';
+import { translateMessage } from '@/utils/i18n';
 import type { Coordinate, Dragged } from './types';
 import { clientToRoutingLocal } from './use-routing-viewport';
 
@@ -44,7 +45,7 @@ export function useDragAndDrop(options: Options) {
       id.value += 1;
       const added = addNode(routingNode.id, `${routingNode.description}`, '', { x: x - eX, y: y - eY }, routingNode);
       if (added === false) {
-        ElMessage.warning('相同工序不能重复添加');
+        ElMessage.warning(translateMessage('common.message.duplicateProcessCannotBeAdded'));
       }
     }
   }

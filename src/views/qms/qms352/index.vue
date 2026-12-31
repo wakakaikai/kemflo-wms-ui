@@ -181,6 +181,7 @@
 </template>
 
 <script setup name="Qms352Upload" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { UploadFile, UploadRawFile } from 'element-plus';
 import QmsFileTypeIcon from '@/components/QmsFileTypeIcon/index.vue';
@@ -211,7 +212,7 @@ const attachmentHeaders = computed(() => ({
 }));
 
 const downloadTemplate = () => {
-  proxy?.download(QMS352_EXCEL_TEMPLATE_URL, { bizType: bizType.value }, `${QMS352_TEMPLATE_NAME[bizType.value]}_${Date.now()}.xlsx`);
+  proxy?.download(QMS352_EXCEL_TEMPLATE_URL, { bizType: bizType.value }, `${QMS352_TEMPLATE_NAME[bizType.value]}_${getExportTimestamp()}.xlsx`);
 };
 
 const isExcel = (name: string) => /\.xlsx?$/i.test(name);

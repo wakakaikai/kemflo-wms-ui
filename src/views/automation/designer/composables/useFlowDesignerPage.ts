@@ -7,6 +7,7 @@ import { getDefinition, updateDefinition } from '@/api/automation/definition';
 import type { AutoDefinitionForm } from '@/api/automation/definition/types';
 import { listVersion, restoreVersion } from '@/api/automation/version';
 import type { AutoVersionVo } from '@/api/automation/version/types';
+import { translateMessage } from '@/utils/i18n';
 
 export function useFlowDesignerPage() {
   const route = useRoute();
@@ -53,11 +54,11 @@ export function useFlowDesignerPage() {
 
   async function renameFlow() {
     try {
-      const { value } = await ElMessageBox.prompt('请输入流程名称', '修改名称', {
+      const { value } = await ElMessageBox.prompt(translateMessage('automation.designer.renameFlowPrompt'), translateMessage('automation.auto.modifyName_29e63a'), {
         inputValue: form.automationName || '',
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        inputValidator: (value) => (value?.trim() ? true : '名称不能为空')
+        confirmButtonText: translateMessage('common.action.confirm'),
+        cancelButtonText: translateMessage('common.action.cancel'),
+        inputValidator: (value) => (value?.trim() ? true : translateMessage('automation.auto.nameCannotBeEmpty_ca8984'))
       });
       const name = value?.trim();
       if (!name) return;
@@ -65,7 +66,7 @@ export function useFlowDesignerPage() {
       if (definitionId.value) {
         await updateDefinition({ ...form, id: definitionId.value });
       }
-      ElMessage.success('名称已保存');
+      ElMessage.success(translateMessage('automation.designer.nameSaved'));
     } catch {
       // cancelled
     }
@@ -135,16 +136,20 @@ export function useFlowDesignerPage() {
   async function restoreHistoryVersion(version: AutoVersionVo) {
     try {
       await ElMessageBox.confirm(
-        `将 v${version.version} 的设计恢复为当前草稿？现有草稿内容会被替换，历史发布版本不会改变。`,
-        '恢复历史版本',
-        { confirmButtonText: '恢复为草稿', cancelButtonText: '取消', type: 'warning' }
+        translateMessage('automation.designer.restoreHistoryConfirm', { version: version.version }),
+        translateMessage('automation.designer.restoreHistoryTitle'),
+        {
+          confirmButtonText: translateMessage('automation.designer.restoreToDraft'),
+          cancelButtonText: translateMessage('common.action.cancel'),
+          type: 'warning'
+        }
       );
       await restoreVersion(version.id);
       await designerRef.value?.reload();
       dirty.value = false;
       lastSavedAt.value = new Date();
       await Promise.all([loadDefinition(), loadHistory()]);
-      ElMessage.success(`已将 v${version.version} 恢复为草稿`);
+      ElMessage.success(translateMessage('automation.designer.restoreSuccess', { version: version.version }));
     } catch (error) {
       if (error === 'cancel' || error === 'close') return;
     }
@@ -176,11 +181,15 @@ export function useFlowDesignerPage() {
   async function goBack() {
     if (dirty.value) {
       try {
-        await ElMessageBox.confirm('流程有尚未保存的修改，确定要关闭吗？', '尚未保存', {
-          confirmButtonText: '放弃修改',
-          cancelButtonText: '继续编辑',
-          type: 'warning'
-        });
+        await ElMessageBox.confirm(
+          translateMessage('automation.designer.unsavedChangesCloseConfirm'),
+          translateMessage('automation.designer.unsavedChanges'),
+          {
+            confirmButtonText: translateMessage('automation.designer.discardChanges'),
+            cancelButtonText: translateMessage('automation.designer.continueEditing'),
+            type: 'warning'
+          }
+        );
       } catch {
         return;
       }

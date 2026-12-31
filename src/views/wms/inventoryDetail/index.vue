@@ -283,6 +283,7 @@
 </template>
 
 <script setup name="InventoryDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { addInventoryDetail, delInventoryDetail, getInventoryDetail, listInventoryDetail, subtractInventoryDetail, updateInventoryDetail } from '@/api/wms/inventoryDetail';
 import { InventoryDetailForm, InventoryDetailQuery, InventoryDetailVO } from '@/api/wms/inventoryDetail/types';
@@ -720,7 +721,7 @@ const submitSubtractForm = () => {
   }
 
   if (form.value.quantity > currentQuantity) {
-    proxy?.$modal.msgError(`盘亏数量不能超过当前库存数量${currentQuantity}`);
+    proxy?.$modal.msgError(translateMessage('common.message.inventoryLossExceedsStock', { qty: currentQuantity }));
     return;
   }
 
@@ -765,7 +766,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `inventoryDetail_${new Date().getTime()}.xlsx`
+    `inventoryDetail_${getExportTimestamp()}.xlsx`
   );
 };
 
@@ -801,7 +802,7 @@ const handleImport = () => {
 };
 /** 下载模板操作 */
 const importTemplate = () => {
-  proxy?.download('wms/inventoryDetail/importTemplate', {}, `inventoryDetail_template_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/inventoryDetail/importTemplate', {}, `inventoryDetail_template_${getExportTimestamp()}.xlsx`);
 };
 /**文件上传中处理 */
 const handleFileUploadProgress = () => {

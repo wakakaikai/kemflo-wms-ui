@@ -34,7 +34,7 @@
         :value-placeholder="$t('automation.auto.variableValueOr_e15e9b')"
         :add-label="$t('automation.auto.addLoopVariable_cd24cf')"
         show-header
-        key-column-label="变量名"
+        :key-column-label="$t('automation.designer.variableName')"
         :value-column-label="$t('common.label.variableValue')"
         @change="emitChange"
       />

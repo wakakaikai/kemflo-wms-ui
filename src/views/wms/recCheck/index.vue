@@ -166,6 +166,7 @@
 </template>
 
 <script setup name="RecCheck" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listRecCheck, getRecCheck, delRecCheck, addRecCheck, updateRecCheck } from '@/api/wms/recCheck';
 import { RecCheckVO, RecCheckQuery, RecCheckForm } from '@/api/wms/recCheck/types';
@@ -359,7 +360,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `recCheck_${new Date().getTime()}.xlsx`
+    `recCheck_${getExportTimestamp()}.xlsx`
   );
 };
 

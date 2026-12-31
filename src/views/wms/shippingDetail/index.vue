@@ -160,6 +160,7 @@
 </template>
 
 <script setup name="ShippingDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listShippingDetail, getShippingDetail, delShippingDetail, addShippingDetail, updateShippingDetail } from '@/api/wms/shippingDetail';
 import { getShippingNotice } from '@/api/wms/shippingNotice';
@@ -461,7 +462,7 @@ const keyDownTab = async () => {
 const handleDelete = async (row?: ShippingDetailVO) => {
   const _ids = row?.id || ids.value;
   const sfcList = multipleValues.value.map((item) => item.sfc);
-  await proxy?.$modal.confirm('是否确认删除条码为" ' + sfcList + ' "的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteBarcode', { ids: sfcList })).finally(() => (loading.value = false));
   await delShippingDetail(_ids);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
@@ -474,7 +475,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shippingDetail_${new Date().getTime()}.xlsx`
+    `shippingDetail_${getExportTimestamp()}.xlsx`
   );
 };
 /** 获取路由数据 */

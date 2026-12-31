@@ -128,6 +128,7 @@
 </template>
 
 <script setup name="SprayWorkOrderPlanDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateDialogTitle, translateMessage, translateRouteTitle } from '@/utils/i18n';
 import { useRoute } from 'vue-router';
 import { addSprayWorkOrderPlanDetail, delSprayWorkOrderPlanDetail, getSprayWorkOrderPlanDetail, listSprayWorkOrderPlanDetail, updateSprayWorkOrderPlanDetail } from '@/api/mes/sprayWorkOrderPlanDetail';
@@ -309,7 +310,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `sprayWorkOrderPlanDetail_${new Date().getTime()}.xlsx`
+    `sprayWorkOrderPlanDetail_${getExportTimestamp()}.xlsx`
   );
 };
 

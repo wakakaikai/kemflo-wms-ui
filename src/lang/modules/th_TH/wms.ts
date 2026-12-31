@@ -592,6 +592,43 @@ export default {
     demoProductA: 'ไส้กรอง A',
     demoProductB: 'ไส้กรอง B',
     dialogDone: 'เสร็จสิ้น',
+    fontPresets: {
+      dengXian: 'DengXian',
+      dengXianLight: 'DengXian Light',
+      fangSong: 'FangSong',
+      fzShuTi: 'FZShuTi',
+      fzYaoTi: 'FZYaoTi',
+      harmonyOsSansSc: 'HarmonyOS Sans SC',
+      heitiSc: 'Heiti SC',
+      kaiTi: 'KaiTi',
+      kaitiSc: 'Kaiti SC',
+      liSu: 'LiSu',
+      microsoftJhengHei: 'Microsoft JhengHei',
+      microsoftJhengHeiUi: 'Microsoft JhengHei UI',
+      microsoftYaHei: 'Microsoft YaHei',
+      microsoftYaHeiUi: 'Microsoft YaHei UI',
+      mingLiU: 'MingLiU',
+      nSimSun: 'NSimSun',
+      notoSansSc: 'Noto Sans SC',
+      notoSerifSc: 'Noto Serif SC',
+      pMingLiU: 'PMingLiU',
+      pingFangSc: 'PingFang SC',
+      simHei: 'SimHei',
+      simSun: 'SimSun',
+      songtiSc: 'Songti SC',
+      sourceHanSansCn: 'Source Han Sans CN',
+      sourceHanSerifCn: 'Source Han Serif CN',
+      stFangsong: 'STFangsong',
+      stHupo: 'STHupo',
+      stKaiti: 'STKaiti',
+      stLiti: 'STLiti',
+      stSong: 'STSong',
+      stXihei: 'STXihei',
+      stXingkai: 'STXingkai',
+      stXinwei: 'STXinwei',
+      stZhongsong: 'STZhongsong',
+      youYuan: 'YouYuan'
+    },
     lodopMissing: 'โปรดติดตั้งและเปิด C-Lodop',
     panel: {
       barcode: 'บาร์โค้ด',
@@ -758,7 +795,11 @@ export default {
   salesOrder: {
     documentDate: 'วันที่เอกสาร'
   },
+  warehouse: {
+    importTemplateName: 'เทมเพลตนำเข้าคลังสินค้า'
+  },
   shippingNotice: {
+    importTemplateName: 'เทมเพลตนำเข้าใบแจ้งการจัดส่ง',
     selectDataToPrint: 'เลือกข้อมูลที่จะพิมพ์'
   },
   shortageTask: {

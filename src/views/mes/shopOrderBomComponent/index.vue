@@ -118,6 +118,7 @@
 </template>
 
 <script setup name="ShopOrderBomComponent" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listShopOrderBomComponent, getShopOrderBomComponent, delShopOrderBomComponent, addShopOrderBomComponent, updateShopOrderBomComponent } from '@/api/mes/shopOrderBomComponent';
 import { ShopOrderBomComponentVO, ShopOrderBomComponentQuery, ShopOrderBomComponentForm } from '@/api/mes/shopOrderBomComponent/types';
@@ -347,7 +348,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderBomComponent_${new Date().getTime()}.xlsx`
+    `shopOrderBomComponent_${getExportTimestamp()}.xlsx`
   );
 };
 

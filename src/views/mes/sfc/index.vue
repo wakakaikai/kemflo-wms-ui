@@ -93,6 +93,7 @@
 </template>
 
 <script setup name="Sfc" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSfc, getSfc, delSfc, addSfc, updateSfc } from '@/api/mes/sfc';
 import { SfcVO, SfcQuery, SfcForm } from '@/api/mes/sfc/types';
@@ -221,7 +222,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `sfc_${new Date().getTime()}.xlsx`
+    `sfc_${getExportTimestamp()}.xlsx`
   );
 };
 

@@ -88,6 +88,7 @@
 </template>
 
 <script setup name="CostCenter" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCostCenter, getCostCenter, delCostCenter, addCostCenter, updateCostCenter } from '@/api/wms/costCenter';
 import { CostCenterVO, CostCenterQuery, CostCenterForm } from '@/api/wms/costCenter/types';
@@ -226,7 +227,7 @@ const handleDelete = async (row?: CostCenterVO) => {
 const handleExport = () => {
   proxy?.download('wms/costCenter/export', {
     ...queryParams.value
-  }, `costCenter_${new Date().getTime()}.xlsx`)
+  }, `costCenter_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

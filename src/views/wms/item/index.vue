@@ -221,6 +221,7 @@
 </template>
 
 <script setup name="Item" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { addItem, delItem, getItem, listItem, updateItem } from '@/api/wms/item';
 import { ItemForm, ItemQuery, ItemVO } from '@/api/wms/item/types';
@@ -423,7 +424,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `item_${new Date().getTime()}.xlsx`
+    `item_${getExportTimestamp()}.xlsx`
   );
 };
 

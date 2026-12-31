@@ -82,6 +82,7 @@
 </template>
 
 <script setup name="PalletSn" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPalletSn, getPalletSn, delPalletSn, addPalletSn, updatePalletSn } from '@/api/mes/palletSn';
 import { PalletSnVO, PalletSnQuery, PalletSnForm } from '@/api/mes/palletSn/types';
@@ -229,7 +230,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `palletSn_${new Date().getTime()}.xlsx`
+    `palletSn_${getExportTimestamp()}.xlsx`
   );
 };
 

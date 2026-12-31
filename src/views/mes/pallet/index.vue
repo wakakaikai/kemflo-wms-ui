@@ -116,6 +116,7 @@
 </template>
 
 <script setup name="Pallet" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPallet, getPallet, delPallet, addPallet, updatePallet } from '@/api/mes/pallet';
 import { PalletVO, PalletQuery, PalletForm } from '@/api/mes/pallet/types';
@@ -285,7 +286,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `pallet_${new Date().getTime()}.xlsx`
+    `pallet_${getExportTimestamp()}.xlsx`
   );
 };
 

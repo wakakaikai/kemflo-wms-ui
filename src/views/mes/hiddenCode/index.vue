@@ -104,6 +104,7 @@
 </template>
 
 <script setup lang="ts" name="MesHiddenCode">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { delHiddenCode, listHiddenCode } from '@/api/mes/hiddenCode';
 import type { HiddenCodeQuery, HiddenCodeVO } from '@/api/mes/hiddenCode/types';
@@ -182,14 +183,14 @@ const handleRowDblClick = (row: HiddenCodeVO) => handleUpdate(row);
 
 const handleDelete = async (row?: HiddenCodeVO) => {
   const deleteIds = row?.id ? [row.id] : ids.value;
-  await proxy?.$modal.confirm(`是否确认删除选中的隐码变量？`);
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteSelectedHiddenCode'));
   await delHiddenCode(deleteIds.join(','));
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
 };
 
 const handleExport = () => {
-  proxy?.download('mes/hiddenCode/export', { ...queryParams }, `hiddenCode_${Date.now()}.xlsx`);
+  proxy?.download('mes/hiddenCode/export', { ...queryParams }, `hiddenCode_${getExportTimestamp()}.xlsx`);
 };
 
 onMounted(getList);

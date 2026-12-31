@@ -100,7 +100,7 @@ const reportLoaded = ref(false);
 const currentReportId = ref<any>(null);
 const calculatedPayload = ref('');
 let resultRevision = 0;
-const draftStatus = ref('未暂存');
+const draftStatus = ref(translateMessage('mes.shopOrderReport.sprayReport.draftNotSaved'));
 const hasLocalDraft = ref(false);
 const reportValidationActive = ref(false);
 const calculating = ref(false);
@@ -404,7 +404,7 @@ const loadBatchDetail = async (id: any) => {
     if (String(id) !== String(reportBatch.value)) return;
     const validLocalDraft = localDraft && !isExpiredSprayReportDraft(localDraft) ? localDraft : undefined;
     hasLocalDraft.value = !!validLocalDraft;
-    draftStatus.value = validLocalDraft ? '检测到本机缓存，可点击“加载缓存”' : '未暂存';
+    draftStatus.value = validLocalDraft ? translateMessage('mes.shopOrderReport.sprayReport.localDraftDetected') : translateMessage('mes.shopOrderReport.sprayReport.draftNotSaved');
     renderRows();
     await nextTick();
     autoSaveSuspended.value = false;
@@ -423,7 +423,7 @@ const loadCachedDraft = async () => {
     const restored = await restoreLocalDraft(reportBatch.value);
     if (!restored) {
       hasLocalDraft.value = false;
-      draftStatus.value = '未找到本机缓存';
+      draftStatus.value = translateMessage('mes.shopOrderReport.sprayReport.localDraftNotFound');
       return;
     }
     hasLocalDraft.value = false;
@@ -508,7 +508,7 @@ const restoreLocalDraft = async (taskId: any) => {
       return detail ? { ...row, key: `imp_${detail.id}`, type: 'import', ref: detail } : null;
     })
     .filter(Boolean);
-  draftStatus.value = `已从本机恢复 ${draft.savedAt || ''}`;
+  draftStatus.value = translateMessage('mes.shopOrderReport.sprayReport.restoredFromLocal', { time: draft.savedAt || '' });
   return true;
 };
 const goReport = async (id: any) => {
@@ -647,7 +647,7 @@ const removeRow = (key: any) => {
     // 只从当前页面数据中移除，不调用后台删除接口。
     orders.value = orders.value.filter((o) => `imp_${o.id}` !== key);
   }
-  feedback.success(r?.ref?.preparation ? translateMessage('mes.shopOrderReport.preparationRemoved') : r?.type === 'change' ? translateMessage('mes.auto.powderChangeRemoved_a186b6') : r?.type === 'import' ? '已移除当前工单行' : '已移除手工工单');
+  feedback.success(r?.ref?.preparation ? translateMessage('mes.shopOrderReport.preparationRemoved') : r?.type === 'change' ? translateMessage('mes.auto.powderChangeRemoved_a186b6') : r?.type === 'import' ? translateMessage('mes.shopOrderReport.sprayReport.currentOrderRowRemoved') : translateMessage('mes.shopOrderReport.sprayReport.manualOrderRemoved'));
 };
 const qtyAllPlan = () => {
   rowOrder.value.forEach((row) => {
@@ -706,13 +706,19 @@ const onRowDragEnd = resetDrag;
 
 /* ------------------------- 汇总提示 ------------------------- */
 const windowHintText = computed(() => {
-  if (!startTime.value || !endTime.value) return '请填写开始与结束时间';
+  if (!startTime.value || !endTime.value) return translateMessage('mes.shopOrderReport.sprayReport.rangeRequired');
   const h = (new Date(endTime.value).getTime() - new Date(startTime.value).getTime()) / 3600000;
-  const mode = allocMode.value === 'standard' ? '按标准工时进行计算' : '总工时，按权重分摊';
-  const defect = defectIncluded.value === '1' ? '计入' : '不计入';
-  return `时间窗 ${h.toFixed(2)} 小时 · ${mode} · 不良品${defect} · 换粉按前端指定（${powderChangeMin.value || 0} 分钟/次）`;
+  const mode = allocMode.value === 'standard' ? translateMessage('mes.shopOrderReport.mode1UseStandardTime') : translateMessage('mes.shopOrderReport.mode2AllocateTotalTimeByWeight');
+  const defect = defectIncluded.value === '1' ? translateMessage('mes.shopOrderReport.defectIncludedText') : translateMessage('mes.shopOrderReport.defectExcludedText');
+  return translateMessage('mes.shopOrderReport.sprayReport.windowHint', { hours: h.toFixed(2), mode, defect, minutes: powderChangeMin.value || 0 });
 });
-const orderCountLabel = computed(() => `（导入 ${currentOrders.value.length} 单 + 手工 ${manualOrders.value.length} 单 + 换粉 ${rowOrder.value.filter((r) => r.type === 'change' && !r.ref.preparation).length} 次）`);
+const orderCountLabel = computed(() =>
+  translateMessage('mes.shopOrderReport.sprayReport.orderCountSummary', {
+    importCount: currentOrders.value.length,
+    manualCount: manualOrders.value.length,
+    changeCount: rowOrder.value.filter((r) => r.type === 'change' && !r.ref.preparation).length
+  })
+);
 const footStatsHtml = computed(() => {
   const importItems = rowOrder.value.filter((r) => r.type === 'import');
   let totalGood = 0;
@@ -732,7 +738,15 @@ const footStatsHtml = computed(() => {
   const cCount = rowOrder.value.filter((r) => r.type === 'change' && !r.ref.preparation).length;
   const selectedCount = rowOrder.value.filter((r) => r.type !== 'change' && isDone(r)).length;
   const totalQty = totalGood + totalDefect;
-  return `导入 <b>${importItems.length}</b> 单 + 手工 <b>${mCount}</b> 单 + 换粉 <b>${cCount}</b> 次 · 已选择报工 <b>${selectedCount}</b> 单 · 良品合计 <b>${totalGood}</b> · 不良品合计 <b>${totalDefect}</b> · 总计（良品+不良） <b>${totalQty}</b>`;
+  return translateMessage('mes.shopOrderReport.sprayReport.footStatsHtml', {
+    importCount: importItems.length,
+    manualCount: mCount,
+    changeCount: cCount,
+    selectedCount,
+    totalGood,
+    totalDefect,
+    totalQty
+  });
 });
 
 /* ------------------------- 载荷 / 暂存 / 计算 ------------------------- */
@@ -886,14 +900,14 @@ const persistDraft = async () => {
     savedAt,
     savedAtMs: Date.now()
   });
-  draftStatus.value = `已自动保存 ${savedAt}`;
+  draftStatus.value = translateMessage('mes.shopOrderReport.sprayReport.autoSaved', { time: savedAt });
 };
 const scheduleAutoSave = () => {
   if (!reportBatch.value || autoSaveSuspended.value) return;
   if (autoSaveTimer) clearTimeout(autoSaveTimer);
   autoSaveTimer = setTimeout(() => {
     persistDraft().catch((error) => {
-      draftStatus.value = '自动保存失败';
+      draftStatus.value = translateMessage('mes.shopOrderReport.sprayReport.autoSaveFailed');
       feedback.error(error);
     });
   }, 400);
@@ -1265,9 +1279,9 @@ const selectReportStatusFilter = (status: number | 'all') => {
 /** 正向操作按钮：完工登记 / 重新报工 / 重新取消SAP报工。 */
 const playActionLabel = (row: any) => {
   const status = reportStatusOf(row);
-  if (status === 0) return '完工登记';
-  if (status === 4 || status === 7) return '重新报工';
-  if (status === 8) return '重新取消SAP报工';
+  if (status === 0) return translateMessage('mes.lineLeader.recordCompletion');
+  if (status === 4 || status === 7) return translateMessage('mes.lineLeader.resubmitReport');
+  if (status === 8) return translateMessage('mes.lineLeader.retrySapReportCancellation');
   return '';
 };
 
@@ -1276,26 +1290,26 @@ const replayActionLabel = (row: any) => {
   const status = reportStatusOf(row);
   if (status === 0) return translateMessage('mes.shopOrderReport.sprayReport.deleteStart');
   if (status === 1 || status === 4 || status === 7) return translateMessage('mes.shopOrderReport.sprayReport.deleteStart');
-  if (status === 3) return '取消SAP报工';
-  if (status === 8) return '恢复报工';
+  if (status === 3) return translateMessage('mes.lineLeader.cancelSapReport');
+  if (status === 8) return translateMessage('mes.lineLeader.restoreReport');
   return '';
 };
 
 const playConfirmText = (row: any) => {
   const status = reportStatusOf(row);
-  if (status === 0) return '确定完工登记吗？';
-  if (status === 4 || status === 7) return '确定重新报工吗？';
-  if (status === 8) return '确认重新发起取消 SAP 报工吗？';
-  return '确定执行该操作吗？';
+  if (status === 0) return translateMessage('mes.shopOrderReport.sprayReport.confirmRecordCompletion');
+  if (status === 4 || status === 7) return translateMessage('mes.shopOrderReport.sprayReport.confirmResubmitReport');
+  if (status === 8) return translateMessage('mes.lineLeader.retryCancellingSapProductionReport');
+  return translateMessage('mes.lineLeader.confirm');
 };
 
 const replayConfirmText = (row: any) => {
   const status = reportStatusOf(row);
   if (status === 0) return translateMessage('mes.shopOrderReport.sprayReport.deleteStartConfirm');
   if (status === 1 || status === 4 || status === 7) return translateMessage('mes.shopOrderReport.sprayReport.deleteStartConfirm');
-  if (status === 3) return '确定取消SAP报工吗？';
-  if (status === 8) return '确定恢复报工吗？';
-  return '确定执行该操作吗？';
+  if (status === 3) return translateMessage('mes.lineLeader.cancel');
+  if (status === 8) return translateMessage('mes.lineLeader.restore');
+  return translateMessage('mes.lineLeader.confirm');
 };
 
 /** 取消完工删除报工后，把该笔良品从页面完成数量中扣回。 */
@@ -1354,7 +1368,7 @@ const replayShopOrderReport = (row: any) => runReportAction(row, 'replay');
 const batchConfirmText = (rows: any[], action: 'play' | 'replay') => {
   const first = rows[0];
   const actionLabel = action === 'play' ? playActionLabel(first) : replayActionLabel(first);
-  return `确定对已选 ${rows.length} 条报工执行「${actionLabel}」吗？`;
+  return translateMessage('mes.shopOrderReport.sprayReport.confirmBatchAction', { count: rows.length, action: actionLabel });
 };
 
 /** 相同状态的报工按当前操作逐条提交，全部完成后再刷新明细。 */
@@ -1388,7 +1402,12 @@ const runBatchReportAction = async (status: number, action: 'play' | 'replay') =
         }
         successCount += 1;
       } catch (e: any) {
-        failedMessages.push(`${row.shopOrder || row.id}：${e?.msg || e?.message || '操作失败'}`);
+        failedMessages.push(
+          translateMessage('mes.shopOrderReport.sprayReport.actionFailedItem', {
+            item: row.shopOrder || row.id,
+            message: e?.msg || e?.message || translateMessage('common.message.failed')
+          })
+        );
       }
     }
     if (!failedMessages.length) {
@@ -1432,7 +1451,7 @@ const loadTaskRecords = async (actionMessage = '') => {
     abnormalRecords.value = [];
     clearReportSelection();
     clearAbnormalSelection();
-    feedback.error([actionMessage, e?.msg || e?.message || '加载报工明细失败'].filter(Boolean).join('\n'));
+    feedback.error([actionMessage, e?.msg || e?.message || translateMessage('mes.shopOrderReport.sprayReport.loadReportDetailsFailed')].filter(Boolean).join('\n'));
   } finally {
     recordsLoading.value = false;
   }
@@ -1462,7 +1481,7 @@ const loadResultReports = async () => {
           // 当前报表详情查询失败时仍保留任务选项
         }
       }
-      opts.push({ id: currentId, label: taskNameOf(currentTask, `任务${currentId}`) });
+      opts.push({ id: currentId, label: taskNameOf(currentTask, translateMessage('mes.shopOrderReport.sprayReport.taskFallback', { id: currentId })) });
     }
     await Promise.all(
       (list || []).map(async (b: any) => {
@@ -1472,7 +1491,7 @@ const loadResultReports = async () => {
           if (!detail?.rows?.length) return;
           opts.push({
             id: b.id,
-            label: taskNameOf(detail.task, taskNameOf(b, `任务${b.id}`))
+            label: taskNameOf(detail.task, taskNameOf(b, translateMessage('mes.shopOrderReport.sprayReport.taskFallback', { id: b.id })))
           });
         } catch (e) {
           // 忽略单个任务查询失败

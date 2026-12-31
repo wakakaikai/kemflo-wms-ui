@@ -167,6 +167,7 @@
 </template>
 
 <script setup name="Packing" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { listScadaPackingAndDetail } from '@/api/wms/packing';
 import { PackingForm, PackingQuery, PackingVO } from '@/api/wms/packing/types';
@@ -420,7 +421,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `packing_${new Date().getTime()}.xlsx`
+    `packing_${getExportTimestamp()}.xlsx`
   );
 };
 /** 查询部门下拉树结构 */

@@ -97,6 +97,7 @@
 </template>
 
 <script setup name="LineWarehouseUser" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listLineWarehouseUser, getLineWarehouseUser, delLineWarehouseUser, addLineWarehouseUser, updateLineWarehouseUser } from '@/api/wms/lineWarehouseUser';
 import { LineWarehouseUserVO, LineWarehouseUserQuery, LineWarehouseUserForm } from '@/api/wms/lineWarehouseUser/types';
@@ -276,7 +277,7 @@ const handleDelete = async (row?: LineWarehouseUserVO) => {
 const handleExport = () => {
   proxy?.download('wms/lineWarehouseUser/export', {
     ...queryParams.value
-  }, `lineWarehouseUser_${new Date().getTime()}.xlsx`)
+  }, `lineWarehouseUser_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

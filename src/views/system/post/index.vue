@@ -170,6 +170,7 @@
 </template>
 
 <script setup name="Post" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPost, addPost, delPost, getPost, updatePost, deptTreeSelect } from '@/api/system/post';
 import { PostForm, PostQuery, PostVO } from '@/api/system/post/types';
@@ -351,7 +352,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `post_${new Date().getTime()}.xlsx`
+    `post_${getExportTimestamp()}.xlsx`
   );
 };
 

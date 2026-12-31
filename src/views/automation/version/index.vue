@@ -157,7 +157,7 @@ function formatJsonContent(content: unknown): string {
 
 /** 发布版本 */
 const handlePublish = async (row: AutoVersionVo) => {
-  await proxy?.$modal.confirm('确认发布版本 v' + row.version + '?');
+  await proxy?.$modal.confirm(translateMessage('automation.version.confirmPublish', { version: row.version }));
   await publishVersion(row.id);
   proxy?.$modal.msgSuccess(translateMessage('common.message.published'));
   await getList();

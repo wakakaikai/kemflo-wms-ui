@@ -23,7 +23,7 @@
       <el-card v-for="(value, key) in summary" :key="key" shadow="hover" class="call-card">
         <template #header>
           <div class="card-header">
-            <div class="call-title">{{ titles[key] }}</div>
+            <div class="call-title">{{ $t(`scada.abnormalCall.${key}`) }}</div>
             <div class="call-count">{{ $t('scada.abnormalCall.total') }}{{ value.total }}</div>
           </div>
         </template>
@@ -232,16 +232,6 @@ const disabledFutureDate = (time: Date) => {
 
   // 禁止选择当前时间之后的日期
   return time.getTime() > now.getTime();
-};
-
-const titles = {
-  material: '物料呼叫',
-  equipment: '设备呼叫',
-  quality: '品质呼叫',
-  process: '制程呼叫',
-  power: '动力呼叫',
-  fixture: '治具呼叫',
-  other: '其他呼叫'
 };
 
 const summary = ref<Record<string, SummaryItem>>({

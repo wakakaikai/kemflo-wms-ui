@@ -134,6 +134,7 @@
 </template>
 
 <script setup name="Message" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listMessage, getMessage, delMessage, addMessage, updateMessage } from '@/api/mes/message';
 import { MessageVO, MessageQuery, MessageForm } from '@/api/mes/message/types';
@@ -433,7 +434,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `message_${new Date().getTime()}.xlsx`
+    `message_${getExportTimestamp()}.xlsx`
   );
 };
 

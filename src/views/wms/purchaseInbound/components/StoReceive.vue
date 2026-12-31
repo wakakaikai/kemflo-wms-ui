@@ -763,7 +763,7 @@ const applyBomInventorySelection = ({ locations }: { locations: any[] }) => {
     })
     .filter((bom) => toNumber(bom.inventoryQuantity) > 0);
   if (!splitRows.length || remainingDemand > 0.001) {
-    proxy?.$modal.msgWarning(remainingDemand > 0.001 ? `所选批次还差 ${remainingDemand}` : '扣料数量必须大于0');
+    proxy?.$modal.msgWarning(remainingDemand > 0.001 ? translateMessage('common.message.selectedBatchShortfall', { qty: remainingDemand }) : translateMessage('common.message.deductionQuantityMustBeGreaterThanZero'));
     return;
   }
   // STO重新选择批次时替换整个原始 BOM 拆分组，旧的多个 FIFO 推荐批次一次性全部移除。
@@ -876,7 +876,7 @@ const addSelectedToStoInboundList = async () => {
     selectedKeys.add(key);
   });
   if (duplicateItems.size > 0) {
-    proxy?.$modal.msgWarning(`交货单号 + 交货项次不能重复：${Array.from(duplicateItems).join('、')}`);
+    proxy?.$modal.msgWarning(translateMessage('common.message.duplicateDeliveryLine', { items: Array.from(duplicateItems).join(', ') }));
     return;
   }
   const newItems = stoSelectedItems.value.map((item) => {
@@ -914,7 +914,7 @@ const addSelectedToStoInboundList = async () => {
   }
   stoInboundList.value.push(...newItems);
   const shortages = await refreshStoBomBatches();
-  proxy?.$modal.msgSuccess(`成功添加${newItems.length}条记录到STO入库列表`);
+  proxy?.$modal.msgSuccess(translateMessage('common.message.addedRecordsToStoInbound', { count: newItems.length }));
   warnBatchShortages(shortages);
   stoTableRef.value?.clearSelection();
 };
@@ -1027,7 +1027,7 @@ const handleLoadStoStaging = async (row: StoInboundStagingSummary) => {
   }
   if (stoInboundList.value.length) {
     try {
-      await proxy?.$modal.confirm(`将加载暂存 ${row.deliveryOrderNo} / ${row.postingDate}，是否覆盖当前STO入库列表？`);
+      await proxy?.$modal.confirm(translateMessage('common.message.confirmLoadStagedSto', { no: row.deliveryOrderNo, date: row.postingDate }));
     } catch {
       return;
     }
@@ -1040,7 +1040,7 @@ const handleLoadStoStaging = async (row: StoInboundStagingSummary) => {
 
 const handleDeleteStoStaging = async (row: StoInboundStagingSummary) => {
   try {
-    await proxy?.$modal.confirm(`确认删除暂存 ${row.deliveryOrderNo} / ${row.postingDate}？`);
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteStagedSto', { no: row.deliveryOrderNo, date: row.postingDate }));
   } catch {
     return;
   }

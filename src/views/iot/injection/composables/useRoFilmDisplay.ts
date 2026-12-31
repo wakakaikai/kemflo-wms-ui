@@ -4,6 +4,8 @@ import { readDevicePoints, readDeviceTcpPoints, type PointReadItem } from '@/api
 import { listPoint } from '@/api/iot/point';
 import type { DeviceVO } from '@/api/iot/device/types';
 import type { PointVO } from '@/api/iot/point/types';
+import { translateMessage } from '@/utils/i18n';
+import i18n from '@/lang/index';
 
 export interface RoFilmRecord {
   id: string;
@@ -55,7 +57,12 @@ const formatDate = (date: Date) => {
 };
 
 const formatWeekday = (date: Date) => {
-  return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][date.getDay()];
+  const locale = String(i18n.global.locale.value || 'zh_CN').replace('_', '-');
+  try {
+    return new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(date);
+  } catch {
+    return new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(date);
+  }
 };
 
 const resolveField = (point: PointVO): RoFilmField | undefined => {
@@ -236,7 +243,7 @@ export function useRoFilmDisplay(deviceId: Ref<string>, device: ComputedRef<Devi
       mergeReadRows(rows as PointReadItem[]);
       appendLiveRecords();
     } catch {
-      proxy?.$modal?.msgWarning?.('读取实时值失败，已显示最近一次采集值');
+      proxy?.$modal?.msgWarning?.(translateMessage('common.message.readRealtimeValueFailedUsingLatest'));
     } finally {
       reading.value = false;
     }

@@ -113,6 +113,7 @@
 </template>
 
 <script setup name="ShopOrderSfc" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listShopOrderSfc, getShopOrderSfc, delShopOrderSfc, addShopOrderSfc, updateShopOrderSfc, pageShopOrderSfc } from '@/api/mes/shopOrderSfc';
 import { ShopOrderSfcVO, ShopOrderSfcQuery, ShopOrderSfcForm } from '@/api/mes/shopOrderSfc/types';
@@ -332,7 +333,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderSfc_${new Date().getTime()}.xlsx`
+    `shopOrderSfc_${getExportTimestamp()}.xlsx`
   );
 };
 // 打开批量录入条码弹框

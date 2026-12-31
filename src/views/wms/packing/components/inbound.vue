@@ -250,6 +250,7 @@
 </template>
 
 <script setup name="Inbound" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { listPackingAndDetail, receivePacking, rejectPacking, returnPacking } from '@/api/wms/packing';
 import { PackingForm, PackingQuery, PackingVO } from '@/api/wms/packing/types';
@@ -492,7 +493,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `packing_${new Date().getTime()}.xlsx`
+    `packing_${getExportTimestamp()}.xlsx`
   );
 };
 
@@ -500,7 +501,7 @@ const handleExport = () => {
 const handleRejectPacking = async (row?: PackingVO) => {
   const _ids = row?.id || ids.value;
   const palletCodes = row?.palletCode || palletCodeList.value;
-  await proxy?.$modal.confirm('确认是否回退栈板编号为"' + palletCodes + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmRollbackPallet', { ids: palletCodes })).finally(() => (loading.value = false));
   await rejectPacking(_ids);
   proxy?.$modal.msgSuccess(translateMessage('wms.packing.rolledBack'));
   await getList();
@@ -509,7 +510,7 @@ const handleRejectPacking = async (row?: PackingVO) => {
 /**  送仓信息一致确认按钮操作 */
 const handleBatchReceivePacking = async (row?: PackingVO) => {
   const palletCodes = row?.palletCode || palletCodeList.value;
-  await proxy?.$modal.confirm('确认是否接收栈板编号为"' + palletCodes + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmReceivePallet', { ids: palletCodes })).finally(() => (loading.value = false));
   await receivePacking({ packingBoList: checkedPackingList.value });
   proxy?.$modal.msgSuccess(translateMessage('wms.packing.received'));
   await getList();
@@ -552,7 +553,7 @@ const submitInbound = () => {
           ]
         }).finally(() => (buttonLoading.value = false));
         visible.value = false;
-        proxy?.$modal.msgSuccess(res.msg || '栈板接收成功');
+        proxy?.$modal.msgSuccess(res.msg || translateMessage('common.message.palletReceived'));
         await getList();
       }
     }
@@ -597,7 +598,7 @@ const submitReturn = async () => {
       returnVisible.value = false;
       await getList(); // 刷新列表
     } else {
-      proxy?.$modal.msgError(res.msg || '退料失败');
+      proxy?.$modal.msgError(res.msg || translateMessage('common.message.returnMaterialFailed'));
     }
   } catch (error) {
     console.error('退料失败:', error);

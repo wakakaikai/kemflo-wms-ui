@@ -894,7 +894,7 @@ const handleBatchPrint = async () => {
     visible.value = false;
   } catch (error) {
     console.error('打印失败:', error);
-    proxy?.$modal.msgError(error instanceof Error ? error.message : '打印失败，请重试');
+    proxy?.$modal.msgError(error instanceof Error ? error.message : translateMessage('common.message.printFailedRetry'));
   } finally {
     if (!printDispatched && !printWindow.closed) {
       printWindow.close();

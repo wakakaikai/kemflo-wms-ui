@@ -140,6 +140,7 @@
 </template>
 
 <script setup warehouseName="Warehouse" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { pageWarehouse, getWarehouse, delWarehouse, addWarehouse, updateWarehouse } from '@/api/wms/warehouse';
 import { WarehouseVO, WarehouseQuery, WarehouseForm } from '@/api/wms/warehouse/types';
@@ -301,7 +302,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `warehouse_${new Date().getTime()}.xlsx`
+    `warehouse_${getExportTimestamp()}.xlsx`
   );
 };
 /** 导入按钮操作 */
@@ -312,7 +313,8 @@ const handleImport = () => {
 
 /** 下载模板操作 */
 const importTemplate = () => {
-  proxy?.download('wms/warehouse/importTemplate', {}, `warehouse_template_${new Date().getTime()}.xlsx`);
+  const name = translateMessage('wms.warehouse.importTemplateName');
+  proxy?.download('wms/warehouse/importTemplate', {}, `${name}_${getExportTimestamp()}.xlsx`);
 };
 
 /** 文件上传中处理 */

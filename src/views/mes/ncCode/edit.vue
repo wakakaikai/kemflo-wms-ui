@@ -83,7 +83,7 @@
             <template #title>{{ $t('mes.auto.unqualifiedGroupsFailedTo_b190fe') }}</template>
             <el-button type="primary" link :disabled="groupsLoading || saving" @click="loadGroups">{{ $t('mes.common.reload') }}</el-button>
           </el-alert>
-          <el-transfer v-else v-model="selectedGroupHandles" class="group-transfer" :data="groupTransferData" :titles="['可用不合格组', '已分配不合格组']" filterable :filter-placeholder="$t('mes.auto.searchForAnIneligibility_7771b7')" target-order="push">
+          <el-transfer v-else v-model="selectedGroupHandles" class="group-transfer" :data="groupTransferData" :titles="[$t('mes.ncCode.availableGroups'), $t('mes.ncCode.assignedGroups')]" filterable :filter-placeholder="$t('mes.auto.searchForAnIneligibility_7771b7')" target-order="push">
             <template #default="{ option }"
               ><span :title="option.label">{{ option.label }}</span></template
             >
@@ -264,7 +264,7 @@ const validateExtFields = () => {
   const missing = extFields.value.find((item) => item.required === 'true' && !String(item.value ?? '').trim());
   if (!missing) return true;
   activeTab.value = 'extFields';
-  proxy?.$modal.msgWarning(`请填写扩展字段：${missing.attributeDesc || missing.attribute}`);
+  proxy?.$modal.msgWarning(translateMessage('common.message.fillExtendedField', { field: missing.attributeDesc || missing.attribute }));
   return false;
 };
 

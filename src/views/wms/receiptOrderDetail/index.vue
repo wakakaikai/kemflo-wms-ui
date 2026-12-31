@@ -143,6 +143,7 @@
 </template>
 
 <script setup name="ReceiptOrderDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listReceiptOrderDetail, getReceiptOrderDetail, delReceiptOrderDetail, addReceiptOrderDetail, updateReceiptOrderDetail } from '@/api/wms/receiptOrderDetail';
 import { ReceiptOrderDetailVO, ReceiptOrderDetailQuery, ReceiptOrderDetailForm } from '@/api/wms/receiptOrderDetail/types';
@@ -323,7 +324,7 @@ const handleDelete = async (row?: ReceiptOrderDetailVO) => {
 const handleExport = () => {
   proxy?.download('wms/receiptOrderDetail/export', {
     ...queryParams.value
-  }, `receiptOrderDetail_${new Date().getTime()}.xlsx`)
+  }, `receiptOrderDetail_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

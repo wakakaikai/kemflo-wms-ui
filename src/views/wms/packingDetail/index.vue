@@ -114,6 +114,7 @@
 </template>
 
 <script setup name="PackingDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPackingDetail, getPackingDetail, delPackingDetail, addPackingDetail, updatePackingDetail } from '@/api/wms/packingDetail';
 import { PackingDetailVO, PackingDetailQuery, PackingDetailForm } from '@/api/wms/packingDetail/types';
@@ -267,7 +268,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `packingDetail_${new Date().getTime()}.xlsx`
+    `packingDetail_${getExportTimestamp()}.xlsx`
   );
 };
 

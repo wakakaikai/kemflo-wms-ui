@@ -104,7 +104,7 @@ const presetGridStyle = {
   gridTemplateRows: 'repeat(2, 24px)'
 };
 
-/** ?????7 ??? 5??2 ????��??? 3 ?????? */
+/** 边框预设槽位：2 行 5 列共 10 个，前 7 个为预设，后 3 个留空 */
 const BOX_PRESET_SLOTS: (BorderPreset | null)[] = [
   'all',
   'outer',

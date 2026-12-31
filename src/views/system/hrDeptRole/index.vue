@@ -103,6 +103,7 @@
 </template>
 
 <script setup name="HrDeptRole" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listHrDeptRole, getHrDeptRole, delHrDeptRole, addHrDeptRole, updateHrDeptRole } from '@/api/system/hrDeptRole';
 import { HrDeptRoleVO, HrDeptRoleQuery, HrDeptRoleForm } from '@/api/system/hrDeptRole/types';
@@ -250,7 +251,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `hrDeptRole_${new Date().getTime()}.xlsx`
+    `hrDeptRole_${getExportTimestamp()}.xlsx`
   );
 };
 

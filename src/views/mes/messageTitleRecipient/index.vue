@@ -89,6 +89,7 @@
 </template>
 
 <script setup name="MessageTitleRecipient" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listMessageTitleRecipient, getMessageTitleRecipient, delMessageTitleRecipient, addMessageTitleRecipient, updateMessageTitleRecipient } from '@/api/mes/messageTitleRecipient';
 import { MessageTitleRecipientVO, MessageTitleRecipientQuery, MessageTitleRecipientForm } from '@/api/mes/messageTitleRecipient/types';
@@ -237,7 +238,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `messageTitleRecipient_${new Date().getTime()}.xlsx`
+    `messageTitleRecipient_${getExportTimestamp()}.xlsx`
   );
 };
 

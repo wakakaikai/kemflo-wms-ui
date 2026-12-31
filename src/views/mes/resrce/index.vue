@@ -105,6 +105,7 @@
 </template>
 
 <script setup name="Resrce" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listResrce, getResrce, delResrce, addResrce, updateResrce } from '@/api/mes/resrce';
 import { ResrceVO, ResrceQuery, ResrceForm } from '@/api/mes/resrce/types';
@@ -278,7 +279,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `resrce_${new Date().getTime()}.xlsx`
+    `resrce_${getExportTimestamp()}.xlsx`
   );
 };
 

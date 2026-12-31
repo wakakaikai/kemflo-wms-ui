@@ -317,12 +317,12 @@ const submitForm = () => {
 };
 /** 状态修改  */
 const handleStatusChange = async (row: OssConfigVO) => {
-  const text = row.status === '0' ? '启用' : '停用';
+  const text = translateMessage(row.status === '0' ? 'common.action.enable' : 'common.action.disable');
   try {
-    await proxy?.$modal.confirm('确认要"' + text + '""' + row.configKey + '"配置吗?');
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmConfigAction', { action: text, key: row.configKey }));
     await changeOssConfigStatus(row.ossConfigId, row.status, row.configKey);
     await getList();
-    proxy?.$modal.msgSuccess(text + '成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.message.actionSuccessful', { action: text }));
   } catch {
     return;
   } finally {

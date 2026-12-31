@@ -110,6 +110,7 @@
 </template>
 
 <script setup name="PalletInventorySn" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPalletInventorySn, getPalletInventorySn, delPalletInventorySn, addPalletInventorySn, updatePalletInventorySn } from '@/api/wms/palletInventorySn';
 import { PalletInventorySnVO, PalletInventorySnQuery, PalletInventorySnForm } from '@/api/wms/palletInventorySn/types';
@@ -274,7 +275,7 @@ const handleDelete = async (row?: PalletInventorySnVO) => {
 const handleExport = () => {
   proxy?.download('wms/palletInventorySn/export', {
     ...queryParams.value
-  }, `palletInventorySn_${new Date().getTime()}.xlsx`)
+  }, `palletInventorySn_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

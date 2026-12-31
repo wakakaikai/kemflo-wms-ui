@@ -81,6 +81,7 @@
 </template>
 
 <script setup name="SfcBom" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSfcBom, getSfcBom, delSfcBom, addSfcBom, updateSfcBom } from '@/api/mes/sfcBom';
 import { SfcBomVO, SfcBomQuery, SfcBomForm } from '@/api/mes/sfcBom/types';
@@ -207,7 +208,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `sfcBom_${new Date().getTime()}.xlsx`
+    `sfcBom_${getExportTimestamp()}.xlsx`
   );
 };
 

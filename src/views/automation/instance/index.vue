@@ -234,7 +234,7 @@ const handleNodeLogs = (row: AutoInstanceVo) => {
 
 /** 终止 */
 const handleTerminate = async (row: AutoInstanceVo) => {
-  await proxy?.$modal.confirm('确认终止实例"' + row.instanceNo + '"?');
+  await proxy?.$modal.confirm(translateMessage('automation.instance.confirmTerminate', { name: row.instanceNo }));
   await terminateInstance(row.id);
   proxy?.$modal.msgSuccess(translateMessage('automation.instance.terminated'));
   await getList();
@@ -246,7 +246,7 @@ const handleBatchTerminate = async () => {
     proxy?.$modal.msgWarning(translateMessage('automation.instance.selectInstancesToTerminate'));
     return;
   }
-  await proxy?.$modal.confirm('确认终止选中的 ' + selectedIds.value.length + ' 个实例?');
+  await proxy?.$modal.confirm(translateMessage('automation.instance.confirmBatchTerminate', { count: selectedIds.value.length }));
   for (const id of selectedIds.value) {
     await terminateInstance(id);
   }

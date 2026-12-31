@@ -12,14 +12,14 @@
 
       <section class="mode-tabs">
         <button v-for="item in modeOptions" :key="item.value" type="button" :class="{ active: activeMode === item.value }" @click="activeMode = item.value">
-          {{ item.label }}
+          {{ modeLabel(item.value) }}
         </button>
       </section>
 
       <section class="category-panel">
         <div class="panel-title">{{ $t('iot.auto.parameterCategory_900b07') }}</div>
         <button v-for="item in visibleCategories" :key="item" type="button" :class="{ active: activeCategory === item }" @click="activeCategory = item">
-          <span>{{ item }}</span>
+          <span>{{ categoryLabel(item) }}</span>
           <b>{{ categoryCount(item) }}</b>
         </button>
       </section>
@@ -29,7 +29,7 @@
       <div class="content-head">
         <div>
           <span class="breadcrumb">{{ device?.deviceCode || $t('common.fields.device') }} / {{ activeModeLabel }}</span>
-          <h2>{{ activeCategory }}{{ $t('common.entity.parameter') }}</h2>
+          <h2>{{ categoryLabel(activeCategory) }}{{ $t('common.entity.parameter') }}</h2>
         </div>
         <div class="summary">
           <div>
@@ -104,6 +104,8 @@ const {
   warnCount,
   isOnline,
   categoryCount,
+  categoryLabel,
+  modeLabel,
   refreshData
 } = useInjectionDisplay(deviceIdRef, deviceRef);
 

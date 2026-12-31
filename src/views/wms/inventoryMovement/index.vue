@@ -263,6 +263,7 @@
 </template>
 
 <script setup name="InventoryMovement" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { computed, ref } from 'vue';
 import { listInventoryMovement, getInventoryMovement, delInventoryMovement, addInventoryMovement, updateInventoryMovement } from '@/api/wms/inventoryMovement';
@@ -671,7 +672,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `inventoryMovement_${new Date().getTime()}.xlsx`
+    `inventoryMovement_${getExportTimestamp()}.xlsx`
   );
 };
 

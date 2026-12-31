@@ -89,6 +89,7 @@
 </template>
 
 <script setup name="ExtFields" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listExtFields, getExtFields, delExtFields, addExtFields, updateExtFields } from '@/api/mes/extFields';
 import { ExtFieldsVO, ExtFieldsQuery, ExtFieldsForm } from '@/api/mes/extFields/types';
@@ -259,7 +260,7 @@ const handleDelete = async (row?: ExtFieldsVO) => {
 const handleExport = () => {
   proxy?.download('mes/extFields/export', {
     ...queryParams.value
-  }, `extFields_${new Date().getTime()}.xlsx`)
+  }, `extFields_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

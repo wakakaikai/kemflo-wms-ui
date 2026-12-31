@@ -174,6 +174,7 @@
 </template>
 
 <script setup name="WorkOrderPrepDemand" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { formatQty, formatQtyWithUnit } from '@/utils/ruoyi';
 import { listWorkOrderPrepDemand, getPrepDemand, updateWorkOrderPrepDemand, delWorkOrderPrepDemand } from '@/api/wms/workOrderPrepDemand';
@@ -482,7 +483,7 @@ const submitForm = () => {
 };
 const handleDelete = async (row?: WorkOrderPrepDemandVO) => {
   const deleteIds = row?.id ?? ids.value;
-  await proxy?.$modal.confirm(`是否确认删除备料需求编号为"${deleteIds}"的数据项？`);
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeletePrepDemand', { ids: deleteIds }));
   await delWorkOrderPrepDemand(deleteIds);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
@@ -490,7 +491,7 @@ const handleDelete = async (row?: WorkOrderPrepDemandVO) => {
 const handleExport = () => {
   syncDateRange();
   applyStatusTabToQuery(statusTab.value);
-  proxy?.download('wms/workOrderPrepDemand/export', { ...queryParams.value }, `workOrderPrepDemand_${Date.now()}.xlsx`);
+  proxy?.download('wms/workOrderPrepDemand/export', { ...queryParams.value }, `workOrderPrepDemand_${getExportTimestamp()}.xlsx`);
 };
 watch(wms_prepare_demand_status, () => syncTabCountKeys(), { immediate: true });
 onMounted(() => {

@@ -109,6 +109,7 @@
 </template>
 
 <script setup name="StorageLocation" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listStorageLocation, getStorageLocation, delStorageLocation, addStorageLocation, updateStorageLocation } from '@/api/wms/storageLocation';
 import { StorageLocationVO, StorageLocationQuery, StorageLocationForm } from '@/api/wms/storageLocation/types';
@@ -284,7 +285,7 @@ const handleDelete = async (row?: StorageLocationVO) => {
 const handleExport = () => {
   proxy?.download('wms/storageLocation/export', {
     ...queryParams.value
-  }, `storageLocation_${new Date().getTime()}.xlsx`)
+  }, `storageLocation_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

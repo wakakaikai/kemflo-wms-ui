@@ -1,4 +1,4 @@
-/** Chromium Font Access API �� lists fonts installed on the user machine (needs HTTPS + permission). */
+/** Chromium Font Access API — lists fonts installed on the user machine (needs HTTPS + permission). */
 
 export function supportsLocalFontsQuery(): boolean {
   return typeof (globalThis as unknown as { queryLocalFonts?: unknown }).queryLocalFonts === 'function';

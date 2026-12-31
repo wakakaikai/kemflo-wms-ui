@@ -86,6 +86,7 @@
 </template>
 
 <script setup name="mesProductData" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { requiredFieldMessage } from '@/utils/i18n';
 import type { TabsPaneContext } from 'element-plus';
@@ -345,7 +346,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `MES巡检数据_${new Date().getTime()}.xlsx`
+    `MES巡检数据_${getExportTimestamp()}.xlsx`
   );
 };
 

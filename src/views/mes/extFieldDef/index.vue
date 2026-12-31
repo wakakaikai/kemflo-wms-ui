@@ -104,6 +104,7 @@
 </template>
 
 <script setup name="ExtFieldDef" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listExtFieldDef, getExtFieldDef, delExtFieldDef, addExtFieldDef, updateExtFieldDef } from '@/api/mes/extFieldDef';
 import { ExtFieldDefVO, ExtFieldDefQuery, ExtFieldDefForm } from '@/api/mes/extFieldDef/types';
@@ -294,7 +295,7 @@ const handleDelete = async (row?: ExtFieldDefVO) => {
 const handleExport = () => {
   proxy?.download('mes/extFieldDef/export', {
     ...queryParams.value
-  }, `extFieldDef_${new Date().getTime()}.xlsx`)
+  }, `extFieldDef_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

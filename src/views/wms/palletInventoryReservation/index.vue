@@ -424,7 +424,7 @@ const addSelectedToReservationList = () => {
     }
   });
 
-  proxy?.$modal.msgSuccess(`成功添加${addedCount}条记录到预约列表`);
+  proxy?.$modal.msgSuccess(translateMessage('common.message.addedRecordsToReservation', { count: addedCount }));
 };
 
 /** 从预约列表中移除 */

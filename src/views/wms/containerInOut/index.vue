@@ -78,6 +78,7 @@
 </template>
 
 <script setup name="ContainerInOut" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, translateMessage } from '@/utils/i18n';
 import { listContainerInOut, getInventoryDetail } from '@/api/wms/containerInOut';
 import type { ContainerInOutQuery } from '@/api/wms/containerInOut/types';
@@ -240,7 +241,7 @@ const handleDelete = async (row?: InventoryDetailVO) => {
 const handleExport = () => {
   const params = { ...queryParams.value, itemType: 3 };
   delete params.itemCodeStr;
-  proxy?.download('wms/inventoryDetail/export', params, `container_inout_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/inventoryDetail/export', params, `container_inout_${getExportTimestamp()}.xlsx`);
 };
 
 onMounted(() => {

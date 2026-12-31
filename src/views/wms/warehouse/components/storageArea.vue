@@ -104,6 +104,7 @@
 </template>
 
 <script setup name="StorageArea" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listStorageArea, getStorageArea, delStorageArea, addStorageArea, updateStorageArea } from '@/api/wms/storageArea';
 import { StorageAreaVO, StorageAreaQuery, StorageAreaForm } from '@/api/wms/storageArea/types';
@@ -254,7 +255,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `storageArea_${new Date().getTime()}.xlsx`
+    `storageArea_${getExportTimestamp()}.xlsx`
   );
 };
 

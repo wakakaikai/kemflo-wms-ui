@@ -86,6 +86,7 @@ export default {
     capacityAndLaborHours: '产能与人时',
     clockIn: {
       addFavorite: '收藏',
+      addSelectedFavorites: '添加所选',
       already: '{id} 已在线',
       batchCancel: '批量取消上线',
       batchCancelSuccess: '{count} 名员工已取消上线',
@@ -222,21 +223,29 @@ export default {
     workOrderNumber: '工单单号'
   },
   ncCode: {
+    assignedGroups: '已分配不合格组',
+    availableGroups: '可用不合格组',
     category: '类别',
     deleteSelectedNonconformanceCodes: '是否确认删除选中的不合格代码？',
     enterStatusClassificationCategoryAndSeverity: '请完整填写状态、分类、类别和严重程度'
   },
   ncGroup: {
     applyToAllOperations: '对所有工序有效',
+    assignedCodes: '已分配不合格代码',
+    availableCodes: '可用不合格代码',
     deleteSelectedGroupsAndMembershipsTheCodesWill: '确认删除选中的不合格组及其成员关联？不合格代码本身不会删除。'
   },
   notice: {
     announcementLoopComplete: '循环播报完成',
+    callContent: '线体{workCenter}在工作岗位{workStation}{issue}',
+    cancelCall: '取消呼叫',
     cannotMarkAsRead: '标记已读失败',
     cannotPauseAnnouncement: '暂停播报失败',
     cannotResumeAnnouncement: '恢复播报失败',
     cannotStopAnnouncement: '停止播报失败',
     deleteThisMessage: '确定要删除这条消息吗?',
+    lineLabel: '线体：',
+    stationLabel: '岗位：',
     manualAnnouncementComplete: '手动播报完成',
     markAsRead: '标为已读',
     noMessagesToAnnounce: '没有可播报的消息',
@@ -367,7 +376,29 @@ export default {
     selectWorkOrderNumber: '请选择工单号',
     source: '来源',
     sprayReport: {
+      actionFailedItem: '{item}：{message}',
       actualRequired: '请填写工单 {order} 的实际良品或不良品数量',
+      autoSaveFailed: '自动保存失败',
+      autoSaved: '已自动保存 {time}',
+      confirmBatchAction: '确定对已选 {count} 条报工执行「{action}」吗？',
+      confirmRecordCompletion: '确定完工登记吗？',
+      confirmResubmitReport: '确定重新报工吗？',
+      currentOrderRowRemoved: '已移除当前工单行',
+      draftNotSaved: '未暂存',
+      footStatsHtml: '导入 <b>{importCount}</b> 单 + 手工 <b>{manualCount}</b> 单 + 换粉 <b>{changeCount}</b> 次 · 已选择报工 <b>{selectedCount}</b> 单 · 良品合计 <b>{totalGood}</b> · 不良品合计 <b>{totalDefect}</b> · 总计（良品+不良） <b>{totalQty}</b>',
+      loadReportDetailsFailed: '加载报工明细失败',
+      localDraftDetected: '检测到本机缓存，可点击“加载缓存”',
+      localDraftNotFound: '未找到本机缓存',
+      manualOrderRemoved: '已移除手工工单',
+      mesStarted: 'MES已开工',
+      notOperable: '不可操作',
+      orderCountSummary: '（导入 {importCount} 单 + 手工 {manualCount} 单 + 换粉 {changeCount} 次）',
+      pendingMesProcessing: '待MES处理',
+      pendingSapProcessing: '待SAP处理',
+      restoredFromLocal: '已从本机恢复 {time}',
+      statusPair: '{first}，{second}',
+      taskFallback: '任务{id}',
+      windowHint: '时间窗 {hours} 小时 · {mode} · 不良品{defect} · 换粉按前端指定（{minutes} 分钟/次）',
       availability: '时间稼动率',
       batchCompleted: '已完成 {count} 条',
       batchSummary: '成功 {success} 条，失败 {failed} 条',
@@ -409,9 +440,8 @@ export default {
     clickToSelectAnExcelFileOrDragItHere: '点击选择 Excel 文件或拖拽到此处',
     confirmImport: '确认导入',
     importCoatingWorkOrderPlan: '导入涂装工单计划',
-    importExcel: '导入Excel',
     importedOrders: '导入成功：{count} 条工单',
-    theFirstSheetIsUsedDateTeamAndWorkOrderDetailsAreRequiredRemoveTheSelectedFileToChooseAnother: '按原表第一张工作表解析，日期、组别、工单明细不能为空。可删除已选文件后重新选择'
+    importTemplateName: '涂装工单计划导入模板'
   },
   sprayWorkOrderPlanDetail: {
     actualHours: '实际工时',

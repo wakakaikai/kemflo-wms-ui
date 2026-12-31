@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage } from '@/utils/i18n';
 import { listShopOrderReportAbnormalTime } from '@/api/mes/shopOrderReportAbnormalTime';
 import { ShopOrderReportAbnormalTimeVO, ShopOrderReportAbnormalTimeQuery, ShopOrderReportAbnormalTimeForm } from '@/api/mes/shopOrderReportAbnormalTime/types';
@@ -154,7 +155,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderReportAbnormalTime_${new Date().getTime()}.xlsx`
+    `shopOrderReportAbnormalTime_${getExportTimestamp()}.xlsx`
   );
 };
 // 监听 props 变化，自动重新查询

@@ -244,6 +244,7 @@
 </template>
 
 <script setup name="WorkOrderReport" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { listWorkOrderReport } from '@/api/report/workOrder';
 import { WorkOrderProcessForm, WorkOrderProcessQuery } from '@/api/wms/workOrderProcess/types';
@@ -378,7 +379,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrderReport_${new Date().getTime()}.xlsx`
+    `workOrderReport_${getExportTimestamp()}.xlsx`
   );
 };
 /** 查看明细 */

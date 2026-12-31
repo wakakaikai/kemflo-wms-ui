@@ -64,6 +64,7 @@
 </template>
 
 <script setup name="MesShopOrderReportData" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage, validationMessage } from '@/utils/i18n';
 import type { ShopOrderReportVO } from '@/api/report/mesShopOrderReportData';
 import { listMesShopOrderReportDataReport } from '@/api/report/mesShopOrderReportData';
@@ -261,7 +262,7 @@ const handleExport = () => {
   if (!validateReportTimeRange()) {
     return;
   }
-  proxy?.download('wms/report/shopOrderReport/export', buildReportBody(), `报工记录_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/report/shopOrderReport/export', buildReportBody(), `报工记录_${getExportTimestamp()}.xlsx`);
 };
 </script>
 

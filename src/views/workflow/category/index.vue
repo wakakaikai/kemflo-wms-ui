@@ -242,7 +242,7 @@ const submitForm = () => {
 
 /** 删除按钮操作 */
 const handleDelete = async (row: CategoryVO) => {
-  await proxy?.$modal.confirm('是否确认删除"' + row.categoryName + '"的分类？');
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteCategory', { name: row.categoryName }));
   loading.value = true;
   await delCategory(row.categoryId).finally(() => (loading.value = false));
   await getList();

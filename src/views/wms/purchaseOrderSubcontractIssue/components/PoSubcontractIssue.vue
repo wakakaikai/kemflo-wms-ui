@@ -374,7 +374,7 @@ const addSelectedToIssueList = () => {
     };
   });
   issueList.value.push(...newItems);
-  proxy?.$modal.msgSuccess(`已添加 ${newItems.length} 条发料明细`);
+  proxy?.$modal.msgSuccess(translateMessage('common.message.addedIssueDetails', { count: newItems.length }));
   bomTableRef.value?.clearSelection();
 };
 

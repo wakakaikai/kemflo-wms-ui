@@ -104,6 +104,7 @@
 </template>
 
 <script setup name="Logininfor" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, translateMessage } from '@/utils/i18n';
 import { list, delLoginInfo, cleanLoginInfo, unlockLoginInfo } from '@/api/monitor/loginInfo';
 import { LoginInfoQuery, LoginInfoVO } from '@/api/monitor/loginInfo/types';
@@ -187,9 +188,9 @@ const handleClean = async () => {
 /** 解锁按钮操作 */
 const handleUnlock = async () => {
   const username = selectName.value;
-  await proxy?.$modal.confirm('是否确认解锁用户"' + username + '"数据项?');
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmUnlockUser', { name: username }));
   await unlockLoginInfo(username);
-  proxy?.$modal.msgSuccess('用户' + username + '解锁成功');
+  proxy?.$modal.msgSuccess(translateMessage('common.message.unlockSuccess', { name: username }));
 };
 /** 导出按钮操作 */
 const handleExport = () => {
@@ -198,7 +199,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `logininfor_${new Date().getTime()}.xlsx`
+    `logininfor_${getExportTimestamp()}.xlsx`
   );
 };
 

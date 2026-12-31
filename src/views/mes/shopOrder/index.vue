@@ -180,6 +180,7 @@
 </template>
 
 <script setup name="ShopOrder" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listShopOrder, getShopOrder, delShopOrder, addShopOrder, updateShopOrder } from '@/api/mes/shopOrder';
 import { ShopOrderVO, ShopOrderQuery, ShopOrderForm } from '@/api/mes/shopOrder/types';
@@ -399,7 +400,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrder_${new Date().getTime()}.xlsx`
+    `shopOrder_${getExportTimestamp()}.xlsx`
   );
 };
 

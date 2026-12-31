@@ -284,7 +284,7 @@ const submitForm = () => {
 };
 
 const handleDelete = async (row: AutoDefinitionVo) => {
-  await proxy?.$modal.confirm('是否确认删除自动化流程"' + row.automationName + '"的数据项?');
+  await proxy?.$modal.confirm(translateMessage('automation.definition.confirmDelete', { name: row.automationName }));
   await delDefinition(row.id);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
@@ -302,7 +302,7 @@ const handleMoreAction = async (cmd: string, row: AutoDefinitionVo) => {
       handleVersions(row);
       return;
     case 'publish':
-      await proxy?.$modal.confirm('确认发布流程"' + row.automationName + '"?');
+      await proxy?.$modal.confirm(translateMessage('automation.definition.confirmPublish', { name: row.automationName }));
       await publishDefinition(row.id);
       proxy?.$modal.msgSuccess(translateMessage('common.message.published'));
       break;
@@ -315,7 +315,7 @@ const handleMoreAction = async (cmd: string, row: AutoDefinitionVo) => {
       proxy?.$modal.msgSuccess(translateMessage('automation.definition.enabled'));
       break;
     case 'archive':
-      await proxy?.$modal.confirm('确认归档流程"' + row.automationName + '"?');
+      await proxy?.$modal.confirm(translateMessage('automation.definition.confirmArchive', { name: row.automationName }));
       await archiveDefinition(row.id);
       proxy?.$modal.msgSuccess(translateMessage('common.message.archived'));
       break;
@@ -329,7 +329,7 @@ const handleMoreAction = async (cmd: string, row: AutoDefinitionVo) => {
 const handleEnabledChange = async (row: AutoDefinitionVo) => {
   try {
     await updateDefinitionEnabled(row.id, row.enabled ?? 0);
-    proxy?.$modal.msgSuccess(row.enabled ? '已启用' : '已停用');
+    proxy?.$modal.msgSuccess(translateMessage(row.enabled ? 'automation.definition.enabled' : 'automation.definition.disabled'));
   } catch {
     row.enabled = row.enabled === 1 ? 0 : 1;
   }

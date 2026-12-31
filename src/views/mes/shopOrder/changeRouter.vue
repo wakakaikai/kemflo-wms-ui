@@ -142,12 +142,12 @@ const save = async () => {
   if (!ready.value || !context.value || !selectedRouter.value || saving.value || stepsLoading.value) return;
   const missing = rows.value.find((row) => hasLiveQty(row) && !newSteps.value.some((step) => step.stepId === row.newStepId));
   if (missing) {
-    proxy?.$modal.msgWarning(`原工序 ${missing.stepId} / ${missing.operation} 未选择新的排队工序`);
+    proxy?.$modal.msgWarning(translateMessage('common.message.originalStepMissingNewQueueStep', { step: missing.stepId, operation: missing.operation }));
     return;
   }
   saving.value = true;
   try {
-    await proxy?.$modal.confirm(`确认将工单 ${context.value.shopOrder} 的工艺路线切换为 ${selectedRouter.value.router}/${selectedRouter.value.revision}？`);
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmSwitchRouter', { order: context.value.shopOrder, router: selectedRouter.value.router, revision: selectedRouter.value.revision }));
     await changeShopOrderRouter({
       id: context.value.id,
       plannedRouterBo: context.value.plannedRouterBo,

@@ -80,6 +80,7 @@
 </template>
 
 <script setup name="NcCode" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { delNcCode, listNcCode } from '@/api/mes/ncCode';
 import type { NcCodeQuery, NcCodeVO } from '@/api/mes/ncCode/types';
@@ -150,7 +151,7 @@ const handleDelete = async (row?: NcCodeVO) => {
   await getList();
 };
 
-const handleExport = () => proxy?.download('mes/ncCode/export', { ...queryParams }, `ncCode_${Date.now()}.xlsx`);
+const handleExport = () => proxy?.download('mes/ncCode/export', { ...queryParams }, `ncCode_${getExportTimestamp()}.xlsx`);
 
 onMounted(getList);
 </script>

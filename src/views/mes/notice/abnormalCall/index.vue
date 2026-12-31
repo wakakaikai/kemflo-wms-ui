@@ -324,11 +324,11 @@ const confirmMaterialCall = () => {
     title: translateMessage('mes.auto.materialCall_3537a1'),
     message: h('div', null, [
       h('p', null, [
-        h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
+        h('span', { innerHTML: translateMessage('mes.notice.lineLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
         h('span', { style: 'color: #3b82f6; font-size: 18px; font-weight: bold' }, podConfig.value.workCenter)
       ]),
       h('p', null, [
-        h('span', { innerHTML: '岗位：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
+        h('span', { innerHTML: translateMessage('mes.notice.stationLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
         h('span', { style: 'color: #3b82f6; font-size: 18px;font-weight: bold' }, `${podConfig.value.resourceType}(${podConfig.value.resourceTypeDesc})`)
       ])
     ]),
@@ -371,11 +371,11 @@ const confirmEquipmentCall = () => {
     title: translateMessage('mes.auto.deviceCall_0bf121'),
     message: h('div', null, [
       h('p', null, [
-        h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
+        h('span', { innerHTML: translateMessage('mes.notice.lineLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
         h('span', { style: 'color: #f59e0b; font-size: 18px;font-weight: bold' }, podConfig.value.workCenter)
       ]),
       h('p', null, [
-        h('span', { innerHTML: '岗位：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
+        h('span', { innerHTML: translateMessage('mes.notice.stationLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
         h('span', { style: 'color: #f59e0b;font-size: 18px; font-weight: bold' }, `${podConfig.value.resourceType}(${podConfig.value.resourceTypeDesc})`)
       ])
     ]),
@@ -418,11 +418,11 @@ const confirmQualityCall = () => {
     title: translateMessage('mes.auto.qualityCall_92f677'),
     message: h('div', null, [
       h('p', null, [
-        h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
+        h('span', { innerHTML: translateMessage('mes.notice.lineLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
         h('span', { style: 'color: #ef4444;font-size: 18px; font-weight: bold' }, podConfig.value.workCenter)
       ]),
       h('p', null, [
-        h('span', { innerHTML: '岗位：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
+        h('span', { innerHTML: translateMessage('mes.notice.stationLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
         h('span', { style: 'color: #ef4444; font-size: 18px;font-weight: bold' }, `${podConfig.value.resourceType}(${podConfig.value.resourceTypeDesc})`)
       ])
     ]),
@@ -465,11 +465,11 @@ const confirmProductCall = () => {
     title: translateMessage('mes.auto.processCall_a79068'),
     message: h('div', null, [
       h('p', null, [
-        h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
+        h('span', { innerHTML: translateMessage('mes.notice.lineLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
         h('span', { style: 'color: #0d9488;font-size: 18px; font-weight: bold' }, podConfig.value.workCenter)
       ]),
       h('p', null, [
-        h('span', { innerHTML: '岗位：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
+        h('span', { innerHTML: translateMessage('mes.notice.stationLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
         h('span', { style: 'color: #0d9488; font-size: 18px;font-weight: bold' }, `${podConfig.value.resourceType}(${podConfig.value.resourceTypeDesc})`)
       ])
     ]),
@@ -512,11 +512,11 @@ const confirmPowerCall = () => {
     title: translateMessage('mes.auto.powerCall_22eaff'),
     message: h('div', null, [
       h('p', null, [
-        h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }),
+        h('span', { innerHTML: translateMessage('mes.notice.lineLabel'), style: 'font-size: 18px; line-height: 40px;' }),
         h('span', { style: 'color: #22c55e; font-size: 18px;font-weight: bold' }, podConfig.value.workCenter)
       ]),
       h('p', null, [
-        h('span', { innerHTML: '岗位：', style: 'font-size: 18px; line-height: 40px;' }),
+        h('span', { innerHTML: translateMessage('mes.notice.stationLabel'), style: 'font-size: 18px; line-height: 40px;' }),
         h('span', { style: 'color: #22c55e; font-size: 18px;font-weight: bold' }, `${podConfig.value.resourceType}(${podConfig.value.resourceTypeDesc})`)
       ])
     ]),
@@ -559,11 +559,11 @@ const confirmFixtureCall = () => {
     title: translateMessage('mes.auto.fixtureCall_5bb216'),
     message: h('div', null, [
       h('p', null, [
-        h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }),
+        h('span', { innerHTML: translateMessage('mes.notice.lineLabel'), style: 'font-size: 18px; line-height: 40px;' }),
         h('span', { style: 'color: #64748b; font-size: 18px;font-weight: bold' }, podConfig.value.workCenter)
       ]),
       h('p', null, [
-        h('span', { innerHTML: '岗位：', style: 'font-size: 18px; line-height: 40px;' }),
+        h('span', { innerHTML: translateMessage('mes.notice.stationLabel'), style: 'font-size: 18px; line-height: 40px;' }),
         h('span', { style: 'color: #64748b; font-size: 18px;font-weight: bold' }, `${podConfig.value.resourceType}(${podConfig.value.resourceTypeDesc})`)
       ])
     ]),
@@ -606,11 +606,11 @@ const confirmOtherCall = () => {
     title: translateMessage('mes.auto.otherCalls_22497b'),
     message: h('div', null, [
       h('p', null, [
-        h('span', { innerHTML: '线体：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
+        h('span', { innerHTML: translateMessage('mes.notice.lineLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 确保 HTML 实体解析
         h('span', { style: 'color: #8b5cf6; font-size: 18px;font-weight: bold' }, podConfig.value.workCenter)
       ]),
       h('p', null, [
-        h('span', { innerHTML: '岗位：', style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
+        h('span', { innerHTML: translateMessage('mes.notice.stationLabel'), style: 'font-size: 18px; line-height: 40px;' }), // 使用 innerHTML 和 HTML 实体
         h('span', { style: 'color: #8b5cf6;font-size: 18px; font-weight: bold' }, `${podConfig.value.resourceType}(${podConfig.value.resourceTypeDesc})`)
       ])
     ]),
@@ -645,7 +645,7 @@ const handleMaterialCall = async () => {
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
     title: translateMessage('mes.auto.materialCall_3537a1'),
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callForMaterialIssues_47c0c8'),
+    content: translateMessage('mes.notice.callContent', { workCenter: podConfig.value.workCenter, workStation: podConfig.value.resourceTypeDesc, issue: translateMessage('mes.auto.callForMaterialIssues_47c0c8') }),
     messageType: 1,
     priority: 2,
     status: 1
@@ -659,7 +659,7 @@ const handleEquipmentCall = async () => {
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
     title: translateMessage('mes.auto.deviceCall_0bf121'),
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callingEquipmentIssues_35fd91'),
+    content: translateMessage('mes.notice.callContent', { workCenter: podConfig.value.workCenter, workStation: podConfig.value.resourceTypeDesc, issue: translateMessage('mes.auto.callingEquipmentIssues_35fd91') }),
     messageType: 1,
     priority: 3,
     status: 1
@@ -673,7 +673,7 @@ const handleQualityCall = async () => {
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
     title: translateMessage('mes.auto.qualityCall_92f677'),
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callQualityIssues_51399c'),
+    content: translateMessage('mes.notice.callContent', { workCenter: podConfig.value.workCenter, workStation: podConfig.value.resourceTypeDesc, issue: translateMessage('mes.auto.callQualityIssues_51399c') }),
     messageType: 1,
     priority: 4,
     status: 1
@@ -687,7 +687,7 @@ const handleProductCall = async () => {
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
     title: translateMessage('mes.auto.processCall_a79068'),
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callProcessIssues_c40ebb'),
+    content: translateMessage('mes.notice.callContent', { workCenter: podConfig.value.workCenter, workStation: podConfig.value.resourceTypeDesc, issue: translateMessage('mes.auto.callProcessIssues_c40ebb') }),
     messageType: 1,
     priority: 4,
     status: 1
@@ -702,7 +702,7 @@ const handlePowerCall = async () => {
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
     title: translateMessage('mes.auto.powerCall_22eaff'),
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callPowerIssues_ed73c5'),
+    content: translateMessage('mes.notice.callContent', { workCenter: podConfig.value.workCenter, workStation: podConfig.value.resourceTypeDesc, issue: translateMessage('mes.auto.callPowerIssues_ed73c5') }),
     messageType: 1,
     priority: 2,
     status: 1
@@ -716,7 +716,7 @@ const handleOtherCall = async () => {
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
     title: translateMessage('mes.auto.otherCalls_22497b'),
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callProductionIssues_6bfbca'),
+    content: translateMessage('mes.notice.callContent', { workCenter: podConfig.value.workCenter, workStation: podConfig.value.resourceTypeDesc, issue: translateMessage('mes.auto.callProductionIssues_6bfbca') }),
     messageType: 1,
     priority: 1,
     status: 1
@@ -731,7 +731,7 @@ const handleFixtureCall = async () => {
     workStation: podConfig.value.resourceType,
     workStationDesc: podConfig.value.resourceTypeDesc,
     title: translateMessage('mes.auto.fixtureCall_5bb216'),
-    content: '线体' + podConfig.value.workCenter + '在工作岗位' + podConfig.value.resourceTypeDesc + translateMessage('mes.auto.callForFixtureIssues_e8a112'),
+    content: translateMessage('mes.notice.callContent', { workCenter: podConfig.value.workCenter, workStation: podConfig.value.resourceTypeDesc, issue: translateMessage('mes.auto.callForFixtureIssues_e8a112') }),
     messageType: 1,
     priority: 3,
     status: 1

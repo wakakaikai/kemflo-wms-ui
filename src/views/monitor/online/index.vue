@@ -104,7 +104,7 @@ const resetQuery = () => {
 };
 /** 强退按钮操作 */
 const handleForceLogout = async (row: OnlineVO) => {
-  const [err] = await to(proxy?.$modal.confirm('是否确认强退名称为"' + row.userName + '"的用户?') as any);
+  const [err] = await to(proxy?.$modal.confirm(translateMessage('common.message.confirmForceLogout', { name: row.userName })) as any);
   if (!err) {
     await forceLogout(row.tokenId);
     await getList();

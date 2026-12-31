@@ -99,7 +99,7 @@ const querySfcBomComponentList = async () => {
         }
       });
     } else {
-      proxy?.$modal.msgError(res.msg || '待装配列表为空，请检查工序是否正确或联系IE检查关键件BOM。');
+      proxy?.$modal.msgError(res.msg || translateMessage('common.message.assemblyListEmptyCheckProcessOrBom'));
     }
   }
 };

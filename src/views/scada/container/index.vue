@@ -136,7 +136,7 @@
 </template>
 
 <script setup name="ScadaContainerBoard" lang="ts">
-import { translateMessage } from '@/utils/i18n';
+import { translateDictLabel, translateMessage } from '@/utils/i18n';
 import { Clock } from '@element-plus/icons-vue';
 import { computed, defineComponent, h, nextTick, onBeforeUnmount, onMounted, reactive, ref, toRefs, watch } from 'vue';
 import * as echarts from 'echarts';
@@ -179,21 +179,30 @@ interface PartnerTableRow {
 const designWidth = 1680;
 const designHeight = 945;
 const partnerRowHeight = 27;
-const rangeOptions = [
+const rangeOptions = computed(() => [
   { label: translateMessage('scada.auto.lastDays_42cb91'), days: 7 },
   { label: translateMessage('scada.auto.lastDays_f544cf'), days: 30 },
   { label: translateMessage('scada.auto.lastDays_bf9258'), days: 90 }
+]);
+interface ContainerTypeConfig {
+  itemCode: string;
+  nameKey: string;
+  image: string;
+  productClass: string;
+}
+
+const containerTypeConfig: ContainerTypeConfig[] = [
+  { itemCode: 'L-CRATE', nameKey: 'scada.container.largePlasticCrate', image: plasticCrateGreenProduct, productClass: 'product-crate product-crate-large' },
+  { itemCode: 'M-CRATE', nameKey: 'scada.container.mediumPlasticCrate', image: plasticCrateGreenProduct, productClass: 'product-crate product-crate-medium' },
+  { itemCode: 'S-CRATE', nameKey: 'scada.container.smallPlasticCrate', image: plasticCrateBlueProduct, productClass: 'product-crate product-crate-small' },
+  { itemCode: 'METAL-CAGE', nameKey: 'scada.container.largeTeflonCage', image: metalTeflonCageProduct, productClass: 'product-cage' },
+  { itemCode: 'METAL-PALLET', nameKey: 'scada.container.largeSteelPallet', image: metalPalletProduct, productClass: 'product-pallet' }
 ];
+const containerTypeByCode = new Map(containerTypeConfig.map((item) => [item.itemCode, item]));
+const inventorySortOrder = new Map(containerTypeConfig.map((item, index) => [item.itemCode, index]));
+const localeMap: Record<string, string> = { zh_CN: 'zh-CN', en_US: 'en-US', th_TH: 'th-TH' };
 const appStore = useAppStore();
-const defaultInventoryTypes = [
-  { itemCode: 'L-CRATE', itemName: '大号胶框', inventoryQty: 0 },
-  { itemCode: 'M-CRATE', itemName: '中号胶框', inventoryQty: 0 },
-  { itemCode: 'S-CRATE', itemName: '小号胶框', inventoryQty: 0 },
-  { itemCode: 'METAL-CAGE', itemName: '大号铁氟笼', inventoryQty: 0 },
-  { itemCode: 'METAL-PALLET', itemName: '大号铁栈板', inventoryQty: 0 }
-];
-const inventorySortOrder = new Map(defaultInventoryTypes.map((item, index) => [item.itemCode, index]));
-const inventoryNameSortOrder = new Map(defaultInventoryTypes.map((item, index) => [item.itemName, index]));
+const defaultInventoryTypes = computed(() => containerTypeConfig.map((item) => ({ itemCode: item.itemCode, itemName: translateMessage(item.nameKey), inventoryQty: 0 })));
 
 const DashboardPanel = defineComponent({
   name: 'DashboardPanel',
@@ -291,7 +300,7 @@ const stageStyle = computed(() => ({
 const canvasStyle = computed(() => ({ transform: `scale(${viewport.scale})` }));
 const settingsDialogAppendTo = computed<HTMLElement | string>(() => (isFullscreen.value && boardRef.value ? boardRef.value : 'body'));
 
-const formatNumber = (value: number | string | undefined) => Number(value || 0).toLocaleString('zh-CN');
+const formatNumber = (value: number | string | undefined) => Number(value || 0).toLocaleString(localeMap[appStore.language] || 'zh-CN');
 const formatDiff = (value: number | string | undefined) => {
   const diff = Number(value || 0);
   return diff > 0 ? `+${formatNumber(diff)}` : formatNumber(diff);
@@ -301,25 +310,29 @@ const formatRate = (value: number | string | undefined) => {
   return `${rate >= 0 ? '+' : ''}${rate.toFixed(1)}%`;
 };
 
-function resolveProductImage(name?: string, code?: string) {
-  const text = `${name || ''}${code || ''}`;
-  if (/栈板|托盘|pallet/i.test(text)) return metalPalletProduct;
-  if (/铁氟笼|铁笼|铁筐|笼|筐/i.test(text)) return metalTeflonCageProduct;
-  if (/小号|small|s\b/i.test(text)) return plasticCrateBlueProduct;
-  return plasticCrateGreenProduct;
+function translateContainerName(name?: string) {
+  const raw = String(name || '').trim();
+  if (!raw) return '';
+  const key = /^容器[-－]/.test(raw) ? raw : `容器-${raw}`;
+  return translateDictLabel(key).replace(/^容器[-－]\s*/, '').replace(/^(Container|ภาชนะ)\s*[–-]\s*/i, '');
 }
 
-function resolveProductClass(name?: string, code?: string) {
-  const text = `${name || ''}${code || ''}`;
-  if (/栈板|托盘|pallet/i.test(text)) return 'product-pallet';
-  if (/铁笼|铁筐|笼|筐/i.test(text)) return 'product-cage';
-  if (/小号|small|s\b/i.test(text)) return 'product-crate product-crate-small';
-  if (/中号|medium|m\b/i.test(text)) return 'product-crate product-crate-medium';
-  return 'product-crate product-crate-large';
+function findContainerType(name?: string, code?: string) {
+  const byCode = containerTypeByCode.get(String(code || '').toUpperCase());
+  if (byCode) return byCode;
+  const translatedName = translateContainerName(name).toLowerCase();
+  if (!translatedName) return undefined;
+  return containerTypeConfig.find((item) => {
+    const displayName = translateMessage(item.nameKey).toLowerCase();
+    return displayName === translatedName || translatedName.includes(displayName) || displayName.includes(translatedName);
+  });
 }
 
-function formatContainerName(name?: string) {
-  return String(name || '').replace(/^容器[-－]/, '');
+function getContainerSortIndex(item: { itemCode?: string; itemName?: string }) {
+  const codeIndex = inventorySortOrder.get(String(item.itemCode || '').toUpperCase());
+  if (codeIndex !== undefined) return codeIndex;
+  const matched = findContainerType(item.itemName);
+  return matched ? containerTypeConfig.indexOf(matched) : Number.MAX_SAFE_INTEGER;
 }
 
 function statusMeta(status?: string) {
@@ -347,21 +360,25 @@ const metrics = computed(() => {
 });
 
 const inventoryCards = computed<TypeItem[]>(() =>
-  [...(inventorySummary.value.length ? inventorySummary.value : defaultInventoryTypes)]
+  [...(inventorySummary.value.length ? inventorySummary.value : defaultInventoryTypes.value)]
     .sort((a, b) => {
-      const aIndex = inventorySortOrder.get(a.itemCode) ?? inventoryNameSortOrder.get(a.itemName) ?? Number.MAX_SAFE_INTEGER;
-      const bIndex = inventorySortOrder.get(b.itemCode) ?? inventoryNameSortOrder.get(b.itemName) ?? Number.MAX_SAFE_INTEGER;
-      return aIndex - bIndex || formatContainerName(a.itemName).localeCompare(formatContainerName(b.itemName), 'zh-CN');
+      const aIndex = getContainerSortIndex(a);
+      const bIndex = getContainerSortIndex(b);
+      const locale = localeMap[appStore.language] || 'zh-CN';
+      return aIndex - bIndex || translateContainerName(a.itemName).localeCompare(translateContainerName(b.itemName), locale);
     })
     .slice(0, 5)
-    .map((item) => ({
-      key: item.itemCode,
-      name: formatContainerName(item.itemName),
-      code: item.itemCode,
-      value: Number(item.inventoryQty || 0),
-      product: resolveProductImage(item.itemName, item.itemCode),
-      productClass: resolveProductClass(item.itemName, item.itemCode)
-    }))
+    .map((item) => {
+      const productType = findContainerType(item.itemName, item.itemCode) || containerTypeConfig[0];
+      return {
+        key: item.itemCode,
+        name: translateContainerName(item.itemName),
+        code: item.itemCode,
+        value: Number(item.inventoryQty || 0),
+        product: productType.image,
+        productClass: productType.productClass
+      };
+    })
 );
 
 const containerColumns = computed(() => inventoryCards.value.map((item) => ({ key: item.code || item.key, name: item.name })));
@@ -399,7 +416,7 @@ const shouldUsePartnerScroll = computed(
 
 const footerStats = computed(() => {
   return [
-    { label: translateMessage('scada.auto.totalNumberOfCustomers_6efc54'), value: `${formatNumber(footer.value.customerTotal)} 家`, icon: 'customer' as IconName },
+    { label: translateMessage('scada.auto.totalNumberOfCustomers_6efc54'), value: `${formatNumber(footer.value.customerTotal)} ${translateMessage('scada.container.customerUnit')}`, icon: 'customer' as IconName },
     { label: translateMessage('scada.auto.onSiteContainers_9ca4ad'), value: formatNumber(footer.value.insideQuantity), icon: 'insideFactory' as IconName },
     { label: translateMessage('scada.auto.offSiteContainers_3b9c94'), value: formatNumber(footer.value.outsideQuantity), icon: 'outsideFactory' as IconName },
     { label: translateMessage('scada.auto.difference_7e151f'), value: formatDiff(overview.value.diffTotal), icon: 'warning' as IconName }
@@ -508,6 +525,8 @@ function renderFlowChart() {
   const intervalFactor = normalizedInterval <= 1 ? 1 : normalizedInterval <= 2 ? 2 : normalizedInterval <= 5 ? 5 : 10;
   const yAxisInterval = Math.max(1, intervalFactor * magnitude);
   const yAxisMax = maxValue > 0 ? Math.max(yAxisInterval * 3, Math.ceil((maxValue * 1.08) / yAxisInterval) * yAxisInterval) : 100;
+  const inboundLabel = translateMessage('common.fields.inboundQuantity');
+  const outboundLabel = translateMessage('common.fields.outboundQuantity');
 
   flowChart.setOption(
     {
@@ -521,7 +540,7 @@ function renderFlowChart() {
         borderColor: '#19b8f1',
         textStyle: { color: '#eaf8ff' }
       },
-      legend: { top: 10, left: 'center', itemGap: 30, itemWidth: 18, itemHeight: 8, textStyle: { color: '#d9efff', fontSize: 14 }, data: ['入库数量', '出库数量'] },
+      legend: { top: 10, left: 'center', itemGap: 30, itemWidth: 18, itemHeight: 8, textStyle: { color: '#d9efff', fontSize: 14 }, data: [inboundLabel, outboundLabel] },
       grid: { left: 28, right: 24, top: 52, bottom: 24, containLabel: true },
       xAxis: {
         type: 'category',
@@ -544,7 +563,7 @@ function renderFlowChart() {
       },
       series: [
         {
-          name: translateMessage('common.fields.inboundQuantity'),
+          name: inboundLabel,
           type: 'line',
           smooth: true,
           symbol: 'circle',
@@ -560,7 +579,7 @@ function renderFlowChart() {
           data: rows.map((item) => item.inbound)
         },
         {
-          name: translateMessage('common.fields.outboundQuantity'),
+          name: outboundLabel,
           type: 'line',
           smooth: true,
           symbol: 'circle',
@@ -665,10 +684,11 @@ const getDateRange = (days: number) => {
 function updateTime() {
   const now = new Date();
   currentDateTime.value = formatDateTime(now);
-  currentWeekday.value = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][now.getDay()];
+  currentWeekday.value = new Intl.DateTimeFormat(localeMap[appStore.language] || 'zh-CN', { weekday: 'long' }).format(now);
 }
 
 watch(inventoryCards, () => nextTick(scheduleFlowChartRender));
+watch(() => appStore.language, () => scheduleFlowChartRender());
 
 watch(
   () => [appStore.sidebar.opened, appStore.sidebar.hide] as const,

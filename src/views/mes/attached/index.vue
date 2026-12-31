@@ -98,6 +98,7 @@
 </template>
 
 <script setup name="Attached" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listAttached, getAttached, delAttached, addAttached, updateAttached } from '@/api/mes/attached';
 import { AttachedVO, AttachedQuery, AttachedForm } from '@/api/mes/attached/types';
@@ -275,7 +276,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `attached_${new Date().getTime()}.xlsx`
+    `attached_${getExportTimestamp()}.xlsx`
   );
 };
 

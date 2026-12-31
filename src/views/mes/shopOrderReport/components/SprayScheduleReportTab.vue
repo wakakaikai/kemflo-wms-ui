@@ -416,23 +416,27 @@ const formatRecordTime = (value: any) => {
   return text ? (text.length > 19 ? text.slice(0, 19) : text) : '';
 };
 
-/** 报工状态两段文案，按 status 映射后用中文逗号拼接。 */
-const REPORT_STATUS_TEXT: Record<number, [string, string]> = {
-  0: ['MES已开工', '待MES报工'],
-  1: ['MES已报工', '待上传SAP'],
-  2: ['MES上传锁定', '待SAP回馈'],
-  3: ['SAP报工完成', '任务结案'],
-  4: ['SAP报工失败', '待MES处理'],
-  5: ['MES撤销', '待SAP处理'],
-  6: ['MES撤销锁定', '待SAP回馈'],
-  7: ['SAP已撤销', '待MES处理'],
-  8: ['SAP撤销失败', '待MES处理'],
-  [-1]: ['MES已删除', '不可操作']
+/** 报工状态两段文案，按 status 映射后用当前语言的标点拼接。 */
+const REPORT_STATUS_KEYS: Record<number, [string, string]> = {
+  0: ['mes.shopOrderReport.sprayReport.mesStarted', 'mes.lineLeader.pendingMes'],
+  1: ['mes.lineLeader.reported', 'mes.lineLeader.pendingUpload'],
+  2: ['mes.lineLeader.locked', 'mes.lineLeader.pendingResponse'],
+  3: ['mes.lineLeader.finished', 'mes.lineLeader.closed'],
+  4: ['mes.lineLeader.failed', 'mes.shopOrderReport.sprayReport.pendingMesProcessing'],
+  5: ['mes.lineLeader.revoked', 'mes.shopOrderReport.sprayReport.pendingSapProcessing'],
+  6: ['mes.lineLeader.reverseLock', 'mes.lineLeader.pendingResponse'],
+  7: ['mes.lineLeader.sapReversed', 'mes.shopOrderReport.sprayReport.pendingMesProcessing'],
+  8: ['mes.lineLeader.reverseFailed', 'mes.shopOrderReport.sprayReport.pendingMesProcessing'],
+  [-1]: ['mes.lineLeader.deleted', 'mes.shopOrderReport.sprayReport.notOperable']
 };
 
 const formatReportStatus = (status: any) => {
-  const pair = REPORT_STATUS_TEXT[Number(status)];
-  return pair ? `${pair[0]}，${pair[1]}` : '';
+  const pair = REPORT_STATUS_KEYS[Number(status)];
+  if (!pair) return '';
+  return translateMessage('mes.shopOrderReport.sprayReport.statusPair', {
+    first: translateMessage(pair[0]),
+    second: translateMessage(pair[1])
+  });
 };
 
 const planDialogRef = ref<InstanceType<typeof SprayWorkOrderPlanDialog>>();

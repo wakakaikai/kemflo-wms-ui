@@ -138,6 +138,7 @@
 </template>
 
 <script setup name="Client" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listClient, getClient, delClient, addClient, updateClient, changeStatus } from '@/api/system/client';
 import { ClientVO, ClientQuery, ClientForm } from '@/api/system/client/types';
@@ -291,17 +292,17 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `client_${new Date().getTime()}.xlsx`
+    `client_${getExportTimestamp()}.xlsx`
   );
 };
 
 /** 状态修改  */
 const handleStatusChange = async (row: ClientVO) => {
-  const text = row.status === '0' ? '启用' : '停用';
+  const text = translateMessage(row.status === '0' ? 'common.action.enable' : 'common.action.disable');
   try {
-    await proxy?.$modal.confirm('确认要"' + text + '"吗?');
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmAction', { action: text }));
     await changeStatus(row.clientId, row.status);
-    proxy?.$modal.msgSuccess(text + '成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.message.actionSuccessful', { action: text }));
   } catch (err) {
     row.status = row.status === '0' ? '1' : '0';
   }

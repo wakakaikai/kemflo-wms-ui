@@ -126,6 +126,7 @@
 </template>
 
 <script setup name="DeliveryOrder" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listDeliveryOrder, getDeliveryOrder, delDeliveryOrder, addDeliveryOrder, updateDeliveryOrder } from '@/api/wms/deliveryOrder';
 import { DeliveryOrderVO, DeliveryOrderQuery, DeliveryOrderForm } from '@/api/wms/deliveryOrder/types';
@@ -294,7 +295,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `deliveryOrder_${new Date().getTime()}.xlsx`
+    `deliveryOrder_${getExportTimestamp()}.xlsx`
   );
 };
 

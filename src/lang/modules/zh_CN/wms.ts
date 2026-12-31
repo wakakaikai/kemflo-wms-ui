@@ -795,7 +795,11 @@ export default {
   salesOrder: {
     documentDate: '凭证日期'
   },
+  warehouse: {
+    importTemplateName: '仓库导入模板'
+  },
   shippingNotice: {
+    importTemplateName: '出货单导入模板',
     selectDataToPrint: '请选择需要打印的数据'
   },
   shortageTask: {

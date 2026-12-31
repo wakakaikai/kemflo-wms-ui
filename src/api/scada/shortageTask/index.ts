@@ -38,7 +38,7 @@ export {
   computeRepeatMaterialRateFromCheckInventory
 };
 
-/** SCADA È±ÁÏ¿´°å£ºÈ±ÁÏÎïÁÏÅÅÃûÏî */
+/** SCADA ç¼ºæ–™çœ‹æ¿ï¼šç¼ºæ–™ç‰©æ–™æ’åé¡¹ */
 export interface ShortageMaterialRankItem {
   rank: number;
   materialCode: string;
@@ -52,7 +52,7 @@ function toRankQty(value?: number | string | null) {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** °´ÎïÁÏ±àÂëÀÛ¼ÓÈ±ÁÏÊıÁ¿ºó½µĞòÅÅÃû */
+/** æŒ‰ç‰©æ–™ç¼–ç ç´¯åŠ ç¼ºæ–™æ•°é‡åé™åºæ’å */
 export function aggregateShortageMaterialRank(
   lines: ShortageTaskLineVO[],
   limit = 5
@@ -98,14 +98,14 @@ export function aggregateShortageMaterialRank(
   }));
 }
 
-/** SCADA È±ÁÏ¿´°å£º°´ÎïÁÏ¼ì²é¿â´æÍÆ¼ö£¨²»´«¹¤µ¥ºÅ£© */
+/** SCADA ç¼ºæ–™çœ‹æ¿ï¼šæŒ‰ç‰©æ–™æ£€æŸ¥åº“å­˜æ¨èï¼ˆä¸ä¼ å·¥å•å·ï¼‰ */
 export interface ScadaInventoryCheckRequest {
   materialCodes: string[];
-  /** È±ÁÏĞĞÊı°´ÎïÁÏ±àÂëÍ³¼Æ£¨ÓÃÓÚÖØ¸´ÎïÁÏÕ¼±È£© */
+  /** ç¼ºæ–™è¡Œæ•°æŒ‰ç‰©æ–™ç¼–ç ç»Ÿè®¡ï¼ˆç”¨äºé‡å¤ç‰©æ–™å æ¯”ï¼‰ */
   materialShortageLineCounts?: Record<string, number>;
 }
 
-/** SCADA È±ÁÏ¿´°å£º°´ÎïÁÏ¼ì²é¿â´æÍÆ¼ö */
+/** SCADA ç¼ºæ–™çœ‹æ¿ï¼šæŒ‰ç‰©æ–™æ£€æŸ¥åº“å­˜æ¨è */
 export function checkScadaShortageInventory(data: ScadaInventoryCheckRequest) {
   return request<InventoryCheckResultVO>({
     url: '/wms/scada/shortageTask/checkInventory',
@@ -114,7 +114,7 @@ export function checkScadaShortageInventory(data: ScadaInventoryCheckRequest) {
   });
 }
 
-/** SCADA È±ÁÏ¿´°å£º°´ÁÏºÅ»ã×ÜÊµÊ±¿â´æ */
+/** SCADA ç¼ºæ–™çœ‹æ¿ï¼šæŒ‰æ–™å·æ±‡æ€»å®æ—¶åº“å­˜ */
 export function totalInventoryByItemCodes(data: InventoryTotalQuery): AxiosPromise<InventoryVO[]> {
   return request({
     url: '/wms/scada/shortageTask/totalByItemCodes',
@@ -123,7 +123,7 @@ export function totalInventoryByItemCodes(data: InventoryTotalQuery): AxiosPromi
   });
 }
 
-/** SCADA È±ÁÏ¿´°å£º¿â´æÂú×ã·ÖÎö£¨Ê¹ÓÃ SCADA checkInventory ½Ó¿Ú£¬½ö´«ÎïÁÏºÅ£© */
+/** SCADA ç¼ºæ–™çœ‹æ¿ï¼šåº“å­˜æ»¡è¶³åˆ†æï¼ˆä½¿ç”¨ SCADA checkInventory æ¥å£ï¼Œä»…ä¼ ç‰©æ–™å·ï¼‰ */
 export function loadScadaShortageFulfillmentSimulation(
   options: Omit<ShortageFulfillmentSimulationOptions, 'checkInventoryApi' | 'checkInventoryGroupBy'>
 ): Promise<ShortageFulfillmentSimulationResult> {
@@ -139,7 +139,7 @@ export interface ScadaShortageBoardData {
   fulfillment: ShortageFulfillmentSimulationResult;
 }
 
-/** SCADA È±ÁÏ¿´°å£ºÒ»´ÎÀ­È¡È±ÁÏÃ÷Ï¸²¢Íê³É¿â´æÂú×ã·ÖÎö */
+/** SCADA ç¼ºæ–™çœ‹æ¿ï¼šä¸€æ¬¡æ‹‰å–ç¼ºæ–™æ˜ç»†å¹¶å®Œæˆåº“å­˜æ»¡è¶³åˆ†æ */
 export async function loadScadaShortageBoardData(
   query?: ShortageTaskQuery
 ): Promise<ScadaShortageBoardData> {

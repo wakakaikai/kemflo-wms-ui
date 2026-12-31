@@ -86,6 +86,7 @@
 </template>
 
 <script setup name="NextNumberRandom" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listNextNumberRandom, getNextNumberRandom, delNextNumberRandom, addNextNumberRandom, updateNextNumberRandom } from '@/api/mes/nextNumberRandom';
 import { NextNumberRandomVO, NextNumberRandomQuery, NextNumberRandomForm } from '@/api/mes/nextNumberRandom/types';
@@ -269,7 +270,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `nextNumberRandom_${new Date().getTime()}.xlsx`
+    `nextNumberRandom_${getExportTimestamp()}.xlsx`
   );
 };
 

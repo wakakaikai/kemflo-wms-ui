@@ -192,6 +192,7 @@
 </template>
 
 <script setup name="WorkOrderSummaryTab" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { WorkOrderVO, WorkOrderQuery, WorkOrderForm } from '@/api/wms/workOrder/types';
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
@@ -471,7 +472,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrder_${new Date().getTime()}.xlsx`
+    `workOrder_${getExportTimestamp()}.xlsx`
   );
 };
 /** 分页变化处理 */

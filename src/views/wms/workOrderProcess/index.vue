@@ -132,6 +132,7 @@
 </template>
 
 <script setup name="WorkOrderProcess" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderProcess, getWorkOrderProcess, delWorkOrderProcess, addWorkOrderProcess, updateWorkOrderProcess } from '@/api/wms/workOrderProcess';
 import { WorkOrderProcessVO, WorkOrderProcessQuery, WorkOrderProcessForm } from '@/api/wms/workOrderProcess/types';
@@ -298,7 +299,7 @@ const handleDelete = async (row?: WorkOrderProcessVO) => {
 const handleExport = () => {
   proxy?.download('wms/workOrderProcess/export', {
     ...queryParams.value
-  }, `workOrderProcess_${new Date().getTime()}.xlsx`)
+  }, `workOrderProcess_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

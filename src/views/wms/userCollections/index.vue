@@ -97,6 +97,7 @@
 </template>
 
 <script setup name="UserCollections" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listUserCollections, getUserCollections, delUserCollections, addUserCollections, updateUserCollections } from '@/api/wms/userCollections';
 import { UserCollectionsVO, UserCollectionsQuery, UserCollectionsForm } from '@/api/wms/userCollections/types';
@@ -242,7 +243,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `userCollections_${new Date().getTime()}.xlsx`
+    `userCollections_${getExportTimestamp()}.xlsx`
   );
 };
 

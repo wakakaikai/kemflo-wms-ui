@@ -592,6 +592,43 @@ export default {
     demoProductA: 'Cartridge A',
     demoProductB: 'Cartridge B',
     dialogDone: 'Done',
+    fontPresets: {
+      dengXian: 'DengXian',
+      dengXianLight: 'DengXian Light',
+      fangSong: 'FangSong',
+      fzShuTi: 'FZShuTi',
+      fzYaoTi: 'FZYaoTi',
+      harmonyOsSansSc: 'HarmonyOS Sans SC',
+      heitiSc: 'Heiti SC',
+      kaiTi: 'KaiTi',
+      kaitiSc: 'Kaiti SC',
+      liSu: 'LiSu',
+      microsoftJhengHei: 'Microsoft JhengHei',
+      microsoftJhengHeiUi: 'Microsoft JhengHei UI',
+      microsoftYaHei: 'Microsoft YaHei',
+      microsoftYaHeiUi: 'Microsoft YaHei UI',
+      mingLiU: 'MingLiU',
+      nSimSun: 'NSimSun',
+      notoSansSc: 'Noto Sans SC',
+      notoSerifSc: 'Noto Serif SC',
+      pMingLiU: 'PMingLiU',
+      pingFangSc: 'PingFang SC',
+      simHei: 'SimHei',
+      simSun: 'SimSun',
+      songtiSc: 'Songti SC',
+      sourceHanSansCn: 'Source Han Sans CN',
+      sourceHanSerifCn: 'Source Han Serif CN',
+      stFangsong: 'STFangsong',
+      stHupo: 'STHupo',
+      stKaiti: 'STKaiti',
+      stLiti: 'STLiti',
+      stSong: 'STSong',
+      stXihei: 'STXihei',
+      stXingkai: 'STXingkai',
+      stXinwei: 'STXinwei',
+      stZhongsong: 'STZhongsong',
+      youYuan: 'YouYuan'
+    },
     lodopMissing: 'C-Lodop is not running. Install and start C-Lodop.',
     panel: {
       barcode: 'Barcodes',
@@ -758,7 +795,11 @@ export default {
   salesOrder: {
     documentDate: 'Document date'
   },
+  warehouse: {
+    importTemplateName: 'Warehouse import template'
+  },
   shippingNotice: {
+    importTemplateName: 'Shipping notice import template',
     selectDataToPrint: 'Select data to print'
   },
   shortageTask: {

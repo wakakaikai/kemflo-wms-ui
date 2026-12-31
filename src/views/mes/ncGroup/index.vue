@@ -52,6 +52,7 @@
 </template>
 
 <script setup name="NcGroup" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { translateMessage } from '@/utils/i18n';
 import { delNcGroup, listNcGroup } from '@/api/mes/ncGroup';
 import type { NcGroupQuery, NcGroupVO } from '@/api/mes/ncGroup/types';
@@ -111,7 +112,7 @@ const handleDelete = async (row?: NcGroupVO) => {
     deleting.value = false;
   }
 };
-const handleExport = () => proxy?.download('mes/group/export', { ...queryParams }, `ncGroup_${Date.now()}.xlsx`);
+const handleExport = () => proxy?.download('mes/group/export', { ...queryParams }, `ncGroup_${getExportTimestamp()}.xlsx`);
 onMounted(getList);
 onActivated(() => {
   if (!loading.value) getList();

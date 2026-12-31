@@ -289,6 +289,7 @@
 </template>
 
 <script setup name="User" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle, translateRouteTitle } from '@/utils/i18n';
 import api from '@/api/system/user';
 import { UserForm, UserQuery, UserVO } from '@/api/system/user/types';
@@ -557,12 +558,12 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `user_${new Date().getTime()}.xlsx`
+    `user_${getExportTimestamp()}.xlsx`
   );
 };
 /** 下载模板操作 */
 const importTemplate = () => {
-  proxy?.download('system/user/importTemplate', {}, `user_template_${new Date().getTime()}.xlsx`);
+  proxy?.download('system/user/importTemplate', {}, `user_template_${getExportTimestamp()}.xlsx`);
 };
 
 /**文件上传中处理 */

@@ -6,7 +6,7 @@ import { WORK_ORDER_SOURCE_DOC_TYPE } from './types';
 export { WORK_ORDER_SOURCE_DOC_TYPE };
 export type { WorkOrderCancelLineBO, WorkOrderReturnForm, WorkOrderReturnLineBO };
 
-/** 冲销标识�?0-正常 1-已冲销 2-冲销记录 */
+/** 冲销标识：0-正常 1-已冲销 2-冲销记录 */
 export const INVENTORY_MOVEMENT_REVERSAL_FLAG = {
   NORMAL: 0,
   REVERSED: 1,

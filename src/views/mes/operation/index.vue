@@ -93,6 +93,7 @@
 </template>
 
 <script setup name="Operation" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listOperation, getOperation, delOperation, addOperation, updateOperation } from '@/api/mes/operation';
 import { OperationVO, OperationQuery, OperationForm } from '@/api/mes/operation/types';
@@ -251,7 +252,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `operation_${new Date().getTime()}.xlsx`
+    `operation_${getExportTimestamp()}.xlsx`
   );
 };
 

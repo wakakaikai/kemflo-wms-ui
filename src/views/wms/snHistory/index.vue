@@ -76,6 +76,7 @@
 </template>
 
 <script setup name="SnHistory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSnHistory, getSnHistory, delSnHistory, addSnHistory, updateSnHistory } from '@/api/wms/snHistory';
 import { SnHistoryVO, SnHistoryQuery, SnHistoryForm } from '@/api/wms/snHistory/types';
@@ -220,7 +221,7 @@ const handleDelete = async (row?: SnHistoryVO) => {
 const handleExport = () => {
   proxy?.download('wms/snHistory/export', {
     ...queryParams.value
-  }, `snHistory_${new Date().getTime()}.xlsx`)
+  }, `snHistory_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

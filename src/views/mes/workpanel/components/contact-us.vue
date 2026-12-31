@@ -90,7 +90,7 @@ const handleMaterialCall = () => {
 const handleEquipmentCall = () => {
   services.sendMesWebSocket({
     userIds: [1, '1831986097686552578'],
-    message: '设备呼叫'
+    message: translateMessage('mes.auto.deviceCall_0bf121')
   });
   emit('equipment-call');
 };
@@ -98,7 +98,7 @@ const handleEquipmentCall = () => {
 const handleQualityCall = () => {
   services.sendMesWebSocket({
     userIds: [1, '1831986097686552578'],
-    message: '品质呼叫'
+    message: translateMessage('mes.auto.qualityCall_92f677')
   });
   emit('quality-call');
 };
@@ -106,7 +106,7 @@ const handleQualityCall = () => {
 const handleOtherCall = () => {
   services.sendMesWebSocket({
     userIds: [1, '1831986097686552578'],
-    message: '其他呼叫'
+    message: translateMessage('mes.auto.otherCalls_22497b')
   });
   emit('other-call');
 };
@@ -114,7 +114,7 @@ const handleOtherCall = () => {
 const handleCancel = () => {
   services.sendMesWebSocket({
     sessionKeys: [1, '1831986097686552578'],
-    message: '取消呼叫'
+    message: translateMessage('mes.notice.cancelCall')
   });
   emit('cancel');
   // 处理取消逻辑

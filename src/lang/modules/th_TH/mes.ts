@@ -86,6 +86,7 @@ export default {
     capacityAndLaborHours: 'กำลังการผลิตและชั่วโมงแรงงาน',
     clockIn: {
       addFavorite: 'เพิ่มในรายการโปรด',
+      addSelectedFavorites: 'เพิ่มรายการที่เลือก',
       already: '{id} ลงเวลาเข้าแล้ว',
       batchCancel: 'ยกเลิกการลงเวลาเข้าแบบกลุ่ม',
       batchCancelSuccess: 'ยกเลิกการลงเวลาเข้าให้พนักงาน {count} คนแล้ว',
@@ -222,21 +223,29 @@ export default {
     workOrderNumber: 'เลขที่ใบสั่งงาน'
   },
   ncCode: {
+    assignedGroups: 'กลุ่มข้อบกพร่องที่กำหนดแล้ว',
+    availableGroups: 'กลุ่มข้อบกพร่องที่ใช้ได้',
     category: 'หมวดหมู่',
     deleteSelectedNonconformanceCodes: 'ลบรหัสข้อบกพร่องที่เลือกหรือไม่',
     enterStatusClassificationCategoryAndSeverity: 'ระบุสถานะ การจำแนก หมวด และความรุนแรงให้ครบ'
   },
   ncGroup: {
     applyToAllOperations: 'ใช้กับทุกขั้นตอน',
+    assignedCodes: 'รหัสข้อบกพร่องที่กำหนดแล้ว',
+    availableCodes: 'รหัสข้อบกพร่องที่ใช้ได้',
     deleteSelectedGroupsAndMembershipsTheCodesWill: 'ลบกลุ่มและความสัมพันธ์สมาชิกที่เลือกหรือไม่ รหัสข้อบกพร่องจะยังคงอยู่'
   },
   notice: {
     announcementLoopComplete: 'ประกาศวนซ้ำเสร็จแล้ว',
+    callContent: 'สายการผลิต {workCenter} ที่สถานีงาน {workStation} {issue}',
+    cancelCall: 'ยกเลิกการเรียก',
     cannotMarkAsRead: 'ทำเครื่องหมายว่าอ่านแล้วไม่ได้',
     cannotPauseAnnouncement: 'หยุดประกาศชั่วคราวไม่ได้',
     cannotResumeAnnouncement: 'ประกาศต่อไม่ได้',
     cannotStopAnnouncement: 'หยุดประกาศไม่ได้',
     deleteThisMessage: 'ลบข้อความนี้หรือไม่',
+    lineLabel: 'สายการผลิต: ',
+    stationLabel: 'สถานี: ',
     manualAnnouncementComplete: 'ประกาศด้วยตนเองเสร็จแล้ว',
     markAsRead: 'ทำเครื่องหมายว่าอ่านแล้ว',
     noMessagesToAnnounce: 'ไม่มีข้อความให้ประกาศ',
@@ -367,7 +376,29 @@ export default {
     selectWorkOrderNumber: 'เลือกเลขใบสั่งผลิต',
     source: 'ที่มา',
     sprayReport: {
+      actionFailedItem: '{item}: {message}',
       actualRequired: 'กรอกจำนวนชิ้นงานดีหรือของเสียสำหรับ {order}',
+      autoSaveFailed: 'บันทึกอัตโนมัติไม่สำเร็จ',
+      autoSaved: 'บันทึกอัตโนมัติแล้ว {time}',
+      confirmBatchAction: 'ยืนยันดำเนินการ "{action}" กับรายงานที่เลือก {count} รายการหรือไม่',
+      confirmRecordCompletion: 'ยืนยันบันทึกงานเสร็จหรือไม่',
+      confirmResubmitReport: 'ยืนยันส่งรายงานอีกครั้งหรือไม่',
+      currentOrderRowRemoved: 'ลบแถวใบสั่งผลิตปัจจุบันแล้ว',
+      draftNotSaved: 'ยังไม่บันทึก',
+      footStatsHtml: 'นำเข้า <b>{importCount}</b> ใบ + ป้อนเอง <b>{manualCount}</b> ใบ + เปลี่ยนผงสี <b>{changeCount}</b> ครั้ง · เลือกรายงาน <b>{selectedCount}</b> ใบ · รวมของดี <b>{totalGood}</b> · รวมของเสีย <b>{totalDefect}</b> · รวมทั้งหมด (ของดี+ของเสีย) <b>{totalQty}</b>',
+      loadReportDetailsFailed: 'โหลดรายละเอียดรายงานไม่สำเร็จ',
+      localDraftDetected: 'พบข้อมูลแคชในเครื่อง คลิก "โหลดฉบับร่าง"',
+      localDraftNotFound: 'ไม่พบข้อมูลแคชในเครื่อง',
+      manualOrderRemoved: 'ลบใบสั่งผลิตที่ป้อนเองแล้ว',
+      mesStarted: 'เริ่มงานใน MES แล้ว',
+      notOperable: 'ดำเนินการไม่ได้',
+      orderCountSummary: '(นำเข้า {importCount} + ป้อนเอง {manualCount} + เปลี่ยนผงสี {changeCount})',
+      pendingMesProcessing: 'รอดำเนินการใน MES',
+      pendingSapProcessing: 'รอดำเนินการใน SAP',
+      restoredFromLocal: 'กู้คืนจากเครื่องแล้ว {time}',
+      statusPair: '{first}, {second}',
+      taskFallback: 'งาน {id}',
+      windowHint: 'ช่วงเวลา {hours} ชม. · {mode} · ของเสีย: {defect} · เปลี่ยนผงสีตามที่กำหนด ({minutes} นาที/ครั้ง)',
       availability: 'อัตราการเดินเครื่อง',
       batchCompleted: 'ดำเนินการแล้ว {count} รายการ',
       batchSummary: 'สำเร็จ {success} รายการ ล้มเหลว {failed} รายการ',
@@ -409,9 +440,8 @@ export default {
     clickToSelectAnExcelFileOrDragItHere: 'คลิกเลือกไฟล์ Excel หรือลากมาวางที่นี่',
     confirmImport: 'ยืนยันการนำเข้า',
     importCoatingWorkOrderPlan: 'นำเข้าแผนใบสั่งงานพ่นสี',
-    importExcel: 'นำเข้า Excel',
     importedOrders: 'นำเข้าใบสั่งงานสำเร็จ {count} รายการ',
-    theFirstSheetIsUsedDateTeamAndWorkOrderDetailsAreRequiredRemoveTheSelectedFileToChooseAnother: 'ใช้แผ่นงานแรก ต้องระบุวันที่ กลุ่ม และรายละเอียดใบสั่งงาน ลบไฟล์ที่เลือกเพื่อเลือกไฟล์ใหม่ได้'
+    importTemplateName: 'เทมเพลตนำเข้าแผนใบสั่งงานพ่นสี'
   },
   sprayWorkOrderPlanDetail: {
     actualHours: 'ชั่วโมงทำงานจริง',

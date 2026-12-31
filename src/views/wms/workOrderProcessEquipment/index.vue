@@ -84,6 +84,7 @@
 </template>
 
 <script setup name="WorkOrderProcessEquipment" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderProcessEquipment, getWorkOrderProcessEquipment, delWorkOrderProcessEquipment, addWorkOrderProcessEquipment, updateWorkOrderProcessEquipment } from '@/api/wms/workOrderProcessEquipment';
 import { WorkOrderProcessEquipmentVO, WorkOrderProcessEquipmentQuery, WorkOrderProcessEquipmentForm } from '@/api/wms/workOrderProcessEquipment/types';
@@ -230,7 +231,7 @@ const handleDelete = async (row?: WorkOrderProcessEquipmentVO) => {
 const handleExport = () => {
   proxy?.download('wms/workOrderProcessEquipment/export', {
     ...queryParams.value
-  }, `workOrderProcessEquipment_${new Date().getTime()}.xlsx`)
+  }, `workOrderProcessEquipment_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

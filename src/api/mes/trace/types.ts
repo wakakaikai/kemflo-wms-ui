@@ -1,10 +1,10 @@
-/** ¹¤ÒÕÂ·Ïß²½Öè */
+/** å·¥è‰ºè·¯çº¿æ­¥éª¤ */
 export interface SfcStepVO {
   operation: string;
   operationDescription: string;
 }
 
-/** ¹¤µ¥ĞÅÏ¢ */
+/** å·¥å•ä¿¡æ¯ */
 export interface ShopOrderEntityVO {
   shopOrder: string;
   itemBo: string;
@@ -15,12 +15,12 @@ export interface ShopOrderEntityVO {
   qtyDone: number | string;
 }
 
-/** Õ»°åĞÅÏ¢ */
+/** æ ˆæ¿ä¿¡æ¯ */
 export interface PalletSnEntityVO {
   palletNo?: string;
 }
 
-/** ²Ù×÷¼ÇÂ¼ */
+/** æ“ä½œè®°å½• */
 export interface ActivityLogVO {
   dateTime?: string;
   actionCode?: string;
@@ -35,7 +35,7 @@ export interface ActivityLogVO {
   userId?: string;
 }
 
-/** ¹Ø¼ü¼ş¼ÇÂ¼ */
+/** å…³é”®ä»¶è®°å½• */
 export interface SfcAssyVO {
   componentBo?: string;
   componentDesc?: string;
@@ -45,7 +45,7 @@ export interface SfcAssyVO {
   removed?: string;
 }
 
-/** ²»Á¼¼ÇÂ¼£¨NcDataVo£© */
+/** ä¸è‰¯è®°å½•ï¼ˆNcDataVoï¼‰ */
 export interface NcDataVO {
   sfc?: string;
   operation?: string;
@@ -56,7 +56,7 @@ export interface NcDataVO {
   remark?: string;
 }
 
-/** ²âÊÔ¼ÇÂ¼ */
+/** æµ‹è¯•è®°å½• */
 export interface ParametricMeasureVO {
   measureStatus?: string;
   testDateTime?: string;
@@ -70,7 +70,7 @@ export interface ParametricMeasureVO {
   operation?: string;
 }
 
-/** BOM ×é¼ş */
+/** BOM ç»„ä»¶ */
 export interface BomComponentVO {
   sequence?: number | string;
   componentGbo?: string;
@@ -80,33 +80,33 @@ export interface BomComponentVO {
   qty?: number | string;
 }
 
-/** ¹¤µ¥Á÷×ªÀúÊ· */
+/** å·¥å•æµè½¬å†å² */
 export interface ShopOrderHistoryVO {
   shopOrder?: string;
   createTime?: string;
 }
 
-/** Õ»°å WMS ³ö»õ°ó¶¨£¨×·Ëİ£© */
+/** æ ˆæ¿ WMS å‡ºè´§ç»‘å®šï¼ˆè¿½æº¯ï¼‰ */
 export interface SfcTracePalletOutboundVO {
   shippingNo?: string;
   palletNo?: string;
   destWarehouseCode?: string;
   destWarehouseName?: string;
-  /** 0-²İ¸å 1-°ó¶¨ÖĞ 2-ÒÑÈ·ÈÏ 3-ÒÑÈ¡Ïû */
+  /** 0-è‰ç¨¿ 1-ç»‘å®šä¸­ 2-å·²ç¡®è®¤ 3-å·²å–æ¶ˆ */
   status?: number;
   confirmTime?: string;
 }
 
-/** ÌõÂë×·Ëİ½á¹û */
+/** æ¡ç è¿½æº¯ç»“æœ */
 export interface ProductTraceVO {
   transferSfc?: string;
   oldSfc?: string;
   palletSnVo?: PalletSnEntityVO;
-  /** Õ»°åÒÑ°ó WMS ³ö»õµ¥Ê±µÄÄ¿µÄµØµÈĞÅÏ¢ */
+  /** æ ˆæ¿å·²ç»‘ WMS å‡ºè´§å•æ—¶çš„ç›®çš„åœ°ç­‰ä¿¡æ¯ */
   palletOutboundVoList?: SfcTracePalletOutboundVO[];
-  /** ÌõÂë×´Ì¬£¨sfc.status£© */
+  /** æ¡ç çŠ¶æ€ï¼ˆsfc.statusï¼‰ */
   sfcStatus?: string;
-  /** ÌõÂë×´Ì¬ÃèÊö */
+  /** æ¡ç çŠ¶æ€æè¿° */
   sfcStatusDesc?: string;
   shopOrderVo?: ShopOrderEntityVO;
   itemDesc?: string;

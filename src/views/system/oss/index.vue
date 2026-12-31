@@ -301,12 +301,12 @@ const handleDownload = (row: OssVO) => {
 };
 /** 预览开关按钮  */
 const handlePreviewListResource = async (preview: boolean) => {
-  const text = preview ? '启用' : '停用';
+  const text = translateMessage(preview ? 'common.action.enable' : 'common.action.disable');
   try {
-    await proxy?.$modal.confirm('确认要"' + text + '""预览列表文件"配置吗?');
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmPreviewConfig', { action: text }));
     await proxy?.updateConfigByKey('sys.oss.previewListResource', preview);
     await getList();
-    proxy?.$modal.msgSuccess(text + '成功');
+    proxy?.$modal.msgSuccess(translateMessage('common.message.actionSuccessful', { action: text }));
   } catch {
     return;
   }

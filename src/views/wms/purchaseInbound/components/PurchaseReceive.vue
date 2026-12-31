@@ -843,7 +843,7 @@ const addSelectedToInboundList = async () => {
     selectedKeys.add(key);
   });
   if (duplicateItems.size > 0) {
-    proxy?.$modal.msgWarning(`采购订单号 + 采购项次 + 计划行不能重复：${Array.from(duplicateItems).join('、')}`);
+    proxy?.$modal.msgWarning(translateMessage('common.message.duplicatePurchaseLine', { items: Array.from(duplicateItems).join(', ') }));
     return;
   }
   const newItems = selectedSearchItems.value.map((item) => {
@@ -886,7 +886,7 @@ const addSelectedToInboundList = async () => {
   }
   inboundList.value.push(...newItems);
   const shortages = await allocatePendingBomBatches();
-  proxy?.$modal.msgSuccess(`成功添加${newItems.length}条记录到入库列表`);
+  proxy?.$modal.msgSuccess(translateMessage('common.message.addedRecordsToInbound', { count: newItems.length }));
   warnBatchShortages(shortages);
   purchaseTableRef.value?.clearSelection();
 };
@@ -1015,7 +1015,7 @@ const handleLoadStaging = async (row: PurchaseInboundStagingSummary) => {
   }
   if (inboundList.value.length > 0) {
     try {
-      await proxy?.$modal.confirm(`将加载暂存 ${row.supplierCode} / ${row.postingDate}，是否覆盖当前入库列表？`);
+      await proxy?.$modal.confirm(translateMessage('common.message.confirmLoadStagedPurchase', { no: row.supplierCode, date: row.postingDate }));
     } catch {
       return;
     }
@@ -1029,7 +1029,7 @@ const handleLoadStaging = async (row: PurchaseInboundStagingSummary) => {
 
 const handleDeleteStaging = async (row: PurchaseInboundStagingSummary) => {
   try {
-    await proxy?.$modal.confirm(`确认删除暂存 ${row.supplierCode} / ${row.postingDate}？`);
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteStagedPurchase', { no: row.supplierCode, date: row.postingDate }));
   } catch {
     return;
   }

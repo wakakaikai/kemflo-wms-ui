@@ -138,6 +138,7 @@
 </template>
 
 <script setup name="MaterialIssue" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { listMaterialIssue, delMaterialIssue, createMaterialIssueFromWorkOrder, syncMaterialIssueSap } from '@/api/wms/materialIssue';
 import { MaterialIssueVO, MaterialIssueQuery } from '@/api/wms/materialIssue/types';
@@ -244,19 +245,19 @@ const submitEmergency = () => {
 };
 
 const handleDelete = async (row: MaterialIssueVO) => {
-  await proxy?.$modal.confirm(`确认删除发料单 ${row.issueNo}？`);
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteIssue', { no: row.issueNo }));
   await delMaterialIssue(row.id);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   getList();
 };
 
 const handleExport = () => {
-  proxy?.download('wms/materialIssue/export', { ...queryParams.value }, `materialIssue_${Date.now()}.xlsx`);
+  proxy?.download('wms/materialIssue/export', { ...queryParams.value }, `materialIssue_${getExportTimestamp()}.xlsx`);
 };
 
 const handleSyncSap = async (id: number | string) => {
   const res = await syncMaterialIssueSap(id);
-  proxy?.$modal.msgSuccess(res.data?.message || '已提交SAP同步');
+  proxy?.$modal.msgSuccess(res.data?.message || translateMessage('common.message.submittedSapSync'));
 };
 
 onMounted(() => {

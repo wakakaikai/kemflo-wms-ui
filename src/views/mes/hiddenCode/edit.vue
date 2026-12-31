@@ -166,7 +166,7 @@ const validateDetails = () => {
   }
   const invalidIndex = detailList.value.findIndex((item) => !item.sequence || item.plainCode === undefined || item.plainCode === '' || item.hiddenCode === undefined || item.hiddenCode === '');
   if (invalidIndex >= 0) {
-    proxy?.$modal.msgWarning(`第${invalidIndex + 1}条详细信息未填写完整`);
+    proxy?.$modal.msgWarning(translateMessage('common.message.rowIncomplete', { index: invalidIndex + 1 }));
     return false;
   }
   return true;

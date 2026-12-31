@@ -174,6 +174,7 @@
 </template>
 
 <script setup name="CustomerProfile" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listCustomerProfile, getCustomerProfile, delCustomerProfile, addCustomerProfile, updateCustomerProfile } from '@/api/wms/customerProfile';
 import { CustomerProfileVO, CustomerProfileQuery, CustomerProfileForm } from '@/api/wms/customerProfile/types';
@@ -393,7 +394,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `customerProfile_${new Date().getTime()}.xlsx`
+    `customerProfile_${getExportTimestamp()}.xlsx`
   );
 };
 

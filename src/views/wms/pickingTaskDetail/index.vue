@@ -195,6 +195,7 @@
 </template>
 
 <script setup name="PickingTaskDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPickingTaskDetail, getPickingTaskDetail, delPickingTaskDetail, addPickingTaskDetail, updatePickingTaskDetail } from '@/api/wms/pickingTaskDetail';
 import { PickingTaskDetailVO, PickingTaskDetailQuery, PickingTaskDetailForm } from '@/api/wms/pickingTaskDetail/types';
@@ -404,7 +405,7 @@ const handleDelete = async (row?: PickingTaskDetailVO) => {
 const handleExport = () => {
   proxy?.download('wms/pickingTaskDetail/export', {
     ...queryParams.value
-  }, `pickingTaskDetail_${new Date().getTime()}.xlsx`)
+  }, `pickingTaskDetail_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

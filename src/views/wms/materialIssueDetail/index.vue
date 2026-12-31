@@ -153,6 +153,7 @@
 </template>
 
 <script setup name="MaterialIssueDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listMaterialIssueDetail, getMaterialIssueDetail, delMaterialIssueDetail, addMaterialIssueDetail, updateMaterialIssueDetail } from '@/api/wms/materialIssueDetail';
 import { MaterialIssueDetailVO, MaterialIssueDetailQuery, MaterialIssueDetailForm } from '@/api/wms/materialIssueDetail/types';
@@ -342,7 +343,7 @@ const handleDelete = async (row?: MaterialIssueDetailVO) => {
 const handleExport = () => {
   proxy?.download('wms/materialIssueDetail/export', {
     ...queryParams.value
-  }, `materialIssueDetail_${new Date().getTime()}.xlsx`)
+  }, `materialIssueDetail_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

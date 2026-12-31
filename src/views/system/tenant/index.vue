@@ -149,6 +149,7 @@
 </template>
 
 <script setup name="Tenant" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateTenantName, translateDialogTitle, translateRouteTitle, originalDisplayName } from '@/utils/i18n';
 import {
   listTenant,
@@ -361,7 +362,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `tenant_${new Date().getTime()}.xlsx`
+    `tenant_${getExportTimestamp()}.xlsx`
   );
 };
 

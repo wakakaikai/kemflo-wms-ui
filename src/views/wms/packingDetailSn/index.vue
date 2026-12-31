@@ -24,6 +24,7 @@
 </template>
 
 <script setup name="PackingDetailSn" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { listPackingDetailSn } from '@/api/wms/packingDetailSn';
 import { PackingDetailSnVO, PackingDetailSnQuery, PackingDetailSnForm } from '@/api/wms/packingDetailSn/types';
 
@@ -119,7 +120,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `packingDetailSn_${new Date().getTime()}.xlsx`
+    `packingDetailSn_${getExportTimestamp()}.xlsx`
   );
 };
 

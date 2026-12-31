@@ -167,6 +167,7 @@
 </template>
 
 <script setup name="PalletInventory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listPalletInventory, getPalletInventory, delPalletInventory, addPalletInventory, updatePalletInventory } from '@/api/wms/palletInventory';
 import { PalletInventoryVO, PalletInventoryQuery, PalletInventoryForm } from '@/api/wms/palletInventory/types';
@@ -382,7 +383,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `palletInventory_${new Date().getTime()}.xlsx`
+    `palletInventory_${getExportTimestamp()}.xlsx`
   );
 };
 

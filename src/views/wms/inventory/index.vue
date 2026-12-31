@@ -141,6 +141,7 @@
 </template>
 
 <script setup name="Inventory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listInventory, getInventory, delInventory, addInventory, updateInventory } from '@/api/wms/inventory';
 import { InventoryVO, InventoryQuery, InventoryForm } from '@/api/wms/inventory/types';
@@ -395,7 +396,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `inventory_${new Date().getTime()}.xlsx`
+    `inventory_${getExportTimestamp()}.xlsx`
   );
 };
 

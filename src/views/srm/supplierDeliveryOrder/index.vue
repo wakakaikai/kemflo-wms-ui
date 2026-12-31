@@ -210,14 +210,14 @@ const confirmLabelPrint = async () => {
   const ids = labelSelection.value.map((line) => line.id!).filter(Boolean);
   await labelPrintRef.value?.printLabels(ids);
   await recordSupplierLabelPrint(ids);
-  proxy?.$modal.msgSuccess(labelSelection.value.some((line) => Number(line.printCount || 0) > 0) ? '补打印已记录' : '标签打印已记录');
+  proxy?.$modal.msgSuccess(translateMessage(labelSelection.value.some((line) => Number(line.printCount || 0) > 0) ? 'common.message.reprintRecorded' : 'common.message.labelPrintRecorded'));
   const target = printTarget.value;
   if (target?.id) printTarget.value = await fetchFullOrder(target);
 };
 const printReceipt = async (row: SupplierDeliveryOrder) => receiptPrintRef.value?.printReceipt(await fetchFullOrder(row));
 const printDeliveryNote = async (row: SupplierDeliveryOrder) => deliveryNotePrintRef.value?.printDeliveryNote(await fetchFullOrder(row));
-const submitOrder = async (row: SupplierDeliveryOrder) => { await proxy?.$modal.confirm(`确认送货单 ${row.deliveryOrderNo} 已发货？`); await submitSupplierDeliveryOrder(row.id!); proxy?.$modal.msgSuccess(translateMessage('srm.supplierDeliveryOrder.dispatchConfirmed')); loadList(); };
-const removeOrder = async (row: SupplierDeliveryOrder) => { await proxy?.$modal.confirm(`确认删除草稿 ${row.deliveryOrderNo}？`); await deleteSupplierDeliveryOrder(row.id!); proxy?.$modal.msgSuccess(translateMessage('common.message.deleted')); loadList(); };
+const submitOrder = async (row: SupplierDeliveryOrder) => { await proxy?.$modal.confirm(translateMessage('common.message.confirmShipDeliveryOrder', { no: row.deliveryOrderNo })); await submitSupplierDeliveryOrder(row.id!); proxy?.$modal.msgSuccess(translateMessage('srm.supplierDeliveryOrder.dispatchConfirmed')); loadList(); };
+const removeOrder = async (row: SupplierDeliveryOrder) => { await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteDraftDelivery', { no: row.deliveryOrderNo })); await deleteSupplierDeliveryOrder(row.id!); proxy?.$modal.msgSuccess(translateMessage('common.message.deleted')); loadList(); };
 onMounted(loadList);
 </script>
 

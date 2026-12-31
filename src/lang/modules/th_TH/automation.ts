@@ -8,6 +8,9 @@ export default {
     waiting: 'กำลังรอ'
   },
   definition: {
+    confirmArchive: 'เก็บถาวรเวิร์กโฟลว์ "{name}" หรือไม่',
+    confirmDelete: 'ลบเวิร์กโฟลว์อัตโนมัติ "{name}" หรือไม่',
+    confirmPublish: 'เผยแพร่เวิร์กโฟลว์ "{name}" หรือไม่',
     disabled: 'ปิดใช้แล้ว',
     enabled: 'เปิดใช้แล้ว',
     off: 'ปิด',
@@ -17,11 +20,13 @@ export default {
   designer: {
     addVariable: '+ เพิ่มตัวแปร',
     aiWorkflowDraftGenerated: 'สร้างร่างกระบวนการด้วย AI แล้ว',
+    continueEditing: 'แก้ไขต่อ',
     customCron: 'กำหนด Cron เอง',
     customValue: 'กำหนดค่าเอง',
     daily: 'ทุกวัน',
     describeWorkflowRequirements: 'ป้อนข้อกำหนดของกระบวนการ',
     designSaved: 'บันทึกแบบแล้ว',
+    discardChanges: 'ละทิ้งการแก้ไข',
     everyMinute: 'ทุกนาที',
     executionFailed: 'ทำงานไม่สำเร็จ',
     executionStarted: 'เริ่มทำงานแล้ว',
@@ -31,16 +36,24 @@ export default {
     image: 'รูปภาพ',
     inputVariables: 'ตัวแปรขาเข้า',
     inputVariablesMustFormAValidJsonObject: 'ตัวแปรนำเข้าต้องเป็นออบเจ็กต์ JSON ที่ถูกต้อง',
+    nameSaved: 'บันทึกชื่อแล้ว',
     notEnabled: 'ยังไม่เปิดใช้',
     number: 'ตัวเลข',
     outputVariables: 'ตัวแปรขาออก',
     publishingCreatesAnExecutableVersionContinue: 'การเผยแพร่จะสร้างรุ่นที่เรียกใช้ได้ ดำเนินการต่อหรือไม่',
+    renameFlowPrompt: 'ป้อนชื่อเวิร์กโฟลว์',
+    restoreHistoryConfirm: 'กู้คืนการออกแบบของ v{version} เป็นฉบับร่างปัจจุบันหรือไม่ เนื้อหาฉบับร่างปัจจุบันจะถูกแทนที่ เวอร์ชันที่เผยแพร่แล้วจะไม่เปลี่ยนแปลง',
+    restoreHistoryTitle: 'กู้คืนเวอร์ชันย้อนหลัง',
+    restoreSuccess: 'กู้คืน v{version} เป็นฉบับร่างแล้ว',
+    restoreToDraft: 'กู้คืนเป็นฉบับร่าง',
     saveBasicWorkflowSettingsFirst: 'บันทึกการตั้งค่าพื้นฐานกระบวนการก่อน',
     saveWorkflowDefinitionFirst: 'บันทึกนิยามกระบวนการก่อน',
     selectVariable: 'เลือกตัวแปร',
     skipAndContinue: 'ข้ามและทำต่อ',
     startExecution: 'เริ่มดำเนินการ',
     text: 'ข้อความ',
+    unsavedChanges: 'ยังไม่ได้บันทึก',
+    unsavedChangesCloseConfirm: 'เวิร์กโฟลว์มีการแก้ไขที่ยังไม่ได้บันทึก ต้องการปิดหรือไม่',
     validationFailedSeeLogs: 'ตรวจสอบไม่ผ่าน โปรดดูบันทึก',
     validationPassed: 'ตรวจสอบผ่าน',
     variableName: 'ชื่อตัวแปร',
@@ -49,6 +62,7 @@ export default {
   },
   eventOutbox: {
     batchReDeliverySuccessful: 'ส่งซ้ำหลายรายการสำเร็จ',
+    confirmBatchRedeliver: 'ส่งเหตุการณ์ที่เลือก {count} รายการซ้ำหรือไม่',
     consumed: 'ใช้แล้ว',
     consuming: 'กำลังใช้งาน',
     pendingConsumption: 'รอใช้งาน',
@@ -60,6 +74,8 @@ export default {
   },
   instance: {
     batchTerminationSuccessful: 'ยุติหลายรายการสำเร็จ',
+    confirmBatchTerminate: 'ยุติอินสแตนซ์ที่เลือก {count} รายการหรือไม่',
+    confirmTerminate: 'ยุติอินสแตนซ์ "{name}" หรือไม่',
     created: 'สร้างแล้ว',
     dataTrigger: 'ทริกเกอร์จากข้อมูล',
     instanceNumber: 'เลขที่อินสแตนซ์',
@@ -72,6 +88,7 @@ export default {
   nodeExecution: {
     addData: 'เพิ่มข้อมูล',
     condition: 'เงื่อนไข',
+    confirmRetry: 'ลองโหนด "{name}" อีกครั้งหรือไม่',
     nodeType: 'ประเภทโหนด',
     queryData: 'ค้นหาข้อมูล',
     readDevice: 'อ่านอุปกรณ์',
@@ -81,6 +98,7 @@ export default {
   },
   task: {
     batchRetrySuccessful: 'ลองใหม่หลายรายการสำเร็จ',
+    confirmBatchRetry: 'ลองงานที่เลือก {count} รายการอีกครั้งหรือไม่',
     deviceCommand: 'คำสั่งอุปกรณ์',
     integrationCall: 'เรียกใช้งานระบบเชื่อมต่อ',
     nodeExecution: 'การทำงานของโหนด',
@@ -90,6 +108,7 @@ export default {
     taskType: 'ประเภทงาน'
   },
   version: {
+    confirmPublish: 'เผยแพร่เวอร์ชัน v{version} หรือไม่',
     exportSuccessful: 'ส่งออกสำเร็จ',
     runDefinition: 'เรียกใช้นิยาม',
     viewOrchestration: 'ดูการจัดลำดับงาน'
@@ -350,7 +369,7 @@ export default {
     parameterValue_b9e8f6: 'ค่าพารามิเตอร์',
     fieldValuePressTo_0e4b86: 'ค่าฟิลด์ กด "/" เพื่อเลือกตัวแปร',
     fieldValue_81235c: 'ค่าฟิลด์',
-    variableValueOr_e15e9b: 'ค่าตัวแปรหรือ {{引用}}',
+    variableValueOr_e15e9b: 'ค่าตัวแปรหรือ {{reference}}',
     addLoopVariable_cd24cf: '+ เพิ่มตัวแปรวนซ้ำ'
   }
 };

@@ -103,6 +103,7 @@
 </template>
 
 <script setup name="WmsUnit" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWmsUnit, getWmsUnit, delWmsUnit, addWmsUnit, updateWmsUnit } from '@/api/wms/wmsUnit';
 import { WmsUnitVO, WmsUnitQuery, WmsUnitForm } from '@/api/wms/wmsUnit/types';
@@ -245,7 +246,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `wmsUnit_${new Date().getTime()}.xlsx`
+    `wmsUnit_${getExportTimestamp()}.xlsx`
   );
 };
 

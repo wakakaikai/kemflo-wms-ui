@@ -215,6 +215,7 @@
 </template>
 
 <script setup name="Hook" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listHook, getHook, delHook, addHook, updateHook } from '@/api/mes/hook';
 import { HookVO, HookQuery, HookForm } from '@/api/mes/hook/types';
@@ -444,7 +445,7 @@ const handleDelete = async (row?: HookVO) => {
 const handleExport = () => {
   proxy?.download('mes/hook/export', {
     ...queryParams.value
-  }, `hook_${new Date().getTime()}.xlsx`)
+  }, `hook_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

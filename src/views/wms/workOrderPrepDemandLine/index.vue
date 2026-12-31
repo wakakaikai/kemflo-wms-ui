@@ -207,6 +207,7 @@
 </template>
 
 <script setup name="WorkOrderPrepDemandLine" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderPrepDemandLine, getWorkOrderPrepDemandLine, delWorkOrderPrepDemandLine, addWorkOrderPrepDemandLine, updateWorkOrderPrepDemandLine } from '@/api/wms/workOrderPrepDemandLine';
 import { WorkOrderPrepDemandLineVO, WorkOrderPrepDemandLineQuery, WorkOrderPrepDemandLineForm } from '@/api/wms/workOrderPrepDemandLine/types';
@@ -465,7 +466,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrderPrepDemandLine_${new Date().getTime()}.xlsx`
+    `workOrderPrepDemandLine_${getExportTimestamp()}.xlsx`
   );
 };
 

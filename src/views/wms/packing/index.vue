@@ -373,6 +373,7 @@
 </template>
 
 <script setup name="Packing" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { requiredFieldMessage, translateMessage } from '@/utils/i18n';
 import { delPacking, generatePackingDetailSn, inBoundPending, listDeptDataPackingDetail } from '@/api/wms/packing';
 import { PackingForm, PackingQuery, PackingVO } from '@/api/wms/packing/types';
@@ -630,7 +631,7 @@ const handleScanUpdate = (row?: PackingVO) => {
 const handleDelete = async (row?: PackingVO) => {
   const _ids = row?.id || ids.value;
   const _packingCode = row?.packingCode || selectedPackingList.value;
-  await proxy?.$modal.confirm('确认是否删除打包记录编号为"' + _packingCode + '"的数据项？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeletePacking', { code: _packingCode })).finally(() => (loading.value = false));
   await delPacking(_ids);
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
   await getList();
@@ -638,7 +639,7 @@ const handleDelete = async (row?: PackingVO) => {
 /** 打包详情生成标签操作 */
 const handleGeneratePackingDetailSn = async (row?: PackingVO) => {
   const _packingCode = row?.packingCode || selectedPackingList.value;
-  await proxy?.$modal.confirm('确认是否生成打包记录编号为"' + _packingCode + '"的标签？').finally(() => (loading.value = false));
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmGeneratePackingLabel', { code: _packingCode })).finally(() => (loading.value = false));
   // await delPacking(_ids);
   await generatePackingDetailSn(row);
   proxy?.$modal.msgSuccess(translateMessage('wms.packing.generated'));
@@ -652,7 +653,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `packing_${new Date().getTime()}.xlsx`
+    `packing_${getExportTimestamp()}.xlsx`
   );
 };
 
@@ -691,7 +692,7 @@ const submitInbound = () => {
           packingCode: form.value.packingCode
         }).finally(() => (buttonLoading.value = false));
         visible.value = false;
-        proxy?.$modal.msgSuccess(res.msg || '送仓成功');
+        proxy?.$modal.msgSuccess(res.msg || translateMessage('common.message.deliveredToWarehouse'));
         await getList();
       }
     }

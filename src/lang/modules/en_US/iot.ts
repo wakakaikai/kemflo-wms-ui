@@ -7,6 +7,34 @@ export default {
     readData: 'Read data',
     saveScreenshot: 'Save screenshot'
   },
+  injection: {
+    category: {
+      all: 'All',
+      carriage: 'Carriage',
+      charging: 'Charging',
+      clamping: 'Clamping',
+      ejection: 'Ejection',
+      holding: 'Holding',
+      injection: 'Injection',
+      moldOpening: 'Mold opening',
+      other: 'Other',
+      status: 'Status',
+      temperature: 'Temperature'
+    },
+    mode: {
+      current: 'Status display parameters',
+      setting: 'Set value parameters'
+    },
+    title: 'Injection Data Acquisition',
+    view: {
+      injection: 'Injection molding machine dashboard',
+      injectionDesc: 'Category sidebar + status/setting parameters, tailored for injection molding machines',
+      roFilm: 'RO film data records',
+      roFilmDesc: 'Inovance-style data record table, suitable for RO film leak detection equipment',
+      standard: 'Default attribute dashboard',
+      standardDesc: 'Generic attribute card grid, suitable for most collection devices'
+    }
+  },
   device: {
     addressNumber: 'Address number',
     authenticationMethod: 'Authentication method',

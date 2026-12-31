@@ -134,6 +134,7 @@
 </template>
 
 <script setup name="Attachment" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, validationMessage, translateDialogTitle } from '@/utils/i18n';
 import { listAttachment, getAttachment, delAttachment, addAttachment, updateAttachment } from '@/api/mes/attachment';
 import { AttachmentVO, AttachmentQuery, AttachmentForm } from '@/api/mes/attachment/types';
@@ -353,7 +354,7 @@ const handleDelete = async (row?: AttachmentVO) => {
 const handleExport = () => {
   proxy?.download('mes/attachment/export', {
     ...queryParams.value
-  }, `attachment_${new Date().getTime()}.xlsx`)
+  }, `attachment_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

@@ -358,7 +358,7 @@ const savePackingQty = async (row: WorkOrderForm) => {
 
   // 验证打包数量
   if (row.packingQty > row.maxInboundQty) {
-    proxy?.$modal.msgError(`当前打包数量${row.packingQty}不能超过可打包数量${row.maxInboundQty}`);
+    proxy?.$modal.msgError(translateMessage('common.message.packingQtyExceedsAvailable', { qty: row.packingQty, max: row.maxInboundQty }));
     row.packingQty = row.originPackingQty;
     return;
   }

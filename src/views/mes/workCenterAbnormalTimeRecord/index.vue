@@ -139,6 +139,7 @@
 </template>
 
 <script setup name="WorkCenterAbnormalTimeRecord" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateDialogTitle, translateMessage } from '@/utils/i18n';
 import { addWorkCenterAbnormalTimeRecord, delWorkCenterAbnormalTimeRecord, getWorkCenterAbnormalTimeRecord, listWorkCenterAbnormalTimeRecord, updateWorkCenterAbnormalTimeRecord } from '@/api/mes/workCenterAbnormalTimeRecord';
 import { WorkCenterAbnormalTimeRecordForm, WorkCenterAbnormalTimeRecordQuery, WorkCenterAbnormalTimeRecordVO } from '@/api/mes/workCenterAbnormalTimeRecord/types';
@@ -312,7 +313,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workCenterAbnormalTimeRecord_${new Date().getTime()}.xlsx`
+    `workCenterAbnormalTimeRecord_${getExportTimestamp()}.xlsx`
   );
 };
 

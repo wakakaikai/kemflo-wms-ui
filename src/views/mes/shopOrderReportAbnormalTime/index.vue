@@ -125,6 +125,7 @@
 </template>
 
 <script setup name="ShopOrderReportAbnormalTime" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listShopOrderReportAbnormalTime,
@@ -283,7 +284,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderReportAbnormalTime_${new Date().getTime()}.xlsx`
+    `shopOrderReportAbnormalTime_${getExportTimestamp()}.xlsx`
   );
 };
 

@@ -131,15 +131,7 @@
           <el-input v-model="form.deliveryDestination" :placeholder="$t('wms.auto.pleaseEnterTheShipping_82ce24')" />
         </el-form-item>
         <el-form-item :label="$t('common.fields.shippingDate')" prop="deliveryTime">
-          <el-date-picker
-            v-model="form.deliveryTime"
-            clearable
-            type="date"
-            value-format="YYYY-MM-DD HH:mm:ss"
-            :placeholder="$t('common.message.choose', { field: $t('common.fields.shippingDate') })"
-            :shortcuts="shortcuts"
-            style="width: 100% !important"
-          ></el-date-picker>
+          <el-date-picker v-model="form.deliveryTime" clearable type="date" value-format="YYYY-MM-DD HH:mm:ss" :placeholder="$t('common.message.choose', { field: $t('common.fields.shippingDate') })" :shortcuts="shortcuts" style="width: 100% !important"></el-date-picker>
         </el-form-item>
         <el-form-item :label="$t('common.fields.material')" prop="item">
           <el-input v-model="form.item" :placeholder="$t('common.message.enter', { field: $t('common.fields.material') })" />
@@ -158,13 +150,7 @@
         </el-form-item>
         <el-form-item :label="$t('common.label.status')" prop="status">
           <el-select v-model="form.status" :placeholder="$t('common.message.choose', { field: $t('common.fields.status') })">
-            <el-option
-              v-for="dict in wms_shipping_notice_status"
-              :key="dict.value"
-              :label="dict.label"
-              :value="parseInt(dict.value)"
-              :disabled="(form.id && (dict.value == 2 || dict.value == 3)) || !form.id ? false : true"
-            ></el-option>
+            <el-option v-for="dict in wms_shipping_notice_status" :key="dict.value" :label="dict.label" :value="parseInt(dict.value)" :disabled="(form.id && (dict.value == 2 || dict.value == 3)) || !form.id ? false : true"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item :label="$t('common.label.remark')" prop="remark">
@@ -181,22 +167,13 @@
 
     <!-- 导入对话框 -->
     <el-dialog v-model="upload.open" :title="upload.title" width="400px" append-to-body>
-      <el-upload
-        ref="uploadRef"
-        :limit="1"
-        accept=".xlsx, .xls"
-        :headers="upload.headers"
-        :action="upload.url + '?updateSupport=' + upload.updateSupport"
-        :disabled="upload.isUploading"
-        :on-progress="handleFileUploadProgress"
-        :on-success="handleFileSuccess"
-        :auto-upload="false"
-        drag
-      >
+      <el-upload ref="uploadRef" :limit="1" accept=".xlsx, .xls" :headers="upload.headers" :action="upload.url + '?updateSupport=' + upload.updateSupport" :disabled="upload.isUploading" :on-progress="handleFileUploadProgress" :on-success="handleFileSuccess" :auto-upload="false" drag>
         <el-icon class="el-icon--upload">
           <i-ep-upload-filled />
         </el-icon>
-        <div class="el-upload__text">{{ $t('common.label.dropAFileHereOr') }}<em>{{ $t('common.label.clickToUpload') }}</em></div>
+        <div class="el-upload__text">
+          {{ $t('common.label.dropAFileHereOr') }}<em>{{ $t('common.label.clickToUpload') }}</em>
+        </div>
         <template #tip>
           <div class="text-center el-upload__tip">
             <span>{{ $t('common.label.onlyXlsAndXlsxFilesAreSupported') }}</span>
@@ -215,6 +192,7 @@
 </template>
 
 <script setup name="ShippingNotice" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listShippingNotice, getShippingNotice, delShippingNotice, addShippingNotice, updateShippingNotice } from '@/api/wms/shippingNotice';
 import { getShippingCustomerNotice } from '@/api/wms/shippingCustomerNotice';
@@ -469,7 +447,8 @@ const handleImport = () => {
 };
 /** 下载模板操作 */
 const importTemplate = () => {
-  proxy?.download('wms/shippingNotice/importTemplate', {}, `shippingNotice_template_${new Date().getTime()}.xlsx`);
+  const name = translateMessage('wms.shippingNotice.importTemplateName');
+  proxy?.download('wms/shippingNotice/importTemplate', {}, `${name}_${getExportTimestamp()}.xlsx`);
 };
 /**文件上传中处理 */
 const handleFileUploadProgress = () => {
@@ -497,7 +476,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shippingNotice_${new Date().getTime()}.xlsx`
+    `shippingNotice_${getExportTimestamp()}.xlsx`
   );
 };
 

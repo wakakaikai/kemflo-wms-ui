@@ -1,8 +1,15 @@
 export default {
   abnormalCall: {
     averageResponseMin: 'เวลาตอบสนองเฉลี่ย (นาที)',
+    equipment: 'เรียกอุปกรณ์',
+    fixture: 'เรียกจิ๊ก',
     incidentClosureRate: 'อัตราปิดเหตุ',
     incidentDashboard: 'กระดานแจ้งเหตุ (',
+    material: 'เรียกวัสดุ',
+    other: 'เรียกอื่นๆ',
+    power: 'เรียกพลังงาน',
+    process: 'เรียกกระบวนการ',
+    quality: 'เรียกคุณภาพ',
     total: 'รวม'
   },
   common: {
@@ -15,7 +22,13 @@ export default {
     scrollSpeed: 'ความเร็วการเลื่อน'
   },
   container: {
-    containerDashboard: 'กระดานภาชนะ'
+    containerDashboard: 'กระดานภาชนะ',
+    customerUnit: 'ราย',
+    largePlasticCrate: 'ลังพลาสติกขนาดใหญ่',
+    largeSteelPallet: 'พาเลทเหล็กขนาดใหญ่',
+    largeTeflonCage: 'กรงเทฟลอนขนาดใหญ่',
+    mediumPlasticCrate: 'ลังพลาสติกขนาดกลาง',
+    smallPlasticCrate: 'ลังพลาสติกขนาดเล็ก'
   },
   inboundWaitPick: {
     departmentTransfers: 'ยอดโอนแผนก:',

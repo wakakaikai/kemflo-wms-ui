@@ -211,7 +211,7 @@ const handleViewIO = async (row: AutoNodeExecutionVo) => {
 
 /** 重试 */
 const handleRetry = async (row: AutoNodeExecutionVo) => {
-  await proxy?.$modal.confirm('确认重试节点"' + (row.nodeName || row.id) + '"?');
+  await proxy?.$modal.confirm(translateMessage('automation.nodeExecution.confirmRetry', { name: row.nodeName || row.id }));
   await retryNodeExecution(row.id);
   proxy?.$modal.msgSuccess(translateMessage('automation.common.retryTriggered'));
   await getList();

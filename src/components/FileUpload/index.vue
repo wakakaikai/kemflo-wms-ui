@@ -119,7 +119,7 @@ const handleBeforeUpload = (file: any) => {
     const fileExt = fileName[fileName.length - 1];
     const isTypeOk = props.fileType.indexOf(fileExt) >= 0;
     if (!isTypeOk) {
-      proxy?.$modal.msgError(`文件格式不正确, 请上传${props.fileType.join('/')}格式文件!`);
+      proxy?.$modal.msgError(translateMessage('common.message.invalidFileFormat', { types: props.fileType.join('/') }));
       return false;
     }
   }
@@ -132,7 +132,7 @@ const handleBeforeUpload = (file: any) => {
   if (props.fileSize) {
     const isLt = file.size / 1024 / 1024 < props.fileSize;
     if (!isLt) {
-      proxy?.$modal.msgError(`上传文件大小不能超过 ${props.fileSize} MB!`);
+      proxy?.$modal.msgError(translateMessage('common.message.fileSizeExceeded', { size: props.fileSize }));
       return false;
     }
   }
@@ -143,7 +143,7 @@ const handleBeforeUpload = (file: any) => {
 
 // 文件个数超出
 const handleExceed = () => {
-  proxy?.$modal.msgError(`上传文件数量不能超过 ${props.limit} 个!`);
+  proxy?.$modal.msgError(translateMessage('common.message.fileCountExceeded', { limit: props.limit }));
 };
 
 // 上传失败

@@ -8,6 +8,9 @@ export default {
     waiting: 'Waiting'
   },
   definition: {
+    confirmArchive: 'Archive workflow "{name}"?',
+    confirmDelete: 'Delete automation workflow "{name}"?',
+    confirmPublish: 'Publish workflow "{name}"?',
     disabled: 'Disabled',
     enabled: 'Enabled',
     off: 'Off',
@@ -17,11 +20,13 @@ export default {
   designer: {
     addVariable: '+ Add variable',
     aiWorkflowDraftGenerated: 'AI workflow draft generated',
+    continueEditing: 'Continue editing',
     customCron: 'Custom Cron',
     customValue: 'Custom value',
     daily: 'Daily',
     describeWorkflowRequirements: 'Describe workflow requirements',
     designSaved: 'Design saved',
+    discardChanges: 'Discard changes',
     everyMinute: 'Every minute',
     executionFailed: 'Execution failed',
     executionStarted: 'Execution started',
@@ -31,16 +36,24 @@ export default {
     image: 'Image',
     inputVariables: 'Input variables',
     inputVariablesMustFormAValidJsonObject: 'Input variables must form a valid JSON object',
+    nameSaved: 'Name saved',
     notEnabled: 'Not enabled',
     number: 'Number',
     outputVariables: 'Output variables',
     publishingCreatesAnExecutableVersionContinue: 'Publishing creates an executable version. Continue?',
+    renameFlowPrompt: 'Enter workflow name',
+    restoreHistoryConfirm: 'Restore the design of v{version} as the current draft? The current draft will be replaced; published versions remain unchanged.',
+    restoreHistoryTitle: 'Restore historical version',
+    restoreSuccess: 'v{version} restored as draft',
+    restoreToDraft: 'Restore as draft',
     saveBasicWorkflowSettingsFirst: 'Save basic workflow settings first',
     saveWorkflowDefinitionFirst: 'Save workflow definition first',
     selectVariable: 'Select variable',
     skipAndContinue: 'Skip and continue',
     startExecution: 'Start execution',
     text: 'Text',
+    unsavedChanges: 'Unsaved changes',
+    unsavedChangesCloseConfirm: 'The workflow has unsaved changes. Close anyway?',
     validationFailedSeeLogs: 'Validation failed. See logs.',
     validationPassed: 'Validation passed',
     variableName: 'Variable name',
@@ -49,6 +62,7 @@ export default {
   },
   eventOutbox: {
     batchReDeliverySuccessful: 'Batch redelivery successful',
+    confirmBatchRedeliver: 'Redeliver the {count} selected events?',
     consumed: 'Consumed',
     consuming: 'Consuming',
     pendingConsumption: 'Pending consumption',
@@ -60,6 +74,8 @@ export default {
   },
   instance: {
     batchTerminationSuccessful: 'Batch termination successful',
+    confirmBatchTerminate: 'Terminate the {count} selected instances?',
+    confirmTerminate: 'Terminate instance "{name}"?',
     created: 'Created',
     dataTrigger: 'Data trigger',
     instanceNumber: 'Instance number',
@@ -72,6 +88,7 @@ export default {
   nodeExecution: {
     addData: 'Add data',
     condition: 'Condition',
+    confirmRetry: 'Retry node "{name}"?',
     nodeType: 'Node type',
     queryData: 'Query data',
     readDevice: 'Read device',
@@ -81,6 +98,7 @@ export default {
   },
   task: {
     batchRetrySuccessful: 'Batch retry successful',
+    confirmBatchRetry: 'Retry the {count} selected tasks?',
     deviceCommand: 'Device command',
     integrationCall: 'Integration call',
     nodeExecution: 'Node execution',
@@ -90,6 +108,7 @@ export default {
     taskType: 'Task type'
   },
   version: {
+    confirmPublish: 'Publish version v{version}?',
     exportSuccessful: 'Export successful',
     runDefinition: 'Run definition',
     viewOrchestration: 'View orchestration'
@@ -350,7 +369,7 @@ export default {
     parameterValue_b9e8f6: 'Parameter value',
     fieldValuePressTo_0e4b86: 'Field value. Press "/" to select a variable.',
     fieldValue_81235c: 'Field Value',
-    variableValueOr_e15e9b: 'Variable value or {{引用}}',
+    variableValueOr_e15e9b: 'Variable value or {{reference}}',
     addLoopVariable_cd24cf: '+ Add Loop Variable'
   }
 };

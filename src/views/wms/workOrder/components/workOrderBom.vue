@@ -109,6 +109,7 @@
 </template>
 
 <script setup name="WorkOrderBom" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listWorkOrderBom, getWorkOrderBom, delWorkOrderBom, addWorkOrderBom, updateWorkOrderBom } from '@/api/wms/workOrderBom';
 import { WorkOrderBomVO, WorkOrderBomQuery, WorkOrderBomForm } from '@/api/wms/workOrderBom/types';
@@ -284,7 +285,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `workOrderBom_${new Date().getTime()}.xlsx`
+    `workOrderBom_${getExportTimestamp()}.xlsx`
   );
 };
 

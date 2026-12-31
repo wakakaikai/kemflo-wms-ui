@@ -296,7 +296,7 @@ const addSelectedToReturnList = () => {
   });
 
   if (addedCount > 0) {
-    proxy?.$modal.msgSuccess(`成功添加 ${addedCount} 条到退货列表`);
+    proxy?.$modal.msgSuccess(translateMessage('common.message.addedToReturnList', { count: addedCount }));
     packingTableRef.value?.clearSelection();
     selectedItems.value = [];
   } else {
@@ -321,7 +321,7 @@ const submitReturn = async () => {
   }
 
   try {
-    await proxy?.$modal.confirm(`确认对退货列表中的 ${returnList.value.length} 条打包明细提交退货？`);
+    await proxy?.$modal.confirm(translateMessage('common.message.confirmSubmitReturn', { count: returnList.value.length }));
   } catch {
     return;
   }

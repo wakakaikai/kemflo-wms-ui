@@ -120,6 +120,7 @@
 </template>
 
 <script setup name="ShopOrderSfcPrintHistory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import {
   listShopOrderSfcPrintHistory,
@@ -291,7 +292,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `shopOrderSfcPrintHistory_${new Date().getTime()}.xlsx`
+    `shopOrderSfcPrintHistory_${getExportTimestamp()}.xlsx`
   );
 };
 

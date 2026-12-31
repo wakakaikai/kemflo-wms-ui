@@ -7,6 +7,34 @@ export default {
     readData: '读取采集',
     saveScreenshot: '截图保存'
   },
+  injection: {
+    category: {
+      all: '全部',
+      carriage: '座台',
+      charging: '储料',
+      clamping: '合模',
+      ejection: '顶出',
+      holding: '保压',
+      injection: '射胶',
+      moldOpening: '开模',
+      other: '其他',
+      status: '状态',
+      temperature: '温度'
+    },
+    mode: {
+      current: '状态显示值参数',
+      setting: '设定值参数'
+    },
+    title: '注塑数采',
+    view: {
+      injection: '注塑机看板',
+      injectionDesc: '分类侧边栏 + 状态/设定参数，适配注塑机',
+      roFilm: 'RO卷膜数据记录',
+      roFilmDesc: '汇川风格数据记录表格，适配 RO 卷膜检漏设备',
+      standard: '默认属性看板',
+      standardDesc: '通用属性卡片网格，适合大多数采集设备'
+    }
+  },
   device: {
     addressNumber: '地址编号',
     authenticationMethod: '鉴权方式',

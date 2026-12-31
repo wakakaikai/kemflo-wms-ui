@@ -200,6 +200,7 @@
 </template>
 
 <script setup name="Dict" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDictLabel, originalDisplayName } from '@/utils/i18n';
 import { useDictStore } from '@/store/modules/dict';
 import { listType, getType, delType, addType, updateType, refreshCache } from '@/api/system/dict/type';
@@ -415,7 +416,7 @@ const handleTypeExport = () => {
     {
       ...typeQueryParams.value
     },
-    `dict_${new Date().getTime()}.xlsx`
+    `dict_${getExportTimestamp()}.xlsx`
   );
 };
 
@@ -512,7 +513,7 @@ const handleDataDelete = async (row?: DictDataVO) => {
     return;
   }
   const dictCodes = row?.dictCode || dataIds.value;
-  await proxy?.$modal.confirm('是否确认删除字典编码为"' + dictCodes + '"的数据项？');
+  await proxy?.$modal.confirm(translateMessage('common.message.confirmDeleteDict', { ids: dictCodes }));
   await delData(dictCodes);
   await getDataList();
   proxy?.$modal.msgSuccess(translateMessage('common.message.deleted'));
@@ -529,7 +530,7 @@ const handleDataExport = () => {
     {
       ...dataQueryParams.value
     },
-    `dict_data_${new Date().getTime()}.xlsx`
+    `dict_data_${getExportTimestamp()}.xlsx`
   );
 };
 

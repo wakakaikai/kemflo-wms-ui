@@ -107,6 +107,7 @@
 </template>
 
 <script setup name="SnPrintHistory" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listSnPrintHistory, getSnPrintHistory, delSnPrintHistory, addSnPrintHistory, updateSnPrintHistory } from '@/api/wms/snPrintHistory';
 import { SnPrintHistoryVO, SnPrintHistoryQuery, SnPrintHistoryForm } from '@/api/wms/snPrintHistory/types';
@@ -247,7 +248,7 @@ const handleDelete = async (row?: SnPrintHistoryVO) => {
 const handleExport = () => {
   proxy?.download('wms/snPrintHistory/export', {
     ...queryParams.value
-  }, `snPrintHistory_${new Date().getTime()}.xlsx`)
+  }, `snPrintHistory_${getExportTimestamp()}.xlsx`)
 }
 
 onMounted(() => {

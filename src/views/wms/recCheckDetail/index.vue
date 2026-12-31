@@ -128,6 +128,7 @@
 </template>
 
 <script setup name="RecCheckDetail" lang="ts">
+import { getExportTimestamp } from '@/utils';
 import { confirmDeleteMessage, requiredFieldMessage, translateMessage, translateDialogTitle } from '@/utils/i18n';
 import { listRecCheckDetail, getRecCheckDetail, delRecCheckDetail, addRecCheckDetail, updateRecCheckDetail } from '@/api/wms/recCheckDetail';
 import { RecCheckDetailVO, RecCheckDetailQuery, RecCheckDetailForm } from '@/api/wms/recCheckDetail/types';
@@ -326,7 +327,7 @@ function submitFileForm() {
 }
 /** 下载模板操作 */
 const importTemplate = () => {
-  proxy?.download('wms/recCheckDetail/importTemplate', {}, `recCheckDetail_template_${new Date().getTime()}.xlsx`);
+  proxy?.download('wms/recCheckDetail/importTemplate', {}, `recCheckDetail_template_${getExportTimestamp()}.xlsx`);
 };
 const handleBeforeUpload = () => {
   buttonLoading.value = true;
@@ -359,7 +360,7 @@ const handleExport = () => {
     {
       ...queryParams.value
     },
-    `recCheckDetail_${new Date().getTime()}.xlsx`
+    `recCheckDetail_${getExportTimestamp()}.xlsx`
   );
 };
 
